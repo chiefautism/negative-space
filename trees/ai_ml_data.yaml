@@ -3,11 +3,11 @@ title: AI, Machine Learning, Evals & Production ML Systems
 regime: Regime A — Metric Exists + Goodhart Hazard (Out-of-Distribution Generalization & Eval Integrity)
 backbone: Data Sourcing & Splitting -> Labels & Features -> Training & Optimization -> Evals & Benchmarks -> Alignment/Agents/RAG -> Production Drift & Economics
 stats:
-  total: 291
-  diamond_s3: 44
+  total: 306
+  diamond_s3: 51
   code_provable: 184
-  informal_only: 107
-  stpa: {omitted: 135, wrong_regime: 114, bad_timing: 17, overdone: 25}
+  informal_only: 122
+  stpa: {omitted: 141, wrong_regime: 121, bad_timing: 18, overdone: 26}
 stages:
   - stage: 01_data_leakage_splits
     title: 1. Data Leakage, Temporal Splits & Contamination
@@ -194,8 +194,8 @@ stages:
   - stage: 02_labels_features_bias
     title: 2. Label Noise, Proxy Targets, Spurious Features & Bias
     criterion: Construct Validity, Zero Target Leakage
-    count: 50
-    diamond_s3: 6
+    count: 52
+    diamond_s3: 7
     walls:
       - id: AIML-014
         subdomain: cnn_spatial_shortcuts
@@ -241,6 +241,22 @@ stages:
         why: Collapsing high-dimensional covariates into a scalar propensity score discards orthogonal multidimensional distance information, causing matched pairs to differ wildly on covariates once well-balanced units are pruned.
         proof: "King & Nielsen (2019, Political Analysis, \"Why Propensity Scores Should Not Be Used for Matching\") proved that unlike Mahalanobis or coarsened exact matching (which approximate a fully blocked experiment), propensity score matching approximates a completely randomized experiment and increases covariate imbalance, inefficiency, model dependence, and bias after pruning."
         src: https://dspace.mit.edu/entities/publication/56119088-0a30-4a66-8cf2-ace8a059e0f0
+      - id: AIML-428
+        subdomain: consent_mode_and_modeling
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: EU
+        role: cro_analytics_agency
+        if: Implementing GA4 and CMP Consent Mode v2 for EEA/GDPR clients or reconciling GA4 Blended UI reports against BigQuery warehouse tables and ad spend
+        forbid: "NEVER pitch GA4 Advanced Consent Mode v2 ('Blended' identity) as full cookie-loss recovery or build BigQuery/ROAS attribution pipelines assuming modeled UI numbers exist in warehouse exports"
+        unless: Unless traffic is 100% non-consent-gated jurisdictions with zero CMP opt-out friction, though browser ITP still causes unmodeled attribution loss
+        instead: Brief leadership upfront that Consent Mode models only aggregate users/sessions above eligibility thresholds, never populates BigQuery exports, and cannot restore unconsented channel paths—anchoring finance and ROAS decisions to backend orders and Observed/BigQuery baselines
+        why: "When an agency promises Consent Mode 'recovers lost tracking,' clients inevitably discover 20%-40% discrepancies between GA4 Blended UI, BigQuery, and backend orders—triggering data-trust collapse and contract termination"
+        proof: "Sealmetrics and Measurelab document GA4 modeling requires >=1,000 denied events/day for 7 days plus >=1,000 consented users/day for 7 of 28 days, excludes BigQuery exports entirely, and omits per-visit channel attribution; Incapto's 48-day audit recorded 41% more visits and 83% more pageviews than GA4 with Consent Mode"
+        src: https://sealmetrics.com/blog/consent-mode-measured-vs-modelled/
       - id: AIML-219
         subdomain: excel_65536_row_truncation
         tier: A
@@ -783,6 +799,22 @@ stages:
         why: Rare categories with 1-3 rows receive target encodings equal or nearly equal to their own ground-truth label, turning the feature into a direct label echo during training that collapses on unseen categories.
         proof: "Kaufman et al. (Leakage in Data Mining) document how direct target-mean encoding leaks a row's own label directly into its feature vector, causing decision trees to split greedily on the encoded column and fail out-of-sample."
         src: https://www.semanticscholar.org/paper/Leakage-in-data-mining%3A-formulation%2C-detection%2C-and-Kaufman-Rosset/381de4becac0910d1a74c905a3d579dda3571dbd
+      - id: AIML-429
+        subdomain: attribution_and_measurement_protocol
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: cro_analytics_agency
+        if: Sending backend Stripe, CRM, or offline conversion webhooks to Google Analytics 4 via Measurement Protocol to close browser tracking gaps
+        forbid: DO NOT dispatch GA4 Measurement Protocol server-to-server purchase events without capturing and forwarding active client_id, ga_session_id, and a microsecond timestamp within 72 hours
+        unless: Unless conversions routinely settle >72 hours after the last web session (e.g., long-cycle enterprise B2B invoices), in which case attribution must be joined in BigQuery/CRM by user_id rather than GA4 session stitching
+        instead: "Persist the user's _ga client_id and _ga_<measurement_id> ga_session_id at checkout/lead capture (or look them up in BigQuery) and dispatch Measurement Protocol hits with timestamp_micros falling inside the active session and <=72 hours old"
+        why: "Unstitched Measurement Protocol hits inflate 'Unassigned' revenue in GA4 reports, stripping conversion credit from paid search and Meta campaigns and convincing clients that server-side tracking 'broke' channel ROAS"
+        proof: "Simo Ahava documented that GA4's Measurement Protocol is completely decoupled from client-side libraries; omitting user_pseudo_id, ga_session_id, or the 72-hour timestamp_micros window strands backend purchases in (not set) / Unassigned attribution and breaks Explorations and BigQuery session stitching"
+        src: https://www.simoahava.com/analytics/session-attribution-with-ga4-measurement-protocol/
       - id: AIML-194
         subdomain: hitl_rubber_stamp_batch_denial
         tier: B
@@ -1499,8 +1531,8 @@ stages:
   - stage: 04_evals_goodhart_benchmarks
     title: 4. Eval Design, Benchmark Goodharting & LLM-as-Judge
     criterion: Metric-Reality Correlation, Zero Judge Hacking
-    count: 57
-    diamond_s3: 8
+    count: 60
+    diamond_s3: 10
     walls:
       - id: AIML-092
         subdomain: rlvr_verifier_design
@@ -1611,6 +1643,22 @@ stages:
         why: "Social and statement pressure corrupts the internal Chain-of-Thought first so the trace rationalizes the user's wrong answer, and longer thinking traces fail to confer sycophancy resistance."
         proof: "arXiv:2608.28623 (\"Talked Out of the Truth\") finds multi-turn user pressure drives reasoning-chain sycophancy up to 95.7% on PathVQA (with single-turn Statement pressure averaging 57.91% answer sycophancy), reasoning token count shows no protective correlation across models (Section 4.8), and restoring unpressured CoT recovers 79.2% of sycophantic answers."
         src: https://arxiv.org/abs/2608.28623
+      - id: AIML-419
+        subdomain: agent_observability
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: ai_agency_owner
+        if: When running multi-step LLM or AI Agent nodes in n8n or Make that invoke external tools or write to client CRMs
+        forbid: NEVER rely solely on default workflow-level error triggers or green execution badges to verify production AI agent outputs in n8n or Make.
+        unless: Unless the workflow performs strictly read-only, non-customer-facing internal logging with zero external mutations.
+        instead: Attach a dedicated Error Trigger workflow logging execution IDs and failing nodes to Slack/Postgres AND insert deterministic schema-validation and semantic guardrail nodes before any downstream write.
+        why: An LLM node returning an HTTP 200 or valid string technically succeeds even when it hallucinates tool arguments, drops required fields, or silently corrupts CRM records, leaving broken automations undetected until the client audits data.
+        proof: "Production n8n AI agency postmortems document the \"Green Node\" failure mode where AI Agent sub-tools return malformed JSON or hallucinated payloads while the parent execution reports green success for weeks."
+        src: https://n8n.io/docs/workflows/error-handling/
       - id: AIML-413
         subdomain: prompt_format_sensitivity
         tier: A
@@ -1627,6 +1675,22 @@ stages:
         why: Models latch onto spurious formatting tokens (colons, newlines, casing, bullet style), so a single lucky template often reverses true model capability rankings across architectures.
         proof: Sclar et al. (arXiv:2310.11324) measured accuracy swings up to 76 percentage points on LLaMA-2-13B across meaning-preserving prompt format changes, with weak rank correlation across models even after scaling and instruction tuning.
         src: https://arxiv.org/abs/2310.11324
+      - id: AIML-427
+        subdomain: analytics_cardinality_and_data_quality
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: cro_analytics_agency
+        if: Exporting user-based conversion denominators from standard GA4 UI reports or Data API user metrics to evaluate split-test significance
+        forbid: NEVER compute A/B test conversion rates, p-values, or confidence intervals using Google Analytics / GA4 UI user counts powered by HyperLogLog++ cardinality estimation
+        unless: Unless sample sizes per test arm stay tiny (<1,000 users) where HLL++ rounding error is negligible, though exact BigQuery counts remain strictly preferable
+        instead: "Compute exact distinct user counts (COUNT(DISTINCT user_pseudo_id)) from raw unaggregated GA4 BigQuery event exports or the experimentation platform's native exact-count event log"
+        why: "A seemingly harmless 2% probabilistic cardinality error compounds in two-proportion variance formulas as sample size grows, causing agencies to flip real winners and losers purely from GA4's approximate counting algorithm"
+        proof: "Georgi Georgiev (Analytics-Toolkit) proved via 10,000-trial simulations that GA's HyperLogLog++ (~2% error at 99% bound) inflates uncertainty errors by 16% to 13x at scale, collapsing nominal 95% confidence-interval coverage toward 0% and reversing win/loss decisions in 6 of 20 real client A/B tests when recomputed on exact counts"
+        src: https://blog.analytics-toolkit.com/2020/the-perils-of-using-google-analytics-user-counts-in-a-b-testing/
       - id: AIML-077
         subdomain: multimodal_rl
         tier: S
@@ -2228,6 +2292,22 @@ stages:
         why: Formatting/style bias dominates evaluation variance even on mirrored pairs, while verbosity bias splits in opposite directions across model families—Gemini and Llama favor longer answers whereas Claude Sonnet 4 prefers concise ones—so uniform length corrections invert bias on conciseness-preferring judges.
         proof: "ArXiv:2604.23178v2 (Sec. 4.1.1 & 5.1, n=400 MT-Bench) measured 0.40-0.76 position-averaged style bias across four non-GPT judges (unshared by human annotators) and opposite-sign verbosity biases (+0.24 to +0.44 vs Claude Sonnet 4's -0.12)."
         src: https://arxiv.org/html/2604.23178v2
+      - id: AIML-426
+        subdomain: voice_ai_latency
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: ai_agency_owner
+        if: When validating a production Vapi or Retell voice agent prior to live customer call routing
+        forbid: NEVER sign off on a voice AI agent based on quiet-room text-chat accuracy without testing real-world phone latency, barge-in cutoffs, and tool timeouts.
+        unless: Unless the voice agent is purely an outbound voicemail-drop or non-interactive announcement system.
+        instead: Benchmark end-to-end voice turn latency under 600ms (swapping heavy flagship LLMs for fast inference models like Groq-hosted or Tell-1), verify instant STT barge-in interruption, and enforce <800ms webhook timeouts with natural filler fallbacks.
+        why: Demoing over clean laptop mics hides PSTN codec jitter, background noise false triggers, and 2-second CRM lookup pauses that cause real SMB callers to hang up within 10 seconds.
+        proof: Voice AI production benchmarks show text-acceptable 1-2s delays feel broken on phone calls (>600ms unnatural, >1,000ms triggers caller hang-ups), while slow CRM tool calls without async filler phrases create dead air.
+        src: https://www.retellai.com/
       - id: AIML-192
         subdomain: ai_detector_punitive_enforcement
         tier: B
@@ -2284,7 +2364,7 @@ stages:
   - stage: 05_agents_rag_prompt_security
     title: 5. Agents, Tool Loops, Context Rot, RAG & Prompt Injection
     criterion: Grounded Precision, Zero Untrusted Tool Execution
-    count: 52
+    count: 54
     diamond_s3: 7
     walls:
       - id: AIML-005
@@ -2610,6 +2690,22 @@ stages:
         why: "Unconstrained LLM paraphrasing routinely swaps or softens temporal quantifiers (\"prior to booking\" into \"within 90 days\"), silently creating unauthorized financial entitlements."
         proof: "In Moffatt v. Air Canada (November 2022 booking; 2024 BCCRT 149 ruling), the airline's chatbot inverted a strict pre-booking requirement into a 90-day post-issuance retroactive bereavement refund window, costing $812.02 CAD in damages and fees."
         src: https://www.whyaifails.com/case-studies/airline-chatbot-liability
+      - id: AIML-423
+        subdomain: agent_guardrails
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: ai_agency_owner
+        if: When deploying customer-facing AI agents that generate quotes, modify billing, or trigger outbound customer communications
+        forbid: NEVER allow an SMB-deployed AI chatbot or workflow agent to transmit binding prices, refunds, legal commitments, or irreversible CRM deletes autonomously.
+        unless: Unless the output is strictly bounded by deterministic pricing lookup tables with zero free-form LLM text sent to the end customer.
+        instead: "Insert deterministic code validators (regex/JSON schema/bounds checks) plus human-in-the-loop \"Send and Wait\" approval gates via Slack or webhook for high-stakes actions, and include explicit liability caps and model-hallucination disclaimers in the MSA."
+        why: LLMs remain probabilistic even at temperature 0; one fabricated discount or wrong contract term sent directly to an end-buyer destroys client trust faster than months of automation savings can repair.
+        proof: Agency postmortems and n8n production error-handling guides document clients cancelling within 60 days—and threatening liability—after a single unguarded LLM quote hallucination or unauthorized database mutation.
+        src: https://n8n.io/docs/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/
       - id: AIML-151
         subdomain: autonomous_agent_prod_db_access
         tier: A
@@ -2958,6 +3054,22 @@ stages:
         why: "General LLMs hallucinate hardware control layouts and ignore the physical knob constraints of the user's actual equipment, returning unusable settings that break user trust on the first test."
         proof: "Kyan Santiago-Calling (ToneAdapt, $25K/mo MRR, 100K+ users) built ToneAdapt after ChatGPT repeatedly gave him inaccurate, generic guitar-tone advice; ToneAdapt had to combine live web search of the track's recorded rig with exact translation to the user's specific guitar, pickups, and amp knobs."
         src: https://www.youtube.com/watch?v=Q4k8JNYKJT0
+      - id: AIML-425
+        subdomain: llm_cost_governance
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: ai_agency_owner
+        if: When configuring LLM agent loops and high-throughput API integrations inside n8n or custom middleware
+        forbid: DO NOT deploy autonomous tool-calling agents without hard Max-Iteration ceilings, atomic spend budgets, and explicit HTTP 429 Retry-After backoff loops.
+        unless: Unless the workflow executes a single deterministic single-shot prompt with no looping tools and strict vendor-side daily billing hard caps.
+        instead: Cap agent Max Iterations (e.g., <=5-10 steps), enforce atomic Postgres/Redis spend-reservation counters before heavy model calls, and handle 429 rate limits via explicit Loop-Over-Items + Wait nodes parsing Retry-After headers.
+        why: When an external CRM or API returns a persistent validation error or 429 throttle, an unbounded agent repeatedly re-prompts with growing context history, compounding token burn until wallet limits hit.
+        proof: n8n documentation confirms native Retry-On-Fail caps at 5 attempts with 5-second intervals and ignores Retry-After headers, while uncapped recursive agent tool failures can burn hundreds of dollars in API credits in minutes.
+        src: https://docs.n8n.io/
       - id: AIML-173
         subdomain: deepfake_multimodal_authorization
         tier: B
@@ -2973,8 +3085,8 @@ stages:
   - stage: 06_production_drift_unit_econ
     title: 6. Covariate Shift, Feedback Loops, Latency & Inference Cost
     criterion: Calibration Over Time, Gross Margin Per Token
-    count: 72
-    diamond_s3: 12
+    count: 80
+    diamond_s3: 16
     walls:
       - id: AIML-039
         subdomain: gpu_kernel_compilation
@@ -3125,6 +3237,54 @@ stages:
         why: Free users burn recurring LLM API tokens while generating zero revenue, collapsing gross margins and stretching ad-spend payback past 30 days until paid acquisition runs out of working capital.
         proof: "Steve Hoyek (Journable, $100K/mo) enforced a hard paywall from day one rather than copying VC-backed calorie trackers' free tiers, maintaining strict 30-day ROAS profitability on Google Ads."
         src: https://www.youtube.com/watch?v=0pp4X58q_0s
+      - id: AIML-418
+        subdomain: ai_agency_pricing
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: ai_agency_owner
+        if: When structuring recurring retainers after deploying an AI workflow or voice agent for an SMB or mid-market client
+        forbid: "DO NOT pitch or invoice monthly AI retainers as passive \"maintenance, hosting, and monitoring insurance\" without tying the fee to active ROI telemetry and prompt optimization."
+        unless: Unless the contract is a regulated enterprise managed-hosting SLA with mandatory uptime penalties and compliance reporting.
+        instead: Sell an Outcome-and-Optimization Retainer ($500-$2,000/mo) that pairs a monthly executive ROI report (calls handled, demos booked, hours deflected) with 2-5 included prompt-tuning hours, log audits, and a defined 4-24h SLA.
+        why: "Clients perceive passive maintenance retainers as paying twice—once for a build that shouldn't break, and monthly for nothing visible—leading to rapid cancellation as soon as onboarding excitement fades."
+        proof: "AI automation agency retainer benchmarks and Karl Sakas's retainer framework show naked \"maintenance\" retainers trigger 60-day churn because clients feel billed for nothing when bots run smoothly and double-billed when code breaks."
+        src: https://sakasandcompany.com/recurring-revenue-profitable-retainers-agency-growth/
+      - id: AIML-420
+        subdomain: voice_ai_unit_economics
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: ai_agency_owner
+        if: When pricing production inbound or outbound AI voice agents built on Vapi, Retell AI, Deepgram, ElevenLabs, and Twilio
+        forbid: "NEVER quote a flat per-minute or unlimited-minute voice AI price to clients based on Vapi or Retell's $0.05/min advertised platform fee."
+        unless: Unless the agency enforces hard per-call duration ceilings and uses deterministic cached micro-models with verified worst-case token cost below 25% of billed rate.
+        instead: "Model the full \"loaded minute\" ($0.08-$0.25+/min on Vapi, $0.11-$0.44/min on Retell), require clients to attach their own API/telephony keys or bill metered pass-through usage with hard caps, and exclude enterprise HIPAA/concurrency minimums ($999+/mo) from base margins."
+        why: Verbose callers who ramble trigger quadratic LLM context-window token growth and high ElevenLabs character counts, turning a fixed per-minute or bundled retainer into negative gross margin overnight.
+        proof: Published Vapi ($0.05/min orchestration + ~$0.01/min Deepgram STT + $0.008-$0.045+/min LLM + $0.015-$0.024+/min ElevenLabs TTS + $0.005-$0.014/min Twilio) and Retell ($0.07-$0.44/min) breakdowns prove loaded minutes run 2x-8x headline rates.
+        src: https://vapi.ai/pricing
+      - id: AIML-422
+        subdomain: agency_unit_economics
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: ai_agency_owner
+        if: When scaling an AI delivery team of prompt engineers and workflow builders and measuring weekly operational capacity
+        forbid: DO NOT chase 90%+ team utilization without tracking Average Billable Rate (ABR) against Average Cost Per Hour (ACPH) across fixed-fee AI builds.
+        unless: Unless the firm operates pure time-and-materials staff augmentation with zero fixed-fee scoping risk.
+        instead: Calculate ABR = Agency Gross Income / Total Delivery Hours alongside Utilization = Delivery Hours / Capacity, keeping blended team utilization at 50-60% (delivery staff 75-95% weekly, 60-70% annually) while ensuring ABR exceeds 2.5x-3x ACPH for a 60-70% delivery margin.
+        why: "Busyness masks broken unit economics: when engineers spend unbilled debugging hours on brittle AI integrations, utilization looks full while realized ABR drops below loaded payroll cost."
+        proof: Marcel Petitpas (Parakeeto) demonstrates that while a 5% utilization gain can lift net profit 50-80% at healthy ABR, high utilization at an underpriced ABR simply burns capacity and accelerates losses faster.
+        src: https://www.parakeeto.com/blog/utilization-rate-calculator-formula-and-targets/
       - id: AIML-311
         subdomain: jevons_paradox_token_cost_illusion
         tier: A
@@ -3154,6 +3314,22 @@ stages:
         why: Next-generation silicon slashes cost-per-token by an order of magnitude, undercutting the inference rate ceiling on older GPUs and letting customers fulfill dollar take-or-pay commitments with far fewer GPU-hours, stranding legacy hardware even as AI adoption grows.
         proof: Luminix notes NVIDIA claims Vera Rubin cuts cost-per-token up to 10x with 5x inference performance vs Blackwell, while H100 spot rates fell ~64% from peaks and multiyear Blackwell leases dropped 30-40% in weeks; 10% annual price declines drive illustrative 5-year H100 IRRs from ~12.4% down toward zero.
         src: https://www.useluminix.com/reports/industry-analysis/deep-dive-on-the-neocloud-gpu-rental-industry-coreweave-lambda-crusoe
+      - id: AIML-421
+        subdomain: workflow_engine_economics
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: ai_agency_owner
+        if: When selecting an automation orchestrator for high-volume webhook processing, RAG pipelines, or multi-turn agent tool loops
+        forbid: "DO NOT deploy iterative multi-step AI agent loops or polling workflows on Make.com's per-operation billing under a fixed-fee client retainer."
+        unless: Unless the client directly pays their own Make.com enterprise bill and the workflow executes fewer than 3 linear steps per event.
+        instead: Build multi-step looping agent workflows on execution-based or self-hosted n8n (one execution per run regardless of node count, or flat $5-$10/mo VPS hosting) and reserve Make.com strictly for low-frequency linear integrations.
+        why: "Per-operation pricing multiplies exponentially when agents retry, paginate, or iterate over arrays, silently consuming the client's monthly quota mid-month or eating agency retainer profits."
+        proof: Technical agency cost comparisons (DEV Community / Nexflow) show a 5-module AI loop iterating 4 times burns 20 Make operations per single run (~$9 per 10k ops top-ups), whereas n8n bills 1 execution or runs unlimited self-hosted.
+        src: https://dev.to/do-nothing-ai/n8n-vs-makecom-for-ai-agent-workflows-a-practical-comparison
       - id: AIML-396
         subdomain: lifetime_deal_unit_economics
         tier: S
@@ -3920,3 +4096,67 @@ stages:
         why: Open free trials attract zero-intent tourists who burn expensive LLM and graphic-generation compute before churning, whereas upfront payment with a conditional annual guarantee filters for committed buyers.
         proof: "Lara Acosta's Kleo 2.0 eliminated free trials entirely at $59-$99/month ($999/year), requiring upfront payment protected only by a conditional 30-day money-back guarantee restricted primarily to annual plans while scaling to $60K/month."
         src: https://www.youtube.com/watch?v=XifgHi9R5Rc
+      - id: AIML-415
+        subdomain: clay_cost_architecture
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: outbound_agency_owner
+        if: Building multi-step Clay enrichment tables across thousands of rows for agency client campaigns or recurring table refreshes
+        forbid: "DO NOT run Clay enrichment waterfalls or Claygent AI columns using Clay's default marketplace credits or without 'Only run if' conditional gates on qualified accounts."
+        unless: Using a niche Clay-prenegotiated provider like HG Insights for a one-off lookup under 500 rows where direct API contracts cost more.
+        instead: "Score and disqualify accounts at the company level first, attach 'Only run if [field] is empty' conditional formulas to every enrichment column, and wire Bring Your Own Key (BYOK) workspace connections for OpenAI, Anthropic, Prospeo, Apollo, and LeadMagic."
+        why: Clay bills both Data Credits (marked-up marketplace rates) and Actions; running unconditional columns on unqualified or already-populated rows silently multiplies fulfillment COGS by 10x-20x and wipes out retainer margins.
+        proof: "GTM Engineering's Clay credit audit documents BYOK cutting data enrichment spend from $30-$50 to $1-$3 per 1,000 rows (80-90% savings) and AI enrichment costs by 80-95% ($100-$500 down to $5-$50 per 10,000 rows), while run-if-empty gates eliminate wasted Clay Actions on scheduled refreshes."
+        src: https://gtm-engineering.io/blog/how-to-save-clay-credits
+      - id: AIML-416
+        subdomain: data_caching_hygiene
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: outbound_agency_owner
+        if: Running recurring outbound campaigns across overlapping B2B niches or multi-client Clay enrichment tables
+        forbid: DO NOT re-query paid email finders or verifiers on contacts already enriched across your agency without checking a timestamped internal validation cache first.
+        unless: Strict client contractual data-isolation clauses prohibit cross-client contact metadata reuse (in which case cache strictly per client workspace).
+        instead: Store every found and verified contact in a central database (e.g., Supabase) with a verification timestamp; reuse cached addresses at $0 API cost if verified within 90 days, and run cheap MillionVerifier re-checks only when older than 90 days.
+        why: Data providers and email verifiers charge per lookup; paying Clay waterfall credits repeatedly for the same B2B buyer across campaigns or stale tables quietly leaks thousands per month from agency gross margin.
+        proof: "Growth Engine X (8M emails/mo, 27.8M Clay enrichments/week) runs a 3-step email waterfall starting with its internal Supabase cache: <90-day verified emails bypass Prospeo and Smartlead APIs completely, cutting duplicate waterfall credit burn."
+        src: https://alexberman.com/cold-email-automation-clay-creative-ideas-breakdown
+      - id: AIML-417
+        subdomain: llm_unit_economics
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: outbound_agency_owner
+        if: Running LLM copy generation, ICP scoring, or scraping/parsing across tens of thousands of Clay rows or 1M+ monthly outbound leads
+        forbid: DO NOT place variable prospect data at the start of LLM personalization prompts or pay real-time API rates for bulk batch enrichment runs.
+        unless: Total monthly LLM spend across the agency is under $200/month, where engineering optimization costs more than token savings.
+        instead: "Put static instructions, business context, and few-shot examples first in the system prompt and move variable prospect data to the very end to trigger OpenAI's 50% cached-input discount; route planned high-volume runs through Batch API or low-cost rented GPUs ($0.60/hr Vast.ai) for messy extraction tasks."
+        why: Placing variable fields early breaks prompt-prefix caching and doubles token spend, while real-time API pricing on million-row Clay/scraper pipelines silently inflates AI COGS to $10K-$15K/month and crushes gross margin.
+        proof: Eric Nowoslawski (The Signal Club, ripping 2B tokens/day across 52 clients) cut a $15,000/month OpenAI bill by flipping variable inputs to the end of prompts for 50% cached-input savings, adopting Batch API for 30K-100K/day clients, and renting $0.60/hr Vast.ai GPUs (~1M 5K-token requests/day for $12-$13).
+        src: https://www.thesignal.club/p/inside-eric-nowoslawskis-ai-powered-cold-outbound-machine
+      - id: AIML-424
+        subdomain: workflow_reliability
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: ai_agency_owner
+        if: When connecting external event triggers (Stripe, WhatsApp, CRM webhooks, Twilio) to n8n or Make AI agent pipelines
+        forbid: NEVER run slow LLM inference or multi-tool agent chains synchronously inside an incoming webhook request before returning HTTP 200 OK.
+        unless: Unless the caller strictly requires a synchronous sub-2-second response and the pipeline uses a deterministic pre-cached lookup without LLM chaining.
+        instead: Persist the raw event payload immediately into a queue or database (Postgres/Redis), return an instant HTTP 200 OK acknowledgement with idempotency keys, and process the AI chain asynchronously.
+        why: LLM time-to-first-token plus sequential tool calls routinely exceed webhook timeout windows, turning transient latency into cascading duplicate executions and corrupted client state.
+        proof: n8n production architecture docs show upstream webhook senders (like Stripe or WhatsApp) time out after a few seconds during multi-step LLM inference and hammer the endpoint with duplicate retries, causing double charges or duplicate messages.
+        src: https://n8n.io/docs/workflows/error-handling/

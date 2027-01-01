@@ -3,9 +3,9 @@ pillar: 03-business-and-markets
 title: Law, Contracts & Corporate Governance
 focus: 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses
 stats:
-  total: 455
+  total: 457
   code_provable: 5
-  informal_only: 450
+  informal_only: 452
   diamond_s3: 159
 walls:
   - id: LAW-146
@@ -5949,6 +5949,23 @@ walls:
     why: "A 30(b)(6) witness testifies as the corporation itself; answering 'I don't know, that wasn't my department' binds the company to ignorance and triggers harsh Rule 37 sanctions"
     proof: "Arnall Golden Gregory's Rule 30(b)(6) litigation guidance documents that courts treat an unprepared corporate designee as a Rule 37 failure to appear, imposing evidence preclusion, fee-shifting, re-depositions at corporate expense, and even pleading-striking sanctions"
     src: https://www.agg.com/news-insights/publications/be-thoughtful-in-your-rule-30b6-deposition-preparation-to-avoid-the-threat-of-sanctions-10-06-2015/
+  - id: LAW-514
+    subdomain: client_contracts
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_ip_employment_contractors
+    stpa: bad_timing
+    geo: US
+    role: agency_owner
+    if: "An enterprise client's procurement or legal team sends their standard Professional Services Agreement for signature, or a project reaches final launch handoff."
+    forbid: "NEVER sign a client-drafted MSA/PSA that transfers Intellectual Property 'upon creation' or hand over master files, live code, and admin credentials while final invoices sit on Net-30."
+    unless: Regulated enterprise agreements where an explicit escrow or irrevocable bank letter of credit guarantees final milestone settlement upon delivery.
+    instead: "Redline the IP clause so ownership transfers strictly 'upon agency receipt of payment in full', retain rights to rejected concepts and portfolio samples, and gate final source files, DNS/repo keys, and live deployment behind zero-balance clearance."
+    why: Once a client receives master files, live website credentials, and legal IP title on creation, your collection leverage collapses to near zero—turning a late final payment into an expensive lawsuit over work they already own and use.
+    proof: Drew McLellan (Agency Management Institute) warns client PSAs default to IP transfer upon creation—leaving agencies unpaid with zero leverage; Bureau of Digital / WithJack emphasizes withholding ownership, licenses, and final files until 100% paid forces rapid final settlement.
+    src: https://agencymanagementinstitute.com/the-5-things-every-marketing-agency-should-look-for-in-the-clients-contract/
   - id: LAW-101
     subdomain: employee_ip_side_projects
     tier: B
@@ -6156,6 +6173,23 @@ walls:
     why: "Sending a CYA email to employees while IT's 30-day auto-purge silently wipes Slack or email servers destroys exculpatory and relevant ESI, inviting a jury instruction that the missing data would have proved liability"
     proof: "Judge Shira Scheindlin's landmark Zubulake v. UBS Warburg opinions (2003-2004) and FRCP 37(e) establish that passive holds without suspending auto-delete or auditing compliance trigger spoliation sanctions, fee-shifting, and adverse-inference jury instructions"
     src: https://www.everlaw.com/blog/corporations/pivotal-case-law-for-legal-holds/
+  - id: LAW-513
+    subdomain: sow_scope_boundaries
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_commercial_contracts_clauses
+    stpa: omitted
+    geo: US
+    role: agency_owner
+    if: Drafting or approving a client Statement of Work (SOW) or fixed-fee proposal under sales pressure to close fast.
+    forbid: "NEVER bury scope boundaries in vague prose like 'ongoing support', 'modern redesign', or 'unlimited feedback' without explicit 'Out of Scope / Assumptions' bullets and numeric revision caps."
+    unless: True Time-and-Materials (T&M) engagements where every hour worked is billed transparently at an hourly rate without a fixed deliverable cap.
+    instead: "Write an explicit 'Out of Scope / Assumptions' section with client-dependency dates (e.g., consolidated feedback within 48 hours) and numeric caps plus automatic overage fees (e.g., 'includes 4 revisions; revision 5+ bills at $250/round')."
+    why: Ambiguous deliverables leave junior account managers unable to distinguish included work from extras, so unbilled micro-requests silently bleed 5-figure annual revenue and depress Effective Hourly Rate.
+    proof: "AMI (Drew McLellan) citing Ignition's 2025 Agency Pricing & Cash Flow Report (270+ U.S. agency leaders): ~80% rarely or only sometimes charge for out-of-scope work; >50% lose $1,000-$5,000/month ($12K-$60K/yr) and 30% lose >$5,000/month ($60K+/yr)."
+    src: https://agencymanagementinstitute.com/heres-why-most-agencies-are-leaking-revenue-and-how-to-fix-it/
   - id: LAW-472
     subdomain: milestone_and_mfn_traps
     tier: A

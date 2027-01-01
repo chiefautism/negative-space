@@ -3,17 +3,17 @@ title: Hiring, Incentives, Org Design & Executive Management
 regime: Regime A/B Hybrid — Retention, Velocity & Culture Minimal Criterion (Zero Toxic Incentives)
 backbone: Role & Hiring -> Onboarding & Ramp -> Incentives & Comp -> Org Structure & Communication -> Performance & Firing -> Scaling & Founder Operations
 stats:
-  total: 219
-  diamond_s3: 47
-  code_provable: 5
-  informal_only: 214
-  stpa: {omitted: 73, wrong_regime: 77, bad_timing: 45, overdone: 24}
+  total: 264
+  diamond_s3: 59
+  code_provable: 6
+  informal_only: 258
+  stpa: {omitted: 92, wrong_regime: 91, bad_timing: 50, overdone: 31}
 stages:
   - stage: 01_hiring_interviews_selection
     title: 1. Hiring Signals, Interviews, References & Executive Hires
     criterion: 90-Day High-Performer Hit Rate, Zero Mis-Hire Blast Radius
-    count: 62
-    diamond_s3: 12
+    count: 76
+    diamond_s3: 13
     walls:
       - id: ORG-216
         subdomain: screening_and_assessments
@@ -181,6 +181,22 @@ stages:
         why: Managers under immediate headcount pain systematically rationalize red flags to fill a seat quickly, importing 6-month mis-hires that drag team velocity and force costly exits.
         proof: "Amazon's Bar Raiser system (First Round Review) requires candidates to exceed the 50th percentile of current role peers with both HM and external Bar Raiser aligned; Gusto blocks offers until every hard 'no' scorecard flag is resolved."
         src: https://review.firstround.com/how-gusto-built-scalable-hiring-practices-rooted-in-tradition/
+      - id: ORG-341
+        subdomain: reference_due_diligence
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: executive_search_partner
+        if: "Entering final-round executive interviews where board members or investors offer to \"call someone I know\" off the record about a passive sitting executive"
+        forbid: NEVER let board directors or PE operating partners run rogue, uncoordinated back-channel reference calls during the finalist stage.
+        unless: Finalist explicitly authorizes a named mutual board contact to be approached after verbal offer alignment is reached.
+        instead: Establish a written search-governance rule at kickoff prohibiting unauthorized back-channel calls, and route all investor/board network checks through the lead search partner only after candidate consent at finalist stage.
+        why: "A single indiscreet board call to a candidate's competitor or former colleague exposes the candidate's job search prematurely, causing them to pull out overnight and leaving your firm empty-handed after 60+ days of work."
+        proof: "Executive search governance postmortems and back-channel analyses (iCareerSolutions; Riversmeet) document that uncoordinated informal back-channels leak confidentiality to a sitting executive's current employer, triggering immediate finalist withdrawal and Milestone-3 fee disputes."
+        src: https://icareersolutions.com/back-channel-reference-checks-why-your-references-get-called-before-youre-told-youre-a-finalist-2026/
       - id: ORG-147
         subdomain: hiring_bar_calibration
         tier: B
@@ -337,6 +353,70 @@ stages:
         why: Once formal compensation numbers are tabled, collaborative discovery freezes into positional negotiation and unaddressed 6/10 doubts turn into silent weekend declines.
         proof: "Gem's Startup Hiring 101 closing guide reports that moving straight to offer on 'encouraging 6s and 7s' produced zero acceptances, whereas gating offers on >=9/10 readiness protects conversion toward the 81% Ashby / 82% Gem OAR benchmarks."
         src: https://www.gem.com/blog/startup-hiring-101-a-founders-guide-part-20-selling-and-closing-part-two
+      - id: ORG-311
+        subdomain: ip_chain_of_title
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: devshop_founder
+        if: Using freelance or subcontractor engineers in LATAM, Eastern Europe, or India under generic service agreements or promises to assign IP upon final payment
+        forbid: NEVER deploy independent contractors or sub-tier agency developers without signed present-assignment IP clauses transferring rights directly upstream.
+        unless: Only when developers are direct statutory W2/local payroll employees in a jurisdiction with automatic statutory employer IP vesting verified by counsel.
+        instead: "Execute written agreements containing explicit present-assignment wording (\"hereby assigns\" all copyright and invention rights upon creation) across every sub-tier contractor, ban unapproved sub-contracting, and audit chain-of-title before repo access."
+        why: Paying an invoice does not transfer software copyright from an independent contractor; one broken link in a subcontractor chain exposes your agency to uncapped indemnification claims when the client raises Series A or exits.
+        proof: OctogleHire and Pactolane IP audits highlight that independent contractors are not automatically covered by US work-made-for-hire doctrines; missing present-assignment clauses break chain-of-title and kill client M&A or enterprise security due diligence.
+        src: https://www.octoglehire.com/blog/protect-ip-outsourcing-development
+      - id: ORG-337
+        subdomain: mandate_intake
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: executive_search_partner
+        if: Onboarding a retained CEO, CFO, or COO mandate where the brief arrives secondhand via HR or a PE associate without direct board/CEO intake
+        forbid: NEVER kick off a retained C-suite search through HR or a deal-team memo without direct CEO/Board alignment on the operating reality and signed compensation bands.
+        unless: Confidential CEO replacement where the sitting CEO is unaware and the Board Search Committee Chair holds full hiring authority and budget sign-off.
+        instead: Require a mandatory pre-launch reconciliation session with the CEO, Board Chair, and operating leaders to lock 3-5 measurable 12-24 month outcomes and signed market-rate compensation bands before starting outreach.
+        why: Without direct decision-maker alignment on both the actual operational bottleneck and market-clearing total cash/equity bands, your researchers map the wrong profile for 30 days while stakeholders evaluate finalists against conflicting mental models.
+        proof: Eagle Search Partners documents PE-backed industrial CEO churn from thesis-vs-floor misalignment; AlixPartners data shows 65%-73% of PE firms replace portco CEOs (peaking at 12-18 months), and Russell Reynolds reports 69% replace CEOs—stretching hold periods from 4.4 years (Year-1 change) to 7.7 years (post-Year-2).
+        src: https://www.eaglesearchpartners.com/insights/executive-hiring-in-private-equity
+      - id: ORG-338
+        subdomain: shortlist_delivery
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: executive_search_partner
+        if: Approaching a 30-day calendar shortlist deadline when the passive-candidate market map has not yet yielded 3-5 calibrated, must-have finalists
+        forbid: "DO NOT pad a 30-day shortlist presentation with weak database \"filler\" candidates just to hit an arbitrary calendar billing milestone."
+        unless: "Delivering an explicitly labeled exploratory \"calibration slate\" of 2-3 benchmark profiles in Week 2 solely to force stakeholder trade-off decisions."
+        instead: Present an honest market-calibration briefing after 3-5 early candidate conversations showing exact market friction (comp, title, or scope) and recalibrate the scorecard rather than diluting slate quality.
+        why: Presenting filler candidates to trigger the second 1/3 invoice destroys board trust, wastes executive interview bandwidth, and turns a salvageable calibration problem into a stalled or canceled search.
+        proof: "Sonar Partners' KPI framework shows that when 3 of 5 shortlisted candidates (60%) wash out after Round 1, the failure is brief/targeting drift; Cowen Partners co-founder Shawn Cole cites ESIX research that nearly 40% of executive searches fail to place a candidate when briefs and velocity are mismanaged."
+        src: https://sonarpartners.co/blog/executive-search-metrics-3-kpis-that-predict-hires/
+      - id: ORG-339
+        subdomain: reference_due_diligence
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: executive_search_partner
+        if: Preparing to move a shortlisted executive finalist into final offer negotiation after strong boardroom interviews
+        forbid: NEVER advance a C-suite finalist to offer using only candidate-curated references without full-chain former-boss and controlled 360 referencing.
+        unless: "Candidate's current sitting employer cannot be contacted prior to conditional offer acceptance due to strict public-company confidentiality; defer current-boss verification to a pre-start contingency."
+        instead: Require candidate-arranged chronological reference calls with former direct supervisors, peers, and subordinates—plus search-firm-coordinated 360 checks—to verify exact accomplishments and cultural portability before offer.
+        why: Executive candidates systematically conceal derailers and exaggerate team wins as individual achievements; relying on hand-picked cheerleaders leaves a 30%-50% mis-hire rate that triggers costly unpaid replacement searches.
+        proof: "Topgrading founder Dr. Brad Smart found traditional executive assessments succeeded only 33% of the time (20% without) because they skipped calls with former bosses, whereas mandatory full-chain boss references lift high-performer hiring to 75%-90%+; Egon Zehnder's Claudio Fernández-Aráoz documents 30%-50% executive failure rates."
+        src: https://topgrading.com/our-story/
       - id: ORG-005
         subdomain: cofounder_matching_vetting
         tier: A
@@ -732,6 +812,70 @@ stages:
         why: Constrained interviewer pools push schedule lead times out by days and manual offer approvals stall finalists at the goal line, silently bleeding top candidates to faster teams.
         proof: "Ashby's Talent Trends analysis of 54M applications across 93K jobs (Jan 2021-Mar 2026) found time-to-hire is driven by compounding multi-stage delays rather than one bottleneck, and automated scheduling runs 26% faster than manual coordination."
         src: https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends
+      - id: ORG-299
+        subdomain: agency_utilization_capacity
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: agency_owner
+        if: Reviewing headcount requests from overwhelmed delivery teams while revenue per employee stagnates
+        forbid: DO NOT hire additional full-time staff when agency-wide AGI per FTE sits below $150,000
+        unless: Offshore-heavy execution hubs where fully loaded regional compensation per FTE is structurally under $45,000 and AGI/FTE yields >=2.5x loaded labor.
+        instead: Audit pricing, scope creep, and utilization bottlenecks until AGI per full-time equivalent reaches or exceeds $150,000 (and $175k+ in high-cost markets) before adding W-2/salaried headcount
+        why: Adding bodies to fix delivery chaos when each employee generates under $150k AGI simply scales structural over-servicing and locks in permanent payroll bloat that crushes net margin.
+        proof: Both Drew McLellan (AMI 5 Key Agency Metrics) and TobinLeff M&A advisors cite $150,000 minimum AGI per full-time employee as the core staffing-efficiency floor required to sustain 55% labor and 20% profit.
+        src: https://agencymanagementinstitute.com/5-key-agency-metrics/
+      - id: ORG-305
+        subdomain: toxic_talent_management
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: agency_owner
+        if: Hiring senior agency account, delivery, or creative leads during a sudden staffing crunch or post-win scramble
+        forbid: DO NOT extend full-time offers under urgent delivery pressure without speaking directly to at least two former direct managers (not peer references)
+        unless: "Candidate's only prior supervisor is legally unreachable due to company closure, verified through documented HR/founder cross-checks."
+        instead: "Screen ruthlessly for \"agency vampires\" (willfulness + contagious toxicity) by auditing unexplained resume date gaps, insisting on direct supervisor references, and rejecting entitled attitudes regardless of portfolio polish"
+        why: A single willful, contagious vampire hired out of desperation poisons multi-person pods within 60 days and costs 3-5x their salary in lost productivity and preventable staff turnover.
+        proof: "Karl Sakas (Sakas & Company, \"Toxic employees are like agency vampires\") flags missing former-boss references, mismatched resume dates, and entitlement as top predictors of toxic hires who drain team morale once \"invited inside.\""
+        src: https://sakasandcompany.com/avoid-toxic-employees/
+      - id: ORG-330
+        subdomain: org_design
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: agency_owner
+        if: A $1M-$5M agency owner hires an expensive second-in-command executive to relieve day-to-day operational fires without first defining ownership boundaries and scorecards.
+        forbid: NEVER hire a COO or Head of Delivery into undocumented workflows and ambiguous decision rights expecting them to figure out how to remove the founder bottleneck.
+        unless: You are explicitly hiring a seasoned turnaround integrator with a written 90-day mandate and full authority to rewrite org roles, pricing, and delivery SOPs.
+        instead: Document explicit decision-making authority, weekly KPI scorecards, and escalation thresholds before onboarding a senior leader, so escalations resolve at the department level instead of bouncing back to the founder.
+        why: Executive hires cannot fix structural ambiguity if the founder still retains informal veto power over every client escalation; the agency pays a six-figure salary while remaining completely founder-dependent.
+        proof: "Craig S. Cody and Karl Sakas's leadership-integration warnings document that hiring a Head of Delivery or COO into an undefined org design adds six-figure non-billable overhead while triggering 'leader-integration friction'—escalations, rework, and founder interruptions actually increase rather than decrease."
+        src: https://www.craigcodyandcompany.com/blog/you-hired-a-leader-and-everything-got-harder.-heres-what-its-costing-you
+      - id: ORG-342
+        subdomain: guarantee_and_replacement
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: executive_search_partner
+        if: Negotiating replacement-guarantee clauses in C-suite or private-equity portfolio search contracts where ownership or strategy can shift rapidly
+        forbid: NEVER offer an unconditional 12- to 24-month free replacement guarantee without carve-outs for restructuring, M&A, or termination without cause.
+        unless: Charging a premium multi-year fee tier (e.g., 35%+ or higher fixed retainer) specifically priced to underwrite extended executive retention risk.
+        instead: Limit 12-month guarantees to top C-suite/GC seats (6 months for VP/functional roles), exclude M&A, restructuring, and without-cause terminations, cap at one replacement search, and require full fee payment and 10-business-day notice before restart.
+        why: An unconditioned 12-24 month guarantee forces your firm to run a second $100k+ unpaid executive search whenever a PE sponsor changes thesis, sells a division, or fires a placed leader without cause.
+        proof: "Sartori & Partners (Lorenzo Sartori) caps 12-month guarantees to GC/CLO/CCO seats and 6 months to others; Marshall University's signed AGB Search contract voids replacement on without-cause termination, mandates 10-business-day notice plus full fee payment first, and caps at one follow-up search."
+        src: https://sartoriglobal.com/insights/guides/in-house-search-fees-guarantee-and-off-limits/
       - id: ORG-052
         subdomain: hiring
         tier: B
@@ -820,6 +964,22 @@ stages:
         why: Treating 0.5%-yield inbound queues and 85%-offer-conversion referrals in the same FIFO queue starves warm talent of timely touchpoints and causes high-intent candidates to accept rival offers.
         proof: "Ashby's benchmarks show referred candidates convert at ~52% at recruiter screen vs. ~35% overall, ~36% at onsite vs. ~24% overall, and ~85% at offer vs. ~81% overall, while Gem reports only ~8% of inbound applicants pass initial screen (0.5% overall yield)."
         src: https://www.gem.com/compare-your-recruiting-benchmarks
+      - id: ORG-324
+        subdomain: offshore_delivery
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: recruiting_agency_owner
+        if: Adding offshore delivery consultants or resourcers (e.g., South Africa or Philippines) to boost 180-degree desk leverage
+        forbid: NEVER engage offshore delivery recruiters through opaque margin-arbitrage vendors without verifying Employer-of-Record compliance and direct team integration.
+        unless: Unless operating a strictly domestic onshore delivery pod due to ITAR, security-clearance, or client residency mandates.
+        instead: Verify transparent EOR legal liability and direct worker pay rates, avoid hidden 2x vendor markups, and embed offshore resourcers as full teammates inside daily standups and ATS workflows rather than transactional task-takers.
+        why: Opaque offshore intermediaries create hidden statutory co-employment liability and high churn from disengaged underpaid resourcers, breaking candidate quality on the front-end BD desk.
+        proof: "Kyle Grainger (Untapped, 190 placements across 150+ recruitment firms) on Recruitment Mentors Podcast exposes EOR liability traps that leave agencies legally liable for someone else's employee and vendor scams charging agencies 2x the delivery consultant's pay."
+        src: https://www.youtube.com/watch?v=FIBQP_7yeGY
       - id: ORG-287
         subdomain: debrief_governance
         tier: S
@@ -852,11 +1012,75 @@ stages:
         why: "Buyer's remorse, lingering rival interviews, and incumbent retention pressure peak during unengaged multi-week notice periods, converting signed acceptances into pre-Day-1 reneges."
         proof: "Ashby's Offer Acceptance Rate report (230K applications, ~2.5-3 day offer stage turnaround, 81% OAR) and Rework's Closing Playbook identify post-acceptance 'dead zone' drift and slow offer execution as top avoidable drivers of reneges and counteroffer reversals."
         src: https://www.ashbyhq.com/talent-trends-report/reports/2023-trends-report-offer-acceptance-rates
+      - id: ORG-343
+        subdomain: counteroffer_and_closing
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: executive_search_partner
+        if: Advancing a currently employed C-suite executive through second-round and finalist interviews toward an offer
+        forbid: "NEVER wait until final offer stage to surface and neutralize a candidate's counteroffer risk from their current employer."
+        unless: Candidate is currently unemployed, in transition post-exit, or bound by an expiring non-compete with zero retention upside at their prior firm.
+        instead: "Document non-monetary push-factors on Call 1, pressure-test family and title buy-in before finalist stage, and pre-rehearse the candidate's resignation conversation and counteroffer response prior to extending a formal offer."
+        why: "If you only discover a candidate's price sensitivity or loyalty guilt after the offer drops, their current CEO's counteroffer blows up your 90-day search at the 1-yard line—or turns into an early churn liability."
+        proof: JRG Partners cites Harvard Business Review and Heidrick & Struggles research showing over 50% of executives who accept counteroffers leave their employer within 12 months because underlying trust and growth issues remain unresolved.
+        src: https://www.jrgpartners.com/executive-search-candidate-counteroffer/
+      - id: ORG-344
+        subdomain: shortlist_delivery
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: executive_search_partner
+        if: Running a retained executive search where the client falls in love with the very first internal referral or single early candidate and asks to stop the market map
+        forbid: "DO NOT allow a CEO or board to hire a \"single-candidate coronation\" without benchmarking against a calibrated 3-5 candidate slate."
+        unless: Board executes a pre-planned internal CEO succession assessment explicitly scoped to benchmark one designated heir against external market data only.
+        instead: Insist on presenting at least 3-5 vetted passive benchmark candidates alongside structured C-suite peer interviews before closing the search so comparative strengths and risks are visible.
+        why: "Single-candidate coronations skip comparative calibration and C-suite peer scrutiny, leaving blind spots that drive a ~33% 3-year departure rate and reflect poorly on your firm's advisory rigor."
+        proof: "Claudio Fernández-Aráoz (Egon Zehnder), Boris Groysberg, and Nitin Nohria (Harvard Business Review, \"The Definitive Guide to Recruiting in Good Times and Bad\") report ~23% of executive hires were the only candidate considered, only 50% were interviewed by C-suite peers, and ~33% leave within 3 years."
+        src: https://www.hbs.edu/faculty/Pages/item.aspx?num=36014
+      - id: ORG-323
+        subdomain: internal_hiring
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiting_agency_owner
+        if: Recruiting new consultants to build out a niche vertical desk such as tech, healthcare, or engineering
+        forbid: NEVER hire agency recruiters primarily for prior industry domain resumes or academic prestige over proven competitiveness, resilience, and listening skills.
+        unless: Unless hiring a senior C-suite advisory partner whose sole mandate is retained executive origination through pre-existing board-level networks supported by a dedicated delivery team.
+        instead: Screen relentlessly for intrinsic recruitment traits—competitiveness, empathy, resilience, listening skills, and work ethic—and train the vertical domain knowledge after hiring.
+        why: Subject-matter experts struggle with cold rejection, rapid pipeline qualification, and commercial closing, leading to slow ramp times and sunk base salaries before inevitable turnover.
+        proof: Greg Savage (10 Massive Blunders I Have Made in Recruitment) cites hiring domain experts with impressive non-recruitment careers as a repeated costly blunder, while noting retaining nice underperformers creates massive opportunity cost.
+        src: https://thesra.co/2010/12/14/10-massive-blunders-i-have-made-in-recruitment/
+      - id: ORG-345
+        subdomain: shortlist_delivery
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: executive_search_partner
+        if: Sourcing candidates for a confidential or high-impact C-suite retained mandate under tight timeline pressure
+        forbid: NEVER fill a retained executive search slate with inbound job-board applicants instead of targeted passive-talent headhunting.
+        unless: Mandate is a public-sector or non-profit search legally required by open-competition rules to advertise and evaluate all public applicants.
+        instead: Invest the first 2-3 weeks in organizational analysis and original market mapping to directly headhunt employed, non-job-seeking passive leaders who fit the exact future-state scorecard.
+        why: Recycled active applicants are what contingency agencies sell; charging a 30%-33% retainer for inbound job seekers destroys client differentiation and produces weak finalist slates that fail to close.
+        proof: Hager Executive Search benchmarks show passive candidates—actively employed and not job hunting—are 4 to 5 times more likely to be hired in executive searches than inbound applicants, with disciplined retained searches completing in ~90 days.
+        src: https://hagerexecutivesearch.com/executive-search-firm-faq/
   - stage: 02_incentives_comp_metrics
     title: 2. Incentives, Comp Plans, Goodharting & Cobra Effects
     criterion: Aligned Metric-Outcome Incentives
-    count: 30
-    diamond_s3: 12
+    count: 37
+    diamond_s3: 15
     walls:
       - id: ORG-201
         subdomain: stack_ranking_pips
@@ -987,6 +1211,39 @@ stages:
         why: "Arbitrary post-hoc caps under 'non-binding' Incentive Plan Letters provoke multi-million-dollar fraud, breach, and discrimination/retaliation verdicts while driving top enterprise sellers to exit."
         proof: "In Kingston v. IBM, a Seattle federal jury awarded $11.1M ($5.1M economic, $6M non-economic, plus ~$3M fees) upheld on appeal after a manager was fired for reporting discriminatory capping of a subordinate's commissions; Swafford v. IBM settled confidentially over alleged IPL bait-and-switch caps on ~$1M in earned commissions."
         src: https://www.prnewswire.com/news-releases/appeals-court-affirms-that-ibm-fired-manager-for-reporting-racial-discrimination-and-upholds-multi-million-dollar-award-301599702.html
+      - id: ORG-314
+        subdomain: utilization_burnout
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: devshop_founder
+        if: Setting weekly utilization mandates at 90-100% across delivery engineers and scheduling zero buffer for code review, scoping, PTO, or tech debt
+        forbid: DO NOT push full-time developer utilization targets above 85% to 90% on an ongoing basis to squeeze short-term billings.
+        unless: Only during short, strictly time-boxed 1-to-2-week launch sprints followed by planned recovery/cooldown capacity.
+        instead: Target 70-85% weekly billable utilization for individual engineers and 55-60% annual agency-wide gross capacity utilization (including PTO, holidays, internal QA, and pre-sales scoping).
+        why: "Counter-intuitively, chasing 95% utilization lowers real profitability: exhausted engineers ship buggy PRs that trigger unpaid rework and quit mid-engagement, creating unbillable replacement gaps far costlier than a 15% capacity buffer."
+        proof: "Karl Sakas's Billable Ratio Chain and Parakeeto's Gross Capacity model show pushing engineers past 85-90% utilization triggers severe burnout, silent code degradation, and developer churn, while 55-60% annual gross capacity yields 20%+ net margins when priced right."
+        src: https://sakasandcompany.com/billable-ratio-chain/
+      - id: ORG-317
+        subdomain: unit_economics
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: omitted
+        geo: global
+        role: recruiting_agency_owner
+        if: Evaluating mid-tier consultant performance or designing commission structures for permanent or contract recruiters
+        forbid: NEVER evaluate recruiter profitability or set commission thresholds against base salary alone while ignoring statutory on-costs and Cost of Seat overhead.
+        unless: Unless operating a zero-overhead solo desk with no non-billing managers, office leases, tech stack, or back-office admin staff.
+        instead: Calculate true Cost of Seat (total annual agency overhead excluding fee-earner salaries, divided by active fee-earners), add base salary plus ~15% statutory on-costs, and gate commissions above that true breakeven so total GP hits >=3.0x salary cost.
+        why: Owners confuse gross billings exceeding base pay with profit, masking $50k-$100k per seat in management, rent, and tech burn until headcount growth produces profitless revenue or insolvency.
+        proof: Greg Savage (The Savage Truth) cites Plimsoll data showing 234 of the Top 1,000 UK agencies losing money and RIB data showing AU GP-to-salary dropping from 3.0x to 2.2x; with an $80k base + 15% on-costs ($92k) + £50k-$100k Cost of Seat ($142k-$192k breakeven), a recruiter billing $120k (1.5x base) actually loses $22,000-$72,000/yr.
+        src: https://thesra.co/2014/09/23/most-recruiters-are-losing-money/
       - id: ORG-255
         subdomain: ura_pip_quotas
         tier: A
@@ -1016,6 +1273,22 @@ stages:
         why: Keeping 100% of gross revenue while absorbing fixed weekly rent, backbar inventory, merchant fees, and zero walk-in traffic crushes net take-home pay during every slow month
         proof: "Thriving Stylist & salon P&L benchmarks: commission salons routinely net only 0-8% owner margin due to $1,000s in color-room stock, front-desk payroll, and marketing; stylists jumping to fixed booth rent prematurely before ~$5,500-$6,500+/mo steady solo revenue end up \"booked and broke\" and return to commission"
         src: https://thrivingstylist.com/blog/commission-vs-booth-rental-where-is-the-money-really-at/
+      - id: ORG-315
+        subdomain: subcontractor_margins
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: devshop_founder
+        if: "Accepting thin 20-30% markups on overflow contractors or white-labeling another dev shop's engineers just to say yes to client headcount requests"
+        forbid: DO NOT pay freelance subcontractors more than 50% of the client billing rate or subcontract margin-bearing staff-aug to partner agencies.
+        unless: Only when a rare strategic enterprise MSA requires temporary niche coverage and the client explicitly funds a separate management fee.
+        instead: Enforce a minimum 100% markup on individual contractors (pay <50% of the client rate, e.g., pay $80-$125/hr when billing $160-$250/hr), and convert partner-agency overflow into a clean referral commission rather than low-margin pass-through.
+        why: "A 30% gross spread on a pass-through engineer looks like \"free profit\" on paper, but once founder oversight, invoicing friction, currency fees, and one bad sprint hit, the placement loses money on a fully loaded basis."
+        proof: "Karl Sakas's freelancer markup rule shows paying >50% of the client rate leaves insufficient gross profit to cover account management, PM coordination, admin, and rework risk—and subcontracting to another agency leaves virtually zero margin."
+        src: https://sakasandcompany.com/profit-margin-on-freelancers/
       - id: ORG-156
         subdomain: engineering_incentives_management
         tier: B
@@ -1227,6 +1500,38 @@ stages:
         why: Full upfront payouts reward closing regardless of customer survival, while punitive clawbacks fail as deterrents because reps hyperbolically discount future clawback risk at quarter-end, state wage laws restrict reclaiming earned commissions, and reversals trigger morale collapse—unlike milestone-staged payouts
         proof: "RatioTech (2025) reports 53% of SaaS companies rely on clawbacks despite California and New York earned-wage restrictions, recommending 30% close / 50% month-3 / 20% month-6 staged payouts; DemandFarm (2024) cites HubSpot's 4-month clawback window alongside HBR findings of up to 15% churn reduction when pay aligns with retention"
         src: https://www.ratiotech.com/blog/clawback-commissions-guide-for-b2b-saas-sales-leaders
+      - id: ORG-321
+        subdomain: compensation_design
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiting_agency_owner
+        if: Structuring compensation plans for billing managers or transitioning a firm toward collaborative 180-degree BD/delivery pods
+        forbid: NEVER reward a team manager 90% on personal billings while expecting them to coach a 4-5 person pod, or pay individual-only bonuses in a split-desk agency.
+        unless: Unless operating pure lone-wolf 360 silos where cross-desk candidate sharing and team coaching are not part of the operating model.
+        instead: Pay team leaders on team profit and collective GP targets (not just personal desk billings), and structure clear split-desk commission pools that reward candidate-sharing across BD and delivery.
+        why: "Misaligned comp overrides every culture memo: billing managers neglect struggling juniors to protect personal commission, and recruiters hoard candidates instead of sharing them across open reqs."
+        proof: Greg Savage (Best and Worst Recruiter Commission Schemes) calls rewarding billing managers 90% on personal billings while demanding they coach 4-5 recruiters a total conflict that never works; Elliott White (Hubscale) pays leaders on profit to drive 50% fee-split revenue.
+        src: https://thesra.co/2021/10/06/best-and-worst-recruiter-commission-schemes/
+      - id: ORG-322
+        subdomain: compensation_design
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: recruiting_agency_owner
+        if: Hiring experienced recruiters in a tight talent market or revising commission tiers to improve retention
+        forbid: NEVER set low commission thresholds that pay bonuses from dollar one or bid up base salaries during recruiter talent shortages.
+        unless: Unless paying an explicit, time-boxed 90-day draw against commission that claws back against realized placements for proven enterprise search rainmakers.
+        instead: "Hold \"Goldilocks\" base salaries, require billings to clear base plus Cost of Seat before meaningful commission kicks in, and tie high earnings strictly to post-delivery performance rather than guaranteed buy-in premiums."
+        why: Escalating fixed bases and zero-threshold payouts turn the agency into an unleveraged cost center where mediocre producers make comfortable livings while the firm earns negative EBITDA.
+        proof: "Greg Savage (Best and Worst Commission Schemes; 10 Massive Blunders) warns low thresholds breed a \"see monkey, feed monkey\" culture where staff demand splits to pass a stapler, while inflated bases trap owners in high fixed costs and mediocre productivity."
+        src: https://thesra.co/2021/10/06/best-and-worst-recruiter-commission-schemes/
       - id: ORG-253
         subdomain: quota_goodhart_fraud
         tier: S
@@ -1255,12 +1560,63 @@ stages:
         why: "If a co-founder departs in month 6 holding 30%–50% fully vested common stock, the remaining team works for years to enrich a \"dead equity\" holder who can still exercise common voting/information rights and kill future VC interest—causing fatal cap-table paralysis and co-founder lawsuits."
         proof: "Mark Suster (Both Sides of the Table, \"Why Lawsuits Are On the Rise at Startups\") mandates a 4-year/1-year-cliff schedule for every founder with zero \"special deals,\" echoed by YC Lecture 18 (Kirsty Nathoo & Carolynn Levy) as mandatory pre-VC hygiene."
         src: https://startupclass.samaltman.com/courses/lec18/
+      - id: ORG-307
+        subdomain: agency_pnl_unit_economics
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: agency_owner
+        if: Delivery teams feel slammed at 100% capacity while overall agency net profit hovers under 10%
+        forbid: DO NOT operate on blended agency-wide profit numbers without tracking project over/under hours and client-by-client AGI every month
+        unless: Pure subscription/productized design shops with standardized fixed daily queues and tracked throughput SLAs replacing hourly scoping.
+        instead: Audit timesheet over/under variances against scoped hours on every completed project and rank clients monthly by Effective Hourly Rate and minimum standard AGI to expose hidden margin killers
+        why: Blended P&L averages hide 2-3 bleeding accounts that consume 40% of senior hours at sub-$50 effective hourly rates, leaving owners mystified why busy teams produce no profit.
+        proof: "Drew McLellan (AMI, \"5 Key Metrics Every Agency Should Be Tracking\") shows profitable flagship clients routinely cross-subsidize silent money-losing retainers unless owners track project over/under hours and client-level AGI monthly."
+        src: https://agencymanagementinstitute.com/5-key-agency-metrics/
+      - id: ORG-308
+        subdomain: agency_utilization_capacity
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: agency_owner
+        if: Calculating team bandwidth, hiring triggers, or billable utilization KPIs across delivery and non-billable staff
+        forbid: DO NOT exclude PTO/holidays from employee capacity or confuse 75-85% individual delivery utilization with the 50-60% agency-wide utilization benchmark
+        unless: Hourly contractor benches paid strictly per billable hour with zero paid time off or fixed salary overhead.
+        instead: Measure Net Annual Utilization against total annual paid hours (including PTO/holidays, targeting 65-85% for individual delivery staff and 50-60% across the entire agency including sales/admin) so vacations never fake capacity gains
+        why: Misapplying an 80% target to total company payroll (including PMs, ops, and sales) or stripping PTO from denominators tricks owners into overbooking delivery teams into chronic crunch and turnover.
+        proof: "Parakeeto's Utilization Rate & Capacity framework establishes 50-60% net annual agency-wide utilization (65-85% individual delivery net annual) and warns that subtracting PTO from capacity falsely inflates utilization while masking burnout."
+        src: https://www.parakeeto.com/blog/resource-utilization-capacity-planning-for-marketing-agency-2/
   - stage: 03_org_design_conway_scale
     title: "3. Org Design, Span of Control, Conway's Law & Reorgs"
     criterion: Decision Latency, Zero Bureaucratic Gridlock
-    count: 37
-    diamond_s3: 6
+    count: 52
+    diamond_s3: 12
     walls:
+      - id: ORG-300
+        subdomain: agency_promotion_leadership
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: agency_owner
+        confirmations: 2
+        if: Rewarding senior creative or technical performers who hit the top of their execution pay band
+        forbid: NEVER promote top individual-contributor designers or developers into Account Director or Project Manager roles without leadership training and Desire-Competence-Capacity validation
+        unless: Explicit 90-day paid trial apprenticeship where the IC opts in, drops billable load by >=30%, and receives active mentorship.
+        instead: "Offer a dual career track (Principal IC / Creative Director vs. Management), screen candidates on Karl Sakas's Desire + Competence + Capacity triad, and deliver structured PM/AM training plus protected non-billable capacity before transition"
+        why: Promoting an elite craftsperson without management desire or bandwidth destroys your best producer while installing an overwhelmed, conflict-averse manager who leaks scope and churns junior staff.
+        proof: "Karl Sakas (Sakas & Company, Desire-Competence-Capacity & Agency PM Training) shows that forcing reluctant or untrained top doers into \"deputized PM\" or AM roles without reducing 40h billable load causes role failure, client friction, and burnout."
+        src: https://sakasandcompany.com/desire-competence-capacity/
+        extra_src:
+          - https://thesra.co/2010/12/14/10-massive-blunders-i-have-made-in-recruitment/
       - id: ORG-193
         subdomain: displaced_worker_retention_mandates
         tier: S
@@ -1332,6 +1688,70 @@ stages:
         why: A 26-period biweekly payroll calendar produces two extra paydays per year relative to a naive 24-period monthly model; combined with spiked W-2 benefits overhead, those unmodeled pay dates trigger immediate insolvency if a bridge stalls
         proof: Zirtual (Maren Kate Donovan, ~$5-$5.5M raised) transitioned contractors to ~400 W-2 staff hitting ~$400K/mo burn, missed two extra calendar-year payroll cycles, and laid off ~400 staff overnight in Aug 2015 when a $3M bridge failed
         src: https://www.businessinsider.com/zirtual-ceo-maren-kate-donovan-explains-what-happened-2015-8
+      - id: ORG-318
+        subdomain: desk_architecture
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiting_agency_owner
+        if: Scaling an agency past initial founder-led traction where top billers are juggling both heavy business development and full candidate delivery
+        forbid: NEVER force scaling desks to stay in unfocused 360-degree generalist roles once client accounts outgrow single-recruiter bandwidth.
+        unless: Unless running a small sub-5-person executive boutique where low deal volume per client requires end-to-end partner ownership of niche relationships.
+        instead: "Intentionally architect 180-degree BD/delivery pods or hybrid split desks aligned to each consultant's strengths, backed by transparent fee-split rules and a dedicated commercial strategy or account-expansion function."
+        why: Leaving top billers stuck in unfocused 360 desks caps throughput because client acquisition and deep passive-candidate headhunting collide on the same calendar, causing delivery quality and account penetration to stall.
+        proof: On Recruitment Mentors Podcast, Jack Eldridge rebuilt LHi Austin from 5 recruiters to a $6M hub by pivoting from 360 to 180 models playing to individual strengths, and Elliott White scaled Hubscale from 8 to 34 staff (£7M) with nearly 50% of revenue coming from internal fee-splits.
+        src: https://www.youtube.com/watch?v=p69rin3pxjk
+      - id: ORG-319
+        subdomain: geo_expansion
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: recruiting_agency_owner
+        if: Expanding a UK, EU, or domestic recruitment agency into the US or a distant geographic market
+        forbid: NEVER launch a US or new-country office by sending an unproven junior recruiter or managing it remotely on split time zones without a loyal senior leader on the ground.
+        unless: Unless first proving US unit economics remotely via retained/high-ticket search from HQ with senior billers before signing US leases or relocating junior staff.
+        instead: Hire or relocate a proven, loyal senior leader first (before the team), budget for 12-month visa/entity lead times and multi-quarter zero-billing runway, and anchor the new hub locally with non-negotiable standards.
+        why: Junior recruiters lack the local market authority, pricing resilience, and client-qualification discipline to survive US competition, burning expansion capital and forcing costly office resets.
+        proof: "Greg Savage (10 Massive Blunders) warns leadership risk compounds with every kilometer from HQ; Recruitment Mentors episodes document Ben Cranston's 12-month US visa wait before scaling Verto Austin to £20k+/mo paychecks, and Elliott White's Hubscale rule to always hire the leader before the team."
+        src: https://thesra.co/2010/12/14/10-massive-blunders-i-have-made-in-recruitment/
+      - id: ORG-320
+        subdomain: leadership_transition
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiting_agency_owner
+        if: Crossing the 10-15 headcount threshold as a founder or managing sub-teams of 2-8 recruiters
+        forbid: NEVER remain a hands-on personal biller while scaling past 10-15 staff or allow managers of small 2-8 person teams to become non-billing admins.
+        unless: Unless deliberately capping the agency as a boutique cash-cow lifestyle practice under 8 seats where the founder prefers solo high-margin billing.
+        instead: Step off personal billing as founder at the 10-15 staff Valley of Death to focus on leadership and GP-per-head, while keeping team managers of 2-8 desks as player/managers who rain-make and coach.
+        why: "Two opposite leadership traps kill agency EBITDA: founders hoarding personal billings starve a 15-person firm of direction, while premature non-billing middle managers bloat overhead on tiny pods."
+        proof: Greg Savage (Confessions of a Recruiter Masterclass & 10 Massive Blunders) identifies 10-15 staff as the agency Valley of Death when founders cling to production, while warning separately that turning 2-8 person team leads into non-billing backroom number-crunchers destroys leverage.
+        src: https://www.youtube.com/watch?v=7v5n_V7l5Hg
+      - id: ORG-325
+        subdomain: account_structure
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: agency_account_manager
+        if: "A digital agency or dev shop avoids hiring Account Managers to 'stay lean' and lets developers, designers, or media buyers run all client relationships directly."
+        forbid: DO NOT eliminate the account management role or force technical SMEs and creatives to manage client politics, expectations, and change orders alone.
+        unless: Ultra-lean productized async shops (<3 staff) delivering fixed-menu work solely through ticket portals with zero live client strategy calls.
+        instead: Allocate 20-25% of client budgets to dedicated AM/PM coverage who pull client data, sell uncomfortable strategic truths, execute change orders, and read social churn signals—while keeping AMs copied on SME client calls.
+        why: Technical specialists optimize for craft over politics and margins; without dedicated AMs, agencies either bury AM costs inside inflated hourly rates or miss interpersonal warning signs until clients walk.
+        proof: "David C. Baker & Blair Enns (2Bobs, 'Understanding Account People' & 'How Account Managers Deliver Strategy') identify 'we don't have account people' as a serious operational mistake; Karl Sakas budgets 20-25% of client spend for AM+PM."
+        src: https://2bobs.com/podcast/understanding-account-people
       - id: ORG-226
         subdomain: ops_automation_bottleneck
         tier: A
@@ -1346,6 +1766,39 @@ stages:
         why: Manual document preparation and onboarding calls scale linearly with headcount, causing support queues and filing SLAs to collapse even when paid acquisition works.
         proof: Bohdan Drozdov (SavvyNomad, $1.7M/yr) halted web-product feature builds to lock engineering onto internal document/ops automation, hired full-time ops/support staff, and handed Google Ads to a specialist agency.
         src: https://www.youtube.com/watch?v=BHhg-l9AZpM
+      - id: ORG-301
+        subdomain: agency_promotion_leadership
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: agency_owner
+        if: Structuring client service delivery teams as account complexity and retainer count scale past 15-20 active clients
+        forbid: DO NOT conflate inward Project Management (scope, schedule, budget) and outward Account Management (relationship, retention, upsell) into one overloaded role past $1M AGI
+        unless: Boutique <$750k AGI shops running standardized single-productized services with minimal custom scope negotiation.
+        instead: Separate internal Project Management (protecting the Iron Triangle of scope, timeline, and budget) from external Account Management/Strategy (growing client trust and account revenue), using explicit handoff gates
+        why: Asking one person to simultaneously enforce change orders and wine-and-dine for upsells creates an impossible psychological conflict; one function always silently collapses.
+        proof: "Karl Sakas (Sakas & Company, \"Keep Project Management and Strategy Separate\") and Jason Swenk highlight that hybrid AM/PM generalists either appease clients by giving away free scope or neglect account expansion to chase deadlines."
+        src: https://sakasandcompany.com/keep-project-management-and-strategy-separate/
+      - id: ORG-326
+        subdomain: am_capacity
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: agency_account_manager
+        confirmations: 2
+        if: Leadership assigns 12+ active retainers or combined AM+PM+fulfillment roles to one person to maximize short-term payroll leverage.
+        forbid: NEVER overload a dedicated Account Manager beyond 4-8 full-service accounts (or 2-3 needy accounts) or mix heavy fulfillment work into their plate.
+        unless: Low-touch maintenance/support retainers where a single support rep handles rare reactive requests across 20-50 low-expectation accounts.
+        instead: Cap dedicated non-fulfillment AMs at 4-8 accounts (1-2 accounts for $100k/mo budgets, 2-3 for needy clients) and isolate strategic/SME fulfillment from day-to-day relationship ownership.
+        why: Context-switching across fulfillment and too many needy clients kills proactive communication—triggering both a 90-day-lagged client churn wave and burnout resignations among your best AMs.
+        proof: "Karl Sakas ('How many accounts can one agency Account Manager handle?') benchmarks 4-8 accounts for a pure AM (dropping to 1-2 for $100k/mo clients); Focus Digital's 2026 report notes 26-50 person agencies ($5M-$10M) hit 27.3% annual churn primarily from AM turnover."
+        src: https://sakasandcompany.com/how-many-accounts/
       - id: ORG-056
         subdomain: ma_franchise_ic_misclassification
         tier: S
@@ -1460,6 +1913,54 @@ stages:
         why: Executive pattern-matching from an iconic prior employer (Apple luxury retail to discount department stores) fails when customer psychology differs; unpiloted chain-wide rollouts destroy the core cash engine before feedback arrives
         proof: "Ron Johnson at JCPenney (2011–2013): ex-Apple Retail chief eliminated coupons/sales chain-wide without testing; in 17 months he wiped $4.3B–$4.9B in value, lost ~11M customers, cut revenue ~25% (~$1B loss), and triggered a ~20% 1-day stock crash before being fired"
         src: https://repub.eur.nl/pub/77956/
+      - id: ORG-303
+        subdomain: founder_bottleneck_sales
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: agency_owner
+        if: Scaling past the $1M-$1.5M AGI plateau where founder bandwidth dictates both new-business cadence and delivery escalations
+        forbid: NEVER stay the sole salesperson, chief creative/technical approver, and crisis firefighter once the agency passes $1.5M AGI
+        unless: Deliberately capped solo/micro-studio lifestyles under $750k AGI using high-ticket retainers with zero plans to scale headcount or sell.
+        instead: Document your qualification and pitch playbook, install a second-in-command (COO/Managing Director or Delivery Lead) with explicit decision-authority thresholds, and shift sales to a repeatable team-run system
+        why: When the founder must save every troubled account and close every deal, delivery crises instantly shut down sales prospecting, creating a permanent boom-bust revenue rollercoaster.
+        proof: "Drew McLellan (Build a Better Agency, \"Stop Being the Bottleneck\") and Karl Sakas (\"Agency leadership team: Why are you still the bottleneck?\" & Sales Process) identify $1M-$1.5M+ as the wall where founder heroics stall growth and cause feast-or-famine pipeline swings."
+        src: https://agencymanagementinstitute.com/podcasts/owner-bottleneck-delegation/
+      - id: ORG-313
+        subdomain: bench_management
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: devshop_founder
+        if: Hiring full-time salaried developers onto the bench ahead of signed contracts so you can promise immediate availability to prospective clients
+        forbid: NEVER maintain a permanent unbilled payroll bench above 10% of total engineering capacity in low-margin staff augmentation.
+        unless: Only when holding 6+ months of cash runway and deploying idle engineers on productized IP or guaranteed-close enterprise expansions (>80% weighted pipeline).
+        instead: Maintain a lean salaried core of tech leads and absorb demand spikes through a pre-vetted elastic freelance/contractor network activated only upon signed SOW and deposit, keeping permanent bench drag below 10%.
+        why: Fixed developer payroll compounds relentlessly every two weeks regardless of deal slippage; a bloated bench forces desperate discounting just to cover salaries, locking you into bad-fit low-margin clients.
+        proof: "Parakeeto capacity benchmarks and Jason Swenk's agency frameworks warn that even 5 idle salaried engineers for 30 days—or bench rates spiking to 20-30%—wipe out the entire net profit of active billable pods."
+        src: https://www.parakeeto.com/blog/a-comprehensive-guide-to-staffing-your-agency/
+      - id: ORG-332
+        subdomain: playbook_firm_scaling
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: fractional_exec_firm
+        if: Trying to grow a fractional CFO, CMO, or RevOps practice beyond founder-led delivery and $1M–$3M in annual revenue.
+        forbid: NEVER scale an advisory firm as a loose collection of lone-wolf consultants inventing custom workflows per account without codified playbooks and peer delivery governance.
+        unless: An intentionally capped solo lifestyle practice targeting $180K–$300K gross annual revenue across 3–4 personal clients with zero ambition to sell or scale headcount.
+        instead: Codify repeatable GTM/finance playbooks (audits, KPI templates, RevOps data models), employ W-2 or tightly governed tiered teams (Partner Architect + Associate Lead + Specialists), and centralize client-matching and peer QA.
+        why: "When every client engagement depends on a lone consultant's personal intuition and hours, delivery quality varies wildly, knowledge walks out the door, and gross margins collapse the moment the founder stops billing directly."
+        proof: "Jennifer Zick's Authentic Brand scales fractional CMOs as W-2 employees backed by the proprietary Authentic Growth Methodology, an internal operating/client-services team, and a collaborative Mindshare peer group—avoiding the lone-wolf 1099 variance that keeps founder-pod margins stuck at 40–50%."
+        src: https://authenticbrand.com/article/how-authentic-matches-our-fractional-cmos-to-our-clients/
       - id: ORG-002
         subdomain: co-founder conflict & governance
         tier: A
@@ -1685,6 +2186,22 @@ stages:
         why: Spreading thin headcount across Paris, Munich, and London simultaneously multiplies management overhead, fragments local learnings, and exhausts burn before any single region reaches critical mass.
         proof: "Frontline Ventures' European Expansion Report 2023 (200+ US software companies, via Tech.eu) shows 90% of sales-led expansions land first in London, Dublin, or Amsterdam (~6 years post-founding) and wait ~18 months before adding 2 more EU offices; top-quartile execution yields ≥28% (up to 40%) IPO revenue and +55% EV lift."
         src: https://tech.eu/2023/06/29/how-us-companies-succeed-and-fail-at-european-expansion/
+      - id: ORG-327
+        subdomain: am_turnover
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: agency_account_manager
+        if: Only one account manager (or only the agency founder) knows the client and joins client calls, leaving no familiar backup contact.
+        forbid: NEVER leave high-value accounts single-threaded through one AM or founder with zero redundant relationship coverage if that person quits.
+        unless: Lifestyle solo consultancies intentionally selling personal founder access with zero plans to scale headcount or exit.
+        instead: Maintain semi-redundant coverage by introducing a strategist or senior lead on periodic calls; if an AM quits unexpectedly, reassign immediately to an existing familiar team member rather than a brand-new hire.
+        why: Unexpected AM resignations trigger immediate client flight when no secondary contact has built trust, and founder-dependent accounts destroy enterprise value during due diligence.
+        proof: "Karl Sakas ('Account manager turnover: When they quit unexpectedly') warns against handing top clients to brand-new hires when AMs resign; TobinLeff co-founder Karl Skutski notes founder-owned client relationships trigger valuation discounts in agency M&A."
+        src: https://sakasandcompany.com/account-manager-turnover/
       - id: ORG-158
         subdomain: engineering_org_sizing
         tier: B
@@ -1723,6 +2240,54 @@ stages:
         why: Removing managerial hierarchy does not remove coordination overhead; it pushes dispute resolution and resource allocation into opaque informal politics and drives experienced operators to take the buyout
         proof: "Zappos Holacracy (2013–2016): eliminating bosses with an \"Accept or Leave\" buyout (3 months' pay or 1 month/year) drove 18% attrition (~260+ employees) and coordination gridlock, leading Zappos to roll back strict Holacracy post-2020"
         src: https://www.si-labs.com/en/articles/why-holacracy-fails/
+      - id: ORG-335
+        subdomain: overhead_utilization_scaling
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: gamedev_agency_owner
+        if: Hiring non-billable producers, department heads, and studio directors during a temporary outsourcing surge, inflating fixed SG&A overhead above what trough utilization can carry.
+        forbid: DO NOT build multi-layered non-billable middle management on top of cyclical work-for-hire squads without guaranteed multi-year capacity floors.
+        unless: Enterprise studios holding diversified multi-year AAA co-dev retainers exceeding 80% contracted baseline utilization.
+        instead: Keep delivery pods flat with hands-on Principal Leads who bill >=60%–70% of their hours directly to client SOWs, and track utilization against total studio payroll rather than artist-only seats.
+        why: Non-billable management overhead stays at 100% fixed cost when client pipelines contract; a utilization drop from 85% to 65% turns a studio with bloated middle management insolvent far faster than a lean pod structure.
+        proof: Virtuos restructured and cut ~7% of its global workforce (~270 roles) in 2025 due to lower occupancy in service segments while pivoting toward higher-value Unreal and engineering co-development.
+        src: https://www.virtuosgames.com/news/adapting-for-the-future-of-game-development/
+      - id: ORG-310
+        subdomain: continuity_bench
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: devshop_founder
+        if: Assigning a solo placed engineer to own a critical client microservice or repository without a backup bench, shadow reviewer, or tested handover runbook
+        forbid: DO NOT place an augmented developer onto a client codebase as an unbacked single point of failure with zero internal continuity plan.
+        unless: Only when the client explicitly embeds the engineer inside a multi-developer internal squad where client staff own architecture reviews and runbooks.
+        instead: Allocate 10-20% fractional shadow time to an internal tech lead who reviews PRs and joins architecture syncs, mandate living ADRs and tested runbooks as definition-of-done, and backstop contracts with a 48-72 hour hot-swap SLA from an elastic bench.
+        why: Even great offshore engineers churn for higher local offers; without a pre-ramped shadow and tested runbooks, a two-week notice period leaves you scrambling from zero and permanently damages client trust.
+        proof: Iterators HQ and 5e.cr continuity postmortems show Bus Factor = 1 placements turn a single engineer resignation into an immediate client delivery halt, triggering multi-week re-onboarding loss and contract termination.
+        src: https://www.iteratorshq.com/blog/staff-augmentation-failure/
+      - id: ORG-309
+        subdomain: timezone_overlap
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: devshop_founder
+        if: Placing offshore engineers whose workday overlaps with a US or EU client engineering team only for a 30-minute morning standup
+        forbid: "NEVER staff a client engineering pod with less than 3 to 4 hours of daily synchronous timezone overlap with the client's core team."
+        unless: "Only for isolated, well-spec'd greenfield batch work or QA automation with zero shared-repo dependency on client staff engineers."
+        instead: Enforce a mandatory minimum 4-hour daily synchronous overlap window backed by an explicit PR review SLA requiring pull requests to be reviewed and unblocked inside that same overlap window.
+        why: When a PR waits 24-48 hours for review across disconnected timezones, a 3-round code review takes an entire week, stalling release cadences and making cheap hourly labor cost more per shipped feature than onshore talent.
+        proof: Timeline Digital engineering ops audits establish the 4-hour overlap rule as the minimum threshold to prevent 24-to-48-hour PR review latency and async ping-pong that cut sprint velocity in half.
+        src: https://timelinedigi.com/blog/software-development-outsourcing-risks
       - id: ORG-268
         subdomain: expansion_timing
         tier: B
@@ -1753,11 +2318,27 @@ stages:
         why: When escalated tickets rot silently in engineering backlogs, support teams lose customer trust, CSAT drops below benchmarks, and unresolved early-life friction locks in 90-day churn.
         proof: Zendesk FRT and SQM Group SaaS support benchmarks show B2B SaaS First Contact Resolution sits at 50%-60% (vs 70%-75% cross-industry), world-class CSAT requires >=85% (vs 70%-78% average), and stalled early support bugs fuel the 60%-70% 90-day churn window.
         src: https://www.zendesk.com/blog/analytics-and-data/customer-analytics/first-reply-time/
+      - id: ORG-331
+        subdomain: payroll_runway
+        tier: B
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: agency_owner
+        if: An agency experiences a sudden 20%-40% workload spike from new project wins or seasonal client campaigns and rushes to post full-time W-2 job requisitions.
+        forbid: NEVER convert every temporary workload surge into permanent W-2 hires instead of maintaining a Core-Flex staffing ratio.
+        unless: The surge comes from a signed multi-year retainer whose ongoing weekly hours permanently exceed 85% utilization of the existing core seat.
+        instead: Maintain a lean core W-2 team sized to baseline recurring revenue and absorb demand surges with pre-vetted 1099 contractors or white-label delivery partners until the higher revenue baseline holds for a full quarter.
+        why: Hiring W-2 employees takes months to recruit and ramp, and once the project spike ends, the agency is stuck carrying dead bench salary that silently wipes out net profit.
+        proof: "Parakeeto's staffing guide and Karl Sakas's Core-Flex staffing model show that agencies holding Revenue Per Employee in the healthy $125k-$175k+ zone (Learn to Scale benchmarks) avoid the <$100k RPE 'danger zone' by flexing variable 1099 labor rather than hoarding idle W-2 bench capacity."
+        src: https://www.parakeeto.com/blog/a-comprehensive-guide-to-staffing-your-agency/
   - stage: 04_management_feedback_trust
     title: 4. Management Operating Cadence, Delegation & Accountability
     criterion: Clear Ownership, Zero Micromanagement/Abdication
-    count: 40
-    diamond_s3: 4
+    count: 45
+    diamond_s3: 5
     walls:
       - id: ORG-275
         subdomain: customer_onboarding_ops
@@ -1789,6 +2370,22 @@ stages:
         why: Incoming replacement leaders inherit zero loyalty to your software and routinely rip out incumbent tools in their first 90 days to install their preferred vendor stack.
         proof: Gainsight and Planhat Customer Success operational benchmarks identify champion departure as one of the sharpest leading triggers of unexpected logo/ARR churn, requiring immediate relationship-map alerts and multi-threading playbooks.
         src: https://www.gainsight.com/essential-guide/churn/
+      - id: ORG-340
+        subdomain: partner_utilization_and_leverage
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: executive_search_partner
+        if: Scaling a boutique or multi-partner retained search practice where rainmaking partners juggle active C-suite searches alongside new business development
+        forbid: DO NOT allow senior pitch partners to hand off search execution to junior researchers while staying uninvolved—or let partner execution utilization exceed 60%.
+        unless: Boutique solo-partner practice intentionally capped at 4-6 concurrent searches with no institutional growth mandate.
+        instead: Separate leveraged market-mapping and longlist outreach to senior associates while keeping the lead partner accountable for candidate calibration, direct passive-target calls, and final close—capping partner delivery utilization under 60%.
+        why: "When partners vanish after the pitch, elite passive C-suite targets refuse to engage junior associates; conversely, when partners do their own list-building past 60% utilization, the firm's origination pipeline dries up two quarters later."
+        proof: "Wilton & Bain and PE search analyses document how SHREK \"pitch-partner bait-and-switch\" handoffs stall PE mandates when juniors lack sector credibility, while consulting/search utilization benchmarks (Octayne) show senior partner delivery utilization above 60% chokes business development and creates a scaling ceiling."
+        src: https://octayne.ai/insights/utilization-benchmarks-consulting-firms/
       - id: ORG-120
         subdomain: em_goal_optimization
         tier: A
@@ -2178,6 +2775,54 @@ stages:
         why: Once executive sponsors stop attending tactical QBRs, CS teams get trapped at the admin user level and lose visibility into looming budget freezes or competitive evaluations.
         proof: Gainsight QBR playbooks show tactical ticket-recap reviews drive executive sponsors out of the room and leave renewals vulnerable to CFO cuts, whereas outcome-focused EBRs underpin top-tier >120% NRR (vs 104% median).
         src: https://www.gainsight.com/blog/quarterly-business-review-qbr/
+      - id: ORG-316
+        subdomain: unbillable_shadowing
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: devshop_founder
+        if: Assigning founders or senior architects to silently attend daily calls, rewrite PRs, and translate English specs for cheap junior nearshore hires without billing for that oversight
+        forbid: "NEVER absorb unbillable senior tech-lead \"shadowing\" and PM hand-holding to prop up under-vetted $25-$35/hr junior placements."
+        unless: "Only during a budgeted 5-day internal onboarding ramp baked into the client's setup fee or first-month margin target."
+        instead: Vet engineers rigorously for autonomous communication and architecture ownership before placement, and explicitly bill clients for a fractional Technical Account Manager or Scrum Master whenever high-touch oversight is required.
+        why: Silent shadowing hides delivery failure on the spreadsheet while burning your highest-value engineering and founder capacity on zero-revenue rescue labor.
+        proof: "Nearshore operator teardowns (Trio.dev / LATAM dev shop benchmarks) show 10+ hours/week of unbilled senior/founder shadowing on a $30/hr placement reduces the agency's true effective hourly yield below break-even."
+        src: https://trio.dev/nearshore-software-development-rates/
+      - id: ORG-328
+        subdomain: offshore_qa
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: agency_owner
+        if: An agency tries to boost gross margins past $500k-$2M by replacing domestic hires with low-cost offshore freelancers expected to self-manage client quality.
+        forbid: NEVER hand client deliverables to cheap offshore freelancers without step-by-step SOPs, single-task specialization, and mandatory internal QA gates before client delivery.
+        unless: You are contracting vetted senior fractional specialists who bring their own proven SOPs and only deliver scoped internal artifacts reviewed by your account lead.
+        instead: Run fulfillment like an assembly line where offshore specialists execute single repeatable tasks from video-and-checklist SOPs, while experienced local strategists own strategy, client comms, and a mandatory pre-send QA sign-off.
+        why: Without granular SOPs and QA gates, cheap hourly offshore labor creates a hidden management tax where senior domestic leads spend hours rewriting defective work, pushing true net margins negative and driving client churn.
+        proof: "Ryan Stewart (founder of WEBRIS, scaled to $100k+/mo SEO retainers of $2k-$6k/mo, interviewed on ZenPilot's Agency Journey) documented that unfiltered offshore generalists destroy retention; scaling required breaking delivery into single-task offshore steps (e.g., GTM or GA setup only) backed by rigid Google Sheets/Drive SOPs and local strategist QA."
+        src: https://www.zenpilot.com/agency-journey/how-to-scale-an-seo-agency-to-100k-a-month-with-ryan-stewart/
+      - id: ORG-336
+        subdomain: subcontractor_elastic_risk
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: gamedev_agency_owner
+        if: Using freelance overflow pools under generic domestic NDAs and thin agency markups to absorb spike volume without provisioning dedicated internal lead review time or isolated endpoint access.
+        forbid: DO NOT subcontract overflow client assets to unvetted remote freelancers without back-to-back IP assignments, budgeted internal QA hours, and VDI isolation.
+        unless: Pre-vetted, TPN-audited partner studios operating under direct back-to-back master service agreements with explicit indemnity.
+        instead: Price 15%–25% internal senior lead QA/integration hours into every subcontracted batch, execute localized back-to-back IP assignment agreements, and force all freelancers to work inside studio-managed MFA/VDI sessions.
+        why: Generic domestic NDAs are unenforceable against foreign freelancers, and raw external deliverables routinely fail engine/art-bible specs—consuming so much unbilled senior lead rework that the thin agency markup turns negative.
+        proof: Outsourcing security and legal postmortems (Jazz Security, RetroStyle) identify unvetted third-party contractors without VDI/MFA isolation and enforceable cross-border IP chains as the top vector for leaks and margin-wiping rework.
+        src: https://jazz.security/dlp-explained/dlp-basics/how-game-studios-stop-unreleased-builds-and-footage-leaking/
       - id: ORG-053
         subdomain: hiring
         tier: B
@@ -2271,6 +2916,22 @@ stages:
         why: "Blaming humans drives error reporting underground while unowned 15-item postmortem backlogs accumulate \"action-item debt\" that guarantees the exact same outage recurs."
         proof: "John Allspaw's Etsy Code as Craft (\"Blameless PostMortems and a Just Culture\") and Google SRE / Atlassian benchmarks show blameless reviews plus capping owned action items at 2-4 (>80%-90% SLA completion) prevents repeat outage classes."
         src: https://www.etsy.com/codeascraft/blameless-postmortems
+      - id: ORG-333
+        subdomain: cross_functional_decision_rights
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: fractional_exec_firm
+        if: Embedding a fractional CMO, CRO, or RevOps leader into a $2M–$20M company where Sales, Marketing, and Finance operate in separate silos.
+        forbid: NEVER accept accountability for pipeline velocity, CAC, or net dollar retention without written cross-departmental decision rights and an owner-assigned execution cadence.
+        unless: A purely diagnostic 30-day advisory audit where recommendations are handed off to an existing full-time COO/CRO for execution.
+        instead: Lock explicit decision rights (who owns ICP, pricing inputs, CRM stage definitions, and vendor/agency spend) before Day 1, and run a monthly execution cadence where every change has one owner, a due date, and a done test.
+        why: Being held responsible for lagging revenue or cash metrics while Sales, Product, or Finance can veto CRM definitions or pricing changes guarantees political stalemate and premature termination.
+        proof: Bennett Financials ($2M–$20M client range) emphasizes a mandatory cadence where every operational change has an owner, due date, and done test, noting fractional execs who lack decision rights over cross-functional execution waste fees (despite costing 70–80% less than full-time hires) and absorb blame for siloed metrics.
+        src: https://bennettfinancials.com/fractional-cfo-red-flags-7-signs-you-hired-the-wrong-one
       - id: ORG-233
         subdomain: day_one_transition_sequencing
         tier: B
@@ -2288,8 +2949,8 @@ stages:
   - stage: 05_retention_burnout_attrition
     title: 5. Key-Person Retention, Equity Refresh & Toxic High-Performers
     criterion: Regrettable Attrition < 5%
-    count: 22
-    diamond_s3: 6
+    count: 25
+    diamond_s3: 7
     walls:
       - id: ORG-198
         subdomain: rto_mandates
@@ -2349,6 +3010,22 @@ stages:
         why: "Tolerating chronic underperformance levies a silent 'high-performer tax'—stars backfill missed work, lose trust in fairness, and quietly burn out or leave, triggering contagious team attrition."
         proof: "Thomas International cites research showing in 42% of organizations the lowest contributors were more engaged than top performers; Gallup estimates replacing leaders costs ~200% of salary (80% technical, 40% frontline), while Culture Amp flags managing low performers as leadership's weakest capability."
         src: https://www.thomas.co/resources/type/hr-blog/managing-high-vs-under-performers-have-you-got-balance-right
+      - id: ORG-304
+        subdomain: toxic_talent_management
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: agency_owner
+        if: A high-revenue salesperson, lead strategist, or senior creative repeatedly violates cultural values or mistreats peers
+        forbid: "NEVER tolerate a \"brilliant jerk\" or top-billing Prima Donna who bullies teammates, bypasses processes, or threatens to quit over accountability"
+        unless: Isolated, non-recurring burnout spikes caused by temporary company-created overload where the employee takes ownership and corrects immediately.
+        instead: Issue one explicit behavioral ultimatum tied to measurable conduct standards and transition key client relationships to team-owned pods—then terminate swiftly if behavior does not change
+        why: "Allowing one toxic star to blackmail leadership signals to every other employee that revenue excuses abuse, triggering a \"silence tax\" and quiet exodus of your best collaborative builders."
+        proof: "Greg Savage (The Savage Truth, \"Do not allow a Prima Donna to destroy your leadership credibility!\") warns that managers held to ransom by Big Billers lose leadership authority, suffer rising client complaints, and watch solid A-players quietly resign."
+        src: https://thesra.co/2010/03/15/managing-a-prima-donna-in-your-recruiting-team/
       - id: ORG-079
         subdomain: engineering_retention
         tier: A
@@ -2523,6 +3200,22 @@ stages:
         why: In US staffing, temp/contract accounts for ~89% of industry volume (SIA/ASA); letting vetted, credentialed workers walk to rival agencies at project end forces you to pay 3-5x acquisition cost repeatedly to refill identical reqs
         proof: TalentPrism staffing KPI data shows recruiting a brand-new candidate costs 3-5x more than redeploying an active contractor; agencies below 25% redeployment constantly churn acquisition spend, while 60-75%+ desks generate massive margin expansion
         src: https://blog.talentprism.ai/posts/staffing-agency-kpis-metrics/
+      - id: ORG-312
+        subdomain: non_solicitation_ops
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: devshop_founder
+        if: "Placing high-performing offshore engineers directly inside a client's Slack and engineering org without structured non-solicitation and conversion economics"
+        forbid: DO NOT leave client-agency non-solicitation terms ambiguous or rely on unenforceable 24-month bans with no explicit buyout formula.
+        unless: Only when operating as an explicit temp-to-perm recruiting agency whose core business model is placement fees rather than recurring delivery margin.
+        instead: Write mutual 6-to-12-month non-solicitation clauses paired with a transparent, pre-negotiated direct-hire buyout/conversion fee (e.g., a fixed percentage of annual salary or flat fee) so desired conversions become predictable high-margin revenue.
+        why: When a client wants to hire your star engineer full-time, an all-or-nothing ban incentivizes backdoor side deals; a clean buyout turns inevitable talent graduation into immediate cash profit.
+        proof: Javixor Labs and offshore MSA breakdowns show omitting buyout formulas invites silent direct poaching that strips your best billable talent, while punitive 24-month bans with liquidated damages stall enterprise procurement.
+        src: https://www.javixorlabs.com/blog/subcontract-overflow-engineering-work/
       - id: ORG-174
         subdomain: counteroffer_career_standing
         tier: B
@@ -2590,10 +3283,26 @@ stages:
         why: Interrupting deep debugging every 2 minutes destroys flow state, forces real coding into late evenings, and drives silent team burnout.
         proof: "Microsoft's 2025 Work Trend Index (\"Breaking down the infinite workday\") found knowledge workers are interrupted every 2 minutes during core hours (up to 275 daily interruptions including off-hours), leaving 48% reporting chaotic, fragmented work."
         src: https://news.microsoft.com/de-ch/2025/06/17/new-microsoft-study-reveals-the-rise-of-the-infinite-workday-40-of-employees-check-email-before-6-a-m-evening-meetings-up-16/
+      - id: ORG-334
+        subdomain: talent_retention
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: professional_firm_partner
+        if: Managing associate retention, workload pacing, and incentive design in a leveraged law or CPA firm
+        forbid: NEVER treat 19% to 20%+ annual associate attrition as an inexpensive staffing norm while squeezing billable quotas without mentorship or clear progression
+        unless: Planned up-or-out apprenticeship model where client handoffs are fully systemized across multi-partner teams with zero WIP leakage
+        instead: Monitor capacity burnout proactively, build structured partner mentorship, and align incentives to project-milestone revenue slices (like Hall CPA) rather than punitive raw hour quotas
+        why: Each mid-level departure triggers recruiter fees, partner interviewing drag, onboarding ramp, and disrupted matter handoffs that directly cause WIP write-downs and lost client continuity
+        proof: Lateral Link (citing NALP benchmarks) pegs direct associate replacement at $200,000 to $500,000 (100%-200%+ of base salary, exceeding $1M total economic impact for mid-levels) amid ~19%-20% US associate attrition
+        src: https://laterallink.com/the-cost-of-law-firm-associate-turnover/
   - stage: 06_firing_pip_layoffs
     title: 6. Underperformance, Firing Delays, Layoffs & Legal Hygiene
     criterion: Fast Clean Exits, Zero Morale Contagion
-    count: 28
+    count: 29
     diamond_s3: 7
     walls:
       - id: ORG-194
@@ -2780,6 +3489,22 @@ stages:
         why: Blocking internal transfers traps engineers who merely suffer from localized manager or domain mismatch inside failing loops, while multi-year rehire bans convert salvageable domain experts into permanent institutional losses just to keep layoff optics categorized as performance hygiene.
         proof: "In May 2025, Microsoft CPO Amy Coleman gave low-rated employees (following Jan 2025 cuts of <1% of 228,000 staff) 5 days to choose 16 weeks severance or a PIP, barred low scorers from internal transfers, and imposed a 2-year rehire ban; in Jan 2025 Meta cut >3,000 staff (5%) labeled 'non-regrettable attrition'."
         src: https://leaddev.com/leadership/big-tech-cracks-down-low-performers-drive-efficiency
+      - id: ORG-306
+        subdomain: client_portfolio_hygiene
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: agency_owner
+        if: Quarterly client grading reveals accounts that berate staff, ignore boundaries, pay late, or fall below standard AGI/margin floors
+        forbid: NEVER retain abusive, chronically scope-creeping, or unprofitable Tier-C/D clients solely to preserve top-line revenue or payroll coverage
+        unless: Explicitly time-boxed 30-to-60-day transition window already underway while replacing the revenue slot with signed pipeline.
+        instead: "Execute Karl Sakas's \"strategic churn\": either double fees with strict communication/scope boundaries, or give formal 30-to-60-day termination notice and redeploy freed capacity to Tier-A/B growth accounts"
+        why: A single toxic client absorbs 2-3x their paid hours in emotional firefighting and unbilled revisions, burning out your best talent while blocking capacity for profitable Tier-A clients.
+        proof: "Karl Sakas (\"Fire your toxic clients, or else lose your best employees\") and Drew McLellan (AMI) show keeping \"toxic revenue\" tells top performers their misery matters less than a check, driving A-player attrition within months."
+        src: https://sakasandcompany.com/revenue-vs-happiness/
       - id: ORG-014
         subdomain: firing
         tier: A

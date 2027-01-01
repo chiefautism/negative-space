@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Live Events, Festivals & Venues
 focus: "Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability"
 stats:
-  total: 121
+  total: 131
   code_provable: 7
-  informal_only: 114
-  diamond_s3: 19
+  informal_only: 124
+  diamond_s3: 20
 walls:
   - id: EVENT-174
     subdomain: temporary_stage_structures
@@ -204,6 +204,21 @@ walls:
     why: Webbing straps creep under tension, degrade in UV, and snap abruptly under shock wind gusts; once one strap fails, adjacent straps absorb instantaneous dynamic overload and unzip in seconds.
     proof: "Indiana State Fair Thornton Tomasetti report and 2009 Big Valley Jamboree fatality inquiry (Donna Moore): in both collapses (59 mph and 93-100 km/h gusts), synthetic webbing ratchet straps stretched and snapped sequentially, multiplying load on remaining straps in a fatal domino collapse."
     src: https://www.cbc.ca/news/canada/edmonton/big-valley-jamboree-camrose-alberta-fatality-festival-moore-1.3903567
+  - id: EVENT-190
+    subdomain: contract_alignment
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: event_agency_owner
+    if: "Contracting hotels, AV houses, and custom fabricators on agency paper while the client's MSA contains termination-for-convenience or delayed kill-fee terms."
+    forbid: "NEVER sign non-refundable vendor deposit schedules or escalating cancellation penalties whose lock-in dates precede your client's binding non-refundable payment milestones."
+    unless: The corporate client contracts and pays venues, hotels, and major AV suppliers directly on client paper as obligor.
+    instead: Mirror every downstream vendor cancellation tier back-to-back in the client SOW with client funding deadlines set 5-10 business days earlier and a dated exposure schedule defining the exact point-of-no-return.
+    why: Economic hardship or mid-stream corporate budget cuts do not qualify as legal Force Majeure; if client MSA dates lag vendor lock-ins, the agency legally absorbs 80-100% of non-refundable hotel, AV, and fabrication penalties.
+    proof: "Institution's event cancellation exposure framework and Cabrera Law's cancellation analysis show mismatched client/vendor lock-in dates leave agencies personally liable for 80-100% supplier buyouts when corporate budgets freeze."
+    src: https://institutionhq.com/resources/insights/event-production-cancellation-exposure
   - id: EVENT-176
     subdomain: rf_wireless_coordination
     tier: A
@@ -963,6 +978,21 @@ walls:
     why: Quiet modern trains and highway traffic cover 200-plus meters in seconds—far faster than a crew carrying heavy tripods, dollies, and sound gear can evacuate an elevated trestle or narrow shoulder
     proof: "On Midnight Rider (2014), director Randall Miller and 1st AD Hillary Schwartz put crew on a live Georgia rail trestle without CSX clearance; a freight train killed 2nd AC Sarah Jones and led to Miller's imprisonment for involuntary manslaughter"
     src: https://www.filmindependent.org/blog/get-to-know-your-crew-the-1st-ad/
+  - id: EVENT-191
+    subdomain: venue_and_av
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: event_agency_owner
+    if: Locking event dates, room blocks, and F&B minimums in a convention hotel agreement before negotiating audiovisual, ceiling rigging, power, and Wi-Fi terms.
+    forbid: DO NOT sign the master hotel Group Sales Agreement assuming AV exclusivity, rigging monopolies, outside-AV liaison fees, or audio patch fees can be negotiated later.
+    unless: The corporate client commits in writing to fund 100% of exclusive in-house AV rack rates plus property service charges as an uncapped pass-through.
+    instead: Redline written waivers or caps on outside-AV fees, house-sound patch fees, power drops, and rigging point-load rates into the master hotel contract before signature while holding RFP leverage.
+    why: In-house AV providers often kick 40-60% of revenue back to the hotel; once the master space contract is signed, bringing outside production triggers surprise patch, liaison, and mandatory rigging stand-by fees at non-negotiable rack rates.
+    proof: Anthony Reda (Founder, AVP.Live) and CTS AVL document that hotel in-house AV revenue-share splits run 40-60% back to the property, enabling unnegotiated outside-vendor surcharges, rigging monopolies, and daily patch fees post-signature.
+    src: https://www.ctsavl.com/hotel-av-contracts-decoded-where-the-costs-hide-and-how-to-protect-your-budget/
   - id: EVENT-127
     subdomain: entry_queue_geometry
     tier: A
@@ -1321,6 +1351,66 @@ walls:
     why: One unscheduled banquet cart or locked after-hours freight car freezes an entire 20-person AV crew on overtime while road cases pile up and gridlock the loading dock.
     proof: "Whitney Stevenson corporate load-in guide & 801 Figueroa freight guidelines: unbooked shared elevators lose 45+ minutes per turn to hotel catering banquets or tenant lockouts, while non-LIFO truck packs bury hour-one rigging behind show laptops and stall dock throughput."
     src: https://www.whitneystevenson.com/blog/corporate-event-load-in
+  - id: EVENT-192
+    subdomain: venue_and_av
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: event_agency_owner
+    if: Guaranteeing 70-80% minimum room-block pickup on agency paper or under a fixed client budget guarantee for a corporate conference or incentive program.
+    forbid: NEVER sign a hotel attrition clause calculating damages at 80-100% of unpicked rooms without a mandatory resold-room credit and cumulative pickup calculation.
+    unless: The hotel provides a zero-attrition courtesy block or the corporate client executes the Group Sales Agreement directly as obligor.
+    instead: Negotiate cumulative (not nightly) attrition with an explicit resale offset deducting rooms the hotel resold at equal or higher transient rates, plus post-event reservation-list audit rights.
+    why: Without a resale credit and cumulative calculation, a hotel that sells out to full-rate transient guests on peak nights can still legally collect 80-100% liquidated attrition damages on your shortfall, double-dipping on the same inventory.
+    proof: ContractNerds and hospitality attorney Joshua Grimes (Grimes Law Offices, MPI) cite standard 70-80% room-block guarantees with 80-100% attrition damages where omitting cumulative calculation and resale mitigation leaves planners paying for resold rooms.
+    src: https://contractnerds.com/3-key-clauses-to-negotiate-in-hotel-event-agreements/
+  - id: EVENT-193
+    subdomain: trade_show_logistics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: event_agency_owner
+    if: Shipping custom experiential booths, kiosks, and event collateral into North American convention centers serviced by General Service Contractors like Freeman, GES, or Shepard.
+    forbid: NEVER split booth collateral into multiple small parcel shipments or miss the advance warehouse cutoff window with uncrated, pad-wrapped equipment.
+    unless: "Client maintains a direct bill-to-client GSC material-handling account rather than routing drayage through the agency's fixed production fee."
+    instead: Palletize and crate freight into consolidated single-tracking shipments hitting the advance warehouse window, and budget drayage upfront at 15-20% of total trade-show spend.
+    why: GSCs enforce a 200-lb minimum CWT charge per tracking number, +25-50% special-handling penalties on uncrated/pad-wrapped freight, and +30-50% direct-to-show surcharges; unmodeled drayage spikes quietly erase fixed-bid fabrication profits.
+    proof: E2MA / ExhibitorOnline and Exhibit City News data show material handling consumes 15-20% of trade-show budgets (up >250% historically), with 200-lb per-shipment CWT minimums, +25-50% uncrated surcharges, and +30-50% late-to-show spikes.
+    src: https://www.exhibitoronline.com/topics/article.asp?ID=2053
+  - id: EVENT-194
+    subdomain: union_labor
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: event_agency_owner
+    if: Producing trade-show builds or live brand activations in Tier-1 union venues (New York, Chicago, Las Vegas, San Francisco) on compressed load-in/load-out schedules.
+    forbid: NEVER quote or lock fixed-price I&D labor based on straight-time hourly estimates when move-in, rigging, electrical, or strike falls on nights, weekends, or holidays.
+    unless: Venue is a verified non-union private property with written authorization allowing non-union agency installation crew.
+    instead: Map every union jurisdiction boundary (carpenters vs. electricians vs. riggers), schedule freight target dates inside straight-time shifts, and pass union overtime/double-time directly to the client on approved rate cards.
+    why: Crossing union jurisdictions triggers standby penalties, and compressed night, weekend, or holiday call times push union I&D and electrical rates into 1.5x overtime or 2x-3x double-time multipliers that obliterate fixed-fee delivery margins.
+    proof: ExpoMarketing and Condit union-labor analyses show Tier-1 convention markets enforce strict jurisdiction rules and 2x-3x overtime/double-time premiums outside straight-time windows, doubling or tripling baseline I&D and electrical budgets.
+    src: https://expomarketing.com/blog/are-the-costs-of-drayage-wrecking-your-booth-budget/
+  - id: EVENT-195
+    subdomain: insurance_and_liability
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: event_agency_owner
+    if: Relying on Event Cancellation Insurance (ECI) to backstop non-refundable venue, talent, and custom build commitments on flagship experiential activations.
+    forbid: NEVER cancel an event preemptively due to low registration, client apprehension, or subcontractor failure assuming Event Cancellation Insurance will reimburse sunk costs without carrier sign-off.
+    unless: Immediate physical impossibility (such as venue fire or structural collapse) occurs mid-event making prior carrier consultation impossible, followed by prompt formal notice.
+    instead: Audit ECI policy exclusions (communicable disease, vendor default, fear/disinclination), schedule lost gross profits explicitly in policy declarations, and obtain written carrier trigger confirmation before announcing cancellation.
+    why: "ECI covers only unexpected perils strictly beyond the insured's and its contractors' control; voluntary fear-driven pullouts, vendor bankruptcies, unscheduled profits, or unilateral preemptive cancellations trigger total claim denials."
+    proof: "Lou Novick (Arthur J. Gallagher & Co., \"Top Ten Event Cancellation Insurance Claims\") warns that while cancellation rests with the organizer, coverage determination rests with the carrier—and low attendance, fear, or unscheduled expenses void claims."
+    src: https://www.ajg.com/news-and-insights/top-ten-event-cancellation-insurance-claims/
   - id: EVENT-125
     subdomain: entry_queue_progress_psychology
     tier: B
@@ -1332,6 +1422,21 @@ walls:
     why: Once patrons are stuck stationary without perceived progress or an exit cue, frustration spreads through the crowd like a hive mind, escalating restlessness and aggressive pushing.
     proof: The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on keeping entry queues moving to prevent hive-mind frustration.
     src: https://www.youtube.com/watch?v=L2XfHREa0j0
+  - id: EVENT-196
+    subdomain: customs_and_freight
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_agency_owner
+    if: Exporting custom trade-show booths, AV racks, or demo hardware internationally under a temporary ATA Carnet or Temporary Import Bond (TIB).
+    forbid: NEVER ship international exhibit freight with imprecise Carnet General List serial numbers or depart a host country without stamped customs re-export counterfoils.
+    unless: Freight consists solely of disposable giveaway collateral cleared permanently via standard commercial import entry with duties paid upfront.
+    instead: "Audit every item's serial number and weight against the Carnet General List pre-dispatch, ship via specialized trade-show forwarders 2-3 weeks (air) or 6-8 weeks (ocean) early, and verify outbound customs exit stamps at departure."
+    why: General List mismatches trigger border holds and missed show openings, while missing outbound exit counterfoil stamps trigger foreign customs bond claims up to 110% of duties and taxes months after the activation closes.
+    proof: Roanoke Group and Team Worldwide ATA Carnet guides document that issuing bodies require ~40% surety bonds and assess liquidated damages up to 110% of import duties/taxes plus administrative fines when re-export counterfoils or exits fail.
+    src: https://www.roanokegroup.com/faqs/foreign-ata-carnet-faqs/
   - id: EVENT-183
     subdomain: show_calling_comms
     tier: S
@@ -1392,6 +1497,21 @@ walls:
     why: A lighting bump that drops your intercom base station or injects loud buzz into the keynote mic happens only when all lights turn on at once—isolating audio and comms power prevents mid-show hum and comms blackouts.
     proof: "Virtual Studio comms standards & ProSoundWeb/AllOnStage distro guidance: sharing unisolated power legs with dimmer racks and switching LED power supplies injects 60 Hz ground-loop hum and causes intercom drops when heavy stage lighting cues spike."
     src: https://www.virtualstudio.events/assets/docs/preview/tech-show-calling-comms-cheat-sheet-preview.pdf
+  - id: EVENT-198
+    subdomain: talent_and_speakers
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: event_agency_owner
+    if: Booking keynote speakers, celebrity talent, or headline musical acts for a corporate conference or brand activation using agency contracting paper.
+    forbid: "NEVER execute a \"pay-or-play\" or 100%-within-30-days talent contract on agency paper before collecting 100% of the talent guarantee plus agency fee from the client."
+    unless: "Talent rider includes an explicit written \"subject to client funding/cancellation\" carve-out (rarely accepted by top-tier speakers or booking agents)."
+    instead: "Either contract talent directly on the corporate client's paper or collect 100% of the talent guarantee into ring-fenced escrow before signing the talent rider's non-refundable commitment."
+    why: Talent riders typically lock 25-50% non-refundable deposits upfront and 100% full-fee liability inside 30 days; if the client postpones or walks away, the talent agency enforces full payment directly against the signatory agency.
+    proof: "Backstage and GigTools talent-contract standards document that non-refundable 25-50% booking deposits escalate to 100% full-fee \"pay-or-play\" liability inside 30 days of show date regardless of client cancellation."
+    src: https://www.backstage.com/magazine/article/what-is-pay-or-play-30130/
   - id: EVENT-185
     subdomain: festival_stage_changeovers
     tier: B
@@ -1422,3 +1542,33 @@ walls:
     why: Rolling risers save 10 minutes per turnaround only if the path is swept clean and brakes are physically checked—one loose loom or unlocked caster ruins gear and risks performer falls live.
     proof: "FestivalPro rapid-changeover operations guide: a single stray XLR cable can halt or tip a 300-lb drum riser mid-roll and shear connectors, while unlocked casters cause drum kits to drift across the stage mid-song."
     src: https://www.festivalpro.com/festival-management/2012/news/2022/7/28/Managing-Rapid-Artist-Changeovers-for-Music-Festival-Stages.html
+  - id: EVENT-197
+    subdomain: insurance_and_liability
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: event_agency_owner
+    if: Onboarding rigging crews, custom fabricators, pyrotechnics, or temporary staffing subcontractors for a live brand activation.
+    forbid: NEVER treat a generic one-page Certificate of Insurance (COI) PDF as proof of Additional Insured, Primary & Non-Contributory, or Waiver of Subrogation coverage.
+    unless: Subcontractor is hired directly by the corporate client on client paper with the client explicitly assuming vendor insurance verification.
+    instead: Collect and verify the actual policy endorsement pages (e.g., CG 20 10 / CG 20 37 Additional Insured, Waiver of Subrogation, and limits matching upstream client MSA indemnities) at least 14 days pre-load-in.
+    why: "A COI is informational only and creates zero legal coverage; if a subcontractor's policy lacks the promised endorsement or lapsed post-issuance, an on-site injury or property claim cascades straight onto the agency's CGL/E&O and balance sheet."
+    proof: "Utica National's E&O loss-control analysis and Independent Agent guidance warn that COIs confer zero policy rights; when a vendor's COI lists missing endorsements or lapsed limits, 100% of uninsured loss falls on the hiring agency's E&O/CGL."
+    src: https://risk.uticanational.com/eo/loss-control-articles/6-common-causes-of-agents-eo-claims
+  - id: EVENT-199
+    subdomain: production_delivery
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: event_agency_owner
+    if: Producing custom scenic fabrication, large-format print graphics, or interactive hardware builds against an immovable opening-night load-in deadline.
+    forbid: DO NOT allow client brand teams to slide artwork approvals or dimensional CAD sign-offs past the fabrication freeze date without resetting the freight and overtime cost baseline.
+    unless: Client waives custom scenic builds in writing and pivots to pre-stocked rental modular components.
+    instead: "Put a hard T-21/T-30 day \"Spec Freeze\" milestone in the SOW that automatically converts any late edit into a signed Change Order covering shop overtime, air-freight conversion, and +30-50% late-drayage surcharges."
+    why: Live show doors cannot slip; every day a client delays artwork or CAD sign-off compresses fabrication into 2x overtime shop hours, forces air cargo over ocean/LTL freight, and misses advance warehouse cutoffs by 30-50%.
+    proof: Trade Show Direct and ExpoMarketing production breakdowns show missed advance shipping cutoffs immediately trigger 30-50% onsite drayage rate hikes alongside expedited air-freight and union overtime multipliers when approvals slip.
+    src: https://tradeshowdirect.com/blogs/news/what-is-drayage-trade-show-material-handling

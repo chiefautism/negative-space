@@ -3,11 +3,33 @@ pillar: 03-business-and-markets
 title: Business & Chapter 11 Bankruptcies
 focus: SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths
 stats:
-  total: 357
-  code_provable: 33
-  informal_only: 324
-  diamond_s3: 85
+  total: 428
+  code_provable: 37
+  informal_only: 391
+  diamond_s3: 124
 walls:
+  - id: BIZ-496
+    subdomain: unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: US
+    role: agency_owner
+    confirmations: 4
+    if: An agency manages paid media budgets, production pass-throughs, or 1099 white-label spend and benchmarks salaries against total top-line client invoices.
+    forbid: NEVER size W-2 payroll commitments or overhead budgets against Gross Billings instead of Adjusted Gross Income (AGI) after subtracting pass-through media and contractor costs.
+    unless: You operate strictly on pure-fee retainers with zero pass-through ad spend, print, software reselling, or third-party production billing.
+    instead: "Strip out all media spend and outside COGS to compute Adjusted Gross Income (AGI), then enforce Agency Management Institute's 55-25-20 split: maximum 55% of AGI on people, 25% on overhead, and 20% net profit."
+    why: Pass-through revenue carries near-zero margin and can vanish in a single client budget pause; hiring fixed salaried staff against gross billings guarantees runaway payroll ratios the moment client ad spend contracts.
+    proof: "Drew McLellan at Agency Management Institute (AMI) demonstrates in 'The most important metric for agency profitability (55-25-20)' that confusing Gross Revenue with AGI causes agencies to over-hire W-2 staff against inflated pass-through dollars, blowing past the 55% people cap and erasing the 20% profit cushion."
+    src: https://agencymanagementinstitute.com/video/the-most-important-metric-for-agency-profitability/
+    extra_src:
+      - https://www.parakeeto.com/blog/measuring-and-improving-your-agencys-profitabilty-the-2023-guide/
+      - https://www.parakeeto.com/blog/agency-gross-income-agi-how-to-put-contractors-media-spend-and-labor-on-your-pl/
+      - https://www.motionadvisorypartners.com/agency-valuation/experience-events-business/
   - id: BIZ-135
     subdomain: startup_corp_dev_ma
     tier: B
@@ -42,6 +64,142 @@ walls:
     src: https://instnt.ai/resources/blog/after-synapse-who-owns-the-loss/
     extra_src:
       - https://fintechly.com/infrastructure/what-synapses-collapse-taught-us-banks-about-baas-risk/
+  - id: BIZ-436
+    subdomain: agency_pnl_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: agency_cfo
+    confirmations: 2
+    if: Your agency bills clients for paid media, print production, software licenses, or white-label vendors alongside internal services
+    forbid: DO NOT benchmark payroll, overhead, hiring capacity, or profit margins against Gross Revenue or total client billings when your agency passes through media spend, printing, or resold third-party vendor costs.
+    unless: Unless your business model carries zero pass-through media, hardware, print, or resold vendor spend and retains 100% of gross billings as internal service fees.
+    instead: Strip all pass-through expenses out at the top of your P&L to isolate Agency Gross Income (AGI = Gross Billings - Pass-Through Expenses), and size headcount, overhead, and margin targets strictly as percentages of AGI.
+    why: Default QuickBooks/Xero P&Ls lump pass-throughs into COGS and delivery payroll into overhead, tricking owners into thinking they run a 75% gross-margin firm twice its real size—triggering fatal over-hiring and fixed-cost commitments.
+    proof: Marcel Petitpas / Parakeeto AGI Guide shows a $5M-billing shop with $3M ad spend is operationally a $2M agency, and an illustrative $2M-billing agency with $385k pass-through and $640k delivery payroll hidden in Expenses reads 75% gross margin on QuickBooks when true Delivery Margin on $1.615M AGI is 54%.
+    src: https://www.parakeeto.com/blog/agency-gross-income-agi-guide/
+    extra_src:
+      - https://www.parakeeto.com/blog/critical-agency-metrics-for-scale-and-profit-with-drew-mclellan-episode-50/
+  - id: BIZ-437
+    subdomain: agency_pnl_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: agency_cfo
+    confirmations: 2
+    if: You are setting agency-wide P&L targets, approving project budgets, or building service rate cards above direct labor costs
+    forbid: DO NOT target under 50% agency-wide P&L Delivery Margin or price client engagements below a 60-70% project Delivery Margin assuming thin margins can be fixed by cutting overhead.
+    unless: Unless your firm operates a near-zero-overhead solo or micro-boutique structure whose non-delivery operating expenses are permanently locked below 10% of AGI.
+    instead: Engineer P&L Delivery Margin ((AGI - Delivery Costs) / AGI) at 50%+ overall and price target rates at 70%+ Delivery Margin (roughly 3.5x Average Cost Per Hour) to leave room for 20-30% AGI overhead and 20%+ net operating profit.
+    why: Even a 10-20% drop-off between project hours and aggregate payroll (from PTO, sick leave, and bench gaps) compresses a 65% project margin down toward 45-50% on the P&L, leaving nothing after 25% overhead.
+    proof: Marcel Petitpas / Parakeeto 2023 Profitability Guide & Ep. 124 benchmark 50%+ P&L Delivery Margin and 60-70%+ project Delivery Margin (e.g., $54/hr ACPH requires $180/hr target rate for 70% margin) to cover 20-30% overhead and achieve 20-30% net profit where industry average sits below 15%.
+    src: https://www.parakeeto.com/blog/measuring-and-improving-your-agencys-profitabilty-the-2023-guide/
+  - id: BIZ-443
+    subdomain: capacity_utilization_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: agency_cfo
+    confirmations: 2
+    if: Your agency bills via flat-rate projects, retainers, or value-based fees, or suffers low timesheet compliance from task-level micromanagement
+    forbid: DO NOT abandon time tracking when switching from hourly to flat-fee or value-based pricing, nor force hyper-granular task-level timesheets tied directly to billing lines inside your PM tool.
+    unless: Unless contractual client auditing in Time & Materials enterprise or government engagements legally mandates itemized task-level timesheets for invoicing.
+    instead: Decouple time tracking from client billing—treating time data like restaurant food-cost tracking—and collect directional, role-mapped hours either in a lightweight time tool or a centralized PM-updated Resource Plan.
+    why: "Mixing billing models with time-tracking precision causes two opposite failures: agencies either stop tracking hours on fixed fees (flying blind on margin) or bury staff in granular PM-task timers that destroy compliance and corrupt data."
+    proof: Marcel Petitpas (Agency Profit Podcast Ep. 42 & Time Tracking Woes) emphasizes directional 60-80% valid role-level data over minute-by-minute task precision, noting scaled agencies like MediaMonks replace individual timesheets with centralized Resource Plans.
+    src: https://www.parakeeto.com/blog/how-to-track-time-with-marcel-petipas-episode-42/
+    extra_src:
+      - https://agencymanagementinstitute.com/wp-content/uploads/2025/09/Parakeeto-Frameworks-AMI.pdf
+  - id: BIZ-448
+    subdomain: agency_ma_exit_readiness
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: bad_timing
+    geo: global
+    role: agency_cfo
+    confirmations: 2
+    if: An agency owner plans to sell, execute a management buyout, or maximize enterprise equity value within the next 3 to 5 years
+    forbid: DO NOT enter a 3-to-5-year exit window with a single client exceeding 20-25% of revenue, <20% Adjusted EBITDA margins, or revenue tied to founder heroics.
+    unless: Unless you intentionally accept a concentrated anchor client short-term (per David C. Baker / 2Bobs) to fund specialized capabilities and aggressively diversify the book before entering M&A diligence.
+    instead: Normalize Adjusted EBITDA (including market-rate owner comp) above 20% over a 3-5 year weighted track record, cap single-client concentration below 15-20%, build recurring specialized revenue, and delegate key relationships 5 years before exit.
+    why: Buyers price future risk, not past heroics; concentrated accounts and founder-led sales collapse multiples and trap sellers in multi-year earnouts where post-close client churn wipes out half the headline deal price.
+    proof: TobinLeff co-founder Karl Skutski notes generic agencies trade at 3-4x EBITDA versus 6x+ for specialized firms with recurring revenue and >20% margins, while >20-25% client concentration or founder dependency forces steep discounts or earnouts across a 9-14 month sale process.
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/10-things-to-know-before-selling-my-business
+  - id: BIZ-457
+    subdomain: agency_exit_valuation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: bad_timing
+    geo: global
+    role: agency_owner
+    confirmations: 2
+    if: Preparing an agency for a strategic sale or private-equity exit within a 1-to-3-year horizon
+    forbid: "DO NOT enter an M&A exit process while client relationships, strategic IP, and closing authority still live inside the founder's head"
+    unless: "Acqui-hire deals where the buyer explicitly pays only for the founder's personal employment contract and IP."
+    instead: "Build \"owner optionality\" 24+ months pre-exit by transferring primary client ownership to Account Directors, codifying delivery SOPs, and proving 3-year revenue growth without founder intervention"
+    why: Buyers price future transferable cash flow, not past founder heroics; heavy key-person risk forces buyers to lock 50-70% of the purchase price into punitive 3-5 year earn-outs you may never collect.
+    proof: "John Warrillow (Built to Sell / Nine Figure Exits), TobinLeff M&A Value Drivers, and 2Bobs (\"10 Reasons a Buyer Might Want Your Firm\") show founder-dependent shops suffer severe valuation haircuts and multi-year earn-outs instead of 6x+ clean exits."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/10-things-to-know-before-selling-my-business
+    extra_src:
+      - https://briancasel.com/sold-audience-ops
+  - id: BIZ-494
+    subdomain: capital_allocation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: omitted
+    geo: US
+    role: agency_owner
+    confirmations: 2
+    if: "An agency owner decides to build a custom internal SaaS product using retained agency profits and 'slack' time from senior agency developers or strategists."
+    forbid: "NEVER fund an internal SaaS side-project out of the core agency's operating cash flow, P&L, or billable engineering capacity without a ring-fenced entity and pre-capped burn limit."
+    unless: "The SaaS entity is spun out with independent outside capital or a strictly ring-fenced dividend budget that never touches the agency's 3-6 month payroll reserve."
+    instead: Spin the software initiative into a separate P&L cost center with dedicated capital, a hard 6-month kill milestone, and zero unbilled borrowing of core agency delivery staff; validate paid external willingness-to-pay via manual productized service first.
+    why: Agencies collect deposits upfront and enjoy immediate cash cycles, whereas SaaS burns 100% of engineering and infrastructure cost upfront before recovering LTV over months; commingling both on one P&L masks the software burn until client churn triggers a dual cash crisis.
+    proof: "Eric Siu (Single Grain / ClickFlow interviews on Leveling Up & Adam Mendler) and OpexEngine's SaaS finance postmortems warn that cross-subsidizing software inside an agency hides true CAC and engineering opportunity cost—turning a profitable agency into a zombie incubator where SaaS consumes 100% upfront dev cash for slow $49-$99/mo LTV returns."
+    src: https://www.adammendler.com/eric-siu-founder-clickflow/
+    extra_src:
+      - https://www.pocketgamer.biz/sumo-group-shifts-focus-to-development-services-potential-layoffs-expected/
+  - id: BIZ-478
+    subdomain: client_concentration_and_exit
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: overdone
+    geo: US
+    role: outbound_agency_owner
+    confirmations: 2
+    if: Growing an outbound agency past $1M+ in annual revenue with an eye toward resilience or an eventual M&A exit.
+    forbid: NEVER allow a single client to exceed 20% to 25% of total agency billings or build agency earnings around founder-dependent custom heroics.
+    unless: Early-stage (<$300k ARR) boutique agencies deliberately using one anchor client to fund initial payroll while actively diversifying.
+    instead: Cap single-client revenue concentration under 20-25% across a diversified roster (e.g., 8-15 healthy core clients), institutionalize delivery away from the founder, and stabilize EBITDA margins above 15-35% of AGI.
+    why: Whale clients mask weak unit economics while turning loss of one account into an existential cash crunch, and M&A buyers penalize concentration and founder-dependency via severe multiple haircuts and contingent earnouts.
+    proof: "David C. Baker / 2Bobs (cited by Peter Kang, whose firm hit 27% on one top client before losing them) sets a 25% client concentration ceiling; TobinLeff's analysis of 21 agency M&A deals (2.65x-12.64x TTM EBITDA, 6.50x avg LOI multiple) shows founder-dependent 8-15% EBITDA firms drop to 3.5x-5.5x with heavy contingent terms (15/21 had earnouts averaging 28% of price; 12/21 had 21% rollover equity) vs. 9.81x avg for scaled ~35% EBITDA-margin firms."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/what-buyers-actually-underwrite-when-buying-an-agency
+    extra_src:
+      - https://auxocapitaladvisors.com/staffing-ma-valuation-multiples/
   - id: BIZ-183
     subdomain: gpu_depreciation_debt_mismatch
     tier: S
@@ -139,6 +297,60 @@ walls:
     why: Annual prepayments convert predictable monthly recurring revenue into a front-loaded liability; spending the lump sum early leaves full coaching and rent obligations due in Q3/Q4 with zero incoming cash from those members
     proof: "Chris Cooper & Kaleda Connell (Two-Brain Business): 20% PIF discounts give loyal members >2 months free and starve Q4 MRR; 12-month cash simulation of a 150-member gym ($19,500/mo opex) selling 70 PIFs ($100,800 cash) and spending $70k in Q1 hits negative cash (-$700) by Month 7 on a -$4,500/mo structural burn, whereas escrowing 1/12th monthly yields +$3,900/mo positive cashflow all year"
     src: https://twobrainbusiness.com/beat-black-friday-2023/
+  - id: BIZ-483
+    subdomain: working_capital
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 02_working_capital_cash_crunch
+    stpa: bad_timing
+    geo: global
+    role: recruiting_agency_owner
+    if: Scaling a temporary or contract staffing desk rapidly while enterprise or MSP clients dictate Net-45 to Net-90 invoice terms
+    forbid: NEVER fund rapid weekly contract or temp staffing payroll growth out of operating cash alone when clients pay on Net-45 to Net-90 terms.
+    unless: Unless contract placements are capped strictly within self-funded cash reserves exceeding 10 weeks of gross payroll plus statutory on-costs or clients prepay retainers.
+    instead: Secure an invoice factoring facility (80-95% same-day advance against approved timesheets) or dedicated asset-based payroll credit line before signing Net-60+ staffing MSAs, and price factoring fees into bill-rate markups.
+    why: Temp staffing has a structural cash-conversion inversion where every new placement drains weekly cash immediately while revenue sits in A/R for 60-90 days, causing profitable growth to trigger sudden payroll insolvency.
+    proof: Factor Finders (2026) and Flexent benchmarks document agencies paying weekly Friday payroll while waiting 30-60+ days for client payments; a 40-contractor ramp ($2,300/wk payroll+15% on-costs vs $2,800/wk billing, 17.9% GP margin) creates an -$828,000 cash trough and $1,008,000 locked A/R at Week 9 before the first Net-60 check clears, even with $180,000 in accrual GP.
+    src: https://www.factorfinders.com/blog/how-staffing-agencies-use-invoice-factoring-to-fix-cash-flow-gaps-2026/
+  - id: BIZ-493
+    subdomain: payroll_runway
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: agency_owner
+    if: An agency doing $800k to $2M in annual revenue tries to escape founder burnout by hiring W-2 senior specialists and project managers ahead of committed retainer growth.
+    forbid: NEVER hire full-time W-2 senior specialists or middle-management layers until recurring retainer margin covers 3 to 6 months of their fully loaded payroll and 3 to 6 months of operating cash reserves are already funded.
+    unless: You have signed, non-cancellable multi-quarter enterprise contracts with upfront deposits that mathematically guarantee 3-6 months of fully loaded payroll coverage for the new role.
+    instead: Wait until delivery team utilization sustains 85%+ across multiple consecutive weeks, verify the new hire keeps P&L delivery margin above 50% (and Revenue Per Employee above $125k-$175k), and bridge demand spikes with a Core-Flex 1099 bench first.
+    why: Unlike contractors, W-2 salaries and payroll burdens are fixed COGS that cannot flex down overnight when two clients churn; premature senior hiring converts a profitable 40% solo-led shop into a cash-burning $1.5M-$2M organization with zero owner take-home.
+    proof: "Parakeeto, Karl Sakas, and Nick Eubanks (Assassins Only) document the $1M-$2M 'valley of death': adding 2 senior W-2s ($144k burdened each) plus 1 PM ($108k burdened = $396k fixed payroll) to an $800k shop at 40% margin ($320k profit) compresses profit to 18.7% ($224k) even if revenue jumps 50% to $1.2M, and hits zero or negative if retainers slip while Finmap shows agency payroll eating 40-55%+ of revenue."
+    src: https://assassinsonly.com/blog/agency-profit-margins
+  - id: BIZ-495
+    subdomain: pricing_margin
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: An agency sets project rates at 2x Average Cost Per Hour (50% project delivery margin) while carrying normal ~30% agency overhead and realistic ~70% billable utilization.
+    forbid: NEVER price client retainers or fixed-bid projects at a 50% target delivery margin (2x hourly labor cost) expecting to clear a 20% net profit margin at year-end.
+    unless: Your delivery model has near-zero overhead (<10%) and 100% pass-through contractor billing with zero salaried bench capacity.
+    instead: "Price every scope to hit Parakeeto's 70% to 75% target project delivery margin (Average Billable Rate ~3x Average Cost Per Hour) so that real-world utilization drops and scope leakage still leave a 50-55%+ P&L delivery margin."
+    why: PTO, holidays, unbilled revisions, and sales transitions inevitably pull realized utilization well below 100%, so any project priced below 70% gross delivery margin has zero buffer to absorb overhead and leaves the agency unprofitable even when the team feels 100% slammed.
+    proof: "Marcel Petitpas at Parakeeto proves mathematically: at $50/hr Average Cost Per Hour (ACPH), pricing at $100/hr Average Billable Rate (50% project margin) with 70% utilization yields only 28.6% realized P&L delivery margin—resulting in -1.4% net loss after 30% overhead, whereas pricing at $166.67/hr (70% project margin) preserves 57.1% P&L delivery margin and +27.1% net profit."
+    src: https://www.parakeeto.com/blog/measuring-and-improving-your-agencys-profitabilty-the-2023-guide/
   - id: BIZ-004
     subdomain: bank_holding_company_ring_fencing
     tier: S
@@ -1081,6 +1293,362 @@ walls:
     why: Upfront prepayments are a cash loan from customers to fund 12 months of hosting, support, and delivery; mistaking liability cash for earned growth hides rising churn and forces an abrupt insolvency crunch when the deferred revenue pool drains
     proof: "a16z and DualEntry SaaS finance analyses demonstrate that a $120,000 upfront annual contract creates a $120,000 balance-sheet liability with only $10,000/month recognized revenue; spending upfront cash as growth revenue triggers a 'deferred revenue cliff' when renewals or new bookings slow"
     src: https://a16z.com/understanding-saas-why-the-pundits-have-it-wrong/
+  - id: BIZ-440
+    subdomain: capacity_utilization_ops
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: agency_cfo
+    if: Your team is 70-90%+ booked and slammed with work yet monthly cash and net profit remain thin
+    forbid: NEVER manage agency performance or trigger new hires solely by hitting high utilization percentages without pairing utilization with Average Billable Rate (ABR = AGI / Delivery Hours).
+    unless: Unless your Average Billable Rate is already verified at >=2.5-3.5x your Average Cost Per Hour across every active service line.
+    instead: Multiply Delivery Hours by ABR across each client to diagnose rate-vs-volume leakage, and reprice or rescope low-ABR accounts before adding headcount.
+    why: Utilization measures hours worked, not dollars earned per hour; scaling headcount into underpriced or over-serviced work simply multiplies fixed payroll commitments on negative-margin hours.
+    proof: "Parakeeto's busy-agency teardown contrasts two shops with identical $120k delivery cost: Agency A (1,400 hrs, 67% utilization, $95 ABR) nets $13k delivery profit, whereas Agency B (1,150 hrs, 55% utilization, $160 ABR) nets $64k—nearly 5x profit while less busy."
+    src: https://www.parakeeto.com/blog/why-agency-busy-utilized-but-not-profitable/
+  - id: BIZ-450
+    subdomain: client_concentration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: You realize a single anchor client exceeds 25-35% of your AGI and panic-launch outbound to bring in dozens of small retainers.
+    forbid: DO NOT try to fix a >25% gorilla-client concentration problem by chasing a high volume of small project clients.
+    unless: Unless you are intentionally pivoting your entire business model from bespoke enterprise work to high-volume productized retainers.
+    instead: "Stop pursuing small-project volume and target one or two comparable whale-sized accounts to materially dilute the dominant client's percentage of AGI."
+    why: Adding five $25k projects barely dents a $1M client on a $2.5M P&L while overwhelming project management and diluting team focus—only peer-sized accounts move concentration math back below 25%.
+    proof: "2Bobs podcast ('Six Hidden Benefits of Client Concentration'): Blair Enns explicitly warns agencies with concentration risk to stop chasing high-volume small projects and land another big client to water down the risk."
+    src: https://2bobs.com/podcast/six-hidden-benefits-of-client-concentration
+  - id: BIZ-454
+    subdomain: agency_pnl_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: agency_owner
+    if: Aggressive pipeline growth coincides with shrinking bank balances or constant cash-flow stress
+    forbid: DO NOT scale outbound sales or headcount on service lines whose project-level Delivery Margin sits below 60% of AGI
+    unless: Explicitly loss-leading paid discovery audits strictly capped in hours that convert >50% into 65%+ margin retainers.
+    instead: Calculate client- and project-level Delivery Margin (AGI minus direct delivery labor) before scaling acquisition, and reprice, re-scope, or cut offerings under 60% project delivery margin
+    why: Every new sale locks in working-capital outlays for payroll 30-60 days before client collection; when delivery margin is too thin to absorb overhead and non-billable gaps, top-line growth multiplies cash burn.
+    proof: "Parakeeto's Definitive Guide to Agency Profitability explicitly warns that selling more low-margin services worsens cash flow and can shut an agency down, setting 60-70% project delivery margin as the floor to yield 50-55%+ P&L delivery margin."
+    src: https://www.parakeeto.com/blog/how-to-calculate-profitability-for-your-marketing-agency-clients-and-projects-the-definitive-guide/
+  - id: BIZ-460
+    subdomain: pricing_floor
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: productized_agency_owner
+    if: Pricing a monthly unlimited or full-stack productized service subscription below $3,000-$5,000/month.
+    forbid: NEVER anchor a flat-rate creative or technical productized subscription at $499-$1,500/month expecting volume to compensate for thin unit margins.
+    unless: "Fulfilling micro-tasks ($69-$79/mo like WP Curve's 30-minute WordPress fixes) via strict 30-minute task caps and global labor arbitrage."
+    instead: Raise flat-rate pricing via demand-based increments toward $3,000-$5,000+/month to filter out high-friction micromanagers and fund 50-70% delivery margins with fewer active clients.
+    why: Sub-$3k pricing paradoxically attracts the most demanding, churn-heavy buyers who treat the subscription like a full-time employee, forcing heavy management overhead that collapses margins.
+    proof: Brett Williams (Designjoy) started around $449-$500/mo in 2017 and repeatedly raised rates ($1k, $2k, to $4,995-$5,495/mo), cutting workload and churn while reaching ~$150k/mo solo across ~20-35 funded clients (Business Insider).
+    src: https://www.businessinsider.com/ux-designer-how-to-make-150000-a-month-freelance-2022-5
+  - id: BIZ-461
+    subdomain: scope_containment
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: productized_agency_owner
+    if: Enterprise or mid-market buyers ask for bespoke strategy, multi-week brand overhauls, or custom integrations inside a flat-rate subscription.
+    forbid: NEVER absorb custom, open-ended, or bespoke enterprise deliverables into a flat-rate productized tier as a relationship favor.
+    unless: The bespoke enterprise engagement is priced as a standalone value-based custom contract with dedicated senior margin (60%+).
+    instead: Lock the subscription to a strictly enumerated deliverable menu with explicit exclusions and route out-of-box requests into a separate scoped change order or higher-ticket offer.
+    why: Bespoke enterprise scope shatters repeatable SOPs, forces senior founder intervention, balloons delivery hours against fixed AGI, and collapses effective hourly rate below labor cost.
+    proof: Greg Hickman scaled System.ly to ~$650K-$700K/yr on custom work before burning out as the bottleneck; at AltAgency he mandates predefined problem/deliverable/timeframe/price boxes (Retained Trust Ep. 42).
+    src: https://www.retainedtrust.com/ep42-the-service-ladder-greg-hickman-on-productization-and-building-lean-agencies/
+  - id: BIZ-470
+    subdomain: capacity_and_bench
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: devshop_founder
+    if: You have optimistic late-stage sales conversations and want to hire full-time senior developers onto the bench so delivery can start immediately upon closing
+    forbid: NEVER hire salaried senior engineers onto an unbilled bench ahead of signed SOWs without verified pipeline lead-time and 3+ months of cash reserves covering loaded payroll.
+    unless: You hold 6+ months of liquid cash runway and an active backlog of signed, deposit-paid SOWs delayed only by onboarding.
+    instead: Keep core W-2/full-time engineering headcount sized to committed baseline revenue (55% or less of AGI), and flex surge capacity with vetted fractional specialists or pre-vetted contractor pools tied directly to signed deposits.
+    why: A single senior developer sitting unbilled for 60 days while sales cycles slip consumes the gross profit generated by two fully billed peers, breaking your 55% payroll-to-AGI ceiling and forcing panicked discount selling.
+    proof: "Tony Wilson (Accquip CPA, The DevLaunch Podcast) warns that idle salaried bench time rapidly bleeds dev-shop cash flow; João Nina Matos (Futovia) avoids traditional W-2 bench bloat by running lean core squads backed by automation and specialized contractor pools, while AMI's 55-25-20 benchmark caps total people cost at 55% of AGI."
+    src: https://www.youtube.com/@accquip3320
+  - id: BIZ-472
+    subdomain: delivery_margin_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: devshop_founder
+    if: Evaluating dev shop health solely by monthly bank balance or net income without separating direct delivery labor cost from overhead and AGI
+    forbid: NEVER track only bottom-line net profit on your P&L while ignoring project-level Delivery Margin and Effective Hourly Rate.
+    unless: Only for temporary, explicitly approved loss-leader discovery phases capped at <2 weeks with a contracted transition to full-margin implementation.
+    instead: Measure Delivery Margin = (Agency Gross Income - Direct Delivery Labor) / AGI every month per project and across the firm, enforcing a 50-65%+ P&L delivery margin floor (55-75% per project) alongside 20-30% overhead.
+    why: Overhead cuts cannot save a broken unit-economic engine; when direct developer cost exceeds 50% of gross income, scaling revenue simply scales operational stress and accelerates cash burn.
+    proof: Marcel Petitpas (Parakeeto) and Tony Wilson (Accquip) demonstrate that net profit is a lagging indicator; an agency with <45% delivery margin is structurally bleeding on labor/scope creep even before overhead hits the P&L.
+    src: https://www.parakeeto.com/blog/measuring-and-improving-your-agencys-profitabilty-the-2023-guide/
+  - id: BIZ-473
+    subdomain: exit_valuation_concentration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: overdone
+    geo: global
+    role: devshop_founder
+    if: Allowing one anchor US enterprise account to grow to 30-40%+ of monthly billings while the founder personally manages account escalation and architecture
+    forbid: NEVER let a single staff-augmentation client exceed 15% to 20% of total agency revenue or keep delivery dependent on founder heroics.
+    unless: Only as a deliberate, temporary bootstrap launchpad under 12 months while aggressively reinvesting cash flow into outbound diversification.
+    instead: Cap single-client revenue concentration under 10-15%, transition accounts from pure body-shopping to managed pods with documented SOPs, and decouple founder day-to-day involvement before seeking growth capital or an exit.
+    why: A 35% anchor client has unilateral pricing leverage and can bankrupt your shop with one budget freeze—and acquirers price that fragility straight out of your valuation via punitive earn-outs.
+    proof: TobinLeff M&A advisory and Auxo Capital valuation data show >20-25% client concentration and pure hourly staff-aug models compress exit multiples to 3x-6x EBITDA with heavy earn-outs, versus 8x-10x+ EBITDA for diversified managed-service shops (<10-15% concentration).
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/10-things-to-know-before-selling-my-business
+  - id: BIZ-480
+    subdomain: hiring_and_ai_ops
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: overdone
+    geo: global
+    role: seo_agency_owner
+    if: Firing experienced SEO strategists and editors to operate client accounts with bare-bones LLM automation and junior prompt operators.
+    forbid: NEVER execute mass layoffs of senior SEO strategists and human editors to run client retainers on unassisted AI workflows just to inflate short-term EBITDA.
+    unless: Unless cutting genuinely redundant non-delivery admin overhead while expanding senior editorial QA and client-facing strategy capacity.
+    instead: Pair AI agentic loops (research, schema, internal-link audits, programmatic drafts via Claude Code or Make.com) with retained senior editors and strategists to lift revenue per FTE above $200K-$250K without quality collapse (Eric Siu / Single Grain & Matt Diggity).
+    why: Cutting delivery experts prematurely for AI hype destroys editorial QA, credibility, and strategic nuance—triggering rapid client trust loss and account churn that erases any short-term payroll savings.
+    proof: "Eric Siu & Neil Patel (Marketing School episode 'AI Layoffs Backfired For This Marketing Agency') and Clearscope/Single Grain AEO webinar; Forge / Learn to Scale 2025 benchmarks ($250K+ specialist revenue/FTE vs. <$120K distress threshold)."
+    src: https://www.youtube.com/watch?v=OorMoGi6DIs
+  - id: BIZ-481
+    subdomain: agency_pnl
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: global
+    role: seo_agency_owner
+    if: Expanding a specialized SEO/content agency into full-service web dev, social, PR, and custom builds to grow ARR past 25-50 FTEs.
+    forbid: NEVER bolt on unproductized side services (custom dev, social media, full-service creative) just to chase top-line revenue while scaling headcount past 10-25 employees.
+    unless: Unless acquiring or spinning up an autonomous, separately P&L-managed practice with dedicated leadership and pre-validated 60%+ delivery margin.
+    instead: Keep the service catalog narrow and scale repeatable core SEO/GEO/Paid-Search pods—maintaining $180K-$250K+ revenue per FTE and 19-30% net profit margins (Promethean Research / WEBRIS verticalized legal model).
+    why: "Agency profitability follows an inverted scale curve when breadth replaces focus: 50+ FTE agencies average 8% net margin vs. 19% for <10-person studios, and adding unproductized services cuts net margin 3x (10% vs. 30%)."
+    proof: "Promethean Research 'How Profitable Are Digital Agencies?' (2025) & '2026 State of Digital Services' (via Forge Benchmarks): 0-9 FTE studios average 19% net margin vs. 8% at 50+ FTEs; agencies that reduced services hit 30% net margin vs. 10% for those that expanded services."
+    src: https://forge.so/agency-benchmarks
+  - id: BIZ-482
+    subdomain: agency_ma_exit
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: overdone
+    geo: global
+    role: seo_agency_owner
+    if: Letting one anchor SEO client grow past 25% of agency revenue—or relying on volatile project spikes—while planning an M&A exit.
+    forbid: NEVER allow any single client to exceed 25% of annual agency billings or assume headline Adjusted EBITDA alone will command cash-at-close exit multiples.
+    unless: Unless the anchor account is locked into a multi-year non-cancellable enterprise contract and the owners are executing an explicit cash-harvest (non-exit) hold strategy.
+    instead: Maintain a balanced roster of ~8-15 core retainer clients with every single account capped under 20-25% of billings (2Bobs / Peter Kang) and build Quality-of-Earnings (QofE) Margin Stability and Net Revenue Retention (TobinLeff).
+    why: M&A buyers underwrite Earnings Quality and Margin Stability, not just trailing EBITDA; >25% client concentration or >40% project churn triggers severe multiple haircuts and converts upfront cash at close into risky multi-year earn-outs.
+    proof: "TobinLeff (Holt Vaughn, 'What Buyers Actually Underwrite When Buying an Agency') + 2Bobs / Peter Kang client concentration rule (8-15 clients, max <25% per client) + Focus Digital 2026 churn data (retainers 18% annual churn / 56-mo lifespan vs. projects 42% / 24-mo)."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/what-buyers-actually-underwrite-when-buying-an-agency
+  - id: BIZ-488
+    subdomain: agency_exit_valuation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: ai_agency_owner
+    if: When building an AI automation agency toward an eventual M&A exit or capital raise
+    forbid: "NEVER classify repeat one-off AI build fees or handshake monthly arrangements as \"recurring revenue\" when forecasting agency valuation or exit readiness."
+    unless: Unless the founder explicitly treats the agency as a zero-exit cash-flow lifestyle vehicle.
+    instead: Paper 50-60%+ of revenue in contracted, multi-month managed AI operations agreements with documented SOPs and non-founder account leads, and negotiate AGI/revenue floors plus overhead caps in any LOI earn-out.
+    why: Buyers discount headline multiples and lock 30-50% of deal value inside multi-year EBITDA earn-outs when revenue must be re-won every quarter or walks out the door with the founder.
+    proof: TobinLeff M&A benchmarks show project-heavy or owner-dependent agencies stall at 3x-4x adjusted EBITDA (versus 6x-8x+ for low-concentration recurring shops) because Quality of Earnings reviews strip uncontracted revenue into 1-3 year contested earn-outs.
+    src: https://tobinleff.com/how-earnouts-work-when-selling-your-agency-12-key-elements/
+  - id: BIZ-492
+    subdomain: pass_through_float
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: bad_timing
+    geo: global
+    role: agency_owner
+    if: Running paid media (Meta, Google, programmatic) or third-party production pass-throughs for clients who demand Net-30 to Net-90 reimbursement terms.
+    forbid: NEVER front client ad spend or third-party media buys on agency credit lines while billing the client Net-30/60—and never treat pass-through media spend as agency revenue.
+    unless: When the agency uses dedicated non-recourse media factoring or collects 100% cleared wire pre-funding before any ad spend is committed on the platform.
+    instead: Have clients put their own payment method directly inside ad platforms, or require 100% media pre-funding in a segregated pass-through account before launch, separate pass-through costs from Agency Gross Income (AGI), and charge 15-20% media / 25-50% vendor management fees as explicit line items.
+    why: Because ad platforms bill the cardholder immediately while enterprise clients take 30-90 days to reimburse, a single client dispute over ROAS or bankruptcy leaves the agency legally liable for six-figure media debt that can wipe out annual agency profit.
+    proof: Predawn Accounting shows $40,000 in pass-through ad spend distorts revenue and margins if not separated into AGI; Karl Sakas advises shifting media direct to clients to eliminate float risk, and Sidekick Accounting benchmarks 15-20% media and 25-50% subcontractor management fees.
+    src: https://predawnaccounting.com/ad-agency-accounting-practical-guide/
+  - id: BIZ-497
+    subdomain: payroll_runway
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: agency_owner
+    if: An agency experiences rapid revenue growth past $5M and expands fixed headcount, management layers, and rich internal perks faster than per-client contribution margin.
+    forbid: NEVER scale W-2 headcount and employee-first perks ahead of contribution margin or treat internal team happiness as a substitute for client profitability accountability.
+    unless: Operating profit after all perks and loaded payroll consistently exceeds 25% of AGI with documented 6+ months cash runway.
+    instead: Anchor every headcount and role addition to client contribution margin and Revenue Per Employee targets, consolidating overlapping specialist seats through standardized workflows and automation before adding salaried layers.
+    why: High fixed OPEX and non-billable perk bloat feel sustainable during market tailwinds, but any platform shift or client pullback immediately crushes operating cash flow and forces traumatic mass layoffs that damage retention.
+    proof: "Taylor Holiday (CEO of Common Thread Collective) detailed on eCommerceFuel Episode 615 ('Focusing on Employee Happiness Almost Destroyed Taylor Holiday's Business') how scaling to ~180 employees with heavy perk overhead forced painful layoffs down to under 75 employees before restructuring into leaner, tech-enabled Profit Engineers restored record margins."
+    src: https://www.ecommercefuel.com/focusing-on-employee-happiness-almost-destroyed-taylor-holidays-business-rerun/
+  - id: BIZ-503
+    subdomain: utilization_pnl
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: overdone
+    geo: global
+    role: si_partner_agency
+    if: Pushing delivery implementers above 80%–85% utilization on fixed-fee CRM/ERP projects to maximize perceived billable efficiency
+    forbid: NEVER optimize SI delivery teams past 75%–80% firm-wide utilization or judge fixed-fee project health by raw utilization instead of Effective Hourly Rate (EHR)
+    unless: Pure staff-augmentation body-shopping billed strictly hourly with zero fixed-fee rework liability
+    instead: Target 55%–65% firm-wide utilization (Karl Sakas / SPI benchmarks) and track project Effective Hourly Rate (Revenue / Actual Hours) weekly against a 2.5x–3.5x Average Cost Per Hour threshold (Parakeeto)
+    why: Over-utilized teams skip peer code review and data validation, causing migration defects and scope creep that drive EHR below labor cost—meaning the agency loses cash faster the busier it looks
+    proof: Marcel Petitpas (Parakeeto) & Karl Sakas benchmarks show healthy agency-wide billable ratios sit at 60%–65% (SPI Research avg ~66%–68%) and EHR must clear 2.5x–3.5x ACPH for 70%+ delivery margin
+    src: https://www.parakeeto.com/blog/utilization-rate-calculator/
+  - id: BIZ-505
+    subdomain: incident_response_pricing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: mssp_agency_owner
+    if: "Pricing a recurring managed security or MSP support agreement where clients expect \"all-inclusive\" coverage when a major cyber incident occurs"
+    forbid: NEVER include unlimited incident-response remediation, ransomware recovery, or forensic eradication inside a flat-rate monthly MSP or MSSP retainer.
+    unless: Parametric or reinsured cyber-warranty structures explicitly underwritten by a third-party insurance carrier with capped per-incident payout limits.
+    instead: Separate monthly readiness (tabletop drills, EDR monitoring, SLA response) from active incident remediation, billing active DFIR and system rebuilding via pre-negotiated emergency hourly rates, prepaid hour blocks, or a separate SOW.
+    why: Flat-rate emergency remediation destroys unit economics during a multi-day ransomware wipeout while legally signaling to the client that the agency acts as an insurer guaranteeing full business resumption regardless of root cause or labor hours.
+    proof: "Attorney Brad Gross and Huntress channel guidance note that a single ransomware event routinely consumes 100+ emergency engineering, forensic, and rebuild hours—instantly inverting a ~$500/month flat retainer into catastrophic loss and turning the MSP into a \"slow-moving target\" for lawsuits."
+    src: https://bradleygross.com/msp-one-share/
+  - id: BIZ-509
+    subdomain: partner_compensation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: professional_firm_partner
+    if: Recruiting lateral rainmakers to grow a boutique or mid-market law partnership by offering guaranteed multi-year compensation packages
+    forbid: NEVER lock a professional partnership into multi-year fixed lateral partner compensation guarantees unbacked by realized collections
+    unless: Backed by dedicated external private equity or corporate balance-sheet reserves rather than legacy partner profit pools
+    instead: Tie lateral partner compensation strictly to realized collections and net contribution margin, using performance-gated earn-outs and deferred vesting rather than fixed guarantees
+    why: "When a guaranteed lateral's portable book underperforms or macroeconomic demand dips, fixed guarantees become rigid liabilities borne by legacy partners, sparking a psychological partner bank run where top producers defect with their clients and liquidate the firm within months"
+    proof: Postmortems of Dewey & LeBoeuf, Howrey, and Bingham McCutchen by Harvard Law School Center on the Legal Profession identify unfulfillable fixed lateral guarantees as a primary catalyst for rapid partner flight and firm collapse
+    src: https://clp.law.harvard.edu/knowledge-hub/magazine/issues/why-law-firms-collapse/why-law-firms-collapse/
+  - id: BIZ-511
+    subdomain: contract_indemnity_solvency
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: wrong_regime
+    geo: US
+    role: ae_firm_principal
+    if: A hospital, institutional owner, or general contractor presents a non-standard bespoke contract on a rush job and claims their legal department never modifies indemnification or standard-of-care wording.
+    forbid: "DO NOT sign owner-drafted agreements containing 'highest quality', 'perfect design' warranties, or upfront 'defend and indemnify' clauses regardless of professional negligence."
+    unless: "Your E&O broker and construction coverage counsel confirm in writing that a specific endorsement covers the exact contractual obligation (note: standard E&O carriers virtually never cover upfront duty-to-defend)."
+    instead: "Lead with AIA/EJCDC/CASE standard-of-care language tied to ordinary negligence, strike 'defend' obligations (retaining indemnity strictly to the extent caused by your negligent acts), or walk away if the client refuses."
+    why: Professional Liability (E&O) insurance only responds to negligent acts measured against the prevailing standard of care; contractual guarantees of perfection or non-negligent legal defense become 100% uninsured out-of-pocket liabilities.
+    proof: "CASE's Contracts Survey (Steve Schaefer, PE, STRUCTURE Magazine) documents a Midwest hospital demanding its building designers pay legal defense costs against patient Legionnaires' disease lawsuits under an onerous defend-and-indemnify contract—exposures excluded by E&O policies that only cover ordinary standard-of-care negligence, capable of bankrupting a firm."
+    src: https://www.structuremag.org/article/case-on-contracts/
+  - id: BIZ-513
+    subdomain: working_capital
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: bad_timing
+    geo: global
+    role: event_agency_owner
+    if: Signing a corporate experiential or trade-show activation carrying 70-80% third-party pass-through costs under enterprise Net-60 or Net-90 payment terms.
+    forbid: NEVER advance 50% upfront and 40% pre-load-in venue, AV, or fabricator deposits on agency cash or credit cards before collecting matching cleared client funds.
+    unless: Agency holds a dedicated receivables factoring facility or committed credit line explicitly sized and priced into a 3-5% pass-through financing fee.
+    instead: Decouple pass-through billing from Net-60 fee terms using a Net-0 production deposit clause requiring 75-100% of committed vendor deposits to clear before binding suppliers.
+    why: Enterprise procurement delays of 60-90 days collide with rigid vendor 50%-down and 40%-pre-load-in payment schedules; scaling one flagship activation turns the agency into an involuntary bank where a single delayed invoice bankrupts working capital.
+    proof: Frank McKeon (NowCorp) and Motion Advisory Partners document event agencies carrying 75-80% pass-throughs ($800K on a $1M project) where Net-60/90 client terms against upfront/Net-10 vendor schedules trigger fatal cash squeezes.
+    src: https://nowcorp.com/resources/cash-flow-for-marketing-agency-enterprise-clients/
+  - id: BIZ-514
+    subdomain: treasury_escrow
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: UK
+    role: event_agency_owner
+    if: Holding upfront client production deposits for multiple overlapping live activations while operating cash tightens between milestone collections.
+    forbid: "DO NOT commingle Event B's upfront client vendor deposits into general operating cash to fund agency payroll, overhead, or Event A's budget overruns."
+    instead: Ring-fence client production funds in project-tracked sub-accounts and run a live dated Cash-Flow-at-Risk matrix separating cash collected from unpaid vendor liabilities.
+    why: "Using next month's client deposits as operating float creates Ponzi-like fragility; when one client cancels or delays, vendors go unpaid, suppliers refuse load-in, and insolvency creditors pursue preference clawbacks."
+    proof: Ellipsis Entertainment (Layered Reality, behind Elvis Evolution) collapsed into liquidation owing >£20M across unpaid suppliers and staff, while Climax Promotions folded owing >£4M to local festival vendors and traders.
+    src: https://www.artsprofessional.co.uk/news/exclusive-company-behind-elvis-evolution-show-collapsed-owing-more-than-20m
+  - id: BIZ-517
+    subdomain: insolvency_debt_cascade
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: wrong_regime
+    geo: global
+    role: gamedev_agency_owner
+    if: Opening satellite VFX or game-art facilities across subsidy hubs (Montreal, London, Culver City, India) using debt facilities to bridge operations while awaiting regional tax rebates.
+    forbid: NEVER finance multi-country studio expansion with corporate debt predicated on lagging government tax-credit rebates and thin VFX service margins.
+    unless: Debt-free expansion funded entirely from pre-collected customer mobilization deposits or parent-equity cash reserves.
+    instead: Expand international hubs only against non-cancellable multi-year client capacity commitments, model working capital for 12–18 month tax-credit collection lags, and keep debt service inside worst-case trough EBITDA.
+    why: Regional tax rebates arrive 12–18 months after monthly payroll clears; when industry strikes or greenlight freezes hit incoming volume, fixed multi-country leases and debt covenants trigger simultaneous cross-border insolvency.
+    proof: Technicolor Group (MPC, The Mill, Mikros Animation) collapsed in Feb 2025—shutting Culver City (200+ layoffs), entering UK administration, and filing a Canadian NOI listing ~$49M CAD liabilities vs ~$30M CAD assets amid strikes and debt overload.
+    src: https://www.screendaily.com/news/vfx-giant-technicolor-on-verge-of-administration/5202334.article
   - id: BIZ-140
     subdomain: startup_cash_flow_contingency
     tier: A
@@ -1223,6 +1791,125 @@ walls:
     why: "Unless held in a segregated trust account, withheld retentions sit in the main contractor's general operating cash; when the main contractor enters administration, subcontractors rank as unsecured creditors and lose years of earned margin overnight."
     proof: "UK licensed insolvency practitioner Louise Longley reported via Red Flag Alert Q2 2026 data that 101,568 UK construction businesses sat in significant financial distress—the #1 sector for Creditors' Voluntary Liquidation enquiries—with retention disputes commonly triggered in final months before upstream collapse wipes out unsecured sub balances."
     src: https://www.insolvencypractitioners.co.uk/sectors/construction-businesses
+  - id: BIZ-438
+    subdomain: agency_pnl_unit_economics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: agency_cfo
+    if: Your P&L shows overhead exceeding the 20-30% of AGI benchmark (Admin 8-12%, S&M 8-14%, Facilities 4-6%) and net profit below 15%
+    forbid: NEVER slash overhead expenses like admin, sales, marketing, or tooling first when overhead exceeds 30% of AGI before auditing whether low Delivery Margin or under-earned AGI is distorting the denominator.
+    unless: Unless Delivery Margin already exceeds 55% of AGI and specific facilities, software, or administrative headcount are demonstrably bloated above peer benchmarks.
+    instead: Check Delivery Margin, Utilization, and Average Billable Rate first; if overhead dollars are reasonable for your headcount, fix under-earned AGI through pricing, scoping, and utilization rather than starving sales and ops.
+    why: When AGI underperforms capacity due to low rates or utilization, overhead looks bloated purely as a ratio; cutting S&M and ops infrastructure destroys pipeline and delivery velocity while leaving unit economics broken.
+    proof: "Parakeeto's 2023 Profitability Guide flags that most audited agencies obsess over cutting overhead when it reads >30% of AGI, even though their overhead spend fits team size and the true deficit is depressed AGI from low ABR or utilization."
+    src: https://www.parakeeto.com/blog/measuring-and-improving-your-agencys-profitabilty-the-2023-guide/
+  - id: BIZ-441
+    subdomain: capacity_utilization_ops
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: agency_cfo
+    if: A fixed-fee project or retainer runs over its scoped budget and team members log extra delivery time to protect project budget metrics
+    forbid: DO NOT allow producers or PMs to log unbilled client overages as non-billable internal time or omit eaten hours when calculating utilization and project profitability.
+    unless: Unless the work is strictly internal R&D, marketing, or training with zero deliverable connection to any paying client account.
+    instead: Require all client-related time—including unbilled rework, internal fixes, and out-of-scope favors—to be tagged as Delivery Hours on the client/project so ABR and capacity reflect reality.
+    why: Hiding over-budget client hours as non-billable makes projects look artificially profitable, inflates apparent available capacity in scheduling tools, and causes PMs to double-book already overloaded staff.
+    proof: Scoro (citing Agency Ops Consultant Freia Muehlenbein) warns teams routinely hide unexpected client hours as non-billable, creating phantom spare capacity, while Parakeeto Ep. 124 shows eating 25 hours on a 100-hr/$15k project drops true ABR from $150/hr to $120/hr.
+    src: https://www.scoro.com/blog/agency-utilization/
+  - id: BIZ-455
+    subdomain: agency_exit_valuation
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: agency_owner
+    if: Calculating agency profitability or preparing financials for valuation and M&A readiness
+    forbid: NEVER omit a fair-market owner salary from your P&L labor line when claiming a 15% to 20% EBITDA profit margin
+    unless: Early-stage (<$300k AGI) bootstrapped shops explicitly tracking founder-sweat-equity draw separately from long-term unit economics.
+    instead: Book a full market-rate executive salary for the founder(s) inside the 55% loaded-labor bucket before measuring whether net EBITDA hits the 15-20%+ target
+    why: Taking a $60k salary while claiming $240k EBITDA creates a phantom 20% margin; any acquirer or replacement CEO instantly re-prices that gap, wiping out half the enterprise value overnight.
+    proof: TobinLeff M&A Value Drivers advisory specifies that buyers normalize financials by deducting fair-market owner salaries first, expecting 15-20%+ adjusted EBITDA afterward; sub-15% normalized agencies drop to 3-4x multiples vs. 6x+.
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/articles/value-drivers-to-increase-your-agencys-value-and-your-net-worth
+  - id: BIZ-464
+    subdomain: power_user_economics
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: productized_agency_owner
+    if: Modeling subscription margins around the gym-membership Law of Subscribed Non-Usage in an unlimited creative or dev service.
+    forbid: NEVER build unit-economic projections assuming light users will permanently stay subscribed to subsidize negative-margin power users.
+    unless: Per-task scope is strictly micro-capped (e.g., 30-minute fixes) and fulfilled via standardized global labor arbitrage.
+    instead: Price every seat so even a 100%-utilized power user (inside the 1-active-task gate) yields >=50% gross margin, backed by strict task-sizing and complexity exclusions.
+    why: "Unlike $30/mo consumer gyms, B2B buyers audit a $1,500-$5,000/mo line item: light users cancel once their backlog clears while power users remain and consume 100% of fulfillment capacity."
+    proof: Postmortems of $499-$2,000/mo unlimited design shops show light users churn after 1-2 months while heavy users tie up full-time senior designers, collapsing net margins and forcing pivots to scoped tiers (ManyRequests).
+    src: https://manyrequests.com/blog/productized-service-guide
+  - id: BIZ-476
+    subdomain: infrastructure_unit_economics
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: outbound_agency_owner
+    if: "Scaling an outbound agency's client roster and domain count into the 50 to 200+ inbox range under fixed client retainers."
+    forbid: NEVER scale high-volume agency infrastructure on retail per-seat Google Workspace pricing when managing 50 to 200+ sending domains.
+    unless: Low-volume account-based outreach (<15 total mailboxes) funded directly on client-owned corporate billing.
+    instead: Adopt flat-rate or bulk cold-email infrastructure with automated SPF/DKIM/DMARC provisioning while retaining domain ownership via DNS records, keeping infrastructure overhead predictable as clients scale.
+    why: Retail per-seat pricing turns infrastructure into a linear tax that grows faster than retainer profit while manual DNS administration burns senior ops hours, quietly squeezing agency net margins during rapid client onboarding.
+    proof: Inframail cost benchmarks show retail Google Workspace Business Starter runs $350-$420/month at 50 inboxes and climbs to $1,680/month at 200 inboxes (plus 12+ hours of manual DNS setup per 50 domains vs. <10 minutes automated), eroding 15-20% agency net margins; Lead Gen Jay similarly warns against paying $9-$10/mailbox retail.
+    src: https://inframail.io/blog-detail/cold-email-infrastructure-comparison-inframail-vs.-google-workspace-vs.-maildoso
+  - id: BIZ-506
+    subdomain: siem_unit_economics
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: mssp_agency_owner
+    if: Reselling consumption-priced SIEM platforms (e.g., Splunk, Microsoft Sentinel) to SMB clients under predictable fixed monthly pricing
+    forbid: NEVER absorb uncapped per-GB SIEM log ingestion costs inside a fixed-fee per-seat or per-endpoint MSSP contract.
+    unless: Endpoint- or asset-priced SIEM/MDR backends that contractually decouple monthly platform licensing from gigabytes ingested per day.
+    instead: Filter and route raw telemetry upstream through a pipeline (e.g., Cribl or NXLog) to strip debug noise and divert compliance logs to cheap object storage, while adding a contractual >20% ingestion-spike baseline clause and daily anomaly alerts.
+    why: "Per-GB SIEM pricing aligns financial penalties with security emergencies: an unannounced app debug flag or brute-force storm doubles ingestion overnight, crushing fixed-fee gross margins and creating a dangerous incentive for engineers to blindly drop critical logs to save budget."
+    proof: "Cribl and NXLog SIEM benchmarks show enterprise log volumes grow 20%–50% YoY, triggering 1.5x–2x tiered overage penalties; during an active breach, diagnostic/failed-login floods make the MSSP's worst security day its most expensive billing day."
+    src: https://cribl.io/blog/understanding-siem-costs/
+  - id: BIZ-510
+    subdomain: capital_structure
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: bad_timing
+    geo: US
+    role: professional_firm_partner
+    if: Drafting or updating a law or accounting partnership agreement governing partner capital accounts and withdrawal rights
+    forbid: NEVER permit departing partners to withdraw their full contributed capital immediately upon exit without multi-year repayment staggering
+    unless: Single-owner LLC or corporate entity with zero multi-partner equity buy-in capital accounts
+    instead: Amend partnership agreements to stagger departing-partner capital repayments over multiple years and cap aggregate annual capital outflows relative to firm cash flow
+    why: Because professional firm assets walk out the door every night, un-staggered capital return clauses force a shrinking partnership to bleed cash reserves right when revenue drops, turning manageable attrition into an irreversible liquidity death spiral
+    proof: "Columbia Law School analysis of Howrey's 2011 collapse documents how massive immediate capital payouts to departing partners while overall revenues dropped starved operating liquidity and prevented turnaround"
+    src: https://law-economic-studies.law.columbia.edu/sites/law-economic-studies.law.columbia.edu/files/content/docs/why_law_firms_collapse_11.0.pdf
   - id: BIZ-156
     subdomain: trademark_dispute_insolvency_leverage
     tier: B
@@ -1254,6 +1941,27 @@ walls:
     src: https://acquiringminds.co/articles/jed-morris-buyer-beware
     extra_src:
       - https://acquiringminds.co/articles/edgar-galindo-structure-landscapes
+  - id: BIZ-458
+    subdomain: client_portfolio_hygiene
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: overdone
+    geo: global
+    role: agency_owner
+    confirmations: 3
+    if: Expanding a flagship enterprise retainer or pausing outbound business development while servicing a massive anchor account
+    forbid: "DO NOT allow any single \"gorilla\" client to exceed 20% to 25% of total agency AGI or top three clients to exceed 50%"
+    unless: Newly launched (<12 month) spin-out agencies operating on an anchor launch client with a locked 12+ month termination fee and active diversification sprint.
+    instead: Enforce a hard 20-25% single-client concentration ceiling via continuous outbound pipeline and, if breached, ring-fence variable contractor labor around the excess scope while aggressively diversifying accounts
+    why: Once a single client owns 30%+ of AGI, you lose all negotiating leverage on scope and rates, and a sudden CMO change forces immediate solvency-threatening layoffs.
+    proof: Drew McLellan (AMI), Parakeeto, and TobinLeff M&A all pinpoint >20-25% single-client concentration as an existential insolvency trigger that strips pricing power and forces buyers to slash valuation or shift price into earn-outs.
+    src: https://www.parakeeto.com/glossary/client-concentration/
+    extra_src:
+      - https://agencies.co/client-concentration-agency-sale/
+      - https://sakasandcompany.com/client-demands-discount/
   - id: BIZ-388
     subdomain: sale_leaseback_trap
     tier: S
@@ -3440,6 +4148,159 @@ walls:
     why: Ramp-up volume almost always arrives slower than founders model while fixed standing charges start on day one, starving working capital during quiet winter months before word-of-mouth ever matures.
     proof: VEA Group documents that rent, business rates, standing utilities, equipment finance, and base rota cost virtually the same on a wet Tuesday in February as on a busy Saturday in July; committing to a lease that only works at forecast volume turns the forecast itself into an unforgiving fixed cost.
     src: https://veagroup.com/knowledge/why-do-coffee-shops-fail
+  - id: BIZ-439
+    subdomain: capacity_utilization_ops
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: overdone
+    geo: global
+    role: agency_cfo
+    if: You are setting annual utilization KPIs, forecasting hiring triggers, or building a capacity model for delivery producers and managers
+    forbid: DO NOT set sustained annual utilization targets at 90%+ across your team or exclude paid time off, holidays, and internal admin from your gross capacity denominator.
+    unless: Unless measuring short 2-to-4-week sprint peaks for pure individual contributors where management explicitly absorbs subsequent recovery bench time.
+    instead: Compute Utilization = Delivery Hours / Gross Capacity using full paid hours (e.g., 2,080 hrs/year including PTO), targeting 50-60% blended agency-wide, 60-80% annual for pure producers (75-80% weekly), and 35-50% for managers.
+    why: Demanding 90%+ annualized utilization leaves zero buffer for scoping errors, sickness, sales support, or process improvement—forcing unpaid weekend overtime that drives senior producer churn and quality collapse.
+    proof: "Parakeeto's Utilization Calculator sets 50-60% whole-agency and 60-80% producer annual targets on 2,080h gross capacity (1,350h = 65%), while Scoro benchmarks 75-80% for producers, 35-50% for managers, and warns >90% triggers chronic burnout and turnover."
+    src: https://www.parakeeto.com/blog/utilization-rate-calculator/
+  - id: BIZ-449
+    subdomain: client_concentration
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: overdone
+    geo: global
+    role: agency_owner
+    if: One enterprise account expands across multiple departments and begins generating more than a quarter of your net fee billings after pass-through COGS.
+    forbid: NEVER allow a single client—including combined divisions of the same parent company—to silently drift above 25% of Agency Gross Income (AGI) without active dilution.
+    unless: Unless you deliberately accept temporary concentration as a stepping stone to a bigger stage while aggressively hunting a peer-sized second anchor client.
+    instead: Track combined parent-entity revenue as a share of AGI monthly, treat 25% as an active concentration alert, and enforce margin/prepayment guardrails before reaching the 35% existential watershed.
+    why: Once a single client exceeds 25-35% of AGI, fear of losing them turns your firm into an account-driven hostage that swallows scope creep, cuts margins, and faces catastrophic layoffs or closure if that client changes leadership.
+    proof: "2Bobs ('Six Hidden Benefits of Client Concentration') & Parakeeto: David C. Baker flags >25% combined fee billing as concentration risk and ~35% as a fatal watershed; Parakeeto notes largest clients are often the least profitable."
+    src: https://2bobs.com/podcast/six-hidden-benefits-of-client-concentration
+  - id: BIZ-452
+    subdomain: agency_pnl_unit_economics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: global
+    role: agency_owner
+    if: Setting annual agency headcount, raises, or office/SaaS overhead budgets above $1M AGI
+    forbid: DO NOT let fully loaded employee compensation exceed 55% to 60% of Adjusted Gross Income (AGI) while letting overhead stay above 25%
+    unless: Intentional short-term (<2 quarter) investment phase funded by retained cash reserves to build a new practice area with signed pipeline.
+    instead: "Enforce Drew McLellan's 55/25/20 AGI allocation monthly (<=55% loaded labor, <=25% overhead, >=20% EBITDA) and freeze hiring or raise rates the moment loaded payroll crosses 60% of AGI"
+    why: Because agency payroll is semi-fixed while client retainers churn in 30-90 days, creeping above 60% loaded labor wipes out the 20% profit buffer and forces panic layoffs at the first lost account.
+    proof: Drew McLellan (Agency Management Institute, Build a Better Agency), reviewing financials across ~250 agencies/year, establishes 55% loaded labor / 25% overhead / 20% pre-tax profit of AGI as the survival benchmark; crossing 60-65% payroll compresses EBITDA into cash-flow danger.
+    src: https://agencymanagementinstitute.com/video/the-most-important-metric-for-agency-profitability/
+  - id: BIZ-459
+    subdomain: queue_gating
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: overdone
+    geo: global
+    role: productized_agency_owner
+    if: Offering an unlimited flat-rate monthly subscription for design, video, or development tasks.
+    forbid: NEVER allow clients to have multiple parallel requests in active production simultaneously on a single subscription seat.
+    unless: Client explicitly purchases multiple concurrent subscription seats priced linearly per active workstream.
+    instead: Enforce a strict 1-active-request-at-a-time queue (unlimited backlog, 1 active ticket worked in ~48-hour sprints) and charge a full second seat for concurrent workstreams.
+    why: Parallel active requests shatter throughput via constant context-switching and let a single power-user monopolize 100% of fulfillment capacity, inverting unit economics into negative gross margin.
+    proof: Brett Williams (Designjoy) scaled solo past $1M-$2M ARR across 20-25+ active clients at $4,995/mo strictly by capping active work to 1 request at a time with ~48-hour turnarounds (The Futur).
+    src: https://thefutur.com/watch/how-to-run-a-million-dollar-solo-design-agency
+  - id: BIZ-462
+    subdomain: async_delivery_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: productized_agency_owner
+    if: Running a low-friction, flat-rate productized service across 10 or more active clients simultaneously.
+    forbid: NEVER allow clients to book ad-hoc live Zoom calls, weekly status syncs, or unbounded Slack threads inside a high-volume productized subscription.
+    unless: "Client pays an explicit enterprise concierge surcharge ($10k+/mo) that funds a dedicated Account Manager's salary."
+    instead: Enforce async-only communication via structured ticket forms, Loom walkthroughs, and portal comments, or cap live calls strictly to 1-2 gated milestone workshops per phase.
+    why: Two 30-minute weekly syncs plus prep and follow-up across 25 clients burn 25+ hours per week of unbilled overhead, starving execution time and breaking 48-hour ticket SLAs.
+    proof: Brett Williams (Designjoy) manages 20-25+ concurrent clients solo with zero employees via a strict no-meetings Trello + Loom policy; Greg Hickman (AltAgency) restricts calls to structured milestone gates (Startup Founder Stories).
+    src: https://startupfounderstories.com/stories/brett-williams-designjoy
+  - id: BIZ-474
+    subdomain: estimation_scope_creep
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: devshop_founder
+    if: Selling fixed-price custom software engagements based on rough developer hour guesses while absorbing undocumented scope changes in Slack
+    forbid: NEVER quote fixed-bid software builds off developer optimism without tracking historical Effective Hourly Rate and realization >=95%.
+    unless: Only on narrowly bounded, repeatable productized templates where your team has delivered the exact architecture 5+ times with <5% variance.
+    instead: Price fixed-scope builds using historical hours-by-feature telemetry doubled from direct delivery cost (50-55%+ target gross margin), enforce paid discovery sprints first, and lock change-order gates whenever realization drops below 95%.
+    why: Developers naturally estimate happy-path coding time while ignoring integration bugs, QA cycles, and client revisions—turning a flagship fixed-bid logo into an unbilled cash drain.
+    proof: Tony Wilson (Accquip) and agency realization benchmarks show unmonitored estimation optimism and scope creep collapse fixed-bid margins below 30% as unbilled hours silently pile up outside the original SOW.
+    src: https://www.youtube.com/watch?v=vUXFmJfxz4k
+  - id: BIZ-475
+    subdomain: working_capital_runway
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: global
+    role: devshop_founder
+    if: Hiring 5 to 10 new offshore developers rapidly on thin margins while letting enterprise clients pay invoices on Net-45 or Net-60 terms
+    forbid: "NEVER scale outsourced headcount on Net-30/60 client receivables without tracking \"Days to $0 Cash Runway\" against biweekly payroll cycles."
+    unless: Only when backed by an undrawn working-capital credit facility or >=90 days of unencumbered cash reserves covering gross payroll.
+    instead: "Require upfront retainers or biweekly auto-billing synced ahead of developer payroll dates, track \"Days to $0 cash runway\" weekly, and enforce automated late-payment work-stoppage clauses before extending new headcount credit."
+    why: In staff augmentation, you pay developers every 14-30 days while enterprise clients pay 45-75 days after work begins; growing 30% per quarter without upfront deposits can bankrupt a profitable agency.
+    proof: Tony Wilson (Accquip) highlights that rapid headcount scaling on lagging AR creates a fatal working-capital trap where profitable-on-paper dev shops hit $0 cash runway and miss payroll during growth spurts.
+    src: https://accquip.com/
+  - id: BIZ-502
+    subdomain: contract_uat
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: global
+    role: si_partner_agency
+    if: Tying final 20%–30% SI implementation milestone invoices to open-ended client IT/business UAT sign-off without severity tiers or expiry clocks
+    forbid: NEVER leave UAT sign-off open-ended or allow cosmetic/Severity-3 requests and unstated requirements to freeze final milestone payments
+    unless: Time-and-Materials engagement billed bi-weekly in arrears with zero milestone holdback or retainage clauses
+    instead: Enforce contractual UAT entry criteria (SIT complete, users trained), a 10-business-day deemed-acceptance clock, Severity 1-only blockers, and conditional sign-off moving minor items to a post-launch backlog
+    why: "Client IT and busy ops users routinely stall UAT for months or treat testing as late requirements discovery, trapping 20%–30% of project cash that represents the agency's entire net profit margin"
+    proof: Developer.law & TimelineDigi ERP UAT governance guides document multi-month sign-off stalemates cured only by 10-business-day deemed-acceptance clauses and Severity-1-only blocking rules
+    src: https://developer.law/knowledge/acceptance-criteria-and-sign-off-clauses
+  - id: BIZ-512
+    subdomain: sealing_liability_qaqc
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: bad_timing
+    geo: US
+    role: ae_firm_principal
+    if: "A repeat contractor client asks your licensed PE/SE to quickly review and seal another engineer's plans or design-build component drawings to meet an immediate permit deadline."
+    forbid: "DO NOT seal or stamp third-party, out-of-state, or contractor-supplied structural plans 'as a favor' under deadline pressure before performing independent calculations and inter-subconsultant coordination checks."
+    unless: You are strictly providing an explicitly contracted, limited peer-review letter where the original Engineer of Record retains full sealing responsibility under state law.
+    instead: Complete and document full independent calculations, verify boundary/interface coordination across all design-build subconsultants, and pass every new or rushed engagement through a formal partner risk-score gate before sealing.
+    why: "Legally, sealing a drawing assumes full professional responsibility for its structural integrity and interface assumptions; rushing 'stamp-first' favors for a top client turns minor design-build coordination gaps into firm-ending claims and insurer non-renewal."
+    proof: "Mark Blankenship, CPCU (STRUCTURE Magazine) details a 5-partner structural firm hit with a >$2M sports arena bleacher repair claim after sealing an out-of-state designer's plans first and reviewing later (missing uncoordinated stacked pinned connections), followed by a fatal swing-stage lawsuit and E&O policy non-renewal."
+    src: https://www.structuremag.org/article/when-good-engineers-make-bad-business-decisions-a-risk-management-solution/
   - id: BIZ-056
     subdomain: capex_working_capital_death_spiral
     tier: A
@@ -3550,6 +4411,24 @@ walls:
     why: Combining linear professional-services payroll with exponential software R&D burn produces the worst of both models—service gross margins cannot fund software-scale overhead, creating permanent negative operating leverage
     proof: Atrium raised $75M (including a $65M Series B led by a16z) under Justin Kan, scaled to 180+ staff serving 450+ startups at $500-$1,500/mo, found software failed to compress legal labor linearly, and shut down in March 2020
     src: https://www.businessinsider.com/founder-justin-kan-talks-about-mistakes-he-made-with-atrium-2021-1
+  - id: BIZ-498
+    subdomain: client_concentration
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 05_supplier_customer_concentration
+    stpa: overdone
+    geo: US
+    role: agency_owner
+    if: An agency lands a flagship whale account representing 25% or more of total AGI and hires dedicated W-2 employees to service it.
+    forbid: "NEVER allow any single client to exceed 20% to 25% of Adjusted Gross Income while carrying fixed W-2 payroll sized to that account's revenue."
+    unless: The client contract carries an ironclad multi-year termination fee covering full severance and wind-down runway for the dedicated pod.
+    instead: Cap single-client concentration below 15%-20% of AGI, staff excess whale-account scope with flexible 1099 contractors or cross-trainable pods, and build an active pipeline replacement buffer before scaling fixed payroll around one logo.
+    why: A whale client >25% of AGI weaponizes leverage over your scope and pricing while turning a single non-renewal into an immediate P&L deficit, forced layoffs, and severe M&A valuation penalties.
+    proof: "TobinLeff M&A underwriting benchmarks flag >20%-25% single-client concentration as an immediate deal risk triggering multiple discounts and earn-outs; combined with AMI's 55/25/20 model, a 25% AGI loss ($500k of $2M AGI) against fixed $1.1M people + $500k overhead flips +$400k profit (+20%) directly into -$100k loss (-6.7%)."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/what-buyers-actually-underwrite-when-buying-an-agency
   - id: BIZ-051
     subdomain: asset_liquidation
     tier: A
@@ -4550,6 +5429,176 @@ walls:
     why: Bootstrapped profits cannot match a massive VC war chest in multi-platform engineering and paid acquisition; escalating burn ($20k to $150k/month) starves engineering quality, risks missed payrolls, and compounds opportunity cost into millions lost.
     proof: "Andrew Wilkinson (MetaLab / Tiny) poured 80%-90% of MetaLab's free cash flow into task app Flow (burn escalating from $20k to $150k/month) to fight VC-backed Asana after declining Dustin Moskovitz's offer to join forces, burning over $10M before shutting Flow down."
     src: https://www.neverenough.com/essays/i-lit-ten-million-dollars-on-fire-trying-to-compete-with-asana
+  - id: BIZ-442
+    subdomain: pricing_scoping_margin
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: agency_cfo
+    if: You are updating agency rate cards, quoting multi-role engagements, or evaluating whether pricing covers labor and overhead
+    forbid: NEVER set your target rate card by copying competitor hourly rates or confuse your invoiced Billable Rate with your true Effective Rate / Average Billable Rate (ABR).
+    unless: Unless you are explicitly pricing a loss-leader diagnostic audit whose downstream implementation fee is contractually locked at full 70%+ delivery margin.
+    instead: Derive minimum target rates bottom-up from Total Annual Comp / Total Capacity (ACPH) via Billable Rate = ACPH / (1 - 0.70) (approx. 3.5x ACPH), and audit actual realization quarterly using ABR = AGI / Delivery Hours.
+    why: Competitor rates ignore your specific payroll mix and utilization drop-off, while looking only at invoiced hourly rates hides discounting, write-offs, and unbilled hours that silently drag effective ABR below 2x labor cost.
+    proof: "Marcel Petitpas (Agency Profit Podcast Ep. 124) proves that a $54/hr blended ACPH requires $180/hr ($54 / 0.30) to sustain a 70% delivery margin target, whereas competitor-anchored rates leave teams confused why \"high\" rate cards yield <15% profit."
+    src: https://www.parakeeto.com/blog/the-ultimate-guide-to-understanding-agency-billable-rates-ep-124/
+  - id: BIZ-444
+    subdomain: pricing_scoping_margin
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: agency_cfo
+    if: A prospect requests a fixed-price quote for bespoke work on new technology stacks, unvalidated workflows, or ambiguous discovery scopes
+    forbid: NEVER commit to flat-fee or value-based fixed pricing on custom or unfamiliar engagements where your team cannot estimate delivery hours within roughly 10% accuracy.
+    unless: Unless you price an explicit paid discovery phase first and include a 25%+ contingency reserve plus strict change-order triggers on execution.
+    instead: "Match the billing model to Risk x Value: use Time & Materials for high-risk/low-value work and Abstracted T&M (sprint/phase budgets without hourly rate debates) for high-risk/high-value engagements, reserving flat/value fees for <=10% variance scopes."
+    why: Fixed-fee pricing transfers 100% of estimation risk onto the agency; when unfamiliar technical or stakeholder complexity causes hours to double, delivery margin collapses into negative territory with no contractual recovery lever.
+    proof: Marcel Petitpas (Agency Profit Podcast Ep. 68, citing MediaMonks on Abstracted T&M) maps estimation risk (<10% variance threshold) against value, warning fixed fees on high-risk custom builds force the agency to eat all scoping variance.
+    src: https://www.parakeeto.com/blog/how-to-identify-the-right-pricing-strategy-for-your-produc-with-marcel-petitpas-episode-68/
+  - id: BIZ-465
+    subdomain: custom_retainer_trap
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: productized_agency_owner
+    if: Selling recurring monthly retainers where each client receives a tailored mix of services or reconciled monthly hour buckets.
+    forbid: NEVER label a custom, hours-reconciled monthly retainer a productized service or let clients swap bespoke monthly deliverables.
+    unless: Selling a high-margin bespoke strategic advisory retainer ($15k+/mo) governed by formal quarterly scope resets.
+    instead: "Run the exact same Chipotle-style sequential workflow, templates, and SOP checklists for client #100 as for client #1, rejecting off-menu customizations."
+    why: "Disguised custom retainers inherit the worst of both worlds: bespoke execution risk and hours bloat coupled with capped flat-rate revenue and client pricing resentment."
+    proof: Blair Enns and David C. Baker (2Bobs) highlight how custom retainers disguised as productized services fail via pricing resentment and scope creep, whereas Brian Casel (Audience Ops) kept 50-70% gross margins via rigid SOPs (2Bobs).
+    src: https://2bobs.com/podcast/productized-vs-customized-services-and-monthly-recurring-revenue
+  - id: BIZ-484
+    subdomain: unit_economics
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: recruiting_agency_owner
+    if: Monitoring agency P&L health and deciding whether to add new recruiters or non-billing support seats
+    forbid: NEVER expand headcount when management-and-staff costs exceed 65% of Gross Profit or when debtor days drift above 30 days.
+    unless: Unless deliberately running a short-term loss-leading buildout backed by ring-fenced expansion capital for a new vertical or US office launch.
+    instead: "Enforce Greg Savage's guardrails: keep total management and staff costs under 50% of Gross Profit, hold debtor days under 30, and track monthly GP per FTE and GP per income producer before approving any new seat."
+    why: Adding recruiters into a bloated cost-to-GP ratio or slow-paying A/R ledger multiplies fixed payroll drag faster than realized collections, accelerating cash exhaustion during any hiring slowdown.
+    proof: "Greg Savage's Sacred Agency Metrics (with Staffing Industry Metrics) set <50% staff-costs-to-GP as healthy and >=65% as danger level, <30 debtor days, and 2020 AU benchmarks of $23,000/mo GP per FTE and $29,000/mo ($40,000+ high-performing) per income producer."
+    src: https://thesra.co/2025/10/13/grow-your-recruitment-business-with-this/
+  - id: BIZ-487
+    subdomain: working_capital
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: bad_timing
+    geo: global
+    role: recruiting_agency_owner
+    if: Offering 90-day replacement guarantees or 100%-110% fee rebates to win retained or high-ticket permanent search clients
+    forbid: NEVER treat 100% of invoiced permanent placement fees as spendable operating cash before guarantee/rebate periods expire or offer aggressive rebates without cash reserves.
+    unless: Unless the contract replaces cash fee refunds strictly with a free replacement-search credit rather than a cash rebate obligation.
+    instead: Escrow or reserve a statistical fall-off provision (matching historical 90-day attrition) out of collected perm fees before paying out owner draws or uncapped commissions, and audit onboarding fit rigorously.
+    why: Spending 100% of upfront perm fees and paying immediate full commissions leaves the agency cash-negative if two placements resign in week 8, forcing cash refunds out of thin reserves.
+    proof: On Recruitment Mentors Podcast, Christopher Slade (Executive Integrity) used a bold 110% rebate to win 7-figure agency clients, while M&A diligence benchmarks show un-provisioned perm clawbacks/rebates create sudden cash-refund crises and buyer valuation escrows when fall-offs spike.
+    src: https://www.youtube.com/watch?v=LEhf4QZbdcI
+  - id: BIZ-490
+    subdomain: payroll_margin_control
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: overdone
+    geo: global
+    role: ai_agency_owner
+    if: When hiring AI developers, solution architects, or project managers during rapid client onboarding
+    forbid: DO NOT allow total direct and indirect delivery payroll plus benefits to drift above 55% of Agency Gross Income (AGI).
+    unless: Unless the agency is deliberately investing retained cash in a time-boxed R&D product build with explicit burn limits and no debt.
+    instead: "Manage the P&L to Agency Management Institute's 55/25/20 benchmark (<=55% total payroll/labor of AGI, <=25% overhead, >=20% net profit) and track billable ratio >=60% before approving new full-time hires."
+    why: Hiring full-time AI engineers to cover unbilled maintenance fires pushes fixed payroll above 60% of AGI, leaving zero margin cushion when a single retainer client churns.
+    proof: Agency Management Institute (Drew McLellan) benchmarks show agencies exceeding 60% labor-to-AGI consistently squeeze net profit below the 15% EBITDA floor that M&A buyers flag as high-risk, whereas 55/25/20 preserves a 20%+ profit buffer.
+    src: https://www.agencymanagementinstitute.com/agency-profitability-55-25-20/
+  - id: BIZ-499
+    subdomain: capacity_utilization
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: "An agency measures utilization by dividing billable hours by 'net available hours' after excluding holidays, PTO, and internal meetings."
+    forbid: NEVER subtract PTO, holidays, or sick days from your capacity denominator before calculating team utilization rates.
+    unless: You are strictly calculating short-term sprint scheduling availability for a single week rather than evaluating P&L payroll efficiency.
+    instead: Calculate utilization strictly as Delivery Hours divided by Gross Paid Capacity (total paid hours including PTO and holidays), targeting 50%-60% agency-wide annually and 70%-95% weekly for pure delivery roles.
+    why: You pay W-2 employees for 52 weeks a year regardless of holidays and PTO; hiding non-billable time outside the denominator creates an illusion of over-capacity and leads to bloated payroll.
+    proof: "Parakeeto's Utilization & Capacity framework shows that shrinking the denominator hides real paid bench drag and makes a 55% utilized team look '90% slammed,' tricking owners into premature hiring when the true fix is reducing non-billable admin or fixing scope creep."
+    src: https://www.parakeeto.com/blog/resource-utilization-capacity-planning-for-marketing-agency-2/
+  - id: BIZ-504
+    subdomain: client_concentration
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: overdone
+    geo: global
+    role: si_partner_agency
+    if: Allowing one marquee enterprise ERP/Salesforce implementation client to grow past 25% of annual agency fee revenue while staffing dedicated bench around it
+    forbid: NEVER let a single SI client exceed 25% of agency revenue (or top three exceed 30%–35%) without active pipeline diversification and a bench-reallocation plan
+    unless: Client contract carries a 12-month non-cancellable minimum fee commitment plus full termination-for-convenience severance covering dedicated staff bench
+    instead: Maintain a balanced roster of 8–15 active accounts (David C. Baker / 2Bobs benchmark) and trigger aggressive outbound diversification the moment any single account approaches 20% of revenue
+    why: Once one client hits 25%–35% of billings, they dictate scope concessions, compress rates, and hold existential leverage—so a single project pause or CIO change forces immediate agency layoffs
+    proof: David C. Baker & Collective 54 agency benchmarks mark 25% single-client revenue as the danger threshold and 35% as a critical watershed, recommending an 8–15 client roster to prevent solvency shocks
+    src: https://www.chrysales.com/post/customer-concentration-risk
+  - id: BIZ-507
+    subdomain: vciso_capacity_scoping
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: global
+    role: mssp_agency_owner
+    if: Scaling a fractional vCISO or managed detection practice by packing senior headcount calendars to maximize short-term revenue per employee
+    forbid: NEVER target >75% billable utilization for senior SOC engineers or assign more than 6 concurrent retainer clients to a single fractional vCISO.
+    unless: Temporary surge rotations (<30 days) during major incident spikes paired with mandatory compensatory time off and automated triage offloading.
+    instead: Cap senior technical/vCISO billable utilization at 70%–75% (protecting 25%–30% for threat research, pre-sales scoping, and tooling hygiene) and limit each senior vCISO to 4–6 active retainer accounts backed by junior analyst leverage.
+    why: High-context security advisory and Tier-2/3 triage cannot survive continuous context-switching; pushing utilization above 80% silently induces missed threat indicators, delayed board deliverables, 28% annual staff churn, and silent client attrition.
+    proof: SANS SOC Survey data shows 62% of security teams fail to retain top talent amid ~28% annual SOC turnover from manual triage burnout; vCISO partner benchmarks (Hudson InfoSec / Patronus) place optimal utilization at 70%–75% and senior vCISO capacity at 4–6 concurrent retainers.
+    src: https://www.sans.org/research/detection-response-report
+  - id: BIZ-508
+    subdomain: p_and_l_labor_margin
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: mssp_agency_owner
+    if: Reviewing agency P&L statements to evaluate whether managed security retainers and project SOWs are priced sustainably
+    forbid: NEVER calculate MSP/MSSP recurring gross margin without allocating 100% of direct security delivery labor (including payroll burden and owner delivery hours) into COGS.
+    unless: Purely software-resale pass-through lines tracked separately at ~26%–27% product margin with zero attached engineering labor.
+    instead: Move all fully burdened security engineering, Tier-1/2 SOC, and owner-billable delivery labor into Cost of Goods Sold (COGS), normalize owner pay to market rate, and benchmark MRR gross margin against Best-in-Class 53%–55%+ and Adjusted EBITDA against 19%–20%+.
+    why: Burying technician salaries or founder security engineering hours in SG&A creates phantom 70% software-like margins, masking underwater retainers until cash flow collapses as headcount scales.
+    proof: Service Leadership Index benchmarks (Paul Dippell / Gary Pica) show industry-average MSPs achieve ~45%–46% MRR gross margin and ~8.6%–11% Adjusted EBITDA (vs. 53%–55%+ MRR GM and 19%–20%+ EBITDA for Best-in-Class), while average project GM languishes at 19%–34% when fully burdened.
+    src: https://brianhoppe.com/msp-kpis-benchmarks/
   - id: BIZ-091
     subdomain: customer_discovery
     tier: B
@@ -4846,6 +5895,57 @@ walls:
     why: Scaling an uncalibrated physical process multiplies scrap costs and fixed depreciation while missed delivery milestones trigger OEM contract cancellations and immediate liquidity exhaustion.
     proof: Northvolt filed Chapter 11 in Nov 2024 listing ~$5.84B in debt against ~$30M cash after scaling Northvolt Ett amid severe scrap rates and yield misses; Moxion Power burned $110M+ scaling mobile battery fleets and filed Chapter 7 liquidation in 2024.
     src: https://www.businessinsider.com/ev-battery-maker-northvolt-files-bankruptcy-protection-electric-vehicles-2024-11
+  - id: BIZ-447
+    subdomain: agency_pnl_unit_economics
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: global
+    role: agency_cfo
+    if: You are reviewing monthly agency P&L ratios, approving new full-time hires, or granting annual compensation raises
+    forbid: NEVER allow total W2 loaded people costs (salaries plus payroll taxes and benefits) to exceed 60% of monthly Agency Gross Income (AGI) without immediate pricing or staffing intervention.
+    unless: Unless you are deliberately carrying 60-90 days of pre-hired bench capacity backed by cash reserves for a signed, delayed-start enterprise contract.
+    instead: "Manage monthly AGI to Drew McLellan / AMI's 55:25:20 allocation (55% loaded W2 people, 25% overhead, 20% net profit—tightening overhead to 20% in 60:20:20 senior-heavy digital shops), treating >60% payroll as a hard red alarm."
+    why: In human-capital agencies, overhead rarely compresses fast enough to absorb payroll bloat; every percentage point of loaded W2 payroll above 60% of AGI comes dollar-for-dollar out of the 20% profit bucket.
+    proof: Drew McLellan / Agency Management Institute (analyzing hundreds of agency financials) proves healthy shops stay at 55:25:20 (or 60:20:20 max for senior/digital talent); crossing 60% loaded payroll on AGI guarantees profit erosion from overstaffing or underpricing.
+    src: https://agencymanagementinstitute.com/video/the-most-important-metric-for-agency-profitability/
+  - id: BIZ-477
+    subdomain: agency_gross_margin
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: outbound_agency_owner
+    if: Evaluating agency P&L profitability, custom campaign scoping, and delivery team utilization as client volume grows.
+    forbid: NEVER price retainers or scale delivery headcount when agency Gross Margin on Agency Gross Income (AGI) sits below 50%.
+    unless: Intentional short-term loss-leader pilot sprints explicitly capped in duration to land a high-margin annual enterprise contract.
+    instead: "Track Gross Margin on Net Revenue/AGI (excluding pass-through costs) against a >=50% P&L floor (55-75% project target), enforce Jason Swenk's 0-dollar change order for scope creep, and standardize delivery into productized workflows before adding clients."
+    why: What looks like software-like 80% margin in month one silently erodes into a human copywriting and infrastructure-maintenance sweatshop; scaling revenue below 50% gross margin amplifies cash burn and founder burnout.
+    proof: Laya and Parakeeto agency financial benchmarks set >=50% AGI gross margin as the structural floor (40-50% is breakeven and <40% is broken); at 45% gross margin with 25% overhead, one bad quarter drops operating profit to single digits, and ~2/3 of agencies leak 15-30% of potential profit to scope creep and untracked labor; Jason Swenk (Episode 125) highlights the 0-dollar change order and eight-system productization.
+    src: https://withlaya.com/resources/agency-gross-margin-benchmarks
+  - id: BIZ-491
+    subdomain: collections_stop_work
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: bad_timing
+    geo: global
+    role: agency_owner
+    if: A client invoice crosses 15-30 days past due (or misses a sprint-advance payment) with no confirmed wire date or payment plan.
+    forbid: DO NOT keep designers, engineers, or media buyers executing active sprint or retainer work when an invoice is more than 15-30 days overdue.
+    unless: A verified administrative AP portal glitch on a multi-year blue-chip client with an explicit CFO-confirmed wire date within 5 business days.
+    instead: "Trigger a contractual 'Pause / Stop-Work Clause' at 5-15 days overdue (and hard-stop at 30 days), notify the client factually per MSA section, reallocate staff to paying clients, and move the paused project to the back of the rescheduling queue until paid in full."
+    why: Continuing delivery on delinquent accounts compounds unrecoverable payroll sunk costs; clients rarely pay old invoices faster when they are still receiving fresh deliverables for free every Friday.
+    proof: "Carl Smith (Bureau of Digital, cited by WithJack) pioneered the 'Pause Clause' halting work after 5-10 days of non-payment or missing client inputs; Karl Sakas advises Agile shops to bill by sprint and withhold the next sprint immediately when past-due rather than working ahead on uncollectible AR."
+    src: https://withjack.co.uk/contract-clauses-for-clients-that-ghost-you-mid-project/
   - id: BIZ-368
     subdomain: shoulder_season_capex_squeeze
     tier: A
@@ -4906,6 +6006,57 @@ walls:
     why: Replicating negative-margin physical operations across cities multiplies local leases, management layers, and food waste without network-effect defensibility, locking the company into fatal cash burn
     proof: Munchery raised ~$125M, reached a $300M peak valuation, struggled with profitability across subsidized meal delivery, closed major regional markets, and abruptly shut down in January 2019
     src: https://techcrunch.com/2019/01/21/munchery-shuts-down/
+  - id: BIZ-446
+    subdomain: pricing_scoping_margin
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: agency_cfo
+    if: Long-tenured retainer clients keep adding recurring tasks, extra revision rounds, or ad-hoc workshops while your team salaries and costs rise annually
+    forbid: DO NOT let multi-year legacy retainers renew on autopilot at old rates or absorb out-of-scope client favors without issuing formal change requests.
+    unless: Unless legacy retainers include automatic annual CPI/rate escalators and quarterly scope-rebalancing true-ups built into the MSA.
+    instead: Rank every active client quarterly by Effective Hourly Rate (AGI / Delivery Hours), enforce a live change-request workflow when logged hours breach scoped limits, and reprice or rescope the bottom quartile at renewal.
+    why: Because legacy accounts feel safe and familiar, agencies tolerate silent scope inflation while payroll rises 5-10% yearly—turning anchor retainers into stealth margin-losers that crowd out higher-ABR work.
+    proof: "Parakeeto (400+ agency assessments) identifies unbilled scope creep (\"our inclination is to always start with yes\") and legacy retainers signed 3 years prior as two of the four root causes making busy agencies unprofitable, with oldest clients often posting the lowest EHR."
+    src: https://www.parakeeto.com/blog/why-agency-busy-utilized-but-not-profitable/
+  - id: BIZ-466
+    subdomain: intake_standardization
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: omitted
+    geo: global
+    role: productized_agency_owner
+    if: Scaling a productized subscription service past 10-15 active monthly accounts.
+    forbid: NEVER run a multi-client productized agency out of ad-hoc email inboxes, Google Docs, or unstructured Slack DMs without mandatory intake forms.
+    unless: Servicing fewer than 5 ultra-high-ticket ($15k+/mo) embedded accounts where a dedicated project manager captures briefs directly.
+    instead: Route 100% of requests, revisions, and billing through a dedicated client portal (ManyRequests, SPP, or templated Trello boards) that blocks submission until required brief fields are complete.
+    why: Vague briefs over email or Slack force multi-day clarification loops that blow past 48-hour SLAs and force you to hire expensive account managers just to chase missing assets.
+    proof: ManyRequests (built by ManyPixels alumni) and Brian Casel (ProcessKit / Audience Ops) demonstrate that rigid portal intake forms and automated checklists eliminate admin drag and protect 50-70% gross margins (ManyRequests).
+    src: https://manyrequests.com/blog/productized-agency-examples
+  - id: BIZ-485
+    subdomain: contract_pricing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: recruiting_agency_owner
+    if: Pricing temporary or contract placements or forecasting contractor desk profitability across different jurisdictions
+    forbid: NEVER confuse gross temporary bill-rate markup percentage with net Gross Profit margin or omit statutory on-costs from contractor pricing.
+    unless: Unless using a verified Employer-of-Record (EOR) pass-through model where statutory on-costs are pre-bundled into a fixed cost-plus invoice fee.
+    instead: "Calculate true Net Temp Margin on every deal as client bill rate minus worker pay rate minus all statutory on-costs (payroll tax, pension/super, workers' comp, leave accruals) and track Net GP % monthly."
+    why: "A 25% markup over pay rate yields far less than 25% gross margin once payroll taxes, workers' comp, and holiday accruals are deducted—turning high-volume temp contracts into cash-burning traps."
+    proof: Greg Savage (4 Ways to Boost Your Temp Business) defines Temp GP strictly as bill rate minus pay rate minus statutory on-costs (~15%+ in Australia and similar payroll/WC loads globally), noting even small monthly margin leaks compound into massive dollar losses.
+    src: https://thesra.co/2024/11/18/4-ways-to-boost-your-temp-business/
   - id: BIZ-405
     subdomain: treasury_liquidity_management
     tier: B
@@ -4950,3 +6101,88 @@ walls:
     why: Agencies rarely die from lack of paper profit—they die from timing mismatches between bi-weekly salary outflows and 60-to-90-day B2B invoice collections; working unpaid past-due sprints effectively turns a small shop into an interest-free bank for the client
     proof: Software agency postmortems show bi-weekly payroll against Net-60 receivables creates lethal cash-flow gaps even when P&L shows paper profit; delaying collection by one 30-day enterprise cycle can bounce payroll without upfront deposits and strict stop-work triggers
     src: https://dev.to/canro91/three-post-mortem-lessons-from-a-failed-software-project-53jo
+  - id: BIZ-445
+    subdomain: pricing_scoping_margin
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: agency_cfo
+    if: Sales or account leads are building a Statement of Work (SOW) for a multi-stage website, campaign, or software deliverable
+    forbid: NEVER quote multi-deliverable client scopes using top-down gut numbers without bottom-up task estimation, role efficiency multipliers, and explicit Contingency and Management Reserves.
+    unless: Unless you are delivering a 100%-standardized, templated productized sprint executed hundreds of times with <5% historical hour variance.
+    instead: Build Budget at Completion (BAC = Time & Materials + COGS + Contingency Reserve + Management Reserve) bottom-up under 80% of project revenue, applying 1.4x-style efficiency multipliers for junior staff plus 10-15% Contingency and 5-7% Management Reserves.
+    why: Salespeople routinely estimate best-case senior speed under pipeline pressure; without bottom-up deliverable sequencing, junior efficiency adjustments, and risk reserves, normal execution friction immediately wipes out the 20%+ target profit.
+    proof: "Parakeeto's Agency Profit Prediction System benchmarks BAC <80% of project revenue, 5-25% (10-15% avg) Contingency Reserves, 3-15% (5-7% avg) Management Reserves, and explicit efficiency rates (e.g., 1.4x for an intern taking 40% longer)."
+    src: https://www.parakeeto.com/blog/agency-profit-prediction-system-making-more-money-on-projects-without-changing-your-pricing/
+  - id: BIZ-467
+    subdomain: renegotiation_cadence
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: productized_agency_owner
+    if: Retaining legacy subscribers at introductory rates ($500-$2,000/mo) for 12+ months while team wages and client request complexity climb.
+    forbid: NEVER lock flat-rate productized clients into perpetual grandfathered pricing with no contractual review or scope-adjustment window.
+    unless: Client holds a prepaid multi-year enterprise agreement already priced with built-in inflation and margin buffers.
+    instead: Bake mandatory semi-annual or annual rate/scope review windows into subscription terms and migrate legacy accounts upward as demand-based pricing rises.
+    why: Wage inflation and expanding client product surfaces silently turn early discounted retainers into underwater liabilities that crowd out full-price $5k+/mo demand.
+    proof: "Karl Sakas (Sakas & Company) recommends mandatory annual/semi-annual pricing review windows on recurring retainers to stop multi-year margin decay, mirroring Designjoy's price steps from ~$449 to $4,995/mo (Sakas & Company)."
+    src: https://sakasandcompany.com/recurring-revenue/
+  - id: BIZ-500
+    subdomain: cash_flow
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: global
+    role: agency_owner
+    if: An agency signs larger mid-market or enterprise retainers on Net-30 to Net-60 invoicing terms without requiring 50% upfront deposits or automated ACH/card billing on the 1st of the month.
+    forbid: NEVER accept Net-30 or Net-60 payment terms without upfront deposits while running bi-weekly W-2 payroll out of thin working capital.
+    unless: You maintain 6+ months of unencumbered operating cash reserves and explicitly price the cost of capital into enterprise retainers.
+    instead: Require upfront deposits on project kickoffs, bill recurring retainers in advance on the 1st of each month via automated ACH, and enforce strict late-payment pause clauses so client receivables never finance your payroll.
+    why: Rapid agency growth consumes working capital because payroll leaves the bank every 14 days while Net-60 invoices sit unpaid for two months, creating a lethal cash crunch right at peak revenue.
+    proof: "Greg Savage ('Revenue is vanity. Profit is sanity. Cash is reality.', The Savage Truth) and AMI's financial benchmarks warn that slow debtor days and Net-60 terms turn profitable P&Ls insolvent—forcing fast-growing agencies to miss payroll or borrow on high-cost credit lines while waiting for client checks."
+    src: https://thesra.co/2015/07/14/revenue-is-vanity-profit-is-sanity-cash-is-reality/
+  - id: BIZ-501
+    subdomain: payroll_runway
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: US
+    role: agency_owner
+    if: An agency owner distributes all monthly net profits as owner draws or reinvests every spare dollar into growth without building a dedicated cash reserve floor.
+    forbid: NEVER operate an agency with less than 3 months of operating expenses in cash reserves or without a rolling 3-to-6-month cash and pipeline forecast.
+    unless: You operate a zero-payroll solo consultancy with negligible fixed overhead and near-zero contractor commitments.
+    instead: "Sweep a fixed percentage of every new client invoice automatically into a separate reserve account until you hold AMI's 10% annual revenue cash floor (or 3-6 months of operating expenses), paired with a rolling 90-to-180-day cash forecast."
+    why: "Managing cash solely by checking today's bank balance leaves an agency blind to upcoming tax bills, seasonal slowdowns, and client churn lags until payroll is already at risk."
+    proof: "Agency Management Institute's survey of 300+ agency owners at Build a Better Agency Summit and Karl Sakas's financial benchmarks cite 3-6 months of operating expenses (and ~10% of annual revenue in cash) as the minimum buffer preventing sudden panic layoffs when sales outlook dips."
+    src: https://agencymanagementinstitute.com/24562-2/
+  - id: BIZ-516
+    subdomain: vendor_credit_risk
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: omitted
+    geo: US
+    role: event_agency_owner
+    if: Advancing large upfront deposits to boutique custom fabricators, specialty AV rental houses, or destination venues months before show date.
+    forbid: NEVER wire >50% upfront cash deposits to unvetted fabrication or production subcontractors without solvency checks, progress milestones, or client direct-pay authorization.
+    unless: Supplier provides a performance bond, irrevocable letter of credit, or accepts credit-card settlement preserving chargeback recourse.
+    instead: Split vendor payouts into shop-verified progress milestones (e.g., 30% deposit / 30% mid-build inspection / 40% post-delivery), inspect fabrication shops mid-build, and verify vendor solvency prior to advancing large sums.
+    why: If a key fabricator or venue enters bankruptcy holding agency advances, the agency sits as an unsecured creditor recovering pennies on the dollar while still obligated to re-procure the booth or venue at 2x rush cost.
+    proof: Meetings & Conventions legal guidance on supplier bankruptcies documents that unsecured deposit holders recover pennies on the dollar in Chapter 7 liquidations and must pay replacement vendors a second time to rescue the live event.
+    src: https://www.meetings-conventions.com/Resources/Legal/WHEN-A-SUPPLIER-GOES-BANKRUPT

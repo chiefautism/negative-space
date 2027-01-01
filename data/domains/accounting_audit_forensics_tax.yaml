@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Corporate Accounting & Tax Audits
 focus: WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s
 stats:
-  total: 239
+  total: 260
   code_provable: 15
-  informal_only: 224
-  diamond_s3: 85
+  informal_only: 245
+  diamond_s3: 92
 walls:
   - id: ACCT-263
     subdomain: venture_debt_service_solvency
@@ -799,6 +799,66 @@ walls:
     why: "Plugging even a $500 discrepancy trains staff to mask errors instead of tracing root causes and creates an open concealment vehicle where unauthorized cash leaks snowballed month after month appear 'reconciled' on management reports"
     proof: "Forensic postmortems by CliftonLarsonAllen (CLA) and Withum document how multi-year, multi-million-dollar embezzlement and lapping schemes routinely start with a minor plugged discrepancy carried forward as stale >60–90-day 'deposits in transit' until exposed during leave or audit"
     src: https://www.claconnect.com/en/resources/articles/2022/a-case-of-misplaced-trust
+  - id: ACCT-303
+    subdomain: working_capital_peg
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: agency_ma_advisor
+    if: Negotiating a cash-free, debt-free agency sale where clients pay retainers upfront or accounts receivable and WIP fluctuate seasonally.
+    forbid: "NEVER sign an LOI with vague \"sufficient working capital\" wording or without pinning down how deferred revenue is treated in the Net Working Capital peg."
+    unless: An asset-light micro-acquisition under $500K structured explicitly as a clean asset purchase with zero AR/AP or deferred revenue transfer.
+    instead: Model trailing 12-month vs 6-month NWC pegs before signing the LOI, define operating AR/WIP minus AP/accruals explicitly, and negotiate whether unearned deferred revenue is deducted as debt-like or normalized inside the peg.
+    why: Because working capital differences adjust closing cash dollar-for-dollar and unearned retainers count as liabilities the buyer must fulfill without collecting cash, an unmodeled peg can quietly erase 15%-25% of closing proceeds.
+    proof: Holt Vaughn (TobinLeff) models a $10M agency sale (5x $2M EBITDA) where setting a $3M vs $1M NWC peg changes seller cash proceeds by $2M dollar-for-dollar; Auxo Capital Advisors flags unearned deferred revenue from pre-paid retainers as a debt-like item that cuts seller cash at closing even when headline enterprise value is unchanged.
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/the-real-effect-of-working-capital-on-ma-deal-value
+  - id: ACCT-308
+    subdomain: billing_realization
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: professional_firm_partner
+    if: Managing partner P&L and capacity in a boutique law firm using headline billing rates and hours worked without tracking downstream revenue leakage
+    forbid: NEVER assume a 38% utilization rate and high hourly rate translate into proportional cash flow when pre-bill write-offs and collection leakage remain unmeasured
+    unless: Firm operates 100% on upfront collected subscription or fixed-fee engagements with zero hourly billing or A/R lag
+    instead: Track the full revenue leakage chain (Utilization x Realization x Collection) alongside total lockup days, and enforce automated evergreen retainers plus upfront scoping to protect realized cash
+    why: Compounding leaks across unrecorded time, pre-bill partner write-downs, and uncollected A/R mean even attorneys hitting industry-average utilization lose over two-thirds of their theoretical 8-hour day before cash hits the operating account
+    proof: Clio Legal Trends Report benchmarks (cited by EvidenceDesk) document industry averages of 38% utilization (3.0 billable hrs/day), 88% realization (2.6 hrs invoiced), and 93% collection—yielding only 2.4 hours of collected cash per 8-hour workday
+    src: https://evidencedesk.io/blog/law-firm-utilization-realization-collection-benchmarks/
+  - id: ACCT-309
+    subdomain: offshoring_delivery
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: professional_firm_partner
+    if: Scaling tax-season or CAS delivery capacity by hiring offshore preparers in India or the Philippines to relieve domestic partner workload
+    forbid: NEVER route tax prep or accounting work to offshore teams before documenting step-by-step SOPs, workpaper quality standards, and a dedicated onshore intermediate review layer
+    unless: Only routing standalone, standardized administrative data-entry tasks with zero professional judgment or partner review dependency
+    instead: "Document exact 'what good looks like' workpaper SOPs in workflow tools like Karbon first, assign an onshore owner, and enforce offshore self-review plus onshore manager review before partner desks touch a file"
+    why: Offshore teams rapidly produce drafts that overwhelm domestic review capacity; when instructions rely on tribal knowledge instead of explicit SOPs, domestic partners spend more hours untangling rework than preparing the return themselves
+    proof: 20 Mile Consulting and Outsource Accelerator accounting operations analyses show offshoring fails on process rather than talent, shifting the choke point from preparation to domestic partner review and rework when tribal workflows go undocumented
+    src: https://20mileconsulting.com/why-offshored-accounting-always-fails/
+  - id: ACCT-310
+    subdomain: client_portfolio_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: professional_firm_partner
+    if: Running a CPA or advisory firm whose partner and senior capacity is consumed during tax season by low-margin, high-friction legacy clients
+    forbid: NEVER retain legacy $150/month PITA bookkeeping or compliance clients at outdated rates out of fear of shrinking top-line revenue during tax season
+    unless: Early-stage solo practice under capacity threshold actively filling initial fixed overhead seats before niche positioning
+    instead: Audit the client roster on realization, effective hourly rate, and friction, then aggressively reprice or professionally offboard the bottom 10% to 20% via formal termination notices to free capacity for high-margin advisory seats
+    why: Legacy low-fee clients generate disproportionate support emails, late messy records, and tax-season partner hours while starving staff capacity needed to onboard profitable recurring advisory engagements
+    proof: Ryan Lazanis (Xen Accounting founder / Future Firm) recommends scoring and systematically repricing or firing the bottom 10% to 20% of legacy low-rate clients to unlock profitable capacity and reduce team burnout
+    src: https://futurefirm.co/accounting-firing-client-letter/
   - id: ACCT-144
     subdomain: factoring_concentration_cap_cliff
     tier: A
@@ -1005,6 +1065,51 @@ walls:
     why: Paying cash commissions on uncollected promises accelerates burn exponentially during sales ramps, and attempting to claw back paid wages from departed or demoralized reps leaves uncollectible bad debt paired with irrecoverable payroll outflows
     proof: Ordway Labs SaaS compensation analyses show upfront bookings-based commissions front-load CAC cash burn months before receivables settle, while post-hoc clawback policies fail operationally once reps depart or dispute onboarding/product-driven churn
     src: https://ordwaylabs.com/blog/saas-sales-commission-models-guide/
+  - id: ACCT-302
+    subdomain: agency_ma_exit_readiness
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: agency_cfo
+    if: "Your agency receives an acquisition LOI containing a standard clause requiring delivery of \"sufficient working capital\" at close"
+    forbid: NEVER sign a cash-free, debt-free agency acquisition Letter of Intent (LOI) without defining the exact Net Working Capital Peg calculation methodology beforehand.
+    unless: Unless the transaction is structured purely as an asset purchase explicitly excluding accounts receivable, accounts payable, and deferred retainer liabilities from closing adjustments.
+    instead: Model and negotiate the exact Net Working Capital Peg formula (trailing 12 months vs 6-month high-water mark, excluding cash and debt, plus WIP/deferred revenue treatment) with M&A counsel before signing the LOI.
+    why: For growing agencies, a buyer shifting the peg from trailing 12 months to trailing 6 months or a high-water mark silently increases the cash/AR sellers must leave behind inside the business, creating a surprise six-figure purchase price cut during diligence.
+    proof: "TobinLeff's M&A advisory analysis warns sellers routinely mistake cash-free, debt-free deals as pocketing all cash and excess AR (assuming net $0 AR=AP), only to lose hundreds of thousands or blow up deals post-LOI when buyers enforce shorter trailing 6-month or high-water working capital pegs."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/articles/working-capital-under-looked-critical-component-ma-transactions
+  - id: ACCT-304
+    subdomain: agi_vs_gross_revenue
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: agency_ma_advisor
+    if: Operating a media, performance, or production agency where paid media spend, print, or third-party vendor costs pass through the P&L.
+    forbid: NEVER value your agency, benchmark profit margins, or structure revenue-based earnouts on gross billings that include pass-through ad spend or direct contractors.
+    unless: The agency acts purely as a zero-pass-through advisory shop where clients pay all media platforms and outside vendors directly.
+    instead: Strip 100% of pass-through media, software, and COGS contractor costs out of gross billings to track Agency Gross Income (AGI), targeting 50%+ delivery margin and 20%-30% EBITDA as a percentage of AGI.
+    why: Buyers and QoE teams strip pass-through spend out immediately during diligence; quoting gross-billing multiples or margin targets creates a massive valuation disconnect and breaks credibility with institutional acquirers.
+    proof: "Marcel Petitpas (Parakeeto) documents that pass-through media/contractor spend inflates gross revenue while buyers underwrite AGI—targeting 25%-30% net profit on AGI after market-rate ($100K+) owner pay; TobinLeff's 21-deal dataset shows top-tier exits (9.81x avg) hit ~35% EBITDA margin on AGI vs 3.5x-5.5x for 8%-15% AGI margins."
+    src: https://www.parakeeto.com/blog/how-to-calculate-profitability-for-your-marketing-agency-clients-and-projects-the-definitive-guide/
+  - id: ACCT-307
+    subdomain: sde_vs_ebitda
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: agency_ma_advisor
+    if: Estimating exit valuation for an agency under $2M revenue or under $500K earnings where the founder pays themselves below market or wears sales/delivery hats.
+    forbid: NEVER benchmark a founder-run agency using institutional EBITDA multiples without first deducting a market-rate replacement salary for the founder.
+    unless: "An external GM/CEO and dedicated sales lead already run the agency on full market salaries and the founder's only role is non-operational board oversight."
+    instead: Normalize P&L profit by deducting a full market-rate salary ($100K-$250K+) for every functional role you perform before applying Adjusted EBITDA multiples, or benchmark strictly against SDE multiples.
+    why: Buyers must pay a replacement executive after you leave; if your P&L shows $400K profit only because you take a $50K salary, true EBITDA is ~$250K, erasing over a third of your expected exit valuation.
+    proof: FE International 2026 benchmarks reported by The Agency Business classify agencies under $500K EBITDA / $2M revenue on SDE (2.0x-3.5x), noting Adjusted EBITDA multiples typically run 0.7x-0.8x of SDE multiples after normalizing owner pay; Parakeeto requires deducting $100K+ market-rate owner comp before benchmarking net profit.
+    src: https://www.theagency.business/blog/agency-valuation-multiples
   - id: ACCT-139
     subdomain: job_borrow_overbilling_illusion
     tier: S
@@ -2179,6 +2284,66 @@ walls:
     why: Board-guessed strike prices lack IRC 409A safe-harbor presumption; during confirmatory diligence, cheap-stock option grants force costly retroactive repricing, tax gross-ups, or closing indemnities to shield incoming investors and acquirers from IRS payroll penalties.
     proof: "Carta's 409A guidance and Cooley GO warn that granting options below FMV without a valid independent 409A safe harbor exposes recipients to immediate ordinary income inclusion plus a 20% federal IRC Section 409A penalty tax and interest, stalling M&A and priced-round diligence."
     src: https://carta.com/learn/startups/equity-management/409a-valuation/
+  - id: ACCT-301
+    subdomain: earned_value_accrual_finops
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: agency_cfo
+    if: Your agency runs multi-month projects or prepaid retainers and evaluates profitability only from cash-basis QuickBooks reports or post-project autopsies
+    forbid: DO NOT wait until 30-60 days after project close or rely on cash-basis bank deposits and milestone invoices to determine whether active projects and monthly P&Ls are profitable.
+    unless: Unless every client engagement is delivered, billed, and completed inside a single 7-to-14-day sprint with zero multi-month work-in-progress.
+    instead: "Close accrual/WIP books within 15 days of month-end and track Earned Value Management weekly mid-flight: EV = BAC x % Complete, CPI = EV / AC, and EAC = BAC / CPI to intervene before budgets blow up."
+    why: Upfront deposits and 30-60 day payment terms create violent illusions of profit on cash P&Ls while prepaid hour buckets sit as hidden balance-sheet liabilities; by the time post-close numbers arrive, the margin is unrecoverable.
+    proof: "Parakeeto's Agency Profit Prediction System & Podcast Ep. 200 show CPI = 0.88 on a $100k BAC flags a $13,636 overrun mid-project (requiring TCPI 0.85, a 15% cost cut to recover), whereas cash-basis deposits mask WIP liabilities until 60+ days too late."
+    src: https://www.parakeeto.com/blog/agency-profit-prediction-system-making-more-money-on-projects-without-changing-your-pricing/
+  - id: ACCT-311
+    subdomain: partner_compensation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: professional_firm_partner
+    if: Designing partner compensation and profit-sharing governance in a growing multi-partner CPA or boutique legal firm
+    forbid: "NEVER keep a pure 'eat what you kill' partner compensation formula tied strictly to personal billables and individual book ownership past $3M-$5M in firm revenue"
+    unless: Two-partner expense-sharing office arrangement with explicitly zero shared enterprise goodwill or cross-practice succession goal
+    instead: Migrate to a subjective or hybrid compensation committee model (60%-90% base/street value plus 10%-40% bonus pool) rewarding staff leverage, mentoring, cross-selling, and planned client handoffs
+    why: Pure eat-what-you-kill formulas turn delegating to associates or introducing a tax/advisory partner into an immediate personal pay cut, locking partners into hoarding clients and sabotaging firm continuity
+    proof: GSCPA MAP guidance and Rosenberg Survey benchmarks show pure EWYK sparks destructive partner hoarding above $3M-$5M, whereas top-quartile multi-partner firms ($615k-$640k+ IPP) adopt subjective/hybrid compensation systems
+    src: https://www.gscpa.org/content/files/sections/map/060607_eat_what_kill.pdf
+  - id: ACCT-312
+    subdomain: succession_planning
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: professional_firm_partner
+    if: Managing partner equity transition and retirement planning in an aging independent CPA or boutique professional firm
+    forbid: NEVER rely on informal, unfunded deferred-compensation internal buyouts paid out of future cash flow without starting formal succession planning at least 5 years before retirement
+    unless: Founder explicitly intends to wind down and run off the practice upon retirement with zero enterprise exit value
+    instead: Establish funded multi-year client handoff tracks early, lower internal buy-in barriers, or proactively evaluate strategic mergers or PE-backed structures before senior partner books atrophy
+    why: Next-generation staff refuse to take on six-figure personal debt for unfunded retirement promises tied to hoarded client relationships, leaving unprepared firms trapped between distressed mergers and rapid post-retirement client attrition
+    proof: Marc Rosenberg (CPA Trendlines) tracks average CPA partner age rising from 52 to 57+, internal buy-ins hitting $150k-$300k+, formal plans in only ~46% of firms, and mergers as exit jumping from 15% to 34% (while Allan Koltin notes PE multiples reaching 10x-15x+ EBITDA)
+    src: https://cpatrendlines.com/shop/cpa-firm-succession-planning/
+  - id: ACCT-313
+    subdomain: cash_flow_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: professional_firm_partner
+    if: Managing partner cash distributions and working capital in a boutique law or advisory firm subject to net-30/90 billing cycles and summer or holiday lulls
+    forbid: NEVER calculate or distribute monthly partner draws off accrual P&L profits or uncollected WIP, and NEVER let a seasonal line of credit carry a permanent balance
+    unless: 100% upfront subscription practice with zero accounts receivable and retained corporate reserves exceeding 90 days of fixed payroll
+    instead: Peg partner draws strictly to prior-period cash collected, run a rolling 13-week cash flow forecast with a 10%-30% operating cash reserve, and enforce a 30-to-60-day annual zero-balance LOC cleanup covenant
+    why: Booking uncollected hours as paper profit lets partners draw cash that has not hit the bank yet, starving fixed payroll when predictable seasonal collection troughs arrive and trapping the firm on its credit line
+    proof: DecipherHQ law firm cash-flow analysis documents how accrual-based partner draws ahead of net-30 to net-90 collection cycles collide with seasonal troughs, turning bridge LOCs into permanent working-capital debt
+    src: https://decipherhq.com/blog/law-firm-cash-flow
   - id: ACCT-143
     subdomain: factoring_dilution_contra_setoff
     tier: A
@@ -2539,6 +2704,111 @@ walls:
     why: Even a two-day timing mismatch between physical dock movement and GL invoice entry shifts revenue and COGS across months—falsifying gross margins, distorting inventory valuation, and triggering external audit cutoff failures
     proof: Parisa Global Advisory close cutoff audits show misaligned receiving/shipping manifests cause artificial period-to-period swings in COGS and gross margin (booking sales before dock shipment or receiving inventory without AP accruals), driving material audit adjustments
     src: https://parisaglobaladvisory.com/cutoff-errors-month-end-close-causes-fixes/
+  - id: ACCT-300
+    subdomain: agency_pnl_unit_economics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: agency_cfo
+    if: Your agency uses both external white-label vendors and embedded 1099 contractors who attend standups and replace in-house staff hours
+    forbid: NEVER classify embedded freelance contractors who act as internal delivery capacity above the AGI line as pass-through COGS alongside resold print shops or white-label vendors.
+    unless: Unless a contractor delivers an entirely self-contained, hands-off white-label deliverable resold without internal team management or hour substitution.
+    instead: "Apply one written rule consistently every month: deduct resold third-party vendors and media above AGI as pass-throughs, and record capacity contractors doing team-managed client work below AGI as Delivery Labor."
+    why: Mixing capacity contractors into pass-throughs artificially shrinks AGI and hides labor-efficiency collapse when freelancers replace salaried staff, making month-to-month delivery margin and ABR comparisons meaningless.
+    proof: "Parakeeto's Agency Gross Income P&L framework isolates embedded capacity contractors ($110k in their $2M-billing model) below AGI as Delivery Labor while keeping resold white-label vendors above AGI, noting less than 10% of audited agencies code this cleanly."
+    src: https://www.parakeeto.com/blog/agency-gross-income-agi-guide/
+  - id: ACCT-305
+    subdomain: accrual_accounting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: agency_ma_advisor
+    if: Preparing financial statements within 24 months of going to market while still recognizing revenue and contractor bills on a cash basis.
+    forbid: NEVER approach an agency exit on cash-basis bookkeeping or without monthly revenue cut-off, WIP, and accrued-bonus reconciliations.
+    unless: The seller is willing to pay for a full historical accrual restatement via a sell-side Quality of Earnings engagement well before going to market.
+    instead: Convert to GAAP accrual accounting 24 months pre-exit, engage a Controller or fractional CFO to close monthly books to the general ledger, and accrue earned bonuses and unbilled project costs in the proper periods.
+    why: Cash-basis books distort monthly margins whenever large client prepayments or delayed contractor invoices cross month-end, triggering QoE restatements that cut normalized EBITDA during buyer exclusivity.
+    proof: Karl Sakas ranks accrual accounting (#5) and hiring a Controller/fractional CFO (#6) among non-negotiable pre-exit fixes; Auxo Capital Advisors flags revenue cut-off errors and omitted accrued bonuses as primary QoE findings that reduce buyer-accepted EBITDA, lower debt capacity, and expand escrows.
+    src: https://auxocapitaladvisors.com/qoe-what-buyers-flag/
+  - id: ACCT-306
+    subdomain: qoe_addbacks
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: agency_ma_advisor
+    if: Building an Adjusted EBITDA bridge to market an agency for sale before buyer Quality of Earnings diligence.
+    forbid: NEVER submit unsupported personal add-backs or try to add back ongoing agency marketing and software costs needed to sustain revenue.
+    unless: The buyer explicitly agrees in writing to waive confirmatory financial diligence (virtually nonexistent outside sub-$250K distressed asset sales).
+    instead: Document every owner or one-time add-back with receipts, invoices, and general-ledger ties 18-24 months ahead, and run a pre-market QoE check to strip questionable adjustments before signing an LOI.
+    why: Once you grant a buyer exclusivity post-LOI, every rejected add-back or unrecorded recurring expense allows the buyer to re-trade the purchase price downward at the full transaction multiple.
+    proof: Corey Quinn demonstrates that losing $200K of unproven add-backs at a 6x multiple wipes out $1.2M of enterprise value; IBBA Q3 2026 data cited by The Agency Business shows 72% of failed sub-$500K deals collapsed before an offer due to unsupported add-backs and incomplete records; Auxo notes a $250K omitted recurring cost erodes millions at multiple.
+    src: https://coreyquinn.com/blog/what-ebitda-multiple-will-my-agency-get
+  - id: ACCT-314
+    subdomain: billing_realization
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: professional_firm_partner
+    if: Operating an hourly-billed law or accounting practice where timekeepers log 6-minute increments retrospectively
+    forbid: NEVER allow attorneys or billable staff to reconstruct timesheets from memory at the end of the day or week in a time-billed firm
+    unless: Firm uses pure value/subscription pricing without hourly billing (e.g., Hall CPA) and tracks internal capacity via milestone throughput rather than timesheets
+    instead: Mandate contemporaneous real-time time capture embedded inside matter workflows, or transition off hourly billing to fixed and subscription milestone pricing without timesheets
+    why: Memory decay erases short phone calls, client emails, and context switches; reconstructed entries either disappear unbilled or look vague on client invoices, triggering partner pre-bill write-offs
+    proof: MinuteDock legal time-entry benchmarks show waiting until end-of-day to log time loses 10% to 15% of billable hours, while waiting until end-of-week results in up to a 50% loss in captured billable time
+    src: https://minutedock.com/academy/the-real-cost-of-late-time-entry-why-reconstructed-timesheets-kill-law-firm-revenue
+  - id: ACCT-315
+    subdomain: pricing_strategy
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: professional_firm_partner
+    if: Packaging and pricing Client Accounting Services (CAS) and fractional advisory inside a boutique CPA firm
+    forbid: NEVER bundle strategic CFO or tax advisory into baseline monthly bookkeeping fees as an undifferentiated free add-on delivered ad hoc by the founder
+    unless: Boutique solo advisory practice intentionally capping client count under 10 retainers with zero desire to scale beyond the founder
+    instead: Price advisory as a standalone line item inside Good/Better/Best tiered proposals where lower tiers explicitly exclude advisory, and systematize delivery through team reporting workflows
+    why: "Bundling trains clients to treat partner judgment as included overhead while locking every strategic request onto the founder's calendar, capping firm headcount and collapsing margins"
+    proof: Jason Blumer (Blumer CPAs / Thriveal, profiled by FathomHQ) documents that bundling advisory devalues pricing power and stalls firm growth at 5 to 8 team members due to founder calendar bottlenecks
+    src: https://www.fathomhq.com/blog/jason-blumers-framework-for-scaling-advisory
+  - id: ACCT-316
+    subdomain: pricing_strategy
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: professional_firm_partner
+    if: Reviewing monthly billing realization reports and partner write-downs in an hourly-billed CPA or advisory firm
+    forbid: NEVER normalize 15% to 22% billing realization write-offs as harmless client goodwill without auditing root pricing, scoping, and staffing misalignment
+    unless: Planned pro-bono or strategic loss-leader diagnostic engagements explicitly capped and budgeted upfront
+    instead: Audit write-offs by partner and client monthly, raise minimum engagement fees, and replace hourly rate cards with upfront value-priced options following a pre-work Value Conversation
+    why: Every dollar written off at pre-bill comes directly out of equity partner profit margin because associate and staff salaries have already been paid in cash
+    proof: Rosenberg Survey benchmarks place CPA firm billing realization at 78% to 81% (writing off 19%-22% of standard hours), while Ron Baker (VeraSage, cited by Future Firm) shows hourly billing inherently penalizes firm efficiency
+    src: https://futurefirm.co/ron-baker-value-pricing/
+  - id: ACCT-317
+    subdomain: leverage_economics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: professional_firm_partner
+    if: Structuring team leverage and delivery roles across partners, managers, and staff in a multi-partner CPA or boutique firm
+    forbid: NEVER allow equity partners to grind through routine compliance preparation at a 3:1 or 4:1 staff-to-partner ratio instead of delegating to leveraged teams
+    unless: Ultra-specialized sole-practitioner appellate or tax-controversy boutique deliberately selling unleveraged partner-only execution at premium rates
+    instead: Build documented workflows and manager review layers to sustain top-quartile professional staff-to-equity-partner leverage (6.0:1 to 7.7:1) so partners concentrate on advisory, complex judgment, and rainmaking
+    why: "Per David Maister's Net Income Per Partner equation, partner income multiplies with leverage; under-leveraged partners performing junior compliance work cap both hourly yield and firm growth"
+    proof: "The 2026 Rosenberg Survey reports average staff-to-equity-partner leverage of 6.0:1 to 7.7:1 driving $615k-$640k+ IPP ($700k+ for highly leveraged firms vs sharply lower IPP at 3:1-4:1), validating David Maister's NIPP leverage formula"
+    src: https://rosenbergassoc.com/2026-rosenberg-survey-7-things-you-need-to-know/
   - id: ACCT-112
     subdomain: password_policy_audit_compliance
     tier: B
@@ -2707,6 +2977,20 @@ walls:
     why: When one person bridges custody (initiating payments), authorization (creating vendors/approving bills), and recording (reconciling bank statements), they can pay shell vendors under dual-signoff thresholds and scrub discrepancies from the bank rec for decades without detection
     proof: ACFE 2024 Report to the Nations found lack of internal controls enabled 32% of occupational fraud (control overrides another 19%) and billing schemes hit 22% of cases with $100,000 median loss; Dixon, IL comptroller Rita Crundwell embezzled $53.7M over 22 years (1990–2012) by controlling vendor/disbursement flows and bank reconciliations
     src: https://www.acfe.com/en-us/-/media/files/acfe/pdfs/rttn/2024/2024-report-to-the-nations.pdf
+  - id: ACCT-318
+    subdomain: trust_accounting
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: professional_firm_partner
+    if: Collecting upfront legal retainers, flat fees, or evergreen replenishment deposits prior to performing client legal work
+    forbid: "NEVER deposit unearned advance retainers or 'nonrefundable' flat fees directly into the firm operating account or commingle firm funds inside an IOLTA trust account"
+    instead: Hold all unearned advance and evergreen retainers in a segregated IOLTA client trust account under ABA Model Rule 1.15, run monthly three-way reconciliations, and transfer funds to operating only as earned
+    why: "Calling an advance retainer 'nonrefundable' does not bypass fiduciary trust rules; premature withdrawal or commingling creates strict-liability bar violations that destroy licenses and trigger malpractice exposure"
+    proof: "ABA Formal Opinion 505 and ABA Model Rule 1.15 (reported in ABA Journal) warn that unearned 'nonrefundable' fees remain client property until earned and that trust commingling triggers suspension or disbarment"
+    src: https://www.abajournal.com/web/article/ethics-opinions-warns-about-handling-retainer-and-other-fees
   - id: ACCT-244
     subdomain: owner_labor_deferred_capex_sde_inflation
     tier: A
@@ -2775,6 +3059,36 @@ walls:
     why: Commingling personal lifestyle spend into operating expense lines corrupts true EBITDA and unit economics, ruins audit readiness during M&A/lender due diligence, masks cash depletion, and risks piercing the corporate liability veil
     proof: "MNCPA cash-flow governance warnings highlight that unscheduled owner draws and personal charges drain working capital silently behind paper P&L profit; in Koss Corp's $31–34M SEC fraud case, VP of Finance Sujata Sachdeva routed corporate wires directly to pay personal AmEx bills while hiding cash outflows in GL entries"
     src: https://www.mncpa.org/cash-is-king-10-cash-flow-mistakes/
+  - id: ACCT-319
+    subdomain: billing_realization
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: professional_firm_partner
+    if: Managing billing cadence and unbilled WIP across ongoing client matters in a boutique law firm
+    forbid: NEVER let unbilled Work-in-Progress accumulate past 30 to 45 days before issuing client invoices and collecting against trust retainers
+    unless: Pure contingency-fee litigation matters where fee entitlement legally matures only upon settlement or judgment
+    instead: Run biweekly WIP reviews and automated invoicing paired with evergreen trust retainers so invoices arrive while delivered work is fresh and balances replenish automatically
+    why: Delayed invoicing causes client memory of effort to fade and creates lump-sum sticker shock, driving higher dispute rates, partner write-downs, and 90-day cash lockup
+    proof: LeanLaw and Clio Legal Trends benchmarks show median law firms carry 47 days of unbilled WIP and bottom-quartile firms exceed 101 days, contributing to ~93 days of total revenue lockup
+    src: https://www.leanlaw.co/blog/the-fastest-way-to-conduct-a-firm-wide-review-of-unbilled-time-and-expenses-a-complete-guide-for-mid-sized-law-firms/
+  - id: ACCT-320
+    subdomain: scope_management
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: professional_firm_partner
+    if: Onboarding new recurring CAS, tax, or corporate legal clients and managing mid-engagement client requests
+    forbid: "NEVER start client work before an engagement letter is digitally signed, or absorb 'quick favor' email asks without issuing a written Change Order"
+    unless: Emergency court filing or statutory deadline preservation where a written stop-gap authorization is executed within 24 hours
+    instead: "Enforce a hard 'no signature, no start' gate with explicit entity/transaction caps, a named Out-of-Scope exclusions list (e.g., tax notices, catch-up books, rush requests), and one-page digital change orders"
+    why: "Vague scope phrases like 'tax and accounting services' lead clients to assume audit responses, extra subsidiaries, and messy catch-up work are included, silently eroding fixed-fee profitability"
+    proof: Aero Workflow and Karbon practice-management analyses document how generic engagement scopes and unbilled 30-to-60-minute email favors systematically collapse fixed-fee CAS and legal margins
+    src: https://www.aeroworkflow.com/the-role-of-engagement-letters-in-preventing-scope-creep/
   - id: ACCT-272
     subdomain: qsbs_irc_1202
     tier: B

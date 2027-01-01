@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Programming & Distributed Systems
 focus: "Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency"
 stats:
-  total: 250
+  total: 262
   code_provable: 122
-  informal_only: 128
-  diamond_s3: 47
+  informal_only: 140
+  diamond_s3: 51
 walls:
   - id: PROG-157
     subdomain: bash_arithmetic_command_injection
@@ -528,6 +528,57 @@ walls:
     why: When the paywall SDK waits indefinitely for an external entitlement bridge to resolve `unknown` status, placements time out and silently abort presentation—creating invisible revenue blackouts that crash reporters never catch.
     proof: Superwall production troubleshooting docs show `$status_reason = subscriptionStatus_timeout` and Android `BILLING_SERVICE_UNAVAILABLE` silently block paywalls from rendering at all on cold starts, zeroing top-of-funnel conversion without crashing.
     src: https://superwall.com/docs/support/troubleshooting/9619927130-why-is-my-paywall-not-loading-on-android-with-billing-service-unavailable-error
+  - id: PROG-456
+    subdomain: technical_risk_pricing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_architecture_boundaries_rewrites
+    stpa: wrong_regime
+    geo: global
+    role: devshop_founder
+    if: "A fixed-bid build requires integrating with a client's legacy codebase or brittle external third-party APIs (e.g., ERP, marketplace, or payment APIs)"
+    forbid: NEVER include legacy-code refactoring, undocumented database migrations, or third-party API integrations inside an all-in fixed-price SOW without a prior code-audit contingency or T&M carve-out.
+    unless: The third-party API is a stable, sandbox-verified provider with documented SLAs and you have built the exact integration pattern previously.
+    instead: Isolate all legacy refactoring and third-party API work into a Time & Materials (T&M) or capped-sprint bucket after a paid code audit, while keeping only greenfield UI/feature modules fixed-scope.
+    why: Undocumented legacy side-effects, breaking external API changes, and hidden rate limits routinely double or triple engineering hours, turning a seemingly high-margin fixed bid into an uncompensated maintenance sinkhole.
+    proof: "Jakob Wolitzki (Deltologic) flags complex marketplace/Amazon SP-API and legacy system integrations as major fixed-price margin traps without a preliminary technical audit; Developer.law's software contract guide highlights undocumented legacy schemas and breaking API rate limits as primary drivers of fixed-price disputes."
+    src: https://developer.law/knowledge/software-development-contract-guide
+  - id: PROG-458
+    subdomain: data_migration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_deploys_migrations_rollbacks
+    stpa: omitted
+    geo: global
+    role: si_partner_agency
+    if: "Quoting a fixed-fee HubSpot, Salesforce, or ERP migration before inspecting the client's live legacy database schema and record hygiene"
+    forbid: DO NOT bundle legacy data cleansing, deduplication, and relational remapping into a fixed-fee implementation SOW without a paid pre-build data audit
+    unless: Greenfield implementation with zero legacy record migration or client-warranted pre-cleaned CSV templates with strict reject-on-error SLAs
+    instead: Sell a standalone paid Discovery & Data Audit phase first to profile duplicate rates, orphaned custom objects, and historical volume, then price migration T&M or per-object capped sprints
+    why: Unaudited legacy CRMs hide abandoned custom fields, broken parent-child hierarchies, and dirty records that force manual scripting and balloon migration hours 20%–40% over estimate (often 2x–3x the migration budget), wiping out fixed-fee margins
+    proof: Industry migration benchmarks & Salesforce Ben postmortems show 35%–50% of fixed-fee CRM/ERP migrations overrun budgets by 20%–40% due to dirty legacy schemas and relational mapping breaks
+    src: https://www.salesforceben.com/tales-of-a-salesforce-migration-challenges-and-pitfalls-to-avoid/
+  - id: PROG-460
+    subdomain: erp_fit_gap
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_architecture_boundaries_rewrites
+    stpa: wrong_regime
+    geo: EU
+    role: si_partner_agency
+    if: "Agreeing in pre-sales to customize core SAP, NetSuite, or Salesforce valuation/accounting logic to mirror a client's idiosyncratic legacy software"
+    forbid: DO NOT accept fixed-scope SI contracts to bend core ERP data models (like cost vs. retail inventory valuation) around legacy processes instead of adopting standard workflows
+    unless: Client funds an uncapped T&M R&D build with formal executive risk acceptance for permanent upgrade-path divergence
+    instead: Run a hard Fit-Gap workshop before SOW execution where executive sponsors sign off on adopting standard platform data models, isolating true exceptions into bounded middleware
+    why: Overriding core platform accounting or inventory primitives triggers cascading customizations across every downstream module, turning 12-month rollouts into multi-year write-offs and litigation
+    proof: "Henrico Dolfing's postmortem of Lidl's €500M 7-year SAP eLWIS failure shows the project was scrapped entirely in 2018 after attempting to force SAP (cost-price valuation) to mimic Lidl's retail-price legacy software"
+    src: https://www.henricodolfing.ch/en/case-study-12-lidls-e500-million-sap-debacle/
   - id: PROG-127
     subdomain: distributed-databases
     tier: A
@@ -745,6 +796,23 @@ walls:
     why: Oversized diffs trigger reviewer procrastination, superficial rubber-stamping, and merge conflicts, silently stalling cycle times and leaking avoidable bugs into production.
     proof: LinearB engineering benchmarks show PRs under 200 lines achieve <1 hour pickup time (up to 20x faster), whereas >793-line PRs wait >16 hours for initial review and drive >7% code rework rates.
     src: https://linearb.io/blog/pull-request-pickup-time
+  - id: PROG-461
+    subdomain: architecture_scoping
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_architecture_boundaries_rewrites
+    stpa: wrong_regime
+    geo: global
+    role: si_partner_agency
+    if: Pitching headless Shopify Plus architectures (Hydrogen/Next.js) to mid-market merchants without proving native Online Store 2.0 cannot satisfy functional requirements
+    forbid: DO NOT recommend or fixed-bid a headless storefront on Shopify Plus unless the client passes an explicit multi-gate technical check proving OS 2.0 + Checkout Extensibility fails
+    unless: Enterprise brand ($100M+ GMV) with existing in-house React/Hydrogen engineering team and validated multi-region CMS/experience requirements impossible in Liquid
+    instead: Deploy modular Shopify OS 2.0 JSON themes with Checkout Extensibility and reserve headless strictly for validated edge cases with dedicated post-launch engineering budgets
+    why: Headless breaks standard Liquid/App Extensions (reviews, loyalty, upsells) and native theme previewing, forcing agencies to rebuild core Shopify features via APIs and inflating replatform TCO by 40%–100%+
+    proof: Shopify Plus replatforming postmortems (InboundWebHub & Webulux) document 40%–100%+ budget overruns on $50K–$250K+ builds when headless breaks native Shopify app ecosystems and visual merchandising
+    src: https://www.inboundwebhub.com/blog/shopify-plus-development-guide
   - id: PROG-357
     subdomain: geospatial_country_code_modeling
     tier: A
@@ -2064,6 +2132,74 @@ walls:
     why: "Heavier multi-clip or longer AI video renders exceed AWS Lambda's immutable 15-minute cutoff and constrained CPU/RAM limits, causing mid-job failures and dropped renders under concurrent user load."
     proof: "Jacob Seeger (Faceless.video) evaluated AWS Lambda after rewriting his video-generation pipeline in Python, hit Lambda's 15-minute timeout and tight CPU/memory ceilings on heavier rendering workloads, and migrated to containerized RunPod Serverless workers via Docker."
     src: https://www.youtube.com/watch?v=x9TUDb4sLE0
+  - id: PROG-457
+    subdomain: delivery_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_architecture_boundaries_rewrites
+    stpa: omitted
+    geo: global
+    role: devshop_founder
+    if: A client asks for direct Slack channel access to your senior engineers or permission to assign and reprioritize Jira tickets directly to speed up iteration
+    forbid: DO NOT grant clients direct ticket-creation access in Jira or unfiltered DMs with developers in Slack without a Project Manager or Tech Lead buffering scope and priorities.
+    unless: The client is paying specifically for a dedicated full-time T&M embedded pod with no fixed scope and explicit SLA boundaries on backlog ownership.
+    instead: Route all client requests through a dedicated PM or Delivery Lead who triages tickets, separates bugs from out-of-scope enhancements, and batches developer interruptions into scheduled sprint reviews.
+    why: Engineers optimize for technical helpfulness rather than contract margins; unbuffered client DMs and Jira edits trigger silent scope creep, constant context-switching that halves coding output, and unwritten verbal commitments that break fixed budgets.
+    proof: "Karl Sakas (Sakas & Company) documents how people-pleasing specialists instinctively say \"yes\" to unbilled client tweaks when exposed directly; Jakob Wolitzki (Deltologic) protects lean engineering squads with dedicated project managers to keep velocity high and scope bounded."
+    src: https://sakasandcompany.com/agency-scope-creep/
+  - id: PROG-459
+    subdomain: technical_debt
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_architecture_boundaries_rewrites
+    stpa: overdone
+    geo: global
+    role: si_partner_agency
+    if: Implementing standard pricing, routing, or checkout rules in Salesforce Apex triggers or monolithic Shopify Liquid/JS hacks instead of native declarative config
+    forbid: DO NOT write custom Apex triggers or unmanaged Liquid/JavaScript theme hacks where native Salesforce Flows or Shopify Functions/OS 2.0 handle the requirement
+    unless: Complex multi-object async batch processing or high-volume governor-limit optimization where declarative Flows measurably hit CPU/SOQL ceilings
+    instead: Default to declarative Salesforce Flows with centralized trigger-handler frameworks and Shopify OS 2.0 Metaobjects plus Rust/JS Shopify Functions enforced by CI/CD linters (Theme Check, SonarQube)
+    why: Unmanaged Apex triggers hit SOQL governor limits and break on seasonal API deprecations, while nested Liquid loops spike TTFB above 1.2s and create brittle global-variable dependencies that paralyze client admins
+    proof: Salesforce Ben technical-debt audits & Shopify Plus remediation cases (Ecom-store.pro / LucentCommerce) show agencies forced into 4-month refactors stripping 60%+ custom Apex after 34% conversion drops
+    src: https://www.salesforceben.com/the-salesforce-implementation-mistakes-that-create-technical-debt/
+  - id: PROG-462
+    subdomain: cutover_delivery
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_deploys_migrations_rollbacks
+    stpa: bad_timing
+    geo: global
+    role: si_partner_agency
+    if: Migrating or maintaining Shopify Plus stores with legacy Ruby Shopify Scripts or checkout.liquid Additional Scripts conversion pixels
+    forbid: NEVER go live or renew a Shopify Plus retainer with un-migrated Ruby Scripts or legacy checkout.liquid tracking snippets in production
+    unless: Store already runs 100% on Checkout Extensibility, Shopify Functions, and sandboxed Web Pixels verified via automated checkout regression suite
+    instead: Rewrite discount/shipping/payment rules into Rust/JS Shopify Functions and migrate tracking to the sandboxed Web Pixels API with full order-volume simulation pre-cutover
+    why: Legacy Scripts and checkout.liquid deactivate silently on platform sunset—checkout still loads, but custom bundle discounts, shipping hides, and ad attribution pixels stop firing, causing instant invisible revenue and ROAS bleed
+    proof: Ecom-store.pro & Flatline Agency Shopify Plus migration analyses document silent checkout discount non-application and Web Pixels analytics blackouts when Ruby Scripts and Additional Scripts are not refactored
+    src: https://shopify.ecom-store.pro/blog/shopify-scripts-to-functions-migration/
+  - id: PROG-463
+    subdomain: hypercare_cutover
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_deploys_migrations_rollbacks
+    stpa: omitted
+    geo: US
+    role: si_partner_agency
+    if: Launching an ERP or Shopify-to-Salesforce OMS integration straight from low-volume UAT into live production without concurrency testing or a contracted hypercare window
+    forbid: NEVER treat Go-Live day as project completion or sign off ERP/OMS cutover without concurrent-order load testing and a funded 30–90 day hypercare SLA
+    unless: Internal non-transactional sandbox rollout with zero live customer orders, billing, or physical fulfillment dependencies
+    instead: Benchmark baseline order latency pre-cutover, stress-test middleware queues under peak Saturday traffic, and staff a funded 30–90 day hypercare pod with automated ERP sync alerting
+    why: Integrations passing single-user UAT choke under real concurrent order volume, dropping order ingestion or stalling plant fulfillment—triggering catastrophic client revenue loss and shareholder/breach lawsuits
+    proof: "Revlon's Feb 2018 SAP S/4HANA rollout at its Oxford, NC plant failed to fulfill ~$64M in net sales due to inadequate testing and readiness, sparking a 7% stock drop and shareholder lawsuits; Flatline recommends 30–90 day hypercare"
+    src: https://www.henricodolfing.ch/en/case-study-6-how-revlon-got-sued-by-its-own-shareholders-because-of-a-failed-sap-implementation/
   - id: PROG-162
     subdomain: bash_echo_untrusted_string
     tier: A
@@ -3525,3 +3661,71 @@ walls:
     why: "Resolvers like Poetry do not invoke pip directly and do not support pip's -f (--find-links) index flag, preventing users from cleanly installing or locking lightweight variant wheels such as +cpu unless published as standard index packages."
     proof: "PyTorch issue #26340 (CPU version of PyTorch on PyPI)"
     src: https://github.com/pytorch/pytorch/issues/26340
+  - id: PROG-467
+    subdomain: scoping_architecture
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_architecture_boundaries_rewrites
+    stpa: omitted
+    geo: global
+    role: si_partner_agency
+    if: Scoping an ERP or enterprise CRM implementation without auditing third-party connector limits, middleware (MuleSoft/Boomi) throughput, and add-on module licensing upfront
+    forbid: "DO NOT finalize an implementation estimate without pricing required iPaaS middleware, API call tier upgrades, and third-party app gaps into the client's total project budget"
+    unless: Standalone single-platform config with zero external ERP, 3PL, PIM, or webhook throughput dependencies
+    instead: Map end-to-end integration throughput, API rate limits, and missing native modules during paid discovery so all required add-on licenses and middleware are budgeted before SOW sign-off
+    why: "Clients anchor on the SI's initial quote; discovering halfway through build that native connectors lack capabilities forces unbudgeted software spend that freezes client approvals and triggers SOW disputes"
+    proof: "Panorama Consulting's global ERP Implementation Study reports ~30% of projects exceed budget (up to 47% in historical cohorts), with over 54% of over-budget firms citing unexpected additional technology needs"
+    src: https://www.panorama-consulting.com/panorama-consulting-group-releases-latest-study-of-erp-implementation-outcomes-across-the-globe/
+  - id: PROG-464
+    subdomain: scope_governance
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_architecture_boundaries_rewrites
+    stpa: omitted
+    geo: global
+    role: si_partner_agency
+    if: Letting delivery PMs and consultants verbally say sure to adding fields, reports, or workflow tweaks on fixed-fee CRM/ERP projects without a Change Request
+    forbid: NEVER absorb client-requested out-of-SOW fields, reports, or workflow tweaks verbally without a signed Change Request adjusting fee or swapping scope
+    unless: Contract includes an explicit prepaid flex-hours bucket or T&M change budget pre-authorized by the client sponsor
+    instead: Define explicit SOW object/report counts, give delivery leads a zero-friction CR template that pauses extra work until signed, and trade new requests 1-for-1 against backlog items
+    why: Informally absorbing small client requests turns scope creep into unpaid labor that erodes the typical 15%–25% fixed-fee contingency buffer and drops project gross margins below the 35%–40% survival floor
+    proof: SPI Research benchmarks (~37.7% target project margin) and Parakeeto scope-creep audits show unbilled SOW additions routinely halve Effective Hourly Rate (e.g., $200/hr to $100/hr) across fixed-fee projects
+    src: https://www.deltek.com/resources/articles/professional-services-benchmarks/
+  - id: PROG-465
+    subdomain: seo_cutover
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_deploys_migrations_rollbacks
+    stpa: omitted
+    geo: global
+    role: si_partner_agency
+    if: "Replatforming Magento/Adobe Commerce or SFCC storefronts with deep category paths or .html URLs onto Shopify Plus's fixed /products/ and /collections/ routing"
+    forbid: DO NOT launch a Shopify Plus replatform without an audited 1:1 301 redirect matrix covering all indexed product, collection, blog, and legacy parameter URLs
+    unless: Net-new brand domain launch with zero legacy indexed URLs or existing organic search revenue
+    instead: Crawl the legacy site pre-migration, map every organic-traffic and backlinked URL to its exact Shopify canonical target, and validate redirect chains (200/301, zero 404 spikes) in staging and launch hour
+    why: Skipping 1:1 redirects destroys accumulated domain authority overnight, triggering a 20%–40% organic traffic collapse post-launch that the client blames directly on the SI agency
+    proof: Shopify Enterprise Migration & EcommSolvers replatforming postmortems report 20%–40% organic traffic drops on Magento-to-Shopify migrations lacking complete 1:1 redirect matrices
+    src: https://www.shopify.com/enterprise/blog/shopify-plus-migration
+  - id: PROG-466
+    subdomain: data_migration
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_deploys_migrations_rollbacks
+    stpa: bad_timing
+    geo: global
+    role: si_partner_agency
+    if: Running ETL data migration scripts into a Salesforce or HubSpot target org while implementation consultants are still renaming fields, changing picklists, and altering validation rules
+    forbid: NEVER run production or final dry-run data loads while the target CRM schema, picklist values, and validation rules are still changing in parallel
+    unless: Initial exploratory sandbox seed load of <1,000 synthetic records explicitly intended to test schema design
+    instead: Freeze target org metadata and field mappings before final mock loads, temporarily disable non-critical validation/automation triggers during bulk ingest, and re-enable post-load with reconciliation scripts
+    why: Moving target schemas break ETL mapping scripts mid-load, creating partial object states, failed lookup relationships, and silent data truncation that require wiping and re-running multi-day migrations
+    proof: Salesforce Ben migration postmortems highlight parallel target-org building during data mapping as a top failure mode causing broken lookups, validation-rule rejects, and repeated migration rework
+    src: https://www.salesforceben.com/tales-of-a-salesforce-migration-challenges-and-pitfalls-to-avoid/

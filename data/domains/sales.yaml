@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Sales, Pricing & Negotiations
 focus: Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA
 stats:
-  total: 365
+  total: 467
   code_provable: 19
-  informal_only: 346
-  diamond_s3: 76
+  informal_only: 448
+  diamond_s3: 107
 walls:
   - id: SALES-379
     subdomain: nrr_retention
@@ -62,6 +62,66 @@ walls:
     src: https://www.ykbridge.net/b2b-sales-in-japan
     extra_src:
       - https://nihonium.io/nemawashi-b2b-saas-japan/
+  - id: SALES-470
+    subdomain: pricing_power
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: omitted
+    geo: global
+    role: agency_owner
+    confirmations: 2
+    if: You are transitioning from Paid Discovery or sales qualification into presenting a commercial proposal for an agency engagement.
+    forbid: NEVER present a single-price, single-option proposal when quoting custom creative, strategy, or implementation work.
+    unless: Unless you are selling a strictly standardized, fixed-tier productized service with published public pricing.
+    instead: Present three distinct scope-and-value options on a concise format, leading with your highest-priced option first to anchor System 1/2 buyer perception.
+    why: A single-option proposal traps the buyer in a binary accept-or-reject frame against an imaginary budget benchmark; three anchored options reframe comparison inside your own offer set and raise average contract value.
+    proof: "2Bobs podcast ('Pricing Creativity'—Blair Enns): Anchoring highest price first leverages Kahneman/Tversky System 1/2 heuristics and shifts buyer psychology from 'yes/no on price?' to 'which of these three options is best value?'"
+    src: https://2bobs.com/podcast/pricing-creativity
+    extra_src:
+      - https://www.peterkang.com/lessons-from-pricing-creativity-by-blair-enns/
+  - id: SALES-519
+    subdomain: client_concentration_and_exit
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: overdone
+    geo: US
+    role: creative_agency_owner
+    confirmations: 2
+    if: A growing creative, video, or PR agency expands a flagship enterprise account until it generates 25-40%+ of total monthly AGI.
+    forbid: "NEVER let a single \"gorilla\" client exceed 20-25% of total agency AGI without an active diversification mandate and churn reserve."
+    unless: Operating an intentional single-client dedicated studio where the client explicitly underwrites employee severance and wind-down liabilities in the MSA.
+    instead: Cap single-client revenue concentration under 20% of AGI via parallel outbound, avoid permanent W-2 hires tied solely to one account, and maintain dedicated cash reserves until concentration normalizes.
+    why: One CMO turnover or budget freeze at a 30%+ gorilla client forces immediate layoffs and insolvency—and M&A acquirers slash multiples or trap proceeds in multi-year earnouts over concentration risk.
+    proof: "AMI (Drew McLellan), Karl Sakas, and TobinLeff's 2026 Agency M&A Buyer Report flag >20-25% single-client concentration as a primary deal-breaker that triggers steep valuation discounts and seller-risk earnouts."
+    src: https://www.tobinleff.com/2026-agency-ma-buyer-report-what-acquirers-want-what-they-value-and-what-puts-deals-at-risk/
+    extra_src:
+      - https://2bobs.com/podcast/six-hidden-benefits-of-client-concentration
+  - id: SALES-507
+    subdomain: agency_pricing_risk
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: outbound_agency_owner
+    confirmations: 2
+    if: Structuring outbound agency pricing (pay-per-lead / performance guarantees vs fixed retainer + setup fee) to close skeptical B2B prospects
+    forbid: NEVER sell pay-per-lead or guaranteed-meeting retainers unless you own low-COGS verification/sending infra AND ruthlessly reject clients lacking proven offer-market fit.
+    unless: Client has verified historical cold-outbound conversion metrics and >$25K ACV allowing asymmetric upside fees.
+    instead: Gate performance pricing behind strict offer uniqueness, existing case studies, and low-cost owned infrastructure; otherwise charge a setup + base retainer covering domain/Clay COGS, or run a low-friction scoped free test campaign only for qualified >$10K LTV accounts.
+    why: When an agency absorbs domain purchases, Clay/API credits, and inbox-management labor upfront on a pay-per-lead guarantee for a commoditized client offer, poor offer conversion turns every send into direct cash loss.
+    proof: Nick Abraham (LeadBird, Smartlead interview) explicitly warns performance models are high-risk and work at LeadBird only because they own their tech stack (low COGS) and strictly cherry-pick clients with unique offers and strong targets.
+    src: https://www.smartlead.ai/blog/vaibhav-namburi-and-nick-abraham-interview
+    extra_src:
+      - https://www.sendiq.co.uk/blog/pay-per-meeting-vs-retainer-which-pricing-model-works-best/
   - id: SALES-094
     subdomain: counterfactual_policy_evaluation
     tier: S
@@ -750,6 +810,227 @@ walls:
     why: Buyer intent decays exponentially within minutes; once a prospect closes your browser tab, they book with the first responsive competitor, wasting expensive demand-gen CAC.
     proof: "The MIT/InsideSales.com Lead Response study and HBR (\"The Short Life of Online Sales Leads\", 1.25M leads) proved a 5-minute response is 21x more likely to qualify (and 100x more likely to contact) than 30 minutes; SaaStr benchmarks show instant routing lifts conversion 2x-3x vs 24h delays."
     src: https://leadsapp.com/blog/lead-response-time-harvard-business-review-data-explained
+  - id: SALES-468
+    subdomain: rfp_pitching
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_demo_poc_product_fit
+    stpa: overdone
+    geo: global
+    role: agency_owner
+    if: A high-potential prospect asks for your full roadmap, concepts, and detailed execution plan upfront before signing a paid engagement.
+    forbid: NEVER invest heavy unpaid senior labor into custom pitch decks, speculative creative, or 30-page strategic proposals before being hired.
+    unless: "Unless the prospect has already paid a standalone pitch fee or discovery retainer that covers your senior team's time."
+    instead: Keep pre-sale proposals concise and instead sell a paid Phase 1 engagement so you never accumulate sunk-cost labor prior to commercial commitment.
+    why: "The counter-intuitive trap of free pitch work isn't just wasted payroll—once you sink 40-100 hours into the sale, sunk-cost bias kills your own willingness to walk away, forcing you to concede on fees, terms, and scope."
+    proof: "2Bobs podcast ('Phase Your Client Engagements'): David C. Baker & Blair Enns warn that 'investing in the sale' destroys your own internal walk-away leverage before price negotiation even begins."
+    src: https://2bobs.com/podcast/phase-your-client-engagements
+  - id: SALES-482
+    subdomain: discovery_qualification
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    geo: global
+    role: creative_agency_owner
+    if: Finishing an initial fit or discovery call where the prospect asks you to send over a formal proposal
+    forbid: "NEVER end a first sales call by retreating for days to \"think and put together a proposal\" without discussing price."
+    unless: Multi-stakeholder enterprise engagements that explicitly pay for a standalone paid discovery phase prior to production quoting.
+    instead: Give a spoken price bracket or ballpark range live on the first call to surface budget mismatches immediately before investing a single hour in writing a proposal.
+    why: The multi-day silence while writing an unanchored proposal maximizes buyer skepticism, wastes senior strategist hours on dead leads, and turns simple qualification into an anxious guessing game.
+    proof: "Chris Do (The Futur, \"Price Your Work on Value, Not Fear\") documents that delaying price between Call 1 and Call 2 triggers a roller-coaster anxiety climb for both parties and breeds the dreaded \"maybe\"—a time-vampire worse than a clear \"no\"; saying a price before showing a price disqualifies non-buyers on the spot."
+    src: https://thefutur.com/watch/stop-selling-start-serving-price-your-work
+  - id: SALES-491
+    subdomain: pause_churn_control
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: productized_agency_owner
+    if: Operating a month-to-month productized service where clients experience seasonal or post-launch lulls in request volume.
+    forbid: NEVER force lulling clients into an all-or-nothing binary choice between paying full price for an empty queue or canceling outright.
+    unless: Capacity is dedicated full-time headcount reserved exclusively for one account that cannot be reallocated during a pause.
+    instead: Provide a frictionless Pause button that banks unused billing-cycle days (e.g., pausing on day 20 of a 31-day cycle banks 11 days for future reactivation) with zero cancellation penalty.
+    why: Clients who cancel cold turkey during a temporary lull rarely re-onboard without a full re-sell, whereas banking remaining days turns permanent churn into high-probability deferred reactivation.
+    proof: Brett Williams (Designjoy) attributes dramatically lower permanent churn on his $4,995/mo no-contract model to banking remaining days on pause, keeping startup clients returning across sprints (Aakash Gupta podcast).
+    src: https://www.news.aakashg.com/p/brett-designjoy-podcast
+  - id: SALES-505
+    subdomain: client_qualification_tam
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: global
+    role: outbound_agency_owner
+    if: Qualifying inbound prospects for a done-for-you high-volume Clay and cold email outbound retainer
+    forbid: DO NOT accept agency retainer clients whose addressable market is below 100,000 contacts or whose customer LTV is under $10,000 with >6-month sales cycles.
+    unless: Selling a fixed-fee one-time GTM architecture handover project or high-ticket enterprise ABM ($100K+ ACV) rather than volume-outbound retainers.
+    instead: Enforce strict intake floors (>=100K TAM contacts, >=$10K LTV, <6-month sales cycle, 1:3 to 1:10 CAC:LTV); refer smaller-TAM prospects (<10K accounts) to self-serve Instantly/Smartlead setups ($500-$1,000/mo) rather than selling an ongoing agency retainer.
+    why: High-volume outbound agencies win on continuous market throughput; taking narrow-TAM or low-LTV clients guarantees either fast list exhaustion (churn at month 2) or negative client ROI, driving chronic agency churn.
+    proof: Eric Nowoslawski (The Signal Club & The GTM Engineer podcast) refuses retainer clients under 100,000 TAM contacts or $10,000 LTV—noting that on a 4,000-account TAM even a successful agency burns through the entire market in 1-2 months and gets fired.
+    src: https://thegtmengineer.substack.com/p/the-winning-cold-outbound-formula
+  - id: SALES-508
+    subdomain: agency_pnl_exit_valuation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: outbound_agency_owner
+    if: Scaling an outbound/GTM agency past $50K-$100K MRR or preparing the agency P&L for an eventual M&A exit
+    forbid: DO NOT allow any single client to exceed 20% of revenue/profit OR scale past 25 active clients without dedicated delivery pods and per-client delivery margin tracking.
+    unless: Operating a transitional 1-2 client fractional studio with zero full-time payroll and no intention to sell.
+    instead: Target 10-20 high-margin active clients (or implement self-contained delivery pods above 25 clients), cap single-client concentration under 20% of revenue/profit, and audit Delivery Margin (AGI minus delivery labor/COGS) alongside billable utilization (50-60% team target) monthly.
+    why: Over-reliance on one whale client (>20%) causes M&A acquirers to slash valuation multiples and lets the client bully margins, while client dilution (>25 small retainers without pods) hides scope creep and custom Clay onboarding labor that drives Delivery Margin negative even when staff are slammed.
+    proof: Karl Sakas benchmarks >20% single-client concentration as an exit-valuation killer forcing layoffs on churn, and cites a 15-person agency with 80 clients where an unnoticed retainer cut dropped effective billing to $5/hour; The Agency Business (700+ agencies coached) shows high 70-90% utilization on underpriced delivery still loses money.
+    src: https://sakasandcompany.com/client-concentration/
+  - id: SALES-533
+    subdomain: client_retention
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    geo: global
+    role: agency_account_manager
+    if: An agency treats formal Quarterly Business Reviews every 90 days as its main touchpoint to prove ROI and check client health.
+    forbid: NEVER rely on formal 90-day QBRs as your primary feedback loop or wait for quarterly review machinery to surface account dissatisfaction.
+    unless: Enterprise procurement contracts that legally mandate quarterly vendor scorecard reviews for compliance.
+    instead: Replace QBR-as-primary-touchpoint with small, frequent, unprompted strategic check-ins and micro-wins every 1-2 weeks, reserving formal quarterly sessions strictly for forward-looking strategy resets.
+    why: Client relationships decay in days while QBRs operate on a 90-day latency loop; paradoxically, heavy formal review cycles put the relationship on trial and surface reasons for buyers to switch.
+    proof: The ANA/4As 2025 tenure study (cited in GigRadar) found average client tenure is ~7 years overall, yet accounts on frequent formal-review cycles averaged just 3.8 years versus 8.1 years for those without mandatory formal reviews.
+    src: https://gigradar.io/blog/client-retention-strategies
+  - id: SALES-534
+    subdomain: client_retention
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: agency_account_manager
+    if: "Account managers send technical channel updates celebrating agency cleverness while the client's day-to-day contact cannot translate results to their CEO or CFO."
+    forbid: DO NOT report wins in agency jargon that your day-to-day client champion cannot immediately forward upward to claim internal credit.
+    unless: Direct-to-founder engagements at owner-operated businesses where your day-to-day contact is also the sole P&L owner and check-signer.
+    instead: "Manufacture your champion's internal authority by sending a 3-sentence forwardable executive summary framing breakthroughs around their team's decisions and bottom-line business metrics."
+    why: You rarely get fired strictly for campaign metrics; you get fired when your internal champion looks replaceable or cannot prove ROI to their boss and stops defending your budget.
+    proof: "GigRadar's agency churn analysis and Swydo's exit survey show 53% of departing clients cite inability to demonstrate value and 68% cite weak strategic guidance—driven by champions failing to defend agency spend internally."
+    src: https://gigradar.io/blog/client-retention-strategies
+  - id: SALES-535
+    subdomain: churn_prevention
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    geo: global
+    role: agency_account_manager
+    if: Your primary internal champion at the client company resigns or changes roles and the AM waits passively for the incoming stakeholder to reach out.
+    forbid: "NEVER treat a client champion's departure as a routine CRM contact swap or wait for their replacement to audit your invoice."
+    unless: Deeply multi-threaded enterprise retainers where 3+ active budget holders across client departments already co-own the agency roadmap.
+    instead: "Treat a champion's exit as a red-alert re-pitch: request a briefing with the replacement within 48 hours, deliver a crisp historical ROI summary, and align on a 30-day quick-win plan."
+    why: Incoming marketing leaders routinely cut inherited agency retainers within their first 90 days to free budget and bring in their own trusted vendors unless you re-sell your value immediately.
+    proof: Churn benchmarks reported in GigRadar show a 51% probability an account churns within 12 months when the primary champion leaves, rising to 65% when the departing contact is an executive.
+    src: https://gigradar.io/blog/client-retention-strategies
+  - id: SALES-540
+    subdomain: client_retention
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    geo: global
+    role: agency_account_manager
+    if: Senior strategists or founders treat award-winning work or strong ROAS as churn insurance while letting response times, agendas, and proactive updates slip.
+    forbid: DO NOT assume technical or creative brilliance alone retains accounts while neglecting basic service responsiveness and proactive narrative control.
+    unless: One-off stunt or standalone fixed-deliverable engagements bought strictly for a single output with zero ongoing relationship.
+    instead: Separate acquisition positioning (lead with specialized expertise) from retention execution (deliver proactive meeting agendas, crisp narrative updates, and frictionless service every week).
+    why: Clients buy your specialized expertise to sign the contract, but they fire agencies for lack of service—feeling ignored, unguided, or forced to manage their own agency.
+    proof: "David C. Baker & Blair Enns (2Bobs, 'Why Clients Come, Stay, and Leave'): 'You're not hired for service. You're fired for lack of service. You're hired for your expertise'; Parakeeto warns clients left without proactive updates always invent a negative story."
+    src: https://2bobs.com/podcast/why-clients-come-stay-and-leave
+  - id: SALES-545
+    subdomain: partner_channel
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: overdone
+    geo: global
+    role: si_partner_agency
+    if: Relying on a single Salesforce Partner Account Manager (PAM), HubSpot Channel Account Manager, or NetSuite rep for co-sell introductions and deal flow
+    forbid: "NEVER build an SI agency's pipeline capacity and hiring plan around referrals from a single platform partner rep or territory AE"
+    unless: Co-sell relationship is backed by a multi-year vendor AppExchange/ISV marketplace pipeline or contracted MDF co-marketing program independent of one rep
+    instead: Multi-thread across regional sales directors, solution engineers, and customer success leads while keeping partner-sourced leads as an accelerator atop an independent outbound/inbound engine
+    why: "Platform vendors run annual fiscal territory resets (e.g., Salesforce's February FY realignment) and rotate reps every 9–12 months; incoming reps bring their own preferred SIs, cutting inbound pipeline overnight while fixed bench payroll burns"
+    proof: "CloudTrailz & MarTech analyses of Salesforce's annual February fiscal reset document systematic annual AE/PAM territory reassignments wiping out historical partner context and co-sell momentum"
+    src: https://www.cloudtrailz.com/problems-fears/why-salesforce-reps-change-every-year/
+  - id: SALES-558
+    subdomain: pricing_and_fees
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: event_agency_owner
+    if: Pricing an experiential or corporate event engagement solely as a 10-20% fee on total third-party event spend without a non-reducible labor floor.
+    forbid: NEVER leave your creative, strategy, and producer management fee purely variable against gross vendor pass-throughs when the client retains mid-stream budget-cut rights.
+    unless: Contract includes a binding minimum fee floor locking 100% of estimated agency labor and creative hours regardless of downstream production cuts.
+    instead: Separate internal labor and IP into a fixed non-reducible management fee billed on milestones, plus a distinct 15-20% procurement/risk markup solely on third-party pass-throughs.
+    why: When a corporate client slashes LED walls, catering, or talent budgets by 40% weeks before load-in, 80% of agency strategy and production hours are already sunk—yet a pure percentage fee evaporates identically with the cut.
+    proof: "Live Group's 5-fee-model analysis and Dorett's agency pricing breakdown show pure %-of-spend contracts tie agency margin directly to third-party spend; when pass-throughs are cut mid-stream, internal hours remain fixed while fee income collapses."
+    src: https://livegroup.co.uk/how-do-event-agencies-charge-the-five-fee-models-explained/
+  - id: SALES-564
+    subdomain: off_limits_governance
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: overdone
+    geo: global
+    role: executive_search_partner
+    if: Pitching a retained search for a single division of a Fortune-500 conglomerate or a single portfolio company of a large PE sponsor
+    forbid: NEVER sign a blanket parent-company and global-affiliates off-limits clause for a single division or small-fee retained search.
+    unless: Enterprise client commits to a guaranteed multi-mandate annual retainer volume whose fees exceed the foregone competitor billing opportunity.
+    instead: Contractually restrict off-limits protection strictly to the hiring business unit or legal entity commissioning the mandate, or charge a multi-search enterprise retainer to justify enterprise-wide blockage.
+    why: "A single $75k-$100k division mandate that locks out an entire Fortune-500 parent and its sister entities for 12-24 months destroys your firm's future addressable candidate market across dozens of higher-fee searches."
+    proof: Selah Talent Partners shows on a 30-firm target list, holding off-limits locks on 12 competitors shrinks reachable employers from 27 to 18 (a 40% talent-pool loss); Sartori & Partners sets off-limits periods at 24 months, compounding a tiny-fee lock across years.
+    src: https://www.selahtalentpartners.com/intel/search-firm-off-limits-policy/
+  - id: SALES-565
+    subdomain: fee_structure_and_leakage
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: executive_search_partner
+    if: Structuring fees for PE-backed, venture-backed, or scarce-talent C-suite searches where equity dominates compensation or market scarcity multiplies research hours
+    forbid: NEVER rely solely on 30-33.3% variable percentage-of-cash fees without accounting for equity-heavy packages, complexity floors, or fixed-fee alignment.
+    unless: Standard cash-heavy public-company search where Year-1 base plus target bonus accurately reflects market difficulty and client insists on contingent uptick alignment.
+    instead: Enforce a $75k-$100k minimum fee floor or switch to a fixed retainer calibrated to search difficulty, removing the incentive to inflate candidate cash packages and protecting partner margins when hires take heavy equity.
+    why: Percentage-of-cash retainers punish your firm financially when a candidate accepts below-estimate cash for larger equity upside and expose you to client skepticism over whether you are pushing comp up solely to pad your final invoice.
+    proof: "The Good Search (TGS) and Egon Zehnder highlight two structural flaws in 30%-33.3% cash fees (incentive to inflate salary + complexity blindness) and note $75,000-$100,000 minimum fee floors; Korn Ferry's FY26 10-K (Note 1, p. F-12) and Heidrick's FY24 10-K (Note 3, p. 50) rely on 1/3 TCC plus explicit uptick billing."
+    src: https://tgsus.com/executive-search-blog/executive-search-fees-search-firm-pricing/
   - id: SALES-101
     subdomain: llm_upgrade_budgeting
     tier: A
@@ -1123,6 +1404,244 @@ walls:
     why: Sending a junior maintenance tech to an aging system forfeits a high-leverage replacement consultation while mismatching brand stock triggers avoidable return truck rolls
     proof: "HVAC Software Hub (200+ companies) & ServiceTitan/Nexstar dispatch benchmarks: matching technician skill and brand-specific truck stock (not sending a York-stocked tech to a Carrier warranty call) lifts first-time fix rates by 28%, cuts callbacks by 45%, eliminates 60% of parts-related delays, and increases revenue per truck by 35-50%"
     src: https://hvacsoftwarehub.com/hvac/dispatch/hvac-dispatch-best-practices/
+  - id: SALES-471
+    subdomain: exit_valuation
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: You are investing cash and management bandwidth into agency-of-the-year awards, internal methodology branding, or arbitrary rate-card hikes to boost enterprise value.
+    forbid: "NEVER optimize your agency for creative awards, 'proprietary process' slides, or inflated hourly rates expecting M&A buyers to pay a higher multiple."
+    unless: Unless the award or IP directly generates inbound qualified pipeline or licensable recurring software/data revenue.
+    instead: "Build the 8 drivers buyers actually scrutinize: sharp positioning, scalable revenue size, repeatable new-business pipeline, low client concentration, recurring revenue, and senior account-lead retention."
+    why: Outside acquirers buy scalable future upside, not past vanity trophies; spending capital on awards or internal process theater while neglecting repeatable new business and positioning leaves enterprise value flat.
+    proof: "2Bobs ('What an Acquirer Will—and Will Not—Care About' & 'Shortcomings of the EBITDA Multiplier'): Across 150+ deals, David C. Baker reports typical 4-6x EBITDA multiples ignore terms and buyers never care about awards, hourly rates, or proprietary process."
+    src: https://2bobs.com/podcast/what-an-acquirer-will-and-will-not-care-about
+  - id: SALES-483
+    subdomain: scope_creep_control
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: creative_agency_owner
+    if: Setting upfront pricing for custom brand or creative engagements where modest client refinements naturally emerge during collaboration
+    forbid: NEVER underprice at market parity and then fire off petty change orders for minor 2% creative adjustments.
+    unless: Requests that alter core deliverables, add new channels/pages, or exceed defined round caps, which must trigger an estimate.
+    instead: Price 20-30% above commodity competitors upfront as an explicit flexibility buffer so minor emerging tweaks can be absorbed smoothly while reserving change orders for true scope additions.
+    why: Pricing without a buffer forces an adversarial courtroom culture over tiny tweaks, destroying client trust and turning account managers into hated meter-maids.
+    proof: "Chris Do (The Futur Podcast, \"I Don't Work for Free Client Revisions — Here's Why\") explains that pricing 20-30% above competitors funds ordinary emerging adjustments (like making an element 2% bigger); billing micro-change-orders wastes admin focus and trains clients to view the agency as petty and stop calling with ideas."
+    src: https://thefutur.com/podcast/chris-do-pricing-client-revisions-scope-creep
+  - id: SALES-484
+    subdomain: proposal_presentation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: overdone
+    geo: global
+    role: creative_agency_owner
+    if: Preparing a proposal after verbal alignment on goals, timeline, and budget range
+    forbid: DO NOT write 20-to-75-page custom proposals packed with unpaid strategy and detailed task lists.
+    unless: Formal government or Fortune 500 RFP tenders where a multi-section compliance response is mandatory and the agency chooses to bid selectively.
+    instead: Keep unpaid proposals to a crisp 1-page summary of desired outcomes, 3 priced options, and clear terms, reserving detailed execution roadmaps for after the deposit clears.
+    why: Oversized proposals burn days of non-billable senior talent, give away strategic IP before purchase, and invite clients to nitpick line-item tasks rather than buy outcomes.
+    proof: Blair Enns (Pricing Creativity Rule 6 & Agency Management Institute Build a Better Agency podcast) proves a 1-page closing proposal beats a 75-page presentation every time; clients skip straight to the back page for the price and routinely take unpaid strategic decks to cheaper shops or in-house teams.
+    src: https://agencymanagementinstitute.com/podcasts/blair-enns/
+  - id: SALES-485
+    subdomain: retainer_economics
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: creative_agency_owner
+    if: Structuring a 6-to-12-month monthly retainer proposal in hopes of locking in predictable recurring revenue
+    forbid: NEVER offer a discount on your rates just because a client commits to a recurring monthly retainer.
+    unless: Prepaid annual retainers paid 100% upfront in cash where treasury/working-capital savings explicitly offset a modest cash-flow concession.
+    instead: Price retainers at full or premium margin with rigid monthly deliverable boundaries, and treat anything outside those boundaries under a separate project SOW.
+    why: "Agency delivery costs remain identical on monthly retainers, so discounting for \"volume\" turns your steadiest accounts into your lowest-margin capacity sinks."
+    proof: "David C. Baker and Blair Enns (2Bobs, \"Different Pricing Models\" & Agency Management Institute) warn that retainers do not lower internal labor, software, or overhead costs; every dollar of retainer discount comes straight out of the agency's 10-15% (or target 25%) operating profit while inviting hourly timesheet micromanagement."
+    src: https://2bobs.com/podcast/different-pricing-models
+  - id: SALES-501
+    subdomain: replacement_guarantees
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_demo_poc_product_fit
+    stpa: overdone
+    geo: global
+    role: devshop_founder
+    if: Promising Western clients a risk-free 30-day engineering trial or free replacement guarantee to overcome sales objections on an offshore/nearshore deal
+    forbid: "DO NOT offer open-ended or unconditional 14-to-30-day \"free trial / replacement guarantee\" clauses that waive payment for hours worked."
+    unless: Only if backed by a pre-paid milestone retainer and a documented client-side onboarding checklist signed at kickoff.
+    instead: Time-box replacement guarantees strictly to 14 days max, stipulate that all logged hours remain 100% billable regardless of a swap request, and retain the contractual right to audit client onboarding and ticket readiness before issuing a replacement.
+    why: At staff-augmentation margins, absorbing 3 to 4 weeks of uncollected engineering payroll plus re-recruiting costs wipes out months of profit on a single account.
+    proof: Nearshore LATAM agency postmortems (LatamCent) document disorganized clients weaponizing loose replacement guarantees after 3 weeks of poor onboarding to demand free re-staffing and withhold invoice payment, triggering immediate cash crunches.
+    src: https://latamcent.com/blog/best-nearshoring-agencies/
+  - id: SALES-506
+    subdomain: inbox_management
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: omitted
+    geo: global
+    role: outbound_agency_owner
+    if: Managing high-volume client replies across dozens or hundreds of secondary sending mailboxes in Smartlead, Instantly, or custom platforms
+    forbid: "NEVER rely solely on a sequencer's unified master inbox (Unibox) without auditing individual sending mailboxes and spam folders for out-of-thread replies."
+    unless: Sending from fewer than 3 primary mailboxes where every native Gmail/Outlook spam folder is checked daily.
+    instead: Assign a dedicated inbox manager with direct mailbox-level auditing/forwarding rules (for <100 inboxes) or verified webhook/IMAP syncs (for >100 inboxes) to catch replies routed to individual inbox spam folders or sent outside the original email thread.
+    why: "Master inboxes frequently miss replies when prospects start a fresh thread, reply from an alias, or get filtered into the sending inbox's own spam folder—silently burning warm, high-intent pipeline you already paid infrastructure and data credits to generate."
+    proof: Nick Abraham (Founder of LeadBird, 10M+ cold emails, 200+ clients) disclosed in his Smartlead interview that trusting a master inbox alone missed out-of-thread and spam-folder replies inside individual mailboxes, costing $40,000-$50,000 in lost info-request deals.
+    src: https://www.smartlead.ai/blog/vaibhav-namburi-and-nick-abraham-interview
+  - id: SALES-510
+    subdomain: agency_pricing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: seo_agency_owner
+    if: Selling a cheap $500-$1,500 one-off SEO audit as a foot-in-the-door wedge to upsell monthly SEO retainers later.
+    forbid: NEVER sell cheap standalone SEO audits ($500-$1,500) as a low-friction wedge offer expecting prospects to convert smoothly into full retainers.
+    unless: Unless the paid discovery audit is priced at full enterprise consulting margin ($5K-$15K+) and explicitly gates a pre-agreed implementation roadmap.
+    instead: Keep diagnostic audits internal to qualify and scope proposals, or sell one flat-fee monthly retainer (with a 6-month term only when Month 1 includes heavy web/migration work) directly after discovery (Ryan Stewart / WEBRIS).
+    why: Cheap audit wedges burn senior strategist capacity on the exact same diagnostic labor as a retainer, attract price-sensitive buyers, and close inside a window too short for SEO results to materialize, causing most prospects to walk away with the PDF.
+    proof: "Ryan Stewart (WEBRIS / The Blueprint Training, 'SEO Pricing Models: 7 Ways to Price') documenting how WEBRIS killed its $500 website quality audit wedge offer because most buyers walked away after receiving the audit without converting to retainers."
+    src: https://theblueprint.training/agency-pricing-models/
+  - id: SALES-511
+    subdomain: agency_pricing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: seo_agency_owner
+    if: Presenting prospects with three tiered SEO packages (e.g., Bronze $2K, Silver $4K, Gold $8K) on a sales proposal.
+    forbid: NEVER offer Good/Better/Best tiered SEO pricing menus where the prospect can self-select the cheapest package after you already audited their market gap.
+    unless: Unless selling a true self-serve SaaS tool or standardized local GBP citation micro-subscription where competitive SERP difficulty is uniform.
+    instead: "Audit the competitive gap first and prescribe one single, fully scoped flat monthly retainer with deliverables framed as a floor ('at least X'), not a cap (Ryan Stewart / WEBRIS)."
+    why: "Prospects default to the cheapest tier and ask 'will it still work?', forcing sales to say yes—which cuts average contract value, under-resources the campaign against stronger SERP competitors, and guarantees Month-4 churn from weak results."
+    proof: "Ryan Stewart (WEBRIS / The Blueprint Training, 'SEO Pricing Models: 7 Ways to Price') showing three-tier menus systematically drive buyers to the lowest tier while creating deliverable-counting friction and underperformance churn."
+    src: https://theblueprint.training/agency-pricing-models/
+  - id: SALES-537
+    subdomain: churn_prevention
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: agency_account_manager
+    if: A client signals dissatisfaction or threatens to pause, and the account manager immediately offers a 15-25% retainer discount to keep the logo.
+    forbid: NEVER offer an unprompted fee discount to save a wobbling account without fixing strategic leadership, communication, and value visibility first.
+    unless: Pre-agreed seasonal pause-retainer tiers built into the initial MSA for heavily cyclical businesses (e.g., Q4-only retail).
+    instead: Diagnose whether strategic guidance, communication cadence, or internal ROI storytelling broke down, then propose a strategic reset or formally scoped-down tier—never cheaper fees for the same scope.
+    why: Discounting solves the wrong problem while destroying agency net margin and training clients to threaten cancellation whenever they want a price cut.
+    proof: "Swydo's 'Why clients leave marketing agencies' study ranks price concerns #6 (37%), far behind no proactive strategic guidance (68%), poor communication (57%), inability to demonstrate value (53%), and relationship deterioration (49%)."
+    src: https://gigradar.io/blog/client-retention-strategies
+  - id: SALES-538
+    subdomain: portfolio_hygiene
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: overdone
+    geo: global
+    role: agency_account_manager
+    if: An agency clings to abusive clients or legacy $2,000/mo accounts generating <1-2% of revenue while consuming 5-10% of team time out of fear of churn.
+    forbid: NEVER keep toxic or sub-minimum legacy clients who drain disproportionate AM bandwidth and burn out your top staff once your pipeline can replace them.
+    unless: An unreplaced anchor client (>20% of revenue) during a dry pipeline—build replacement pipeline before issuing any ultimatum.
+    instead: "Rank accounts quarterly by revenue tier and team drain, then execute 'strategic churn'—offering under-minimum clients a clear choice to step up to your new minimum or transition out once replacement pipeline is signed."
+    why: One $10,000/mo client requires far less AM coordination than five $2,000/mo clients; keeping toxic small accounts drives away your highest-performing staff while blocking room for profitable retainers.
+    proof: "Karl Sakas ('Strategic Churn') shows a client at 0.5% of revenue consuming 5-10% of team time erodes margin and causes top employees to quit; David C. Baker (2Bobs, 'Churn, Baby, Churn') warns zero-churn dogma causes intellectual stagnation."
+    src: https://sakasandcompany.com/strategic-churn/
+  - id: SALES-546
+    subdomain: partner_tier_economics
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: global
+    role: si_partner_agency
+    if: "Banking an agency's P&L on HubSpot Solutions Partner 20% rev-share and tier MDF perks without tracking shared-deal registration, 60-day managed-point expiry, and client GRR"
+    forbid: NEVER forecast HubSpot partner commissions or tier status on verbal client assists without formal Shared Deal registration and continuous 60-day portal activity logging
+    unless: Agency treats partner rev-share strictly as unbudgeted upside bonus and funds 100% of operations from direct implementation services margin
+    instead: Enforce mandatory Shared Deal attachment at deal creation, track 12-month Sold point expirations and 60-day Managed point activity windows, and keep client Gross Revenue Retention above 80%
+    why: "Under HubSpot's Deal-Based Tiers update, unattached deals earn zero points, Managed points expire 60 days after last portal action, Diamond/Elite tiers require 75%–80%+ GRR, and program termination cuts 36-month rev-share immediately"
+    proof: HubSpot Solutions Program Policies & CheckpointGTM / MO Agency analyses specify 20% rev-share for 36 months, 60-day Managed-point expiry, 75% Diamond / 80% Elite GRR floors, and immediate commission termination on non-compliance
+    src: https://www.hubspot.com/partners/solutions-program-policies
+  - id: SALES-551
+    subdomain: cyber_warranty_liability
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: US
+    role: mssp_agency_owner
+    if: "Adding \"$1M Breach Guarantee\" marketing hooks to managed security tiers to close skeptical SMB prospects faster"
+    forbid: "NEVER advertise or bundle self-funded \"cyber warranties\" or financial breach guarantees into MSSP packages without licensed insurance backing and explicit underwriter terms."
+    unless: Third-party vendor-backed breach warranties issued directly by a licensed insurer/underwriter with explicit flow-down exclusions in the client agreement.
+    instead: Rely strictly on third-party, regulator-compliant cyber warranty or insurance partners with written terms, keep contractual liability capped at 6–12 months of fees in the MSA, and never promise un-hackability in sales collateral.
+    why: "Marketing a \"breach guarantee\" overrides standard MSA limitation-of-liability disclaimers and can legally reclassify an MSSP as an unlicensed insurer; one catastrophic client ransomware claim exceeding vendor exclusions will bankrupt the agency."
+    proof: Legal and insurance analyses by Brad Gross and Wes Spencer highlight that unlicensed self-funded warranties acting as breach insurance can violate state insurance laws while creating uncapped balance-sheet exposure if vendor exclusions deny a client payout.
+    src: https://www.itbusinesspodcast.com/guests/bradley-gross/
+  - id: SALES-563
+    subdomain: commission_structure
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: wrong_regime
+    geo: global
+    role: pr_talent_agency
+    if: Negotiating representation terms with mid-to-macro creators who incur studio, editor, or travel expenses or run independent monetization lines
+    forbid: DO NOT calculate 15%-20% talent commissions on gross campaign revenue before deducting creator-funded production costs or sweep independent AdSense and DTC merch under agency cuts
+    unless: Full-service studio-incubation partnerships where the agency directly finances production overhead and builds the merch line at its own risk
+    instead: Define the commission base explicitly as net revenue after documented third-party production/pass-through costs, and carve out pre-existing brand relationships, native platform AdSense, and unassisted DTC merch lines
+    why: High-production YouTube integrations can carry 30%-50% hard shooting costs; taking 20% off the top of gross revenue leaves the creator losing money on their own sponsorship and guarantees an adversarial exit at renewal
+    proof: NeoLegal and Markit Legal contract reviews document that applying 15%-20% commission to gross fees including pass-through production expenses or unassisted AdSense/merch triggers audit disputes and immediate contract terminations once creators retain entertainment counsel
+    src: https://neolegal.ae/insights/creator-management-contract-review
+  - id: SALES-567
+    subdomain: cancellation_and_scope_creep
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: US
+    role: executive_search_partner
+    if: Drafting the engagement contract for a C-suite or senior leadership retained search where the client may benchmark internal finalists or hire multiple executives from your mapped slate
+    forbid: "DO NOT leave internal-candidate hires or additional \"pool-spinoff\" hires unpriced in your retained search engagement agreement."
+    unless: Client explicitly discloses named internal contenders prior to kickoff and negotiates a pre-agreed reduced assessment fee for evaluating them alongside external finalists.
+    instead: Include explicit contract clauses triggering full/final milestone payment if 3+ viable external candidates are presented and an internal candidate is selected, plus a defined 25% additional-hire fee for any other pool member hired within 12 months.
+    why: "Without explicit internal-bench and pool-spinoff triggers, clients routinely use your external shortlist to validate an internal #2 promotion—or quietly hire a runner-up into a sister role—and refuse to pay your final installment."
+    proof: "Contract benchmarks compiled by Executive Search Research LLC show MassArt RFP 26-10 mandates full final payment if 3+ viable candidates were presented before an internal hire, and Marshall University's signed AGB Search contract charges 25% of base ($120,000 minimum) for any additional pool hire within 12 months."
+    src: https://topexecutivesearchfirms.org/research/executive-search-mandate-design/
   - id: SALES-080
     subdomain: closing_commitments
     tier: B
@@ -1168,6 +1687,23 @@ walls:
     why: On-the-ground technical champions only suffice for opaque technical changes; proposals that threaten existing internal functions trigger organizational resistance unless backed by C-level authority.
     proof: "HN veteran KuhlMensch in \"My Losing Battle with Enterprise Sales\", distinguishing opaque technical changes needing ground champions from function-obsoleting transformations requiring C-level clout."
     src: https://news.ycombinator.com/item?id=19007221
+  - id: SALES-569
+    subdomain: off_limits_governance
+    tier: B
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: bad_timing
+    geo: global
+    role: executive_search_partner
+    if: Drafting client protection clauses or managing candidate outreach across multiple offices and practice groups in a growing search firm
+    forbid: DO NOT anchor an off-limits restriction clock to the initial Master Services Agreement date or rely on partner memory instead of firm-wide CRM conflict checks.
+    unless: Client signs a standalone single-assignment engagement letter with no master framework and only one office operates the practice.
+    instead: Start the off-limits clock from completion of the most recent assignment, enforce automated firm-wide CRM blocks across every recruiter, and explicitly carve out unprompted inbound applicants with logged contact provenance.
+    why: When one office unwittingly poaches from an active sister-office client due to missing database locks, you breach trust, trigger fee clawbacks, and risk losing your highest-margin repeat client account.
+    proof: "Selah Talent Partners documents how MSA-anchored clocks silently expire mid-relationship while partner-memory rules fail when a recruiter in another office calls a protected client's staff; firms must log entity scope, trigger, period, and inbound-applicant provenance in a shared database."
+    src: https://www.selahtalentpartners.com/intel/search-firm-off-limits-policy/
   - id: SALES-245
     subdomain: cold_call_opening_hooks
     tier: S
@@ -1219,6 +1755,26 @@ walls:
     src: https://www.gong.io/blog/nailing-your-sales-discovery-calls
     extra_src:
       - https://www.gong.io/blog/deal-closing-discovery-call
+  - id: SALES-531
+    subdomain: scope_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: agency_account_manager
+    confirmations: 2
+    if: "A client drops a 'quick favor' in a Slack DM or Friday call and the AM or junior specialist executes it immediately to appear helpful."
+    forbid: DO NOT fulfill casual out-of-scope Slack DMs ad hoc or allow specialists and AMs to absorb unbilled favors outside a formal change-order workflow.
+    unless: "Unlimited-queue productized subscriptions (e.g., Designjoy's single-active-request model) where scope is throttled by active queue concurrency rather than SOW hours."
+    instead: "Set communication channel rules at kickoff (Slack for fast alignment, PM board for requests) and drill all staff on a 4-step change-order workflow: flag and log, impact estimate, swap-or-pay options, written sign-off."
+    why: Each 15-minute Slack favor feels too minor to dispute, but across 5-10 accounts it silently burns dozens of unbilled hours per month, erodes gross margin, and signals that the written SOW is optional.
+    proof: Damiano Raveenthiran (The Agency Business, 700+ agencies coached) documents that scope templates fail in Slack threads and Friday calls unless every client-facing role practices the 4-step change-order script through 4 weeks of role-play drills.
+    src: https://www.theagency.business/blog/scope-creep-change-order-training-marketing-agencies
+    extra_src:
+      - https://sakasandcompany.com/agency-scope-creep-why-you-keep-doing-free-work/
   - id: SALES-217
     subdomain: saas_growth_lever_allocation
     tier: A
@@ -2315,6 +2871,346 @@ walls:
     why: "Rewarding raw bookings triggers Goodhart's Law—SDRs bribe low-fit prospects and pack AE calendars with zero-budget intro calls, crushing AE win rates and inflating CAC."
     proof: Bridge Group and SaaStr benchmarks show top-quartile efficient SaaS teams charter SDRs on fully qualified SQLs/SQOs, avoiding the 40%-50% junk-pipeline waste seen in teams paying for raw intro meetings; Winning by Design mandates SPICED-gated pipeline credit.
     src: https://blossomstreetventures.medium.com/great-sdr-metrics-for-saas-companies-ede2aa3a32eb
+  - id: SALES-466
+    subdomain: rfp_pitching
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    geo: global
+    role: agency_owner
+    if: A prospect sends a formal Request for Proposal inviting N competing agencies to submit blind strategies and pricing on their rigid schedule.
+    forbid: NEVER submit a blind, rules-compliant response to a multi-agency RFP cattle-call without first trying to reshape the buying process.
+    unless: Unless you operate in government or higher-education verticals where procurement law mandates formal RFP compliance and you already hold an inside relationship.
+    instead: Push back early to secure direct access to decision-makers, uncover scoring criteria, or propose a diagnostic conversation; walk away if you cannot bend the process to gain an advantage.
+    why: Blind RFP cattle-calls hand 100% of leverage to procurement, burn senior billable hours on ~1/(2N) odds, and train your team to treat uncompensated servitude as normal business development.
+    proof: "2Bobs podcast ('Which RFPs Should You Respond To?'): Blair Enns' data shows blind RFP win odds sit around 1/(2N), whereas reshaping the buying process early flips win probability above 50%."
+    src: https://2bobs.com/podcast/which-rfps-should-you-respond-to
+  - id: SALES-467
+    subdomain: rfp_pitching
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: "You are invited to pitch on an RFP and discover the client's current agency of record is participating in the same tender."
+    forbid: DO NOT respond to an RFP when the incumbent agency is also in the competing pitch pool.
+    unless: Unless the incumbent has received formal termination notice and is only included for a legally mandated procurement formality.
+    instead: Refuse the RFP 100% of the time unless the client explicitly confirms the incumbent is disqualified or already terminated.
+    why: Buyers routinely invite outside agencies into incumbent-led RFPs purely to satisfy internal governance or beat the incumbent down on fees, guaranteeing wasted pitch labor and near-nil close probability.
+    proof: "2Bobs podcast ('Which RFPs Should You Respond To?'): David C. Baker's #1 non-negotiable RFP rule across 1,000+ advisory clients—incumbent-included RFPs carry near-zero win odds because buyers only use challengers as price-check stalking horses."
+    src: https://2bobs.com/podcast/which-rfps-should-you-respond-to
+  - id: SALES-469
+    subdomain: paid_discovery
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: omitted
+    geo: global
+    role: agency_owner
+    if: A new client requires audits, stakeholder interviews, research, or architecture scoping before implementation costs can be accurately priced.
+    forbid: DO NOT give away diagnosis and prescription for free inside the sales cycle or bundle diagnostic strategy into unpriced implementation proposals.
+    unless: Unless the engagement is a tiny, fixed-scope commodity productization where zero diagnostic discovery is required.
+    instead: Separate diagnosis from implementation and sell a standalone Paid Discovery / diagnostic workshop (commonly $10,000+ flat fee) whose deliverable is the paid roadmap and three implementation options.
+    why: Combining unpaid diagnosis with implementation forces you to guess scope, pad bids blindly (~20% guesswork margin), and hand over your highest-margin strategic IP for free to prospects who may shop your plan to cheaper shops.
+    proof: "2Bobs ('Phase Your Client Engagements') & The Futur ('How CORE Helps You Charge More'): Blair Enns and David C. Baker popularized $10,000+ paid discovery workshops so agencies get paid to write the implementation plan."
+    src: https://2bobs.com/podcast/phase-your-client-engagements
+  - id: SALES-472
+    subdomain: client_qualification
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: bad_timing
+    geo: global
+    role: agency_owner
+    if: You are running discovery or first-call qualification with an inbound or outbound prospect who matches your expertise.
+    forbid: DO NOT wait until the printed or PDF proposal stage to surface your minimum engagement size and budget expectations.
+    unless: Unless the prospect is an existing long-term client extending a known retainer scope with established rate expectations.
+    instead: State your annual or project fee minimum (e.g., $50k-$100k/yr) within 10-15 minutes of confirming need in the first or second conversation to qualify budget immediately.
+    why: Delaying money talk creates anxiety for both sides and wastes weeks of proposal engineering on prospects who experience sticker shock on the final page.
+    proof: "2Bobs podcast ('Truths and Myths About Money'): Blair Enns & David C. Baker advise stating engagement minimums (e.g. $50k-$100k) within 10-15 minutes of confirming fit so prospects don't just flip to the last page and balk."
+    src: https://2bobs.com/podcast/truths-and-myths-about-money
+  - id: SALES-477
+    subdomain: value_based_pricing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: creative_agency_owner
+    if: "Pricing a branding, web, or creative strategy engagement where your team's speed, taste, or decades of experience compress execution time"
+    forbid: NEVER quote hourly rates or raise your hourly rate as a fix for creative, brand, or strategy engagements.
+    unless: Staff augmentation or pure open-ended production overflow where the client retains full creative direction and strictly buys capacity hours.
+    instead: Price the client and the economic outcome using fixed project or value-based tiers anchored to their business upside and risk.
+    why: Hourly billing aligns your income with slowness rather than results, commoditizes senior judgment into industrial labor, and guarantees that every gain in team speed or AI tooling shrinks your revenue per engagement.
+    proof: Chris Do (The Futur / Blind) and Tim Williams (Ignition Consulting Group) show hourly billing penalizes 10-30 years of expertise—a 20-year veteran finishing 4x faster earns 1/4th the fee—and has pushed average agency profit margins below 10%; Do scaled Blind from tens of thousands to $100k+ engagements by pricing client impact instead of time.
+    src: https://thefutur.com/watch/price-the-client-not-the-job
+  - id: SALES-478
+    subdomain: proposal_presentation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: global
+    role: creative_agency_owner
+    if: Ready to deliver a high-ticket creative or branding proposal to a prospective client
+    forbid: NEVER email a blind PDF proposal and wait passively for the client to review the price alone.
+    unless: Public-sector or enterprise procurement portals that legally forbid live vendor walkthroughs prior to sealed bid submission.
+    instead: Schedule a live video or in-person meeting to walk through the proposal together, using the PDF strictly as a post-call leave-behind for internal stakeholders.
+    why: Without you in the room to anchor business context and ROI, the buyer jumps directly to the bottom-line fee, compares it against cheap commodities, and hides real objections behind polite silence.
+    proof: "Chris Do (The Futur) and Dan Mall (\"How to Present a Proposal to a Client (No More Waiting to Hear Back)\") document that emailed PDFs get flipped straight to the price page stripped of ROI context, triggering ghosting and \"maybe\" stalls; live walkthroughs surface objections in real time and keep narrative control."
+    src: https://www.youtube.com/watch?v=DaFtde3cnIg
+  - id: SALES-480
+    subdomain: discovery_qualification
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: bad_timing
+    geo: global
+    role: creative_agency_owner
+    if: Running an initial discovery or sales conversation with a prospect asking for a rebrand, website, or creative deliverable
+    forbid: "NEVER quote a price or scope deliverables before quantifying the client's business upside, downside, and cost of inaction."
+    unless: "Low-ticket, transactional execution jobs under $3k where discovery effort exceeds the deal's total margin."
+    instead: Lead a diagnostic value conversation first—asking what measurable growth success unlocks over 1-3 years and what leaving the problem unsolved costs—before proposing fees at 10-20% of expected value.
+    why: Once you let the client frame the meeting around deliverables and hours, you forfeit the chance to establish economic stakes and force yourself into rate-card competition.
+    proof: Kurt Schmidt (Schmidt Consulting Group, advising 150+ agencies) and Chris Do (The Futur) show agencies get stuck in cost-plus hourly quotes because discovery skips business math; quantifying an $800k checkout recovery or $1M+ revenue upside allows fees anchored at 10-15% (or 10-20% per The Futur) of created value instead of $6k for 40 hours.
+    src: https://www.schmidtconsulting.group/blog/agency-value-based-pricing/
+  - id: SALES-481
+    subdomain: discount_and_scope
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: global
+    role: creative_agency_owner
+    if: A prospect pushes back that your proposal exceeds their budget or asks for a lower fee to sign
+    forbid: NEVER grant an unprompted or reactive price discount without removing scope, deliverables, or timeline priority.
+    unless: Explicit equity, royalties, or verified case-study/IP rights are contractually traded in place of the cash reduction.
+    instead: Hold your rate integrity, ask what budget they had in mind, and trim phases, deliverables, or turnaround speed to fit their number while keeping per-unit value intact.
+    why: Discounting while delivering identical work comes 100% out of net margin, proves to the buyer that your first price was inflated, and trains them to squeeze you on every renewal.
+    proof: "Chris Do (The Futur, \"Don't Discount Your Work\") and pricing consultant Casey Brown (Agency Management Institute podcast) warn that dropping price for the same scope signals your initial quote was fake and drains net profit directly; Do demonstrates cutting phases (e.g., dropping sub-brand architecture to move from $50k to $30k) instead of discounting rates."
+    src: https://www.youtube.com/watch?v=zmENYq6PJ-A
+  - id: SALES-495
+    subdomain: discovery_and_scoping
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: global
+    role: devshop_founder
+    if: A prospect demands a fixed-price quote and delivery date for a custom software build from a 2-page feature brief or verbal wish-list
+    forbid: NEVER sign a fixed-price custom software build contract based solely on a 2-page verbal wish-list or sales call summary without completing a paid Phase-0 technical discovery and architecture specification first.
+    unless: The deliverable is a pre-built, standardized module you have deployed identically 10+ times with zero custom integrations.
+    instead: Sell a standalone 2-to-4 week paid Phase-0 Discovery & Architecture Sprint (mapping data flows, user stories, edge cases, and technical backlog) before quoting any fixed-price build, or contract the build on Time & Materials with capped sprints.
+    why: Software estimation without inspecting underlying data models and edge cases shifts 100% of unknown-unknown risk onto the agency, collapsing your Average Billable Rate (ABR) and wiping out project margin mid-build.
+    proof: "Jakob Wolitzki (Deltologic) mandates an upfront discovery/audit step to map legacy systems, data flows, and API bottlenecks before committing to fixed estimates; 2Bobs (Blair Enns & David C. Baker) and Jason Swenk similarly require paid discovery (\"Foot-in-the-Door\") to separate thinking from execution."
+    src: https://2bobs.com/podcast/if-i-were-starting-a-new-firm
+  - id: SALES-515
+    subdomain: client_qualification
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: global
+    role: recruiting_agency_owner
+    if: Taking on permanent search job orders in competitive or tight-margin markets where clients refuse exclusivity and slow-walk feedback
+    forbid: NEVER allocate delivery team capacity to multi-agency non-exclusive contingent reqs with unresponsive hiring managers.
+    unless: Unless running a high-volume automated contract/MSP fulfillment desk specifically engineered for low-touch sub-24-hour submission speed.
+    instead: Score every client against a strict qualification filter (speed, direct hiring-manager access, exclusivity/commitment) and pivot qualified work to retained, container, or exclusive-window agreements.
+    why: Working unpaid contingent races forces recruiters to spam active CVs for speed, ruins candidate quality, and burns ~75% of delivery hours on roles that never pay a fee.
+    proof: Retrained Search benchmarks show non-exclusive contingent search averages a 25% fill rate (75% unpaid work) versus 97% for retained search; Greg Savage (Can You Define a Good Client?) warns high-volume slow-feedback clients destroy agency capacity via massive opportunity cost.
+    src: https://retrainedsearch.com/blog/contingent-vs-retained-recruitment/
+  - id: SALES-518
+    subdomain: spec_pitching
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_demo_poc_product_fit
+    stpa: wrong_regime
+    geo: global
+    role: creative_agency_owner
+    if: Invited into a competitive branding, campaign, or commercial video tender where the prospect requests custom concepts or scripts upfront before signing.
+    forbid: NEVER produce unpaid custom creative concepts, scripts, treatments, or spec designs to win a competitive client RFP or pitch.
+    unless: Creating self-initiated, non-RFP portfolio concepts that the agency owns outright with no client brief or entitlement.
+    instead: Qualify budget and decision-makers early, present past case-study methodology, and sell a paid Phase 1 diagnostic or creative strategy workshop before writing custom treatments or scripts.
+    why: Giving away custom creative thinking before money changes hands trains prospects to treat your creative team as disposable vendors and burns non-billable senior creative director capacity on lost tenders.
+    proof: Blair Enns (The Win Without Pitching Manifesto & 2Bobs) and Chris Do (The Futur) demonstrate that replacing free spec pitches with paid diagnostics stops unrecovered senior CD hour bleed and converts buyers to peers.
+    src: https://www.winwithoutpitching.com/manifesto/read-it-online/
+  - id: SALES-522
+    subdomain: voice_ai_compliance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: omitted
+    geo: US
+    role: ai_agency_owner
+    if: When deploying automated outbound AI voice dialing campaigns for US prospects or client lead-reactivation lists
+    forbid: DO NOT launch outbound cold-calling or automated follow-up voice AI campaigns without verifiable TCPA prior express consent and STIR/SHAKEN A-attestation.
+    unless: Unless the call is strictly inbound customer-initiated support or verified B2B manual dialing by a live human without AI voice synthesis.
+    instead: Audit and store timestamped opt-in TCPA consent records per lead, complete Twilio/carrier Trust Hub SHAKEN/STIR and Business Profile registration, rotate and monitor caller-ID reputation, and refuse unconsented cold AI robocalls.
+    why: "Statutory TCPA penalties ($500-$1,500 per call) and carrier \"Spam Likely\" flagging wipe out contact rates and expose both the client and agency to immediate regulatory and reputational shutdown."
+    proof: "FCC Declaratory Ruling 24-17 explicitly classifies AI-generated voices as regulated \"artificial or prerecorded voice\" calls under the TCPA requiring prior express consent, while Twilio documents unattested outbound calls getting blocked or labeled \"Spam Likely.\""
+    src: https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal
+  - id: SALES-527
+    subdomain: client_onboarding
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: bad_timing
+    geo: global
+    role: agency_account_manager
+    if: A client signs the retainer and pays the Month-1 invoice, and the agency lets intake sit idle for 7-10 days before kickoff.
+    forbid: NEVER leave a new retainer client in post-signature radio silence or drag onboarding intake past 48 hours without an automated welcome and scheduled kickoff.
+    unless: Enterprise procurement workflows where client-side legal or IT security freezes access for a pre-agreed blackout period in the MSA.
+    instead: Trigger immediate post-payment workspace provisioning, collect intake assets inside 48 hours, and run the sales-to-delivery handover and kickoff within days of signature.
+    why: "Clients make the psychological decision to leave around Day 14—not at renewal—so post-invoice radio silence triggers immediate buyer's remorse before any campaign work can compound."
+    proof: "OnboardMap's first-30-days analysis (cited in GigRadar's agency retention playbook) shows clients finishing intake within 48 hours retain at >85% over 12 months versus <50% when intake drags past 10 days; Moxo's 2026 report finds 43% of B2B churn occurs in the first 90 days."
+    src: https://gigradar.io/blog/client-retention-strategies
+  - id: SALES-528
+    subdomain: client_onboarding
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: bad_timing
+    geo: global
+    role: agency_account_manager
+    if: "Selling a multi-month retainer for long-horizon channels like SEO or organic growth and starting Month 1 with open-ended 'ongoing marketing' work."
+    forbid: DO NOT begin a 6-month retainer with vague ongoing tasks that delay tangible, client-visible deliverables past Day 30.
+    unless: Multi-year enterprise renewals where baseline tracking, analytics, and technical audits were already completed in an earlier engagement.
+    instead: Package Month 1 as a fixed-scope Foundational Sprint (tracking/analytics setup in Week 1, full audit and prioritized roadmap by Week 4) so the client receives a concrete asset inside 30 days.
+    why: Compounding channels take months to move revenue; without a concrete Week-4 deliverable, nervous buyers cancel in Month 2-3 because they cannot see what their retainer actually bought.
+    proof: "Ryan Stewart (The Blueprint Training, SEO Sprints) eliminates early retainer anxiety by converting Month 1 into a 30-day Foundational Sprint; Focus Digital's 2026 report shows SEO retainers average 57.3% annual churn (14.6-month lifespan) largely from early expectation mismatch."
+    src: https://theblueprint.training/seo-sprints-training/
+  - id: SALES-530
+    subdomain: account_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: agency_account_manager
+    if: "A client says 'we just need execution, not strategy' or an AM forwards every client request to delivery without challenging bad tactics."
+    forbid: NEVER let account managers act as passive order-takers who say yes to every tactical client whim without anchoring recommendations to business strategy.
+    unless: Contracted white-label overflow production seats where the hiring agency explicitly retains 100% of client strategy.
+    instead: Train AMs to operate as strategy-first business advisors who diagnose root business problems, recommend the right path even when uncomfortable, and tie creative work to client P&L outcomes.
+    why: "Order-taking commoditizes your agency into a low-margin vendor, and executing a client's flawed tactical requests still gets your agency fired when results fail."
+    proof: "Karl Sakas (Sakas & Company) warns order-taker agencies get squeezed on price; Agency Management Institute (AMI) trains AEs/AMs as Business Advisors; Swydo's churn study shows #1 reason clients fire agencies is no proactive strategic guidance (68%) vs price at #6 (37%)."
+    src: https://agencymanagementinstitute.com/can-agency-account-managers-build-better-client-relationships/
+  - id: SALES-532
+    subdomain: client_reporting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: agency_account_manager
+    if: Account managers email a naked 30-page automated Looker Studio link or static PDF once a month packed with impressions, clicks, and uncontextualized charts.
+    forbid: NEVER send a bloated 30-to-40-page automated Looker Studio report or raw PDF dump without a concise executive video walkthrough tied to business KPIs.
+    unless: "Enterprise BI or analytics retainers where the client's internal data team explicitly contracted raw multi-tab warehouse dashboards."
+    instead: "Split reporting into focused 1-2 page business-KPI views (CAC, ROAS, pipeline, revenue) paired with a 3-to-5-minute Loom walkthrough explaining what moved, why, what failed, and next month's action plan."
+    why: "Busy executives ignore 30-page metric dumps, and when a number dips in a naked dashboard without an AM's narrative, clients invent worst-case explanations and start taking competitor pitches."
+    proof: "Phloz's agency Looker Studio teardown identifies the 30-page monthly report as an anti-pattern clients open once and stop trusting; Swydo's exit data shows 57% of clients leave over poor communication/transparency and 53% over inability to demonstrate value."
+    src: https://phloz.com/blog/looker-studio-dashboard-templates-for-agencies
+  - id: SALES-552
+    subdomain: scope_tier_mismatch
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    geo: global
+    role: fractional_exec_firm
+    if: Scoping a fractional CMO, CFO, or RevOps retainer during sales discovery where the buyer conflates strategic leadership with daily hands-on production.
+    forbid: NEVER accept clients expecting 40 hr/week junior tactical output at 10–15 hr/week fractional-executive pricing without explicit negative exclusions in the SOW.
+    unless: The firm intentionally prices a dedicated full-time embedded pod ($25K–$45K+/mo) that includes junior production specialists.
+    instead: "Write explicit \"Out of Scope / Not Included\" clauses in the Master Services Agreement separating strategic architecture (10–15 hrs/wk) from daily ticket-clearing, ad-copy writing, or AP invoice processing, and price execution tiers separately."
+    why: "The math of a part-time executive retainer breaks immediately when the client treats a fractional partner as a cheap full-time doer, causing either severe unbilled hour overruns or abrupt termination for \"low output.\""
+    proof: SaaS Hero (2026 Fractional CMO Scope Guide) differentiates 10–15 hr/wk strategic guidance from 20–30 hr/wk execution oversight and 35–40 hr/wk near-full-time tiers, while the O-CMO Rate Index ($3,410–$13,200/mo IQR across 4 buyer archetypes) warns that failing to name exclusions triggers immediate scope creep and churn.
+    src: https://www.saashero.net/strategy/fractional-cmo-scope-of-work/
+  - id: SALES-555
+    subdomain: fee_structuring_ve_traps
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: ae_firm_principal
+    if: A client proposes a percentage-of-construction-cost fee structure for a commercial or residential project susceptible to mid-design budget cuts or post-bid Value Engineering.
+    forbid: "NEVER tie a percentage-of-construction-cost design fee to final construction bids or post-VE costs without anchoring compensation to the owner's approved budget at contract signing."
+    unless: The contract includes a non-reducible fee floor equal to the initial budget baseline plus compensated redesign hours for any owner-directed scope or cost reductions.
+    instead: "Fix percentage fees against the Owner's initial approved construction budget (per AIA B101-2017) or convert to phased fixed lump-sum fees with explicit hourly Additional Services for any post-bid VE redesign."
+    why: Linking fees to final construction cost creates a perverse penalty for helping clients save money and forces hundreds of uncompensated redesign hours when contractor bids come in over budget.
+    proof: "Monograph's fee estimating guide (Robert Yuen) highlights that AIA B101-2017 switched % fees to the owner's approved budget at signing specifically to stop clients from clawing back earned fees after Value Engineering, as a raw % fee penalizes a 10%-fee architect $50,000 for saving a client $500,000 in construction cost."
+    src: https://monograph.com/blog/architectural-engineering-fee-estimating-guidelines
+  - id: SALES-559
+    subdomain: scope_control
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    geo: global
+    role: event_agency_owner
+    if: "Receiving last-minute show-site requests from client brand leads (\"add an LED totem,\" \"hold crew 4 extra hours,\" \"overnight graphic reprint\") during load-in or show days."
+    forbid: DO NOT execute urgent on-site client additions on verbal hallway promises, texts, or Slack messages without a signed price-and-overtime Change Order from an authorized budget holder.
+    unless: Master MSA includes a pre-approved, PO-backed 10-15% on-site contingency bucket that the on-site brand lead is explicitly authorized in writing to draw against.
+    instead: Require an on-site digital/tablet Change Order signed at show site stating rush/overtime multipliers and binding retroactive PO issuance before deploying extra crew or gear.
+    why: On-site brand managers rarely hold procurement Delegation of Authority; corporate AP rejects post-show invoices lacking an approved PO or signed change order, leaving the agency eating 2x show-site labor and rush vendor bills.
+    proof: "ScaleGrowth.Digital and Dorett document that enterprise procurement enforces strict \"No PO, No Pay\" policies rejecting undocumented verbal show-site additions, converting unbilled scope creep into direct agency margin loss."
+    src: https://scalegrowth.digital/scope-creep-change-requests-agency/
+  - id: SALES-560
+    subdomain: working_capital
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    geo: global
+    role: pr_talent_agency
+    if: Brokering multi-creator brand campaigns where enterprise procurement demands Net-60, Net-90, or Net-120 payment terms
+    forbid: NEVER advance 30%-50% upfront creator production deposits or full media buys while holding enterprise brand receivables on Net-60 to Net-120 terms without matched cash reserves or milestone deposits
+    unless: Agencies holding dedicated revolving credit facilities sized to cover 120+ days of peak campaign pass-through payables
+    instead: Require a mandatory 50% brand deposit upon contract signing (or route payouts through a merchant-of-record / invoice-factoring platform like Lumanu or Gigapay) and explicitly disclose payout triggers rather than trapping creators in unannounced pay-when-paid delays
+    why: "Growing campaign GMV creates a fatal revenue illusion: cash locks up in 90-to-120-day accounts receivable while creator payroll and production costs are due immediately, triggering insolvency or public creator boycotts on the first delayed enterprise invoice"
+    proof: Digiday and Lumanu payment-term reports show enterprise brands routinely enforce Net-60 to Net-120 terms while creators demand 30%-50% upfront deposits; when intermediary Defy Media lost its Ally Bank credit line in Nov 2018, ~50 creators were left owed $1.7M in withheld payouts
+    src: https://digiday.com/marketing/in-a-booming-influencer-economy-creators-seek-standardization-for-payment-terms/
   - id: SALES-095
     subdomain: competitive_discount_pricing
     tier: A
@@ -4337,6 +5233,346 @@ walls:
     why: Unconditional quarter-end discounting trains repeat buyers and SaaS procurement desks to intentionally delay signatures every cycle, permanently eroding ACV and net margins.
     proof: Vendr and Gong deal-desk benchmarks show SaaS buyers closing near quarter-end or year-end extract 10% to 20% steeper discounts than mid-quarter purchases, conditioning procurement teams to stall signatures until week 12.
     src: https://www.claap.io/blog/gong-pricing
+  - id: SALES-474
+    subdomain: paid_discovery
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: A prospect brings pre-baked deliverables from a fired predecessor agency and asks you to execute tactics without a paid diagnostic or strategy reset.
+    forbid: "DO NOT accept 'we don't need strategy, our last agency did that—just implement' engagements when positioning as an expert firm."
+    unless: Unless your entire business model is intentionally structured as a high-efficiency pure-implementation white-label shop.
+    instead: "Mandate your own strategy-first paid discovery or diagnostic phase before implementation so you own the causal diagnosis and avoid inheriting another shop's broken assumptions."
+    why: "If the previous agency's strategy actually worked, the client wouldn't be replacing them; executing unvalidated tactics puts your reputation on the hook for a flawed plan while compressing you to vendor margins."
+    proof: "Karl Sakas ('How to Reposition as a Strategy-First Agency', citing Blair Enns & David C. Baker): Skipping strategy turns your agency into an interchangeable order-taker squeezed on price while inheriting whatever failed the previous agency."
+    src: https://sakasandcompany.com/strategy-first-agency/
+  - id: SALES-475
+    subdomain: scope_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: global
+    role: agency_owner
+    if: "A client begins requesting 'just one more thing' mid-engagement while your agency is carrying unpaid receivables or rigid fixed deliverables."
+    forbid: NEVER start delivery without substantial prepayment or swallow out-of-scope requests out of fear the client will withhold unpaid invoices.
+    unless: "Unless you have intentionally priced a high-margin value retainer with explicit 'all-in advisory' boundaries and buffer already built into the fee."
+    instead: Preserve post-sale leverage with prepayment, flexible scope wording, and proprietary research models—then convert out-of-scope requests into explicit change orders before execution.
+    why: Expert leverage naturally decays from day one post-sale; carrying unpaid receivables flips power to the buyer, turning every scope boundary conversation into a ransom negotiation over money already earned.
+    proof: "2Bobs ('Maintaining the Expert Position...After the Sale' & 'Prostitutes and Scope Creep'): Baker lists prepayment and flexible scope among the 7 sources of post-sale leverage, noting agencies without them take ~20% baths eating scope creep."
+    src: https://2bobs.com/podcast/maintaining-the-expert-position-after-the-sale
+  - id: SALES-476
+    subdomain: client_concentration
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: You are scaling agency revenue from $1M toward $20M and deciding whether to raise average account size or keep adding dozens of smaller clients.
+    forbid: DO NOT let your active client roster drift below 8 clients (concentration cliff) or swell past 15 clients (focus dilution).
+    unless: Unless you operate a purely automated, productized-service SaaS-like subscription model (e.g., unlimited design queue) rather than a custom expertise firm.
+    instead: Scale revenue by upgrading client size and fee minimums while keeping your active roster tightly within 8-15 clients, and build an annual churn/replacement cadence.
+    why: Below 8 clients, math forces >12.5-25%+ dependency per account; above 15 active clients, senior leadership bandwidth shatters across too many contexts, degrading strategic quality back toward commodity output.
+    proof: "David C. Baker ('The Business of Expertise' benchmark cited by Peter Kang): Healthy specialty firms maintain 8-15 active clients regardless of $1M vs $20M billing—fewer than 8 breaches 25% concentration; over 15 fractures deep expertise."
+    src: https://www.peterkang.com/exploring-client-concentration-in-an-agency-business/
+  - id: SALES-490
+    subdomain: discovery_qualification
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: bad_timing
+    geo: global
+    role: creative_agency_owner
+    if: A prospect asks for free creative concepts, strategic diagnosis, or competitive spec pitches before signing an engagement
+    forbid: NEVER give away strategic solutions on Call 1 or produce unpaid spec work to win an RFP pitch.
+    unless: Pre-vetted, paid pitch competitions where the client pays a meaningful stipend covering real senior creative time.
+    instead: Withhold creative solutions during sales, sell a paid mini-discovery phase ($3k or less) to diagnose complex problems, or walk away from unpaid cattle-call pitches.
+    why: "Solving the client's problem for free during sales destroys scarcity and authority—once they have your strategic diagnosis, they can hire a cheaper execution shop to build it."
+    proof: "Blair Enns (Win Without Pitching, \"How to Value Price Your Creative Services\" & AMI podcast) shows giving away solutions prematurely reduces the agency to a low-status vendor; Karl Sakas similarly notes decoupling diagnosis via a paid discovery phase ($3k or less) eliminates unpaid pitching while proving value before full execution."
+    src: https://www.youtube.com/watch?v=gDsm47sMp6A
+  - id: SALES-492
+    subdomain: tier_design
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: productized_agency_owner
+    if: Packaging a productized service into three or four overlapping tiers to capture varied client budgets.
+    forbid: NEVER present vague multi-tier Bronze/Silver/Gold menus that invite prospects to cherry-pick, haggle, or mix deliverables across tiers.
+    unless: Tiers scale solely by a clean integer concurrency or volume multiplier (e.g., 1 vs. 2 active requests, or 4 vs. 8 articles/mo) on the identical SOP.
+    instead: Present a single standardized flagship offer (or strictly sequential stages like paid audit -> monthly subscription) with zero cross-tier customization.
+    why: Allowing buyers to mix and match features across tiers forces sales to write custom SOWs, destroying fulfillment standardization and re-introducing bespoke capacity chaos.
+    proof: Ryan Stewart (The Blueprint Training) advises stripping proposals to a single fixed-scope price/outcome ($3k-$5k+ sprints or retainers) because multi-tier menus trigger negotiation and break delivery SOPs (The Blueprint Training).
+    src: https://theblueprint.training/agency-pricing-models/
+  - id: SALES-494
+    subdomain: backlog_churn_dynamics
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    geo: global
+    role: productized_agency_owner
+    if: Selling a flat-rate monthly subscription to startups or marketing teams sitting on a pent-up launch or redesign backlog.
+    forbid: NEVER celebrate Month-1 MRR spikes from backlog-flush buyers assuming they will naturally stay subscribed past Month 2 without ongoing retention loops.
+    unless: Offer is explicitly priced and positioned as a fixed-fee 30-day launch sprint ($5k-$15k) rather than ongoing MRR.
+    instead: Deliver fast 14-30 day onboarding wins while anchoring retention to continuous compounding workflows (CRO, SEO content, ad creative iteration) or enforce a 90-day minimum term.
+    why: Project-burst buyers subscribe to clear a finite backlog in 30-60 days and immediately cancel, trapping the agency on an exhausting acquisition treadmill just to replace churning MRR.
+    proof: "WP Curve's micro-churn required ~10% MoM acquisition growth to outrun drop-offs, while Audience Ops engineered 30-60 day quick wins plus compounding traffic loops to stabilize retention (Side Hustle Nation)."
+    src: https://www.sidehustlenation.com/scale-a-service-business/
+  - id: SALES-497
+    subdomain: recurring_revenue
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: devshop_founder
+    if: You transition a post-launch build client onto a monthly maintenance or iterative product retainer and offer a 15% hourly discount plus rollover hours to close the deal
+    forbid: NEVER sell ongoing engineering retainers as discounted hourly buckets with unused-hour rollovers or static open-ended scopes.
+    unless: The client pays a non-refundable upfront annual commitment where quarterly capacity smoothing is explicitly capped at 10-15%.
+    instead: Price retainers as guaranteed monthly squad capacity, SLA response tiers, or outcome-focused sprint allocations with use-it-or-lose-it monthly cadence and mandatory scope refreshes every 12-18 months.
+    why: Discounted hourly retainers cut ABR from day one, turn monthly check-ins into adversarial timesheet audits, and create unmanageable rollover spikes when clients hoard three months of unused hours into one release week.
+    proof: Jason Swenk (Smart Agency Masterclass) stresses selling retainers on guaranteed access/ROI rather than discounted hour buckets, targeting 70%+ recurring revenue for exit multiples; Karl Sakas mandates refreshing retainer scopes at least every 18 months to stop silent creep.
+    src: https://sakasandcompany.com/recurring-revenue/
+  - id: SALES-502
+    subdomain: business_model_positioning
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: devshop_founder
+    if: Scaling headcount solely by selling undifferentiated hourly developer time across arbitrary client tech stacks and ad-hoc requests
+    forbid: DO NOT stay trapped selling pure custom hourly body-shopping indefinitely when scaling past a boutique team.
+    unless: Only when embedding dedicated senior staff inside large enterprise engineering orgs under multi-year MSA rate cards with guaranteed minimum headcount commitments.
+    instead: Standardize repeatable engineering pods, vertical technical specialization, or productized fixed-scope deliverables so proprietary playbooks, reusable starters, and senior velocity expand your Effective Hourly Rate rather than penalizing speed.
+    why: Hourly time-and-materials caps revenue linearly to headcount and forces every productivity gain (including AI tooling) to shrink your invoice instead of expanding your gross margin.
+    proof: 2Bobs (David C. Baker & Blair Enns) and John Warrillow (Built to Sell) demonstrate that generalist hourly billing mathematically punishes efficiency—the faster your team ships, the less you earn—whereas specialized, productized positioning unlocks pricing power and higher margins.
+    src: https://www.youtube.com/watch?v=4_p2dy38vtY
+  - id: SALES-512
+    subdomain: agency_pricing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: seo_agency_owner
+    if: Billing SEO clients by the hour or sharing internal time-tracking logs to justify a monthly retainer fee.
+    forbid: NEVER sell hourly SEO packages or expose internal employee timesheets to clients on retainer invoices or monthly reviews.
+    unless: Unless operating under an enterprise procurement MSA that legally mandates time-and-materials rate cards for ad-hoc engineering overflow.
+    instead: Track delivery hours strictly internally to audit your cost floor, utilization, and effective hourly rate (Parakeeto / WEBRIS), while billing clients a flat scope-anchored retainer or value-based fee.
+    why: "Showing hours triggers client timesheet audits by Month 3 and turns every call into a billing negotiation while punishing automation and speed ('getting faster earns you less')."
+    proof: Ryan Stewart (The Blueprint Training) + Forge / Credo / Promethean 2026 Agency Benchmarks showing ~50% of digital agencies no longer bill hourly and value-based agencies average ~18% net profit margin vs. ~13% for hourly firms.
+    src: https://www.parakeeto.com/blog/utilization-rate-calculator/
+  - id: SALES-514
+    subdomain: lead_gen_revops_sla
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: bad_timing
+    geo: US
+    role: paid_media_agency_owner
+    if: Launching paid Meta or Google lead-gen campaigns for local service or B2B clients who manually call leads back hours later
+    forbid: "NEVER turn on paid lead-gen ad spend before wiring automated sub-5-minute lead routing and instant SMS/call follow-up into the client's CRM."
+    unless: Pure e-commerce direct-checkout or self-serve SaaS funnels with zero human sales touchpoint.
+    instead: Require automated speed-to-lead workflows (GoHighLevel missed-call text-back, instant SMS/AI setter, and CRM response-time SLA audits in QBRs) as a mandatory onboarding gate.
+    why: "Lead conversion intent collapses after 5 minutes; clients who call leads 2–4 hours late close nobody and fire the agency claiming 'the leads are garbage' even when CPL hits target."
+    proof: Seven Figure Agency (Josh Nelson) and NextPhone speed-to-lead benchmarks show sub-5-minute contact dramatically outperforms 30+ minute delays, preventing clients from blaming ad quality for 0% close rates.
+    src: https://sevenfigureagency.com/reduce-churn/
+  - id: SALES-520
+    subdomain: agency_ma_exit
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: creative_agency_owner
+    if: "Scaling a 7-figure branding, video, or PR agency toward an eventual acquisition while major clients still buy the founder's personal taste and pitch presence."
+    forbid: DO NOT build an exit-track creative or PR agency where bespoke, undocumented engagements depend on the founder as Chief Rainmaker and Creative Reviewer.
+    unless: Running an intentional high-margin lifestyle boutique designed for owner cash distributions rather than third-party M&A sale.
+    instead: Productize repeatable core deliverables with documented SOPs, transition account ownership and creative sign-off to a second-tier leadership bench, and prove multi-year EBITDA stability independent of the founder.
+    why: "Acquirers pay multiples for transferable future cash flows, not a founder's personal job; high founder dependency locks sellers into brutal earnout hurdles that fail the moment the founder steps back."
+    proof: "John Warrillow (Built to Sell) and TobinLeff's earnout analyses show founder-dependent bespoke agencies suffer steep valuation haircuts and restrictive 3-to-5-year earnouts compared to systemized, productized firms."
+    src: https://www.tobinleff.com/how-earnouts-work-when-selling-your-agency-12-key-elements/
+  - id: SALES-521
+    subdomain: pricing_and_scoping
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: bad_timing
+    geo: global
+    role: creative_agency_owner
+    if: Quoting a complex brand overhaul, website, or multi-video campaign where requirements, asset count, and stakeholder alignment are still fuzzy.
+    forbid: NEVER send a single un-anchored fixed-fee proposal for an ambiguous, multi-phase creative project before scoping complexity in a paid phase.
+    unless: Selling a standardized, repeatable creative SKU (e.g., fixed 60-second product demo with locked template and specs) with <5% historical scope variance.
+    instead: Break the engagement into a paid Phase 1 Diagnostic/Strategy sprint first, then present value-anchored multi-option creative scopes where price scales explicitly with business impact and complexity.
+    why: A single fixed price on an undefined creative brief forces you to either over-pad and lose on sticker shock, or under-pad and absorb 100% of discovery ambiguity out of delivery margin.
+    proof: "Blair Enns and David C. Baker (2Bobs \"Phase Your Client Engagements\") and Karl Sakas show paid discovery phases plus value-anchoring prevent severe estimation blowouts on ambiguous creative engagements."
+    src: https://2bobs.com/podcasts/phase-your-client-engagements
+  - id: SALES-536
+    subdomain: churn_prevention
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: agency_account_manager
+    if: "Account managers mark accounts 'green' because NPS is 9/10 and no one complained, even though the champion skips weekly calls and replies slower."
+    forbid: NEVER trust high NPS scores or silence from complaints as proof of retention while ignoring silent behavioral disengagement signals.
+    unless: Zero-call automated productized subscriptions where account health is monitored exclusively via portal ticket volume and payment status.
+    instead: Run a monthly behavioral health audit scoring email reply latency (>50% slower vs client baseline), champion call absence, shrinking scope requests, senior observers joining calls, and 30+ day invoice delays.
+    why: A client who likes your team (9/10 NPS) will still cancel silently due to budget cuts or an internal hire ramping up; by the time the notice email arrives, the decision is already final.
+    proof: "Swydo's leading-indicator framework and ALM's churn breakdown (via GigRadar) document that 50%+ email response decay, shorter replies, scope trimming, new senior attendees, and invoices stretching from 10 to 30+ days precede cancellation by weeks."
+    src: https://gigradar.io/blog/client-retention-strategies
+  - id: SALES-541
+    subdomain: client_contracts
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: A prospect verbally approves your proposal deck and procurement replies with a 20-page skewed MSA demanding Net-60 or Net-90 terms.
+    forbid: "NEVER conflate your sales pitch deck with your legal contract or accept procurement's Net-60/90 payment terms passively after winning a verbal yes."
+    unless: "When winning a strategic anchor enterprise logo where a 10% 'convenience fee' is baked into the base quote to offset a 60-day cost of capital (paired with a 10% prompt-pay discount)."
+    instead: "Separate the spoken/deck proposal from your own agency MSA/SOW, negotiate payment terms upfront at peak leverage before signing by citing 'agency policy' ('we're not your bank'), and anchor low (e.g., Net 15/20) to compromise at Net 30 or faster without discounting fees."
+    why: "You hold maximum commercial leverage in the window between the client's decision to hire you and contract signature; conceding Net-60+ terms or skewed client paper afterward locks in years of cash-flow stress you cannot renegotiate mid-project."
+    proof: "Blair Enns & David C. Baker (2Bobs, 'What Leverage Do You Have With Client Contracts and MSAs?') warn conflating proposals with contracts forfeits legal protection; Karl Sakas documents an agency moving a major client from Net 60 to Net 20 (>1 month earlier cash, zero discount) by negotiating early via policy."
+    src: https://sakasandcompany.com/negotiating-payment-terms/
+  - id: SALES-542
+    subdomain: pipeline_continuity
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: bad_timing
+    geo: global
+    role: agency_owner
+    if: An agency closes a wave of new retainers, reaches full delivery capacity, and suspends outbound and CRM follow-ups to focus 100% on client onboarding.
+    forbid: NEVER pause CRM pipeline tracking, outbound prospecting, or lead generation simply because your delivery team hits 100% capacity.
+    unless: You are intentionally winding down the agency or have a locked multi-year backlog exceeding 100% of foreseeable capacity.
+    instead: Decouple sales pipeline generation from delivery capacity by running continuous weekly outbound/inbound systems and putting new closes onto a waitlist or staggered onboarding schedule rather than turning off the lead faucet.
+    why: B2B agency sales cycles lag delivery cycles by 30 to 90 days; stopping outbound at 100% utilization guarantees an empty pipeline at the exact moment normal client churn strikes.
+    proof: "Josh Nelson (Seven Figure Agency) and Ryan Stewart (WEBRIS) emphasize that halting lead generation at peak capacity creates the 60-to-90-day 'feast-or-famine' cliff: when two retainers churn simultaneously, a dry CRM forces panicked discounting and toxic bad-fit client closes just to make payroll."
+    src: https://sevenfigureagency.com/client-acquisition-strategies-2025/
+  - id: SALES-543
+    subdomain: pricing_margin
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    geo: US
+    role: agency_owner
+    if: Clients ask an agency for additional channels (e.g., an outbound or SEO shop adding paid social, web dev, or custom tech stacks) to increase retainer size.
+    forbid: NEVER bolt on custom adjacent service lines or over-engineered bespoke delivery stacks before your core productized offer scales cleanly past $1M-$2M.
+    unless: You have a dedicated, separately P&L-tracked pod with proven domain expertise and a signed multi-quarter minimum retainer covering full pod ramp costs.
+    instead: Keep the core offer and fulfillment stack aggressively simple and standardized around one repeatable outcome, referring non-core services to vetted partner agencies until core delivery runs on documented playbooks at 70%+ project margin.
+    why: Every new service line multiplies tooling, hiring specialties, QA failure modes, and account-management complexity—turning repeatable high-margin fulfillment into unprofitable artisanal guesswork.
+    proof: "Nick Abraham (Leadbird, OpsKings podcast 'Simple Scales, Fancy Fails') and Ryan Stewart (WEBRIS, ZenPilot) both document how adding unrelated service lines like Facebook Ads or complex custom tech stacks broke SOP repeatability, bloated headcount, and eroded margins until they stripped back to a single core offer."
+    src: https://opskings.com/podcast/nick-abraham
+  - id: SALES-547
+    subdomain: channel_conflict
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    geo: global
+    role: si_partner_agency
+    if: Engaging an enterprise prospect alongside Salesforce, HubSpot, or NetSuite direct reps without timestamped deal registration and documented rules-of-engagement alignment
+    forbid: NEVER co-sell or invest pre-sales Solution Architect hours on an ecosystem deal without formal timestamped deal registration and written AE/partner ownership alignment
+    unless: Pure services-only engagement on an already-provisioned client license where zero license attribution, tier points, or rev-share are sought
+    instead: Log timestamped deal registration in the vendor PRM (or Crossbeam/Introw overlap tracker) before technical discovery and establish joint account-mapping rules with the regional sales director
+    why: Without formal registration timestamps, vendor direct AEs or competing SIs claim deal ownership on existing license renewals, stripping the originating agency of partner attribution, rev-share, and tier points
+    proof: Partner.io & Introw channel-governance guides document vertical direct-vs-partner attribution losses whenever deal registration timestamps and PRM co-sell rules are skipped
+    src: https://www.partner.io/guides/channel-conflict
+  - id: SALES-562
+    subdomain: revenue_concentration
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: overdone
+    geo: global
+    role: pr_talent_agency
+    if: Landing a flagship enterprise brand or mega-creator retainer that rapidly outgrows the rest of the agency book
+    forbid: DO NOT allow any single client or creator account to exceed 20%-25% of agency net revenue—or the top three accounts to exceed 50%—without an active backfill pipeline and variable-cost buffer
+    unless: Multi-year irrevocable enterprise AOR contracts backed by non-cancellable 12-month termination fees and dedicated project-tied staffing
+    instead: Enforce a hard 20%-25% single-client revenue ceiling (and track senior-partner hours separately so anchor accounts do not consume 40%-50% of leadership bandwidth), using temporary contractors rather than fixed full-time hires for surge staffing
+    why: Over-concentration hands fee-cut leverage to one procurement team and starves new-business development; when the anchor account churns or freezes spend, fixed payroll triggers immediate cash-flow paralysis
+    proof: Agency M&A and financial benchmarks from Projectworks and Gould+Partners flag single-client concentration above 20%-25% (or top 3 above 50%) as a critical insolvency and valuation discount trigger, noting anchor clients often consume 40%-50% of senior leadership bandwidth
+    src: https://www.projectworks.com/blog/client-concentration-risk
+  - id: SALES-566
+    subdomain: mandate_intake
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: US
+    role: executive_search_partner
+    if: Conducting intake with a first-time retained buyer whose budget trails market benchmarks by >15% or who insists on slow, multi-month committee scheduling
+    forbid: "NEVER accept a retained search from an uncoachable client demanding a \"purple squirrel\" at 20-35% below market comp or via a 7-round interview marathon."
+    unless: Client pays a paid Phase-1 market-mapping diagnostic specifically scoped to prove compensation gaps to their board before launching candidate outreach.
+    instead: Audit client coachability before signing—requiring written commitment to market-rate comp (within 10-15% of market) and tight interview SLAs—or walk away from the retainer before burning partner capacity.
+    why: "Booking an initial 1/3 retainer on an impossible spec turns into a 6-month zombie search that never collects Milestone 3, burns out your research team, and poisons your firm's placement completion rate."
+    proof: Cowen Partners co-founder Shawn Cole reports after hundreds of C-suite placements that nearly 40% of executive searches fail (ESIX) when uncoachable buyers demand $350k-$400k Big-Four CFOs on $225k budgets or take 3-week delays between 7 interview rounds.
+    src: https://cowenpartners.com/why-first-time-retained-executive-search-fails/
+  - id: SALES-568
+    subdomain: fee_structure_and_leakage
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: global
+    role: executive_search_partner
+    if: Executing a fixed-fee or TCC-percentage retained search where the client may elevate seniority, expand target geographies, or pay large sign-on buyouts for forfeited awards
+    forbid: "DO NOT sign a fixed-fee or capped-retainer contract without an explicit scope-change uptick clause and clearly defined \"compensation\" and expense rules."
+    unless: Client purchases a multi-search fixed-price enterprise bundle with pre-negotiated flat bands per role tier.
+    instead: Define first-year compensation (base, target vs. guaranteed bonus, sign-on buyouts), cap/specify indirect expenses upfront, and embed a written uptick/re-scope trigger whenever role grade or target-company scope expands post-kickoff.
+    why: Mid-search scope creep—turning a regional VP search into a global COO mandate—plus unbilled sign-on buyouts and absorbed psychometric/travel expenses silently erodes 15%-30% of partner realization on completed placements.
+    proof: Riversmeet Advisory highlights severe fee variance in investment/PE searches from ambiguity around forfeited-award buyouts and variable bonuses, while Korn Ferry (FY26 10-K) and Heidrick & Struggles (FY24 10-K) pair 1/3 TCC retainers with separate indirect-expense percentages and explicit uptick fees.
+    src: https://riversmeetadvisory.com/guides/executive-search-fees
   - id: SALES-103
     subdomain: negotiation_simulator_validation
     tier: B
@@ -4903,6 +6139,40 @@ walls:
     why: Hourly T&M punishes expert technicians by paying the company less when they fix a problem in 20 minutes while making homeowners anxious about unpredictable final bills
     proof: "ServiceTitan / Nexstar & Yay Blitz Home Service Unit Economics benchmarks: flat-rate pricebooks decouple revenue per technician hour from elapsed minutes, eliminate customer clock-watching friction upfront, and enable top shops to maximize gross profit per tech hour without dragging out repairs"
     src: https://yayblitz.com/home-service-unit-economics/
+  - id: SALES-504
+    subdomain: reply_to_booking_conversion
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: omitted
+    geo: global
+    role: outbound_agency_owner
+    if: Converting positive email replies into booked, attended sales discovery calls for a client.
+    forbid: NEVER stop outbound execution at email reply handoff without multi-channel booking follow-through and personal human show-up reminders.
+    unless: Inbound-style high-intent calendar bookings from warm referrals with established >85% show-up rates.
+    instead: Fix conversion bottlenecks sequentially (reply -> booked -> show -> close) by engaging positive responders on a second channel (LinkedIn, phone/voicemail, retargeting) and sending personal salesperson iMessage/voice-note reminders right before the call.
+    why: "Cold prospects have low commitment; treating email as the sole channel after a positive reply leaves 30-50% of interested leads unbooked or no-showing, causing clients to judge the agency's leads as fake or low-intent."
+    proof: "Jay Feldman documents campaigns booking 2 meetings/day from 900 daily sends failing on no-shows until teams added salesperson-branded iMessage reminders with short voice notes (\"Getting on in 5 minutes\"), immediate confirmation calls, and post-reply LinkedIn/Instagram touchpoints."
+    src: https://blog.maildoso.ai/webinar-recaps/lead-gen-jay-cold-email-lessons
+  - id: SALES-554
+    subdomain: day90_retainer_rescoping
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: overdone
+    geo: global
+    role: fractional_exec_firm
+    if: Reaching Month 3–4 of a fractional CFO, CMO, or RevOps engagement after the initial financial model, positioning, or CRM cleanup sprint is complete.
+    forbid: NEVER leave a client on the heavy turnaround retainer past Day 90 without proactively rescoping the engagement for steady-state governance or expansion.
+    unless: Multi-year enterprise transformations or active capital-raise/M&A processes where Day-90 intensity genuinely continues for 6–12 months.
+    instead: Hold a formal Day-90 value review and intentionally step the client into the right ongoing tier—either lighter board/governance oversight, expansion into a new growth sprint, or planned graduation to a full-time hire.
+    why: "Once the acute turnaround fire is out, keeping a client on an unchanged high-burn retainer creates \"value fatigue\" around Month 4—causing an abrupt full cancellation instead of a 12–24+ month governance retainer."
+    proof: Burkland structures tiered fractional CFO packages (Starter $1,600/mo, Core $2,500/mo, Advanced $4,200/mo, ~$19K–$50K/yr vs. $400K+ full-time CFO) so retainers right-size as needs evolve, while Column Content / Frak benchmarks show 42% of engagements end under 1 year vs. 40–45% reaching 1–2 years when rescoped cleanly.
+    src: https://burklandassociates.com/services/fractional-cfo/
   - id: SALES-402
     subdomain: multi_threading
     tier: S
@@ -5015,6 +6285,176 @@ walls:
     why: "Leaving a call with 'I'll follow up next week' hands momentum back to competing internal priorities, turning active evaluations into unforecastable scheduling loops."
     proof: Gong Labs deal analytics show close rates drop by 71% when next steps are omitted on the first sales call, and win rates drop by 50% when over half of late-stage emails focus purely on scheduling times.
     src: https://www.gong.io/win-rates
+  - id: SALES-465
+    subdomain: positioning
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_icp_positioning
+    stpa: wrong_regime
+    geo: global
+    role: agency_owner
+    if: Your agency offers creative, digital, or marketing services and is tempted to list every capability to avoid missing deals.
+    forbid: "NEVER brand or pitch your agency as 'full-service' or 'integrated' on your website, credentials deck, or sales calls."
+    unless: Unless you are already a holding-company-scale firm with separate specialized P&L practices under one roof.
+    instead: Commit to narrow vertical (industry/NAICS) or sharp horizontal (discipline/demographic) positioning so buyers see rare expertise, win at higher rates, and pay a price premium.
+    why: Claiming to do everything for everyone eliminates meaningful differentiation, drops you into commodity price comparisons against thousands of peers, and strips away your ability to command premium fees or push back on bad buying processes.
+    proof: "2Bobs podcast ('Seven Words You Can't Say in Business Development') & David C. Baker (1,000+ agency engagements): Blair Enns calls 'full service' code for 'undifferentiated small firm trying to look large,' destroying pricing power and win rates."
+    src: https://2bobs.com/podcast/seven-words-you-cant-say-in-business-development
+  - id: SALES-473
+    subdomain: client_qualification
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    geo: global
+    role: agency_owner
+    if: Utilization drops and your agency faces a lean quarter, tempting principals to overlook abusive procurement behavior, tiny budgets, or off-positioning requests.
+    forbid: "NEVER sign 'any client with a pulse' or talk yourself out of early sales red flags just because your new-business pipeline has dipped."
+    unless: Unless you have documented a strict short-term cash bridge with an explicit scope cap, full prepayment, and a predetermined exit date.
+    instead: Maintain a disciplined pipeline and excess-opportunity threshold so you can enforce minimum fit criteria, or rightsize capacity early rather than locking in toxic 12-month drags.
+    why: Desperation clients consume disproportionate senior management energy, wreck team morale, crowd out right-fit pipeline work, and almost always end in write-offs or painful mid-project terminations.
+    proof: "2Bobs ('Firing a Client' & 'Maintaining the Expert Position...After the Sale'): David C. Baker notes almost every client you later have to fire showed obvious warning signs at signing that sales optimism ignored under pipeline pressure."
+    src: https://2bobs.com/podcast/firing-a-client
+  - id: SALES-487
+    subdomain: scope_creep_control
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    geo: global
+    role: creative_agency_owner
+    if: An active client casually asks for an extra deliverable, page, or revision outside the agreed SOW mid-project
+    forbid: "NEVER say \"sure, we can add that\" on the spot when a client makes a casual out-of-scope request."
+    unless: Trivial sub-15-minute tweaks already explicitly covered inside a 20-30% upfront flexibility buffer.
+    instead: "Clarify the business goal behind the request and calmly ask the 7 words: \"Would you like an estimate for that?\" before doing any exploratory or creative work."
+    why: "Reflexively saying \"yes\" under relationship pressure donates unbilled labor, trains clients to assume additions are free, and silently wipes out fixed-fee project margin."
+    proof: "Karl Sakas (Sakas & Company, \"Stop scope creep in 7 magic words\") reports from agency advisory data that asking \"Would you like an estimate for that?\" halts unpaid bleed immediately: ~50% of clients say \"Oh, that's extra? Never mind,\" ~40% request the paid estimate, and ~10% surface an onboarding misunderstanding."
+    src: https://sakasandcompany.com/stop-scope-creep/
+  - id: SALES-499
+    subdomain: delivery_trust
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: wrong_regime
+    geo: global
+    role: devshop_founder
+    if: Closing a US or EU staff augmentation contract by showcasing a principal engineer during technical vetting while planning to staff the repo with cheaper juniors in Week 2
+    forbid: NEVER pitch senior architects on discovery calls and quietly swap in junior or shadow developers after the MSA is signed.
+    unless: Only if the SOW explicitly sells a blended pod (1 fractional architect at 20% + 2 disclosed mid-level engineers) with transparent role pricing.
+    instead: Put named-resource SOWs in place listing exact engineer CVs and 100% allocation commitments, pair the client with the actual assigned engineer during technical vetting, and require written approval plus a paid 2-week overlap for any substitution.
+    why: Western CTOs detect mismatched technical fluency within 5 to 10 pull requests; the short-term wage arbitrage turns into 100% logo churn, chargebacks, and irreversible reputational burn in founder networks.
+    proof: NextGen Coding Company postmortems document that senior-on-call/junior-in-repo bait-and-switch triggers Week 2 architecture breakdown, client trust collapse, and immediate contract termination once live-pairing or commit audits expose the swap.
+    src: https://www.nextgencodingcompany.com/insights/offshore-developer-bait-and-switch
+  - id: SALES-500
+    subdomain: commodity_pricing
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: devshop_founder
+    if: Pricing nearshore LATAM or Eastern European engineering placements at $25-$35/hr to win price-sensitive Western startups
+    forbid: DO NOT compete on pure $25-$35/hr commodity staff augmentation rates against global marketplaces.
+    unless: Only as a deliberately ring-fenced, time-boxed junior-tier add-on paired inside a higher-margin managed squad led by a $75+/hr tech lead.
+    instead: Move upmarket to $50-$90+/hr by packaging specialized domain pods (e.g., Fintech compliance, AI/data pipelines) or outcome-based MVPs where senior autonomy justifies premium billing and 50%+ delivery margins.
+    why: At $25-$35/hr, taxes, tooling, recruiting, and any utilization dip eat the entire spread, forcing you to hire under-vetted juniors who create rework and destroy retention.
+    proof: Trio.dev rate benchmarks and 2Bobs (Blair Enns & David C. Baker) show $25-$35/hr rates leave zero room for autonomous seniors, overhead, or bench buffer, locking shops into Upwork-style commodity churn whenever a cheaper vendor underbids by $3/hr.
+    src: https://trio.dev/nearshore-software-development-rates/
+  - id: SALES-509
+    subdomain: agency_sales
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: overdone
+    geo: global
+    role: seo_agency_owner
+    if: "Pitching a new or low-Domain-Rating client website on hitting Page 1 or #1 competitive rankings within 60 to 90 days."
+    forbid: "NEVER promise fixed #1 rankings or 60-day organic ranking timelines on fresh or low-DR domains during sales calls to close a retainer."
+    unless: Unless ranking strictly for uncontested exact-match brand terms or hyper-local zero-competition queries with existing Google Business Profile authority.
+    instead: Anchor prospect expectations to Ahrefs page-aging baselines, target low-competition commercial gaps first, sell blended search (Paid Search/LSA + SEO) for immediate Month-1 lead flow (WEBRIS), and guarantee execution deliverables rather than SERP positions.
+    why: "Only 1.74% of newly published random URLs (6.11% of active English pages) reach Google's top 10 within a full year and the average #1 page is 5 years old, so 60-day rank promises mathematically manufacture Month-3 refund fights and churn."
+    proof: "Ahrefs 2025 study by Patrick Stox & Xibeijia Guan analyzing 1M-2M new URLs and 1.3M US keywords: only 1.74% of random new URLs rank top-10 within 1 year (down from 5.7% in 2017), 72.9% of top-10 pages are >3 years old, and average #1 ranking page age is 5 years."
+    src: https://ahrefs.com/blog/how-long-does-it-take-to-rank-in-google-and-how-old-are-top-ranking-pages/
+  - id: SALES-539
+    subdomain: exit_economics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    geo: global
+    role: agency_account_manager
+    if: Leadership chases new logos aggressively while retainer churn exceeds 20-26% annually or one anchor account sits above 20-25% of agency billings.
+    forbid: NEVER pour acquisition budget into a leaky retention bucket (>20% annual retainer churn) or let any single client exceed 20% of total agency revenue.
+    unless: Deliberate single-sponsor embedded venture/studio contracts structured with multi-year guaranteed minimums and no M&A exit objective.
+    instead: Stabilize retainer churn under 20% first (eight-figure shops hold 8-10% churn / 92% retention), install dedicated retention leadership (e.g., Director of Client Experience), and cap single-client concentration below 15-20%.
+    why: Retainer clients stay 40.4 months vs 14.9 months for project work (Focus Digital), and Fred Reichheld/Bain showed a 5-point retention lift raises profit 25-95%; high churn and >20% client concentration destroy both cash flow and exit multiples.
+    proof: "Karl Skutski (TobinLeff) documents >20-25% concentration cuts M&A multiples (3-4x generic vs 6x+ recurring) or forces risky earnouts; Focus Digital (2026) benchmarks 25.9% retainer vs 56.4% project churn; Sakas's Levergy case study shows hiring a Director of Client Experience cut churn to enable a 2025 exit."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/10-things-to-know-before-selling-my-business
+  - id: SALES-553
+    subdomain: diagnostic_roadmap_gating
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: omitted
+    geo: global
+    role: fractional_exec_firm
+    if: Signing and onboarding a new fractional CFO, CMO, or RevOps client where executive sponsors have competing expectations across growth, cost, and timelines.
+    forbid: "NEVER kick off a fractional executive engagement with open-ended goals like \"help us scale\" instead of locking a 90-day diagnostic roadmap and board-level KPIs before Day 1."
+    unless: Emergency interim crisis stabilization (e.g., 2-week liquidity triage before payroll) where a 30-day diagnostic follows immediate cash preservation.
+    instead: Mandate a structured 30-60-90 day sequence—Days 1–30 baseline diagnostic audit, Days 31–60 weekly KPI cadence and foundational fixes, Days 61–90 scaling roadmap—with written board-level success metrics signed pre-launch.
+    why: Without pre-agreed 90-day diagnostic milestones and board-level KPIs, clients evaluate part-time leadership on immediate lagging revenue/cash swings outside executive control and cancel at the first budget review.
+    proof: "Kamyar Shah's fractional CMO engagement playbook enforces sequential 30/60/90-day gates (audit -> weekly KPI cadence -> scale) so buyers judge objective milestones rather than subjective feelings, combating Column Content / Frak findings that ~42% of fractional engagements fail or end under 12 months."
+    src: https://kamyarshah.com/fractional-cmo-engagement-model-how-it-actually-works-in-practice/
+  - id: SALES-556
+    subdomain: pricing_multiplier_floor
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: overdone
+    geo: global
+    role: ae_firm_principal
+    if: A developer or repeat client asks for a 15%-25% fee concession during proposal negotiation with the promise of future higher-margin projects down the road.
+    forbid: "NEVER discount design fees below a 2.8x-3.0x net direct labor multiplier to 'win the relationship' when your firm's overhead rate exceeds 155%."
+    unless: You have verified excess bench capacity that would otherwise sit at 0% utilization for a short-duration study with zero CA tail risk and written margin protection.
+    instead: Hold a hard fee floor above your breakeven multiplier (1.0 + Overhead Rate) plus target profit margin—benchmarking at least 3.1x-3.4x net multiplier—and reduce explicit deliverables (fewer options, narrower CA visits) rather than cutting rates.
+    why: With industry overhead rates at 161%-168%, any fee priced below 2.8x direct labor already operates near breakeven on day one and guarantees negative project margin as soon as Construction Administration or minor rework hits.
+    proof: "PSMJ's 2026 A/E Financial Performance Benchmark Survey (320+ firms) reports a median Operating Overhead Rate of 167.6% (meaning 2.68x breakeven before profit) against a median achieved Net Direct Labor Multiplier of 3.43x (target 3.29x), while Deltek Clarity reports 161.3% overhead (2.61x breakeven)—leaving zero margin below 2.8x."
+    src: https://go.psmj.com/blog/2026-ae-financial-performance-benchmark-survey-report-what-the-latest-industry-data-reveals
+  - id: SALES-561
+    subdomain: pr_retainers
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: US
+    role: pr_talent_agency
+    if: Pitching or onboarding an early-stage startup with no major funding round, revenue milestone, or verifiable news hook
+    forbid: NEVER accept 100% commission-only PR retainers or guarantee earned TechCrunch/WSJ newsroom features for unknown early-stage startups
+    unless: Paid advertorials, syndication wires, or sponsored partner slots explicitly labeled and contracted as paid media rather than earned editorial newsrooms
+    instead: Charge a fixed monthly strategic retainer or paid narrative-readiness sprint (with milestone deliverables like messaging, media training, and trade-press outreach) and gate Tier-1 pitching on hard transactional hooks
+    why: Agencies cannot compel independent editors to publish, and macro breaking news routinely kills embargoes—so commission-only or guaranteed-hit promises force either uncompensated labor burn or pay-for-play contributor loopholes that trigger journalist blacklisting
+    proof: TechCrunch publicly blacklisted pay-for-placement firm PRserve (founded by Chris Barrett) after exposing its $750 TechCrunch / $400 blog pricing; industry benchmarks show >95% of cold TechCrunch pitches fail and 60%-70% of early-stage startups churn within 4-6 months over unmet Tier-1 expectations
+    src: https://techcrunch.com/2012/11/08/we-are-worth-at-least-3k/
   - id: SALES-377
     subdomain: customer_onboarding
     tier: A
@@ -5046,6 +6486,193 @@ walls:
     why: Static US databases index LinkedIn patterns and SEC-style corporate filings, missing the vast majority of French regional PMEs and forcing SDRs to hammer the same oversaturated 10% of Paris tech contacts.
     proof: "Origami's French B2B prospecting analysis citing INSEE data shows France has over 4 million businesses, 96% of which have fewer than 10 employees, leaving ~90% of the French economy absent from North American static databases."
     src: https://origami.chat/blog/french-market-b2b-prospecting
+  - id: SALES-486
+    subdomain: price_anchoring
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: global
+    role: creative_agency_owner
+    if: Giving a ballpark range verbally during discovery to qualify whether a prospect can afford your agency
+    forbid: "DO NOT state a verbal price bracket low-to-high when testing a prospect's budget on a discovery call."
+    unless: Presenting written tiered packages where options are visually ordered left-to-right or top-to-bottom with an explicit deluxe anchor tier.
+    instead: "Reverse the order—state the highest anchor first down to the floor (e.g., \"$10,000 down to $5,000\")—and immediately ask, \"Does a range like that work for your budget?\""
+    why: "The first number spoken out loud sets the buyer's cognitive anchor; leading with your floor trains the client to fixate on the cheapest possible price."
+    proof: "Chris Do (The Futur, \"How to Talk About Price or Budget Using Price Bracketing\") shows quoting \"$5k-$10k\" anchors the buyer on $5k so $10k triggers sticker shock; reversing to \"$10,000 down to $5,000\" anchors high first so the mid/lower end feels attainable and exposes budget mismatches immediately."
+    src: https://thefutur.com/content/how-to-talk-about-price-or-budget
+  - id: SALES-488
+    subdomain: price_anchoring
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: overdone
+    geo: global
+    role: creative_agency_owner
+    if: You have just stated your price on a sales call or the client pushes back on the investment amount
+    forbid: "NEVER fill post-price silence with nervous justifications or panic into concessions when a client says \"that's too high.\""
+    unless: The buyer explicitly names a hard budget ceiling and asks how scope can be phased to fit within it.
+    instead: "Stop talking and hold the silence after naming the price; if challenged, ask calmly \"Compared to what?\" or \"Help me understand what you were budgeting\" to diagnose the gap."
+    why: Rushing to defend hours or explain costs signals insecurity and invites haggling, whereas silence forces the buyer to process value and reveal their true objection.
+    proof: "Chris Do (The Futur roleplays: \"When Client Says 'Your Price Is Too High'\" & \"How To Say Your Price\") and Blair Enns (AMI podcast) stress that whoever speaks first after price drops loses leverage; calm diagnostic questions expose whether the client is comparing incompatible alternatives or testing resolve."
+    src: https://www.youtube.com/watch?v=RFk8ZmIDrFM
+  - id: SALES-489
+    subdomain: discovery_qualification
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: global
+    role: creative_agency_owner
+    if: Conducting a first client call where the contact is merely gathering quotes for a boss or browsing without urgency or budget authority
+    forbid: "DO NOT write proposals or run full strategy sessions for \"Fishers\" or delegated non-decision-makers (\"Square Peggers\")."
+    unless: The delegated contact explicitly facilitates a scheduled joint discovery call with the actual economic buyer present.
+    instead: Identify the buyer type in Meeting 1, establish terms of engagement upfront, and require direct access to the final decision-maker and buying criteria before scoping any proposal.
+    why: Middlemen cannot articulate business risk or authorize strategic budgets, turning your customized value proposal into a game of broken telephone scored solely on lowest price.
+    proof: "Chris Do and Jose Caballer (The Futur, \"Establish the Terms of Engagement During the First Client Meeting\") classify 4 recurring prospect archetypes—Fishers, Square Peggers, Cost-Conscious Clients, and Perfect Clients—showing that Square Peggers act out of job-preservation fear and lack authority to approve value-based fees."
+    src: https://thefutur.com/content/establish-terms-of-engagement-first-client-meeting
+  - id: SALES-493
+    subdomain: discovery_productization
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: overdone
+    geo: global
+    role: productized_agency_owner
+    if: Qualifying prospects who request a tailored strategy audit or custom roadmap before subscribing to a productized service.
+    forbid: NEVER deliver free custom discovery audits, strategy roadmaps, or spec work in the sales pipeline hoping to close a flat-rate retainer.
+    unless: Recording an uncustomized 2-minute Loom teardown solely as a cold-outbound hook with zero follow-on consulting.
+    instead: Productize the entry point as a standalone paid diagnostic sprint ($3,000-$5,000 fixed-scope audit) that maps exact boundaries before ongoing monthly delivery begins.
+    why: Free strategy drains senior operator capacity on tire-kickers and trains prospects to expect unbounded unpaid consulting once they become paying subscribers.
+    proof: Karl Sakas (Sakas & Company) and Greg Hickman (AltAgency) mandate paid discovery / lead programs ($3k-$5k sprints) to halt pre-sale scope creep and filter out low-commitment buyers (Sakas & Company).
+    src: https://sakasandcompany.com/agency-scope-creep/
+  - id: SALES-496
+    subdomain: scope_control
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    geo: global
+    role: devshop_founder
+    if: A good client asks for a small unplanned feature, UI adjustment, or extra report mid-sprint and your team considers doing it quietly to avoid conflict
+    forbid: "DO NOT absorb \"quick 2-hour tweaks\" or out-of-scope client favors silently without logging a formal Change Order or issuing a zero-dollar courtesy invoice."
+    unless: The change is a genuine defect against an already-signed acceptance criterion in the original technical specification.
+    instead: "Acknowledge the request using Karl Sakas's Out-of-Scope protocol (\"Happy to build that; since it's outside our fixed spec, let me send a quick cost/timeline estimate\") or, if granted free once, send a $0 invoice detailing the exact dollar value waived."
+    why: Unrecorded micro-favors compound across dozens of sprints into 15-25% unbilled labor leakage while invisibly training the client to expect unlimited free engineering work whenever they ask.
+    proof: "Karl Sakas (Sakas & Company) identifies \"people-pleasing\" as a primary root cause of agency scope creep that erodes 20%+ target net margins; Jason Swenk advocates the \"Zero Invoice\" tactic so clients see the real dollar cost of every courtesy exception."
+    src: https://sakasandcompany.com/agency-scope-creep/
+  - id: SALES-513
+    subdomain: agency_pricing
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: global
+    role: seo_agency_owner
+    if: Signing a performance-based or profit-share SEO contract where the client controls lead qualification, pricing, and CRM close reporting.
+    forbid: "NEVER accept pay-per-lead, pay-per-signed-client, or profit-share SEO contracts unless you have direct, auditable access to the client's CRM, call recordings, and revenue ledger."
+    unless: Unless operating an agency-owned rank-and-rent lead asset where calls and forms route directly through agency-controlled tracking and pre-funded escrow.
+    instead: Price SEO on a flat monthly retainer with floor deliverables, and reserve performance or revenue-share structures strictly for paid-search or e-commerce accounts with verified end-to-end attribution (Ryan Stewart / The Blueprint Training).
+    why: "Pay-per-lead SEO contracts collapse the first month lead quality fluctuates ('the leads were garbage, I'm not paying'), and profit-share exposes your margin to the client's uncontrolled overhead, weak sales close rates, and late disputes."
+    proof: "Ryan Stewart (WEBRIS / The Blueprint Training, 'SEO Pricing Models: 7 Ways to Price'): 'Never price on a number you can't audit yourself'—documenting why pay-per-lead and profit-share disputes break SEO retainers while flat-retainer + paid-search clients retain longest."
+    src: https://theblueprint.training/agency-pricing-models/
+  - id: SALES-516
+    subdomain: candidate_closing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: bad_timing
+    geo: global
+    role: recruiting_agency_owner
+    if: Managing mid-to-senior passive or active candidates through an agency interview and offer process
+    forbid: NEVER wait until the client offer stage to handle candidate counteroffers or assume an accepted verbal offer is closed.
+    unless: Unless placing unemployed/redundant contractors or interim workers who have no current employer capable of issuing a counteroffer.
+    instead: Pre-empt the counteroffer during the very first candidate interview by walking them through resignation reactions and having them articulate why extra money from their current employer will not solve their core reasons for leaving.
+    why: Waiting until resignation turns the recruiter into a desperate salesperson fighting an unexpected ego-stroke salary bump, causing late-stage fall-offs after weeks of sunk delivery work.
+    proof: "Greg Savage (Can You Counter the Counteroffer?) calls post-offer counteroffer defense \"too little, too late, too bad\" where recruiters sound desperate and lose deals, stressing counteroffer inoculation must begin at first interview."
+    src: https://thesra.co/2022/02/28/can-you-counter-the-counteroffer/
+  - id: SALES-529
+    subdomain: client_onboarding
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: omitted
+    geo: global
+    role: agency_account_manager
+    if: Account managers jump onto the Week-1 kickoff without an internal sales handover brief or written 30-day success criteria.
+    forbid: NEVER run a client kickoff call cold without an internal sales-to-delivery handover or force the client to repeat discovery they already gave sales.
+    unless: Solo-founder micro-shops under 3 people where the person who closed the deal is also the sole person executing delivery.
+    instead: Hold an internal Week-0 sales-to-delivery handover call, build a single account brief from sales notes, and lock written 30-day success criteria and stakeholder maps on the kickoff call.
+    why: Making a newly signed client re-explain their business exposes internal chaos on Day 1 and hides unspoken pitch promises that inevitably explode into Month-2 scope disputes.
+    proof: "Kaizan's 30-60-90 agency onboarding playbook mandates Week-0 sales handover and written 30-day criteria; Customer Success Association attributes 23% of churn to poor onboarding alone, and Swydo reports 41% of departing agency clients cite scope/service misalignment."
+    src: https://kaizan.ai/blog/playbooks-and-templates/client-onboarding-process-30-60-90/
+  - id: SALES-548
+    subdomain: pentest_quality_positioning
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: mssp_agency_owner
+    if: Quoting low-budget compliance security engagements for SMBs seeking SOC 2, PCI-DSS, or cyber insurance sign-off
+    forbid: DO NOT sell or label an automated vulnerability scanner export (e.g., Nessus or OpenVAS) as a human-led penetration test.
+    unless: "Explicitly scoped automated continuous vulnerability-management retainers labeled solely as \"Vulnerability Scanning\" in the SOW and deliverables."
+    instead: "Sell automated vulnerability scanning transparently as a separate continuous hygiene tier, and reserve the \"Penetration Test\" SKU exclusively for goal-oriented manual exploitation covering business logic, privilege escalation, and tenant isolation."
+    why: Delivering a re-branded scanner PDF at pentest prices fails qualified auditors, leaves exploitable logic flaws open right before a breach, and exposes the firm to breach-of-contract claims for misrepresenting standard services.
+    proof: Offensive security agency benchmarks (IT Consulting Management / Blaze InfoSec / Invadel) document that automated scanners miss chained exploits, SaaS tenant-isolation flaws, and business-logic vulnerabilities while flooding reports with false positives—causing compliance audit rejections and immediate client churn.
+    src: https://itconsultingmanagement.com/guides/penetration-testing-explained
+  - id: SALES-549
+    subdomain: vciso_scope_creep
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: mssp_agency_owner
+    if: Structuring ongoing vCISO advisory retainers for growth-stage or regulated SMB clients undergoing enterprise vendor reviews or compliance audits
+    forbid: "NEVER price fractional vCISO retainers as open-ended \"buckets of hours\" without explicit deliverable boundaries and a frictionless Change Order trigger."
+    unless: Dedicated embedded full-time CISO staffing placements billed strictly on transparent time-and-materials weekly rates with overtime multipliers.
+    instead: Anchor retainers to an explicit quarterly roadmap of defined deliverables (e.g., risk register, board brief, tabletop), cap ad-hoc prospect security questionnaires/vendor reviews, and route out-of-scope policy authoring or helpdesk work through pre-priced Change Orders.
+    why: "Senior vCISOs naturally absorb \"quick favors\" to preserve executive rapport; without hard deliverable fences, clients treat strategic advisory retainers as an outsourced compliance factory and IT helpdesk, silently vaporizing senior margin."
+    proof: "Hudson InfoSec and Pentestica vCISO benchmarks show healthy advisory practices maintain a 50%–60% retainer / 30%–40% project split, but \"goodwill\" ad-hoc vendor questionnaires, 10-minute emergency syncs, and un-scoped SOC 2 policy writing routinely flip 50% gross-margin accounts net-negative."
+    src: https://hudsoninfosec.com/vCISO-Partner-Guide.pdf
+  - id: SALES-557
+    subdomain: client_selection_pursuit_triage
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: US
+    role: ae_firm_principal
+    if: Firm backlog drops below 7 months and principals feel pressure to chase every RFP or accept first-time developers and condo projects just to keep staff busy.
+    forbid: NEVER respond to shrinking firm backlog by bidding indiscriminately on low-margin, 120+ day slow-pay clients or high-litigation project types without a formal Go/No-Go risk score.
+    unless: The firm has a dedicated, specialized litigation-defense or condo-remediation practice with commensurate 4.0x+ risk-adjusted pricing and tailored E&O coverage.
+    instead: "Gate every pursuit through a weighted Go/No-Go scorecard (e.g., 100-point scale with a 60-point partner-review floor) penalizing slow-paying 'C' clients (120+ days), condos (-20 pts), and unvetted first-time clients."
+    why: Chasing bad backlog during a slowdown lowers win rates, spikes non-billable BD overhead, and traps technical staff on slow-paying, litigious projects that destroy liquidity and E&O insurability.
+    proof: "Citrin Cooperman's analysis of the Deltek Clarity A&E Study shows median backlog dropped nearly 3 months to 6.33 months while pursuit volume yielded diminishing win rates, and Mark Blankenship's 100-point Project Evaluator proves one bad 'C'-client project wipes out margins via 120-day AR and claims."
+    src: https://www.citrincooperman.com/In-Focus-Resource-Center/Financial-Performance-for-Architecture-Engineering-Firms-at-an-Inflection-Point
   - id: SALES-426
     subdomain: ringi_enablement_collateral
     tier: B
@@ -5158,3 +6785,122 @@ walls:
     why: Slow email follow-ups drop candidate response rates by 80% within half an hour and surrender 70%+ of competitive placements to faster shops, while a <20% gross margin spread looks profitable on $5M topline until a single claim or overtime spike wipes out net earnings
     proof: "TalentPrism benchmarks show SMS+phone hits 45-65% 24h response vs 5-15% email-only, response drops 80% after 30 minutes, first-to-submit wins 70%+ of the time, and spreads <20% get wiped out by one workers' comp claim; Bullhorn/Pin data shows 56% of fastest-growing agencies place in <10 days"
     src: https://www.pin.com/blog/state-of-recruitment-agencies-report/
+  - id: SALES-498
+    subdomain: client_portfolio
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    geo: global
+    role: devshop_founder
+    if: Pipeline slows down and sales starts accepting numerous small $5k-$15k bespoke builds from high-maintenance founders just to keep developers busy
+    forbid: DO NOT fill an empty pipeline by onboarding dozens of tiny sub-$15k custom software clients that induce severe Client Dilution across PM and QA teams.
+    unless: The small engagement is a strictly templated, automated micro-productized offer requiring <4 hours of human coordination.
+    instead: Enforce a minimum engagement floor and target an optimal active roster of 8-15 well-matched clients, using standardized productized packages or smaller paid discovery audits instead of bespoke micro-builds.
+    why: Small bespoke clients require nearly the same onboarding, status meetings, invoicing, and QA handholding as $100k accounts, silently consuming PM bandwidth and crushing delivery margins across the entire shop.
+    proof: "Karl Sakas (Sakas & Company, \"Client Dilution\") and David C. Baker (2Bobs, \"Thriving in the Middle of the Road\") identify 8-15 core clients as the sweet spot; excessive tiny accounts destroy delivery margins through PM context-switching, billing friction, and support overhead."
+    src: https://sakasandcompany.com/client-dilution/
+  - id: SALES-517
+    subdomain: client_qualification
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    geo: global
+    role: recruiting_agency_owner
+    if: "Allocating scarce recruiter delivery hours across an agency's active client roster during either boom cycles or slow pipelines"
+    forbid: "NEVER define a client as \"good\" merely because they send high job-order volume while tolerating low fees, slow feedback, or poor candidate treatment."
+    unless: Unless a high-volume enterprise account runs on a dedicated automated sourcing pod with contractual SLAs and guaranteed minimum monthly billing.
+    instead: Audit every active client against disciplined conversion metrics—Job Order to Placement ratio, Client Interview to Placement ratio, and feedback speed—and cut or re-price repeat time-wasters.
+    why: "Chasing high-volume, low-conversion \"zombie reqs\" creates the illusion of a full pipeline while starving top recruiters of time to hunt high-fee, decisive exclusive partners."
+    proof: Greg Savage (Can You Define a Good Client? & Grow Your Recruitment Business) notes agencies routinely mistake high job-order volume for good clients even when low pay, bad morale, and slow feedback destroy Job-Order-to-Placement ratios and burn team capacity.
+    src: https://thesra.co/2024/07/01/can-you-define-a-good-client/
+  - id: SALES-525
+    subdomain: productized_delivery
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: ai_agency_owner
+    if: When packaging repeatable AI workflows (lead qualification, inbox triage, appointment voice bots) for SMB clients at scale
+    forbid: NEVER let every client buy bespoke custom architectures with unlimited live founder status calls on your delivery calendar.
+    unless: Unless selling $50k+ custom enterprise deployments priced via true value-based discovery with dedicated project managers.
+    instead: "Productize core builds around standardized templates, enforce strict async ticket queues (like Designjoy's zero-meeting model), and cap active concurrent seats to protect 24-48h turnaround without burning out delivery."
+    why: Custom architectures prevent code reuse while live founder calls fragment deep engineering blocks, creating a hub-and-spoke bottleneck that stalls growth around $30k-$50k/month.
+    proof: Brett Williams (Designjoy) scaled to $2M+ ARR (~$150k/mo at ~98% margin, 20-25 active clients at $4,995/mo) with zero employees by banning live status meetings and enforcing a sequential async queue.
+    src: https://www.youtube.com/watch?v=FVJMiq4kuU8
+  - id: SALES-526
+    subdomain: retainer_pricing_architecture
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    geo: global
+    role: ai_agency_owner
+    if: When designing payment terms and ongoing commercial models for multi-month AI implementation engagements
+    forbid: "DO NOT manufacture fake monthly \"retainers\" by simply dividing a one-off AI build fee by 12 and policing hours behind the scenes with timesheets."
+    unless: Unless offering an explicit fixed-term installment plan for a clearly bounded build scope with milestone acceleration clauses on cancellation.
+    instead: Separate up-front discovery/build fees ($2,500-$10,000+) from genuine outcome-backed recurring services, and price each engagement model (custom value-based vs. productized subscription) explicitly rather than forcing every client into one cookie-cutter retainer.
+    why: Disguising an installment plan as a retainer leaves the agency unpaid for upfront engineering if the client cancels in month 3, while still trapping the team in hourly-rate psychology.
+    proof: "Blair Enns and David C. Baker (2Bobs, \"Different Pricing Models\") highlight that dividing project fees by 12 while secretly tracking hours destroys value-pricing leverage and creates misaligned incentives when builds finish early or run long."
+    src: https://2bobs.com/podcast/different-pricing-models
+  - id: SALES-544
+    subdomain: exit_readiness
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: overdone
+    geo: US
+    role: agency_owner
+    if: "An agency reaches $2M+ in revenue but still relies on the founder's personal network, founder-run sales calls, and founder escalations to win and retain accounts."
+    forbid: NEVER scale past $2M to $5M while keeping the founder as the sole closer, chief rainmaker, and key client relationship owner.
+    unless: You deliberately intend to run a high-margin solo/micro lifestyle firm (like Designjoy) with zero intention of ever selling enterprise equity.
+    instead: Document a repeatable outbound/inbound sales playbook, transition account management to empowered directors, and prove 12+ months of non-founder sales and client retention before seeking debt, expansion, or an M&A exit.
+    why: "An agency that only closes and retains clients through the founder's personal presence has zero transferable enterprise value and stalls completely the moment the founder burns out or steps away."
+    proof: "TobinLeff M&A underwriting data (average 6.50x TTM and 7.20x weighted 3-year EBITDA multiples) and 2Bobs ('Building a Scalable Sales Strategy') show that founder-dependent sales engines fail buyer Quality of Earnings underwriting—slashing upfront cash at closing and locking founders into multi-year earn-outs."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/increase-your-agencys-valuation-by-proving-revenue-durability
+  - id: SALES-550
+    subdomain: pentest_retest_scoping
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    geo: global
+    role: mssp_agency_owner
+    if: Closing fixed-fee web, API, or internal network penetration test SOWs where clients fix findings incrementally over several months
+    forbid: DO NOT leave penetration test retest windows, remediation verification counts, or exact asset counts unbounded in the Statement of Work.
+    unless: Continuous Penetration Testing as a Service (PTaaS) subscriptions explicitly priced on an annual recurring basis with built-in unlimited retesting tiers.
+    instead: Lock exact IP/URL/API endpoint counts in the SOW, include at most one scoped retest within a strict 30-to-60-day post-report window, and require a paid Change Order for late remediation checks or newly added subdomains.
+    why: Software teams rarely remediate all critical findings in one sprint; open-ended retest commitments turn a two-week fixed-fee engagement into a six-month intermittent support burden that blocks new billable bookings.
+    proof: "SecPortal penetration-testing scope research shows un-capped retest terms and mid-test \"just one more subdomain\" additions are primary drivers of agency margin erosion, trapping senior pentesters in unpaid validation loops months after project close."
+    src: https://secportal.io/research/pentest-scope-creep
+  - id: SALES-570
+    subdomain: fee_structure_and_leakage
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: wrong_regime
+    geo: UK
+    role: executive_search_partner
+    if: Facing fee pushback from a client comparing a 30%-33% retained fee against contingency recruiters pitching 20% success-only terms
+    forbid: DO NOT discount retained percentage fees just to win a mandate against contingent agencies instead of restructuring delivery stages or using a convertible retainer.
+    unless: Multi-role volume partnership (5+ senior hires in 12 months) where shared market mapping reduces per-seat research cost by >30%.
+    instead: "Defend full retained margins by offering structured milestone gates (e.g., an upfront calibration/mapping phase or Louise Archer's conditional refundable-retainer bridge for unproven buyers) rather than cutting your headline percentage."
+    why: Discounting a retained fee to 20% while still committing full research hours and partner time underwater-prices your delivery team, forcing corners to be cut on mapping and referencing.
+    proof: "On the Retrained Search podcast (\"Contingent vs Retained Debate\"), retained-search specialist Louise Archer and Chris Moylan warn that discounting retained fees to win business destroys delivery economics, recommending structured refundable-retainer bridges and exclusive process gates instead."
+    src: https://retrainedsearch.com/retrained-search-the-podcast/contingent-vs-retained-debate/

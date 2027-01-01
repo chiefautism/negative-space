@@ -3,16 +3,16 @@ title: Cybersecurity, AppSec, Auth, Infra & OpSec
 regime: Regime A — Exploit-Falsifiable (Attack PoC / Red-Team / Threat Model)
 backbone: Auth & Identity -> Input/Parser/Injection -> API/SSRF/Business Logic -> Secrets & Supply Chain -> Network/Cloud/IAM -> OpSec, Detection & Incident Response
 stats:
-  total: 403
-  diamond_s3: 94
+  total: 411
+  diamond_s3: 97
   code_provable: 241
-  informal_only: 162
-  stpa: {omitted: 166, wrong_regime: 172, bad_timing: 36, overdone: 29}
+  informal_only: 170
+  stpa: {omitted: 172, wrong_regime: 174, bad_timing: 36, overdone: 29}
 stages:
   - stage: 01_authn_authz_sessions
     title: 1. Authentication, Sessions, JWT/OAuth, MFA & IDOR
     criterion: Zero Account Takeover, Default-Deny AuthZ
-    count: 64
+    count: 66
     diamond_s3: 6
     walls:
       - id: SEC-062
@@ -596,6 +596,22 @@ stages:
         why: Spraying before badPwdCount resets across the lockoutObservationWindow—or overlooking stricter Fine-Grained Password Policies on executive/admin groups—accumulates failed logins across cycles and locks out thousands of employees simultaneously.
         proof: "ADSecurity's password-spraying auditing analysis details how AD badPwdCount only resets after lockoutObservationWindow (typically 30 minutes) and how 5-attempt thresholds (Event ID 4771 code 0x18 and Event ID 4740) trigger domain-wide account lockouts when miscalculated."
         src: https://adsecurity.org/2017/02/10/detecting-password-spraying-with-security-event-auditing/
+      - id: SEC-596
+        subdomain: client_onboarding_liability
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: mssp_agency_owner
+        if: Onboarding an SMB client onto managed security monitoring while executives push back on MFA friction, legacy service accounts, or admin tiering
+        forbid: DO NOT onboard a client onto 24/7 SOC/EDR monitoring without enforcing MFA across all admin/email/server surfaces or obtaining a signed executive Risk Acceptance Waiver for any refused control.
+        unless: Short-term emergency DFIR containment engagements where the agency is explicitly hired post-breach solely for triage and forensics under a standalone emergency SOW.
+        instead: Make universal MFA, privileged admin tiering, and immutable backups hard contractual prerequisites in the MSA; for any client-refused control, require an officer-signed Risk Acceptance Addendum shifting breach and denied-claim liability onto the client before go-live.
+        why: "Without a hard onboarding gate or signed risk waiver, clients and courts treat 24/7 SOC monitoring as an implicit guarantee against compromise; when an un-MFA'd legacy account triggers ransomware and voids insurance, the client blames the MSSP for failing to stop it."
+        proof: "In Travelers Property Casualty Co. v. International Control Services (C.D. Ill., 2022), ICS attested to MFA on its application when MFA existed only on the firewall; after ransomware hit <2 months later, a federal court voided the $1M policy ab initio. Brad Gross (\"The Channel's Lawyer\") mandates written risk-acceptance waivers to block client negligence lawsuits."
+        src: https://www.wilsonelser.com/publications/practical-implications-of-travelers-v-ics-for-cyber-insurance-brokers-carriers-and-policyholders-emerging-trends-predictions-takeaways-from-the-cyber-insurance-webinar
       - id: SEC-129
         subdomain: hardware_security
         tier: A
@@ -857,6 +873,22 @@ stages:
         why: "Attackers who have implanted a reader sniffer deliberately DoS the door for 15-20 minutes to frustrate guards, then walk up in a matching integrator shirt offering to \"fix\" the trouble while gaining escorted access."
         proof: "Deviant Ollam (SANS ICS Summit 2018, \"You’re Probably Not Red Teaming\") describes denying service to a sniffed door for 15-20 minutes until guards are frustrated, then arriving in an integrator-logo shirt as the pretext repairman."
         src: https://www.youtube.com/watch?v=S75Fti-7Y9Q
+      - id: SEC-600
+        subdomain: identity_offboarding
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: mssp_agency_owner
+        if: Operating ongoing identity administration for SMB clients or employing rotating SOC/MSP engineers with cross-tenant VPN, AD, or SaaS privileges
+        forbid: NEVER manage client identities or internal MSSP technician access without enforced, audited Joiner-Mover-Leaver (JML) offboarding SLAs and automated stale-account lockdowns.
+        unless: Ephemeral just-in-time (JIT) zero-standing-privilege sessions that automatically expire and delete tokens at the end of each approved ticket window.
+        instead: Mandate an automated offboarding workflow (HR-webhook or ticket-gated revocation within <1 hour of termination), auto-disable accounts inactive >30–90 days, and run monthly cross-tenant orphan-account audits across both client and internal MSSP directories.
+        why: Orphaned vendor and ex-employee logins bypass behavioral anomaly rules because they authenticate with legitimate tokens; one forgotten MSP technician account or un-revoked client VPN login gives attackers a quiet, persistent multi-tenant bridge.
+        proof: Penetration-test telemetry shows ~41% of successful network break-ins exploit valid existing/stale credentials, while SMB offboarding surveys find 79%–82% of former employees retain active work access; the 2019 Wipro phishing breach pivoted from compromised MSP accounts into a dozen enterprise clients.
+        src: https://krebsonsecurity.com/2019/04/experts-breach-at-it-outsourcing-giant-wipro/
   - stage: 02_injection_parsers_memory
     title: 2. Injection, Deserialization, Parser Differentials & Memory
     criterion: Strict Boundary Isolation, Zero RCE
@@ -3738,8 +3770,8 @@ stages:
   - stage: 05_cloud_iam_lateral_movement
     title: 5. Cloud IAM, Containers, K8s Escape & Network Segmentation
     criterion: Least Privilege Blast Radius
-    count: 38
-    diamond_s3: 11
+    count: 40
+    diamond_s3: 12
     walls:
       - id: SEC-018
         subdomain: bgp_routing_security
@@ -3885,6 +3917,22 @@ stages:
         why: "In PowerShell or shell-wrapped API calls, a single unescaped '$' variable or filter typo silently expands to empty/wildcard, causing a script intended to inspect or clean one test artifact to delete live production Service Principals or lock out tenant admins."
         proof: "SpecterOps' 'Epic Pentest Fail' postmortem documents how a single mis-escaped PowerShell character in a Microsoft Graph API call accidentally deleted a live production Entra ID object during an assessment."
         src: https://specterops.io/blog/epic-pentest-fail/
+      - id: SEC-595
+        subdomain: rmm_supply_chain
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: mssp_agency_owner
+        if: Operating a multi-tenant RMM platform (e.g., Kaseya VSA, ScreenConnect, ConnectWise) to manage dozens or hundreds of SMB client endpoints
+        forbid: NEVER share one global RMM administrator login, API key, or unsegmented tenant boundary across client environments.
+        unless: Single-tenant dedicated self-hosted RMM instances with zero cross-customer network, identity, or credential trust paths.
+        instead: Enforce per-technician RBAC with phishing-resistant MFA, isolate each client tenant with unique scoped API tokens, place RMM admin panels behind VPN/IP allowlists, and require two-person approval for bulk script pushes.
+        why: "Threat actors treat an MSP's RMM console as a force-multiplier shortcut: one compromised admin session or vulnerable extension pushes ransomware simultaneously as a trusted management binary to every downstream tenant, bypassing endpoint defenses and wiping out the agency overnight."
+        proof: July 2021 Kaseya VSA / REvil supply-chain attack compromised ~60 MSPs to encrypt 1,000-1,500+ downstream SMBs across 17 countries (> $70M direct losses per Marsh McLennan); IBM Cost of a Data Breach reports $4.82M avg cost when a third-party MSP is compromised.
+        src: https://www.cisa.gov/news-events/alerts/2021/07/04/cisa-fbi-guidance-msps-and-their-customers-affected-kaseya-vsa-supply-chain-ransomware-attack
       - id: SEC-589
         subdomain: internal_network_poisoning
         tier: A
@@ -4247,11 +4295,27 @@ stages:
         why: Default SharpHound collection sprays rapid LDAP queries, TCP/445 connection sweeps, and NetAPI calls to every Windows machine in the directory, firing mass-enumeration alerts in EDR/MDI and burning your foothold within seconds.
         proof: "SpecterOps' 'SharpHound: Target Selection and API Usage' documents how default collection hits every domain computer over SMB/NetLocalGroupGetMembers RPC, whereas --Stealth shifts local-admin discovery to DC SYSVOL GPO parsing to cut network noise."
         src: https://specterops.io/blog/2018/03/05/sharphound-target-selection-and-api-usage/
+      - id: SEC-602
+        subdomain: rmm_hardening
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: mssp_agency_owner
+        if: Operating self-hosted or cloud-hosted RMM infrastructure to administer distributed client fleets
+        forbid: NEVER expose RMM servers, ScreenConnect consoles, or remote management APIs directly to the public internet without MFA, IP allowlisting, and extension-level integrity monitoring.
+        unless: Air-gapped OT/ICS environments where remote management agents are completely prohibited and administration occurs strictly via physical local consoles.
+        instead: Enforce phishing-resistant MFA on all admin and API endpoints, restrict management UI access via zero-trust/VPN IP allowlisting, patch RMM zero-days under emergency <24-hour SLAs, and monitor third-party RMM extensions for unauthorized client pushes.
+        why: "Internet-exposed RMM portals are the highest-ROI target for ransomware affiliates: a single authentication bypass or compromised third-party extension immediately grants SYSTEM-level remote execution across every client endpoint simultaneously."
+        proof: Huntress and CrowdStrike telemetry tracked a 270%–312% surge in RMM tool weaponization, appearing in 14%–24% of security incidents; Huntress documented worm-like ScreenConnect RMM+ extension exploits pushing rogue SCKit clients and session cookie relays across hundreds of endpoints.
+        src: https://www.huntress.com/blog/rogue-screenconnect-installations
   - stage: 06_opsec_metadata_ir
     title: 6. OpSec, Metadata Leaks, Logging & Incident Response
     criterion: Zero Forensics Blindness, Clean Containment
-    count: 84
-    diamond_s3: 12
+    count: 88
+    diamond_s3: 14
     walls:
       - id: SEC-423
         subdomain: credential_vault_breach_liability
@@ -4363,6 +4427,22 @@ stages:
         why: "Counter-intuitively, $STANDARD_INFORMATION timestamps are trivially backdated from user-land via Win32 SetFileTime APIs ('timestomping') to blend in with old OS binaries, whereas $FILE_NAME is kernel-protected and preserves the true NTFS creation or move timestamp."
         proof: "SANS whitepaper 'Digital Forensics: Detecting time stamp manipulation' details the asymmetry between user-land-modifiable NTFS attribute 0x10 ($STANDARD_INFORMATION) and kernel-maintained attribute 0x30 ($FILE_NAME)."
         src: https://www.sans.org/reading-room/whitepapers/forensics/digital-forensics-detecting-time-stamp-manipulation-33458
+      - id: SEC-597
+        subdomain: cyber_insurance_subrogation
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: mssp_agency_owner
+        if: An SMB client forwards a complex cyber insurance renewal questionnaire asking the MSSP or vCISO to verify and sign off on MFA, EDR, and backup controls
+        forbid: "NEVER fill out, sign, or rubber-stamp a client's cyber insurance application or minimum-controls warranty attestation on the client's behalf."
+        unless: Where the agency operates strictly as a licensed insurance broker/producer with dedicated Errors & Omissions underwriting coverage for application advisory.
+        instead: "Provide only factual configuration exports and technical evidence directly to the client, require the client's own corporate officer to sign the insurance attestation, and include explicit MSA disclaimers barring reliance on informal compliance summaries."
+        why: "Insurance policies treat control checklists as legal warranties; if a single unmanaged endpoint lacks EDR or MFA at breach time, the carrier either rescinds coverage or pays the claim and subrogates against the MSP in the client's name for negligent misrepresentation."
+        proof: "Wes Spencer (FifthWall Solutions) and attorney Brad Gross warn that insurers routinely sideline the MSP (\"get out of the way, our forensics team is taking over\") post-breach and file subrogation lawsuits against MSPs to claw back payouts whenever attested controls were incomplete or misconfigured."
+        src: https://www.msspalert.com/news/fixing-the-msp-mssp-cyber-insurance-problem
       - id: SEC-416
         subdomain: vuln_exploit_timeline_sla
         tier: A
@@ -4417,6 +4497,22 @@ stages:
         why: "Counter-intuitively, a clean KAPE triage bundle creates a false sense of completeness: because standard targets skip unallocated space and slack space, deleted staging archives, wiped scripts, and anti-forensic remnants remain completely invisible until a bit-level image is carved."
         proof: SANS FOR508/FOR498 DFIR curriculum and KAPE target documentation emphasize that default triage packages collect active OS artifacts ($MFT, registry hives, prefetch) while omitting unallocated space, file slack, and raw disk sectors.
         src: https://www.sans.org/posters/dfir-memory-forensics/
+      - id: SEC-601
+        subdomain: pentest_roe_legal
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: mssp_agency_owner
+        if: Scoping a physical security assessment or red-team engagement involving facilities owned, leased, or policed by entities separate from the hiring client sponsor
+        forbid: DO NOT execute physical or multi-tenant penetration tests on leased or shared buildings without countersigned Rules of Engagement from every property and legal jurisdiction owner.
+        unless: Purely remote/virtual engagements confined strictly to single-tenant assets wholly owned and operated by the signing legal entity with zero physical entry or shared infrastructure.
+        instead: Map every physical landlord, county/municipal facility manager, and upstream cloud/ISP owner before kickoff, obtain layered written authorization plus local law-enforcement notification protocols, and equip testers with 24/7 verified executive escalation contacts.
+        why: "A contract signed by one government agency or tenant grants zero legal authority over a separate landlord or county sheriff's jurisdiction; armed responders treat physical bypass tools as active felony burglary regardless of an executive letter."
+        proof: In September 2019, Coalfire pentesters Gary DeMercurio and Justin Wynn were jailed on felony burglary charges at the Dallas County Courthouse (Adel, Iowa) despite written State Court authorization, because local county building owners and sheriff deputies were never notified (charges dropped Jan 2020).
+        src: https://krebsonsecurity.com/2020/01/iowa-prosecutors-drop-charges-against-men-hired-to-test-their-security/
       - id: SEC-365
         subdomain: covert_entry_attack_prioritization
         tier: A
@@ -4880,6 +4976,22 @@ stages:
         why: Public VirusTotal submissions are automatically shared with antivirus vendors and paying threat-intelligence subscribers worldwide, irreversibly leaking proprietary source code, internal hostnames, API secrets, or confidential client records.
         proof: "VirusTotal's July 2023 official incident apology and FAQ documentation detail accidental exposure of confidential customer data via public sample sharing, forcing emergency deletion requests and immediate rotation of leaked credentials."
         src: https://blog.virustotal.com/2023/07/apology-and-update-on-recent-accidental.html
+      - id: SEC-598
+        subdomain: soc_alert_triage
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: mssp_agency_owner
+        if: Scaling a small internal MSSP SOC by ingesting raw firewall, Windows Event, and EDR alerts from multiple SMB tenants into one shared SIEM queue
+        forbid: DO NOT onboard new client telemetry into a 24/7 SOC queue without pre-tuning noisy rules and enforcing strict false-positive suppression SLAs.
+        unless: Dedicated automated-containment canary rules specifically scoped to high-confidence ransomware encryption indicators with zero manual triage queue delay.
+        instead: Gate production SOC onboarding behind a 14-to-30-day silent tuning baseline, measure benign-close rates per detection rule weekly, and retire or refactor any rule exceeding a 10%–15% false-positive ceiling before routing it to Tier-1 analysts.
+        why: "Un-tuned multi-tenant SIEM queues induce rapid \"cry-wolf\" desensitization and bulk auto-closing by overloaded analysts (10–15 min per manual triage), guaranteeing that real attacker lateral-movement alerts sit uninvestigated until encryption detonates."
+        proof: Expel threat telemetry shows typical SOCs tolerate >=90% false positives (<10% true positive rate); Vectra AI reports orgs average ~3,000 alerts/day with 63%–67% ignored, and Microsoft/Omdia State of the SOC found 46% false positives and 42% of alerts never investigated.
+        src: https://expel.com/cyberspeak/reduce-false-positives-in-soc-operations/
       - id: SEC-326
         subdomain: soc2_compliance_security_theatre
         tier: A
@@ -5207,6 +5319,22 @@ stages:
         why: Windows Event Logs record natively in UTC while third-party appliances, syslog daemons, and CSV exports frequently emit local timestamps without offset tags—shifting attacker actions by hours and causing analysts to blame innocent user sessions or miss lateral movement.
         proof: "SANS's 'When Time Lies: The Hidden Risk of Time Zones, DST, and Log Analysis' documents timeline corruption from mixed UTC/local log exports and daylight-saving transitions, recommending RFC 5424 offsets and strict UTC normalization."
         src: https://www.sans.org/blog/when-time-lies-the-hidden-risk-of-time-zones-dst-and-log-analysis/
+      - id: SEC-599
+        subdomain: mdr_escalation_boundary
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: mssp_agency_owner
+        if: Delivering MDR/SOC monitoring services to SMBs that assume detection equals full forensic investigation, legal privilege, and regulatory breach notification
+        forbid: DO NOT position managed EDR/MDR endpoint monitoring as a substitute for third-party Digital Forensics and Incident Response (DFIR) in client contracts.
+        unless: Dedicated DFIR practices staffed with certified forensic examiners operating under external breach counsel engagement letters (attorney-client privilege).
+        instead: Explicitly limit MDR/SOC scope to detection, alert triage, and initial host isolation in the MSA, and maintain pre-vetted Third-Party IR (TPIR) escalation triggers under client-retained legal counsel for deep forensics and exfiltration analysis.
+        why: When an MSP attempts deep forensic root-cause analysis without attorney-client privilege or DFIR tooling, it burns unbilled engineering hours, risks spoliating forensic evidence, and exposes internal MSP tickets to legal discovery if the client is sued.
+        proof: "Huntress explicitly warns partners (\"Why Huntress recommends Incident Response firms\") that endpoint MDR platforms stop at early triage and isolation—leaving deep disk/memory DFIR, data-exfiltration scoping, and regulatory counsel outside MSP boundaries."
+        src: https://support.huntress.io/hc/en-us/articles/36089761749651-Why-Huntress-recommends-Incident-Response-firms
       - id: SEC-352
         subdomain: physical_pentest_elevator_pretext
         tier: B

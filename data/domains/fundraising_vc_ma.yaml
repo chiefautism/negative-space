@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Venture Capital, Boards & M&A
 focus: SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks
 stats:
-  total: 490
+  total: 501
   code_provable: 93
-  informal_only: 397
-  diamond_s3: 163
+  informal_only: 408
+  diamond_s3: 166
 walls:
   - id: VC-237
     subdomain: post_money_safe_stacking
@@ -1934,6 +1934,57 @@ walls:
     why: "Even well-intentioned VC partners share deal memos, KPI benchmarks, and strategy decks across weekly partnership meetings; giving a competitor's backer board access leaks your unit economics and GTM roadmap or triggers a mid-round governance rupture."
     proof: "In March 2020, Sequoia Capital led Finix's $35M Series B before realizing Finix directly competed with portfolio company Stripe, forcing Sequoia to sever ties and walk away forfeiting its board seat, information rights, and $21M stake."
     src: https://techcrunch.com/2020/03/09/sequoia-is-giving-away-21-million-to-a-payments-startup-it-funded-as-it-walks-away-from-deal/
+  - id: VC-617
+    subdomain: earnout_structuring
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    geo: global
+    role: agency_ma_advisor
+    if: "Negotiating a multi-year earnout for an agency that will be integrated into a buyer's platform, holding company, or shared-services structure."
+    forbid: NEVER accept an earnout tied to post-close Net EBITDA or Net Income if the buyer controls corporate overhead, staffing, or investment spend.
+    unless: Seller retains contractual, veto-backed operating control over headcount, overhead allocations, and budgets as a standalone profit center.
+    instead: Tie earnout formulas to Adjusted Gross Income (AGI / net fee revenue) when integrated, or lock in standalone P&L autonomy with written EBITDA add-backs for any buyer-imposed overhead or growth investments.
+    why: A buyer can charge centralized HR, IT, executive management fees, or unapproved growth hires to your P&L, driving Net EBITDA to zero and wiping out the earnout even while client revenue grows.
+    proof: David Tobin (TobinLeff, advising on 250+ agency M&A engagements) documents that sellers integrated into buyer platforms must negotiate AGI-based earnout formulas, while standalone EBITDA earnouts require explicit purchase-agreement add-backs for buyer-mandated investments and expenses.
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/articles/12-elements-of-earn-outs-to-get-ma-deals-done-on-your-terms
+  - id: VC-618
+    subdomain: earnout_change_of_control
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: global
+    role: agency_ma_advisor
+    if: Accepting a multi-year earnout or contingent payout from a strategic acquirer or private-equity-backed roll-up platform.
+    forbid: NEVER sign a deferred-consideration or earnout agreement without a Change-of-Control acceleration clause protecting against upstream resale.
+    unless: 100% of the purchase price is paid in cash at closing or backed by an unconditional third-party escrow/promissory note with senior security.
+    instead: Insert a Change-of-Control clause in the Purchase Agreement so all remaining earnout payments immediately vest and become payable if the buyer is sold, and value unprotected earnouts at zero when evaluating cash-at-close offers.
+    why: If your buyer is acquired mid-earnout, the new parent has no obligation to preserve your operating unit or timelines and can restructure the business so your contingent payout legally collapses to zero.
+    proof: In 2012 Jason Swenk sold Solar Velocity ($10M revenue) for 50% upfront cash and 50% in a 2-year earnout; 9 months post-close, acquirer Northridge was acquired by Perficient, which construed the earnout over the 9-month stub and paid $0 of the remaining 50% earnout—leading Swenk to advise founders to value earnouts at zero.
+    src: https://www.kcapex.com/case-study-2-what-to-be-aware-of-in-an-earnout/
+  - id: VC-622
+    subdomain: rollover_equity_cash_at_close
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    geo: global
+    role: agency_ma_advisor
+    if: Comparing competing agency acquisition offers that mix upfront cash, 3-year earnouts, and minority rollover equity in a PE or holding-company parent.
+    forbid: NEVER chase a higher headline valuation multiple by sacrificing guaranteed cash at close for heavy earnouts and unvetted illiquid rollover equity.
+    unless: "Rollover equity is in a liquid, publicly traded acquirer with short lockup periods and the seller intentionally seeks a high-risk \"second bite\" equity bet."
+    instead: Rank offers by guaranteed after-tax cash at closing first, rigorously discounting rollover equity and contingent earnouts for buyer leverage, integration risk, and lack of liquidity.
+    why: "Headline multiples mask extreme downside risk: a 7x deal paying 40% cash, 30% earnout, and 30% illiquid minority stock often nets far less cash than a 5x deal paying 80% upfront."
+    proof: "David C. Baker (2Bobs, 170+ agency deals) stresses \"terms are more important than price\"; TobinLeff's 21-deal study shows 15/21 deals included earnouts (averaging 28% of price) and 12/21 included rollover equity (averaging 21% of price); Corey Quinn shows a lower multiple at 80% cash at close regularly beats a higher multiple at 40% cash."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/what-buyers-actually-underwrite-when-buying-an-agency
   - id: VC-097
     subdomain: capital_budgeting_real_options
     tier: A
@@ -6261,6 +6312,40 @@ walls:
     why: Reallocating M&A price into employment retention bonuses strips founders of 20%+ capital gains or 0% QSBS tax treatment while exposing directors to entire-fairness claims from subordinated investors or creditors.
     proof: "Fenwick's publication 'Carving Up the Pie: Using Change-in-Control Carve-Out Plans to Incentivize Startup Employees' explains that cash/retention carve-out payouts are taxed at ordinary W-2 income and payroll tax rates rather than capital gains (or QSBS), trigger Section 280G limits, and invite fiduciary lawsuits if preferred stockholders are bypassed."
     src: https://www.fenwick.com/insights/publications/carving-up-the-pie-using-change-in-control-carve-out-plans-to-incentivize-startup-employees
+  - id: VC-621
+    subdomain: earnout_cliffs
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    geo: global
+    role: agency_ma_advisor
+    if: Structuring annual or multi-year earnout payout formulas in an agency Letter of Intent or Purchase Agreement.
+    forbid: NEVER accept an all-or-nothing binary earnout cliff where missing a target by a slim margin forfeits the entire contingent payment.
+    unless: "The cliff applies solely to a tiny, discrete administrative milestone (such as filing a specific IP/trademark registration) entirely within the seller's unilateral control."
+    instead: Negotiate linear or scaled pro-rata payout bands with an explicit guaranteed floor, an equitable upside ceiling, and quarterly or annual interim payments with a final true-up.
+    why: A single client invoice delay or mild macro dip near year-end turns a 98% performance year into a 0% payout under binary hurdles, whereas scaled formulas protect earned upside proportionally.
+    proof: "David Tobin (TobinLeff, 250+ agency M&A deals) warns against all-or-nothing earnout thresholds in \"12 Elements of Earn-Outs,\" showing balanced structures with a guaranteed floor (e.g., 3.5x EBITDA) and upside ceiling (6.5x EBITDA) around a 5.0x target paid via interim installments."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/articles/12-elements-of-earn-outs-to-get-ma-deals-done-on-your-terms
+  - id: VC-624
+    subdomain: talent_retention
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: global
+    role: agency_ma_advisor
+    if: Structuring a 1-to-3-year earnout transition where client retention and delivery continuity depend on senior employees who hold no equity.
+    forbid: DO NOT leave key account and delivery leaders with zero retention upside while you carry 100% of a multi-year post-close earnout risk.
+    unless: Key leadership already holds direct equity with matching rollover/earnout lockups aligned with the seller.
+    instead: Establish a Phantom Stock Plan (paying a slice of seller earnout proceeds as collected) or a Stay Bonus Plan conditioned on key leaders remaining through the transition period.
+    why: "Uncertain employees often quit within months of an acquisition announcement, triggering rapid client churn that wipes out the seller's earnout while departing staff face zero financial penalty."
+    proof: "TobinLeff (\"12 Elements of Earn-Outs\") emphasizes Phantom Stock and Stay Bonus plans as vital seller protections that buyers welcome to prevent post-close staff defections; Karl Sakas warns that post-sale morale drops and employee turnover directly jeopardize earnout payouts."
+    src: https://sakasandcompany.com/exit-your-agency-faster/
   - id: VC-329
     subdomain: bridge_warrants_and_notes
     tier: B
@@ -6453,6 +6538,40 @@ walls:
     why: Once you sell primary preferred C-Corp shares to growth VCs, investor returns depend exclusively on capital-gains exits, locking you out of choosing to remain a profitable $20M/yr business; secondary sales of LLC minority stakes align investor payback with annual profit distributions.
     proof: "DHH and Jason Fried sold a non-controlling minority stake in Basecamp (kept as an LLC, no board seat, $0 primary cash into operations) to Jeff Bezos in 2006; DHH noted profit distributions paid back Bezos's initial investment multiple times over while keeping Basecamp independent."
     src: https://dhh.dk/2019/we-need-counter-capital.html
+  - id: VC-623
+    subdomain: cross_selling_transfer_pricing
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: global
+    role: agency_ma_advisor
+    if: Selling an agency to a larger agency or holding company on a cross-selling synergy thesis while part of your price rides on a post-close earnout.
+    forbid: DO NOT close a strategic acquisition with an earnout without written internal transfer-pricing rates for cross-sold work and shared delivery staff.
+    unless: The transaction is a 100% cash-at-close exit with zero post-close earnout or contingent profitability targets.
+    instead: Define inter-company transfer rates (typically 10%-20% below standard client billing rates) in the Purchase Agreement and stipulate that redirecting your staff to buyer accounts cannot penalize your earnout metrics.
+    why: "Without written transfer pricing, the buyer can pull your top delivery talent onto parent-company accounts at internal cost, destroying your agency's capacity and depressing your earnout P&L."
+    proof: David Tobin (TobinLeff) identifies undefined cross-selling terms as a frequent post-close earnout dispute trigger, recommending written internal transfer rates 10%-20% below standard external client rates so sellers receive fair margin credit when resources are shifted to buyer clients.
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/articles/12-elements-of-earn-outs-to-get-ma-deals-done-on-your-terms
+  - id: VC-625
+    subdomain: unsolicited_buyer_trap
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: bad_timing
+    geo: global
+    role: agency_ma_advisor
+    if: Receiving an inbound acquisition inquiry out of the blue when you have not run a formal valuation or built a list of alternative buyers.
+    forbid: NEVER grant exclusivity or share sensitive client data with an unsolicited single buyer without vetting their capital stack, culture, and competitive market value.
+    unless: You have an independent valuation from the past 12-18 months, verified buyer proof-of-funds, and specialized agency M&A counsel benchmarking the offer.
+    instead: "Verify how the buyer will fund the deal (cash, PE equity, or SBA loan requiring 10%+ cash down), audit cultural fit via Glassdoor/client reviews, and run a competitive process or cultivate a \"Dream 100\" buyer bench."
+    why: Single-buyer negotiations give the acquirer total pricing leverage, expose proprietary financials to a competitor, and frequently collapse late in diligence when undisclosed lenders or investors pull out.
+    proof: Karl Sakas warns that rushing into unsolicited acquisition offers costs founders six to seven figures, citing a client who declined an initial inquiry and later drew a two-way bidding war, while urging checks on SBA 10%-down financing and Glassdoor CEO approval ratings before an LOI.
+    src: https://sakasandcompany.com/unsolicited-acquisition-offers/
   - id: VC-287
     subdomain: cofounder_vesting_and_dead_equity
     tier: S
@@ -6758,6 +6877,40 @@ walls:
     why: Investors pattern-match silence to distress or evasion; reappearing only at 2 months of cash forces investors to rebuild context from zero under crisis pressure and signals poor management discipline, destroying trust right when insider bridge checks are needed.
     proof: Visible.vc platform data shows startups sending consistent investor updates are 3x more likely to raise follow-on funding; going silent forces investors to assume impending failure and kills bridge-round appetite.
     src: https://visible.vc/investor-updates/
+  - id: VC-616
+    subdomain: founder_dependency
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: bad_timing
+    geo: global
+    role: agency_ma_advisor
+    if: Trying to sell an agency when the founder holds top client relationships, closes new business, and approves daily delivery.
+    forbid: DO NOT take an agency to market while you remain the primary rainmaker, top account lead, or daily operational bottleneck.
+    unless: Selling purely as a sub-$1M acqui-hire where the buyer explicitly intends to hire the founder as an executive operator.
+    instead: Promote or hire a GM and account directors 18-24 months pre-exit, transfer top client relationships, and pass a 6-week zero-Slack absence test before going to market.
+    why: Acquirers underwrite transferable future cash flow, not a founder-dependent job; if clients and sales leave when you do, buyers slash multiples or lock 70%+ of price into 3-year earnouts.
+    proof: Karl Sakas (Sakas & Co.) requires a 6-week founder-absence test; FE International 2026 benchmarks cited by Corey Quinn show a real leadership bench adds 0.5x-1.5x EBITDA while founder-dependent shops compress to 2.5x-4x; Drew McLellan (AMI) & John Warrillow (Built to Sell) note 90% of agencies simply close their doors rather than achieving a sellable exit.
+    src: https://sakasandcompany.com/exit-your-agency-faster/
+  - id: VC-619
+    subdomain: client_concentration
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: bad_timing
+    geo: global
+    role: agency_ma_advisor
+    if: Preparing an agency for sale when one anchor client exceeds 20%-30% of revenue or the top three clients exceed 40%.
+    forbid: DO NOT go to market for an exit with more than 25%-30% of agency revenue concentrated in a single client account.
+    unless: You are executing a strategic sale directly to that anchor client to exit as their captive team, where concentration is the acquisition thesis.
+    instead: Spend 18-24 months diversifying new business so no single client exceeds 10%-15% of AGI (top three under 25%), or secure multi-year MSAs multi-threaded across separate client business units.
+    why: "If the single anchor client leaves post-close, the buyer's acquisition cash flow vanishes; buyers price that tail risk by slashing multiples or trapping consideration in 3-year retention earnouts."
+    proof: "TobinLeff's 2026 Agency M&A Buyer Report (54 active acquirers) found 70% cite high client concentration as their #1 deal red flag—far ahead of low margins (44%); FE International benchmarks show 30%-40% single-client concentration triggers 1.5x-2.0x multiple discounts, and Parakeeto's valuation model drops a $400K-EBITDA agency from 4x-8x down to 1.75x-3.5x."
+    src: https://blog.tobinleff.com/mergers-acquisitions-articles/2026-agency-ma-buyer-report
   - id: VC-467
     subdomain: debt_sizing
     tier: A
@@ -7057,6 +7210,23 @@ walls:
     why: Sequential slide-reading burns the first 90 minutes when attention is highest on rearview-mirror reporting, leaving zero time for tough trade-offs and training directors to disengage or micromanage operational trivia.
     proof: "Peter Levine (a16z, 'What Now: Board Meeting or Bullsh*t?') and Mark Suster warn that sequential status monologues turn board meetings into 'bored meetings,' forcing CEOs into separate post-meeting 1:1 calls to tell the real story while isolating executives."
     src: https://a16z.com/what-now-board-meeting-or-bullsht/
+  - id: VC-620
+    subdomain: revenue_quality
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    geo: global
+    role: agency_ma_advisor
+    if: Attempting to sell a project-driven creative, dev, or campaign agency whose revenue resets near zero every quarter.
+    forbid: DO NOT go to market expecting top-quartile multiples when less than 50%-60% of agency revenue is recurring or contracted retainer work.
+    unless: The agency is a small tactical acqui-hire (<$1M) sold solely for specialist talent rather than recurring cash flow durability.
+    instead: Productize core services into ongoing retainers, optimization agreements, or multi-month contracts (>60%-70% of AGI) and track 2-3 years of logo and revenue retention cohorts before launching a sale.
+    why: Project revenue forces the buyer to re-win the business immediately after close, causing buyers to discount multiples by 1-2 turns and push consideration into contingent earnouts.
+    proof: "FE International 2026 data cited by The Agency Business shows agencies with >70% retainer revenue earn 1.0x-2.0x higher EBITDA multiples than identical project shops; TobinLeff's 2026 buyer survey (54 acquirers) found 54% prioritize low churn and 52% prioritize recurring revenue, auditing contract renewal terms past the label."
+    src: https://www.theagency.business/blog/agency-valuation-multiples
   - id: VC-333
     subdomain: convertible_note_interest
     tier: B
@@ -7269,3 +7439,20 @@ walls:
     why: Vague prose hides burn trajectory and forces busy investors to guess how to help, guaranteeing zero warm intros or proactive bridge commitments when the startup hits an inflection or cash crunch.
     proof: "Y Combinator partners (Aaron Harris, Michael Seibel, Dalton Caldwell) recommend short in-body email updates with exact revenue, burn, cash, and runway metrics plus hyper-specific Asks rather than vague 'let us know if you know anyone' fluff."
     src: https://www.warp.co/blog/how-to-write-investor-updates
+  - id: VC-626
+    subdomain: contract_assignability_ip
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: bad_timing
+    geo: global
+    role: agency_ma_advisor
+    if: "Preparing an agency's legal and commercial data room ahead of a planned sale within 12-24 months."
+    forbid: DO NOT wait until confirmatory due diligence to fix missing contract assignability clauses, employee/contractor IP assignments, and non-solicitation agreements.
+    unless: Every client operates solely on month-to-month click-through terms in a pure stock sale where the corporate entity never changes and contracts lack change-of-control triggers.
+    instead: Standardize client MSAs with automatic assignability upon sale and secure signed work-made-for-hire IP assignments plus non-solicitation clauses from every employee and freelancer 18-24 months pre-market.
+    why: Anti-assignment clauses force you to ask anchor clients for written consent mid-sale—giving them veto leverage or trigger-happy churn—while missing contractor IP chains block buyers from underwriting asset ownership.
+    proof: "Karl Sakas (#17 of \"Exit Your Agency Faster\") flags vague IP rights, missing NDAs, non-solicitation gaps, and absent \"assignability\" clauses in client contracts as immediate deal-derailers in diligence; The Agency Business pre-valuation checklist requires signed IP-assigned contracts for every client and contractor."
+    src: https://sakasandcompany.com/exit-your-agency-faster/

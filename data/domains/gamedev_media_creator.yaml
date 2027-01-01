@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Game Dev, Film & Virtual Economies
 focus: Netcode cheats, virtual hyperinflation, development hell & box-office flops
 stats:
-  total: 153
+  total: 164
   code_provable: 31
-  informal_only: 122
-  diamond_s3: 34
+  informal_only: 133
+  diamond_s3: 37
 walls:
   - id: MEDIA-002
     subdomain: deterministic_lockstep
@@ -242,6 +242,21 @@ walls:
     why: Over-stuffing ad inventory destroys sponsor CPA/ROAS first—causing renewal rates to evaporate—and conditions loyal listeners (34% of whom rarely/never skip ads) to start fast-forwarding every break.
     proof: National Public Media, Oxford Road, and Sounds Profitable ad-load research shows exceeding a 10% ad-time share triggers a sharp 25%-40% collapse in listener conversion rates, even when baseline episode completion stays around 70%.
     src: https://www.nationalpublicmedia.com/insights/articles/podcastings-advertising-threshold-ad-load-and-listener-retention/
+  - id: MEDIA-206
+    subdomain: bench_liquidity_management
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: gamedev_agency_owner
+    if: Scaling studio headcount to 100% peak billable capacity off active milestone receipts while holding zero unencumbered liquid cash buffer for 60-to-90-day publisher greenlight gaps.
+    forbid: NEVER run payroll-heavy co-development teams off milestone-to-milestone cash flow without a ring-fenced non-recoupable bench reserve.
+    unless: Micro-collectives operating strictly on pass-through independent contractors with zero fixed salaried payroll.
+    instead: Maintain a dedicated multi-month cash war chest separate from project accounts, blend core full-time leads with an elastic contractor pool, and charge idle-capacity holding fees if a client pauses production past 14 days.
+    why: Co-development studios act as elastic shock absorbers for AAA publishers; a single 90-day publisher greenlight delay or milestone freeze leaves 100% of salaried staff sitting on the bench, vaporizing months of retained profit.
+    proof: Keywords Studios H1 2024 interim results reported Create (co-dev/art) organic growth slowing from 22% to 1.1% and adjusted EBITDA margin compressing from 26.0% to 22.7% as client project delays and cancellations forced unbilled bench absorption.
+    src: https://www.londonstockexchange.com/en/news/article/interim-results/16665999
   - id: MEDIA-166
     subdomain: virtual_ecology_faucet_drain
     tier: A
@@ -403,6 +418,36 @@ walls:
     why: Publishing faster than your core audience can consume triggers internal feed competition, dragging down early click velocity on each upload and diluting both algorithmic reach and advertiser-bid RPM.
     proof: "AIR Media-Tech's multi-niche dataset (\"Does Posting More on YouTube Hurt Your RPM\") documents sharp drops in per-video views and blended RPM when upload volume pushes past audience absorption, forcing a channel's own uploads to cannibalize each other."
     src: https://air.io/en/air-data-findings/does-posting-more-on-youtube-hurt-your-rpm
+  - id: MEDIA-209
+    subdomain: art_bible_onboarding
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: gamedev_agency_owner
+    if: "Starting a 30-to-100-asset production batch with an external art team using only the client's internal concept deck without explicit texel density, shader packing, and engine naming specs."
+    forbid: DO NOT launch mass asset production on an external team using informal internal mood boards instead of an external-grade Art Bible and signed benchmark pilot.
+    unless: Repeat follow-on batches for the exact same client engine pipeline where the team already shipped approved assets in the current milestone.
+    instead: "Require 40% higher specification density in the external Art Bible (Do's/Don'ts, texel density, PBR channel maps, Unreal .uasset/Unity .prefab rules) and deliver one paid hero benchmark pilot asset for Art Director sign-off before scaling seats."
+    why: "External teams lack the internal studio's tribal knowledge; skipping the single-asset benchmark pilot causes entire multi-week asset batches to fail engine integration and triggers 100% non-billable rework."
+    proof: RetroStyle Games production benchmarks note external Art Bibles require ~40% more specificity than internal guides, and XDS Insights reports show onboarding/format misalignments waste substantial sprint capacity on unbilled rework.
+    src: https://retrostyle-games1.artstation.com/blog/V9Vve/art-bibles-in-game-production-what-actually-goes-in-one
+  - id: MEDIA-210
+    subdomain: ip_tool_contamination
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: gamedev_agency_owner
+    if: "Allowing technical artists or engineers to copy intermediate source files, procedural Houdini tools, or base rigs created on Client A's WFH project into Client B's repository to speed up delivery."
+    forbid: NEVER reuse custom shaders, rigs, kitbash meshes, or pipeline scripts built under a Work-for-Hire contract across subsequent client builds without written Background IP carve-outs.
+    unless: Explicitly open-sourced utilities or clean-room rewrites verified to share zero code or intermediate geometry with prior WFH deliverables.
+    instead: List all pre-existing studio tools, base rigs, and shader libraries in a Background IP exhibit before signing any MSA, store them in a segregated internal repo, and grant clients a non-exclusive license rather than full assignment.
+    why: "Standard WFH agreements sweep all intermediate source files and workflows into client-owned IP upon payment; silent reuse exposes the agency to breach-of-contract damages and injunctive takedowns against Client B's ship build."
+    proof: Game-art outsourcing contract guides (RetroStyle Games) highlight that strict Work-for-Hire clauses assign 100% of source files, uncompiled rigs, and intermediate assets to the client unless explicitly carved out as studio Background IP.
+    src: https://retrostyle-games1.artstation.com/blog/837Z7/game-art-outsourcing-contract-template-guide
   - id: MEDIA-053
     subdomain: narrative_quest_design
     tier: B
@@ -871,6 +916,36 @@ walls:
     why: Viewers cannot watch a video they never click, and trying to invent a clickable angle in the edit bay forces awkward clickbait mismatches that cause immediate early drop-off.
     proof: "Paddy Galloway and MrBeast's production system mandate packaging-first ideation: if an idea cannot generate an immediate curiosity gap in a high-contrast thumbnail and crisp title before production starts, the shoot is scrapped regardless of filming excitement."
     src: https://outlierkit.com/resources/mrbeast-growth-strategy/
+  - id: MEDIA-204
+    subdomain: milestone_contracts
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: gamedev_agency_owner
+    if: "Signing a publisher or client co-development milestone schedule gated by subjective \"satisfactory quality\" or \"sole commercial discretion\" without an automatic review deadline."
+    forbid: NEVER accept milestone acceptance clauses that omit an objective checklist and a binding deemed-acceptance timer.
+    unless: Contracts structured as pure Time & Materials weekly/monthly billing with zero deliverable-gated holdbacks.
+    instead: Attach an objective Art Bible or GDD acceptance annex and enforce a 10-to-14-business-day review window where silence or non-actionable rejection triggers automatic deemed acceptance and invoicing.
+    why: Publishers facing internal restructurings, creative pivots, or cash conservation routinely stall milestone sign-offs indefinitely, freezing studio cash inflows while fixed artist payroll runs every two weeks.
+    proof: "Game-law practitioners (Ryan Morrison, Richard Hoeg, Odin Law, NewTech Law) document publishers stalling advances for months under \"sole commercial discretion\" clauses unless 10–14 day deemed-acceptance timers bind funding release."
+    src: https://newtech.law/en/articles/fundamental-issues-a-game-developer-should-pay-attention-to-when-negotiating-a-contract-for-publication-of-a-video-game
+  - id: MEDIA-205
+    subdomain: vfx_fixed_bid_scoping
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: gamedev_agency_owner
+    if: Bidding feature, episodic, or game-cinematic VFX shots on a flat fixed fee without separating exploratory look-development from capped shot-version rounds in the SOW.
+    forbid: DO NOT quote fixed-bid VFX or hero-asset packages with unlimited director look-dev notes and uncapped shot version rounds.
+    unless: Pure T&M episodic retainers where every extra artist-day of look-dev is automatically billed at agreed day rates.
+    instead: Isolate look-dev into a billed Time & Materials R&D phase, cap production shots at 2–5 version passes (blockout, lighting/shader, final), and require a signed Change Order before executing any post-cap director note.
+    why: When VFX operating margins sit at 0%–5%, absorbing 15 artist-days of unbilled lighting, simulation, and compositing iterations on a shot bid for 5 artist-days flips the entire project into a net cash loss.
+    proof: Rhythm & Hues filed Chapter 11 in Feb 2013 days before winning the Life of Pi Oscar after fixed-bid overages and unbilled creative revisions crushed its 0%–5% operating margins, as documented in fxguide.
+    src: https://www.fxguide.com/fxfeatured/a-way-forward-for-the-vfx-industry/
   - id: MEDIA-021
     subdomain: anti_cheat_architecture
     tier: A
@@ -1542,6 +1617,36 @@ walls:
     why: Mailbox providers score sender reputation by engagement ratio; mailing dead addresses trains Gmail and Yahoo to route even your active readers into Promotions or Spam, crushing sponsor click delivery.
     proof: Newsletter operators on Beehiiv/ESP stacks report Gmail and Yahoo spam filters penalize sender reputation when high shares of 90+ day non-openers are blasted repeatedly; trimming dead weight preserves 40%-55% open benchmarks and 2%-5% CTR.
     src: https://www.reddit.com/r/beehiiv/comments/1s3mzjn/why_your_beehiiv_open_rates_might_be_dropping_and/
+  - id: MEDIA-211
+    subdomain: scope_creep_change_orders
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: gamedev_agency_owner
+    if: "Absorbing client editorial EDL updates—such as extended shot handles, retimed cuts, or altered camera angles—as informal \"polish\" inside an already signed fixed-bid VFX or cinematic SOW."
+    forbid: DO NOT execute post-turnover editorial retimes, frame extensions, or new camera moves without halting work for a signed Change Order tied to your Bid Assumptions.
+    unless: Uncapped Time & Materials retainers where additional artist-days caused by editorial turnover are pre-authorized in weekly burn approvals.
+    instead: Attach a written Bid Assumptions ledger locking frame counts, camera angles, and element counts at turnover, log every EDL variance daily in producer tracking, and freeze artist execution until the overage Change Order is signed.
+    why: Adding 30–50 frames or changing a camera angle after layout invalidates matchmove, FX simulation caches, and lighting passes—multiplying labor and render-farm costs while generating zero extra fee if absorbed informally.
+    proof: VFX bidding breakdowns from Chumak Studio and Renderlogic document that late editorial retimes and frame extensions invalidate initial artist-day bid assumptions and create uncollectible overages unless gated by formal Change Orders.
+    src: https://chumak.studio/blog/how-vfx-bidding-works/
+  - id: MEDIA-212
+    subdomain: milestone_acceptance_gates
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: gamedev_agency_owner
+    if: "Accepting co-development milestone descriptions written as broad feature names (\"combat system complete\") without quantitative bug-count limits, framerate targets, or console certification exclusions."
+    forbid: NEVER sign a co-development milestone definition that leaves bug-severity ceilings, performance budgets, and certification gates ambiguous until Beta.
+    unless: Pure staff-augmentation SOWs billed strictly per engineer-month with no deliverable-based acceptance gates.
+    instead: Define exact quantitative exit criteria per milestone (maximum P1/P2 open defects, target frame time, memory ceiling, no TRC/XR blocker scope) and isolate late-stage stabilization into a separate Time & Materials SOW.
+    why: Ambiguous completion language lets publishers withhold milestone cash indefinitely over normal alpha-stage bugs or unbudgeted console optimization, forcing the co-dev vendor to fund weeks of free engineering stabilization.
+    proof: "Game Developer legal analyses show co-dev milestone sign-offs routinely stall not because features are unbuilt, but over disputes on whether \"complete\" includes edge-case bug fixes and platform optimization."
+    src: https://www.gamedeveloper.com/business/game-law-a-case-for-flexible-milestone-deliverables
   - id: MEDIA-047
     subdomain: economy_item_design
     tier: B
@@ -1752,6 +1857,51 @@ walls:
     why: "YouTube's view validation and Home-feed distribution hinge on surviving the initial 30-second swipe/bounce window; slow throat-clearing hemorrhages 40-55% of clicks before the core premise even starts."
     proof: "MrBeast's leaked 36-page handbook (\"How to Succeed in MrBeast Production\") cites a 60M-click video losing 21M viewers in minute 1 while holding 39M past 1:00 by dropping a house by crane at 0:30; outlier growth channels hold >75% at 30s vs 45-60% for plateaued channels."
     src: https://cdn.prod.website-files.com/6623b7720b009050313e701c/66ede69453b7bbadcd2f05a8_How-To-Succeed-At-MrBeast-Production%20(2).pdf
+  - id: MEDIA-207
+    subdomain: client_concentration_risk
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: gamedev_agency_owner
+    if: Letting one anchor publisher or co-development partner grow past 40% of studio billings because expanding seats inside a single pipeline feels frictionless.
+    forbid: DO NOT allow any single publisher or parent-studio client to exceed 35%–40% of total annual studio revenue.
+    unless: Dedicated captive subsidiary studios legally backstopped by an explicit parent-company minimum revenue guarantee.
+    instead: Enforce a hard 35%–40% single-client revenue ceiling, stagger SOW end-dates across at least 3–4 independent publishers, and include 25%–50% kill fees on remaining milestone value for mid-project cancellations.
+    why: Work-for-hire studios carry all utilization downside with zero IP upside; when an anchor publisher cancels an unannounced title or restructures external budgets, an over-concentrated vendor loses its revenue base overnight.
+    proof: "Toadman Interactive entered complete wind-down under EG7 after failing to replace work-for-hire contracts, while UK co-dev veteran Splash Damage triggered studio-wide redundancy consultations after Transformers: Reactivate was cancelled."
+    src: https://www.gamesindustry.biz/toadman-interactive-shuts-down-layoffs-at-piranha-games
+  - id: MEDIA-208
+    subdomain: security_pipeline_isolation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: gamedev_agency_owner
+    if: Onboarding external game art or engineering squads onto a single studio network with full Perforce Helix Core branch visibility or local laptop asset downloads across competing client projects.
+    forbid: NEVER grant external artists or co-dev engineers blanket Perforce depot access or allow unencrypted local binary syncs outside isolated client networks.
+    unless: Fully public open-source engine contributions or post-launch marketing assets already cleared for public distribution.
+    instead: Partition Perforce Streams and protections tables to contracted folders only, enforce IP-locked VPNs and pixel-streamed VDI with zero local storage, embed dynamic build watermarking, and maintain annual TPN assessments.
+    why: AAA publishers treat pre-release build and asset leaks as catastrophic; one compromised contractor endpoint or cross-client depot leak triggers immediate MSA termination, audit liability, and permanent publisher blacklisting.
+    proof: Following the GTA VI and Insomniac leaks, AAA publishers mandate Perforce stream isolation and TPN compliance (~$250–$5k+ portal fees, $3k–$10k+ ISMS prep, $4k–$8k+ annual pen-testing) as a prerequisite to win high-value SOWs.
+    src: https://www.perforce.com/solutions/game-development
+  - id: MEDIA-213
+    subdomain: working_capital_terms
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: gamedev_agency_owner
+    if: Signing a publishing or outsourcing contract where 40%+ of fees are back-loaded into Alpha/Gold Master milestones paired with Net-60 or Net-90 post-acceptance payment terms.
+    forbid: NEVER accept back-loaded milestone payment weighting or Net-60/90 invoice terms without an upfront mobilization deposit and monthly progress billing.
+    unless: Established creditworthy publisher retainers paying 100% monthly in advance on the 1st of each service month.
+    instead: Mandate a 20%–30% non-refundable mobilization deposit at SOW signature, convert payment schedules to monthly progress or T&M invoicing on Net-15/Net-30 terms, and include automatic stop-work rights on invoices >15 days past due.
+    why: Stacking a 30-day publisher review window onto Net-60 payment terms forces the outsourcing studio to finance 90+ days of artist payroll, software seats, and render-farm burn before receiving a single dollar.
+    proof: Game-contract legal analyses (Deviant Legal, GameDev Foundry) document that lumpy, back-loaded milestone schedules combined with 45–90 day review-and-payment cycles force studios to bankroll continuous payroll out of pocket.
+    src: https://deviantlegal.com/guide/game-developers-guide-publishing-agreements/milestone-schedules-advance-payments/
   - id: MEDIA-203
     subdomain: sponsorship_ops
     tier: A
@@ -1794,3 +1944,18 @@ walls:
     why: Non-consensual Mailchimp blasts trip spam filters, while personal cold emails get read and silently skipped unless your hook and capsule double as a clickable YouTube thumbnail—requiring hundreds of pitches over months.
     proof: "Parcel Simulator dev Dan emailed creators individually (Wanderbots format) pre-demo and post-launch, netting ~7,000 wishlists from Real Civil Engineer and 2.3M+ views from Let's Game It Out (who never replied beforehand), plus manual Keymailer approvals ($25/mo) to block key scammers."
     src: https://howtomarketagame.com/2025/08/26/the-demo-effect-from-7000-wishlists-to-42000/
+  - id: MEDIA-214
+    subdomain: loss_leader_bidding
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: gamedev_agency_owner
+    if: Underbidding fixed-price VFX or game-art packages below full-loaded cost plus target margin solely to keep render farms and salaried artists occupied during a pipeline lull.
+    forbid: NEVER submit zero-margin or loss-leader fixed bids during slow quarters on the gamble that future change orders or sequel work will recover the P&L.
+    unless: Explicitly capped, short-duration paid pilot assets (<2 weeks) where the follow-on production rate card is already contractually locked.
+    instead: Enforce a non-negotiable floor gross margin (>=25%–35% on labor to clear 15%–20% EBITDA after bench/SG&A), walk away from race-to-the-bottom RFPs, and deploy idle capacity into paid R&D or pipeline automation.
+    why: Major studios routinely deny or heavily discount change orders on squeezed fixed bids; winning an underpriced contract locks top senior leads onto a money-losing pipeline for months and blocks profitable co-dev bookings.
+    proof: Industry veteran Scott Ross (ex-ILM GM, Digital Domain co-founder) and fxguide postmortems document how bidding fixed-fee VFX below cost to keep facilities busy compressed margins to 0%–5% and triggered cascading studio insolvencies.
+    src: https://www.fxguide.com/thevfxshow/vfxshow-293-special-ep-amid-industry-collapses-with-guest-panelist-scott-ross-ex-ilm-and-dd/

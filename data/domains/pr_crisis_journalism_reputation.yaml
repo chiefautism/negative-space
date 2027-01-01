@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: PR Crises & Reputation Warfare
 focus: Streisand traps, non-apologies, SLAPP backfires & fabrication scandals
 stats:
-  total: 95
+  total: 105
   code_provable: 2
-  informal_only: 93
-  diamond_s3: 18
+  informal_only: 103
+  diamond_s3: 21
 walls:
   - id: PR-041
     subdomain: federal_antislapp_jurisdiction
@@ -137,6 +137,51 @@ walls:
     why: "Counter-intuitively, rallying employees by blaming an \"unruly\" customer feels like loyalty-building in private, but internal leaks are near-certain in modern crises and turn a public apology into proof of corporate hypocrisy."
     proof: "Hours after United Flight 3411 video went viral on April 9–10, 2017, CEO Oscar Munoz emailed staff defending protocols and calling Dr. David Dao \"disruptive and belligerent\"; the immediate media leak shattered United's public credibility and forced boardroom intervention."
     src: https://page.org/wp-content/uploads/2023/11/RESPONDING_WHILE_.case_.pdf
+  - id: PR-172
+    subdomain: unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pr_talent_agency
+    if: Scaling a talent management roster with micro-influencers earning $500 to $2,000 per sponsored integration
+    forbid: DO NOT build a high-touch human-managed roster of 10k-100k micro-influencers on a pure 15%-20% brand-deal commission model
+    unless: High-margin automated software marketplace models where coordinator hours per deal approach zero
+    instead: Restrict bespoke 15%-20% human management to mid/macro talent above a minimum annual deal-value floor, or serve micro-creators only via automated self-serve marketplaces or brand-paid campaign management retainers
+    why: Contract negotiation, brief revisions, compliance checks, and accounts-receivable chasing are fixed labor costs per deal; multiplying $100-$400 commissions across hundreds of small creators guarantees negative unit margin as payroll scales
+    proof: "Aurelia Talent's management economics breakdown shows 20% of a $1,000 micro-deal yields just $200 while requiring nearly the same contracting, revision, and invoice-chasing hours as a $50,000+ deal—mirroring the bloated-overhead collapse of legacy MCNs like Defy Media"
+    src: https://www.aureliatalent.com/insights/do-you-need-an-influencer-manager
+  - id: PR-173
+    subdomain: margin_operations
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: pr_talent_agency
+    if: Operating multi-month fixed PR retainers where clients steadily request uncontracted decks, social copy, and extra stakeholder briefings
+    forbid: DO NOT manage PR retainers by staff utilization targets (80%-90%) alone without tracking effective fee realization and enforcing annual salary-indexed scope resets
+    unless: Short-term strategic loss-leader engagements explicitly approved by partners with a capped 60-day conversion sunset
+    instead: Cap total labor costs at <=55% of net revenue, log all unbilled hours against retainer caps weekly, and trigger formal change-orders or annual fee escalators whenever realization drops below target 20% operating profit
+    why: "High staff utilization on underpriced or creeping retainers hides structural margin erosion: teams run at 85%+ capacity while delivering 50 hours of labor on a 30-hour fee, burning out account staff and collapsing EBITDA"
+    proof: Gould+Partners (led by Rick Gould) benchmarks healthy exit-ready PR firms at >=20% operating profit and <=55% total labor, yet North American PR firms averaged just 15.3% operating profit (8.5% under $3M revenue) as labor rose to 62.5%-62.7% due to static retainers and unbilled over-servicing
+    src: https://www.odwyerpr.com/story/public/24986/2026-07-07/operating-profits-faced-headwinds-2025.html
+  - id: PR-174
+    subdomain: client_vetting
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: UK
+    role: pr_talent_agency
+    if: Evaluating a lucrative (£50K-£100K+/month) crisis or reputation-management engagement for a politically exposed or scandal-plagued principal
+    forbid: NEVER accept high-fee crisis or political-influence retainers involving covert disinformation, astroturfing, or socially toxic narratives under a client-advocacy excuse
+    unless: Standard legal-defense communications conducted transparently on the record under strict professional-body ethics codes
+    instead: Run an independent ethics and reputational-contagion review with partner veto power before signing, and refuse any mandate involving pseudonymous amplification, fake blogs, or divisive disinformation campaigns
+    why: Unlike law firms, PR agencies have zero client-privilege shield against reputational contagion; a single leaked toxic account causes every clean corporate client on the roster to terminate simultaneously to protect their own boards
+    proof: "Bell Pottinger took a £100,000/month contract from the Gupta family's Oakbay Capital in 2016; after its covert 'White Monopoly Capital' campaign triggered a 5-year PRCA expulsion in Sept 2017, major clients including Investec, Sanlam, and HSBC fled, forcing administration days later with ~270 UK jobs lost"
+    src: https://www.provokemedia.com/article/one-year-on-bell-pottingers-demise-offers-cautionary-tale-for-pr-industry/
   - id: PR-066
     subdomain: fact_checking_misinformation
     tier: A
@@ -766,6 +811,36 @@ walls:
     why: Sleep-deprived executives under hostile questioning routinely slip into defensive tribalism or self-pity, producing one six-word soundbite that defines the scandal for years and forces executive ouster.
     proof: "During the 2010 BP Deepwater Horizon spill (11 workers killed), CEO Tony Hayward blamed contractor Transocean and told reporters on May 30, 2010, \"I'd like my life back,\" sparking bipartisan fury and forcing his eventual resignation."
     src: https://www.theguardian.com/business/2010/jun/01/bp-response-oil-spill-tony-hayward
+  - id: PR-170
+    subdomain: pr_earned_media
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Pitching a PR or communications retainer to a B2B or startup client demanding guaranteed Tier-1 press coverage (WSJ, NYT, Forbes, TechCrunch) on routine announcements.
+    forbid: NEVER contractually guarantee Tier-1 earned media hits or specific publication logos inside a monthly PR retainer agreement.
+    unless: The engagement is explicitly scoped and disclosed as paid native advertising, sponsored placement, or syndication pass-through rather than earned editorial PR.
+    instead: Guarantee controllable strategic inputs and deliverables (messaging architecture, proprietary data/story mining, 40+ targeted journalist pitches/month, and media training) while sharing past hit rates as non-binding context.
+    why: Independent journalists owe your client nothing; promising un-ownable third-party editorial outcomes bakes month-3 churn into the deal or tempts desperate teams into pay-to-play contributor spam that destroys credibility.
+    proof: "PressFriendly and Karl Sakas PR diagnostics show \"guaranteed Tier-1 hit\" retainers break down by month 3 on non-newsworthy pitches, forcing undisclosed pay-to-play contributor swaps or immediate client churn."
+    src: https://www.pressfriendly.com/blog/guaranteed-media-placements-are-a-red-flag-earned-coverage-vs-pay-to-play
+  - id: PR-176
+    subdomain: crisis_response
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: pr_talent_agency
+    if: Drafting initial executive statements after a viral customer-harm video, safety failure, or campaign backlash breaks online
+    forbid: NEVER release legal-defensive euphemisms, policy-first justifications, or third-party/victim blame during the first golden hours of a viral crisis
+    unless: Active criminal or regulatory gag orders where counsel strictly prohibits any factual public commentary on pending proceedings
+    instead: Lead within the first hours with direct human empathy, plain-language ownership of the harm, and concrete corrective action—overriding legal-counsel instincts to sanitize facts behind corporate jargon
+    why: "In a smartphone-video environment, sanitized legal phrasing ('re-accommodate') and blaming contractors or victims are instantly read as institutional callousness, turning a localized incident into an existential boycott and equity sell-off"
+    proof: "Arthur W. Page Society's United Airlines crisis analysis documents CEO Oscar Munoz's 're-accommodate' statement and leaked victim-blaming memo wiping out nearly $1B in market value within hours; Balenciaga (2022) and Boeing 737 MAX similarly compounded fallout via third-party deflection"
+    src: https://page.org/wp-content/uploads/2023/11/RESPONDING_WHILE_.case_.pdf
   - id: PR-067
     subdomain: automated_content_moderation
     tier: A
@@ -1010,6 +1085,51 @@ walls:
     why: "Access journalism incentivizes self-censorship and turns reporters into stenographers for institutional spin; when the official narrative collapses, the outlet's credibility suffers alongside the institution."
     proof: "PRSA and journalism postmortems of Boeing's 2018–2019 737 MAX crashes (346 deaths, 20-month global grounding, $20B+ losses) and pre-2003 Iraq briefings show how deferring to institutional PR assurances delayed scrutiny of fatal MCAS flaws and intelligence gaps."
     src: https://www.prsa.org/article/crisis-communication-lessons-from-boeing-s-737-max-tragedies
+  - id: PR-177
+    subdomain: media_relations
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: pr_talent_agency
+    if: Preparing a founder, executive, or talent client for an inbound or outbound reporter phone call or interview
+    forbid: "NEVER allow executives or talent to speak candidly with reporters assuming 'off the record' or 'on background' applies without explicit prior journalist agreement"
+    unless: Formal, pre-briefed Chatham House Rule panels where all press attendees have signed explicit attribution restrictions prior to entry
+    instead: "Confirm and lock ground rules ('on the record', 'on background', or 'off the record') explicitly before sharing any sensitive fact—ideally in writing—and treat every spoken word prior to mutual confirmation as quotable on the record"
+    why: "Unilateral retroactive 'off the record' declarations carry zero journalistic obligation; a single unguarded five-minute phone call destroys months of carefully built narrative positioning and client trust"
+    proof: "In July 2017, White House Communications Director Anthony Scaramucci placed an unvetted call to The New Yorker's Ryan Lizza without securing pre-call ground rules; Lizza published the profanity-laced remarks verbatim, triggering a media firestorm and Scaramucci's dismissal days later"
+    src: https://www.mprnews.org/story/2017/07/27/new-white-house-communications-head-says-he-wants-to-kill-leakers
+  - id: PR-178
+    subdomain: delivery_staffing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pr_talent_agency
+    if: Onboarding a new $5K-$25K/month PR retainer after managing partners or senior VPs closed the deal
+    forbid: NEVER run a senior-partner pitch-room bait-and-switch that hands day-to-day media outreach to uncoached junior coordinators who spray off-beat pitches or badger reporters
+    unless: Explicitly priced junior-executed media-monitoring or press-office support tiers where the client contracted for coordinator bandwidth upfront
+    instead: Disclose the exact weekly hours and role of the senior strategist who remains hands-on in story angles and Tier-1 pitching, and enforce beat-verified pitch lists and embargo QA before any junior outreach leaves the firm
+    why: "Once an agency's domain is mentally blacklisted by beat reporters, the firm loses its core commercial asset—inbox access—for every other client on its roster while burning retainer trust within two quarters"
+    proof: "PR strategist Michelle McIntyre and Forbes Agency Council postmortems document that off-beat mass pitching, 'did you get my email?' follow-up spam, and broken embargoes land agencies on journalist blocklists, while senior-to-junior bait-and-switch staffing drives 4-to-6-month startup retainer churn"
+    src: https://michellemcintyrecommunications.com/2017/09/06/7-surefire-pr-tactics-to-land-you-on-a-journalists-blacklist/
+  - id: PR-179
+    subdomain: talent_governance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: pr_talent_agency
+    if: Recruiting micro-influencers or subscription-platform creators onto a talent management roster
+    forbid: NEVER charge creators upfront onboarding retainers/deposits or seize exclusive ownership of creator social handles, ad accounts, and coercive content mandates
+    unless: Transparent, creator-requested production or studio buildout loans documented in a separate recourse-capped financing schedule
+    instead: Earn strictly on commission from closed brand deals (never upfront creator fees), guarantee 100% creator ownership of all handles, IP, and platform accounts upon exit, and keep Power of Attorney narrow, capped, and revocable
+    why: Upfront representation fees and handle-control traps draw immediate trade-press exposure, labor/agency-regulation scrutiny, and creator lawsuits that permanently poison talent recruiting pipelines
+    proof: Business Insider exposed IQ Advantage shutting down after collecting $299 upfront deposits from 13+ micro-influencers without delivering deals, while Unruly Agency faced multiple 2024 lawsuits from creators and ex-staff alleging coercive content pressure, payout control, and retaliation
+    src: https://www.businessinsider.com/influencers-say-talent-management-firm-iq-advantage-failed-on-promises-2020-11
   - id: PR-110
     subdomain: coupled_brand_contagion
     tier: B
@@ -1107,3 +1227,33 @@ walls:
     why: Defense lawyers optimize for courtroom verdicts years later while public judgment executes brand equity within hours; robotic corporate euphemisms read as arrogance and accelerate customer boycotts.
     proof: "After Dr. David Dao was dragged bloodied off United Flight 3411 on April 9, 2017, CEO Oscar Munoz apologized \"for having to re-accommodate these customers,\" triggering global outrage and an intraday market-cap drop of ~$250M to nearly $1B."
     src: https://www.theisrm.org/social-media-case-study-united-flight-3411/
+  - id: PR-171
+    subdomain: talent_contracts
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pr_talent_agency
+    if: Signing an emerging creator or talent client whose brand-deal volume is beginning to scale
+    forbid: NEVER sign emerging creators on handshake deals, vague emails, or templates lacking written exclusivity boundaries and post-termination sunset clauses
+    unless: One-off single-campaign finder introductions covered by a standalone non-exclusive referral fee agreement
+    instead: Execute a 12-to-18-month written management agreement with explicit activity-scope carve-outs, 6-to-12-month declining sunset tail clauses limited strictly to actively negotiated deals, and 7-business-day payout audit timelines
+    why: Creators who break out under informal representation routinely take inbound $50K+ sponsorships direct or switch to larger firms overnight, leaving the founding manager with zero enforceable claim on deals they sourced
+    proof: Markit Legal and Pail Solicitors creator-contract audits show handshake deals and perpetual-tail clauses trigger bitter separation disputes, whereas 12-to-18-month terms with 6-to-12-month source-specific sunset tails prevent uncompensated departures and litigation
+    src: https://markitlegal.com/blog/talent-management-agreements-for-creators/
+  - id: PR-175
+    subdomain: regulatory_compliance
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: pr_talent_agency
+    if: Managing seeded gifting, paid influencer campaigns, or native editorial placements through an agency intermediary
+    forbid: "DO NOT leave sponsored-content disclosures to creator discretion, bury #ad below caption folds, or include confidentiality clauses blocking endorsement disclosure"
+    unless: Strictly unpaid, unsolicited organic editorial coverage where no free product, payment, or material connection was provided
+    instead: "Mandate upfront clear-and-conspicuous platform disclosure tags (#ad / #sponsored above the fold and verbalized in video) in every creator contract, audit live posts within 2 hours of publishing, and enforce takedown/holdback penalties for non-compliance"
+    why: Regulators hold agencies and brands liable alongside creators for deceptive native advertising; a single unmonitored campaign batch triggers multi-year FTC consent decrees and immediate loss of enterprise compliance sign-off
+    proof: "The FTC's 2016 Lord & Taylor enforcement (50 influencers paid $1,000-$4,000 plus free paisley dresses without disclosures) and 2015 Machinima Xbox One order ($15,000-$30,000 payouts via Starcom MediaVest under confidentiality clauses) established direct upstream liability for promoters and agencies"
+    src: https://www.ftc.gov/news-events/news/press-releases/2016/03/lord-taylor-settles-ftc-charges-it-deceived-consumers-through-paid-article-online-fashion-magazine

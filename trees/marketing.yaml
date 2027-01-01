@@ -3,16 +3,16 @@ title: Marketing, Distribution, Brand & Growth Loops
 regime: Regime A — Metric Exists (CAC, Payback, Incrementality, Organic Share, Conversion)
 backbone: Positioning & Category -> Channel Selection -> Paid Acquisition & Creative -> Organic/SEO/UGC/Creator -> Conversion & Funnel -> Attribution & Brand Equity
 stats:
-  total: 228
-  diamond_s3: 48
-  code_provable: 4
-  informal_only: 224
-  stpa: {omitted: 68, wrong_regime: 96, bad_timing: 31, overdone: 33}
+  total: 299
+  diamond_s3: 66
+  code_provable: 6
+  informal_only: 293
+  stpa: {omitted: 90, wrong_regime: 121, bad_timing: 41, overdone: 47}
 stages:
   - stage: 01_positioning_category_brand
     title: 1. Positioning, Brand Architecture & Rebrands
     criterion: Distinctiveness, Recall, Zero Brand Dilution
-    count: 42
+    count: 43
     diamond_s3: 5
     walls:
       - id: MKT-202
@@ -458,6 +458,22 @@ stages:
         why: Japanese evaluators stake their internal reputation on choosing a safe, enduring vendor; hype language makes you look reckless and gives conservative committee reviewers an easy excuse to block the deal.
         proof: "01GROWTH's Japan localization playbook and Hofstede risk-aversion analyses show that disruptive Silicon Valley hyperbole signals vendor instability and arrogance to Japanese buyers, lowering inquiry conversion."
         src: https://www.01growth.com/en/post/localizing-global-marketing-strategies-for-japan
+      - id: MKT-310
+        subdomain: positioning
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: agency_owner
+        if: You refuse to pick a single industry vertical and attempt horizontal positioning around a broad psychographic or capability label.
+        forbid: "NEVER adopt vague horizontal descriptors like 'we help challenger brands' or 'we serve growing companies' without strict public exclusion criteria."
+        unless: Unless your outbound/inbound engine can reliably identify the exact buyer and timing trigger across verticals without wasted outreach.
+        instead: "Validate your horizontal niche against David C. Baker's pre-test (10-200 direct competitors and 2,000-10,000 addressable prospects) and attach an addressable decision-maker trigger plus proprietary market research."
+        why: Unbounded horizontal claims fail to signal who the buyer should replace, leave you unable to locate decision-makers systematically, and collapse back into generalist competition whenever demand softens.
+        proof: "2Bobs podcast ('How to Make Horizontal Positioning Work') & Punctuation pre-tests: Baker notes 'challenger brands' sweeps in every #2+ brand on earth; viable niches require roughly 10-200 peers and 2,000-10,000 prospects."
+        src: https://2bobs.com/podcast/how-to-make-horizontal-positioning-work
       - id: MKT-093
         subdomain: behavioral_economics_problem_solving
         tier: B
@@ -550,7 +566,7 @@ stages:
   - stage: 02_channel_market_fit
     title: 2. Channel-Product Fit, Platform Risk & Distribution
     criterion: Marginal CAC, Channel Concentration Risk
-    count: 19
+    count: 22
     diamond_s3: 1
     walls:
       - id: MKT-228
@@ -785,6 +801,54 @@ stages:
         why: More than 60% of Steam shoppers use non-English store interfaces, and Steam suppresses unlocalized pages in regional discovery widgets even for UI-light games.
         proof: Valve Steamworks data confirms >60% of Steam users browse in non-English languages and Steam deprioritizes unlocalized pages; GameDiscoverCo noted Punch Club 2 ($1.4M gross in 18 days) earned 24% of copies and 18% of revenue from Asia vs low single digits for the original.
         src: https://presskit.gg/field-guides/steam-page-localization
+      - id: MKT-320
+        subdomain: data_moat_and_offers
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: outbound_agency_owner
+        if: Choosing lead sources, niche targeting, and messaging angles for a client in a crowded B2B category.
+        forbid: NEVER pitch oversaturated LinkedIn/Apollo SMB lists (like marketing agencies, coaches, or creators) with generic sales templates expecting baseline conversion.
+        unless: Niche vertical markets with verifiable high-intent trigger events where prospects do not receive daily outbound volume.
+        instead: Mine non-standard data sources competitors skip (Google Maps, Clutch, G2, event/creator lists, negative review signals) and lead with value-first non-sales hooks, free tests, or predetermined AI value-prop ideas.
+        why: When every agency scrapes the exact same LinkedIn filters and sends identical 3-line pitches, prospect fatigue drives reply rates below 0.5% and turns irritated recipients into instant spam reporters.
+        proof: "Jay Feldman notes <50-employee LinkedIn database targets and agency/coach niches are saturated (he auto-reverse-pitches cold emails sent to him) and achieves 10-20% reply rates only via uncrowded data + non-sales/giveaway hooks; Eric Nowoslawski's \"creative ideas\" & free-test campaigns hit 1 positive reply per 70 emails on targeted Google-review outreach."
+        src: https://blog.maildoso.ai/webinar-recaps/lead-gen-jay-cold-email-lessons
+      - id: MKT-324
+        subdomain: offer_validation
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: outbound_agency_owner
+        if: Launching a new client campaign, new ICP vertical, or sub-500K emails/month outbound operation in Clay
+        forbid: NEVER build bloated 40-column Clay enrichment tables or custom Supabase/Claude Code infrastructure before validating the raw offer and messaging angle on 300 to 500 prospects.
+        unless: Executing an already-proven offer and ICP play for an enterprise client scaling past 500,000 emails/month.
+        instead: Run a lean 300-to-500-prospect validation pilot using minimal firmographic filters and simple offer copy to confirm positive-reply lift first; only modularize into multi-table Clay waterfalls and automated workers once the angle converts.
+        why: Complex 40-column Clay tables can burn $500+/day in waterfall and AI credits polishing a dead offer; engineering complexity cannot rescue weak positioning and instead traps GTM engineers in browser lag, webhook limits (50K max per Clay webhook source, unresettable by row deletion), and wasted COGS.
+        proof: "Alex Berman's breakdown of Growth Engine X explicitly warns that custom Supabase/Claude Code infra is an overkill distraction below 500,000 emails/month and recommends running 500 contacts through the offer test before scaling; Leadhaste and Buzzlead similarly benchmark 300-500 lead validation pilots."
+        src: https://alexberman.com/cold-email-automation-clay-creative-ideas-breakdown
+      - id: MKT-329
+        subdomain: channel_orchestration
+        tier: B
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: outbound_agency_owner
+        if: Designing multi-channel Clay outbound architectures that combine automated cold email with LinkedIn connection/DM outreach
+        forbid: DO NOT co-mingle LinkedIn automation 1:1 with high-volume email sequences or personally operate client LinkedIn accounts inside bulk agency cadences.
+        unless: "Running strict low-volume (<25 accounts/week) enterprise ABM where the client's own AE executes manual LinkedIn touches."
+        instead: "Decouple LinkedIn from bulk email cadence orchestration; let clients run LinkedIn under their own account liability and trigger LinkedIn touches sparingly only on high-intent signals (site visitors via RB2B/Snitcher or competitor/case-study post engagers) without creepy 'I saw you liked X' copy."
+        why: Automated LinkedIn tools carry severe account-suspension liability for client executives and cap daily throughput far below cold email scale, causing multi-channel orchestration rules to either stall email velocity or get client profiles restricted.
+        proof: Eric Nowoslawski (The Signal Club) refuses to press buttons on client LinkedIn accounts due to ban liability and warns against orchestrating LinkedIn with bulk email because LinkedIn volume limits bottleneck email scale while diluting high-intent LinkedIn plays.
+        src: https://www.thesignal.club/p/inside-eric-nowoslawskis-ai-powered-cold-outbound-machine
       - id: MKT-306
         subdomain: audience_ownership
         tier: S
@@ -803,8 +867,8 @@ stages:
   - stage: 03_paid_ads_creative_unit_econ
     title: 3. Paid Acquisition, Ad Fraud, Creative & ROAS
     criterion: Incremental ROAS, 30-Day Payback, Ad-Fraud Loss %
-    count: 46
-    diamond_s3: 13
+    count: 69
+    diamond_s3: 23
     walls:
       - id: MKT-195
         subdomain: ad_fraud_incentives
@@ -933,6 +997,118 @@ stages:
         why: "A decaying hero ad hides behind blended ROAS while discount codes quietly subsidize the hook's lost stopping power—cutting contribution dollars per ad dollar from $1.08 to $0.31 long before Ads Manager flashes red."
         proof: "DataDrew's Sumit Bansal (citing Madgicx: -45% conversion likelihood by 4th view, +50–80% CPA past 5 views) proves a creative dropping from 4.0x ROAS in Week 1 to 2.8x in Week 3 (using SAVE10) lost only 30% ROAS while real contribution profit collapsed 71% ($5,400 to $1,565, wasting ~$3,800/week)."
         src: https://datadrew.io/blog/ad-creative-fatigue-signals/
+      - id: MKT-338
+        subdomain: agency_pricing_incentives
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: paid_media_agency_owner
+        if: Signing e-commerce growth retainers priced solely at 10–20% of monthly ad spend
+        forbid: NEVER price performance retainers purely as a flat percentage of gross ad spend without a contribution-margin floor.
+        unless: Client runs fixed-budget brand awareness where incremental marginal CM is explicitly excluded by contract.
+        instead: Cap spend-linked fees against a brand spend ceiling tied to Contribution Margin (CM) and marginal aMER, or pair a base retainer with CM/profit-gated performance tiers.
+        why: "Pure percentage-of-spend rewards the agency for scaling ad spend past diminishing returns, destroying the client's net profit and causing violent churn right when the agency's fee peaks."
+        proof: Common Thread Collective (Taylor Holiday) documents how 10–20% ad-spend fees incentivize pushing past break-even marginal aMER, eroding 20–35% healthy CM and triggering client churn.
+        src: https://commonthreadco.com/blogs/coachs-corner/ecommerce-agency-pricing-2026-costs-scale
+      - id: MKT-339
+        subdomain: agency_finance_ma_valuation
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: paid_media_agency_owner
+        if: Counting pass-through media buys inside top-line agency revenue on P&Ls or M&A buyer decks
+        forbid: NEVER treat client pass-through ad spend as agency revenue when sizing margins, concentration, or exit multiples.
+        unless: Agency operates as a principal media reseller taking genuine inventory risk and spread markup recognized under GAAP net vs. gross rules.
+        instead: Strip 100% of pass-through media out to compute Agency Gross Income (AGI / Net Revenue), benchmarking 50–60%+ Delivery Margin and 4x–7x EBITDA multiples strictly off AGI.
+        why: Mixing $7M of pass-through ad spend into $10M gross billings masks a $3M net-revenue shop, distorts client concentration ratios, and collapses M&A diligence when buyers normalize to AGI.
+        proof: TobinLeff M&A advisory and Parakeeto (Marcel Petitpas) show buyers re-base $10M gross billings with $7M media down to $3M AGI, valuing healthy shops at 4.0x–7.0x EBITDA on AGI.
+        src: https://blog.tobinleff.com/mergers-acquisitions-articles/10-things-to-know-before-selling-my-business
+      - id: MKT-340
+        subdomain: creative_production_velocity
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: paid_media_agency_owner
+        if: Scaling Meta or TikTok spend above $50k/month while shipping fewer than 5–10 net-new ad concepts weekly
+        forbid: NEVER scale paid social budgets on a trickle of ad variations hoping one random batch holds ROAS.
+        unless: Running capped local lead-gen or low-frequency retargeting under $5k/month where creative fatigue takes quarters rather than days.
+        instead: "Plan output using CTC's Creative Demand Formula (spend delta × carry rate ÷ expected spend per new ad) and ship 12–19+ distinct concepts weekly via dedicated creative strategists."
+        why: Paid social creative obeys a brutal power law where ~79% of ads stall under $1k spend and ~1% drive most scale; low creative velocity mathematically guarantees ad fatigue and ROAS decay.
+        proof: "Common Thread Collective's Statlas data across billions in spend shows ~79%+ of Meta ads never clear $1,000 spend and only ~0.9%–3.5% become scalable 'whales', demanding 12–19+ weekly ads at scale."
+        src: https://commonthreadco.com/blogs/ecommerce-playbook/the-math-behind-creative-hits-with-real-spend-data
+      - id: MKT-341
+        subdomain: cashflow_working_capital
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: paid_media_agency_owner
+        if: Paying Meta or Google Ads charges on agency credit cards and invoicing clients Net-30 or Net-60
+        forbid: NEVER float client ad spend on agency credit cards or share one master card across client ad accounts.
+        unless: Client posts an irrevocable letter of credit or 100% cash escrow upfront covering the maximum billing cycle exposure.
+        instead: "Enforce client-side billing inside the client's own Business Portfolio/MCC, or mandate 100% upfront wire funding ('no funds, no ads') isolated per client via dedicated virtual cards."
+        why: Floating $500k/mo on Net-30 turns a 20%-margin agency into an unsecured lender where one client bankruptcy erases a year of profit and one card flag cascades Meta bans across healthy accounts.
+        proof: Prophet Accounting and Quority document agencies losing months of net profit to bad-debt ad spend after client insolvency, while PaySpend/Reap warn shared cards trigger cascading Meta bans.
+        src: https://www.prophetaccounting.com/blog/client-ad-spend-agency-pl
+      - id: MKT-342
+        subdomain: capacity_utilization_economics
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: paid_media_agency_owner
+        if: "Pushing media buyers past 80–85% utilization on underpriced flat retainers to 'grow out of' low profitability"
+        forbid: NEVER try to fix thin agency margins by pushing media-buyer utilization above 80% on low Effective Hourly Rate retainers.
+        unless: Temporary 2-week seasonal surge such as BFCM peak week backed by pre-scheduled post-event recovery time.
+        instead: Audit Effective Hourly Rate (EHR = retainer ÷ actual delivery hours) monthly against a 3x Average Cost-Per-Hour (ACPH) floor, keeping gross utilization at 50–65% while repricing sub-floor accounts.
+        why: High utilization on underpriced retainers removes all slack for creative testing, spikes execution errors and churn, and mathematically compounds labor losses rather than absorbing fixed overhead.
+        proof: "Parakeeto's agency profitability benchmarks show annual gross utilization must stay at 50–65% with Average Billable Rate >=3x ACPH to sustain a 50–60%+ Delivery Margin."
+        src: https://www.parakeeto.com/blog/measuring-and-improving-your-agencys-profitabilty-the-2023-guide/
+      - id: MKT-363
+        subdomain: creative_testing_diagnostics
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: creative_agency_owner
+        if: Measuring and incentivizing creative strategists on a 15-25%+ creative hit rate across Meta and TikTok testing sprints
+        forbid: NEVER optimize a creative team around maximizing percentage creative hit rate by shipping cautious micro-tweaks instead of high-volume conceptual swings
+        unless: Account spends under $10K/month where budget cannot reach minimum statistical conversions across 10+ variants
+        instead: Target a 5-15% hit rate on conceptually distinct ads and scale monthly shot volume proportional to spend (~1 new ad per $3,000 monthly spend) so the power law produces true whale winners
+        why: Ad creative follows a steep power law where ~1-2% of assets drive half of account spend. Pressuring strategists for high hit rates forces safe button-color or headline tweaks that marginally pass tests but never unlock new cold audiences or scale spend.
+        proof: Motion 2026 Creative Benchmarks (578,750 creatives across 6,015 accounts, $1.29B spend) show average hit rate is ~5% (3.8% under $10K/mo to 8.2% over $1M/mo); Common Thread Collective (504 stores, $3.35B spend) found only 0.9% of ads become whales; Curtis Howland (Misfit Marketing) documented 15 ads (0.8% of total) carrying 53.9% of spend—showing 40 ads at a 5% hit rate yields 2 winners while 5 ads at a 10% hit rate yields 0.5 winners
+        src: https://taylorsicard.com/blog/meta-ads-creative-benchmarks-2026
+      - id: MKT-364
+        subdomain: creative_volume_and_diversity
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: creative_agency_owner
+        if: Delivering client batches of 15-25 static or video iterations that share the same visual framing, actor, and narrative arc
+        forbid: NEVER count 20 cosmetic color, font, or text-overlay swaps of a single winning template as valid weekly creative volume under Meta Andromeda
+        unless: Testing isolated hook swaps on a single proven video body purely to reset first-3-second fatigue rather than satisfy portfolio diversity
+        instead: "Ship 6-8 genuinely distinct ad formats and separate emotional angles, personas, and use cases (targeting 20+ conceptually distinct ads/month) so Andromeda's embedding extractor routes each asset to a different buyer pocket"
+        why: "Meta's Andromeda retrieval engine (10,000x model capacity) uses deep neural embeddings on frames, hooks, and copy before auction ranking. It flags near-duplicate variants as the same entity and suppresses delivery, leaving the brand invisible to unreached buyer segments."
+        proof: "Common Thread Collective's Statlas portfolio (170+ brands) and a 3,014-advertiser Andromeda rollout study showed ROAS fell 7% on average (31% collapse for high-ticket, 35% for affordable products) and CVR dropped 17% (3.5% to 2.9%) for low-diversity accounts, whereas brands shipping 20+ conceptually distinct ads/month achieved 65% higher ROAS across a 1M+ creative study"
+        src: https://commonthreadco.com/blogs/coachs-corner/meta-andromeda-roas-creative-strategy-2026
       - id: MKT-126
         subdomain: click_fraud_sinkhole_mitigation
         tier: A
@@ -989,6 +1165,54 @@ stages:
         why: Testing unproven creatives directly in US ad auctions exhausts bootstrapped cash before winning hooks are found, while un-gated free tiers leak paid-ad intent before users commit.
         proof: Gravl (Julian Gargicevich, Profitable Founder) tested ads cheaply in Spanish-speaking South American markets before entering the US and placed a hard paywall right after the onboarding quiz, scaling to 70,000+ subscribers and $400K-$440K/month.
         src: https://makergain.com/en/makers/julian-gargicevich/
+      - id: MKT-365
+        subdomain: media_buying_architecture
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: creative_agency_owner
+        if: Launching new UGC concepts or fresh hooks directly alongside mature high-spend winning ads inside an unconstrained Meta CBO / Advantage+ campaign
+        forbid: NEVER evaluate untested creative concepts inside a CBO campaign shared with proven legacy winners without ad-set minimum spend floors or isolated ABO test lanes
+        unless: Campaign contains only fresh untested concepts of similar age and no entrenched legacy Post ID with months of conversion history
+        instead: Force fair initial impression delivery using dedicated ABO test ad sets or CBO ad-set minimum spend limits during the evaluation window, then graduate winners by Post ID into scaling CBO/Cost-Cap campaigns
+        why: Meta CBO optimizes for immediate predicted conversion efficiency and funnels 80-99% of spend to ads with established engagement history. New concepts starve at negligible impressions and get mistakenly killed by media buyers as losers.
+        proof: Antonio Ventre (Founder, Skaleit Agency, managing $3M+/mo across 70+ ecommerce brands) documented that moving creatives starved by a dominant CBO winner into forced ABO test ad sets yielded 4.32x average ROAS on $1,371 of spend—winners that CBO would have killed as false negatives
+        src: https://skaleit.agency/blog/abo-vs-cbo-test-scale-meta-ads/
+      - id: MKT-366
+        subdomain: promotional_creative_strategy
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: creative_agency_owner
+        if: Running peak promotional periods (Black Friday/Cyber Monday or seasonal drops) where the agency expects freshly produced sale-callout ads to outperform evergreen winners
+        forbid: NEVER pause proven evergreen UGC and hero ads during major promo windows like BFCM to force 100% of spend into newly launched sale-only creative
+        unless: The promotional offer requires explaining a complex bundle or threshold mechanic that contradicts evergreen pricing claims
+        instead: Keep proven evergreen ads competing in the auction alongside sale-banner variants of existing winners, and let the on-site promo offer and landing page carry the conversion urgency
+        why: Evergreen winners carry accumulated social proof and algorithmic buyer-matching signals that new sale ads lack. Forcing spend into unseasoned promo creative resets learning during the highest-CPM weeks of the year while the on-site offer can convert the click.
+        proof: Pilothouse Digital reported on a client Q4 account where evergreen ads captured 80% of spend at >2.0 ROAS while BFCM-specific ads took 20% at 1.5 ROAS; Barry Hott (Foxwell Founders NYC) likewise ran multi-million-dollar Q4 promos using evergreen ads paired with a strong on-site offer
+        src: https://www.directtoconsumer.co/newsletter/meta-muse-bfcm-creative-partnership-ads
+      - id: MKT-367
+        subdomain: funnel_diagnostics
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: creative_agency_owner
+        if: Diagnosing a sudden rise in CPA or drop in ROAS on a client account and immediately ordering emergency creative replacements
+        forbid: NEVER kill or rotate out top-spending ads solely because account CPA spiked or ROAS dipped without verifying whether 3-second hook rate and link CTR actually fell
+        unless: 7-day rolling CTR or 3-second hook rate on the individual ad simultaneously fell 20-30% below its week-1 baseline at prospecting frequency >2.5
+        instead: Check leading attention indicators (3-second hook rate, hold rate, and link CTR) alongside website uptime, stockouts, homepage edits, and checkout conversion rate before blaming or pausing working ads
+        why: CPA and ROAS are lagging downstream outcomes. Rotating out healthy ads during a checkout bug, variant stockout, or unannounced client homepage redesign destroys working top-of-funnel assets and leaves the real conversion leak unfixed.
+        proof: "Barry Hott (Foxwell Digital NYC, citing Nuts.com and Tushy) showed minor homepage changes, stockouts, and SEO shifts swing ROAS/CPA overnight while creative stays healthy; GetHookd's fatigue protocol confirms rising CPA with steady CTR indicates a landing page or offer failure, not ad fatigue"
+        src: https://www.foxwelldigital.com/blog/insights-on-creative-testing-structure-and-q4-optimization
       - id: MKT-147
         subdomain: audience_qualification_copy
         tier: A
@@ -1359,6 +1583,86 @@ stages:
         why: Paying $4+ per subscriber for unengaged giveaway or bot-adjacent clicks burns working capital months before sponsor CPMs or 1%-3% free-to-paid conversions can ever pay back acquisition cost.
         proof: Matt McGarry (Newsletter Operator) benchmarks valid U.S. subscriber CPA via SparkLoop/magic-link partnerships at $3.50-$5.00 against $30-$50 sponsor CPMs (40-50% opens) and $10-$15 typical 12-month LTV—leaving zero margin if low-intent signups go unfiltered.
         src: https://www.newsletteroperator.com/p/4-newsletter-growth-strategies
+      - id: MKT-343
+        subdomain: delivery_pod_staffing
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: paid_media_agency_owner
+        if: Assigning 10–15+ active e-commerce or multi-channel performance accounts to one media buyer to stretch payroll margin
+        forbid: NEVER load a single media buyer with more than 10–12 active accounts or more than 4 high-spend accounts ($1.5k–$10k/day).
+        unless: "Templated single-niche local PPC accounts using identical landing pages and automated scripts where Josh Nelson's Rule of Ones eliminates custom creative work."
+        instead: Cap high-spend accounts at 2–4 per buyer and mid-market DTC at 3–6 inside delivery pods, triggering proactive recruiting when utilization hits 80%.
+        why: Overloaded buyers default to reactive bid babysitting instead of shipping new creative angles and landing-page hypotheses, killing iteration velocity and causing silent client churn within 60–90 days.
+        proof: Agency pod benchmarks across Solutions 8, Tier 11, and Disruptive Advertising cap high-spend buyers at 2–4 accounts and mid-market at 3–6, while Seven Figure Agency triggers hiring at 80% capacity.
+        src: https://sevenfigureagency.com/strategies-to-reduce-client-churn-in-your-marketing-agency/
+      - id: MKT-346
+        subdomain: org_design_role_separation
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: paid_media_agency_owner
+        if: "Scaling past $1M ARR with 'full-stack' account managers who lead client Zoom calls and manage daily Meta/Google campaign optimization"
+        forbid: NEVER keep client communication, strategy, and daily Ads Manager execution bundled inside one generalist Account Manager past $1M ARR.
+        unless: Boutique founder-led consultancy intentionally capped under $750k ARR with <6 total clients.
+        instead: Separate client-facing Account Managers/Strategists (8–12 clients) from heads-down Media Buyers (3–6 accounts) and Creative Strategists inside structured delivery pods.
+        why: "Context-switching between client empathy calls and deep Ads Manager analysis degrades both; 'people-pleaser' managers dodge tough creative or budget pivots until accounts rot and churn."
+        proof: "Jason Swenk's agency scaling framework and DTC pod structures at Common Thread Collective and Tier 11 identify splitting Account Management from Media Buying as mandatory to break the $1M–$3M ceiling."
+        src: https://jasonswenk.com/
+      - id: MKT-371
+        subdomain: creative_fatigue_ops
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: creative_agency_owner
+        if: Monitoring creative health solely from weekly account-level ROAS/CPA reports and only ordering new creatives once performance has visibly crashed
+        forbid: "NEVER wait for Meta's native \"Creative Fatigue\" warning or a visible 3-4 week CPA spike before briefing replacement hooks and rotating tired ads"
+        unless: The ad is running inside a high-intent retargeting pool where healthy frequency tolerances sit at 4.0-6.0 without CTR erosion
+        instead: "Benchmark every ad's stable post-learning week-1 baseline individually and queue 3-5 pre-tested hook variants the moment 7-day cold frequency passes 2.5-3.0 and CTR or 3-second hook rate drops 20-30% for consecutive days"
+        why: CPA moves last because conversion lag masks decaying scroll-stop power. Waiting for CPA confirmation guarantees 5-7 days of wasted ad spend plus another 1-2 weeks of production lag before fresh creative enters the account.
+        proof: "GetHookd's fatigue dataset and Taylor Sicard / Sovran / Vaizle 2026 benchmarks show hook rate, hold rate, and CTR decay 5-7 days ahead of CPA/ROAS (with post-Andromeda median creative shelf life compressing to 8-14 days and monthly creative churn running 20-35%)"
+        src: https://www.gethookd.ai/learn/how-to-measure-creative-fatigue-key-metrics-tips/
+      - id: MKT-372
+        subdomain: bidding_and_margin_control
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: creative_agency_owner
+        if: Scaling winning UGC and static creatives in Advantage+ or manual CBO campaigns using unconstrained Highest Volume bidding and platform-reported ROAS targets
+        forbid: "NEVER run scaling campaigns on Meta's default \"Highest Volume\" bidding and judge creative success on in-platform ROAS without landed-cost breakeven Cost Caps or Bid Caps"
+        unless: Initial 3-5 day creative concept testing in isolated ABO ad sets specifically designed to force statistical spend on unproven hooks
+        instead: Calculate unit-level contribution margin (AOV minus COGS, shipping, payment fees, and fulfillment) before touching bid settings, then enforce Cost Caps in testing/BAU or Bid Caps on proven 50+ purchase winners
+        why: "Meta's Highest Volume algorithm has zero visibility into landed product costs and will exhaust daily budget on unprofitable auctions during demand swings, tricking agencies into scaling creative that inflates top-line ROAS while losing cash per order."
+        proof: Pilothouse Digital (Madeleine Beach & Taylor Cain, Ep 490) demonstrated that on a $60 AOV SKU with $35 landed costs, only $25 of contribution margin exists before sales lose money; unconstrained Highest Volume spends full daily budget regardless of margin while Advantage+ Cost Caps allow looser overshoot than manual BAU Cost Caps or Bid Caps
+        src: https://www.pilothouse.co/post/choosing-a-facebook-ads-bidding-strategy-that-protects-your-margins
+      - id: MKT-373
+        subdomain: creative_testing_diagnostics
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: creative_agency_owner
+        if: Reviewing weekly creative scorecards in Motion or Ads Manager and cloning any hook that hits >35-40% thumbstop rate or high CTR
+        forbid: NEVER judge or scale video creative solely on 3-second thumbstop hook rate or link CTR without gating decisions on Hold Rate and downstream conversion rate
+        unless: Delivering static image ads where 3-second video view and 15-second hold rate metrics do not apply
+        instead: Audit the full sequential ladder—Hook Rate (target >=30%, kill <25%), Hold Rate (ThruPlays/15s views ÷ 3s views, target >=25%, kill <15%), Link CTR (target >=2%), and CVR—to kill clickbait intros that drop viewers at second 4
+        why: Unrelated shock visuals and clickbait headlines inflate 3-second views and curiosity clicks while failing to qualify buyers. Meta then optimizes delivery toward curiosity clickers rather than purchasers, crashing conversion rate and wasting client budget.
+        proof: "Launchcodex (Olivia Tran & Georgia Callahan), citing Triple Whale 2025 data across 14 industries, showed CTR rose in all 14 industries while ROAS declined in 13 of 14; Taylor Sicard's 2026 Motion diagnostic ladder flags a >35% hook rate paired with <15% hold rate as an overpromising clickbait failure"
+        src: https://launchcodex.com/blog/creative-brand-strategy/how-to-measure-creative-performance-beyond-ctr/
       - id: MKT-091
         subdomain: advertising_creative_foundations
         tier: B
@@ -1412,11 +1716,139 @@ stages:
         why: Heavy introductory subsidies attract price-sensitive deal-hoppers whose willingness to pay sits below marginal fulfillment cost, inflating gross bookings while creating negative contribution margin per user
         proof: Homejoy sold $19 cleanings via Groupon (~75% of bookings relied on discounts), saw <20% monthly retention, and burned through $40M in VC funding without profitable cohorts
         src: https://www.forbes.com/sites/ellenhuet/2015/07/17/cleaning-startup-homejoy-shuts-down-citing-worker-misclassification-lawsuits/
+      - id: MKT-349
+        subdomain: exit_readiness_concentration
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: paid_media_agency_owner
+        if: Letting one flagship retainer grow above 20% of Agency Gross Income (or top 3 exceed 35%) because expansion feels effortless
+        forbid: NEVER allow a single client to exceed 15–20% of Agency Gross Income without actively diversifying pipeline and multi-threading contracts.
+        unless: Early-stage agency under $300k ARR intentionally using one anchor client to fund initial team hiring while actively building pipeline.
+        instead: Track client AGI share monthly against a hard 15% single-client / 30% top-3 ceiling, build senior pod redundancy around key accounts, and lock in diversified retainers 12–24 months before an exit.
+        why: When a >20% client leaves, agency fixed payroll cannot flex fast enough; M&A buyers heavily discount the EBITDA multiple or trap 40–60% of purchase proceeds in high-risk earn-outs.
+        proof: TobinLeff M&A advisory benchmarks and Axial deal data flag >15–20% single-client AGI (or >25–30% top-3) as a core valuation risk that compresses 6x–7x EBITDA multiples into heavy earn-outs.
+        src: https://blog.tobinleff.com/hubfs/Blog%20Content/White%20Papers/TL_Increase_Enterprise_Value_WhitePaper.pdf
+      - id: MKT-350
+        subdomain: retainer_scope_governance
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: paid_media_agency_owner
+        if: Saying yes to ad-hoc landing-page edits, extra ad variations, and unscheduled Slack/Zoom requests inside a flat monthly media retainer
+        forbid: NEVER absorb out-of-scope creative shoots, CRO landing-page builds, or extra meetings into a fixed media retainer without a change order.
+        unless: "Explicitly scoped strategic 'freebie' test with a documented 30-day cap designed to unlock a contracted retainer upsell."
+        instead: Measure retainer Effective Hourly Rate (EHR) monthly against actual logged hours, enforce scope caps with tiered creative/CRO add-ons, or shift to Level 5 hybrid base+performance pricing.
+        why: Fixed monthly fees conceal silent hour inflation; absorbing unbilled CRO and meetings halves EHR, drags delivery margin below 50%, and starves profitable clients of senior time.
+        proof: "Parakeeto's Effective Hourly Rate guide and 2Bobs (Blair Enns & David C. Baker) show unpriced scope creep halves EHR while Level 5 hybrid pay (0.5x base scaling to 1.5x+ upside) realigns scope with outcomes."
+        src: https://www.parakeeto.com/effective-hourly-rate/
+      - id: MKT-374
+        subdomain: modular_production_ops
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: creative_agency_owner
+        if: Staffing a performance creative studio exclusively with videographers and editors who ship 3-5 polished videos per week for clients spending $50K-$300K/month
+        forbid: NEVER allocate 100% of studio production hours to slow multi-day brand video shoots at the expense of a high-velocity 60-70% static image testing engine
+        unless: Client vertical (e.g., TikTok-only Spark campaign or complex motion product demo) strictly prohibits static image placements
+        instead: Staff rapid static graphic designers alongside modular video editors to maintain a 60-70% static / 30-40% video output split and hit the ~1 new ad per $3,000 monthly spend cadence
+        why: Polished brand shoots take 4-8 hours per asset and starve testing volume, leaving accounts chronically short of the creative diversity needed to offset 20-35% monthly creative churn. Static formats unlock cheap, rapid angle validation.
+        proof: "Curtis Howland's study of 67,852 active ads across 106 brands found static images comprised 55.6% of all ads and 64.8% of DTC brand ads; static ads take 30-60 minutes to build versus 4-8 hours for video, enabling 15-25 statics/week vs 3-5 videos to meet the 1-ad-per-$3K-spend rule (e.g., ~33 ads/mo at $100K/mo spend)"
+        src: https://taylorsicard.com/blog/meta-ads-creative-benchmarks-2026
+      - id: MKT-375
+        subdomain: client_scope_and_revisions
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: UK
+        role: creative_agency_owner
+        if: Structuring fixed-price DTC creative retainers around vague monthly deliverables and absorbing client angle pivots, extra aspect ratios, and multi-round copy rewrites in Slack
+        forbid: "NEVER sell flat-fee monthly creative retainers with open-ended \"unlimited revisions\" or informal Slack tweak loops without quantity caps and paid change orders"
+        unless: Retainer is explicitly priced on pure time-and-materials or performance-fee upside that dynamically captures extra production hours
+        instead: Specify exact deliverable counts, cap revisions at two rounds on the approved brief (explicitly excluding net-new concepts/scripts), add a 10-15% contingency buffer, and require signed change orders for out-of-scope asks
+        why: "Unbounded client iteration requests turn fixed-fee retainers upside down within weeks. Because creative strategists and editors absorb \"quick tweaks\" quietly to avoid client conflict, agency gross margin evaporates before accounting catches the overrun."
+        proof: "Alto Accounting (ACCA practice) modeled a £50,000 / 500-hour creative engagement at 30% target margin (£15,000 profit): +25% unbilled scope creep (625 hrs) cuts profit 58% to £6,250 (12.5% margin), +40% creep (700 hrs) collapses margin to 2% (£1,000), plus 1.7x lost-billing opportunity cost and 0.5-2x salary replacement cost from burnout turnover"
+        src: https://www.alto-accounting.com/insights/scope-creep-agency-profitability
+      - id: MKT-376
+        subdomain: modular_production_ops
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: creative_agency_owner
+        if: Seeing a proven winning UGC video lose 3-second hook rate or begin fatiguing while its hold rate and post-3-second conversion economics remain intact
+        forbid: NEVER commission a full net-new creator shoot to fix a fatiguing or low-hook winner before testing 3-5 modular hook swaps over the existing converting body
+        unless: Both hook rate (<25%) and hold rate (<15%) collapsed simultaneously, indicating the core angle or product demonstration itself failed
+        instead: Isolate the broken stage in the creative funnel—rescript and shoot/edit 3-5 new 3-second visual/verbal hooks spliced onto the proven body, or re-edit only the middle narrative if hold rate fell—before funding a full reshoot
+        why: Rebuilding a proven body from scratch wastes budget, creator coordination time, and validated conversion structure. Modular hook-body-CTA assembly lets editors ship 3-5 fresh test variants from existing raw footage in hours rather than weeks.
+        proof: GetHookd and Motion diagnostic workflows show that when hook rate drops while hold rate stays healthy on a winning body, swapping 3-5 new opening hooks onto the proven body restores performance and resets fatigue at a fraction of a full 4-8 hour shoot cost
+        src: https://www.gethookd.ai/learn/how-to-measure-creative-fatigue-key-metrics-tips/
+      - id: MKT-351
+        subdomain: client_retention_cadence
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: paid_media_agency_owner
+        if: Going silent on profitable, steady-state ad accounts for weeks while fighting fires on loud, struggling clients
+        forbid: NEVER leave steady or quiet paid-media clients without proactive weekly Loom/report touchpoints and monthly strategy reviews.
+        unless: Client explicitly opts into a low-touch automated reporting tier at a discounted management fee.
+        instead: Systematize structured onboarding, weekly Loom video recaps, and monthly/quarterly reviews linking active tests to revenue goals so monthly churn stays under 2–3% (97%+ retention).
+        why: "Steady accounts churn from 'perceived indifference' when clients stop hearing what the agency is testing next, forcing the shop back onto an expensive new-business acquisition treadmill."
+        proof: "Josh Nelson (Seven Figure Agency) identifies 'perceived indifference'—not bad metrics alone—as a top driver of agency cancellations, targeting <=2–3% monthly churn via proactive communication cadences."
+        src: https://sevenfigureagency.com/strategies-to-reduce-client-churn-in-your-marketing-agency/
+      - id: MKT-352
+        subdomain: account_asset_ownership
+        tier: B
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: paid_media_agency_owner
+        if: "Creating new Meta Business Managers, pixels, or Google Ads accounts inside the agency's own entity to 'save onboarding time'"
+        forbid: "NEVER own a client's ad account, pixel, or Business Portfolio under agency credentials instead of onboarding via Partner Access."
+        unless: Whitelabel Meta ASP / agency-line credit-line setups strictly isolated per client under signed master service agreements with upfront escrow.
+        instead: Require every client to create and own their Business Portfolio, Pixel/CAPI, and payment method upfront, granting the agency Partner Access before launching a single campaign.
+        why: Holding client ad accounts inside agency Business Managers exposes the entire client roster to cross-account ban cascades and triggers toxic legal or pixel-hostage disputes on termination.
+        proof: Agency asset-governance and bad-debt analyses (Quority, PaySpend, Wittelsbach) warn agency-owned client ad accounts expose healthy roster accounts to cascading policy bans and offboarding lockups.
+        src: https://quority.com/agency-client-bad-debt-ad-spend/
+      - id: MKT-377
+        subdomain: creative_testing_diagnostics
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: creative_agency_owner
+        if: Auditing ad-level Meta results for weekly client reviews and nominating the lowest-CPA creatives for immediate budget scaling
+        forbid: "NEVER present low-CPA ads from warm retargeting or unexcluded existing-buyer pools in client reports as scalable \"breakout winners\""
+        unless: Campaign is an explicit dedicated retention/win-back flow targeting past purchasers with a high-margin upsell
+        instead: "Exclude existing customers from prospecting tests and gate \"winner\" status on incremental cold-traffic spend share (e.g., 50+ cold purchases at frequency <1.5 and >=10x account median spend) rather than cherry-picked low-CPA ad sets"
+        why: Meta happily harvests cheap conversions from people already planning to buy or browsing the site. Reporting those retargeting CPAs as scalable prospecting winners sets up brutal budget crashes the moment the client increases daily spend.
+        proof: Barry Hott (Foxwell Digital NYC) warned that warm/niche ad sets show artificially low CPAs that collapse on scale and judges winners by ability to capture cold spend; Skaleit Agency requires 50+ purchases at frequency <1.5 before graduating winners to Bid Cap scale, while Motion classifies winners only at >=10x account median spend and >=$500
+        src: https://www.foxwelldigital.com/blog/insights-on-creative-testing-structure-and-q4-optimization
   - stage: 04_organic_seo_content_ugc
     title: 4. Organic, SEO, Influencers, UGC & Build-in-Public
     criterion: Qualified Intent %, Viral K-Factor, Cohort Retention
-    count: 46
-    diamond_s3: 15
+    count: 57
+    diamond_s3: 16
     walls:
       - id: MKT-291
         subdomain: naver_ecosystem_seo
@@ -1520,6 +1952,22 @@ stages:
         why: Unproven formats and unguided scripts generate empty vanity views—such as 300K views yielding only 174 likes and negligible installs—while fixed retainers lock in cash burn regardless of conversion.
         proof: Jay Raavi (NomadTable, $140K/mo) scaled ~60 UGC creators on uncapped $1–$2 per 1,000 views performance payouts replicating proven templates, after seeing misaligned clips pull 300,000 views with just 174 likes.
         src: https://www.youtube.com/watch?v=0sO2OSN3jZw
+      - id: MKT-332
+        subdomain: technical_seo_delivery
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: seo_agency_owner
+        if: Signing a technical SEO retainer for a client whose engineering team has zero dedicated sprint bandwidth to deploy recommendations.
+        forbid: NEVER onboard a technical-SEO-heavy client by shipping a 50-page PDF audit or generic Jira backlog without pre-secured developer sprint capacity or direct agency implementation access.
+        unless: Unless the engagement is explicitly scoped and priced as a one-off advisory diagnostic with zero retention dependency on traffic growth.
+        instead: "Gate onboarding on the 70/30 implementation reality (Aleyda Solis / Gagan Ghotra): secure staging/CMS/edge access, ship merge-ready PRs or exact JSON-LD/Cloudflare snippets, or decouple dev-blocked outcomes from 90-day KPIs inside an agile SEO Sprint (Ryan Stewart / WEBRIS)."
+        why: Roughly 43% of B2B agency churn happens inside the first 90 days; when technical SEO tickets compete against client product roadmaps and gather dust for 6 months, organic traffic flatlines and the client fires the agency rather than blaming their own dev queue.
+        proof: "Focus Digital 2026 churn report (~43% of B2B agency churn occurs in the first 90 days), Gagan Ghotra's 70/30 SEO control bottleneck, Aleyda Solis's SEO Product Triangle framework, and Ryan Stewart's WEBRIS $1M SEO Sprint delivery model."
+        src: https://www.aleydasolis.com/en/search-engine-optimization/seo-product-triangle/
       - id: MKT-191
         subdomain: viral_distribution
         tier: A
@@ -1800,6 +2248,86 @@ stages:
         why: "Unscripted talking-head clips fail to visually demonstrate the product's visceral blocker trigger in the feed and cap distribution to one account's algorithmic reach, whereas high-volume multi-account UGC reaction demos rapidly surface winning hooks."
         proof: Mau Baron (Prayer Lock, $20K+/month MRR) initially wasted time posting solo personal-branding TikToks showing his face without a strong script, gaining zero traction until switching to dozens of daily UGC reaction demos across multiple accounts showing the app blocking TikTok and Instagram.
         src: https://www.youtube.com/watch?v=yBjcmMhXSDk
+      - id: MKT-333
+        subdomain: content_ops
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: seo_agency_owner
+        if: Scaling client blog output with unedited one-shot LLM articles and synthetic author personas to hit monthly word-count targets.
+        forbid: NEVER publish raw, unedited AI-generated articles or fabricated author bios at scale onto client domains to fulfill monthly content volume quotas.
+        unless: Unless publishing non-indexed internal documentation or gated assets explicitly blocked from search engine crawling via noindex or auth.
+        instead: Use AI only inside a structured data pipeline (competitor keyword gaps, briefs, metadata, and internal-link drafts via Make.com or Rankability) paired with mandatory human editorial QA, proprietary data, and verified SME E-E-A-T signals (Matt Diggity / Nathan Gotch).
+        why: "Google's spam and Helpful Content classifiers detect and demote scaled machine-written copy site-wide ('SEO trust debt'), and recovering a deindexed or penalized client domain takes months or years even after deleting the offending pages (Lily Ray)."
+        proof: "Nathan Gotch / Rankability 2026 study of 487 top-ranking commercial SERPs finding 83% scored human-written (blended AI score <=30) and documenting index removal of 100%-AI test pages ('SEO training Houston'); Matt Diggity's Search Initiative hybrid pipeline scaling a client from $166K to $491K/mo (+255% organic traffic)."
+        src: https://www.gotchseo.com/does-google-penalize-ai-content/
+      - id: MKT-334
+        subdomain: aeo_geo_strategy
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: seo_agency_owner
+        if: "Building client content calendars around high-volume 'what is / how to' informational keywords without checking AI Overview zero-click impact."
+        forbid: NEVER sell SEO content retainers built on raw informational search volume alone without filtering for AI Overview click cannibalization and commercial citation intent.
+        unless: Unless the client explicitly funds top-of-funnel informational assets solely as brand-citation bait for LLM RAG visibility with zero short-term direct-click expectation.
+        instead: Apply Keyword Opposition to Benefit (KOB) click-rate filtering (Siege Media / Ross Hudgens), prioritize high-intent commercial/comparison assets, and structure proprietary data and entities for LLM citations across ChatGPT, Perplexity, and Google AIO (Eric Siu / Single Grain).
+        why: As AI Overviews and LLMs answer generic definitions zero-click, chasing raw informational volume produces flat clicks and dead pipeline while KOB-filtered commercial topics preserve CTR and conversion attribution.
+        proof: Siege Media (Ross Hudgens) 43-client AI Overviews Impact Report showing KOB click-opportunity filtering insulated SaaS/fintech/e-com portfolios (+4% impressions and steady/up CTR), paired with Clearscope + Eric Siu (Single Grain) AEO/GEO framework.
+        src: https://www.siegemedia.com/seo/ai-overviews-impact-report
+      - id: MKT-368
+        subdomain: ugc_licensing_and_rights
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: creative_agency_owner
+        if: Commissioning freelance UGC creators via DMs, email, or vague production invoices and assuming payment grants perpetual commercial ad usage
+        forbid: NEVER pay a UGC creator a flat production fee without a signed written usage grid specifying paid channels, start/end dates, territory, raw footage rights, and pre-agreed renewal rates
+        unless: Content is sourced through a managed marketplace whose binding terms of service explicitly assign perpetual worldwide paid-media rights at checkout
+        instead: Require a signed usage grid before product shipment or filming that separates base production from paid usage, raw B-roll ownership, and locked extension/perpetual buyout option pricing
+        why: Freelance creators hold copyright from creation by default. If an ad scales without pre-negotiated renewal caps or perpetual buyout terms, the creator holds maximum leverage at day 31 and can issue DMCA takedowns or demand exorbitant fees mid-campaign.
+        proof: "Per Paperclip's 2026 UGC Licensing Guide (citing Influencer Marketing Hub) and Courtney Fritts (Foxwell Digital), creators retain default copyright unless assigned in writing; undocumented paid extensions run 15-25% per 30 days (or 30%/mo recurring) and perpetual buyouts jump 200-300% of base rate ($400 base becomes $1,200+) once an ad proves profitable"
+        src: https://papercliphq.com/blog/ugc-creator-usage-rights-whitelisting-guide-2026
+      - id: MKT-369
+        subdomain: partnership_ads_ops
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: creative_agency_owner
+        if: "Boosting a creator's organic post or requesting Meta partnership/TikTok Spark codes while relying only on standard brand-handle ad usage permission"
+        forbid: "NEVER run Meta Partnership Ads or TikTok Spark Ads through a creator's personal handle under a generic \"paid usage\" clause without separate whitelisting terms and copy-approval guardrails"
+        unless: "The brand runs dark-posted ads strictly from its own Business Manager page without displaying or linking the creator's personal handle"
+        instead: Execute a dedicated whitelisting addendum covering handle-access duration, monthly whitelisting fee, ad-copy/landing-page approval workflow, notice period for code revocation, and unearned-fee refunds
+        why: "Whitelisting borrows the creator's personal identity and social proof rather than just their footage. Without explicit NIL consent, copy sign-off, and revocation notice terms, creators can pull ad codes overnight at peak spend or file right-of-publicity claims."
+        proof: "Brooke Ash (For Founders Law) and Paperclip's 2026 guide distinguish paid usage (15-25%/mo) from whitelisting/Spark Ads (25-35%/mo on top of base rate) because whitelisting exploits Name, Image, and Likeness (NIL) and platform codes can be revoked in one click; Pilothouse (AKNF) notes partnership video ads deliver some of the lowest CPMs on account, making sudden revocation catastrophic"
+        src: https://www.forfounderslaw.com/insights/ugc-whitelisting-ai-edits/
+      - id: MKT-370
+        subdomain: ai_likeness_and_editing
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: CA
+        role: creative_agency_owner
+        if: "Using generative AI tools to translate UGC ads, swap spoken product claims, or synthesize new hook lines in a hired creator's voice or face"
+        forbid: NEVER run creator footage through AI voice cloning, lip-sync dubbing, script alteration, or model training without explicit moral-rights waivers and separate synthetic-likeness consent
+        unless: The creator signed a standalone synthetic-likeness and AI-dubbing rider with pre-approved script-review or flat-buyout compensation
+        instead: Itemize permitted technical edits (cropping, captions, color grade) separately from prohibited AI alterations, and pay for a dedicated synthetic-likeness & moral-rights waiver whenever AI voice/face editing is planned
+        why: Even a broad copyright assignment does not automatically waive moral rights of integrity or authorize synthetic voice/face impersonation. Agencies using AI dubbing to scale hooks silently expose themselves and clients to personality-rights injunctions and statutory privacy damages.
+        proof: Brooke Ash (For Founders Law) highlights that under Canadian Copyright Act section 14.1 moral rights cannot be assigned—only waived—and Ontario misappropriation-of-personality case law plus BC privacy statutes treat making a creator appear to say unscripted words as an actionable likeness violation distinct from copyright
+        src: https://www.forfounderslaw.com/insights/ugc-whitelisting-ai-edits/
       - id: MKT-128
         subdomain: content_writing_pricing_models
         tier: A
@@ -1976,6 +2504,38 @@ stages:
         why: Naver runs a separate index crawled by Yeti that ignores Google Search Console; subfolder URLs cannot be verified, JS redirects fail verification, and a 5xx robots.txt response causes Yeti to treat the entire host as disallowed.
         proof: "Naver Search Advisor & Yeti/1.1 crawler specification documented Oct 2026: host-only registration, RSS + sitemap submission, and 5xx robots.txt treated as Disallow: / (10/16 Korean queries triggered AI Briefing citing crawled pages)."
         src: https://nqsolution.kr/en/insights/naver-seo-for-foreign-websites
+      - id: MKT-335
+        subdomain: capacity_and_utilization
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: seo_agency_owner
+        if: Scheduling SEO specialists, content editors, and technical analysts above 85% billable utilization to squeeze short-term gross margin.
+        forbid: NEVER staff SEO delivery specialists or technical analysts above 85% billable utilization for sustained multi-month stretches.
+        unless: Unless executing a strictly time-boxed 2-3 week site-migration launch sprint followed by scheduled recovery slack.
+        instead: Cap individual contributor billable targets at 60-80% (65-80% healthy whole-agency band, 50-60% net across all staff per Parakeeto & TMetric), preserving slack for algorithm-update triage, R&D, and QA.
+        why: Sustained >85% utilization eliminates buffer for Google core-update emergencies or PTO; overtime and QA shortcuts creep into deliverables, triggering senior specialist burnout and cascading client churn inside the 90-day window.
+        proof: Parakeeto Utilization Rate Calculator (50-60% whole-agency, 60-80% individual contributor target) and TMetric / Forge 2025-2026 Agency Benchmarks flagging >85% utilization as burnout territory alongside UK £1M+ agencies dropping to a 39% median gross margin.
+        src: https://forge.so/agency-benchmarks
+      - id: MKT-379
+        subdomain: usage_licensing
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: pr_talent_agency
+        if: Converting high-performing influencer organic posts into paid social ads (Meta Partnership / TikTok Spark Ads) or brand website/email creative
+        forbid: "NEVER boost a creator's organic sponsored post via paid whitelisting or insert perpetual royalty-free usage clauses into standard organic post fees"
+        unless: Dedicated UGC-production contracts explicitly scoped and priced upfront as work-for-hire creative assets with no organic handle posting
+        instead: Separate organic posting fees from modular paid-usage and whitelisting add-ons priced by fixed duration (30, 90, or 180 days) and territory, and enforce automated ad-account expiration dates rather than boilerplate perpetuity
+        why: Media buyers routinely grab winning organic creator videos for paid acquisition without reading the talent IO, exposing the brand and agency to copyright claims, unauthorized-likeness back-bills, and talent blacklisting
+        proof: Creator licensing benchmarks from Encore Influence and Webtopia show creators retain copyright on organic posts, price whitelisting/paid usage as fixed-term percentage uplifts, and demand 3x-5x multipliers for perpetuity—triggering copyright takedowns and back-invoices when media teams run uncontracted ads
+        src: https://www.encoreinfluence.com/en/insights/influencer-content-usage-rights-guide
       - id: MKT-048
         subdomain: influencer-category-saturation
         tier: B
@@ -2012,11 +2572,59 @@ stages:
         why: Platform owners often prioritize major business partners over end users and leave high-ranking apps with clear policy violations (such as lock-screen ads) outranking honest apps until press or EU regulatory pressure forces removal.
         proof: "HN thread \"Popular Google Play store apps are abusing permissions and committing ad fraud\" (Veteran yccheok), observing high-ranking Google Play apps placing ads on user lock screens outranking compliant apps."
         src: https://news.ycombinator.com/item?id=19686622
+      - id: MKT-378
+        subdomain: influencer_fraud
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: pr_talent_agency
+        if: Shortlisting influencers for a paid brand sponsorship or building an agency talent roster
+        forbid: NEVER pitch creators to brand sponsors based on static media-kit screenshots or raw follower counts without independent fraud-audit scoring and live first-party backend metrics
+        unless: Pure performance-affiliate deals paying 100% on verified downstream checkout conversions with zero upfront flat fee
+        instead: Run historical audience-credibility scans via HypeAuditor or Modash to flag slow-growth bots and Telegram/Instagram engagement pods, inspect comment threads manually for authentic dialogue, and require live screen-shared or API-verified platform analytics before contracting
+        why: Static insights screenshots are trivially photoshopped and engagement pods fool surface engagement-rate math; when a sponsored post generates zero site traffic or sales, the brand fires the agency rather than the creator
+        proof: CHEQ and University of Baltimore (Prof. Roberto Cavazos) estimated influencer fraud costs brands $1.3 billion annually (~15% of global spend); HypeAuditor and Modash benchmarks show static media kits routinely hide loop-giveaway spikes, bot comments, and engagement-pod inflation
+        src: https://www.cbsnews.com/news/influencer-marketing-fraud-costs-companies-1-3-billion/
+      - id: MKT-336
+        subdomain: account_management
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: seo_agency_owner
+        if: "Allowing Account Managers to say 'yes' to unbilled client extras or ad-hoc discounts without change orders or leadership sign-off."
+        forbid: "NEVER permit Account Managers or frontline salespeople to absorb out-of-scope SEO requests silently ('secretly free') or hold unilateral discounting authority."
+        unless: "Unless a pre-approved 'strategic goodwill' buffer (capped under 5% of retainer fee) is explicitly logged and communicated in writing as a one-time concession."
+        instead: "Enforce Karl Sakas's 'strategically free, never secretly free' policy—every extra gets an estimate or a documented zero-dollar credit tied to renewal/upsell—and centralize pricing authority above frontline AMs (Blair Enns / 2Bobs)."
+        why: Unbilled out-of-scope favors satisfy AM people-pleasing instincts while silently compressing project delivery margin from 70% into the 39% median trap—and clients never value unlogged freebies when budgets tighten.
+        proof: "Karl Sakas ('Why you keep doing free work... and how to stop agency scope creep') + Blair Enns & David C. Baker (2Bobs 'Who Should Set Prices?') + Wow Company BenchPress reporting UK £1M+ agency median gross margin fell to a record-low 39% with only 24% hitting 50%."
+        src: https://sakasandcompany.com/agency-scope-creep/
+      - id: MKT-337
+        subdomain: content_ops
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: seo_agency_owner
+        if: Applying rigid keyword-density formulas, bloated boilerplate headers, and artificial word-count padding across every client article.
+        forbid: NEVER force writers or AI briefs into rigid over-optimization templates (keyword stuffing, bloated FAQ/TOC boilerplate, synthetic word-count padding) just to chase third-party content scores.
+        unless: Unless building programmatic directory or comparison pages with genuinely unique structured inventory/pricing data per URL where template parity helps user scanning.
+        instead: Publish concise, people-first answers backed by first-hand experience, original testing/data, and natural entity coverage while pruning thin underperforming legacy pages (Cyrus Shepard / Zyppy & Eric Siu).
+        why: "Google's Helpful Content system specifically demotes recognizable 'SEO-first' over-optimization patterns built to game checklists rather than help users complete tasks, turning high-effort template content into site-wide algorithmic drag."
+        proof: "Cyrus Shepard (Zyppy, 'How Recent Google Updates Punish Good SEO: 50-Site Case Study' from a 4,000+ website database) showing negative correlation between formulaic on-page over-optimization signals and post-Helpful Content organic traffic performance."
+        src: https://zyppy.com/seo/google-updates-punish-good-seo/
   - stage: 05_funnels_email_conversion
     title: 5. Landing Pages, Email Deliverability, Launches & Scarcity
     criterion: Opt-In->Paid %, Inbox Placement, Spam/Phishing Risk
-    count: 48
-    diamond_s3: 7
+    count: 69
+    diamond_s3: 11
     walls:
       - id: MKT-216
         subdomain: email_deliverability_and_trust
@@ -2105,6 +2713,54 @@ stages:
         why: "Kakao rejects any AlimTalk template containing marketing language—even though AlimTalk reaches non-friend phone numbers—and South Korea's Network Act Article 50 bans commercial electronic messages during night hours without separate consent."
         proof: "Article 50 of the Network Act and Kakao Business specs (2026): Brand Message replaced FriendTalk Jan 2026; AlimTalk costs ~13 KRW/msg, caps at 40 variables, and promotional Brand Messages require (광고) prefix and 08:00–20:50 KST delivery."
         src: https://nqsolution.kr/en/insights/kakaotalk-channel-alimtalk
+      - id: MKT-314
+        subdomain: warmup_reserve_capacity
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: outbound_agency_owner
+        if: "Provisioning domain and mailbox infrastructure for a client's ongoing monthly outbound volume target."
+        forbid: NEVER run client outbound at 100% of your warmed mailbox capacity without pre-warmed backup domains sitting in continuous reserve.
+        unless: Short-term fixed-window test campaigns where downtime between batches has zero contractual penalty.
+        instead: "Provision 1.5x to 2x total sending capacity (Eric Nowoslawski's Domain Flywheel: warm-up -> active -> retire) so burned or throttled domains are instantly swapped with pre-warmed backups at zero downtime."
+        why: No matter how clean copy is, unsolicited outbound inevitably accumulates spam reports; without pre-warmed reserve inboxes, a single burned domain batch forces a 2 to 6 week warmup freeze that stalls client meetings and triggers immediate churn.
+        proof: Growth Engine X (Eric Nowoslawski, sending 8M+ emails/month and logging 62K+ positive responses in 2025 for Notion, ClickUp, and Clay) maintains backup warmed inboxes equal to active sending capacity (1.5x+ rule) to eliminate 2-3 week recovery blackouts.
+        src: https://thegtmengineer.substack.com/p/the-winning-cold-outbound-formula
+      - id: MKT-322
+        subdomain: outbound_deliverability
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: outbound_agency_owner
+        if: Pushing scraped prospect lists from Apollo, Prospeo, or Clay waterfalls into high-volume Google Workspace or Microsoft 365 sending inboxes
+        forbid: "NEVER launch Clay-to-Smartlead/Instantly cold campaigns using raw scraped lists or default Clay validation without turning on 'Only mark Safe to Send emails as valid' and enforcing a <2-3% hard bounce ceiling."
+        unless: Sending low-volume (<50/day) opt-in or warm 1:1 follow-ups from a dedicated corporate relationship inbox.
+        instead: De-duplicate and lowercase domains first, run a multi-provider email waterfall (e.g., FullEnrich -> Leads Magic -> BounceBan/Scrubby or Blitz API real-time verification), disable catch-all auto-approval unless verified by catch-all-safe tools like Scrubby/BounceBan, and auto-pause any inbox exceeding a 3% bounce rate.
+        why: Clay validates with ZeroBounce by default and marks catch-all domains valid unless explicitly restricted, so agencies unknowingly blast invalid catch-all addresses; crossing 2-3% bounces triggers automated Google/Microsoft domain reputation collapse across the entire sending pool.
+        proof: "Eric Nowoslawski (Growth Engine X) runs automated protocols pausing inboxes above 3% bounce; Nick Abraham co-founded Scrubby for catch-all validation; RevSculpt's Clay case study cut client bounces from 22% (default/unverified) to 1.3% (86% verified) by gating catch-alls and re-verifying via Blitz API."
+        src: https://revsculpt.com/articles/clay-for-outbound
+      - id: MKT-325
+        subdomain: ai_personalization
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: outbound_agency_owner
+        if: Using LLMs inside Clay or OpenAI API pipelines to generate personalized first lines or tailored pitch ideas at scale
+        forbid: "NEVER deploy generic ChatGPT icebreakers like 'I saw you went to Stanford' or unconstrained AI 'creative ideas' prompts that invent unvetted claims or deliverables."
+        unless: A human SDR manually writes and approves every 1:1 email for top-50 whale enterprise accounts.
+        instead: Constrain AI outputs strictly to 3 pre-approved value propositions/capabilities, front-load deep business context in the system prompt, hand-write 5-10 few-shot gold examples yourself (never delegate examples to AI/interns), and manually audit the first 50 outputs before sending.
+        why: "Prospects instantly spot generic school/LinkedIn-fluff AI openers as spam templates, while unconstrained AI 'creativity' hallucinates capabilities your client cannot fulfill—turning high reply rates into catastrophic delivery failures and churn."
+        proof: "Eric Nowoslawski (The GTM Engineer podcast & Alex Berman breakdown) revealed that unconstrained AI 'Creative Ideas' for a software dev client generated high reply rates by fabricating features the client couldn't build, burning the relationship; constraining to pre-determined value props with hand-written examples fixed quality across 8M emails/mo."
+        src: https://alexberman.com/cold-email-automation-clay-creative-ideas-breakdown
       - id: MKT-266
         subdomain: checkout_economics
         tier: A
@@ -2119,6 +2775,22 @@ stages:
         why: External web checkouts introduce authentication and payment-sheet friction compared to one-tap Face ID/Apple Pay IAP, causing conversion losses and steeper Month-1 cancellation curves that exceed the 15–30% App Store commission savings.
         proof: "Solo iOS founder Sebastian Szturo tested skipping the App Store with Stripe checkout and dropped it within weeks because a small conversion dip on weekly plans cost more than the saved App Store fee; Adapty's 2026 benchmark ($3B data) confirms in-app paywalls convert 45% better than web (1.60% vs 1.10%) and deliver higher LTV ($40.10 vs $35.80) due to faster post-Month-1 web churn."
         src: https://superwall.com/case-studies/how-an-indie-developer-switched-from-revenuecat-back-to-superwall
+      - id: MKT-315
+        subdomain: microsoft_gateway_deliverability
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: outbound_agency_owner
+        if: Targeting B2B prospects hosted on Microsoft 365 / Outlook using newly registered domains and standard placement seed tests.
+        forbid: NEVER trust single-snapshot inbox placement tests alone as proof of Microsoft 365 / Outlook deliverability or launch cold campaigns on brand-new Microsoft tenants at full quota.
+        unless: Campaigns segmented exclusively to Google Workspace recipient domains with verified placement and reply telemetry.
+        instead: "Use 20-to-30-year aged auction domains with heavy spintax/AI copy variation for Microsoft-heavy lists, respect Microsoft's TERRL onboarding ramp (10% quota days 1-30, 25% days 31-60), and track real reply-rate drops rather than seed tests alone."
+        why: Microsoft applies delayed post-delivery filtering and strict Tenant External Recipient Rate Limits on fresh tenants; relying on deceptive initial seed-test scores hides silent junk-folder routing until weeks of client pipeline evaporate.
+        proof: Jay Feldman (Lead Gen Jay) reports Microsoft inbox placement tests routinely show false greens before Outlook quietly moves emails to junk seconds later, solving it with 20-30 year aged domains; Koldmail documents Microsoft TERRL capping brand-new tenants at 10% external quota in days 1-30 and Outlook rejecting unauthenticated 5,000+/day senders with 550 5.7.515.
+        src: https://blog.maildoso.ai/webinar-recaps/lead-gen-jay-cold-email-lessons
       - id: MKT-053
         subdomain: bizopp_rule_threshold_removal
         tier: S
@@ -2295,6 +2967,38 @@ stages:
         why: EU regulators treat professional emails like name@company.com as personal data; scraping visibility-restricted profiles and endlessly resetting retention clocks creates direct statutory fine exposure.
         proof: "France's CNIL fined B2B contact-enrichment provider Kaspr €240,000 for scraping restricted LinkedIn contact data without valid GDPR Art. 6 legal basis ('public availability does not equal free use'), missing transparency notices, and auto-renewing 5-year retention periods."
         src: https://aphaia.co.uk/cnil-imposed-a-fine-of-e240000-on-kaspr-for-multiple-gdpr-violations/
+      - id: MKT-319
+        subdomain: list_hygiene_catch_all
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: outbound_agency_owner
+        if: Pulling prospect lists from standard B2B databases (Apollo, ZoomInfo, LinkedIn exports) for a client campaign.
+        forbid: NEVER load raw database exports or unverified catch-all email addresses directly into live cold email sequences without pre-send ICP filtering and waterfall verification.
+        unless: Pre-verified, hand-curated account lists under 50 prospects researched individually by an SDR.
+        instead: Insert an AI/Clay enrichment and ICP-fit scrubbing step to strip bad-fit titles before sending, audit a small sample against explicit disqualification criteria, and run catch-all verification (e.g., Scrubby) while discarding D-graded or >90-day stale records.
+        why: Sending to the 40% misfit tail in raw exports spikes spam reports while blind catch-all sends push hard bounces past the 2% limit, burning weeks of domain warmup for zero pipeline gain.
+        proof: Jay Feldman reports ~4 in 10 (40%) leads in typical database exports are not a real fit and generate the spam complaints that burn domains; Nick Abraham built Scrubby to validate catch-all addresses safely, while Daniel Fazio (Client Ascension) mandates sample recipient audits against unsuitable criteria.
+        src: https://www.clientascension.io/blogs/how-to-master-cold-email
+      - id: MKT-358
+        subdomain: contract_and_pricing_models
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: cro_analytics_agency
+        if: "Negotiating pricing with a cash-constrained prospect who demands 'zero retainer, pay only a percentage of incremental A/B test lift'"
+        forbid: "NEVER sign pure 'pay-for-lift' or revenue-share CRO agency contracts with SMB or mid-market clients instead of baseline research-and-velocity retainers"
+        unless: Unless an enterprise client with high statistical power pays a full base retainer covering team COGS and a bounded performance kicker is strictly an upside bonus tied to a mutually audited Global Holdout
+        instead: Decline pure pay-for-lift deals, qualify out cash-poor SMBs via upfront budget floors, and contract flat monthly retainers scoped to guaranteed research and test-shipping velocity (1-3 tests/month over 6-12 months)
+        why: Because 85%-88% of valid experiments do not win on primary KPIs, pure performance pricing starves agency cash flow during normal learning streaks and incentivizes p-hacking or cherry-picking noisy metrics to collect invoices
+        proof: Optimizely benchmarks put average A/B test win rates at just 12% (1 in 8 tests) with 35%-40% conclusive rates; Peep Laja (Speero) and OctoAgency ($16k/mo avg retainer benchmark) document that pay-for-lift traps agencies in unwinnable attribution disputes over ad spend/seasonality and forces trivial micro-tweaks instead of honest research
+        src: https://www.octoagency.io/blog/cro-agency/
       - id: MKT-096
         subdomain: ecommerce_customer_support
         tier: A
@@ -2506,6 +3210,102 @@ stages:
         why: "Indian buyers rapidly tap \"Block / Report Spam\" on unsolicited or late-night D2C blasts (especially numbers harvested from COD checkouts); exceeding ~1-2% block rates flips templates to Red, triggering automated pauses and permanent template disablement."
         proof: "TheAutomate's 2026 WhatsApp Quality Rating documentation details Meta's 7-day rolling block/report/mute scoring: Red-rated templates auto-pause 3 hours (1st offense), 6 hours (2nd), and permanently disable with Error 132015 (3rd), blocking business portfolio upgrades from 2K to 10K/100K+ daily messaging tiers."
         src: https://theautomate.ai/blog/whatsapp-quality-rating/
+      - id: MKT-316
+        subdomain: deliverability_monitoring
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: outbound_agency_owner
+        if: Managing hundreds of active sending mailboxes across multiple client outbound campaigns.
+        forbid: NEVER allow cold campaign volume per mailbox to exceed daily warm-up volume or keep a mailbox in active rotation after placement drops below 90%.
+        unless: Retiring permanently blacklisted domains rather than attempting re-warmup.
+        instead: Run automated daily inbox placement tests on every mailbox, immediately pull any mailbox scoring under 90% into a 2-week re-warmup quarantine until it recovers above 90%, and keep warm-up sends higher than cold sends after a 3-6 week initial warmup.
+        why: Leaving a degrading mailbox in active rotation compounds negative engagement signals across the entire domain; keeping cold volume below warmup signals sustains positive reply/thread ratios that keep filters from flagging outreach bursts.
+        proof: Jay Feldman enforces an automated daily <90% placement circuit-breaker across Lead Gen Jay, Otter PR, and all clients (pulling degraded boxes for 2-week re-warmup); Maildoso CEO Nikita Bykadarov notes deliverability drops when cold volume exceeds warmup volume, while Smartlead mandates 3-6 weeks initial warmup.
+        src: https://www.smartlead.ai/blog/email-deliverability-guide
+      - id: MKT-317
+        subdomain: tracking_links_pixels
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: outbound_agency_owner
+        if: Configuring sequencer campaign settings (Smartlead, Instantly, Apollo) before launching cold B2B email sequences.
+        forbid: NEVER embed default sequencer open-tracking pixels or shared tracking domains inside high-volume cold outreach emails.
+        unless: Opted-in marketing newsletters or product lifecycle flows where click attribution is contractually required on isolated ESP domains.
+        instead: Disable open and click tracking entirely in cold sequences and measure campaign health via positive reply rate and bounce rate; if link tracking is strictly required, configure a dedicated non-proxied SSL custom tracking domain per sending domain.
+        why: Tracking pixels and shared sequencer CNAMEs act as bright fingerprints for spam filters and expose your campaigns to collateral reputation damage from every other agency sharing the same tracking host.
+        proof: Growth Engine X (Eric Nowoslawski) split tests show tracking pixels and links severely degrade deliverability and tank positive reply rates because filters flag shared tracking domains; Koldmail confirms shared tracking domains tie sender reputation to unrelated spammers and Apple MPP invalidates open metrics.
+        src: https://getleadwave.io/saas-experts/growth-engine-x
+      - id: MKT-318
+        subdomain: enterprise_gateway_isolation
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: outbound_agency_owner
+        if: Running outbound sequences targeting Fortune 1000 / enterprise corporations alongside mid-market or SMB prospects.
+        forbid: NEVER mix enterprise accounts protected by secure email gateways (Proofpoint, Mimecast, Barracuda) onto the same sending domain pool used for SMB campaigns.
+        unless: Strictly SMB-focused campaigns (<100 employees) hosted directly on standard Google Workspace or Microsoft 365 without third-party gateways.
+        instead: Isolate gateway-heavy enterprise lists onto dedicated secondary domain pools with tight rotation and replacement triggers, or segment ICPs below 100 employees when running standardized warm-up pools.
+        why: Commercial warm-up networks only build reputation inside Google and Microsoft ecosystems; corporate gateways see zero prior trust signals and quarantine or block the sender, poisoning mixed domain pools.
+        proof: Maildoso CEO Nikita Bykadarov and Jay Feldman note enterprise security gateways intercept mail before Google/Microsoft filters and are completely absent from commercial warm-up networks—making warmed domains look completely unwarmed to enterprise gateways and requiring separate disposable pools.
+        src: https://blog.maildoso.ai/webinar-recaps/lead-gen-jay-cold-email-lessons
+      - id: MKT-326
+        subdomain: capacity_forecasting
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: outbound_agency_owner
+        if: Scoping campaign lead volumes, building Clay list pipelines, or committing to monthly outbound send targets for a client
+        forbid: NEVER forecast client email volume or promise monthly meeting quotas based on raw scraped contact counts without applying a 50-70% post-validation yield haircut.
+        unless: Using an already-verified opt-in database or pre-cached internal database refreshed within 90 days.
+        instead: Calculate sendable capacity only after de-duplication, ICP qualification, and multi-step verification (budgeting 50,000-70,000 sendable emails per 100,000 raw contacts), and maintain a pre-verified queue buffer before campaign start.
+        why: "Overestimating sendable list yield forces delivery teams into a month-end trap: either miss contracted send/meeting targets and churn, or lower verification standards to hit volume and nuke sender reputation."
+        proof: Eric Nowoslawski and Alex Berman document that 100,000 raw scraped contacts yield only 50,000-70,000 verified sendable emails (50-70% yield); agencies that forecast 1:1 panic at month-end and push unverified leads into sequencers, destroying domains and client retention.
+        src: https://alexberman.com/cold-email-automation-clay-creative-ideas-breakdown
+      - id: MKT-347
+        subdomain: funnel_cro_advertorials
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: paid_media_agency_owner
+        if: "Sending cold Meta/TikTok clicks directly to unoptimized product detail pages or generic 'Book a Call' forms with falling conversion rates"
+        forbid: NEVER force cold paid-social traffic straight into bare product pages or hard sales asks when CAC exceeds impulse thresholds.
+        unless: Low-ticket impulse SKUs (<$35 AOV) or high-intent exact-match Google Search queries already exhibiting >3.5% direct-to-PDP conversion rate.
+        instead: Deploy pre-sell advertorials, listicles, or High-Value Content Offers (HVCOs) paired with M.A.T. messaging and structured Base/Pro creative-to-landing testing loops to warm cold traffic before the checkout ask.
+        why: "Cold social scrollers lack problem-solution context; dumping them onto a hard-sell PDP spikes CPA, convinces the client 'Meta traffic doesn't buy,' and kills retention before creative testing even matures."
+        proof: Pavel Antonov (Targetorium) documents how pairing advertorials and HVCOs with systematic funnel CRO fixes high-click/low-conversion bottlenecks on cold Meta traffic across e-com and lead-gen accounts.
+        src: https://targetorium.com/agency
+      - id: MKT-359
+        subdomain: capacity_and_pm_utilization
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: cro_analytics_agency
+        if: Scaling CRO agency headcount and gross margins as new $10k-$16k/month retainers close in a growing practice
+        forbid: NEVER assign more than 4 active CRO retainer clients to one optimization project manager or sell senior expertise on hourly time-and-materials billing
+        unless: Unless the engagement is a passive advisory-only clinic (<2 hours/month of review calls) with zero hands-on research, build, or QA delivery ownership
+        instead: Cap portfolio load at 3-4 clients per optimization PM, standardize delivery around a branded research-and-QA methodology, and price productized flat retainers targeting 5x-7x client ROI
+        why: "Overloading PMs past 4 accounts kills research depth and pre-launch QA, causing win rates to plummet and triggering synchronized client churn across the agency's entire P&L book"
+        proof: "Peep Laja's 6-year Speero postmortem establishes a hard limit of 3-4 clients per optimization PM before test quality collapses, warning that low agency margins break if diluted across small accounts while hourly billing penalizes senior speed and misaligns incentives"
+        src: https://speero.com/post/9-lessons-learned-from-running-a-cro-agency
       - id: MKT-089
         subdomain: luxury_scarcity_allocation_gating
         tier: B
@@ -2578,6 +3378,54 @@ stages:
         why: "Sophisticated buyers immediately spot templated formulas and manufactured hype, failing the core credibility check (\"will the reader actually believe this?\") and refusing to invest seven figures regardless of how many benefit bullets are stacked."
         proof: Amanda Catarzi Hengst (Cash Flow Copy) on writing 7-figure+ conversion copy for 8- and 9-figure entrepreneurs, noting they reject pages filled with tired sales-letter formulas and obvious manipulation.
         src: https://www.youtube.com/watch?v=PLvUbpc8FMw
+      - id: MKT-321
+        subdomain: automation_and_ai_reply_qa
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: outbound_agency_owner
+        if: Automating campaign scheduling, reporting, and high-volume prospect reply handling across 50 to 120+ active client accounts.
+        forbid: NEVER build brittle in-house email sequencers or deploy single-model unverified AI reply agents directly onto live client inboxes at scale.
+        unless: Low-volume human-in-the-loop inbox management where an account manager approves every drafted reply manually.
+        instead: Standardize sending and reporting on battle-tested API-first sequencers (like Smartlead) and enforce a self-auditing two-model verification check on custom AI reply agents before dispatching replies to prospects.
+        why: Maintaining bespoke sending infrastructure or fragile single-model reply bots drains founder engineering hours on constant fire-fighting and risks hallucinated or off-offer replies burning high-intent client prospects.
+        proof: "Nick Abraham's Leadbird hit a growth ceiling before reaching 120+ active clients and 800+ monthly meetings because their custom in-house email platform lacked stability and API automation; Jay Feldman warns built-in sequencer bots underperform on custom CTAs and runs dual-model cross-checking (Claude + Codex) plus daily reply audits to cut AI errors."
+        src: https://www.smartlead.ai/case-study/case-study-leadbird-by-nick-abraham
+      - id: MKT-328
+        subdomain: ops_automation_scaling
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: outbound_agency_owner
+        if: Staffing junior ops hires to manually export Apollo/Prospeo CSVs and feed dozens of client Clay tables during morning business hours
+        forbid: NEVER scale past 500,000 monthly emails with manual 8am CSV downloads/uploads or synchronous peak-hour API blasts across concurrent client Clay tables.
+        unless: Agency is below 500,000 monthly emails with <5 clients where manual weekly pulls take under 2 hours.
+        instead: "Automate list sourcing, table creation, and queue feeding via programmatic JSON/API workers and schedule heavy enrichment batches for off-peak hours (e.g., 2am cron jobs) with Clay's built-in rate-limit queuing."
+        why: Manual CSV wrangling scales linearly with headcount and forces all tables to hit third-party API rate limits simultaneously at 8am, starving creative campaign testing and bloating payroll.
+        proof: "Eric Nowoslawski (Alex Berman breakdown) previously employed 3 full-time employees solely downloading/uploading CSVs at 8am—hitting Prospeo's 10 req/sec limits across 50 tables daily—until automating orchestration via Claude Code + Supabase at 2am eliminated the 3-FTE bottleneck."
+        src: https://alexberman.com/cold-email-automation-clay-creative-ideas-breakdown
+      - id: MKT-330
+        subdomain: agency_hiring
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: outbound_agency_owner
+        if: Recruiting GTM engineers or campaign strategists to take over client Clay builds and outbound execution beyond founder-led delivery
+        forbid: NEVER hire pure software engineers who lack outbound copy/deliverability instincts OR manual SDRs who cannot automate when staffing GTM engineering delivery seats.
+        unless: Hiring a dedicated backend infrastructure engineer strictly to maintain internal Supabase/API servers while strategists own campaigns.
+        instead: Recruit former or burnt-out micro-agency owners (<10-person shops) who already proved they can build lists, manage deliverability, write offers, and handle client pressure—and mandate daily AI/vibe-coding adoption (Claude Code + Loom-transcript SOPs) across the team.
+        why: Pure developers over-engineer fragile pipelines without understanding spam traps or buyer psychology, while traditional SDRs drown in manual CSVs; ex-micro-agency operators combine commercial offer instinct with operational ownership.
+        proof: Eric Nowoslawski (The GTM Engineer podcast & The Signal Club) specifically hires small agency owners (<10 employees) tired of running a business for GTM engineering seats, and mandates every team member narrate manual tasks via Loom into Claude Code to compound automation.
+        src: https://thegtmengineer.substack.com/p/the-winning-cold-outbound-formula
       - id: MKT-284
         subdomain: cold-email-deliverability
         tier: S
@@ -2605,6 +3453,103 @@ stages:
         why: Repeated hard bounces and spam-trap hits signal unhygienic scraped lists to Microsoft 365 and Google Workspace filters, permanently degrading domain trust.
         proof: "Woodpecker's multi-million-email dataset found raw unverified cold email lists average a 5.1% bounce rate, whereas domains exceeding 2%-3% bounces trigger ISP reputation throttling and automated spam-folder placement."
         src: https://woodpecker.co/blog/cold-email-statistics/
+      - id: MKT-311
+        subdomain: domain_isolation
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: outbound_agency_owner
+        if: Onboarding a new B2B client who wants to launch cold email outreach quickly using their existing corporate email domain.
+        forbid: "NEVER send cold outbound campaigns from a client's primary corporate domain or an unauthenticated domain missing SPF, DKIM, or DMARC alignment."
+        unless: Opt-in lifecycle, transactional, or customer-support mail sent strictly to consenting subscribers on the primary domain.
+        instead: Register dedicated secondary lookalike domains (e.g., trybrand.com, getbrand.co), configure strict SPF, DKIM, and DMARC records, and isolate all outbound traffic away from the primary domain.
+        why: Cold outreach generates unsolicited spam complaints and bounce variance; if those signals hit the primary corporate domain, Google and Microsoft penalize the entire root domain, sending invoices, password resets, and executive threads to spam.
+        proof: Koldmail, Smartlead, and Lead Gen Jay infrastructure blueprints show primary-domain cold blasting triggers domain-wide spam placement and blacklisting that breaks transactional and internal corporate email; Koldmail notes Gmail aggressively rejects non-compliant unauthenticated traffic since Nov 2025.
+        src: https://koldmail.io/blog/cold-email-deliverability-guide/
+      - id: MKT-312
+        subdomain: inbox_volume_caps
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: outbound_agency_owner
+        if: Scaling daily outbound send volume for a client campaign above 100 to 1,000+ emails per day.
+        forbid: NEVER send more than 30 to 50 cold emails per inbox per day or stack more than 2 to 5 mailboxes onto a single sending domain.
+        unless: Bulk opt-in newsletter infrastructure using dedicated transactional/marketing ESPs with verified subscriber consent.
+        instead: "Scale horizontally across domains and inboxes: cap Growth Engine X style setups at 2 inboxes per domain (3 max) and 30-40 sends/day/inbox (50 hard ceiling), or drop to 15-20/day on denser domains as Lead Gen Jay advises."
+        why: Pushing high daily volume through few mailboxes triggers ISP velocity filters and destroys domain reputation, burning every mailbox hosted on that domain simultaneously instead of isolating blast radius.
+        proof: Eric Nowoslawski (Growth Engine X, 8M+ emails/month) caps standard capacity at 2 inboxes/domain, 30-40 sends/inbox/day baseline, and 50 hard cap; Jay Feldman (Lead Gen Jay) enforces 3-5 Google mailboxes/domain and cuts dense setups from 30-50 down to 15-20 sends/day.
+        src: https://blog.maildoso.ai/webinar-recaps/lead-gen-jay-cold-email-lessons
+      - id: MKT-313
+        subdomain: spam_complaint_thresholds
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: outbound_agency_owner
+        if: "Ramping up a client's cold email sequences across dozens of domains after initial campaign launch."
+        forbid: NEVER scale outbound sending volume before nailing inbox placement and keeping user-reported spam complaints below 0.3% and hard bounces below 2%.
+        unless: Small diagnostic seed tests (<50 sends) run strictly to diagnose placement before production rollout.
+        instead: Monitor Google Postmaster Tools daily to stay in the <0.1% spam-complaint safe zone (1 complaint per 1,000 delivered), enforce <2% (ideally <1%) hard bounces via verification before sending, and halt scaling until placement is verified.
+        why: Scaling volume on top of leaky bounce hygiene or unaligned targeting multiplies complaint velocity, pushing domains across the 0.3% Google/Yahoo cliff and causing domain-wide throttling that takes weeks to recover.
+        proof: "Google and Yahoo mandate <0.3% spam complaints (with 0.1% as the filtering threshold per BounceZero and Smartlead) and <2% hard bounces; Validity's 2026 Email Deliverability Benchmark shows 16.5% of legitimate B2B emails already miss the inbox (83.5% average placement)."
+        src: https://bouncezero.io/what-is-spam-complaint-rate
+      - id: MKT-323
+        subdomain: crm_hygiene
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: outbound_agency_owner
+        if: Onboarding a B2B client and building recurring Clay prospecting tables that push leads into Smartlead or Instantly
+        forbid: "DO NOT automate Clay enrichment waterfalls or launch outbound sequencers until you dynamically sync and exclude the client's live CRM active customers, open pipeline opportunities, recent closed-lost deals, and domain-level DNC lists."
+        unless: Client is a pre-revenue startup with zero existing customers, zero open CRM pipeline, and no prior outbound history.
+        instead: Pull live exclusion tables (active accounts, open opportunities, DNC/unsubscribes) from HubSpot/Salesforce via API or Clay lookup before enrichment runs, normalize domains/emails (trim spaces, lowercase), and drop any matching domain or contact prior to spending AI/email credits or sequencing.
+        why: "Cold-pitching a client's active customer or open six-figure deal immediately destroys executive trust and triggers instant agency termination, while static CSV suppression lists decay every month as deals open, close, and contacts churn."
+        proof: "Clay's Email List Cleaning & CRM Enrichment Guides plus Growth Engine X's Smartlead case study highlight live CRM-to-Smartlead suppression and domain normalization as mandatory to stop cold-pitching active clients and wasted duplicate verifications as CRM records decay monthly."
+        src: https://www.clay.com/guides/crm-enrichment-guide
+      - id: MKT-353
+        subdomain: statistical_power_scoping
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: wrong_regime
+        geo: global
+        role: cro_analytics_agency
+        if: Qualifying an SMB or mid-market prospect with under 10,000 monthly visitors or under 300 monthly conversions for a recurring CRO testing retainer
+        forbid: NEVER sell or pitch a frequentist A/B testing retainer to a site under 10,000 monthly visitors or 300 monthly conversions (or under $10M annual online revenue for full-service retainers)
+        unless: Unless the client runs high-impact bold redesigns evaluated via pre-post and usability testing rather than claiming frequentist A/B statistical significance
+        instead: Run an upfront MDE sample-size calculation and pitch a fixed-scope qualitative conversion research, heuristic UX audit, and instrumentation sprint ($2,500-$10,000) before any split-testing retainer
+        why: With <300 monthly conversions, realistic 5%-15% relative uplifts take 5 to 41 months per single test to reach 80% statistical power, and a 1% gain on a $1M/yr site yields only $10k/yr top-line revenue—making a $5k-$16k/mo retainer mathematically ROI-negative and guaranteeing churn within 90 days
+        proof: "Two-proportion z-test math (alpha=0.05, power=0.80, 3% baseline CR = 300 conv/mo at 10k/mo) requires 106,421 total visitors (10.6 months) for one 10% MDE test and 415,876 (41.6 months) for 5% MDE; Speero (Peep Laja) requires >=100,000 monthly uniques and >=$10M/yr online revenue for $10,000/mo retainers, while Ton Wesseling's ROAR model sets a 1,000 conversions/mo floor"
+        src: https://speero.com/experimentation-services/conversion-rate-optimization
+      - id: MKT-327
+        subdomain: agency_ops_telemetry
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: outbound_agency_owner
+        if: Operating 5+ concurrent client outbound accounts or pushing >100,000 cold emails per month across Smartlead or Instantly
+        forbid: NEVER run high-volume client outbound without a 1:1 warmed backup inbox reserve and automated daily deliverability telemetry alerts.
+        unless: Running a single founder-led campaign from <5 inboxes checked manually every morning.
+        instead: Maintain warmed backup domains/inboxes equal to 100% of active sending capacity for zero-downtime rotation, and wire automated Slack/ClickUp alerts on early-warning thresholds (7/14-day domain reply rate <0.7%, campaign avg or yesterday open rate <38%, leads in queue <500, daily sends <250).
+        why: Google and Microsoft domains burn faster than ever; without 1:1 warm backups and automated anomaly alerts, a broken sequence or silent spam-folder cliff drains 2-3 weeks of client billing while the team assumes campaigns are healthy.
+        proof: "Eric Nowoslawski (The GTM Engineer, The Signal Club, & YouTube 'Growth Engine X Internal Analytics Workflow') maintains 1:1 backup inboxes across 7,767+ mailboxes, cuts domains below 0.7% reply rate weekly, and automates alerts at <38% opens, <500 queue leads, and <250 daily sends."
+        src: https://www.youtube.com/watch?v=YYacsdIuZa0
       - id: MKT-304
         subdomain: store_page_conversion
         tier: B
@@ -2638,8 +3583,8 @@ stages:
   - stage: 06_attribution_measurement_pr
     title: 6. Attribution, Incrementality & Reputation/PR Backfire
     criterion: True Lift vs Last-Click, Streisand/Osborne Risk
-    count: 27
-    diamond_s3: 7
+    count: 39
+    diamond_s3: 10
     walls:
       - id: MKT-187
         subdomain: experimental_validity_trap
@@ -2740,6 +3685,54 @@ stages:
         why: "When 30-50% of COD orders are fake or rejected at the doorstep, firing Purchase at checkout trains Meta's bidding algorithm to find more impulse-clicking non-payers—inflating Ads Manager ROAS while draining cash on dead shipping fees."
         proof: PixelFly delayed-tracking benchmarks and Amazon SmartBiz CAPI setups report 30-50% of unverified COD checkouts cancel or RTO in India/Bangladesh; holding Purchase until confirmation/delivery yields >95% conversion-signal accuracy and stops Meta from optimizing for fake buyers.
         src: https://pixelfly.io/delayed-purchase-tracking-cod-orders
+      - id: MKT-356
+        subdomain: experiment_validity_diagnostics
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: cro_analytics_agency
+        if: Evaluating an experiment whose observed variant split deviates from the intended allocation or whose primary KPI shows a surprising double-digit conversion surge
+        forbid: "NEVER declare, present, or ship an A/B test winner—especially one showing an unusually large lift—without running an automated Sample Ratio Mismatch (SRM) chi-square check (p < 0.001) and enforcing Twyman's Law"
+        unless: Unless an intentional unequal multi-armed bandit ramp is in use, in which case standard fixed-ratio SRM does not apply and inverse propensity weighting must be verified instead
+        instead: Halt readout immediately, run a chi-square SRM test at p < 0.001, audit trigger timing, bot bursts, browser-specific crashes, and double-fired conversion pixels before re-running clean
+        why: "Shipping an SRM-contaminated 'miracle lift' means rolling out a tracking bug, bot filter mismatch, or broken variant flow that destroys real revenue post-launch and permanently shreds agency credibility with client engineering and executive teams"
+        proof: "Fabijan, Vermeer, and Dmitriev (KDD 2019, Microsoft) proved ~6% of online experiments exhibit SRM (and ~10% of LinkedIn triggered analyses); Ronny Kohavi shows even a 0.2% traffic allocation gap creates SRM and invalidates conclusions, invoking Twyman's Law ('any figure that looks interesting is usually wrong')"
+        src: https://exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVermeerDmitriev.pdf
+      - id: MKT-361
+        subdomain: measurement_architecture
+        tier: B
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: cro_analytics_agency
+        if: "Designing a GA4 event taxonomy and custom dimension schema for a high-traffic client whose UI reports show '(other)' buckets or thresholded rows"
+        forbid: "DO NOT truncate or strip valuable granular dimensions from a client's measurement plan solely to avoid GA4 UI high-cardinality '(other)' row collapsing or reporting thresholds"
+        unless: Unless the client has zero engineering/BI capacity to query BigQuery and relies 100% on standard GA4 UI tables, in which case high-cardinality IDs should be pushed to user_id/BigQuery-only parameters rather than deleted from collection
+        instead: Preserve full lossless event granularity in the underlying dataLayer and stream all raw events to BigQuery for unthresholded SQL reporting, keeping GA4 UI dimensions lean only where UI exploration is required
+        why: Crippling data collection to appease a presentation-layer UI limit permanently destroys historical granular data the client cannot recover later when migrating to warehouse BI or attribution modeling
+        proof: "Simo Ahava ('Dear Google Analytics 4') warns that limiting data collection to satisfy GA4 UI's arbitrary daily cardinality caps and privacy thresholds is 'an irredeemable, unforgivable way to approach measurement planning,' because BigQuery exports bypass GA4 UI thresholding and retain exact raw event parameters"
+        src: https://www.simoahava.com/analytics/dear-google-analytics-4/
+      - id: MKT-380
+        subdomain: attribution_reporting
+        tier: B
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: pr_talent_agency
+        if: Defending $10K+/month PR or creator campaign retainers during quarterly business reviews with brand CFOs or growth leaders
+        forbid: DO NOT rely on arbitrary Earned Media Value (EMV) multipliers and gross impressions as primary proof of ROI in quarterly PR or influencer renewal reviews
+        unless: Pure regulated-industry brand-awareness or investor-perception mandates where direct conversion tracking is legally or structurally unavailable
+        instead: Replace EMV vanity math with sentiment-adjusted share of voice, referral traffic, unique promo/UTM conversion lift, branded-search velocity, and sales-enablement usage metrics tied to client pipeline goals
+        why: EMV treats hostile backlash impressions identically to glowing endorsements and uses fictional ad-equivalency multipliers that sophisticated buyers discount immediately, accelerating budget reallocation to paid acquisition
+        proof: Forbes Agency Council and PRovoke Media analyses warn that arbitrary EMV multipliers mask negative-sentiment spikes and fail CFO scrutiny; agencies selling activity metrics and impression counts face commoditization and non-renewal against measurable performance channels
+        src: https://www.forbes.com/councils/forbesagencycouncil/2024/05/29/whats-wrong-with-some-traditional-pr-agencies-and-4-tips-to-fix-it/
       - id: MKT-178
         subdomain: itp_client_cookie_truncation
         tier: S
@@ -2802,6 +3795,54 @@ stages:
         why: Each conversion value update resets a rolling 24-hour countdown; once 24 hours elapse without an update (or the window closes), subsequent Day-3 trial conversions are discarded by iOS and never reach ad-network bidding models.
         proof: RevenueCat and Adjust SKAdNetwork postmortems show 3-day+ subscription conversions go completely unrecorded when the rolling 24-hour inactivity timer locks an earlier CV=1 event and Apple adds a 24-48 hour random postback delay.
         src: https://www.revenuecat.com/blog/growth/skadnetwork-guide-subscription-apps
+      - id: MKT-331
+        subdomain: seo_attribution_reporting
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: seo_agency_owner
+        if: Monthly SEO client reporting blends branded queries and keyword rank trackers instead of non-branded clicks and signed revenue.
+        forbid: NEVER send clients blended organic traffic totals or raw keyword-position reports without separating branded from non-branded search and tying clicks to pipeline or signed revenue.
+        unless: Unless the engagement is explicitly a brand-launch digital PR campaign where branded search volume lift is the contracted KPI.
+        instead: Split Google Search Console Performance clicks into non-branded vs. branded queries from Day 1, and track non-branded qualified leads through CRM close to signed client revenue (WEBRIS / Cesar Cobo & Ryan Stewart standard).
+        why: "With 68.01% of US Google searches ending without a click, #1 informational rankings can yield zero visits while branded queries credit the agency for demand the client already owned, triggering Month-4 CFO cancellation when pipeline stays flat."
+        proof: "WEBRIS (Cesar Cobo, 'Is Your Law Firm SEO Agency Lying?') & SparkToro/Similarweb 2026 clickstream panel showing 68.01% zero-click US Google searches (up from 60.45% in 2024 and 49% in 2019), exposing agencies charging $10K-$20K/mo while taking credit for branded clicks."
+        src: https://webris.org/seo-agency-lying/
+      - id: MKT-344
+        subdomain: google_ads_attribution_hygiene
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: paid_media_agency_owner
+        if: Running Google Performance Max campaigns at scale without account/campaign-level brand exclusions or Brand Search isolation
+        forbid: NEVER report blended Google Performance Max ROAS without excluding branded search terms or separating brand from cold non-brand traffic.
+        unless: Client faces aggressive competitor trademark bidding on brand terms where deliberate defensive brand capture is isolated and budgeted separately.
+        instead: Apply Google Ads Brand Exclusions on PMax, isolate exact-match Brand Search in a capped campaign, and report non-brand new-customer acquisition cost (nCAC) alongside blended MER.
+        why: Unconstrained PMax vacuums up high-intent branded searches that would convert organically anyway, fabricating 5x–10x platform ROAS while starving real net-new customer growth.
+        proof: "Solutions 8 (Kasim Aslam & John Moran) exposed PMax branded-search interception as a 'brand tax' inflating platform ROAS while cannibalizing organic demand and masking stagnant cold acquisition."
+        src: https://www.youtube.com/watch?v=sWCkyjaL_q0
+      - id: MKT-354
+        subdomain: cumulative_impact_reporting
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: cro_analytics_agency
+        if: Reporting quarterly or annual experimentation program ROI to a client CFO or VP of Growth after shipping multiple overlapping winning variants
+        forbid: "NEVER claim cumulative program ROI (e.g., '30% lift') by summing individual overlapping or sequential A/B test winner percentages in QBR decks"
+        unless: Unless site traffic is below 10,000-20,000 monthly visitors where a 2%-5% holdout arm (<50 visitors/day) lacks statistical power and must be replaced by periodic backtest holdbacks
+        instead: Maintain a persistent 2%-5% cookie/user-ID sticky Global Holdout group (never exposed to shipped test winners) and report net revenue-per-visitor delta between the 95%-98% optimized cohort and the holdout
+        why: "Summing isolated variant lifts ignores Type M exaggeration (Winner's Curse), cross-test cannibalization, and diminishing funnel returns; finance teams who audit flat top-line revenue against '35% cumulative lift' slides immediately terminate the agency retainer"
+        proof: "PageDuel and Ronny Kohavi / Microsoft / Meta / Booking.com holdout benchmarks show summed test-level wins of 18%-40% routinely measure out at only 4%-6% true cumulative RPV lift against a 2%-5% global holdout due to Winner's Curse, interaction/cannibalization effects, and novelty decay"
+        src: https://pageduel.com/blog/ab-testing-holdout-groups-explained
       - id: MKT-010
         subdomain: brand_vs_performance_attribution
         tier: A
@@ -2956,6 +3997,55 @@ stages:
         why: "Consumers and price-tracking watchdogs (PROCON, Reclame Aqui, PROFECO) scrape pre-event prices and publicly shame fake markups as 'Black Fraude', while surging promotional traffic simultaneously camouflages high-ticket fraud attacks."
         proof: "Merchant Fraud Journal (citing Serasa Experian) and Actowiz El Buen Fin studies report over 60% of Mexican shoppers suspect pre-sale markup manipulation, Brazilian buyers punish 'Black Fraude' on Reclame Aqui, and fraudulent Black Friday orders in Brazil average 68% higher basket values than legitimate orders."
         src: https://www.merchantfraudjournal.com/black-friday-fraud-orders-in-brazil-ran-68-above-legitimate-orders-serasa-experian-data-shows/
+      - id: MKT-345
+        subdomain: attribution_incrementality
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: paid_media_agency_owner
+        if: Evaluating Meta Ads Manager creative winners and scaling budgets solely on default 7-day click / 1-day view attribution windows
+        forbid: NEVER scale Meta spend or crown winning creatives off 1-day view-through platform ROAS without validating click-only and geo-lift incrementality.
+        unless: Low-spend accounts (<$10k/mo) lacking statistical power for geo-holdouts, provided scaling still requires positive blended MER movement.
+        instead: Benchmark scaling decisions against 7-day/1-day click windows, blended aMER, and periodic geo-holdout tests or Meta Incremental Attribution to verify true causal revenue lift.
+        why: 1-day view windows credit passive impressions served to email and brand-search buyers already converting, inflating platform ROAS by 30–50%+ while Shopify net cash and MER stay flat.
+        proof: "Measured's incrementality analyses and Common Thread Collective's Meta methodology show 1-day view-through windows inflate ROAS by 30–50%+ vs. geo-holdout iROAS, while 7-day click tracks causal lift near 1.1x–1.15x."
+        src: https://www.measured.com/blog/incrementality-analysis-meta-platform-performance/
+      - id: MKT-357
+        subdomain: sequential_testing_and_peeking
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: code_provable
+        harness: monte_carlo_quant
+        stpa: bad_timing
+        geo: global
+        role: cro_analytics_agency
+        if: Monitoring live experiment dashboards under client pressure to show fast wins during week 1 or week 2 of a 50/50 split test
+        forbid: DO NOT inspect fixed-horizon A/B test p-values daily and call a winner the moment p < 0.05 appears prior to reaching the pre-calculated sample size and full business cycle
+        unless: Unless an emergency guardrail metric (e.g., checkout crash or >10% revenue drop) triggers an immediate safety abort, which halts harm rather than claiming a positive winner
+        instead: Lock fixed-horizon readouts until both pre-computed sample size and >=1-2 full weekly business cycles complete, or formally switch to Group Sequential Testing (GST) / AGILE alpha-spending boundaries before launch
+        why: "Early peeking turns random variance into phantom wins that fail to replicate in production, creating a string of 'won tests' that leave client revenue flat and expose the agency as statistically incompetent"
+        proof: "5,000-trial Monte Carlo simulation of daily peeking over 14 days on a zero-lift A/A test inflates Type I false positives from 5.0% to 21.5%; Ronny Kohavi's False Positive Risk (FPR) modeling shows mature programs with 10%-20% true win rates suffer up to 26.4% FPR, while Georgi Georgiev's AGILE sequential boundaries safely save 20%-80% sample duration without alpha inflation"
+        src: https://www.kameleoon.com/blog/data-accuracy-pitfalls-ab-testing
+      - id: MKT-360
+        subdomain: warehouse_and_bi_integrity
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: cro_analytics_agency
+        if: Building a server-side Stripe-to-analytics revenue pipeline for a SaaS subscription or multi-currency e-commerce client
+        forbid: NEVER forward raw Stripe webhooks straight to GA4 or Mixpanel without idempotent transaction deduplication, invoice/checkout event separation, and smallest-currency-unit conversion
+        unless: Unless using a pre-built managed Stripe-warehouse connector with verified idempotent ledger sync, which still requires end-to-end user_id metadata linking and refund verification before launch
+        instead: Trigger revenue solely on confirmed charge/invoice payment events (never Subscribe click or both checkout.session.completed and invoice.paid), deduplicate retried webhook IDs, divide integer cents by 100 (for decimal currencies), filter test-mode events, and attach the analytics distinct_id to Stripe customer metadata
+        why: "Inflated or misattributed subscription revenue destroys trust faster than missing data: CFOs spot phantom MRR spikes on day one, and unlinked Stripe customer IDs silently assign paid-acquisition revenue to anonymous profiles"
+        proof: Ansh Agrawal (Datalyze, 150+ startup Mixpanel/analytics builds) found analytics dashboards frequently overstate Stripe revenue by 2x or 100x because checkout.session.completed + invoice.paid double-count initial subscriptions, Stripe retries webhooks, unsubtracted refunds linger, and 1000 cents gets logged as $1,000—or totals match while Stripe customer IDs remain unlinked to paid acquisition users
+        src: https://www.joindatalyze.com/blog/analytics-revenue-doesnt-match-stripe/
       - id: MKT-141
         subdomain: direct_response_reputation_risk
         tier: B
@@ -2982,6 +4072,38 @@ stages:
         why: Without ATT consent (~65-80% opt-out), IDFA is zeroed and deterministic click-to-subscription attribution vanishes; keeping attribution, paywall, and StoreKit revenue in separate tools leaves ad algorithms optimizing on blind or biased modeled signals.
         proof: Meta reported a projected $10B lost revenue hit for 2022 after iOS 14.5 ATT pushed global opt-in rates down to ~20-35%, breaking deterministic cross-app ad attribution for Meta and Snap.
         src: https://subclub.com/episode/performance-marketing-in-a-post-idfa-world
+      - id: MKT-348
+        subdomain: client_financial_reporting
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: paid_media_agency_owner
+        if: Sending weekly client decks full of Meta/Google Ads Manager ROAS screenshots while ignoring net cash and COGS under pipeline stress
+        forbid: NEVER deliver weekly client reports anchored on in-platform ROAS without pairing them with blended MER, aMER, and Contribution Margin dollars.
+        unless: Top-of-funnel awareness contracts explicitly scoped to reach/CPM deliverables where client refuses P&L or backend revenue access.
+        instead: Lead every weekly scorecard with Contribution Margin (20–35%+ net sales target), blended MER/aMER, and break-even ROAS guardrails, using channel ROAS strictly for intra-platform diagnostics.
+        why: Platform ROAS double-counts cross-channel attribution and ignores COGS, shipping, and refunds, blinding clients until bank balances drop and destroying agency trust overnight.
+        proof: "Common Thread Collective's Hierarchy of Metrics and Pavel Antonov's Targetorium unit-economics case studies (e.g., Spicebox) prove 4x platform ROAS accounts routinely lose cash when CM and repeat modifiers are ignored."
+        src: https://www.youtube.com/watch?v=_YsOp46TzcI
+      - id: MKT-355
+        subdomain: server_side_revenue_reconciliation
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: cro_analytics_agency
+        if: Deploying GA4 purchase and revenue tracking for a Shopify, Stripe, PayPal, or 3D-Secure checkout stack on a client analytics engagement
+        forbid: DO NOT sign off a GA4 ecommerce deployment relying solely on browser-side thank-you page tags without server-side webhook reconciliation against Shopify or Stripe backend ledgers
+        unless: Unless strict regulatory or client security policies prohibit backend webhook forwarding, in which case revenue dashboards must carry an explicit observed-browser disclaimer and exclude financial reconciliation SLAs
+        instead: Route backend payment-cleared webhooks (Shopify orders/create or Stripe payment confirmation) through Server-Side GTM with shared transaction_id deduplication and verify GA4 revenue reconciles within 2%-5% of Stripe/Shopify net ledger totals
+        why: Client-side purchase tags miss 15%-25% of completed orders when users close tabs during 3DS/PayPal redirects or block scripts, corrupting ROAS bidding and causing agencies to pause profitable ad campaigns while scaling losing ones
+        proof: Choozr analytics audits show browser-only GA4 vs. Shopify revenue gaps routinely hit 15%-25% (vs. 2%-5% acceptable variance) due to PayPal/3DS redirect drop-offs, closed tabs, and ad blockers; Ansh Agrawal (Datalyze, 150+ startup audits) confirmed browser tags also miss server-side subscription renewals and delayed bank debits
+        src: https://choozr.co/insights/why-your-ga4-and-shopify-revenue-dont-match-and-how-to-fix-it
       - id: MKT-300
         subdomain: d2c_platform_roas_vs_cm3
         tier: A
@@ -2997,3 +4119,19 @@ stages:
         why: Ad platforms take credit for organic and branded search demand while remaining blind to landed product, shipping, and refund costs—making 4x dashboard ROAS routinely coincide with negative real cash flow.
         proof: Ask-Luca reports post-iOS 14.5 Meta statistically models ~70% of conversions and over-reports attributed revenue by 20%–40% while omitting 35%–50% COGS and €8–€18 fulfillment, causing D2C founders to understate true CAC by 40%–60%.
         src: https://ask-luca.com/blogs/declining-platform-roas-vs-true-profitability
+      - id: MKT-362
+        subdomain: analytics_onboarding_gate
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: cro_analytics_agency
+        if: Onboarding a new CRO or analytics retainer client who insists on skipping measurement QA to launch experiments or media dashboards in Week 1
+        forbid: "NEVER start running paid A/B tests or channel attribution retainers on a client's inherited GA4/GTM setup without completing a mandatory Week-1 analytics and (not set) audit gate"
+        unless: Unless the engagement is strictly a standalone pre-implementation design/UX heuristic sprint that does not consume or report quantitative conversion telemetry
+        instead: Mandate a gated Week-1 tracking audit validating purchase deduplication, session-timeout/(not set) landing-page leakage, UTM governance, and 24-48h GA4 processing latency before locking any baseline KPI or test launch
+        why: Nine out of ten inherited client analytics setups harbor broken goals, duplicate conversions, or (not set) attribution leaks; launching an experimentation program on garbage telemetry guarantees invalid test readouts and forces embarrassing restarts mid-retainer
+        proof: Speero reports that 90% of analytics setups they audit are critically flawed; Analytics Mania (Julius Fedorovicius) documents how unaddressed session timeouts, broken triggers, and premature (<24-48h) readouts inject widespread (not set) session sources and landing pages that corrupt baseline experiment readouts
+        src: https://www.analyticsmania.com/post/not-set-in-google-analytics-4/

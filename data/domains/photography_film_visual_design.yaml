@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Film, Photography & Data Viz
 focus: 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts
 stats:
-  total: 204
+  total: 216
   code_provable: 12
-  informal_only: 192
-  diamond_s3: 30
+  informal_only: 204
+  diamond_s3: 35
 walls:
   - id: VIS-080
     subdomain: copyright_claim_assignment_standing
@@ -168,6 +168,36 @@ walls:
     why: Wetting asphalt drops tire-to-road friction unevenly—turning a rehearsed dry slide into an unrecoverable snap-spin or lengthening stopping distances directly into camera positions
     proof: "CSATF Safety Bulletin #4 Addendum A (March 27, 2025) specifically cites water/mud spray, blinding lights, restrictive windshield coverings, and wet driving surfaces as conditions requiring dedicated control measures and rehearsal"
     src: https://www.csatf.org/04a_safety_bltn_stunts/
+  - id: VIS-298
+    subdomain: agency_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Running a video, production, or media-heavy creative shop where client invoices bundle crew rentals, studio stages, travel, paid media, or third-party production pass-throughs.
+    forbid: NEVER calculate agency payroll ratios, gross margins, or staffing capacity against total top-line gross billings instead of Agency Gross Income (AGI).
+    unless: Computing statutory gross receipts for local sales-tax filings or bank revenue covenants where pass-throughs are legally included.
+    instead: "Strip all pass-through expenses out of top-line revenue first to track AGI, then manage to AMI's 55-25-20 benchmark (55% W-2 people, 25% overhead, 20% EBITDA) and Parakeeto's 50-60% blended agency delivery margin."
+    why: A $5M production agency with $2M in pass-through shoot and media costs is actually a $3M AGI shop; hiring W-2 staff and leasing studio overhead against the $5M vanity number silently wipes out EBITDA.
+    proof: Agency Management Institute (Drew McLellan) and Parakeeto (Marcel Petitpas) establish AGI = Gross Billings minus Pass-Throughs, targeting 55% payroll / 25% overhead / 20% profit on AGI and 50-60% blended delivery margin (60-70% per project).
+    src: https://agencymanagementinstitute.com/most-important-metric-agency-profitability-55-25-20/
+  - id: VIS-299
+    subdomain: utilization_and_capacity
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Creative agency leadership sees net margins shrinking and responds by pushing video editors, motion designers, and strategists to hit 85-90%+ utilization targets.
+    forbid: DO NOT treat high billable utilization as proof of profitability or push creative delivery staff above 80% sustained weekly utilization.
+    unless: Executing a bounded 1-to-2-week launch sprint with pre-scheduled recovery buffer and client-paid rush/overtime fees.
+    instead: Target 50-60% annualized shop-wide utilization (65-80% weekly for makers, 50-60% for AM/PMs) and manage Delivery Margin alongside Average Billable Rate (ABR = AGI / Delivery Hours).
+    why: Full utilization on underpriced or scope-creeping fixed-fee shoots merely accelerates senior creative burnout at a collapsed ABR, turning busy quarters into high-attrition cash crunches.
+    proof: Parakeeto capacity benchmarks show healthy delivery staff operate at 65-80% weekly (50-60% company-wide annualized), while sustained >85% utilization triggers burnout, quality defects, and masks depressed ABR on over-serviced accounts.
+    src: https://parakeeto.com/blog/resource-utilization-capacity-planning-for-marketing-agency-2/
   - id: VIS-123
     subdomain: color_management
     tier: A
@@ -385,6 +415,51 @@ walls:
     why: Sustained static muscular loading causes microtrauma, hand tremors, and sudden grip failure that can drop a 20-kg camera package onto performers or trip operators mid-move
     proof: "CSATF Safety Bulletin #45 (Guidelines for Long or Successive Takes) documents permanent musculoskeletal disorders, nerve microtrauma, and equipment-drop injuries from sustained weighted holds without recovery pauses"
     src: https://www.csatf.org/safety-bulletin-45/
+  - id: VIS-300
+    subdomain: subcontractor_margins
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Scaling video shoots, 3D motion, or brand design overflow using freelance directors, DPs, colorists, or senior contractors billed under fixed-fee or retainer projects.
+    forbid: NEVER pay freelance or subcontractor delivery talent more than 50% of the client-billed rate on agency-managed creative engagements.
+    unless: Contracting a named third-party specialist as a transparent zero-margin pass-through explicitly approved by leadership to unlock a flagship account.
+    instead: Enforce at least a 2x markup (100%+ markup, paying freelancers <=50% of the client rate) or treat specialized external production crews as explicitly disclosed pass-through expenses outside AGI with a management fee.
+    why: Contractors carry hidden internal producer, art-direction, review, and billing friction; paying 65-75% of the client fee leaves 25-35% gross margin, which turns negative once internal management and overhead are allocated.
+    proof: Karl Sakas (Sakas & Company) agency profitability benchmarks mandate paying freelancers less than half of what is billed to the client (minimum 2x multiplier) to absorb internal PM, art-direction, and QA overhead.
+    src: https://sakasandcompany.com/blog/outsourcing-marketing-freelancers-agencies/
+  - id: VIS-303
+    subdomain: licensing_and_ip
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Delivering a brand video or social spot licensed with standard library music or shoot-day talent, and the client plans to boost it with paid media, CTV, or TV spend.
+    forbid: NEVER bundle indefinite paid-ad, broadcast, or global music and talent usage rights into a base organic-social video production fee.
+    unless: Producing 100% custom work-for-hire original music and salaried internal talent explicitly cleared and budgeted for global commercial buyouts.
+    instead: Bind usage term, territory, and media channel (organic web/social vs. paid digital ads vs. broadcast) explicitly in the SOW, billing commercial sync and talent buyout upgrades as client-funded pass-through tiers.
+    why: Standard music subscriptions and day-rate talent agreements exclude paid advertising and broadcast; if the client runs paid spend on your video, retroactive copyright claims and emergency re-edits destroy project profit.
+    proof: Video production contract playbooks (Creatives Grab Coffee, Edit at Ease, Soundstripe) document that conflating organic stock licenses with paid-ad/broadcast rights triggers unexpected buyout bills that directly wipe out agency gross margin.
+    src: https://www.creativesgrabcoffee.com/video-production-contracts-protect-your-business/
+  - id: VIS-304
+    subdomain: productized_creative
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Launching a flat-fee monthly productized design, motion, or video-editing subscription to eliminate custom SOWs and proposals.
+    forbid: "NEVER sell flat-fee \"unlimited creative or video\" subscriptions that allow parallel concurrent requests or bypass a strict single-active-task queue."
+    unless: Selling multi-stream enterprise tiers priced at 2x-3x the base subscription per parallel active request with dedicated pod capacity.
+    instead: Enforce a strict one-active-request-at-a-time queue per subscription tier (next request begins only after current deliverable sign-off), async Loom/Trello intake, and zero recurring status meetings.
+    why: Unlimited monthly retainers without a concurrency gate let one demanding client queue 5-8 parallel projects simultaneously, collapsing turnaround SLAs and turning lean unit economics deeply negative.
+    proof: Brett Williams (Designjoy) scaled a productized design agency to multi-million dollar revenue at ~95-99% margin with zero employees and ~$95/mo software overhead by enforcing a strict 1-active-request queue and no meetings.
+    src: https://startupfounderstories.com/stories/brett-williams-designjoy
   - id: VIS-131
     subdomain: perceptual_color
     tier: B
@@ -739,6 +814,36 @@ walls:
     why: Wardrobe-driven PPE removal eliminates cranial and cervical impact protection so a routine low-speed tip-over or curb strike becomes an immediately fatal head trauma
     proof: "WorkSafeBC fined Deadpool 2's production company nearly $290,000 after instructing stunt driver Joi 'SJ' Harris not to wear safety headgear on a 2017 Vancouver motorcycle stunt in which she crashed fatally through plate glass"
     src: https://www.cbc.ca/news/canada/british-columbia/deadpool-2-production-company-fined-nearly-290k-by-b-c-agency-after-woman-s-death-1.5560876
+  - id: VIS-297
+    subdomain: executive_content_retainers
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Designing a founder-led B2B video, executive podcast, or thought-leadership content retainer for a time-constrained CEO or VP.
+    forbid: NEVER build a founder-led B2B content retainer that demands weekly ad-hoc filming, draft writing, or 10+ hours per month of busy CEO time.
+    unless: The client executive is a full-time media host whose primary operational role is daily on-camera production.
+    instead: Structure the retainer around a single 1.5-to-2-hour monthly batch interview guided by a strategist from an idea bank mined from sales calls, plus a 15-to-20-minute async Notion approval pass to atomize into clips and posts.
+    why: Executive-led content retainers rarely churn over editing quality; they fail the week a product crisis, board meeting, or funding round hits and the founder abandons your heavy calendar tax.
+    proof: "Storyflow founder-led agency benchmarks show capping executive time tax at 1.5-2 hours/month via batch interviews (\"record once, cut many\") and 15-20 minute async sign-offs prevents executive burnout and retainer churn."
+    src: https://storyflow.so/blog/founder-led-content-strategy-weekly-system
+  - id: VIS-306
+    subdomain: audio_and_ip_clearance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Reviewing and launching creator-submitted UGC videos for paid Meta Reels, TikTok Spark Ads, or YouTube Shorts campaigns
+    forbid: NEVER boost organic UGC containing trending commercial audio or accept creator deliverables with music permanently baked into the spoken dialogue track
+    unless: "The video will remain strictly unpaid organic content on the creator's personal feed and never receive ad spend or Spark amplification"
+    instead: Mandate two separate deliverables—a master edit using pre-cleared Commercial Audio Library or licensed tracks (Artlist/Epidemic Sound with certificate) plus an isolated dry WAV dialogue stem and raw clips
+    why: Once ad spend touches a video, consumer platform music licenses void immediately. If background music is flattened onto the vocal track, editors cannot strip the copyrighted song without destroying the voiceover, forcing costly reshoots while ad accounts accumulate copyright strikes.
+    proof: UGC.ng (1,650+ vetted creators) documents that Meta Rights Manager and YouTube Content ID strip audio into dead silence or reject ads within 48 hours of paid launch—resetting learning and triggering Business Manager IP strikes—because Sony/Universal/Warner blanket licenses cover organic posts only and forbid paid ads
+    src: https://ugc.ng/blog/commercial-music-rights-in-ugc-ads
   - id: VIS-059
     subdomain: vlm_misleader_detection
     tier: A
@@ -2153,6 +2258,36 @@ walls:
     why: Solar azimuth shifts roughly 15 degrees per hour; shooting reverses hours apart turns crisp rim-light into harsh front-lit squinting in opposing cuts that color grading cannot match
     proof: "Storiara's Shooting Schedule Mistakes guide and Production Slate's continuity workflow show failing to shoot wide sun-exposed coverage before solar shift forces costly HMI overpowering or unmatchable lighting jumps across cuts"
     src: https://storiara.com/blog/shooting-schedule-mistakes
+  - id: VIS-301
+    subdomain: brand_strategy_before_production
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: UA
+    role: creative_agency_owner
+    if: A growth-stage client asks for a flagship brand video, packaging overhaul, or visual rebrand without validated audience positioning or core differentiation.
+    forbid: "DO NOT jump into video scriptwriting, visual identity design, or commercial production before locking the client's brand strategy and positioning brief."
+    unless: Executing pure tactical adaptation or post-production against an existing, locked brand book overseen by an internal client Creative Director.
+    instead: Sell and lock a paid Brand Strategy & Positioning sprint first (audience, core pain, competitive wedge, brand architecture) and use that signed brief as the objective rubric for all creative reviews.
+    why: "Without an agreed strategic brief, subjective taste debates (\"make it pop,\" \"the CEO dislikes blue\") replace objective evaluation, triggering endless creative restarts and unkillable approval loops."
+    proof: Andriy Fedoriv (Fedoriv Agency / BrandFather, transformations for Rozetka, Nova Poshta, Diia) emphasizes separating strategic positioning from creative production so execution answers business goals rather than subjective executive taste.
+    src: https://fedoriv.com
+  - id: VIS-302
+    subdomain: licensing_and_ip
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: "Negotiating a commercial or B2B video production SOW where the client casually asks for \"all the raw footage on a drive after the shoot.\""
+    forbid: NEVER include unedited raw camera footage for free inside a standard commercial video production deliverable package.
+    unless: The project is explicitly scoped and priced from day one as a shoot-only / camera-package capture day rate designed for client post-production.
+    instead: State in the contract that deliverables cover finished master edits only, and price raw source footage as a separate IP asset add-on (+30% to +50% of base production fee) or retain it to anchor future edit retainers.
+    why: Giving away raw footage for free transfers your high-margin repurposing and cutdown revenue to an in-house junior editor or cheaper competitor while turning your lighting and direction into an unpaid asset library.
+    proof: Video production contract benchmarks (Creatives Grab Coffee & Cabana Studio) show agencies price raw footage buyouts as a +30% to +50% add-on over base production fees to offset cannibalized future editing revenue.
+    src: https://www.creativesgrabcoffee.com/video-production-contracts-protect-your-business/
   - id: VIS-061
     subdomain: chart_multilingual_localization
     tier: B
@@ -2353,6 +2488,36 @@ walls:
     why: Degrading cellulose nitrate generates its own oxygen and heat; trapped heat inside unvented cans or warm closets triggers spontaneous ignition at summer ambient temperatures and burns even underwater.
     proof: CCI Nitrate Notes & the landmark 1950 Cummings-Hutton-Silfin SMPTE study (and the 1978 National Archives Suitland vault fire) proved decomposing nitrate undergoes exothermic autocatalysis releasing NOx/nitric acid, dropping self-ignition temperature from ~150-170°C down to 38-41°C (100-106°F) in packed cans.
     src: https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/display-storage-objects-cellulose-nitrate.html
+  - id: VIS-295
+    subdomain: video_post_production
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Scoping a fixed-fee video production, motion graphics, or brand identity package and tempted to promise flexible revisions to close faster.
+    forbid: "NEVER write \"unlimited revisions\" or \"reasonable revisions\" into a fixed-fee video production, motion graphics, or branding Statement of Work (SOW)."
+    unless: Operating a strictly queue-gated productized subscription capped at one active request at a time with standardized async turnarounds.
+    instead: Cap every milestone at two (2) consolidated feedback rounds from one designated client point of contact via time-coded review (e.g., Frame.io), billing extra rounds or late stakeholder overrides via formal change orders.
+    why: Open-ended revisions let misaligned client committees turn post-production into an endless discovery phase; 15-40 unbilled editor hours collapse effective hourly realization and turn a profitable project negative.
+    proof: The Futur (Chris Do) and Parakeeto (Marcel Petitpas) SOW frameworks warn that unbilled revision loops erode 60-70% target per-project delivery margins and crash Average Billable Rate once edits exceed the 10-15% contingency buffer.
+    src: https://parakeeto.com/blog/how-agencies-manage-scope-creep-and-change-requests-without-killing-margin/
+  - id: VIS-296
+    subdomain: pre_production_signoff
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: Client pushes to start filming or rough-cut editing on a tight launch deadline while script lines, voiceover, or storyboards only have verbal or casual approval.
+    forbid: DO NOT roll cameras, book shoot crew, or begin rough-cut editing until the creative script, storyboard, and shot list have written milestone sign-off.
+    unless: Executing documented live-event coverage or rapid-response newsroom shoots priced on day rates with an explicit client editorial waiver.
+    instead: Enforce sequential milestone gates (pre-production, shoot, rough cut, fine cut) where written approval locks narrative structure and any backward script or creative-direction change triggers a paid change order and schedule reset.
+    why: Changing one narrative premise after principal photography or rough-cut assembly forces re-shoots, re-recorded narration, and full timeline rebuilds that wipe out the entire production margin.
+    proof: The Futur and Creatives Grab Coffee video production contract playbooks document that skipping pre-production written sign-off turns rough-cut reviews into structural discovery, multiplying post-production hours past fixed budgets.
+    src: https://www.creativesgrabcoffee.com/video-production-contracts-protect-your-business/
   - id: VIS-272
     subdomain: commercial_print_prepress
     tier: A
@@ -2428,3 +2593,18 @@ walls:
     why: Shifting eye height by even 10 to 15 cm or swapping the eyeline side of the lens breaks reciprocal gaze in the cut, making tall and short characters appear to stare past each other into empty space
     proof: "Production Slate's Continuity guide warns that lighting turnarounds and stand-in swaps silently shift vertical eye angle and lens-side eyeline, ruining shot-reverse-shot matching in editorial"
     src: https://www.prodslate.com/blog/continuity-mistakes-and-how-to-avoid-them
+  - id: VIS-305
+    subdomain: agency_unit_economics
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: creative_agency_owner
+    if: "Timesheets show video editors, designers, and account managers logging 75%+ \"billable\" hours, yet agency net profit remains stuck below 10% EBITDA."
+    forbid: "DO NOT track only raw logged \"billable\" hours without auditing realized invoiced utilization and end-of-project Scope Variance."
+    unless: Operating a purely value-priced solo or micro-pod where time tracking is replaced by unit-output throughput per week.
+    instead: Measure logged Billability (>=75% target) separately from Actual Realized Utilization (>=60% invoiced target) and trigger alerts at 80% budget burn via Estimated-vs-Actual Scope Variance audits.
+    why: Teams routinely log 75% of their week to client codes that producers later write off because fixed-fee or retainer caps were already breached, hiding chronic underpricing until cash runs dry.
+    proof: "Agency Management Institute (AMI \"Billability vs. Utilization\") and Parakeeto benchmark >=75% logged billability against >=60% realized utilization; the gap exposes unbilled over-servicing and write-offs."
+    src: https://agencymanagementinstitute.com/billability-vs-utilization/

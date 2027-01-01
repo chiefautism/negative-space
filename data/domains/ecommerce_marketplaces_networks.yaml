@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: E-Commerce & Marketplaces
 focus: Disintermediation, cold-start failure, chargeback/return fraud & commingling
 stats:
-  total: 171
+  total: 188
   code_provable: 29
-  informal_only: 142
-  diamond_s3: 45
+  informal_only: 159
+  diamond_s3: 50
 walls:
   - id: MKTPL-177
     subdomain: checkout_payments
@@ -468,6 +468,66 @@ walls:
     why: "Although Stripe processes Korean payment methods for foreign merchants, South Korea is absent from Stripe's supported business countries, blocking any Korean-registered company (including foreign subsidiaries) from opening a Stripe account."
     proof: "Stripe Global Availability & Docs (verified Oct 2026): 28 supported foreign countries may accept KRW methods (with Kakao Pay excluded even for Singapore-based Stripe accounts), while Korean entities cannot register and require domestic PG contracts."
     src: https://hectofinancial.com/en/blog/stripe-korea
+  - id: MKTPL-222
+    subdomain: reporting_attribution_incentives
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Reporting monthly Amazon PPC performance to a $1M–$10M brand under pressure to show ad efficiency improvements
+    forbid: NEVER blend branded and non-branded search into a single account-wide ACoS or ROAS headline metric without reporting weekly TACoS and total revenue alongside it.
+    unless: Brand is running a pure defensive trademark-protection campaign on an established legacy SKU with zero non-brand growth budget approved in writing.
+    instead: Split branded vs. non-branded spend in every report and anchor weekly reviews on TACoS (ad spend divided by total organic + paid revenue) plus contribution margin.
+    why: Cutting non-brand discovery while letting high-converting branded search carry blended ACoS produces green efficiency arrows on the agency deck while silently starving organic rank velocity and shrinking total client profit.
+    proof: Mike Begg (mikebegg.me, 500+ brands / $150M+ annual revenue) shows a 10-point gap between TACoS and ACoS costs a $500K/month brand ~$50,000/month in margin; Shamraiz Iqbal (Selouse) documents clients firing agencies 8 months later after falling ACoS masked collapsing organic rank that took 6 months to rebuild.
+    src: https://mikebegg.me/blog/amazon-ppc-agency
+  - id: MKTPL-223
+    subdomain: access_security_compliance
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Onboarding a new Amazon brand client or assigning VAs and junior account managers to multi-client Seller Central operations
+    forbid: DO NOT accept primary/master Seller Central credentials, share a single 2FA phone number across staff, or allow account managers and VAs to log into multiple clients from unisolated browsers or IPs.
+    unless: "Client explicitly operates a single-brand enterprise account on an isolated dedicated VDI workstation owned and audited by the client's IT team."
+    instead: Keep primary admin credentials solely with the brand owner, onboard agency staff strictly via scoped Secondary User Permissions or Solution Provider Portal roles with individual 2FA, and isolate each client inside dedicated cloud desktops or anti-detect browser profiles.
+    why: "Amazon's device, cookie, and IP fingerprinting links every Seller Central store touched by the same hardware or network footprint, turning one client's Section 3 or IP violation into a portfolio-wide account suspension nuke."
+    proof: Skale Strategy (100+ brand setups) and Selouse (Shamraiz Iqbal) warn that a single shared agency login or unisolated VA device exposes every client in the portfolio to Amazon BSA Section 3 Related Account chain suspensions when one client triggers a policy ban.
+    src: https://www.skalestrategy.com/blog/seller-central-user-permissions-agency-access
+  - id: MKTPL-225
+    subdomain: tiktok_shop_affiliate_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: marketplace_agency_owner
+    if: Scaling a TikTok Shop affiliate seeding program where hundreds of creators request free product samples each week
+    forbid: NEVER auto-approve or bulk-ship free TikTok Shop creator samples based on follower count or generic creator GMV badges without gating on prior unit conversion in your category.
+    unless: Product unit landed COGS plus shipping is under $2 and the brand explicitly budgets sampling as pure top-of-funnel PR gifting.
+    instead: Filter sample approvals by prior 30-day shop unit sales (prioritizing creators with 5+ units sold) or use refunded-sample mechanics where creators are reimbursed only after posting a qualifying video.
+    why: Mass-approving unvetted sample requests turns affiliate seeding into a 94%+ zero-return inventory and shipping hemorrhage before a single profitable GMV cohort is built.
+    proof: OperaX empirical TikTok Shop sample research found <6% of all approved sample requests generated a matching 14-day sale; creators with 0 prior shop units converted at 4% vs. 30% (5–19 units) and 36% (20+ units), while even 100K+ GMV-badge creators converted at only 9% per 100 approvals.
+    src: https://www.operax.ai/en/research/sample-review-gmv-gap
+  - id: MKTPL-226
+    subdomain: walmart_marketplace_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: marketplace_agency_owner
+    if: Managing omnichannel inventory and 3P order fulfillment for a brand expanding from Amazon FBA onto Walmart Marketplace
+    forbid: NEVER fulfill Walmart Marketplace 3P orders via Amazon FBA Multi-Channel Fulfillment (MCF) using Amazon Logistics (TBA) tracking numbers or Amazon-branded packaging.
+    unless: Merchant uses FBA MCF exclusively with an explicit non-Amazon-Logistics carrier block and unbranded blank-box fulfillment validated against Walmart VTR logs.
+    instead: Route Walmart orders through Walmart Fulfillment Services (WFS) or a neutral 3PL emitting carrier-scanned UPS/FedEx/USPS tracking in unbranded packaging.
+    why: "Amazon MCF defaults to Amazon Logistics tracking codes that Walmart's automated compliance audit flags as invalid tracking, blowing past the 1% defect tolerance and triggering account termination plus frozen disbursements."
+    proof: Zentail (Allison Lee) documents that Walmart enforces <2% 90-day Order Defect Rate, >99% on-time delivery, and >99% 14-day Valid Tracking Rate—explicitly rejecting Amazon Logistics MCF tracking codes as invalid and banning third-party branded boxes, triggering sudden Walmart suspension and payout holds.
+    src: https://www.zentail.com/blog/how-to-avoid-walmart-marketplace-suspension
   - id: MKTPL-079
     subdomain: cold_start_ad_simulation
     tier: A
@@ -571,6 +631,21 @@ walls:
     why: Foreign operators treat Pix like an uncapped ACH transfer or Visa chargeback flow, only to be blocked by cross-border US$3,000/day caps, MCC bans, failed subscription renewals exceeding bank-app mandates, and uncontestable MED fundclawbacks.
     proof: "Stripe Pix specification: cross-border Pix caps at US$3,000/payment, US$3,000/day, and US$10,000/month per customer per business; MCCs 5047, 5122, 5912, 6051, 7995, 8062, 8071, 8099 and telehealth/crypto are prohibited; Pix Automático fails any charge above the authorized mandate; and Central Bank MED dispute outcomes are final with no appeal or representment."
     src: https://docs.stripe.com/payments/pix
+  - id: MKTPL-224
+    subdomain: access_security_compliance
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Managing long-term client accounts (12+ months) connected through Amazon SP-API third-party apps or authorized-partner dashboards
+    forbid: DO NOT rely on Amazon Solution Provider / SP-API authorized-partner tokens for reporting, pricing, or inventory triggers without an automated 403 monitor and calendarized 365-day renewal workflow.
+    unless: All critical workflows run natively inside Seller Central UI by named Secondary Users rather than SP-API middleware.
+    instead: "Log every SP-API refresh token's exact 365-day expiry and role-change reauthorization date on both client and agency calendars, and alert immediately on silent 403 API responses."
+    why: Token expiration and missing Solution Provider Portal roles fail silently with 403s rather than throwing visible Seller Central alerts, leaving agencies making pricing or restock decisions on stale or partial data.
+    proof: Skale Strategy (100+ brand implementations) documents that Amazon SP-API refresh tokens expire every 365 days and upon role updates, returning silent 403 errors with no Seller Central warning banner—causing agency reports and automated feeds to quietly drop data at month 12.
+    src: https://www.skalestrategy.com/blog/seller-central-user-permissions-agency-access
   - id: MKTPL-185
     subdomain: cod_rto_verification
     tier: S
@@ -1183,6 +1258,96 @@ walls:
     why: Unlike Western post-delivery fit returns, Indian COD fashion bleeds cash before the box is ever opened because impulse shoppers reject parcels at the doorstep, turning forward freight, return freight, and 2-3 week transit stock lockup into pure loss.
     proof: ClickPost and Unicommerce India D2C benchmarks show fashion COD Return-to-Origin (RTO) rates average 31%-37% (reaching 30-40% in non-metro tiers) versus roughly 5% for prepaid orders, trapping nearly 1 in 3 COD parcels in two-way freight loss loops.
     src: https://www.clickpost.ai/blog/strategies-to-reduce-return-to-origin-rates-in-ecommerce
+  - id: MKTPL-221
+    subdomain: client_qualification_unit_economics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: paid_media_agency_owner
+    if: Qualifying DTC e-commerce prospects whose gross margin after COGS, shipping, and merchant fees is under 50%
+    forbid: NEVER sign a paid-acquisition retainer for an e-commerce brand below 50% gross margin without fixing AOV or offer economics first.
+    unless: Verified high-LTV subscription consumables where documented 90-day cohort payback covers negative first-order contribution margin.
+    instead: Run a pre-sale unit-economics and break-even ROAS audit (Targetorium unit-economics model / CTC Four Quarter Accounting), qualifying for 60–70% gross margins or restructuring bundles before launching ads.
+    why: Below 50% gross margin, rising Meta and Google CAC leaves zero buffer for fulfillment and overhead; even a 3–4x platform ROAS loses cash, guaranteeing the client blames and fires the agency.
+    proof: "Andrew Faris (AJF Growth, ex-CTC) on Shopify's P&L breakdown flags 60–70% gross margin as the scaling 'cheat code' and <50% as dangerously fragile, echoed by Pavel Antonov's break-even ROAS framework."
+    src: https://www.shopify.com/blog/andrew-faris-pnl
+  - id: MKTPL-227
+    subdomain: pricing_unit_economics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Evaluating a prospective Amazon FBA brand whose catalog averages under $20 AOV or under 40% gross margin before advertising and agency fees
+    forbid: DO NOT sign sub-$20 AOV or <40% pre-ad margin sellers onto pure top-line revenue-share retainers without a full 2027 FBA/storage/returns break-even ACoS audit.
+    unless: "Seller's low-AOV item is a high-repeat Subscribe & Save consumable with proven 12-month LTV >3x first-order CAC and verified multi-unit cart sizes."
+    instead: Run a unit-level contribution audit including FBA placement, storage, returns, and referral fees to verify break-even ACoS exceeds category CPCs, or mandate price increases, multipack bundles, or a flat diagnostic retainer before scaling.
+    why: Fixed FBA fulfillment fees, 8–15% referral fees, 28–32% category ACoS, and a 5–15% agency revenue share stack past 100% of unit revenue on sub-$20 items, making agency-driven volume growth bankrupt the client.
+    proof: "Nova Analytics CEO Antoine's 2027 break-even model shows a $24.99 item keeps $8.78 (35.1% break-even ACoS) after full FBA/aged-stock fees vs. 59% naively; Fulfillio pegs 2026 average Amazon ACoS at 28–32%, while BellaVix CEO Will Haire and Digishopgirl Media's Katya Constantine (Modern Retail) report fee hikes forcing 5–7% price increases and SKU cuts."
+    src: https://novadata.io/resources/blog/amazon-break-even-acos-guide
+  - id: MKTPL-228
+    subdomain: pricing_unit_economics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Structuring commercial pricing for mid-market or enterprise Amazon PPC management accounts scaling past $15,000/month in media spend
+    forbid: DO NOT bill an un-capped percentage-of-ad-spend fee (10–20%) on accounts spending above $10K–$15K/month without pairing it to TACoS or contribution-profit guardrails.
+    unless: Client is in a sub-$10K/month launch phase where a percentage-of-spend fee with a $1,500–$3,000 floor subsidizes agency onboarding labor.
+    instead: Switch to a tiered flat retainer or hybrid base-plus-profit/TACoS-gated structure so cutting wasteful ad spend does not slash agency revenue.
+    why: Percentage-of-ad-spend pricing creates a direct conflict of interest where disciplined bid pruning reduces agency top-line revenue, eroding client trust and accelerating churn once spend exceeds $15K/month.
+    proof: Brand Growth IQ (Michael Keeling, 2026 pricing study) shows agencies charging 15% of spend at $80,000/month earn $12,000/month and lose $2,250/month every time they cut $15,000 in zero-return spend; Mike Begg notes percentage-of-spend is the only fee model where the agency earns more as client TACoS worsens.
+    src: https://www.brandgrowthiq.com/blog/amazon-agency-pricing/
+  - id: MKTPL-229
+    subdomain: delivery_capacity_staffing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Scaling an Amazon or omnichannel agency from $1M to $10M+ ARR as client count passes 40–100+ active stores
+    forbid: NEVER let a Brand Director oversee more than 40 accounts or let individual account managers carry 20–30+ full-service brand portfolios without pod specialization and gated SOP training.
+    unless: Service tier is strictly automated PPC-rule maintenance with zero catalog, Seller Support, or weekly strategy-call deliverables.
+    instead: Cap Brand Manager execution pods at 4–12 full-service accounts (or Strategy Leads at <=7 accounts), enforce a hard ceiling of <=40 accounts per Brand Director, and gate onboarding behind mandatory technical exams.
+    why: Overloaded generalist managers stop checking search-term reports, miss inventory cliffs, and leave Seller Support cases stalled, turning scaling agencies into high-churn call centers.
+    proof: Steven Pope (My Amazon Guy, $20M ARR MerchantSpring webinar) found operations broke down at 60 accounts under one director, enforcing 1 Brand Director per 40 accounts and 4 mandatory MagSchool courses before onboarding; Brand Growth IQ warns 15–30 clients per mid-market AM destroys service depth, while Seller Sage caps Brand Managers at 4 brands and US Strategy Leads at <=7.
+    src: https://merchantspring.io/resources/webinars/on-demand/how-to-scale-your-agency-to-20m
+  - id: MKTPL-230
+    subdomain: tiktok_shop_affiliate_ops
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: marketplace_agency_owner
+    if: Forecasting client P&L or recruiting mid-tier converting creators for a US TikTok Shop affiliate channel
+    forbid: DO NOT model TikTok Shop affiliate profitability on nominal commission percentages or offer top creators commission-only terms without factoring in return clawbacks and hybrid video retainers.
+    unless: Brand is strictly running an Open Collaboration discovery pool (capped at 10–15% commission) to filter unproven creators before promoting winners to hybrids.
+    instead: Compute effective commission as Nominal Rate / (1 - Return Rate) on settled GMV (post 15–31 day return window) plus the 6% platform fee, and reserve $30–$150/video retainers plus 15–20% commission for proven converters.
+    why: Unsettled GMV ignores return-window clawbacks that inflate effective commission rates by 20–25%+, while commission-only pitches lose every reliable converter to competitors paying modest per-video retainers.
+    proof: Cruva (Sydney Rey) shows TikTok Shop affiliate sales stack a 6% referral fee + 10–20% commission (16–26% pre-COGS) and warns unsettled GMV overstates ROI due to 15–31 day return clawbacks; Social Tale CEO Ashley Wright (ShortFormNation) uses $30–$150/video + 15–20% hybrids because proven creators field 30–40 offers and ignore commission-only deals, while a 20% commission at a 20% return rate equals 25% effective cost.
+    src: https://www.shortformnation.com/blog/tiktok-shop-creator-payment-models-retainers-vs-commission-vs-hybrid-2026-guide
+  - id: MKTPL-232
+    subdomain: walmart_marketplace_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: marketplace_agency_owner
+    if: Operating a multi-channel brand on Walmart Marketplace alongside Amazon, DTC, or third-party resellers where cross-channel pricing fluctuates
+    forbid: "DO NOT manage Walmart Marketplace catalogs solely through API repricers or ERP feeds without checking Seller Center's Unpublished Items parity queue daily."
+    unless: Catalog has zero external retail/Amazon distribution and fixed MAP-locked DTC pricing strictly below Walmart landed price.
+    instead: "Pull Analytics & Reports > Growth Opportunities > Unpublished Items > \"Reasonable Price Not Satisfied\" inside Walmart Seller Center daily to extract the hidden Competitive Price benchmark and adjust landed-price parity."
+    why: Because Walmart hides the exact Competitive Price threshold from its API, API-only agencies miss silent listing unpublishings for weeks while client SKUs sit dark in search.
+    proof: "Cart.com's Walmart Marketplace documentation notes that Walmart automatically unpublishes SKUs flagged for price parity under \"Reasonable Price Not Satisfied\" whenever landed price exceeds competing Amazon/web offers—and does not expose the target Competitive Price via API, making it invisible to automated feeds alone."
+    src: https://cart.com/knowledge/solving-price-parity-for-your-walmart-listings
   - id: MKTPL-075
     subdomain: two_sided_marketplace_promotions
     tier: A
@@ -1911,6 +2076,21 @@ walls:
     why: Visa rejects CE 3.0 liability-shift packets if Account IDs are hashed, if prior transactions are outside the 120-365 day window, or if merchants pair Device ID with Device Fingerprint (which Visa treats as one element rather than two)
     proof: "Visa Compelling Evidence 3.0 rules (Stripe CE 3.0 spec): Requires 2 prior undisputed, fraud-free txns 120-365 days before dispute, product descriptions, cleartext Account ID, and >=2 matching elements (IP or Device ID/Fingerprint, which count as one type, plus a distinct element)"
     src: https://support.stripe.com/questions/how-does-stripe-support-visa-compelling-evidence-3-0
+  - id: MKTPL-231
+    subdomain: tiktok_shop_affiliate_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: marketplace_agency_owner
+    if: Operating a TikTok Shop Partner (TSP) or TikTok Affiliate Partner (TAP) account running high-velocity Shop Ads and affiliate campaigns
+    forbid: NEVER push aggressive TikTok Shop GMV Max ad scaling or affiliate blasts on a shop whose Shop Performance Score (SPS), fulfillment SLAs, or creator claim compliance are slipping.
+    unless: Shop is fulfilled exclusively via Fulfilled by TikTok (FBT) with pre-approved compliance scripts and automated claim moderation.
+    instead: Monitor Shop Performance Score (0–5 scale), Seller-Fault Return Rate, and creator content claims daily, and throttle ad/affiliate volume immediately if Account Health Rating drops or Order Volume Limits loom.
+    why: "TikTok Shop's automated Order Volume Limits and 90-day commission freezes punish fulfillment or claim violations asymmetrically, wiping out ad momentum and agency cash flow overnight."
+    proof: TikTok Shop governance and Seller University policies empower TikTok to trigger daily Order Volume Limits (OVL) that throttle GMV Max scaling and to freeze affiliate commissions for up to 90 days—or permanently deduct commissions and promo fees—when partner networks trigger fake engagement, misleading claims, or fulfillment SLA breaches.
+    src: https://seller-sg.tiktok.com/university/essay?knowledge_id=7654182014748418&lang=en
   - id: MKTPL-098
     subdomain: meta_ads_creator_negotiation
     tier: B
@@ -2007,6 +2187,36 @@ walls:
     why: "Acquirers and PayFacs face escalating $25,000+ to million-dollar BRAM/VIRP assessments passed directly to merchants, 5-year MATCH bans, and federal FTC injunctions for 'assisting and facilitating' deceptive billing or masking high-risk traffic"
     proof: "Mastercard BRAM, Visa Integrity Risk Program (VIRP), and FTC v. Nuvei / Humboldt enforcement: Non-compliance, MCC miscoding, and transaction laundering trigger $25,000+ to 7-figure card-network fines plus FTC Section 5 / TSR 'assisting and facilitating' liability"
     src: https://www.ftc.gov/system/files/ftc_gov/pdf/Nuvei-Complaint.pdf
+  - id: MKTPL-233
+    subdomain: client_qualification_pmf
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Auditing a prospective or existing client ASIN stuck at <=3.5 stars with negative review themes around product quality, sizing, or breakage
+    forbid: NEVER promise to scale sales on a <=3.5-star Amazon product using PPC bid hikes or A+ content refreshes before resolving the root physical defect or customer expectation gap.
+    unless: Low rating stems from a single resolved packaging batch where recent 30-day Voice of the Customer / review trends already average >=4.2 stars and Vine replenishment is underway.
+    instead: Require product remediation, packaging/insert expectation resets, or variation pruning before deploying scale PPC budgets, and benchmark pre-scale conversion rate against break-even ACoS = CPC / (CVR x Price).
+    why: Driving 48%-more-expensive PPC traffic onto a leaky 3.5-star conversion bucket accelerates client cash burn and triggers churn within 90 days when A+ graphics fail to overcome star-rating friction.
+    proof: Tinuiti ($4B ad spend dataset cited in Modern Retail) reports Amazon Sponsored Products CPCs jumped 48% from Q1 2019 to Q1 2025; Fulfillio (Ibrahim) proves mathematically that ACoS = CPC ÷ (Conversion Rate × Price), meaning depressed CVR on <=3.5-star listings guarantees unrecoverable ad losses as CPCs rise.
+    src: https://www.modernretail.co/marketing/how-amazon-sellers-are-rewriting-their-marketing-plans-amid-tariffs-rising-platform-fees/
+  - id: MKTPL-234
+    subdomain: inventory_ppc_coordination
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Managing active Sponsored Products and Sponsored Brands budgets for high-velocity Amazon ASINs with 30–90 day manufacturing lead times
+    forbid: NEVER run full-budget Amazon PPC campaigns blind to real-time FBA inventory days-of-cover or allow ads to run straight into a stockout cliff.
+    unless: SKU has a live backup FBM merchant-fulfilled offer seamlessly inheriting the Buy Box at identical Prime-equivalent delivery speed and margin.
+    instead: Wire automated daily inventory velocity alerts into PPC pacing rules that throttle bids at <=14–21 days of cover and pause campaigns immediately upon stockout or Buy Box loss.
+    why: Unthrottled ads accelerate remaining stock depletion into a zero-velocity cliff that collapses A9 organic rank and wastes click budget on dead or competitor-owned Buy Box pages.
+    proof: "Advertising Spire documents a live seller whose 5-day November stockout crashed BSR from #180 to #740, spiked ACoS from 18% to 61%, and left keyword rankings unrecovered 3 weeks after restocking; Mike Begg warns agencies without inventory triggers run accounts with no seatbelt."
+    src: https://advertisingspire.com/blog/amazon-inventory-out-of-stock/
   - id: MKTPL-208
     subdomain: beauty_3pl_operations
     tier: A
@@ -2021,6 +2231,51 @@ walls:
     why: Standard FIFO picks by warehouse arrival date rather than manufacture date, so a delayed restock of an older batch gets trapped behind newer inventory until it expires or triggers full-pallet retail rejections.
     proof: NextStock beauty 3PL workflows and SNS Prep Center B2B compliance benchmarks show wholesale retail DCs reject entire truckloads arriving below 75-80% remaining shelf life or with mixed batch codes, while auto-restocking unsealed returned creams contaminates clean stock and triggers customer spoilage complaints.
     src: https://nextstock.io/industries/cosmetics-and-beauty
+  - id: MKTPL-235
+    subdomain: pricing_unit_economics
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Closing $2,000–$8,000/month retainers with mid-market e-commerce founders who expect turnkey Amazon or omnichannel ownership
+    forbid: "DO NOT pitch or sign vague \"full-service marketplace management\" retainers without a line-item deliverable boundary separating PPC, copy, A+ design, FBA inventory ops, and off-Amazon traffic."
+    unless: Client is on an enterprise $15,000+/month bespoke retainer with a dedicated cross-functional pod whose SOW explicitly covers creative and supply chain.
+    instead: Attach an explicit in-scope vs. out-of-scope matrix specifying exact search-term mining cadence, weekly ASIN optimization caps, creative deliverables, FBA reimbursement rules, and per-project add-on rates before signature.
+    why: Ambiguous retainers force either unpaid pod burnout from endless catalog/creative requests or angry client churn when unexpected invoices arrive for expected deliverables.
+    proof: "Brand Growth IQ (Michael Keeling, 2026) documents that \"full service\" is the most abused agency phrase: standard $2,000–$6,000 retainers routinely omit listing copy, A+ creative, FBA reorder modeling, Vine reviews, and TikTok/Meta traffic, triggering immediate scope disputes; Seller Sage explicitly itemizes photo/video/international exclusions up front."
+    src: https://www.brandgrowthiq.com/blog/amazon-agency-pricing/
+  - id: MKTPL-236
+    subdomain: pricing_unit_economics
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Drafting master service agreements and setting up Amazon Ads / Brand Registry architecture for new agency clients
+    forbid: NEVER lock underperforming clients into 12-month auto-renew contracts or house ad campaign structure, negative keyword lists, and historical data inside agency-owned accounts.
+    unless: Brand explicitly leases a licensed wholesale/agency-of-record reseller arrangement (e.g., 1P/3P reseller buyout) rather than a service agency retainer.
+    instead: "Build all campaigns and negative-keyword architecture inside the client's own Seller Central / Amazon Ads account, use month-to-month or 60–90 day exit clauses, and guarantee clean handover documentation."
+    why: Long lock-ins trap resentful clients who poison team morale and leave scorched-earth public reviews, whereas holding campaign history hostage destroys agency referral reputation.
+    proof: Selouse (Shamraiz Iqbal) classifies 12-month lock-in contracts without exit clauses and agency-owned ad logins as top Critical/High red flags; Mike Begg warns proprietary tooling hiding campaign logic is lock-in dressed up as a feature, while Seller Sage retains clients with month-to-month terms (30-day notice) plus a 3-month fee refund if a Strategy Lead leaves within 24 months.
+    src: https://selouse.com/amazon-ppc-agency-red-flags/
+  - id: MKTPL-237
+    subdomain: channel_governance_buy_box
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: marketplace_agency_owner
+    if: Managing established wholesale-distributed or multi-SKU FBA brands transitioning into 3P brand-controlled marketplace management
+    forbid: DO NOT scale paid Amazon media onto ASINs losing >10% Buy Box ownership to unauthorized resellers or ignore quarterly FBA lost/damaged inventory reimbursement audits.
+    unless: Brand sells exclusively 3P direct with Transparency/Brand Gating active on 100% of ASINs and runs automated third-party FBA recovery software.
+    instead: "Audit Buy Box share and unauthorized reseller leaks alongside MAP enforcement before scaling PPC, and run quarterly FBA lost/damaged/return-discrepancy reimbursement claims well inside Amazon's 18-month filing window."
+    why: "Paying PPC clicks that convert on an unauthorized reseller's Buy Box subsidizes grey-market undercutters while uncollected FBA inventory discrepancies silently forfeit 1–3% of gross revenue."
+    proof: "Marketplace Pulse (Juozas Kaziukenas) highlights how traditional distributor leaks create dozens of unauthorized sellers competing for the Buy Box under a brand's own ASINs; Seller Sage pairs campaign restructure with FBA reimbursement recovery in the first 30–60 days to capture immediate margin before the 18-month FBA claim window expires."
+    src: https://www.marketplacepulse.com/articles/amazon-brand-agency-industry
   - id: MKTPL-182
     subdomain: checkout_ux
     tier: B

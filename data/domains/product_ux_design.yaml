@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Product Design, UX & Human Factors
 focus: Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps
 stats:
-  total: 197
+  total: 202
   code_provable: 7
-  informal_only: 190
-  diamond_s3: 60
+  informal_only: 195
+  diamond_s3: 61
 walls:
   - id: UX-138
     subdomain: paywall_sequencing
@@ -928,6 +928,23 @@ walls:
     why: Sequential requirements handoffs eliminate the highest-leverage engineering insights during solution design and lock teams into building unvalidated assumptions.
     proof: "Marty Cagan (SVPG, \"Discovery vs. Documentation\", Aug 2021) warns that sequential PRD-first handoffs in remote teams skip all four upfront risk checks, waste engineering cycles on unvalidated guesses, and turn empowered builders into fatigued ticket-takers."
     src: https://www.svpg.com/discovery-vs-documentation/
+  - id: UX-256
+    subdomain: client_side_performance_and_flicker
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_platform_mobile_ecosystem
+    stpa: overdone
+    geo: global
+    role: cro_analytics_agency
+    if: Installing client-side experimentation tags (Optimizely, VWO, Convert, Adobe Target) on ecommerce or SEO-dependent landing pages to prevent Flash of Original Content (FOOC)
+    forbid: NEVER deploy sitewide synchronous opacity-0 anti-flicker body-hiding snippets with multi-second fallback timeouts to run client-side A/B tests over LCP hero elements
+    unless: Unless a test targets exclusively below-the-fold components where targeted element-hiding replaces whole-body hiding without blocking initial LCP paint
+    instead: "Use Chrome's native `<script blocking=\"render\">` for sub-50ms edge/head scripts, avoid altering the primary LCP element client-side, or move structural above-the-fold experiments to edge/server-side rendering"
+    why: "Hiding the entire document body turns every mobile visitor's initial load into a multi-second blank screen; the resulting SEO traffic drop and bounce-rate tax quietly erase whatever conversion lift the winning experiment produced"
+    proof: "DebugBear's waterfall audit of Adroll's homepage showed all critical requests finishing at 2.9s while the anti-flicker body-hiding snippet kept the viewport completely blank until 6.0s (+3.1s pure LCP delay), directly degrading Core Web Vitals, SEO rankings, and mobile conversion rates"
+    src: https://www.debugbear.com/blog/ab-testing-anti-flicker-body-hiding
   - id: UX-210
     subdomain: onboarding_activation
     tier: B
@@ -1605,6 +1622,23 @@ walls:
     why: Single-account custom builds look like fast revenue wins but saddle engineering with permanent code forks, degrade UX clarity for the broader market, and rarely generalize to other buyers.
     proof: "Rethink Lab and Rich Mironov (2017) document how accepting single-account requests as literal specs creates a \"Frankenstein product\" and destroys multi-tenant leverage; Pendo (2019, n=615 apps) found 80% of shipped features end up rarely or never used."
     src: https://rethinklab.co/blog/how-to-prioritize-customer-feature-requests-without-losing-product-direction
+  - id: UX-253
+    subdomain: creative_brief_alignment
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_problem_scope_validation
+    stpa: bad_timing
+    geo: global
+    role: creative_agency_owner
+    if: A branding or web client gives subjective, unanchored direction or refuses to commit to concrete visual criteria during briefing
+    forbid: "DO NOT begin visual design or production off a vague \"we'll know it when we see it\" creative brief."
+    unless: Strictly templated, single-brand maintenance tasks operating inside an already-approved design system.
+    instead: Insert a mandatory visual-alignment checkpoint using 3 contrasting Stylescapes (Hot, Medium, Mild) to lock typography, imagery, color, and tone before production begins.
+    why: When visual taste is left undefined on paper, the agency ends up burning fixed-fee hours exploring directions blindly while the client treats final mockups as brainstorming sketches.
+    proof: "Chris Do and Jose Caballer (The Futur, \"How To Design Brand Identity Stylescapes™\") show that jumping from vague briefs to full mockups creates endless \"drawing-board-to-boardroom\" revision loops; presenting 3 calibrated Stylescapes lets clients point directly at concrete visual artifacts and say \"that's what I want\" prior to execution."
+    src: https://thefutur.com/content/how-to-design-brand-identity-stylescapes
   - id: UX-003
     subdomain: accessibility_forms
     tier: A
@@ -2562,6 +2596,23 @@ walls:
     why: Unlike physical factories, software features carry cumulative, permanent maintenance and cognitive-load costs—so high velocity on unvalidated outputs destroys future team speed.
     proof: "John Cutler (\"Feature Factory\") and Melissa Perri (\"Build Trap\"), analyzed by Product Talk and Console (2026), show how output-driven squads maximize developer utilization while core retention stagnates—compounded by Kohavi & Thomke's (HBR 2017) finding that 80–90% of unvalidated features fail to improve target metrics."
     src: https://www.console.today/product-management/feature-factory-trap
+  - id: UX-254
+    subdomain: labor_arbitrage_qc
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_core_workflow_mental_models
+    stpa: omitted
+    geo: global
+    role: productized_agency_owner
+    if: Hiring lower-cost remote contractors or junior specialists to protect gross margins on a scaled productized service.
+    forbid: NEVER expose raw junior or offshore contractor output directly to productized subscribers without an experienced internal QA/editor gate.
+    unless: Founder-only solo shop (e.g., Designjoy) where the senior founder executes 100% of creative output personally.
+    instead: Pair specialized execution contractors with a mandatory senior editor/creative-director QA layer, SOP checklists, and standardized client brand-kit onboarding.
+    why: Unchecked junior output sparks 4-6 revision rounds per ticket, quadrupling labor hours, burning out contractors, and driving rapid client churn over mediocre quality.
+    proof: Brian Casel scaled Audience Ops to ~25 staff at 50-70% gross margins using dedicated editors between writers and clients; Russ Perry (Design Pickle) paired offshore designers with strict QA and client training (Agency Mavericks).
+    src: https://www.agencymavericks.com/brian-casel-productised-services/
   - id: UX-045
     subdomain: forms
     tier: B
@@ -2808,6 +2859,23 @@ walls:
     why: Launch-day announcement spikes mask whether users return after initial curiosity; skipping the 30-day cohort review creates a post-launch black hole where dead features accumulate unchecked.
     proof: "Pendo's 2024 benchmark across 6,800 customers found just 6.4 of every 100 features drive 80% of click volume (15.6% best-in-class), and Pendo (2019, n=615) found 80% of tagged features are rarely or never used when teams skip post-launch repeat-use diagnosis; Docsio's PRD template requires fixing a 30-day post-GA evaluation window upfront."
     src: https://www.specky.space/blog/why-80-percent-features-never-used
+  - id: UX-257
+    subdomain: cross_browser_qa
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_platform_mobile_ecosystem
+    stpa: omitted
+    geo: global
+    role: cro_analytics_agency
+    if: Shipping a DOM-manipulated or checkout A/B experiment into production across heterogeneous mobile Safari, Android, and desktop user traffic
+    forbid: NEVER launch an A/B test variation after QAing only desktop Chrome in preview mode without cross-device/OS QA and segmented post-launch health checks
+    unless: Unless the experiment is a pure backend copy/feature-flag payload with zero DOM/JS/CSS changes, though telemetry and event-firing parity across mobile browsers still require verification
+    instead: Execute a cross-device/browser QA matrix before launch (including iOS Safari and top Android viewports) and audit day-1 variant conversion and error rates segmented by device, OS, and browser
+    why: "A JavaScript selector or CSS layout bug on mobile Safari can tank checkout completion by 50% in one segment while looking like a flat or positive aggregate test—turning an agency's 'safe experiment' into silent revenue destruction"
+    proof: "Craig Sullivan (Marketing Festival / 20 Simple Ways to Fuck Up Your A/B Tests) documented that ~40% of A/B tests are technically broken in production, while Speero's 2025 maturity report (cited by Convert) found 52% of companies have no pre-launch experiment QA process at all—silently bleeding thousands in browser-specific checkout crashes masked by aggregate averages"
+    src: https://www.marketingfestival.cz/en/video/2014/20-simple-ways-to-fuck-up-your-ab-tests?lang=en
   - id: UX-202
     subdomain: app_store_compliance
     tier: A
@@ -2840,6 +2908,23 @@ walls:
     why: Retrofitted telemetry misses failure paths and segmentation keys, leaving PMs blind for weeks while waiting for another release cycle—especially on mobile or gated enterprise deployments.
     proof: "Specky's audit of Pendo benchmarks (2019, 615 apps; 2024, 6,800 apps) emphasizes that incomplete or uninstrumented product areas remain invisible post-launch, preventing teams from diagnosing whether low adoption stems from eligibility, exposure, first use, or broken repeat workflows; Docsio's PRD spec mandates logging every auth fallback event before release."
     src: https://www.specky.space/blog/why-80-percent-features-never-used
+  - id: UX-255
+    subdomain: conversion_research_and_prioritization
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_problem_scope_validation
+    stpa: bad_timing
+    geo: global
+    role: cro_analytics_agency
+    if: Building the first 60-90 day experimentation roadmap for a new CRO retainer client whose funnel drop-off and qualitative research have not yet been synthesized
+    forbid: NEVER fill early-stage CRO test backlogs with micro-button color, font, or cosmetic hex-code tweaks while checkout registration walls, hidden shipping fees, and unclear value propositions remain unfixed
+    unless: Unless high-volume checkout/value-prop fundamentals are already validated and the team is testing localized contrast isolation on an above-the-fold primary CTA
+    instead: Allocate ~80% of initial program effort to conversion research (session replays, user polls, heuristic friction audits, checkout drop-off analysis) and test bold structural fixes to value proposition clarity, guest checkout, and upfront cost transparency
+    why: Cosmetic micro-tests burn scarce sample size and engineering sprints on sub-1% noise; a confused visitor blocked by forced account creation or surprise checkout fees never converts regardless of button color, starving the agency of demonstrable business impact
+    proof: Peep Laja (Speero/CXL ResearchXL) establishes an 80% research / 20% experimentation split, documenting that button-color tweaks only act via visual contrast (Von Restorff effect) and yield near-zero sustainable lift, driving 3-6 month agency retainer churn when agencies skip deep offer/checkout friction fixes
+    src: https://speero.com/post/9-lessons-learned-from-running-a-cro-agency
   - id: UX-223
     subdomain: playtesting
     tier: B

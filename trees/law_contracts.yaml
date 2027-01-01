@@ -3,11 +3,11 @@ title: Corporate Law, Contracts, Equity, IP & Liability
 regime: Regime A — Informal-Only Precedent & Statute (Delaware Chancery, Federal Courts, IRS, FTC)
 backbone: Entity & Equity -> IP & Employment -> Commercial Contracts -> Liability & Indemnity -> Regulatory & Tax Traps -> Litigation & Veil Piercing
 stats:
-  total: 455
+  total: 457
   diamond_s3: 159
   code_provable: 5
-  informal_only: 450
-  stpa: {omitted: 164, wrong_regime: 188, bad_timing: 40, overdone: 63}
+  informal_only: 452
+  stpa: {omitted: 165, wrong_regime: 188, bad_timing: 41, overdone: 63}
 stages:
   - stage: 01_entity_equity_83b
     title: 1. Incorporation, 83(b), Cap Tables, Vesting & Governance
@@ -435,7 +435,7 @@ stages:
   - stage: 02_ip_employment_contractors
     title: 2. IP Assignment, Open Source, Contractors & Non-Competes
     criterion: Unencumbered Chain of Title, Zero Misclassification
-    count: 50
+    count: 51
     diamond_s3: 12
     walls:
       - id: LAW-437
@@ -1038,6 +1038,22 @@ stages:
         why: Oversized passive university equity creates permanent dead equity that starves founder motivation and the employee option pool, while domestic-only IP covenants in local government grants legally prevent assigning core IP to a US TopCo during a Series A flip.
         proof: "Orbital Global Group citing Royal Academy of Engineering 'Spotlight on Spinouts 2026' & Oxford/Erasmus study + Cooley Issue #9: software spinouts average ~17% university equity (vs 5–10% TenU USIT guidance), and each +10 pp higher university stake cuts annual first-VC probability by ~5.9 pp from an ~8.5% baseline, while grant IP export restrictions block Delaware flips."
         src: https://orbitalglobalgroup.com/insights/university-spinout-equity/
+      - id: LAW-514
+        subdomain: client_contracts
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: agency_owner
+        if: "An enterprise client's procurement or legal team sends their standard Professional Services Agreement for signature, or a project reaches final launch handoff."
+        forbid: "NEVER sign a client-drafted MSA/PSA that transfers Intellectual Property 'upon creation' or hand over master files, live code, and admin credentials while final invoices sit on Net-30."
+        unless: Regulated enterprise agreements where an explicit escrow or irrevocable bank letter of credit guarantees final milestone settlement upon delivery.
+        instead: "Redline the IP clause so ownership transfers strictly 'upon agency receipt of payment in full', retain rights to rejected concepts and portfolio samples, and gate final source files, DNS/repo keys, and live deployment behind zero-balance clearance."
+        why: Once a client receives master files, live website credentials, and legal IP title on creation, your collection leverage collapses to near zero—turning a late final payment into an expensive lawsuit over work they already own and use.
+        proof: Drew McLellan (Agency Management Institute) warns client PSAs default to IP transfer upon creation—leaving agencies unpaid with zero leverage; Bureau of Digital / WithJack emphasizes withholding ownership, licenses, and final files until 100% paid forces rapid final settlement.
+        src: https://agencymanagementinstitute.com/the-5-things-every-marketing-agency-should-look-for-in-the-clients-contract/
       - id: LAW-101
         subdomain: employee_ip_side_projects
         tier: B
@@ -1066,7 +1082,7 @@ stages:
   - stage: 03_commercial_contracts_clauses
     title: 3. Commercial Agreements, Renewals, Ambiguity & Oral Deals
     criterion: Enforceable Terms, Zero Unintended Commitment
-    count: 120
+    count: 121
     diamond_s3: 43
     walls:
       - id: LAW-214
@@ -2565,6 +2581,22 @@ stages:
         why: Guideline 3.1.1 treats digital functionality unlocked inside an iOS binary as App Store commerce; blocking new users behind a pay-on-web wall triggers immediate review holds or update freezes even after an initial build slipped through.
         proof: "In June 2020, Apple rejected bug-fix updates for Basecamp's HEY email app ($99/year web subscription) under Guideline 3.1.1, with Phil Schiller stating apps cannot ship if they do not work out of the box without IAP."
         src: https://techcrunch.com/2020/06/18/interview-apples-schiller-says-position-on-hey-app-is-unchanged-and-no-rules-changes-are-imminent/
+      - id: LAW-513
+        subdomain: sow_scope_boundaries
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: agency_owner
+        if: Drafting or approving a client Statement of Work (SOW) or fixed-fee proposal under sales pressure to close fast.
+        forbid: "NEVER bury scope boundaries in vague prose like 'ongoing support', 'modern redesign', or 'unlimited feedback' without explicit 'Out of Scope / Assumptions' bullets and numeric revision caps."
+        unless: True Time-and-Materials (T&M) engagements where every hour worked is billed transparently at an hourly rate without a fixed deliverable cap.
+        instead: "Write an explicit 'Out of Scope / Assumptions' section with client-dependency dates (e.g., consolidated feedback within 48 hours) and numeric caps plus automatic overage fees (e.g., 'includes 4 revisions; revision 5+ bills at $250/round')."
+        why: Ambiguous deliverables leave junior account managers unable to distinguish included work from extras, so unbilled micro-requests silently bleed 5-figure annual revenue and depress Effective Hourly Rate.
+        proof: "AMI (Drew McLellan) citing Ignition's 2025 Agency Pricing & Cash Flow Report (270+ U.S. agency leaders): ~80% rarely or only sometimes charge for out-of-scope work; >50% lose $1,000-$5,000/month ($12K-$60K/yr) and 30% lose >$5,000/month ($60K+/yr)."
+        src: https://agencymanagementinstitute.com/heres-why-most-agencies-are-leaking-revenue-and-how-to-fix-it/
       - id: LAW-472
         subdomain: milestone_and_mfn_traps
         tier: A

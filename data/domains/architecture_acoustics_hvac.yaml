@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Building Physics, Acoustics & HVAC
 focus: Thermal bridging, dew-point condensation, Legionella, room modes & fire codes
 stats:
-  total: 142
+  total: 153
   code_provable: 17
-  informal_only: 125
-  diamond_s3: 22
+  informal_only: 136
+  diamond_s3: 26
 walls:
   - id: ARCH-157
     subdomain: partition_sound_transmission
@@ -202,6 +202,51 @@ walls:
     why: Over-concentrated glycol thickens sharply and loses specific heat capacity, starving evaporator flow and risking localized laminar freezing; conversely, blind water makeup dilutes freeze protection and inhibitor buffers, causing acidic pitting or catastrophic barrel tube rupture.
     proof: "ACHR News ('A Practical Guide to Glycol in HVAC' and 'How to inspect, maintain chiller barrels') documents that exceeding 40–50% glycol spikes viscosity, degrades heat transfer, and overloads pumps, whereas unmeasured water top-offs raise freeze point and burst barrel tubes."
     src: https://www.achrnews.com/articles/166878-a-practical-guide-to-glycol-in-hvac
+  - id: ARCH-195
+    subdomain: financial_controls_overhead
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: "Your A/E firm's monthly P&L shows an achieved direct labor multiplier above 3.0x while net operating profit hovers near single digits."
+    forbid: "NEVER celebrate an achieved net labor multiplier above 3.0x as healthy without computing your firm's current indirect overhead rate and breakeven multiplier first."
+    unless: Your firm is temporarily carrying intentional strategic R&D or M&A integration payroll funded out of dedicated capital reserves rather than operating cash flow.
+    instead: Track your true breakeven multiplier (1.0 + Indirect Overhead Rate) monthly alongside net multiplier, targeting a 130%-155% overhead rate and pruning excess non-billable senior/admin salaries when chargeability dips below 59%.
+    why: Indirect labor fluctuates week to week when principals, PMs, and technical leads drop off billable jobs into uncharged admin or proposals, silently raising the breakeven multiplier above 3.0x even when project pricing looks sound.
+    proof: "In PSMJ Resources' 65-person A/E firm case study, an achieved multiplier of 3.19x looked healthy on paper, yet profit collapsed to 5% because unmonitored indirect labor pushed the overhead rate to 210% (breakeven 3.10x) vs. the 161% median (145% top performers), forcing immediate cuts to high-salary overhead staff."
+    src: https://go.psmj.com/blog/case-study-multiplier-is-above-3.0-so-whats-the-problem
+  - id: ARCH-196
+    subdomain: labor_productivity_kpis
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: Principals push team-wide utilization targets (e.g., 80%-90% chargeability) across fixed-fee or capped-fee design studios to boost quarterly revenue.
+    forbid: DO NOT incentivize project managers or technical staff on raw billable utilization percentage alone without pairing it with realized project labor multiplier.
+    unless: The studio operates 100% on uncapped time-and-materials contracts with zero write-downs or fee ceilings.
+    instead: Manage studio units and principals by Revenue Factor (Utilization Rate x Net Direct Labor Multiplier) so time dumped onto fixed-fee jobs without raising fee yield is exposed immediately.
+    why: Rewarding raw utilization on fixed-fee contracts incents staff to pad hours onto existing jobs rather than finish faster or bill extras, inflating utilization while crushing the net multiplier and leaving zero net bottom-line gain.
+    proof: "Zweig Group's unit-level benchmark analysis shows a 70%-utilized PM unit achieving a 4.2x multiplier delivers a 2.94 Revenue Factor ($2.94 returned per $1 of total labor), outperforming an 85%-utilized unit at a 3.0x multiplier (2.55 Revenue Factor) despite lower clock-time chargeability."
+    src: https://zweiggroup.com/blogs/the-zweig-letter/the-one-number-to-track-in-your-aec-firm
+  - id: ARCH-197
+    subdomain: subconsultant_risk_allocation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: ae_firm_principal
+    if: A structural or MEP subconsultant pushes back on your prime-subconsultant agreement and requests a fee-capped or low fixed-dollar Limitation of Liability clause.
+    forbid: NEVER grant a Limitation of Liability (LoL) cap to your structural, MEP, or specialty subconsultants if your prime agreement with the owner does not contain a matching LoL cap.
+    unless: The client has expressly agreed in writing to contract directly with the specialty subconsultant or granted the prime an enforceable flow-through LoL cap of equal or lower dollar amount.
+    instead: Require subconsultants to carry matching Professional Liability limits, align flow-down standard-of-care and dispute-resolution terms with the prime contract, and refuse subconsultant LoL caps unless the owner has already granted you an equal or tighter upstream cap.
+    why: "Because the prime firm remains vicariously liable to the project owner for the entire design team's work, capping a subconsultant's liability shifts all damages above that cap onto the prime's balance sheet and risks voiding E&O coverage."
+    proof: "DesignPro Insurance Group risk manager Eric O. Pempus, FAIA, Esq., warns that prime A/E firms carry vicarious liability to the owner for subconsultant errors and that granting a subconsultant an unmatched LoL cap can trigger the prime E&O policy's 'liability assumed by contract' exclusion, leaving the prime uninsured for the excess damages."
+    src: https://www.designproins.com/blog/2025/should-a-prime-professional-a-e-limit-the-liability-of-their-consultants
   - id: ARCH-048
     subdomain: hvac_split_phase_leg_backfeed
     tier: A
@@ -294,6 +339,21 @@ walls:
     why: "A zeotropic blend does not boil or condense at one flat temperature for a given pressure: superheated vapor exists only above Dew Point (where the last liquid droplet boils), while subcooled liquid exists only below Bubble Point (where the last vapor bubble condenses)."
     proof: "HVAC School ('The Pressures Look Good') and RSES/Sporlan P/T protocols show high-glide 400-series blends span several degrees between bubble and dew point; reversing the columns injects 5°F–10°F of phantom error into superheat and subcooling diagnostics."
     src: https://www.hvacrschool.com/the-pressures-look-good/
+  - id: ARCH-198
+    subdomain: wip_revenue_recognition
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: A project manager estimates monthly WIP and phase completion by looking at labor burn (% spent) rather than auditing actual sheets, models, and deliverables completed.
+    forbid: "NEVER recognize earned revenue or report project % complete on WIP schedules using 'hours or budget spent divided by total fee' instead of verified physical drawing completion."
+    unless: The contract is strictly pure time-and-materials with no cap or fixed milestone deliverables where every logged hour is unconditionally billable.
+    instead: Audit physical % completion independently at the task/sheet level before each billing cycle, decoupling Percent Spent from Percent Complete so burn-ahead overruns show up immediately as negative margin rather than fake earned revenue.
+    why: Using budget spent as a proxy for progress makes an over-budget project at 80% hours burned look 80% complete even when drawings are only 50% done, delaying corrective action until the entire fee is gone.
+    proof: "Monograph's WIP reporting analysis (Chris Morgan) notes that teams whose budget consumption outpaces physical deliverables artificially inflate WIP/earned revenue on the income statement while hiding write-offs that later crush realization (which drops to 50%-70% at 61-90 days unbilled)."
+    src: https://monograph.com/blog/engineering-firm-wip-reports
   - id: ARCH-160
     subdomain: thermal_bridging_and_condensation
     tier: S
@@ -726,6 +786,36 @@ walls:
     why: Mineral scale, biological slime, and trapped non-condensable air act as thermal insulators inside chiller tubes, quietly driving up compression ratios, power draw, and bearing stress long before high-pressure cutouts shut the machine down.
     proof: "ACHR News ('Keep Chillers Operating at Peak Efficiency' and 'Lunch Time Session on Chiller Service') emphasizes daily logging of approach temperatures and purge hours: biofilm/scale fouling or air leakage into vacuum shells sharply elevates head pressure and energy draw before tripping safeties."
     src: https://www.achrnews.com/articles/88756-keep-chillers-operating-at-peak-efficiency
+  - id: ARCH-199
+    subdomain: construction_administration_scoping
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: You are scoping a full-service building or infrastructure proposal where the owner is using competitive low-bid general contractor selection.
+    forbid: "DO NOT allocate less than 25% of full-service fee to Construction Administration or write open-ended CA scope tied vaguely to 'completion of construction'."
+    unless: You are operating under a CM-at-Risk or Integrated Project Delivery contract with dedicated construction-phase hourly billing and zero lump-sum CA cap.
+    instead: Allocate 25%-30% of total design fee to CA and specify hard numeric caps on site visits, RFI/submittal review rounds (e.g., max 2 reviews per submittal), and CA duration beyond which hourly Additional Services trigger automatically.
+    why: Construction Administration is reactive and controlled by contractor competence and site schedules; uncapped site visits and resubmittal reviews turn healthy SD/DD/CD margins negative during construction.
+    proof: "Monograph's A/E fee benchmark guide (Robert Yuen) shows legacy 15%-20% CA allocations systematically bleed margin as low-bid contractors require heavy hand-holding, pushing real CA consumption to 25%-30% (minimum 25%) when submittal cycles and schedule extensions go uncapped."
+    src: https://monograph.com/blog/architectural-engineering-fee-estimating-guidelines
+  - id: ARCH-200
+    subdomain: suspension_restart_clauses
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: A developer or municipal client pauses a project mid-design for permitting, equity raises, or value engineering and expects your team to resume months later at the original schedule and fee.
+    forbid: NEVER absorb client or developer financing pauses and project holds without an explicit 30-day suspension threshold, demobilization/restart fee, and rate-escalation clause.
+    unless: The client pays a non-refundable monthly standby retainer covering key technical leads and subconsultant availability throughout the entire hold period.
+    instead: Insert PSMJ-style contract clauses triggering immediate payment of earned WIP plus a Project Restart Fee (fixed minimum or 10% of fee earned to date) after a 30+ day halt, rate/code adjustment after 60 days, and a client-team reorientation fee.
+    why: When a project stalls for 3 to 12 months, staff must be reassigned, code requirements shift, and subconsultants raise rates; absorbing the re-familiarization and coordination startup curve uncompensated destroys firm margin.
+    proof: "PSMJ Resources' contract playbook ('Prepare Your Contracts for Dysfunctional Projects') specifies a Project Restart Fee of 10% of fee earned to date (or fixed $) for any 30+ day client halt plus $10,000-$20,000 client-team reorientation fees to offset staff reassignment, code drift, and startup-curve burn."
+    src: https://go.psmj.com/blog/prepare-your-contracts-for-dysfunctional-projects
   - id: ARCH-040
     subdomain: building_solar_gain_envelope
     tier: A
@@ -1569,6 +1659,36 @@ walls:
     why: Aluminum survives outdoor exposure only because of a microscopic surface oxide film; strong acids and high-caustic brighteners dissolve that passivation layer on contact, turning bright fins chalky brittle and perforating thin microchannel walls.
     proof: "HVAC School ('Careful with Cleaners') documents firsthand field damage where concentrated foaming coil cleaners stripped aluminum's natural oxide passivation layer, eating away fragile fin stock and causing rapid pinhole refrigerant leaks in microchannel coils."
     src: https://www.hvacrschool.com/careful-with-cleaners/
+  - id: ARCH-201
+    subdomain: bim_lod_scope_control
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: An owner, developer, or general contractor requests Revit/BIM model handovers for early clash detection, quantity takeoffs, or trade coordination during SD or DD.
+    forbid: "NEVER promise a 'fully coordinated BIM model' in a proposal without binding a discipline-by-phase Model Element Table (MET) and capping baseline deliverables at LOD 300."
+    unless: The firm is explicitly contracted and priced as a Design-Build specialty fabricator or Virtual Design & Construction (VDC) contractor delivering shop-drawing LOD 400 models.
+    instead: Attach a BIMForum-aligned Model Element Table in the BIM Execution Plan specifying LOD 200 for SD and LOD 300 for DD/CDs, and price any GC-requested LOD 350 interface detailing or LOD 400 fabrication modeling as an Additional Service.
+    why: Non-designers confuse visual graphic richness in Revit with engineering maturity; without an LOD boundary in the contract, GCs push fabrication-level coordination onto the design team under a standard design fee.
+    proof: "BIMeco's BIM LOD engineering analysis shows LOD 300 is the optimal DD/costing sweet spot, whereas prematurely pushing models to LOD 350-400 (connections, supports, fabrication hinges/closers) forces heavy engineering rework whenever early design layouts shift."
+    src: https://www.bimeco.io/blog/bim-lod/
+  - id: ARCH-202
+    subdomain: lol_drafting_dispute_joinder
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: ae_firm_principal
+    if: You are drafting or reviewing an engineer-subconsultant or prime-client Limitation of Liability clause intended to cap aggregate exposure to a multiple of fees.
+    forbid: "DO NOT draft Limitation of Liability clauses using ambiguous terms like 'as consequential damages' or omit mandatory joinder binding subconsultants to the prime's arbitration forum."
+    unless: Governing state anti-indemnity or statutory professional liability law prohibits LoL caps on the specific public-works contract type (requiring insurance-proceeds caps instead).
+    instead: State unambiguously that aggregate liability from any cause (negligence, breach, indemnity, strict liability) is capped at the greater of $50,000 or fee/insurance proceeds, and bind every subconsultant to consolidated arbitration/mediation joinder.
+    why: "A single misplaced phrase in an LoL clause strips summary-judgment protection, while missing joinder language lets an owner win a full arbitration judgment against the prime before the subconsultant's liability is ever adjudicated."
+    proof: "In Johnson Nathan Strohe, P.C. v. MEP Engineering, Inc. (Colo. 2021, via ConstructionRisk / Kent Holland), an owner won a $1.2M arbitration award against the Architect, who could not join the MEP subconsultant and had the MEP's '$2,000 or 2x fee as consequential damages' LoL cap ruled ambiguous on appeal."
+    src: https://www.constructionrisk.com/2022/01/limitation-of-liability-clause-ambiguous-in-engineering-agreement/
   - id: ARCH-143
     subdomain: plumbing_client_expectations
     tier: B
@@ -1670,6 +1790,36 @@ walls:
     why: Scroll flanks only seal and compress refrigerant when orbiting in one direction; reverse phase sequence spins the scroll backward at full speed, generating deafening noise, zero mass flow, no motor cooling, and rapid mechanical overheating.
     proof: "ACHR News ('The Art of Troubleshooting Compressors') explains that unlike reciprocating compressors, a 3-phase scroll wired backward orbits in reverse—producing extreme metallic screeching, zero pressure differential, and rapid thermal/scroll destruction."
     src: https://www.achrnews.com/articles/146692-the-art-of-troubleshooting-compressors
+  - id: ARCH-203
+    subdomain: phase_gate_asr_discipline
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: "A client requests 'just one more look' at an alternate floor plan, facade massing, or structural framing scheme after Schematic Design has been approved and signed off."
+    forbid: DO NOT perform post-Schematic Design layout iterations or client-requested redesigns after phase sign-off without halting work to execute a signed Additional Services Request (ASR).
+    unless: The proposal explicitly priced an uncapped iterative design allowance on an hourly time-and-materials basis.
+    instead: "Enforce a 'Pause and Price' protocol: obtain written phase sign-off at SD, log every post-approval change request immediately, and issue a priced ASR for client signature before any drafting or engineering hours are logged."
+    why: "In interconnected BIM workflows, post-SD layout changes cascade through structural, MEP, and schedules; absorbing 'small favors' silently burns down CD/CA budgets before anyone notices."
+    proof: "Monograph's 2026 A/E Business Benchmarks Report shows baseline firms average 96% realization—losing 4 cents of every billable dollar ($24,000 spread between low and top performers on a $100K job) primarily to unbilled post-approval scope creep on fixed-fee contracts."
+    src: https://monograph.com/blog/revenue-optimization-architecture-engineering-firms
+  - id: ARCH-204
+    subdomain: earned_value_burn_tracking
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: Project managers report phase progress subjectively at monthly meetings while timesheets accumulate against fixed-fee SD, DD, and CD budgets.
+    forbid: NEVER manage active projects by PM gut feel or invoice-vs-contract balance without comparing weekly burn rate against physical drawing % completion via Earned Value.
+    unless: The project is a tiny sub-$5,000 fixed-deliverable task completed within a single 1-week billing cycle.
+    instead: Run weekly Earned Value (Physical % Complete x Phase Contract Value) against actual labor/expense spent at the lowest task/sheet level, calculating Burn Rate (Spent / % Complete) to forecast cost-to-complete.
+    why: Billed-to-date and contract-remaining figures conceal delivery stalls; only comparing actual dollars burned against verified physical sheet completion exposes a blown budget while enough phase fee remains to intervene.
+    proof: "PSMJ financial consultant Brian Siefkes demonstrates that tracking weekly Earned Value and Burn Rate (e.g., $2,000 spent per 1% physical drawing completion x 10% remaining = $20,000 required to finish) catches hidden overruns early instead of relying on 'Kentucky windage'."
+    src: https://go.psmj.com/blog/managing-projects-using-earned-value
   - id: ARCH-174
     subdomain: acoustic_flanking_isolation
     tier: A
@@ -1715,3 +1865,18 @@ walls:
     why: Because a TXV actively throttles its pin to keep evaporator superheat constant, excess or missing refrigerant accumulates or depletes in the condenser coil instead, making suction pressure and superheat blind to severe under- or overcharging until the liquid seal collapses.
     proof: "ACHR News ('Charging Methods for Metering Devices') documents that TXVs mechanically modulate to hold evaporator superheat parked at 8°F–12°F across large charge errors, and notes each 1°F subcooling adds ~0.5% capacity at constant head pressure while requiring +5°F per 30 ft lift."
     src: https://www.achrnews.com/articles/83383-charging-methods-for-metering-devices
+  - id: ARCH-205
+    subdomain: wip_aging_cash_conversion
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: ae_firm_principal
+    if: Timesheets accumulate in WIP because project managers delay reviewing pre-bills or wait until an entire SD/DD package is issued to invoice.
+    forbid: DO NOT let unbilled Work-in-Progress (WIP) sit uninvoiced past 30 days or wait for major phase-end milestones before issuing progress bills.
+    unless: A public-agency prime contract strictly prohibits interim progress billing prior to formal agency milestone certification (in which case shorten milestone granularity at bid).
+    instead: Enforce a mandatory monthly (or bi-weekly) WIP aging review tied directly to billing cutoff, escalating any 31-60 day WIP to a principal and resolving 61-90+ day WIP before it turns into a write-off.
+    why: Labor represents 60%-70% of A&E expenses; every week WIP ages, the firm finances client work out of payroll cash while client memory fades, turning hard-earned hours into involuntary write-offs.
+    proof: "Monograph's WIP benchmarks (citing professional services CFOs and Zweig Group) show realization decays from 85%-95% (0-30 days unbilled) to 70%-85% (31-60 days), 50%-70% (61-90 days), and 30%-50% (90+ days); monthly WIP reviews cut WIP days by 15-25 within six months and add 1.7 points to profitability."
+    src: https://monograph.com/blog/engineering-firm-wip-reports
