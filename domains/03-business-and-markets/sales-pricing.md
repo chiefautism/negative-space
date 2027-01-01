@@ -1,9 +1,9 @@
-# Sales, Pricing & Negotiations (`215` walls · `12` code-provable [5.6%] · `203` informal-only · `28` Diamond S3)
+# Sales, Pricing & Negotiations (`258` walls · `13` code-provable [5.0%] · `245` informal-only · `42` Diamond S3)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (85)
 
 ### `SALES-094` — counterfactual_policy_evaluation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
@@ -53,6 +53,78 @@
 - **WHY:** Growth-at-all-costs capital pulls marginal buyers into the base (depressing retention below bootstrapped peers), gross churn stays stubbornly at 9%-10% across every tier under $250k ACV, and low logo churn with high revenue contraction signals pervasive value decay that halves exit multiples
 - **PROOF:** SaaS Capital's 2025 Retention Benchmarks (>1,000 B2B SaaS firms >$1M ARR, via Livmo 2026) found median GRR flat at 90%-91% from <$12k to $250k ACV before jumping to 95% >$250k, and equity-backed firms trailing bootstrapped peers (90%/101% vs 92%/104% GRR/NRR); Livmo documents 9x vs 4.5x ARR exits on 2% vs 8% churn at 25% growth ([source](https://livmo.com/blog/saas-churn-benchmarks-valuation/))
 
+### `SALES-310` — subscription_fatigue_pricing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER force single-purpose micro-SaaS utilities onto low $5/month subscriptions when one-time fees fit the value
+- **WHEN:** Pricing lightweight creator or productivity micro-tools with narrow single workflows
+- **WHY:** Consumer subscription fatigue crushes checkout conversion at $5/month and compounds ~10% monthly micro-SaaS churn, whereas higher one-time lifetime payments capture far more cash upfront.
+- **PROOF:** Marc Lou observed ~10% monthly churn across micro-SaaS tools and found that switching products like IndiePage, MakeLanding, and HabitsGarden from low $5/month subscriptions to $47-$100+ one-time lifetime deals dramatically increased conversion rates. ([source](https://www.youtube.com/watch?v=D4fkiQfzw_I))
+
+### `SALES-314` — lead_magnet_cannibalization (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER give away substantive course or community modules for free expecting users to upgrade into paid upsells
+- **WHEN:** Designing an info-product or digital framework funnel across newsletters, courses, and paid communities
+- **WHY:** Giving away core curriculum for free anchors perceived product value at $0 and satisfies the user's immediate curiosity, collapsing paid conversion nearly to zero because buyers see no reason to pay for the rest.
+- **PROOF:** Tim Stoddart tested launching "The Machine Method" with a free course/community lead magnet and watched sales drop virtually to zero—calling it a "huge failure" because people don't value free products—forcing him to kill the free community and re-bundle everything behind a paywall. ([source](https://www.youtube.com/watch?v=zTKYJWAEl78))
+
+### `SALES-317` — b2b_vs_d2c_distribution (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT sell a niche sports or self-improvement app through coaches or club gatekeepers when the end athlete bears the immediate penalty.
+- **WHEN:** Launching a niche training or performance utility where an institutional intermediary sits above a motivated end user
+- **WHY:** Coaches and clubs resist changing team workflows or adopting new admin tools, blocking distribution entirely, while the individual athlete facing an acute personal loss (missing competition weight) happily pays directly.
+- **PROOF:** Ethan Cajigas initially built CutCoach as a coach-led platform where wrestling coaches distributed plans to athletes, and even his own wrestling club refused to adopt it; pivoting to a direct-to-athlete ~$30 model drove 39,000+ downloads, $60,000+ revenue, and $20,000/month within 6 months. ([source](https://www.youtube.com/watch?v=PIXXEAfo6MY))
+
+### `SALES-320` — saas_unit_economics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER try to scale a $50/month standalone SaaS plan purely on cold paid ads without a high-ticket ($300–$400/mo) creator webinar bridge.
+- **WHEN:** When scaling prosumer or SMB SaaS products on paid traffic where rising CPAs compress first-month payback.
+- **WHY:** Low monthly ARPU leaves insufficient gross margin against paid-ad CAC to recoup spend before early churn, trapping growth campaigns in negative cash payback.
+- **PROOF:** Loïc Berthelot (Infuspy, Minea, Drop Magic; $35K–$750K+ MRR) found scaling $50/mo SaaS on paid ads unviable on unit economics, fixing margins by partnering with niche creators (driving 60%+ of sales via YouTube) and selling $300–$400/mo bundled offers via creator-led webinars. ([source](https://www.youtube.com/watch?v=-OPKa8DIzKU))
+
+### `SALES-326` — subscription_vs_one_time (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER stay trapped on pure one-time purchases for an episodic utility product out of fear of natural user churn.
+- **WHEN:** When monetizing a high-traffic episodic utility like a resume builder where users leave after achieving their goal.
+- **WHY:** One-time pricing resets monthly revenue to zero every 30 days and locks you into feast-or-famine acquisition, whereas recurring subscriptions build a more predictable revenue baseline even with high category churn.
+- **PROOF:** Fernando Pessagno initially ran ResumeMaker.Online on one-time purchases before warning that "you go back to zero" every month; pivoting to a SaaS subscription—despite acknowledging high job-seeker churn—helped scale his two apps past $15,000/month MRR. ([source](https://www.youtube.com/watch?v=G4nsGvL4Fo0))
+
+### `SALES-333` — consumer_subscription_pricing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER apply standard $60-$100/year adult SaaS pricing benchmarks to mobile apps targeting teenage or student athletes.
+- **WHEN:** When setting annual and monthly subscription prices for a niche youth-sports or teen-focused consumer mobile app.
+- **WHY:** Teens and college athletes lack adult productivity budgets and mentally anchor digital purchases against $10-$20 gaming currencies like V-Bucks or Robux; exceeding that threshold triggers steep paywall abandonment.
+- **PROOF:** Christian Rac and Braylin Byrd (3AK Track & Field, $20K/mo MRR, ~40,000 users) ignored $60-$70+ SaaS pricing norms and priced at ~$30/year ($10/month) to match teen V-Bucks/Robux spending habits, hitting $10K in month one. ([source](https://www.youtube.com/watch?v=DiRxTfnHTaY))
+
+### `SALES-334` — subscription_vs_event_licensing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER lock episodic or live-event B2B customers into recurring monthly SaaS subscriptions as your only payment model.
+- **WHEN:** When monetizing live-event, broadcast, or project tools that buyers actively need for intermittent single engagements.
+- **WHY:** Customers needing a tool for one show resent recurring charges, driving immediate post-event cancellations, double-digit monthly churn, refund support load, and resistance to recommending the product.
+- **PROOF:** Lukas Hermann (Stagetimer, $25K+ MRR, ~85% margin) initially offered only monthly SaaS subscriptions and suffered ~12% monthly churn from one-off event users canceling immediately; adding one-time event licenses cut churn under 3%. ([source](https://www.youtube.com/watch?v=HBCwzfFbopE))
+
+### `SALES-338` — pricing_model_fit (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on monthly recurring subscriptions as the primary monetization model for skill-building or daily-challenge platforms that users graduate from.
+- **WHEN:** When pricing developer education, coding-practice, or interview-prep platforms with large free user bases.
+- **WHY:** Because learners naturally outgrow practice challenges once they build competence or land a job, recurring MRR hits a low ceiling regardless of total signups, whereas upfront one-time passes capture willingness to pay before natural graduation.
+- **PROOF:** Florin Pop (47QXbPGyzBI) grew iCodeThis to tens of thousands of members and ~$67K lifetime revenue, yet recurring subscriptions stalled around ~$300 MRR—with most revenue coming from one-time payments—before founder burnout led to a $50K sale to Boot.dev. ([source](https://indiemakerlist.com/exits/icodethis-acquired-by-boot-dev/))
+
+### `SALES-340` — api_pricing_and_monetization (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER force spiky B2B scraping-API customers into rigid expiring monthly subscriptions instead of non-expiring pay-as-you-go credit packs
+- **WHEN:** When pricing a developer data-extraction API characterized by bursty batch jobs and extreme power-law usage across customers.
+- **WHY:** Occasional batch buyers cancel recurring subscriptions immediately after finishing one job, while flat monthly tiers severely under-monetize the tiny cohort of high-volume power users responsible for the majority of compute and revenue.
+- **PROOF:** Adrian Horning (Scrape Creators, $20K/mo) avoided rigid monthly subscriptions in favor of non-expiring credit packs ($47 for 25K credits to $497 for 500K credits, plus zero-credit cache hits via cache_max_age), where ~12 power users out of ~600 paying customers drive most revenue while servers cost ~$400/mo. ([source](https://www.youtube.com/watch?v=4BsxnGRbF4k))
+
+### `SALES-345` — community_pricing_retention (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER default to recurring annual or monthly subscriptions for a niche professional community run by a 1-to-2 person team.
+- **WHEN:** When pricing a peer-network community where ongoing operational capacity is tightly capped and member value is episodic or front-loaded.
+- **WHY:** Chasing annual renewals locks a tiny team into an endless churn-prevention and re-selling treadmill that consumes operational bandwidth and drives founder burnout; switching to lifetime pricing removes renewal churn management altogether.
+- **PROOF:** Milly Tamati (Generalist World, $30K/month from a remote Scottish island with ~1 full-time employee) tested pricing from $150 up to $8,500 over 3 years before eliminating recurring revenue entirely in favor of a sliding-scale lifetime membership ($250, $500, or $950) to stop chasing annual renewals. ([source](https://www.youtube.com/watch?v=ICTRNFIdZvc))
+
+### `SALES-346` — pricing_and_packaging (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch an unproven solo-founder AI utility app behind a recurring monthly subscription instead of one-time BYOK pricing
+- **WHEN:** Launching a first-version AI productivity or canvas wrapper from an unknown solo brand with zero existing trust
+- **WHY:** Strangers balk at committing to yet another recurring monthly subscription for an untested solo-built AI UI, stalling sales near zero; shifting LLM token costs to users via Bring-Your-Own-Key (BYOK) removes variable API liability so one-time lifetime access converts buyers immediately.
+- **PROOF:** Praneeth Pike quit his $250K/yr job and spent 3 months building RabbitHoles AI (now Slashspace) on a monthly subscription model, seeing virtually no traction; pivoting to one-time/lifetime pricing ($189-$249 lifetime, $89/yr option) with BYOK generated $80K in the next 6 months and $130K+ total. ([source](https://www.youtube.com/watch?v=hYW9YDwHE20))
+
+### `SALES-347` — launch_scarcity_pricing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT open unrestricted public self-serve checkout on day one when launching a creator-led SaaS with an active waitlist
+- **WHEN:** When converting a pre-launch audience warmed via founder content and live webinars into initial paying SaaS subscribers
+- **WHY:** Always-open checkout removes buying urgency and diffuses launch momentum, whereas turning off direct checkout and gating finite seat batches compresses waitlist demand into immediate conversion spikes and supports rapid price step-ups.
+- **PROOF:** Lara Acosta and Jake Ward turned off direct landing-page checkout for Kleo 2.0, warmed an email waitlist with webinars, and capped Batch 1 at 500 seats ($59/mo, selling out in 4 days for $30K) and Batch 2 at 500 seats ($79/mo) before $99/mo, scaling from $0 to $60K MRR in under 2 months. ([source](https://www.youtube.com/watch?v=XifgHi9R5Rc))
+
 ### `SALES-288` — value_quantification_timing (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT drop a vendor-built ROI calculator or formal financial model late in the cycle to rescue a stalled deal.
 - **WHEN:** Attempting to re-engage an unresponsive enterprise prospect or defend list pricing after discovery failed to quantify pain.
@@ -82,6 +154,12 @@
 - **WHEN:** When learning covariate-based treatment or offer-assignment policies expected to beat an incumbent policy in downstream statistical policy evaluation.
 - **WHY:** Standard policy optimization overfits to positive prediction errors in individual uplift estimates rather than genuine treatment improvements, causing predicted gains to collapse and fail significance tests against the incumbent during downstream test-set evaluation.
 - **PROOF:** Beating the Winner's Curse via Inference-Aware Policy Optimization (demonstrates naive policy learning exploits prediction errors that fail downstream evaluation, deriving a Pareto frontier for inference-aware optimization). ([source](http://arxiv.org/abs/2510.18161v3))
+
+### `SALES-318` — lifetime_deals_and_ai_margins (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER sell uncapped or unlimited AI generation credits inside a one-time Lifetime Deal (LTD) on an LLM-backed SaaS.
+- **WHEN:** Running a Lifetime Deal campaign on RocketHub or AppSumo for an AI wrapper or LLM-powered SaaS tool
+- **WHY:** Every AI post or workflow incurs recurring per-token API costs; uncapped one-time LTD buyers invert unit economics negative over time while generating disproportionate support tickets and refund friction.
+- **PROOF:** Deven Bhooshan generated $65,000 in 3 days launching Supergrow on RocketHub (which took ~40% for ads and emails), then had to strictly cap LTD AI usage credits, absorb heavy LTD support and refund overhead, and transition to $39/month+ subscriptions to hit $19,000+/month MRR ($230K+ ARR). ([source](https://www.youtube.com/watch?v=BNr1JOQdSN0))
 
 ### `SALES-107` — distributor_implied_good_faith (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume defeating antitrust and express contract-breach claims shields supplier conduct under a jobber franchise agreement.
@@ -323,13 +401,121 @@
 - **WHY:** Accounts that decide to churn often maintain automated or shallow usage while stopping support tickets altogether; CRM dropdowns misclassify stalled implementations and broken integrations as "budget," blinding retention teams until T-30 days.
 - **PROOF:** Clozd / Reputation case study (2026): Reputation's highest-scoring "green" accounts (low tickets, high usage, many active users) canceled 30–60 days before renewal; 50+ neutral Clozd interviews revealed top-scoring accounts were already planning to leave. ([source](https://www.clozd.com/blog/understanding-customer-churn-and-retention-strategies))
 
+### `SALES-307` — pricing_psychology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER default to rock-bottom subscription pricing on a consumer AI utility app assuming lower prices automatically lift trial or paid conversion.
+- **WHEN:** When setting initial subscription tiers for consumer AI mobile apps marketed through short-form organic video funnels.
+- **WHY:** Bargain-basement pricing anchors prospective buyers to perceive the app as a disposable gimmick rather than a serious high-value utility, depressing both conversion rate and unit LTV.
+- **PROOF:** Nicole Cheung (Glam Up, $150K+/mo MRR) tested raising subscription prices by 20% via Superwall and observed that conversion rates actually went up rather than down, realizing low initial pricing signaled cheap novelty. ([source](https://www.youtube.com/watch?v=32vqaJa90kw))
+
+### `SALES-309` — paywall_and_churn_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer a free plan on a finite-use job-search tool where users leave as soon as they get hired
+- **WHEN:** Monetizing a job board or short-duration outcome utility with natural high churn
+- **WHY:** A free tier lets users finish their immediate job hunt without ever upgrading, while structural success guarantees ~30%+ monthly churn—meaning you must capture revenue upfront via weekly/monthly hard paywalls.
+- **PROOF:** Roman Lakhnyuk (Career Hound) enforces a hard paywall with zero free plan ($7/week, $20/month, or $50/year) and scales to ~$25K-$28K/month despite ~31% monthly churn, recognizing users naturally cancel once they land a job. ([source](https://www.youtube.com/watch?v=xEoLsAQFnOY))
+
+### `SALES-312` — pricing_and_packaging (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT price a lifetime tier at only 1.67x your annual subscription price alongside an annual plan
+- **WHEN:** Structuring pricing tiers for a developer tool, UI kit, or micro-SaaS launching with both annual and lifetime options
+- **WHY:** Buyers perform immediate payback math and overwhelmingly select the lifetime tier (80%–90% of buyers), front-loading one-time gross cash while starving recurring ARR and trapping the business on a permanent new-customer acquisition treadmill once launch waitlists exhaust.
+- **PROOF:** Elia Kuratli priced UI Arc at $150/year vs. $250 lifetime; despite $95K gross revenue in 45 days, 80%–90% of buyers picked the $250 lifetime deal, leaving ARR at only ~$14,000 across ~73 annual subscribers. ([source](https://www.youtube.com/watch?v=b1PpbnrdTIA))
+
+### `SALES-315` — b2b_sms_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER underprice an SMS-heavy B2B utility app on cheap consumer-tier plans or mimic incumbent per-cover commission fees
+- **WHEN:** Pricing a solo-built SaaS that dispatches thousands of automated transactional text messages per month for physical venues
+- **WHY:** Transactional SMS gateway costs scale linearly with customer volume (~$2,500/mo at scale), crushing low-ARPU plans, whereas copying OpenTable/Yelp per-cover commissions alienates cost-sensitive independent restaurants.
+- **PROOF:** Joe Rozek (Waitly) pays ~$2,500/mo in SMS messaging costs plus ~$700/mo in Firebase hosting and ~$500/mo in Apple Search Ads, so after spending its first year free and getting 10 downloads in launch week, charging a flat ~$100/mo with zero per-cover fees scaled Waitly past $40K MRR. ([source](https://www.youtube.com/watch?v=a1EXyJlSx9g))
+
+### `SALES-323` — pricing_psychology_for_frugal_buyers (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT force recurring monthly subscriptions onto hyper-frugal deal-hunting consumers when your unit marginal compute cost is near zero
+- **WHEN:** Monetizing browser extensions, deal aggregators, or low-compute consumer utilities sold to price-sensitive savings optimizers
+- **WHY:** Users whose entire mindset is avoiding recurring fees and maximizing net savings resist another monthly bill, stalling conversion despite clear ROI; one-time lifetime access matches their mental accounting when server costs are minimal.
+- **PROOF:** Avneesh Kohli (Savewise) met strong user pushback when pricing Savewise Pro as a recurring subscription to cash-back and travel-hacking shoppers; pivoting to a lifetime Pro membership alongside affiliate portal revenue removed buyer resistance and generated ~97% of Pro revenue on the way to $25K/mo. ([source](https://www.youtube.com/watch?v=3X4VneEHvig))
+
+### `SALES-325` — icp_churn_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER build your pricing and onboarding around solo freelancers when high-volume agencies operate on the same platform.
+- **WHEN:** When selling a $300/month AI proposal and bidding automation SaaS on marketplaces like Upwork.
+- **WHY:** Solo freelancers take longer to onboard, send too few proposals to prove immediate ROI on a $300/month fixed subscription, and churn rapidly—destroying LTV compared to volume-driven agencies.
+- **PROOF:** Ivan Nedelkovski priced Lancer (lancer.app) at ~$300/month and discovered solo freelancers onboarded slowly and churned much faster, whereas dev shops sending 500+ Upwork proposals/month justified $300 against $5K-$35K contracts and barely churned. ([source](https://www.youtube.com/watch?v=LKARRA0MvY4))
+
+### `SALES-327` — saas_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sell static setup guides on a recurring subscription without an ongoing automated server or DNS control plane
+- **WHEN:** Monetizing technical configuration, security, or digital-wellness workflows via monthly memberships
+- **WHY:** Subscribers immediately cancel their recurring billing the moment they finish applying the static checklist to their devices, creating terminal post-onboarding churn.
+- **PROOF:** Ben Bozzay (Tech Lockdown, Starter Story) saw immediate post-setup membership drop-off selling static content-blocking guides and had to pivot to automated cloud DNS filtering (~$15/mo) to scale past $15K-$20K+ MRR across 1,000+ customers. ([source](https://www.youtube.com/watch?v=ZGwQoRw7mh8))
+
+### `SALES-328` — freemium_viral_loops (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER meter free embeddable SaaS widgets by submission or response volume when public embeds drive viral acquisition
+- **WHEN:** Pricing embeddable web tools (forms, calculators, widgets) competing against usage-metered incumbents like Typeform
+- **WHY:** Response-based billing punishes customers when a form goes viral with unpredictable overage bills and throttles free public embeds that otherwise compound organic signups and SEO backlinks.
+- **PROOF:** Julien Nahum (NoteForms, Starter Story, $37K/mo) avoided Typeform-style response caps, offering unlimited free forms/submissions stamped with a "Powered by NoteForms" backlink badge while monetizing flat-rate Pro ($15/mo) and Team ($39/mo) tiers via >5MB uploads and team collaboration. ([source](https://www.youtube.com/watch?v=WuzxmeUP6ro))
+
+### `SALES-330` — b2b_agency_retention (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT sell standalone executive social ghostwriting on short-term retainers without 12-month contracts and broader pipeline attribution.
+- **WHEN:** Scaling a B2B content or ghostwriting agency where organic brand equity takes 6+ months to translate into revenue pipeline.
+- **WHY:** Clients view standalone social ghostwriting as a disposable personal luxury when direct attribution is unclear within 60-90 days, spiking early churn and breaking agency unit economics.
+- **PROOF:** Alex Lieberman (Storyarb, mid-7-figure agency) found pure executive ghostwriting suffered unsustainable churn ("no way to hit our long-term vision with the amount of churn we had"), forcing a pivot to connected B2B content pipelines with 12-month commitments. ([source](https://www.youtube.com/watch?v=nzVcbrLl9VU))
+
+### `SALES-331` — subscription_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT price monthly and annual subscription tiers using blended LTV averages without segmenting cohort profitability.
+- **WHEN:** When scaling a self-serve SaaS or educational web app that offers both monthly and annual billing plans.
+- **WHY:** Blended LTV hides near-zero or negative unit economics on short-lived monthly subscribers whose acquisition and support costs eat the first-month fee, starving paid acquisition payback while annual subscribers subsidize the business.
+- **PROOF:** Jake Shimota (Excel Exercises) exported payment data into a spreadsheet, discovered monthly subscribers were barely breaking even compared to annual plans, and doubled his monthly price while keeping the annual plan flat—accelerating growth to $30K-$35K/month. ([source](https://www.youtube.com/watch?v=pwvnH9S4j60))
+
+### `SALES-332` — saas_vs_lifetime_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sell an active desktop plugin on a $47 one-time lifetime license when commercial users rely on continuous host-app updates and support.
+- **WHEN:** When monetizing a workflow automation plugin (like an Adobe Photoshop extension) used daily by print-on-demand and Etsy sellers.
+- **WHY:** One-time $47 fees permanently cap customer lifetime value while saddling a solo developer with perpetual support tickets and Creative Cloud compatibility breakages, choking recurring revenue until converted to monthly/yearly subscriptions.
+- **PROOF:** Vikash Prajapati (BulkMockup) initially sold his Photoshop mockup automation script for a $47 one-time lifetime fee for roughly two years before migrating to recurring monthly/annual subscriptions to scale to $12K–$13K MRR. ([source](https://www.youtube.com/watch?v=W48emwbUlUE))
+
+### `SALES-335` — mobile_app_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on in-app display ads or soft skippable paywalls to monetize short-session mobile utility or habit-tracking apps.
+- **WHEN:** When monetizing iOS health, habit, or utility apps where users spend under a minute per session logging actions.
+- **WHY:** Brief utility sessions generate negligible ad impressions per active user, and optional paywalls let users extract value for free—crushing ARPU and making scalable acquisition impossible.
+- **PROOF:** Steven Cravotta (Puff Count, $40K+/mo MRR before acquisition) rejected in-app ads for short-session utility apps and enforced a non-skippable hard paywall requiring a free trial right after onboarding, lifting trial conversion to 20%-25%. ([source](https://www.youtube.com/watch?v=loXc0Tyi4R4))
+
+### `SALES-336` — monetization_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch a consumer utility iOS app completely free without an upfront paywall and lifetime purchase option expecting organic user volume to monetize later.
+- **WHEN:** When shipping a niche iOS utility app (such as an encrypted vault or file manager) as a solo founder with limited support capacity.
+- **WHY:** Free-tier users flood solo founders with support tickets and feature requests while generating zero revenue; adding a paywall filters out low-intent noise, and omitting a one-time lifetime tier ($39.99) forfeits 60% of buyers and over 80% of total revenue.
+- **PROOF:** Rasty Turek initially planned to release Vaultaire completely free, added a paywall last-minute just to stop free-user support requests, and scaled from $66 in month 1 to $41,000+/month—with roughly 60% of buyers picking the $39.99 lifetime tier for 80%+ of revenue. ([source](https://www.youtube.com/watch?v=NuYO7DWzlaM))
+
+### `SALES-337` — saas_retention_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER project flat-line compounding MRR for a self-serve blogger or creator automation tool without modeling a ~10% monthly churn replacement treadmill.
+- **WHEN:** When forecasting revenue, CAC payback, and subscriber targets for a $39-$49/month self-serve content-automation SaaS.
+- **WHY:** At ~10% monthly churn, a 400-subscriber base loses roughly 40 paying customers every single month; without acquiring at least one new paying user daily just to tread water, MRR stalls or shrinks rapidly.
+- **PROOF:** Nic (Blog to Pin, Starter Story) showed his live Stripe dashboard at $16K+ MRR and 400+ subscribers after 2 years, revealing a persistent ~10% monthly churn rate at $39-$49/month that required roughly 1 new customer/day to maintain steady compounding. ([source](https://www.youtube.com/watch?v=hYF4fQYlrso))
+
+### `SALES-339` — lifetime_deals_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch a B2C or AI-inference micro-SaaS on AppSumo or Lifetime Deal (LTD) marketplaces to chase upfront cash.
+- **WHEN:** When choosing launch pricing and distribution channels for a bootstrapped AI SaaS with ongoing LLM API costs and solo support bandwidth.
+- **WHY:** LTD buyers generate disproportionate support overhead while contributing zero recurring revenue to cover ongoing LLM inference and maintenance, eroding solo-founder motivation and creating a permanent liability overhang that depresses exit valuation.
+- **PROOF:** Ramsri Goutham Golla (Questgen.ai / Supermeme.ai, CoqAxV6b6j4) explicitly warns against Lifetime Deals on B2C micro-SaaS because LTD buyers generate high support overhead, zero recurring incentive for maintenance, and a heavy liability when selling, keeping Questgen at 70-80% margins via low-cost recurring plans. ([source](https://blog.startupstash.com/top-3-essential-tips-for-a-successful-b2c-saas-launch-b9b71608b1ec))
+
+### `SALES-341` — b2b_distribution_channel (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sell e-commerce analytics SaaS 1-to-1 to individual brands when agencies manage multi-brand portfolios
+- **WHEN:** When building B2B reporting or analytics integrations on top of e-commerce marketing stacks like Klaviyo or Shopify
+- **WHY:** Selling 1-to-1 to individual e-commerce brands caps expansion at one store and suffers high SMB churn, whereas each agency sale instantly onboards 10-30+ underlying brands and embeds into client reporting workflows.
+- **PROOF:** Zach Cherin (Hiro Analytics, formerly Hero Analytics) avoided crowded direct-to-brand sales after running Sidekick agency for 6 years; selling reporting across Klaviyo, Shopify, Postscript, Attentive, and Omnisend to agencies scaled Hiro Analytics from $0 to $1M+ ARR in 19 months with ~3.8% churn. ([source](https://www.youtube.com/watch?v=NPpky92ZfjA))
+
+### `SALES-344` — b2b_saas_free_trials (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT offer free trials on a B2B lead-list or verified contact-data SaaS product instead of requiring upfront payment.
+- **WHEN:** When pricing a B2B lead-generation or verified contact-database platform where users want immediate list exports.
+- **WHY:** Free trials attract low-intent opportunists who abuse trial limits to extract verified leads and churn without paying, corrupting demand validation while burning list-verification costs.
+- **PROOF:** Starter Story founder Andre Haykal Jr. explicitly avoided free trials for ListKit—starting as a Yep.so productized service where B2B buyers paid upfront for 24-hour manually verified lists—filtering out low-intent freebie seekers and scaling to $1M+ ARR in 87 days. ([source](https://www.youtube.com/watch?v=WctFUP4w0sc))
+
+### `SALES-348` — digital_product_funnels (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER force prospects through a 45-minute automated webinar funnel to sell a sub-$100 digital product or tactical course
+- **WHEN:** When designing the sales and checkout flow for an entry-level info-product, template pack, or low-ticket course
+- **WHY:** High-ticket sales choreography introduces severe time-to-price friction for a $50 purchase, causing warm prospects to abandon mid-presentation instead of completing a direct checkout.
+- **PROOF:** Justin Welsh spent roughly 3 months writing scripts, building slides, and assembling a 45-minute webinar funnel to sell his $50 LinkedIn Playbook, getting mediocre conversions from viewer drop-off until he deleted the webinar for direct landing pages and newsletter links. ([source](https://www.youtube.com/watch?v=v6IF-lVuvbs))
+
 ### `SALES-289` — dark_funnel_positioning (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume an inbound enterprise RFP or first sales discovery call represents a blank-slate competitive evaluation.
 - **WHEN:** Entering late-funnel competitive bake-offs initiated by buyer procurement or RFP portals where the buyer already defined technical requirements.
 - **WHY:** Buying committees complete nearly two-thirds of their research anonymously before contacting sales, often locking their requirements matrix around a favored incumbent; reps treating the first call as neutral discovery unknowingly serve as "column fodder" to validate a pre-selected rival's price.
 - **PROOF:** 6sense's 2024–2025 B2B Buyer Experience Reports found buyers are 61% to 69% through their purchase journey before speaking to a seller, 81% already have a preferred vendor before first contact, and 80% to 82% of deals are ultimately won by that pre-contact favorite (with 92%–95% of winners already on the Day-One shortlist). ([source](https://6sense.com/science-of-b2b/buyer-experience-report-2025))
 
-## Tier A — Empirical Failure Modes & Postmortems (117)
+## Tier A — Empirical Failure Modes & Postmortems (129)
 
 ### `SALES-101` — llm_upgrade_budgeting (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT discard cached selection-panel scores to run a fresh half-budget audit when certifying whether a child update improves on a selected parent model.
@@ -420,6 +606,18 @@
 - **WHEN:** A sales-led SaaS firm accelerates rep hiring and sees monthly operating losses widen sharply right as bookings accelerate
 - **WHY:** Because CAC is paid upfront while revenue trickles in monthly, faster bookings deepen the J-curve trough even under perfect execution; conversely, halving churn cannot rescue near-term liquidity because retention savings accrue late in customer life unless annual prepay is collected upfront
 - **PROOF:** David Skok's SaaS Economics Part 2 (and SaaS Metrics 2.0 with NetSuite CFO Ron Gill) shows hiring 2 reps/month ($6k CAC vs $500/mo revenue) creates a $2.6M cash trough peaking at month 21 (32-mo payback), where halving churn doubles cumulative profit yet barely shrinks the early trough unlike 1-year advance payments ([source](https://www.forentrepreneurs.com/saas-economics-2/))
+
+### `SALES-324` — pricing_packaging (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER underprice a productized service subscription or omit a pause-subscription valve for clients with lumpy monthly workloads
+- **WHEN:** Structuring pricing and billing terms for a flat-rate monthly agency or productized service
+- **WHY:** Low monthly pricing attracts demanding clients who exhaust solo capacity with endless revisions, and rigid "use-it-or-lose-it" billing forces clients with slow months to cancel permanently rather than pausing and resuming when work returns.
+- **PROOF:** Starter Story founder Brett Williams raised DesignJoy to $4,995/mo specifically as an operational filter to repel high-maintenance, revision-heavy clients, while adding a "Pause Anytime" day-banking option (plus a 75% week-1 refund, no refunds after) to curb churn and scale past $1.5M-$1.8M ARR with ~$95/mo software costs. ([source](https://www.youtube.com/watch?v=vedkm3ZmHIE))
+
+### `SALES-329` — pricing_and_early_monetization (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT offer permanent free accounts or zero-commitment free trials as your primary validation mechanism in a bootstrapped micro-SaaS.
+- **WHEN:** Testing product-market fit and gathering roadmap feedback in the first 6-12 months of a bootstrapped B2B SaaS.
+- **WHY:** Non-paying users flood roadmaps with low-intent feature noise while masking true willingness to pay, delaying revenue and stranding founders in the early cash-flow survival valley.
+- **PROOF:** Mike Hill (Curator.io, Frill.co, $200K combined MRR) bans free accounts at launch and instead sells $59-$100 private Lifetime Deals in niche Facebook groups/communities so early feedback comes exclusively from paying customers. ([source](https://www.youtube.com/watch?v=67zh8_yiPh4))
 
 ### `SALES-290` — buying_committee_alignment (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume buyer-led self-service research produces internal alignment across the customer's buying committee.
@@ -930,6 +1128,66 @@
 - **WHEN:** Finance approves a 2-to-3-year SaaS lock-in for a 10%-20% per-seat discount and standard 3%-5% renewal cap without mid-term reduction clauses
 - **WHY:** Standard enterprise terms allow mid-term seat additions while barring seat reductions, turning a headline discount into net overpayment when teams shrink—while vendors bypass legacy price caps by folding AI features into restructured standard tiers or pricing mid-term add-ons at steep premiums
 - **PROOF:** Optystack (Oct 2026, citing FinOps Foundation SaaS guidance) models a 12.5% 3-yr discount ($105 vs $120/seat on 100 seats) costing $31,500 vs $30,000 on annual contracts if headcount drops 25% in Years 2-3 without reduction rights; Najar (2026, €6B spend / 1,500+ deals) documents 8%-25% AI-driven annual hikes bypassing legacy 3%-5% caps and 15%-20% mid-term add-on markups ([source](https://optystack.ai/blogs/multi-year-saas-contracts-when-they-make-sense))
+
+### `SALES-308` — saas_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch a specialized B2B workflow SaaS that replaces 20-30 hours of manual operator work per cycle with a perpetual free tier.
+- **WHEN:** When pricing a vertical AI or data-aggregation SaaS tool sold to active sellers or commercial operators.
+- **WHY:** A free tier floods manual early-stage backend workflows with non-serious tire-kickers and destroys cashflow needed to automate operations, whereas paid-only tiers filter immediately for commercial urgency.
+- **PROOF:** Hassam Bhatti (Launch Fast, $25K MRR in 90 days) launched with zero free tier—pricing at $49/$89/$199 per month publicly and $50/month for Legacy X members—to replace 20-30 hours of manual Amazon FBA spreadsheet research per product launch. ([source](https://www.youtube.com/watch?v=FCGpgPZqmkY))
+
+### `SALES-311` — mobile_monetization_models (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT monetize short-session mobile utility apps with banner or interstitial ad waterfalls
+- **WHEN:** Choosing between in-app display ads and subscriptions for a mobile utility app
+- **WHY:** Utility apps where users only spend a few seconds per session lack the daily active dwell time and impression volume required for ad waterfalls to work, starving revenue compared to subscriptions.
+- **PROOF:** Steven Cravotta (creator of Wordle! and Puff Count) noted display/interstitial ad waterfalls only work for high-DAU games with long sessions like Wordle, whereas seconds-per-session utilities like Puff Count require Superwall/RevenueCat subscriptions to scale to $40K+ MRR. ([source](https://www.youtube.com/watch?v=hKqLceTPLWM))
+
+### `SALES-313` — monetization_models (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER monetize a repeat-use vertical AI rendering tool with sporadic one-time payments instead of tiered recurring subscriptions
+- **WHEN:** Setting up billing and trial architecture for a B2B/prosumer AI generation app used across ongoing client projects
+- **WHY:** One-time payments prevent compounding MRR and force constant customer replacement, keeping monthly revenue flatlined even when repeat users extract ongoing value; switching to tiered recurring plans ($35/mo and $80/mo) with targeted free trials unlocks compounding growth.
+- **PROOF:** Piotr Obidowski kept Visualizee trapped at $100–$150/month for 2 years while relying on sporadic one-time payments; transitioning to tiered monthly subscriptions ($35/mo and $80/mo) alongside the UX pivot drove growth to ~$10K/month. ([source](https://www.youtube.com/watch?v=TUN8Y8__QGU))
+
+### `SALES-316` — desktop_software_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT price single-purpose desktop macOS utility apps as recurring monthly subscriptions when a permanent license fits the workflow.
+- **WHEN:** Monetizing narrow, single-function macOS desktop productivity utilities for power users
+- **WHY:** Desktop utility buyers strongly resist recurring fees for small OS enhancements, creating steep conversion friction and relentless monthly churn compared to one-time permanent licenses with optional paid update extensions.
+- **PROOF:** Asaf Mazuz (Appit Studio) rejected recurring subscriptions across his 5 macOS micro-apps (DockFlow, ExtraDock, ExtraBar, CoolDock, Shiori) in favor of one-time pay-and-forget lifetime licenses, scaling to $8,000-$12,000+/month while eliminating subscription churn. ([source](https://www.youtube.com/watch?v=GLy02ZFyDKU))
+
+### `SALES-319` — portfolio_and_seasonality (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT anchor an entire consumer app business to a single seasonal sport or calendar-bound niche without counter-seasonal expansion.
+- **WHEN:** When building a consumer utility app whose audience demand concentrates inside a narrow annual competition or activity window.
+- **WHY:** Acquisition efficiency and active retention drop sharply during the offseason, causing MRR and ad scalability to stall for months despite strong in-season product-market fit.
+- **PROOF:** George Lampropoulos saw Wrestle.ai peak sharply during the Nov–Feb wrestling season and cap around $40K/mo via influencer DMs, forcing him to replicate the app architecture into boxing and fitness on offset calendars to reach ~$120K/mo. ([source](https://www.youtube.com/watch?v=E_z1t_Iw9jM))
+
+### `SALES-321` — enterprise_trust_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT pitch regulated or enterprise deal-room software as closed-source without early SOC 2 compliance or a self-hosted option.
+- **WHEN:** When displacing entrenched B2B incumbents like DocSend in security-sensitive workflows such as fundraising, M&A, and due diligence.
+- **WHY:** Enterprise and EU compliance teams block uncertified closed-source startups from hosting confidential documents, stalling deals in security review unless self-hosting or SOC 2 removes trust friction.
+- **PROOF:** Marc Seitz and Iuliia Shnai (Papermark, $900K ARR) used an AGPL v3 self-hostable open-source wedge plus automated SOC 2 compliance to win regulated EU and enterprise buyers who initially sought self-hosting for GDPR/HIPAA and later converted to paid managed cloud plans. ([source](https://www.youtube.com/watch?v=F8i0kkrQ8_o))
+
+### `SALES-322` — saas_pricing_packaging (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT cap SaaS pricing tiers at $9 to $27 per month when power users manage dozens of accounts on your infrastructure.
+- **WHEN:** When pricing a prosumer or SMB scheduling SaaS against bloated legacy incumbents
+- **WHY:** Ultra-low flat tiers attract price-sensitive churners while leaving massive expansion revenue on the table from agencies and high-volume business operators with higher willingness to pay.
+- **PROOF:** Jack Friks (Post Bridge) initially used low-friction $9, $18, and $27 tiers as a wedge against $75-$200+/month incumbents like Hootsuite and Buffer, underpricing power users managing dozens of social accounts until revenue plateaued before unlocking higher-value API and B2B segments. ([source](https://www.youtube.com/watch?v=k-aEdS28AH0))
+
+### `SALES-342` — b2b_pricing_model (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT gate B2B agency SaaS behind per-seat fees or opaque "Contact Sales" walls below enterprise scale
+- **WHEN:** When pricing multi-client B2B SaaS tools for marketing agencies managing 10 to 200+ client accounts
+- **WHY:** Per-seat pricing penalizes agencies for adding account managers and "Contact Sales" walls stall evaluation, whereas client-count tiers align software cost directly with agency client revenue.
+- **PROOF:** Zach Cherin eschewed per-seat overhead and sales gates on Hiro Analytics, pricing transparently strictly by managed client count (~$500/month for 10 clients, ~$600/month for 20 clients, bespoke only above 200+ clients) on the path to $1M ARR. ([source](https://www.youtube.com/watch?v=NPpky92ZfjA))
+
+### `SALES-343` — marketplace_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT offer an unlimited free tier on a Google Workspace Marketplace sync add-on to chase install counts
+- **WHEN:** When monetizing a B2B productivity add-on distributed through an app marketplace like Google Workspace
+- **WHY:** Unrestricted free tiers attract non-converting hobbyists who generate sync load and support requests while distorting feedback away from paying business workflows.
+- **PROOF:** Leandro Zubrezki found while scaling Sync2Sheets to $9K MRR that charging early filtered out users who only wanted a free toy and isolated businesses willing to pay to fix real spreadsheet-sync bottlenecks. ([source](https://www.youtube.com/watch?v=npcL7oRZQlI))
+
+### `SALES-349` — b2b_field_sales (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely exclusively on passive online ads, cold emails, or self-serve websites when selling software to blue-collar field tradespeople
+- **WHEN:** When acquiring plumbers, electricians, mechanics, and local service operators who spend their workday away from desks on job sites
+- **WHY:** Field tradespeople rarely sit at computers evaluating SaaS landing pages or cold emails, and broad multi-vertical copy hides the urgent after-hours missed-call pain point that closes immediately in a live iPad demo.
+- **PROOF:** After generic pitching across music studios and varied local shops created weak conversion, Tom Holliday focused Avenue on tradespeople and walked into local businesses door-to-door with an iPad showing live missed-call booking demos, scaling Avenue to $50K-$55K/month. ([source](https://www.youtube.com/watch?v=mr4YV-9MY0Q))
 
 ### `SALES-013` — B2B Positioning & Top-of-Funnel Messaging (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT lead B2B outbound posts or landing-page headlines with ambiguous industry jargon (e.g., "Robotic Process Automation") without immediately disambiguating software from physical hardware above the fold.

@@ -1,9 +1,9 @@
-# Programming & Distributed Systems (`239` walls · `122` code-provable [51.0%] · `117` informal-only · `44` Diamond S3)
+# Programming & Distributed Systems (`252` walls · `123` code-provable [48.8%] · `129` informal-only · `45` Diamond S3)
 
 > Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (119)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (124)
 
 ### `PROG-022` — distributed-transactions (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** DO NOT issue reads at max_u64 that ignore uncommitted locks immediately after an async commit transaction while expecting linearizable read-your-writes.
@@ -178,6 +178,12 @@
 - **WHEN:** When parsing historical dates (such as early 20th-century timestamps) into local timezones and subtracting their epoch milliseconds.
 - **WHY:** Historical tzdb transitions include mid-year political standardizations and non-hour-aligned local mean time adjustments, causing two consecutive local timestamps in 1927 to differ by unexpected seconds or minutes instead of the apparent wall-clock delta.
 - **PROOF:** StackOverflow postmortem (ID 6841333, 'Why is subtracting these two times (in 1927) giving a strange result?') and the IANA Time Zone Database historical offset records. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-441` — platform_tos_architecture (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER request user Instagram passwords or scrape live social endpoints to power third-party follower analytics tools.
+- **WHEN:** When designing consumer analytics utilities on top of locked-down social media platforms
+- **WHY:** Credential-sharing and unauthorized scraping directly violate platform Terms of Service, triggering automated shadowbans and permanent user account suspensions that destroy product trust and viability.
+- **PROOF:** Ben Leavitt (FollowBuddy) built a $17K/month app across 80,000+ users by parsing Instagram's official data-download JSON archive with zero password access, avoiding the account locks, shadowbans, and permanent bans caused by competing unfollower trackers that violate Instagram TOS. ([source](https://www.youtube.com/watch?v=4KfFB-dh71Y))
 
 ### `PROG-107` — sqlserver/parallel-deadlocks (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat SQL Server "deadlocked on lock | communication buffer resources" as a standard two-transaction table lock or simple low-memory failure without inspecting the parallel query execution plan.
@@ -515,6 +521,12 @@
 - **WHY:** The flat-memory abstraction leaks through hardware memory hierarchies, causing non-contiguous memory fetches to take significantly more nanoseconds than sequential fetches and silently wrecking loop performance.
 - **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', observing that iterating over a large 2D array exposes leaky memory abstractions where certain memory fetches take far more nanoseconds than others. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
 
+### `PROG-440` — database_authorization_security (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:sql_db_repro`)
+- **DON'T:** NEVER deploy a Supabase Row Level Security UPDATE policy on user profile tables without explicit WITH CHECK column constraints.
+- **WHEN:** When storing subscription entitlement or access flags on user-editable Supabase tables
+- **WHY:** Enabling RLS alone only restricts which rows a user can touch, not which columns they can mutate, allowing free users to self-grant premium access via client API calls.
+- **PROOF:** In late 2025, a security researcher disclosed that Jack Friks' Post Bridge had RLS enabled on user profile tables, but an overly broad UPDATE policy let any authenticated free user overwrite authorization fields like has_access without paying via Stripe until patched with IS NOT DISTINCT FROM checks. ([source](https://www.youtube.com/watch?v=k-aEdS28AH0))
+
 ### `PROG-009` — controlled_concurrency_testing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not rely on semantics-blind controlled thread scheduling to detect or reproduce concurrency bugs in large programs under a fixed testing time budget.
 - **WHEN:** Exploring thread interleavings in multi-threaded programs whose scale causes combinatorial interleaving explosion under bounded test budgets.
@@ -683,6 +695,24 @@
 - **WHY:** Coupling read-heavy anonymous discovery to stateful, rate-limited third-party RPCs turns the slowest external identity dependency into a global availability choke point that exhausts connection pools and blocks even casual browsing.
 - **PROOF:** Healthcare.gov's Oct 1, 2013 launch required creating an account via synchronous Federal Data Services Hub calls to SSA, IRS, and Experian before browsing plans; at 5x tested load in hour two, IDV handshakes backed up and crashed registration until the Tech Surge decoupled browsing from auth. ([source](https://aiinstitute.hbs.edu/platform-rctom/submission/the-failed-launch-of-www-healthcare-gov/))
 
+### `PROG-443` — abuse_and_trust_safety (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch an unlimited forms and unlimited responses free SaaS tier without automated phishing/spam detection and a human false-positive appeals workflow
+- **WHEN:** Using an uncapped free tier on form builders, link shorteners, or hosted web-page generators as a viral PLG wedge
+- **WHY:** Uncapped free hosted forms immediately attract credential-harvesting phishers and spammers that threaten domain reputation, while over-aggressive automated classifiers inevitably lock legitimate users out of active forms unless paired with field restrictions and fast review queues.
+- **PROOF:** Starter Story founder Abhishek Chakravarty launched Youform ($10K-$11K/mo) with unlimited free forms and responses to undercut Typeform, requiring third-party automated abuse scanning (TypeSafe AI) and strict bans on password/financial fields—which still produces mistaken legitimate-user account locks needing manual support review. ([source](https://www.youtube.com/watch?v=_KaFS4Dxs5k))
+
+### `PROG-446` — data_architecture_sync (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ship a local-only mobile database paired with heavy one-time lifetime plans without designing a migration path for paid cross-device cloud sync.
+- **WHEN:** When choosing between local-first storage and backend accounts while pricing a consumer mobile tracker with both subscriptions and lifetime unlocks.
+- **WHY:** Once users accumulate multi-year histories on-device, retrofitting cloud sync risks corrupting or overwriting historical records, while lifetime-deal buyers aggressively resist paying new recurring fees required to cover backend server costs.
+- **PROOF:** Sebastian Röhl built HabitKit entirely local-only with a lifetime tier to avoid early server costs; as HabitKit scaled to $15K-$50K+/month, adding cross-device sync without breaking multi-year user histories became a high-stress architectural trap because lifetime users resist recurring cloud paywalls. ([source](https://www.youtube.com/watch?v=gpn1jEoWT4A))
+
+### `PROG-449` — serverless_compute_limits (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy custom Python video-rendering pipelines onto AWS Lambda or FaaS runtimes with hard 15-minute execution caps
+- **WHEN:** When migrating custom FFmpeg/Python video-rendering workloads off third-party media APIs onto serverless infrastructure.
+- **WHY:** Heavier multi-clip or longer AI video renders exceed AWS Lambda's immutable 15-minute cutoff and constrained CPU/RAM limits, causing mid-job failures and dropped renders under concurrent user load.
+- **PROOF:** Jacob Seeger (Faceless.video) evaluated AWS Lambda after rewriting his video-generation pipeline in Python, hit Lambda's 15-minute timeout and tight CPU/memory ceilings on heavier rendering workloads, and migrated to containerized RunPod Serverless workers via Docker. ([source](https://www.youtube.com/watch?v=x9TUDb4sLE0))
+
 ### `PROG-002` — build_systems_perl_dependencies (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not run OpenSSL 1.1.0+ (post-`refactor-build`) MinGW builds in CI environments using only the Perl core packages that sufficed for OpenSSL 1.0.2 or 1.1.0-pre1/2.
 - **WHEN:** When configuring or building OpenSSL after the `refactor-build` changes on MinGW / Windows CI (e.g., AppVeyor).
@@ -719,7 +749,7 @@
 - **WHY:** Unicode text involves normalization forms, ligatures, surrogate pairs, variable character widths, and multi-code-point grapheme clusters, so slicing by raw code units or code points splits characters mid-cluster and corrupts rendering.
 - **PROOF:** Kevin Deldycke's awesome-falsehood Internationalization section citing "Falsehoods about text" (wiesmann.codiferes.net) on surrogate pairs, ligatures, and grapheme clusters. ([source](https://github.com/kdeldycke/awesome-falsehood))
 
-## Tier A — Empirical Failure Modes & Postmortems (113)
+## Tier A — Empirical Failure Modes & Postmortems (121)
 
 ### `PROG-265` — js_prototype_constructor_rce (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER allow untrusted or user-controlled keys in bracket property lookups (obj[key]) even on primitive strings without blocking "constructor".
@@ -1327,6 +1357,42 @@
 - **WHY:** Even when engineers detect persistent small discrepancies in flight data, siloed component ownership and high-friction escalation paths prevent low-severity interface mismatches from halting operations before catastrophic mission loss.
 - **PROOF:** NASA Mars Climate Orbiter Mishap Investigation Board (1999): Lockheed Martin ground software (SM_FORCES) emitted thruster impulse in pound-force seconds instead of metric newton-seconds; despite engineers noticing trajectory mismatches over the 9-month journey, siloed contractor/navigation triage failed to escalate, destroying the spacecraft. ([source](https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=641))
 
+### `PROG-444` — headless_browser_ops (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expose a headless-Chrome or Puppeteer rendering API with permissive free tiers or unguarded endpoints without strict resource, bandwidth, and abuse controls.
+- **WHEN:** When operating a URL-to-screenshot, PDF, or HTML-rendering micro-SaaS backed by real browser clusters.
+- **WHY:** Unlike lightweight CRUD APIs, real browser instances consume heavy RAM, CPU, and bandwidth per request, meaning scraper abuse or unpriced heavy jobs quickly consume 40%-60% of revenue in server cluster costs.
+- **PROOF:** Dmytro Krasun (ScreenshotOne, $12K+ MRR in Starter Story) runs real Chrome/Puppeteer clusters where server infrastructure consumes thousands per month (40%-60% gross margins), requiring active abuse mitigation and tiered pricing to protect solo-founder margins. ([source](https://www.youtube.com/watch?v=TCGXT7ySco8))
+
+### `PROG-445` — ios_platform_apis (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT build core consumer utility apps that rely on fragile background-audio or notification workarounds for system-level iOS behaviors.
+- **WHEN:** When architecting an iOS utility app whose core promise depends on guaranteed wake-up, alarm, or lock-screen execution.
+- **WHY:** iOS aggressively suspends background processes and silences local notification hacks under Focus and Do Not Disturb modes, causing silent missed alarms that destroy user trust and trigger immediate 1-star App Store reviews.
+- **PROOF:** Jake Glacer (Erly, $50K+/month in 4 months) timed his push-up alarm app around Apple's native AlarmKit API release rather than shipping pre-AlarmKit notification workarounds, giving him reliable system-level alarm execution before copycats like Awake, Wayk, and Pushy flooded the store. ([source](https://www.youtube.com/watch?v=uvIcGuN2iO8))
+
+### `PROG-447` — nocode_architecture_limits (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT remain on a no-code builder like Bubble.io once an AI SaaS requires token-by-token streaming responses and fine-grained LLM API orchestration.
+- **WHEN:** When scaling an LLM-backed web application past initial MVP validation into real-time streaming generation workflows.
+- **WHY:** No-code builders restrict native streaming outputs and low-level API control, forcing long synchronous waits that degrade UX and eventually requiring a full codebase rewrite onto a traditional full-stack framework like Next.js under live customer load.
+- **PROOF:** Ramsri Goutham Golla (Questgen.ai, CoqAxV6b6j4) initially built Questgen and credit-based Stripe billing on Bubble.io, then migrated the entire application to Next.js specifically to support native streaming LLM outputs and tighter API control. ([source](https://www.youtube.com/watch?v=CoqAxV6b6j4))
+
+### `PROG-450` — ai_nocode_migration_cliff (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER keep a growing AI media-agent SaaS locked inside a prompt-driven app builder like Lovable once logic and scale exceed basic CRUD
+- **WHEN:** When a non-technical founder scales an AI-generated MVP past initial traction toward tens of thousands of signups and paid tiers.
+- **WHY:** Prompt-to-app builders impose brittle abstractions and customization ceilings on multi-step AI clipping agents, auth, and billing workflows, forcing an urgent architectural migration mid-growth.
+- **PROOF:** Vadim Strizheus (Vugola, $11K+ MRR, ~10,000 signups, ~400 paying users) built Vugola in Lovable for ~4 months with zero coding background before hitting builder constraints that forced a migration to Claude, OpenAI Codex, GitHub, Vercel, and Supabase. ([source](https://www.youtube.com/watch?v=QXxESN94Y6s))
+
+### `PROG-451` — ai_app_prototyping (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER spend months building a production mobile app inside a prompt-based AI web generator like Lovable before validating App Store viability and native architecture.
+- **WHEN:** When a solo founder is building a consumer iOS utility app with AI scanning and subscription billing.
+- **WHY:** AI app generators produce brittle, impractical architectures for real App Store deployment and native mobile flows, forcing founders to throw away months of sunk build time and restart from zero.
+- **PROOF:** Starter Story founder Lino Leighton spent two months building the first version of his fitness app AbMaxx in Lovable, found the finished build too flawed and impractical to launch, and had to scrap all two months of work to rebuild v2 on a new stack before scaling to $50K-$55K MRR. ([source](https://www.youtube.com/watch?v=RypUD_Fuaqw))
+
+### `PROG-452` — nocode_scaling_architecture (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT keep an API-heavy AI SaaS trapped on a pure no-code Bubble backend after scaling past early product-market fit.
+- **WHEN:** When an MVP launched on a no-code platform passes initial revenue validation ($30K+/month MRR) and orchestrates complex multi-provider API workflows.
+- **WHY:** Pure no-code platforms hit structural performance, concurrency, and integration ceilings under heavy third-party API aggregation, bottlenecking reliability and feature velocity unless early revenue is reinvested into a custom codebase.
+- **PROOF:** Dustin Stout built Magai's MVP on Bubble in 8 weeks (hitting $3K in month 1 and $30K+/month within a year), but hit Bubble's structural scaling ceiling aggregating multiple third-party LLM APIs and had to migrate to a custom-engineered stack with hired developers. ([source](https://www.youtube.com/watch?v=DV7bBCAABg4))
+
 ### `PROG-124` — database-operations (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT run MongoDB index compaction on a single-node instance or an active primary serving live production traffic.
 - **WHEN:** Production MongoDB deployments experiencing index fragmentation/bloat that require periodic index compaction without halting application writes/reads.
@@ -1398,6 +1464,18 @@
 - **WHEN:** Integrating prebuilt static C/C++ database library distributions into downstream CMake projects without building from source.
 - **WHY:** Static archives (`libduckdb_static.a`) do not bundle object files from vendored third-party dependencies (`utf8proc`, `re2`, etc.), leaving unresolved symbols at link time unless every constituent static dependency archive is also shipped and linked.
 - **PROOF:** https://github.com/duckdb/duckdb/issues/11229 — Linking precompiled `libduckdb_static.a` in CMake produces cascading `undefined reference` linker errors to `duckdb::Utf8Proc::Analyze` and `duckdb_re2::RE2::RE2` / `PartialMatchN`. ([source](https://github.com/duckdb/duckdb/issues/11229))
+
+### `PROG-442` — b2b_permissions_and_security_trust (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT request broad tenant-wide OAuth or Graph API permissions in an early B2B IT-admin MVP just to ship faster
+- **WHEN:** Launching B2B infrastructure or endpoint-management software into technical IT administrator communities and enterprise environments
+- **WHY:** IT admins audit OAuth scopes before testing any MVP; over-privileged permissions trigger public subreddit backlash and fail corporate procurement assessments regardless of how painful the manual workflow is.
+- **PROOF:** Tom Mahony (Pckgr) launched his Microsoft Intune packaging MVP on r/Intune and immediately faced community security scrutiny over initial permission scopes and integration setup; he had to enforce strict least-privilege Graph API scopes, tenant query isolation, private malware-scanned package hosting, and ISO 27001 / SOC 2 alignment to scale past $60K/mo with 1,000+ customers. ([source](https://www.youtube.com/watch?v=LRX8TWC2hTM))
+
+### `PROG-448` — open_source_maintenance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER run an open-contribution GitHub repository at 25K+ stars without strict triage gates against unvetted AI-generated pull requests
+- **WHEN:** When scaling a high-visibility open-source SaaS repository that accepts external community pull requests.
+- **WHY:** High-star repositories attract automated waves of superficial AI-generated PRs that compile or look plausible at a glance while introducing subtle regressions and architectural drift, exhausting maintainer engineering time.
+- **PROOF:** Nevo David (Postiz, 25K+ GitHub stars) hit a severe maintenance tipping point when the repository was flooded with low-effort, AI-generated ("vibe-coded") pull requests, creating heavy code-review overhead for a lean team. ([source](https://www.youtube.com/watch?v=RPM4ImzcIFc))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 

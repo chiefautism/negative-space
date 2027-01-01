@@ -1,9 +1,9 @@
-# Business & Chapter 11 Bankruptcies (`274` walls · `14` code-provable [5.1%] · `260` informal-only · `65` Diamond S3)
+# Business & Chapter 11 Bankruptcies (`289` walls · `15` code-provable [5.2%] · `274` informal-only · `66` Diamond S3)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (192)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (206)
 
 ### `BIZ-183` — gpu_depreciation_debt_mismatch (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT finance owned GPU clusters with high-yield debt amortized over 5-6 year accounting lives while silicon obsoletes every 18-24 months.
@@ -341,6 +341,12 @@
 - **WHY:** Raising tuition to force subprime students into predatory gap loans (~64% default rate) and targeting veterans to satisfy the 10% non-Title IV cap leaves the school totally uncompetitive without taxpayer subsidies and exposed to simultaneous VA/ED/CFPB enforcement.
 - **PROOF:** Per the October 2016 ITT Collapse report citing Senate HELP and SEC 10-Q filings, ITT Tech priced 2-year associate degrees at ~$45,000 (vs $9,385 at Ivy Tech community college) to create a funding gap for 90/10 compliance, pulled $178M in Post-9/11 GI Bill aid (2009–2011, second highest nationally) before loophole closure, relied on ~95% total government-sourced revenue in its final 10-Q, and suffered an estimated 64% default rate on private student loans. ([source](https://vetsedsuccess.org/wp-content/uploads/2016/10/itt-tech-collaspe-white-paper.pdf))
 
+### `BIZ-343` — capital_allocation_and_pivots (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT sink six figures into building a regulated consumer fintech product before testing whether the manual research spreadsheet behind it is the real product.
+- **WHEN:** Building a capital-intensive, regulated startup while manually compiling niche industry contacts or datasets to operate
+- **WHY:** Regulated consumer products burn massive engineering and compliance capital before achieving distribution, whereas packaging the painful 600-row research database itself solves an immediate transactional bottleneck with near-zero burn.
+- **PROOF:** Rashid Khasanov burned roughly $220,000 and maxed out credit cards on a failed SEC-registered robo-advisor startup before turning the 600-investor Excel sheet he manually compiled while fundraising into Angel Match (plus Investor Hunt and Journalist Hunt), reaching $32,000-$42,000/month MRR. ([source](https://www.youtube.com/watch?v=5-G9WHwQMwQ))
+
 ### `BIZ-186` — hardware_subsidy_mortality_trap (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT subsidize POS hardware and installation below cost assuming multi-year SaaS and payment payback without adjusting for Year 1-3 SMB business mortality.
 - **WHEN:** When a vertical POS/SaaS vendor sells terminals at negative gross margin or via daily card-split leases recovered over 14-22 months.
@@ -400,6 +406,12 @@
 - **WHEN:** Managing cruise-line balance sheets with multi-billion-dollar unearned passenger revenue and heavy euro-denominated newbuild CapEx commitments
 - **WHY:** In a booking slowdown, sailing pause, or credit downgrade, a negative working-capital flywheel reverses violently: new deposits dry up, passengers demand refunds on existing deposits, and card processors simultaneously withhold cash via reserve triggers—hitting precisely as fixed ship-delivery debt and $3.6B+ annual CapEx come due.
 - **PROOF:** Carnival Corporation's FY2025 Form 10-K discloses an $8.9B working capital deficit ($8.2B in FY2024) driven by $6.8B in current customer deposits, and explicitly notes that credit-card processor agreements allow processors to demand a 'capped reserve fund in cash' under adverse conditions (with cash provided in 2024 from releasing prior credit card reserves). ([source](https://www.carnivalcorp.com/wp-content/uploads/2025/03/2025-Form-10-K_MA_final.pdf))
+
+### `BIZ-350` — subscription_unit_economics (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER treat gross 28-day App Store cash collections as true MRR when annual upfront plans dominate checkout
+- **WHEN:** Forecasting runway or burn on consumer mobile subscriptions offering both monthly ($10) and annual ($79) tiers
+- **WHY:** Annual upfront cash spikes short-term bank balances nearly 2x above real monthly recurring run-rate before Apple takes 15%-30%, masking Day-30/Day-90 churn until renewal cliffs hit.
+- **PROOF:** Ben Guez (Canary, Starter Story) hit $25,000 in 28-day gross cash flow because 60% of paying users picked the $79/year plan over $10/month, while actual MRR was ~$14,000 ($13,880) before Apple's 15%-30% fee. ([source](https://www.youtube.com/watch?v=KgS3hbpxTzE))
 
 ### `BIZ-002` — ar_hardware_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT ship optical see-through AR headsets for production use before solving real/virtual lightfield blending, framerate lock, thermal dissipation, and dark-on-light occlusion.
@@ -1151,13 +1163,85 @@
 - **WHY:** Education exhibits natural career-milestone stopping points rather than habitual social-app engagement; once learners acquire a specific skill or abandon self-paced study, repeat consumption collapses and destroys consumer subscription/LTV unit economics.
 - **PROOF:** Reich and Ruipérez-Valiente's January 2019 Science paper (reported in EdSurge) found that among 1.1 million first-time MITx/HarvardX MOOC learners in 2015–16, only 12% enrolled in an additional course the next year, with year-over-year retention dropping from 38% (2012–13) to 7% (2016–17) and overall enrollments declining after 2016—forcing platforms to pivot toward paid professional certificates and online degrees. ([source](https://www.edsurge.com/news/2019-01-10-article-in-journal-science-argues-mooc-participation-is-declining-as-providers-pivot))
 
+### `BIZ-341` — edtech_structural_churn (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT model B2C coding or education subscription unit economics on low-churn B2B SaaS retention assumptions
+- **WHEN:** When forecasting LTV, payback windows, and acquisition budgets for an online learning or skills platform.
+- **WHY:** Education subscriptions carry unavoidable structural churn at both ends: students who succeed and land a job cancel, and students who burn out cancel—capping LTV and demanding constant top-of-funnel acquisition rather than compounding seat expansion.
+- **PROOF:** Lane Wagner (Boot.dev, $1M/mo) highlighted that unlike traditional B2B software kept indefinitely, an online coding platform has built-in terminal churn when learners get hired or quit, forcing Boot.dev to rely heavily on continuous free-content SEO (~30 free readable courses) and massive creator sponsorships. ([source](https://www.youtube.com/watch?v=tMkpiFIW8Xg))
+
+### `BIZ-342` — platform_and_affiliate_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER build a niche content business predominantly dependent on Amazon Associates affiliate payouts
+- **WHEN:** Monetizing high-traffic SEO or educational niche content sites
+- **WHY:** A single unilateral affiliate commission cut from Amazon instantly slashes revenue across every ranked article, destroying site cash flow and forcing distress asset sales or debt.
+- **PROOF:** Matt Giovanisci (Swim University) suffered severe revenue shocks when Amazon cut affiliate commission rates (2018 and 2020), crushing his Roasty Coffee site and forcing him to sell Roasty for ~$55,000 to pay off debt while pivoting Swim University toward high-margin digital products ($500K-$1M/yr). ([source](https://www.youtube.com/watch?v=7pCgbhUWW54))
+
+### `BIZ-345` — platform_dependency_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER tie 100% of your SaaS product and personal distribution to a single social platform's API or account standing without portfolio hedging.
+- **WHEN:** Building creator-growth SaaS tools atop third-party social networks like X/Twitter or LinkedIn.
+- **WHY:** Host networks enforce abrupt API pricing/access changes and opaque, unappealable account bans that can instantaneously break product functionality and cut off founder-led distribution.
+- **PROOF:** Tibo (@tibo_maker, Tweet Hunter & Taplio) navigated sudden X/Twitter API policy shifts and suffered an unreversed July 4 LinkedIn personal account ban without stated cause, prompting him to diversify across Revid.ai, Outrank.so, and SuperX.so. ([source](https://www.tmaker.io/blog/i-failed))
+
+### `BIZ-346` — working_capital_cashflow (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER scale upfront TikTok creator retainers and paid UGC ad spend faster than your liquid cash buffer can cover Apple's 45-day payout delay
+- **WHEN:** When scaling a viral iOS subscription app past $100K+ MRR using paid influencer retainers and performance ads
+- **WHY:** Apple withholds App Store subscription payouts for roughly 45 days after purchase, so rapid ad and creator spend drains bank liquidity before revenue settles, pushing profitable-on-paper apps toward insolvency.
+- **PROOF:** Zach Yadegari and Blake Anderson (Cal AI) nearly ran out of liquid cash despite hyper-growth because outgoing influencer marketing and hiring spend outpaced Apple's 45-day payout cycle, forcing Yadegari to inject cash from his prior venture (Totally Science) to bridge the gap. ([source](https://www.youtube.com/watch?v=sAr9FWEQZAk))
+
+### `BIZ-347` — cash_flow_management (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER scale paid UGC or ad-reinvestment loops on an iOS subscription app using only Apple's standard 30-to-45-day payout schedule.
+- **WHEN:** When reinvesting early organic TikTok slideshow revenue into paid UGC creators and ad spend as a bootstrapped mobile founder.
+- **WHY:** Apple's 30-to-45-day App Store payout lag locks up earned subscription cash while creators and ad platforms demand immediate payment, starving working capital mid-scale.
+- **PROOF:** Misha Manevich (Stackr, ~$50K in 28 days / $23K MRR) bridged Apple's 30-to-45-day payout delay using expedited payouts plus upfront annual subscriptions to immediately recycle cash into TikTok UGC ads. ([source](https://www.youtube.com/watch?v=6otF6mgxzNs))
+
+### `BIZ-348` — unit_economics_and_lifetime_deals (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT fund early SaaS traction with AppSumo-style lifetime deals when every active user incurs ongoing API, server, and support costs
+- **WHEN:** Pricing an early-stage SaaS product that hosts background jobs, third-party API integrations, or persistent cloud workloads
+- **WHY:** Upfront lifetime cash disguises negative long-term unit economics while locking in permanent server, API, and customer-support liabilities from bargain-hunting users who never convert into recurring revenue.
+- **PROOF:** Nevo David (Postiz) cited the lifetime deal mistake from his earlier 7 years of failed SaaS products like Linvo, where cheap lifetime deals brought upfront cash but saddled the business with perpetual infrastructure and support costs for non-recurring users, sinking past ventures before he switched Postiz to recurring managed cloud tiers ($29+/mo) alongside open-source self-hosting. ([source](https://www.youtube.com/watch?v=n7Obxh9-Rc8))
+
+### `BIZ-349` — platform_dependency (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER build your entire business and burn your savings on an unsanctioned scraping or automation tool dependent on a single host platform's DOM or private API
+- **WHEN:** Developing SaaS products whose core execution relies on automating or scraping a closed social network without official API rights
+- **WHY:** One silent DOM refactor, endpoint deprecation, or anti-bot rule change by the host platform instantly bricks 100% of product functionality and customer value with zero legal recourse, destroying the business overnight.
+- **PROOF:** Before lemlist ($30M ARR, $150M+ valuation), Starter Story founder Guillaume Moubeche spent his savings hiring freelance developers in Russia to build a LinkedIn automation tool—only for LinkedIn to alter its code and block the functionality overnight, wiping him out down to his last $1,000. ([source](https://www.youtube.com/watch?v=ZEIPj7QbZeI))
+
+### `BIZ-351` — working_capital_cash_cycle (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay freelance delivery contractors on fast cycles while invoicing B2B productized-service clients on delayed net terms.
+- **WHEN:** When bootstrapping a contractor-heavy productized service scaling rapidly past 15 employees and hundreds of freelancers without VC funding.
+- **WHY:** Rapid top-line expansion widens the timing gap between outgoing contractor payroll and incoming client receivables, creating a negative cash cycle that drains bank reserves dangerously low right as delivery volume peaks.
+- **PROOF:** Karl Hughes (Draft.dev, $2.5M/yr in 2 years) hit dangerously low cash balances during bootstrapped hyper-growth (15+ staff, hundreds of writers) due to a negative cash cycle, forcing an urgent switch to upfront client retainers to make payroll. ([source](https://www.youtube.com/watch?v=i6kCkGmJc9M))
+
+### `BIZ-352` — revenue_concentration_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely exclusively on display banner ads to monetize a physical-world utility app tied to daily commuter or travel foot traffic.
+- **WHEN:** When choosing the primary monetization model for a high-DAU consumer utility app like live transit, travel, or local navigation.
+- **WHY:** Sudden real-world shocks (such as lockdowns or transit collapses) simultaneously crush daily active usage and advertiser CPMs, wiping out 100% of banner-ad cashflow overnight because there is no recurring subscriber base to cushion the drop.
+- **PROOF:** John McEvoy's transit app Momego peaked at ~$8,000/month purely from banner ads until COVID-19 disrupted public transit and completely wiped out his ad revenue, forcing an emergency August 2020 rebuild into subscriptions. ([source](https://www.youtube.com/watch?v=T5zMsTw8GWQ))
+
+### `BIZ-353` — product_market_retention (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER mistake mainstream TV press, App Store featuring, or millions of casual MAUs for a viable business when solving an episodic, non-monetizable discovery problem.
+- **WHEN:** When raising venture capital or scaling user acquisition for a consumer local-discovery, nightlife, or "what to do tonight" app.
+- **WHY:** Mass press spikes flood the funnel with one-time browsers who have no recurring workflow lock-in or reason to pay, collapsing long-term retention and monetization to zero despite 7-figure headline MAU counts.
+- **PROOF:** Hunter Hammonds raised a seed round for Impulsy, landed on The Today Show and App Store features, and hit 3.2 million monthly active users—yet suffered zero real retention or monetization because nightlife discovery could not sustain recurring paid usage. ([source](https://www.youtube.com/watch?v=wqN-gjnpns8))
+
+### `BIZ-354` — runway_and_ua_burn (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT hire paid marketing agencies or scale paid UA before proving short-form hooks hit 100K+ organic views and buyer-intent comments on <5K-follower accounts.
+- **WHEN:** When scaling user acquisition for a consumer mobile app on limited cash runway before validating organic content-to-install conversion.
+- **WHY:** Paid agencies and ad auctions burn cash rapidly amplifying unproven creative hooks and reward whoever outspends the channel, draining runway toward insolvency before isolating whether the underlying format actually converts viewers into paying users.
+- **PROOF:** An Nayal (Flamme, -VlJIgj6gM4) nearly ran out of cash after paid marketing and agencies failed to yield sustainable growth, spending 2 months building the VSC Framework (100K+ organic views on <5K-follower accounts, scalable cadence, convertible comments) to reach $10K+ MRR. ([source](https://www.youtube.com/watch?v=-VlJIgj6gM4))
+
+### `BIZ-355` — vertical_concentration_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER concentrate 100% of a B2B SaaS product's customer base inside a single physical brick-and-mortar venue vertical
+- **WHEN:** When picking a vertical SaaS niche where every customer shares identical physical-venue, foot-traffic, or regulatory closure exposure.
+- **WHY:** A single macro shock, lockdown, or venue shutdown order hits every paying account on the same day, collapsing recurring revenue to zero within days with zero cross-industry diversification buffer.
+- **PROOF:** Marc Lou (VirallyBot) grew his gamified marketing SaaS for physical escape rooms to $1,500–$3,000 MRR, only for March 2020 COVID-19 lockdowns to shut down escape rooms globally and drop his MRR to $0 within a single week. ([source](https://www.youtube.com/watch?v=WGVxAmmJUmY))
+
 ### `BIZ-121` — adversary_proceeding_waiver (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT pursue a declaratory judgment or lien-validity ruling over an automatic-stay violation via a Rule 9014 contested-matter motion without an explicit Rule 7001(2), (7), and (9) waiver stipulation.
 - **WHEN:** When a party seeks declaratory relief and lien invalidation arising from a § 362(a)(4) stay violation by contested-matter motion rather than an adversary complaint.
 - **WHY:** Federal Rule of Bankruptcy Procedure 7001(2), (7), and (9) entitles opposing parties to formal adversary-proceeding procedures for lien validity, equitable relief, and declaratory judgments, barring Rule 9014 motion adjudication absent an explicit waiver stipulation.
 - **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): U.S. Bank sought a declaratory judgment under § 362(a)(4), and the court proceeded by Rule 9014 motion only because counsel stipulated to waive adjudication as an adversary proceeding under Fed. R. Bankr. P. 7001(2), (7), and (9). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (64)
+## Tier A — Empirical Failure Modes & Postmortems (65)
 
 ### `BIZ-140` — startup_cash_flow_contingency (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on future investor fundraising as your sole survival plan when default dead, even if revenue is growing faster than 5x per year.
@@ -1542,6 +1626,12 @@
 - **WHEN:** When borrower loan defaults spike sharply in year 4 after the statutory 3-year CDR measurement window closes or multi-campus OPEIDs are merged.
 - **WHY:** Serial forbearance temporarily suppresses measured default rates while capitalizing interest onto distressed borrowers, and OPEID mergers mask failing campuses; both invite risk-based program reviews, borrower-defense group claims, and sudden Title IV eligibility revocation.
 - **PROOF:** The October 2016 ITT Collapse report (citing the 2012 Senate HELP investigation of 30 for-profit chains) documented schools hiring contractors to steer at-risk borrowers into deferment and forbearance purely to push defaults beyond the 3-year CDR window (even as sector CDRs rose 32.6% from 17.5% in 2005 to 22.6% in 2008) and consolidating >90%-aid campus OPEIDs with <90% campuses to evade federal sanctions. ([source](https://vetsedsuccess.org/wp-content/uploads/2016/10/itt-tech-collaspe-white-paper.pdf))
+
+### `BIZ-344` — channel_concentration_and_churn (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat Month-1 viral TikTok spike revenue as stable SaaS MRR when 100% of signups arrive from algorithmic short-form feeds
+- **WHEN:** When committing fixed costs or forecasting recurring revenue immediately after a viral TikTok breakout
+- **WHY:** Social-feed curiosity traffic carries high initial churn compared to search intent, and algorithmic distribution cools quickly after a breakout clip. Scaling fixed overhead against Month-1 peak revenue creates an immediate cash crunch when monthly revenue decays.
+- **PROOF:** Natural Write (Nikita and Evgeniy, Starter Story) hit $100K in 90 days driven by a ~4M-view viral TikTok peak on one account, yet monthly revenue declined every month—$41,000 in Month 1, $32,000 in Month 2, and $27,000 in Month 3—reflecting impulse-traffic churn and algorithmic decay while keeping infra at $65/month. ([source](https://www.youtube.com/watch?v=1nfPvJKrYYQ))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (18)
 

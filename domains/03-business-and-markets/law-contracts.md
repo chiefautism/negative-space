@@ -1,9 +1,9 @@
-# Law, Contracts & Corporate Governance (`358` walls · `0` code-provable [0.0%] · `358` informal-only · `119` Diamond S3)
+# Law, Contracts & Corporate Governance (`368` walls · `0` code-provable [0.0%] · `368` informal-only · `119` Diamond S3)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (289)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (297)
 
 ### `LAW-019` — debt_covenants_balance_sheet_classification (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT classify borrowings under a revolving credit facility as long-term debt—even if the facility has a multi-year maturity date or an automatic annual renewal feature—when the loan agreement contains both a subjective acceleration clause and a traditional lock-box arrangement.
@@ -1637,6 +1637,54 @@
 - **WHY:** Third-party platform TOS only police generic online behavior, optional or inconsistently interpreted guidelines fail to ensure uniform quality, and admitting "local variation" concedes lack of control—while "reasonable reliance" on a licensee's own standards fails absent a close, ongoing working relationship.
 - **PROOF:** In FreecycleSunnyvale v. The Freecycle Network, 626 F.3d 509 (9th Cir. 2010), the Ninth Circuit rejected TFN's reliance on Yahoo! Groups TOS, its 2004 "Keep It Free, Legal and Appropriate For All Ages" rule, optional website etiquette, and its "local enforcement with local variation" ethos, affirming total trademark abandonment on summary judgment (suit filed Jan. 18, 2006). ([source](https://ktslaw.com/~/media/The%20Perils%20of%20Naked%20Licensing%20Freecyclesunnyvale%20v%20%20The%20Freecycle%20Network%20IP%20Strategist.pdf))
 
+### `LAW-400` — affiliate_partner_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT bid on direct affiliate partners' brand keywords in paid search arbitrage without explicit prior campaign alignment
+- **WHEN:** When expanding a direct-brand affiliate review business from organic SEO into Google Ads paid search arbitrage
+- **WHY:** Bidding on partner trademarks or brand terms cannibalizes the merchant's own direct traffic and inflates their ad costs, prompting immediate threats to revoke high-margin direct affiliate agreements. Pre-clearing keyword lists and pausing contested campaigns immediately is mandatory to keep partner supply intact.
+- **PROOF:** Alex Goldberg (Fin vs Fin, Starter Story) partnered with 300+ direct D2C wellness brands and encountered partner pushback and termination threats when launching Google Ads arbitrage campaigns, forcing immediate campaign pauses and explicit keyword-bidding realignment to protect partner relationships. ([source](https://www.youtube.com/watch?v=7LZ0MTkNr34))
+
+### `LAW-402` — trademark_and_ip_litigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enter national TV or mass-media PR spikes (such as Shark Tank) without clearing overlapping federal trademarks and holding litigation reserves.
+- **WHEN:** When scaling a D2C consumer brand into nationwide broadcast exposure where larger legacy trademark holders monitor new entrants.
+- **WHY:** Even a defensible mark can face weaponized federal litigation right when inventory demand drains cash, allowing legal retainers alone to force bankruptcy before the merits are heard.
+- **PROOF:** Ten days after NeuroGum's April 2020 Shark Tank episode triggered a 700% order surge, Neurobrands LLC filed a federal trademark lawsuit against Ryan Chen and Kent Yoshimura ($100M/yr); defense retainers threatened bankruptcy until Daniel Lubetzky stepped in for an 18-month settlement fight. ([source](https://www.youtube.com/watch?v=BeRKQkU5Ceo))
+
+### `LAW-403` — self_publishing_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT sign a traditional publisher advance that bundles lifetime rights to your proven self-published book with a second-book obligation, or treat a book solely as a loss-leader funnel.
+- **WHEN:** When evaluating a six-figure traditional publishing deal after gaining organic word-of-mouth traction with an independent book.
+- **WHY:** Traditional contracts seize lifetime IP rights and slash per-copy margins—especially on 70%-royalty digital ebooks and print-on-demand—capping long-tail upside while locking the author into multi-book delivery terms.
+- **PROOF:** Paul Millerd (after quitting his $250K consulting job) turned down a $200,000 two-book offer from Portfolio/Penguin for The Pathless Path to retain lifetime rights and ~70% ebook/POD royalties, turning the standalone book into hundreds of thousands in profit. ([source](https://www.youtube.com/watch?v=lWwZ-fsD8gM))
+
+### `LAW-404` — platform_trademarks (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER embed a host platform's trademarked name directly inside your SaaS brand name or primary domain
+- **WHEN:** Naming an integration or micro-SaaS built on top of a major third-party API ecosystem like Notion
+- **WHY:** Platform brand enforcement eventually forces a mid-scale domain and brand migration, jeopardizing accumulated SEO backlinks, word-of-mouth recognition, and account continuity.
+- **PROOF:** Julien Nahum originally launched his form builder on Notion's 2021 public API as NotionForms, but had to rebrand the product and domain to NoteForms (scaling to $37K/mo) to comply with Notion's trademark and brand guidelines. ([source](https://www.youtube.com/watch?v=WuzxmeUP6ro))
+
+### `LAW-405` — app_store_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER toggle paywall flows, pricing structures, or gated features on and off around Apple App Review cycles—nor discuss doing so publicly.
+- **WHEN:** When shipping iOS subscription apps in scrutinized wellness, habit-quitting, or health categories on the Apple App Store.
+- **WHY:** Apple flags server-side review toggling, dark-pattern paywall flows, and screen-for-screen clone binaries under spam and deceptive-purchase rules, leading to abrupt, unappealable termination of both the app listing and developer account.
+- **PROOF:** David Attias (STOPPR, $12K-$14K MRR sugar-quitting app cloned from QUITTR) toggled features around App Store review cycles and spoke openly about it; Apple subsequently deleted both STOPPR and his entire developer account. ([source](https://www.youtube.com/watch?v=orYTlk_BhW8))
+
+### `LAW-406` — data_privacy_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER store encryption keys, user vault metadata, or server-side decryption backdoors on central backend servers when building a privacy-positioned app.
+- **WHEN:** When designing the authentication, key-recovery, and storage architecture of an encrypted consumer file or photo app.
+- **WHY:** Centralized keys and server-side backups expose the founder to mandatory law-enforcement subpoenas and third-party data breaches; strictly local on-device zero-knowledge encryption makes compliance technically impossible even when federal agents demand access.
+- **PROOF:** Rasty Turek (Vaultaire) received a Friday call from an FBI agent demanding access to a suspect's encrypted vault; because Vaultaire encrypts strictly on-device with zero central servers or key escrow, neither Turek nor Apple could decrypt it. ([source](https://www.youtube.com/watch?v=NuYO7DWzlaM))
+
+### `LAW-407` — scraping_compliance_and_platform_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER scrape endpoints gated behind user logins or authenticated sessions in a commercial social-data API
+- **WHEN:** When deciding which social-platform endpoints to expose in a commercial B2B scraping or creator-intelligence API.
+- **WHY:** Pulling session-gated or authenticated personal data triggers aggressive anti-bot countermeasures, account-pool bans, and severe platform legal/cease-and-desist liability that can terminate the entire business overnight regardless of customer demand.
+- **PROOF:** Adrian Horning (Scrape Creators, $20K/mo) explicitly forbids scraping behind-login endpoints—such as user stories and logged-in people searches—restricting his API strictly to unauthenticated public data to avoid the sudden platform bans and legal shutdowns seen across scraping peers. ([source](https://www.youtube.com/watch?v=4BsxnGRbF4k))
+
+### `LAW-409` — platform_tos_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER build a SaaS growth tool as a browser extension that overlays LinkedIn's DOM, scrapes rendered feed data, or automates user actions
+- **WHEN:** When building social analytics, scheduling, or AI writing tools on top of a closed social platform without authorized API access
+- **WHY:** Platform legal teams treat DOM overlays, UI scraping, and automated actions as direct Terms of Service breaches, triggering cease-and-desist shutdowns that instantly wipe out tens of thousands of free users.
+- **PROOF:** Jake Ward's Kleo 1.0 Chrome extension reached 60,000-70,000 free users before LinkedIn issued a cease-and-desist over UI overlaying, data scraping, and unreviewed bulk automation, forcing Lara Acosta and Jake Ward to shut it down and rebuild Kleo 2.0 from scratch in 4 weeks as an API-compliant standalone web app. ([source](https://www.youtube.com/watch?v=XifgHi9R5Rc))
+
 ### `LAW-034` — liability (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on a bare "I am not a lawyer" disclaimer alone without directing the recipient to seek qualified professional advice when offering specific guidance.
 - **WHEN:** Giving informal or online legal, medical, or engineering advice in US or Australian common-law contexts where a special relationship of reliance could arise.
@@ -1739,7 +1787,7 @@
 - **WHY:** Under the "one discrepancy rule," an unexplained difference mandates exclusion; rationalizing contradicting ridge segments with speculative "double touch" theories that clash with continuous ridge flow and uniform deposition pressure converts falsifying evidence into a false positive.
 - **PROOF:** DOJ OIG Report on Brandon Mayfield (2006): the entire upper-left region of LFP 17 failed to match Mayfield, which FBI examiners rationalized as a separate "double touch" despite consistent ridge flow and uniform deposition pressure across the gap, leading to Mayfield's wrongful arrest and detention from May 6 to May 20, 2004. ([source](https://oig.justice.gov/sites/default/files/legacy/special/s0601/final.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (64)
+## Tier A — Empirical Failure Modes & Postmortems (66)
 
 ### `LAW-059` — non-compete (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER reply to an ex-employer's speculative trade-secret accusation to "prove your innocence," explain your clean-room build, or argue that overlapping features are public domain.
@@ -2064,6 +2112,18 @@
 - **WHEN:** When defendants rely on mid-litigation corporate statute amendments enacted to cure widespread market practice flagged by a Chancery opinion.
 - **WHY:** Delaware corporate legislative fixes expressly carve out pending actions, leaving existing litigants to win or lose on appeal under pre-amendment statutory and equitable doctrines rather than automatic statutory validation.
 - **PROOF:** When Delaware enacted DGCL § 122(18) in summer 2024 following Moelis, 311 A.3d 809 (Del. Ch. 2024), the statute carved out pending litigation, leaving Moelis's 2014 agreement subject to appellate reversal solely on laches on January 20, 2026. ([source](https://www.debevoise.com/insights/publications/2026/01/delaware-supreme-court-reverses-court-of-chancerys))
+
+### `LAW-401` — dtc_brand_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT scale natural mineral personal-care SKUs or automotive-adjacent brand names nationally without Prop 65 testing and trademark clearance.
+- **WHEN:** Scaling an organic/bootstrapped D2C personal-care brand into US-wide e-commerce volume.
+- **WHY:** Unlabeled trace minerals in natural formulations trigger California Prop 65 compliance settlements, while colloquial brand names overlapping major industrial categories invite expensive corporate trademark oppositions once revenue becomes visible.
+- **PROOF:** Jeremy Ogorek's The VanMan Company ($5M+/year) faced California Proposition 65 compliance settlements over natural ingredient labeling and a trademark opposition dispute with Volkswagen over van-related branding after scaling from a $2,000 Craigslist van. ([source](https://settlementinsight.com/vanman-company-lawsuit))
+
+### `LAW-408` — brand_ip_counterfeits (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER scale a viral DTC product with organic UGC on TikTok without active brand-protection monitoring and IP takedowns.
+- **WHEN:** When a consumer brand achieves viral short-form video traction with distinctive packaging and high-converting native UGC creatives.
+- **WHY:** Copycats rip winning UGC videos and product photos directly from viral feeds to run unauthorized Meta ads pointing to cloned Shopify checkouts, siphoning high-intent buyers and triggering chargebacks or brand-trust damage unless takedowns are executed continuously.
+- **PROOF:** Oliver Brocato (Tabs Chocolate) scaled to an $11M annual run rate with zero paid ad spend via organic TikTok UGC, only to suffer rampant counterfeiters, cloned Shopify storefronts, and copycats stealing Tabs product images and creatives to run unauthorized Meta/Facebook ads—prompting him to launch Bustem.com. ([source](https://www.youtube.com/watch?v=5C3YCTL-36c))
 
 ### `LAW-045` — contract_drafting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT draft commercial contracts with center-embedded clauses and archaic boilerplate ("Party of the first part") solely because judges and opposing lawyers can parse them.

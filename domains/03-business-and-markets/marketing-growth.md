@@ -1,9 +1,9 @@
-# Marketing, Branding & Growth (`128` walls · `0` code-provable [0.0%] · `128` informal-only · `15` Diamond S3)
+# Marketing, Branding & Growth (`189` walls · `0` code-provable [0.0%] · `189` informal-only · `37` Diamond S3)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (38)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (79)
 
 ### `MKT-176` — medspa_glp1_compounding_chargebacks (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER market compounded semaglutide/GLP-1 peptides as "generic," "identical," or "FDA-approved" equivalents to Ozempic/Wegovy, or add B12 to dodge compounding bans.
@@ -58,6 +58,90 @@
 - **WHEN:** When a legacy promotional retailer derives most of its revenue from coupons and markdowns and attempts to simplify into honest flat pricing
 - **WHY:** Deal-conditioned buyers evaluate products on relative rather than absolute figures; stripping the high reference price removes the quality and "good deal" signal, making the exact same net out-of-pocket price feel unappealing and collapsing store traffic.
 - **PROOF:** Under CEO Ron Johnson's 2012 "Fair and Square" pricing rollout eliminating coupons and frequent sales, JCPenney posted a Q1 2012 net loss of $163M (vs. $64M profit a year prior) as total sales fell 20% and comparable-store sales plunged 18.9% (Knowledge at Wharton, May 2012). ([source](https://knowledge.wharton.upenn.edu/article/j-c-penneys-new-strategy-consumers-arent-buying-it-yet/))
+
+### `MKT-206` — creator_sponsorship_execution (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT restrict developer-tool influencer sponsorships solely to coding channels or send creators generic text briefs without custom B-roll
+- **WHEN:** When scaling YouTube influencer sponsorships for a gamified technical or developer product.
+- **WHY:** Pure coding channels saturate quickly with higher CPMs, while leaving creators to record product footage themselves causes awkward integrations and lower conversion; tapping adjacent gaming audiences with pre-shot custom B-roll reduces creator friction and boosts sponsorship ROI.
+- **PROOF:** Lane Wagner (Boot.dev, $1M/mo) surveyed existing customers, discovered massive overlap with gaming YouTubers rather than just coding channels, and shot custom gaming-themed B-roll in-house for influencers to drop into reads, securing better sponsorship terms and higher conversion ROI. ([source](https://www.youtube.com/watch?v=tMkpiFIW8Xg))
+
+### `MKT-216` — email_deliverability_and_trust (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER send generic marketing newsletters or promotional blasts in high-phishing ecosystems—trigger emails strictly when verifiable monetary value is waiting.
+- **WHEN:** Operating user retention and email alerts in crypto, fintech, or other high-scam/phishing-sensitive domains
+- **WHY:** Generic promotional blasts in Web3 trigger spam filters, phishing suspicion, and mass unsubscribes, whereas event-driven alerts tied exclusively to real claimable funds preserve inbox deliverability and sky-high open rates.
+- **PROOF:** After Earnifi hit 10,000 signups in 48 hours with zero revenue, Dawson Botsford enforced an "anti-email" rule—sending zero newsletters and emailing only when unclaimed crypto airdrops were detected—converting 250,000 free users into 5,000 paid subscribers ($1M+ ARR) before Bankless acquired Earnifi. ([source](https://www.youtube.com/watch?v=u8sW-NhGfXw))
+
+### `MKT-219` — ugc_account_strategy (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER spend $20K+ on one-off mega-influencer posts on their main profile instead of recurring UGC on fresh product-dedicated accounts.
+- **WHEN:** Scaling TikTok and Reels short-form creator distribution for an AI SaaS or consumer product.
+- **WHY:** One-off posts on crowded mega-creator profiles suffer from dead engagement and zero series iteration, whereas fresh 1-follower product accounts are judged per hook by short-form algorithms and enable repeatable data optimization.
+- **PROOF:** David Park (Jenni AI, $10M ARR playbook) warns $20K+ one-off mega-influencer sponsorships fail on conversion alignment, instead paying micro/UGC creators ~$2,000/month base ($3K–$5K if bringing an audience) plus view or LTV incentives to run brand-new dedicated product accounts. ([source](https://www.youtube.com/watch?v=KcCnqLBhvXY))
+
+### `MKT-222` — mobile_user_acquisition (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER default 100% of mobile paid user-acquisition spend to iOS without benchmarking Android Google Ads CAC and conversion parity.
+- **WHEN:** When scaling a bootstrapped consumer utility or health-tracking mobile app via paid search and Google Ads.
+- **WHY:** Crowded iOS ad auctions inflate acquisition costs up to 4x higher than Android; when paid conversion rates match across platforms, iOS-only bidding wastes 75% of achievable paid ROAS.
+- **PROOF:** Steve Hoyek (Journable, $100K/mo, 92% Android revenue) found iOS and Android conversion rates were comparable while iOS acquisition costs were 4x higher, shifting his Google Ads ROAS engine onto Android. ([source](https://www.youtube.com/watch?v=0pp4X58q_0s))
+
+### `MKT-223` — organic_short_form_video (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on high-volume founder-led organic TikToks as a primary growth engine for hyper-niche consumer apps.
+- **WHEN:** When scaling niche mobile apps like sports or hobby utilities and deciding between founder-posted organic TikToks versus creator-built paid ad assets.
+- **WHY:** Brute-forcing founder short-form video yields near-zero hit rates in narrow verticals because algorithmic feeds reward broad appeal, burning months of founder time without building a repeatable acquisition channel.
+- **PROOF:** George Lampropoulos (Wrestle.ai / combat sports apps, ~$120K/mo) posted 800+ TikToks across attempts and crossed 100K views only about 3 times before pivoting to equity-aligned niche creators and paid ads. ([source](https://www.youtube.com/watch?v=E_z1t_Iw9jM))
+
+### `MKT-228` — icp_channel_mismatch (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely primarily on building-in-public on X to acquire customers for a recurring B2B or creator workflow SaaS.
+- **WHEN:** When choosing top-of-funnel distribution channels for a monthly subscription SaaS tool
+- **WHY:** Indie-hacker audiences built on X hop continuously between shiny tools, inflating initial signup volume while locking in structural ~20% monthly churn that stalls net revenue growth.
+- **PROOF:** Starter Story founder Jack Friks (Post Bridge) scaled to $20K-$40K MRR via building in public on X, but suffered ~20% monthly churn because X attracted fellow indie hackers and short-term tool experimenters rather than committed business marketers. ([source](https://www.youtube.com/watch?v=k-aEdS28AH0))
+
+### `MKT-231` — paid_acquisition_funnels (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER gate an AI generator sold via paid cold ads behind a free trial when buyers expect an immediate output.
+- **WHEN:** When running paid Meta ads to a single-purpose AI content tool like an eBook generator.
+- **WHY:** Free trials let non-committal visitors consume LLM API credits without converting, starving ad algorithms of purchase signals and trapping monthly revenue near zero despite ongoing traffic.
+- **PROOF:** Bogdan Dragomir's GetEbook.ai stalled at $133/month (~$249 MRR) for nearly a year with a free trial and weak positioning; killing the free trial and rebuilding the funnel helped scale revenue to ~$180,000 in five months. ([source](https://www.youtube.com/watch?v=P3RVeg8YCg0))
+
+### `MKT-236` — paid_acquisition_geo_testing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT spend initial paid user-acquisition budgets in saturated Tier-1 U.S. mobile ad auctions before debugging onboarding and paywall conversion in low-CPM markets.
+- **WHEN:** When launching initial paid ads for a bootstrapped mobile app with an untested creative-to-paywall funnel.
+- **WHY:** High U.S. CPMs burn through thousands of dollars before you gather enough conversion events to isolate funnel drop-offs, whereas low-cost geos reveal exact onboarding leaks at minimal daily spend.
+- **PROOF:** Julian Gargicevich avoided burning cash in U.S. ad auctions early on for Gravl and instead ran Spanish-language paid ads across South America at under $50/day to iron out full funnel mechanics before scaling to $400K/month. ([source](https://www.youtube.com/watch?v=2dfMUtHlQik))
+
+### `MKT-258` — viral_share_loops (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on your personal social media follower count as the primary traffic engine for a consumer web app or daily game
+- **WHEN:** Launching a daily consumer web game or interactive utility expecting an existing creator audience to sustain MAU
+- **WHY:** Social feed posts decay within hours and convert only a tiny fraction of followers into repeat daily visitors; without a built-in copy-pasteable result artifact that players share into private group chats, traffic collapses as soon as launch hype fades.
+- **PROOF:** Despite Frank Michael Smith having 4M+ sports social followers, his own audience drove only 2% of GeoSports' daily traffic (~700K MAU), while 98% came from organic word-of-mouth fueled by a 53% share rate of daily game results on X and group chats. ([source](https://www.youtube.com/watch?v=s9aLA4IOSZE))
+
+### `MKT-207` — ugc_creator_sourcing (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT default to young trendy influencers for career or advice UGC when demographic credibility drives clicks
+- **WHEN:** Recruiting short-form UGC creators for advice, career, or trust-sensitive B2C products
+- **WHY:** Young viral-style creators lack subconscious authority on career/life advice and often demand high fees or complex direction, depressing trust and conversion per dollar spent.
+- **PROOF:** Roman Lakhnyuk (Career Hound) recruits creators aged 50+ via DMs for under $20 per video with ultra-simple scripts because gray hair conveys immediate subconscious credibility for job-search advice, powering a ~$25K/month job board. ([source](https://www.youtube.com/watch?v=xEoLsAQFnOY))
+
+### `MKT-221` — paid_social_ads (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hand-craft one polished short-form video ad or scale winning ad-set budgets faster than 20% every three days.
+- **WHEN:** When running TikTok or Instagram paid acquisition campaigns for consumer AI mobile apps with tight CAC-to-LTV unit economics.
+- **WHY:** Short-form ad auctions act like a creative lottery where single polished ads miss winning hooks and abrupt budget jumps reset ad-set learning, spiking CAC above LTV.
+- **PROOF:** Will Baker (Glowly, Overlow; $10K/mo) generates 10-20 AI video creative variants per batch, targets ~$16 cost-per-subscriber against $30-$35 LTV, and scales winning ad spend strictly 20% every 3 days. ([source](https://www.youtube.com/watch?v=zrsGDDLP7WM))
+
+### `MKT-243` — paid_social_creative_economics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT pause paid Meta ad creatives merely for high CPMs, or scale cheap-CPM viral hooks without verifying paywall ROAS.
+- **WHEN:** When scaling consumer subscription mobile apps via Facebook/Meta Ads after validating messaging hooks organically.
+- **WHY:** Entertainment-driven hooks win cheap CPMs from non-buyers who bounce at the paywall, whereas high-intent creatives cost more per impression in auction but convert far better through hard paywalls.
+- **PROOF:** Connor Burd (Payout, $20K/mo in 14 days) found organic social algorithms too unpredictable and scaled on Meta/Facebook Ads, noting cheap CPMs rarely equal conversions while higher-CPM problem-aware creatives drive profitable ROAS. ([source](https://www.youtube.com/watch?v=CwHD6Fg-Mjs))
+
+### `MKT-262` — ugc_creator_marketing (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay UGC creators fixed retainers or grant blank-slate creative freedom before validating a winning video format yourself
+- **WHEN:** When recruiting and scaling a TikTok or Instagram Reels creator fleet (10–60+ creators) for mobile app distribution
+- **WHY:** Unproven formats and unguided scripts generate empty vanity views—such as 300K views yielding only 174 likes and negligible installs—while fixed retainers lock in cash burn regardless of conversion.
+- **PROOF:** Jay Raavi (NomadTable, $140K/mo) scaled ~60 UGC creators on uncapped $1–$2 per 1,000 views performance payouts replicating proven templates, after seeing misaligned clips pull 300,000 views with just 174 likes. ([source](https://www.youtube.com/watch?v=0sO2OSN3jZw))
+
+### `MKT-263` — google_ads_conversion_bidding (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT optimize Google Ads conversion bidding around free top-of-funnel sign-ups instead of high-intent paywall or payment views
+- **WHEN:** When scaling Google Search campaigns for a subscription compliance or SaaS product with casual curiosity traffic
+- **WHY:** Bidding on top-of-funnel sign-ups trains Google's ad algorithm to buy cheap, low-intent clicks that inflate lead counts while starving deep-funnel paid conversions.
+- **PROOF:** Bohdan Drozdov (SavvyNomad, $1.7M/yr) switched Google Ads optimization from sign-ups to paywall/payment-page views; despite short-term CPA volatility and higher initial CPS, it unlocked scalable paid conversion efficiency. ([source](https://www.youtube.com/watch?v=BHhg-l9AZpM))
 
 ### `MKT-052` — ftc_common_enterprise_liability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT split deceptive ad marketing and backend hosting across separate corporate entities expecting corporate separateness to block FTC injunctions.
@@ -221,6 +305,90 @@
 - **WHY:** Repeat grocery buyers locate trusted brands pre-attentively via distinctive visual anchors rather than reading copy; replacing unique iconography with generic category imagery makes the flagship indistinguishable from store brands and breaks shelf findability.
 - **PROOF:** On January 8, 2009, Tropicana launched Arnell's $35M redesign of Pure Premium (>$700M/yr brand) replacing the orange-with-straw with a glass of juice and vertical typography; unit sales fell 20% ($30M loss) in two months before Tropicana reverted on Feb 23, 2009 at >$50M total cost. ([source](https://www.thebrandingjournal.com/2015/05/what-to-learn-from-tropicanas-packaging-redesign-failure/))
 
+### `MKT-205` — ugc_distribution (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER spend budget on high-fee established influencers with open creative freedom or post app promos on cold, unwarmed creator accounts.
+- **WHEN:** When building a repeatable TikTok and Instagram Reels UGC acquisition engine for consumer mobile apps.
+- **WHY:** Expensive influencers lack repeatable conversion economics while existing creator accounts carry mismatched audience graphs; cold new accounts without a 3-day behavioral warm-up and exact second-by-second templates fail algorithmic distribution.
+- **PROOF:** Nicole Cheung (Glam Up & Sprout, $150K+/mo MRR) abandoned pricey influencer deals that failed to convert and scaled to 300M-400M monthly views by paying micro-creators $10-$30/post plus view bonuses on brand-new 3-day-warmed accounts using strict 6.7-second hook templates. ([source](https://www.youtube.com/watch?v=32vqaJa90kw))
+
+### `MKT-209` — influencer_sponsorships (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER scale SaaS acquisition solely via upfront flat-fee YouTube affiliate sponsorships in a finite B2B or e-commerce niche
+- **WHEN:** After reaching ~$40K MRR in a narrow niche like dropshipping or e-commerce where the creator pool is capped
+- **WHY:** The relevant YouTuber pool exhausts quickly, driving CPMs up while forcing the brand to absorb 100% of the downside financial risk whenever a sponsored video flops with unpredictable conversion.
+- **PROOF:** Loïc Berthelot (Dropmagic) hit a growth ceiling at ~$40K MRR on YouTube affiliates due to rising CPMs, a finite dropshipping creator pool, and unhedged upfront-fee risk before pivoting to TikTok UGC to reach $150K MRR ($1.8M ARR). ([source](https://www.youtube.com/watch?v=E79gCAIYC0E))
+
+### `MKT-220` — b2b_saas_positioning (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER position a B2B Shopify app as an ambiguous new multi-function category (education plus loyalty) instead of naming the exact high-spend line item it replaces
+- **WHEN:** When pitching Shopify or e-commerce merchants who already maintain crowded 10+ app martech stacks
+- **WHY:** Merchants will not allocate budget or engineering time if they cannot immediately map your product to an existing budget line item (like popups), leaving conversion near zero despite months of manual outreach.
+- **PROOF:** Shaan Arora (Alia) stayed stuck at just 2 paying customers at $20/month (one being his co-founder's cousin) while pitching Alia as a vague brand-education and loyalty widget; repositioning squarely as an AI Shopify popup app unlocked $4M ARR, then $13M+ ARR, and a $60M acquisition by Dotdigital. ([source](https://www.youtube.com/watch?v=MLAH5OZ5FO8))
+
+### `MKT-225` — influencer_partnerships (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pitch ongoing revenue-share deals to major influencers before proving standalone paid-ad traction, nor pay flat upfront fees when scaling past early ceilings.
+- **WHEN:** When recruiting prominent local creators or celebrities to break a localized mobile app past its initial paid-acquisition plateau.
+- **WHY:** Approaching big creators with zero traction forces lopsided terms, while paying high upfront flat sponsorship fees exposes a lean app to unrecoverable cash burn if posts underperform.
+- **PROOF:** Tomer Cnaan (Cal Buddy, localized Hebrew Cal AI clone) scaled to $20K/mo via lower-CPM Israeli paid ads first, then avoided risky flat-fee sponsorships by signing local fitness celebrities on revenue-share, quadrupling MRR to $80K+/mo. ([source](https://www.youtube.com/watch?v=GQ27QVp3SzQ))
+
+### `MKT-226` — seo_platform_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER concentrate core revenue in rented media subdirectories ("parasite SEO") or single-channel Google organic affiliate sites.
+- **WHEN:** When monetizing content, review, or affiliate traffic via third-party publisher subdirectories or pure Google SERP dependence.
+- **WHY:** Google's Site Reputation Abuse enforcement and AI Overview SERP cannibalization issue sudden manual actions and algorithmic wipeouts across entire subdirectory networks, collapsing traffic and revenue overnight.
+- **PROOF:** Jacky Chou (Indexsy) had most of a $500K/mo SEO empire wiped out within weeks when Google's Helpful Content Updates, AI Overviews, and Site Reputation Abuse crackdowns hit ~15 partnership subdirectory sites, forcing a rebuild to $250K/mo across 13 diversified businesses. ([source](https://www.youtube.com/watch?v=spiC5m6AJNs))
+
+### `MKT-230` — affiliate_marketing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch a generous recurring SaaS affiliate program (such as 30% rev-share) without strict contractual bans and monitoring against brand-keyword Google Ads bidding
+- **WHEN:** Setting up a recurring-commission affiliate or partner program for a SaaS with growing organic brand search volume
+- **WHY:** Without negative-keyword rules and brand-bid enforcement, opportunistic affiliates buy search ads on your exact company name to intercept high-intent users already looking for you, turning zero-CAC organic signups into permanent 30% margin losses.
+- **PROOF:** Starter Story founder Guillaume Moubeche documented lemlist's 30% revenue-share affiliate launch as "Fail #3" in year one: after initially flopping, an affiliate began bidding on "lemlist" as a sponsored Google Search link, hijacking lemlist's own organic brand traffic and charging commission on it. ([source](https://www.youtube.com/watch?v=ZEIPj7QbZeI))
+
+### `MKT-234` — programmatic_seo (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER publish tens of thousands of AI-generated programmatic SEO blog posts in a compressed 3-month sprint to manufacture organic SaaS traffic.
+- **WHEN:** When scaling top-of-funnel organic search acquisition for a bootstrapped B2B or developer SaaS product.
+- **WHY:** Flooding a domain with mass-produced AI articles triggers Google's spam and Helpful Content penalties, collapsing organic rankings overnight and wiping out the entire programmatic SEO traffic channel.
+- **PROOF:** Miquel Palet (Late / getlate.dev, later rebranded Zernio) published tens of thousands of AI-generated blog posts over 3 months and was hit with a Google penalty that tanked that organic channel, forcing a pivot to high-intent bottom-of-funnel content. ([source](https://www.youtube.com/watch?v=E_rX4JJrYkY))
+
+### `MKT-238` — paid_search_and_social_ads (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER spend early budget on Google Search or Meta/Instagram ads for a low-ACV, single-purpose utility SaaS before proving unit economics organically.
+- **WHEN:** Acquiring first users for a narrow, episodic utility web tool (e.g., PDF-to-CSV converters) with modest subscription pricing.
+- **WHY:** High CPCs on transactional utility keywords exceed the realized LTV of episodic buyers, yielding negative ROAS while starving compounding bank- or format-specific organic SEO pages.
+- **PROOF:** Angus Cheng (Bank Statement Converter, $40K/mo) spent $800+ on Google Search ads while earning back under $300, and found Facebook/Instagram ads and social pages burned cash on his PDF-to-CSV utility before pivoting to targeted SEO blog posts. ([source](https://www.youtube.com/watch?v=EF3uyvHHBfM))
+
+### `MKT-241` — paid_acquisition_channels (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT scale a low-ticket creator SaaS solely on Instagram ads without building a high-intent search acquisition channel.
+- **WHEN:** When acquiring $4-$10/month self-serve creator tool subscribers through paid social ad campaigns.
+- **WHY:** Meta/Instagram algorithm shifts and iOS tracking restrictions destroy lookalike targeting efficiency on low-ARPU products, whereas high-intent Google Search ads capture active buyers and preserve stable CAC over years.
+- **PROOF:** Charlie Clark (Liinks, $30K+ MRR) grew early with Instagram ads until platform algorithm and iOS privacy/tracking changes broke unit economics; pivoting to ~$100/day high-intent Google Search ads became his durable growth engine. ([source](https://www.youtube.com/watch?v=RSlhgyAXsBI))
+
+### `MKT-242` — seo_organic_discovery (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely exclusively on Google tutorial SEO for a single-CMS plugin portfolio as your primary new-customer funnel.
+- **WHEN:** When scaling WordPress or WooCommerce plugins primarily through long-tail how-to blog posts and organic search.
+- **WHY:** AI search overviews and LLM recommendations create winner-takes-all brand concentration while slashing organic clicks on tutorial articles, causing new customer acquisition to plummet even when existing customers still renew.
+- **PROOF:** Katie Keith (Barn2 Plugins, 20+ plugins, >$1M/yr) reported a 48% to 58% collapse in new plugin sales over two years as Google SEO traffic fell and AI search favored incumbents, forcing a team cut from 20 to 15 and Shopify expansion. ([source](https://www.youtube.com/watch?v=9sJ2R0rM3CA))
+
+### `MKT-248` — audience_product_fit (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat viral X/Twitter launch engagement or hundreds of free tool signups from a beginner-dev following as paid demand validation for a creator SaaS.
+- **WHEN:** When a technical creator with an existing developer audience launches a paid SaaS or free lead-magnet tool built for experienced creators or advanced marketers.
+- **WHY:** Loyal followers and beginner developers boost launch posts and claim free utilities out of curiosity or goodwill, masking a fatal persona mismatch where the audience does not yet suffer the monetizable problem—collapsing paid checkout conversion to near zero.
+- **PROOF:** Florin Pop (47QXbPGyzBI) got viral X hype on BClips.ai (built in 7 days) yet made only $18 from 2 sales ("the launch worked, but the validation didn't"), and saw hundreds of free SocialRevenue.io signups fail to convert because his audience was beginner devs, not experienced creators. ([source](https://newsletter.florin-pop.com/p/our-first-saas-launch-of-2026))
+
+### `MKT-249` — seo_and_link_building (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER spend early SaaS runway paying SEO freelancers for content and backlinks on a zero-authority domain in a saturated category
+- **WHEN:** When launching a brand-new SaaS on a low-authority domain inside a crowded incumbent market like social media scheduling.
+- **WHY:** New domains lack the domain authority required to rank against entrenched incumbents for commercial keywords within a startup's runway window, turning months of freelancer spend into sunk cost with zero organic signups while starving community distribution.
+- **PROOF:** Nevo David (Postiz / Gitroom) spent ~$3,000/month for 3–4 months (~$12,000 total) hiring Upwork SEO freelancers for content and backlinks on a fresh domain with zero organic return, calling it a total waste before pivoting to open-source GitHub and r/selfhosted launches. ([source](https://www.youtube.com/watch?v=RPM4ImzcIFc))
+
+### `MKT-252` — platform_positioning (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hardcode a single third-party vendor's trademarked product name into your SaaS brand name
+- **WHEN:** When launching a workflow-sync or marketplace add-on on top of a fast-growing ecosystem API like Notion or Monday.com
+- **WHY:** Vendor-coupled brand names trap the product in one ecosystem, create trademark and marketplace friction, and force a costly rebrand the moment you expand to adjacent platforms.
+- **PROOF:** Leandro Zubrezki originally launched his Google Workspace add-on as "Notion2Sheets" after Notion's May 2021 public API beta, but had to rebrand to "Sync2Sheets" ($9K MRR) as he expanded beyond Notion toward workflows like Monday.com. ([source](https://www.youtube.com/watch?v=npcL7oRZQlI))
+
+### `MKT-261` — paid_user_acquisition (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on paid Meta or Google ads to scale a consumer social or meetup app with low annual ARPU
+- **WHEN:** When acquiring users for a consumer social networking app priced around $80/year without high transactional LTV
+- **WHY:** Inherently low per-user revenue in consumer social apps cannot absorb paid CPI over time, turning even well-targeted ad campaigns CAC-negative after initial test spend.
+- **PROOF:** Jay Raavi (NomadTable) spent $0 on paid ads while scaling to 1M+ downloads and $140K/month, explicitly avoiding paid UA because low social-app ARPU (~$80/yr hard paywall) prevents breaking even on ad spend. ([source](https://www.youtube.com/watch?v=0sO2OSN3jZw))
+
 ### `MKT-178` — itp_client_cookie_truncation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT advertise 30-to-90-day B2B SaaS affiliate cookie windows using client-side JavaScript tracking scripts or third-party tracking subdomains
 - **WHEN:** When running a B2B affiliate or comparison program where buyer evaluation cycles exceed 7 days and 20-40% of traffic uses Safari or ad blockers
@@ -233,7 +401,85 @@
 - **WHY:** Lead buyers inherit the consent defects of the aggregator under federal agency and vicarious liability doctrines. High-volume autodialer or text blasts with invalid consent expose the retaining law firm—not just the vendor—to multi-million-dollar statutory class-action damages.
 - **PROOF:** Under the Telephone Consumer Protection Act (47 U.S.C. § 227) and FCC vicarious-liability rules, law firms buying leads generated via defective web-form consent or autodialers face direct class-action liability of $500 per negligent call/text and up to $1,500 per willful violation. ([source](https://www.broughtonpartners.com/what-lawyers-need-to-know-about-legal-marketing-fraud-in-2025/))
 
-## Tier A — Empirical Failure Modes & Postmortems (72)
+### `MKT-210` — ugc_creator_programs (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT hire general UGC creators outside your product niche or ask new creators to invent original video angles from scratch
+- **WHEN:** Spinning up a high-volume TikTok UGC creator farm for a specialized software product
+- **WHY:** Out-of-niche creators lack target-audience pain points and jargon, producing flat videos that fail TikTok's per-video algorithmic test while novel angles burn budget instead of replicating proven competitor formats.
+- **PROOF:** Loïc Berthelot (Dropmagic) generated $0 results across his first two months of TikTok UGC by hiring generic creators and asking for original concepts; poaching creators already making videos for direct competitors unlocked 100K+ view videos. ([source](https://www.youtube.com/watch?v=E79gCAIYC0E))
+
+### `MKT-212` — niche_influencer_distribution (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on generic UGC or brute-forcing hundreds of founder-posted TikToks for a seasonal single-sport consumer app
+- **WHEN:** Growing a hyper-niche athletic training mobile app whose audience demands peer credibility and peaks in a 4-month season
+- **WHY:** Non-practitioner videos get ignored by tight-knit sports communities, solo organic posting yields near-zero viral hit rates, and single-sport seasonality (Nov–Feb) collapses off-season MRR unless diversified into adjacent year-round sports.
+- **PROOF:** George Lampropoulos (Wrestle AI) posted 800+ TikToks across earlier attempts with minimal traction before landing niche wrestling creator Kaden Henshaw via cold DMs (100K+ downloads), and had to expand into boxing and fitness apps to counter wrestling's Nov–Feb seasonal revenue drop. ([source](https://www.youtube.com/watch?v=8kM-JcKpcDs))
+
+### `MKT-217` — short_form_paid_vs_organic (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay TikTok influencers upfront for sponsored promos before proving which short-form hooks convert on your own branded account
+- **WHEN:** When launching a low-ticket B2C AI web app on TikTok with unvalidated creative hooks
+- **WHY:** Paid creators optimize for broad entertainment views rather than purchase intent, burning acquisition cash with near-zero conversion. Testing direct utility hooks on a founder-owned branded account isolates what actually converts strangers into paying users at zero media cost.
+- **PROOF:** Nikita Logvinenko and Evgeniy (Natural Write, Starter Story) first paid TikTok influencers to promote their app, getting views but almost zero conversions or sales; switching to one daily post on their own branded TikTok account generated a software sale on their very first video and scaled to $100K in 90 days. ([source](https://www.youtube.com/watch?v=1nfPvJKrYYQ))
+
+### `MKT-218` — influencer_ugc_deals (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER issue uncapped CPM payouts or $500+ flat upfront fees to creators without consistent view history and minimum-view or payout-cap clauses.
+- **WHEN:** Structuring short-form TikTok or Reels influencer contracts for a bootstrapped consumer mobile app.
+- **WHY:** Uncapped CPMs expose a small app to runaway payout liability on outlier viral clips without guaranteed LTV, while upfront flat fees to inconsistent creators burn cash on low-view duds.
+- **PROOF:** Evan Yadegari scaled Locked to $14K/month in 4 months by reserving $500 flat fees strictly for proven high-view creators, capping $1–$2 CPM deals with strict payout ceilings, and adding minimum-view clauses requiring creators to keep posting or accept proportional payouts. ([source](https://www.youtube.com/watch?v=dWeoSKLt_fc))
+
+### `MKT-227` — platform_anti_spam_compliance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT run automated Reddit promotional replies from fresh or unvetted user accounts without strict account-pool capacity controls.
+- **WHEN:** When building or operating Reddit marketing automation tools for SaaS lead generation
+- **WHY:** Reddit aggressively detects and bans automated promotional activity from new or low-karma accounts, and scaling customer volume past aged-account inventory breaks product fulfillment.
+- **PROOF:** Filip Panoski (Bazzly) had to mitigate Reddit's strict anti-spam bans by supplying a managed pool of aged, high-karma Reddit accounts alongside a Chrome extension for personal posting, and had to throttle new signups behind a waitlist once account-pool capacity constrained fulfillment past $15K MRR. ([source](https://www.youtube.com/watch?v=Ce_wXQ1BJjE))
+
+### `MKT-237` — creator_ugc_economics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay UGC creators flat upfront retainers before tying payouts to performance or sub-$0.50 US CPI targets
+- **WHEN:** Scaling lean micro-SaaS or mobile apps on ~$1,000/mo operating budgets using TikTok and Reels UGC creators
+- **WHY:** Flat upfront contractor payouts decouple spend from views and installs, rapidly exhausting lean cash reserves when creator videos flop before hitting $10K-$20K MRR flip velocity.
+- **PROOF:** Lotts Ezeike (Starter Story, 4 apps flipped for $500K on Acquire.com) kept monthly burn near $1,000 while hitting $0.30-$0.50 US CPI via UGC creators to scale apps to $10K-$20K MRR, and cited upfront creator pay demands as the recurring bottleneck that drove him to found Grade. ([source](https://www.youtube.com/watch?v=PmyXmpkTIdc))
+
+### `MKT-240` — creator_influencer_deals (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT demand strict last-click per-video ROI attribution or uncapped flat fees when buying short-form TikTok or Reels creator distribution.
+- **WHEN:** When scaling paid lifestyle and day-in-the-life creator partnerships on TikTok and Instagram for a visual consumer app.
+- **WHY:** Consumer app installs happen via delayed App Store searches after feed exposure rather than direct link clicks, so strict per-post attribution kills deal velocity while flat upfront fees overpay flops instead of capturing power-law viral hits.
+- **PROOF:** Jake Glacer (Erly) scaled past $50K/month and 200K+ downloads by paying creators $2-$3 CPM (per 1,000 views) across 2-4 video deals and investing $5K lump-sum batches as a black-box portfolio where viral outliers doubled his spend. ([source](https://www.youtube.com/watch?v=uvIcGuN2iO8))
+
+### `MKT-250` — community_distribution (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER operate multiple Reddit marketing accounts from the same browser profile or shared IP session
+- **WHEN:** When running multi-account organic community marketing or outreach campaigns across target subreddits
+- **WHY:** Reddit's anti-spam filters correlate browser fingerprints and IP sessions across accounts, triggering silent shadowbans or cascading account bans that destroy distribution overnight.
+- **PROOF:** Romàn Czerny (Gojiberry AI, $34K/month) explains in his Starter Story Reddit playbook that avoiding automated spam flags requires strict isolation using separate browser profiles, fresh accounts, and proxy setups. ([source](https://www.youtube.com/watch?v=pvjalHFNM9Q))
+
+### `MKT-251` — community_distribution (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER drop direct product URLs inside initial Reddit launch or problem-discovery posts
+- **WHEN:** When capturing demand in niche subreddits (such as around a major incumbent shutdown like Skype) with a new SaaS
+- **WHY:** Direct outbound URLs trigger instant subreddit automoderator removals and account bans for self-promotion, whereas linkless pain-point stories survive moderation and force interested readers to search your brand name.
+- **PROOF:** Denis Yurchak's early Yadaphone launch posts on r/Skype and side-project subreddits were removed or banned for including direct product links; switching to linkless pain-point stories naming "Yadaphone" bypassed bans, drove branded Google searches for SEO, and scaled to $14K-$15K MRR (10,000 users). ([source](https://www.youtube.com/watch?v=88BbTpbWVpY))
+
+### `MKT-253` — agency_inbound_positioning (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT post purely aesthetic UI showcase shots on social media expecting startup founders to hire your design agency.
+- **WHEN:** When building organic social inbound for a B2B product design, UX, or startup conversion agency.
+- **WHY:** Cool visual UI shots earn engagement exclusively from fellow designers—who never buy agency retainers—while failing to demonstrate business ROI or address the conversion frustrations of paying startup founders.
+- **PROOF:** Starter Story founder Mark Vassilevskiy fell into posting aesthetic UI design cards that only attracted likes from other designers before pivoting Skale to public free redesign teardowns targeting clients' conversion frustrations and quick wins, scaling to $80K/month ($1M/year). ([source](https://www.youtube.com/watch?v=YtyJ4reSQY0))
+
+### `MKT-254` — paid_social_creative_testing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER put Meta paid ad spend behind untested creatives before proving the exact UGC hook converts organically on short-form feeds.
+- **WHEN:** When acquiring subscribers for a consumer iOS app via Meta (Facebook/Instagram) paid ads on a bootstrapped marketing budget.
+- **WHY:** Meta ad auctions charge high CPMs immediately regardless of whether a 3-second hook stops the scroll or converts installs, burning cash on dud creatives and fatigued ads; gating paid spend behind organic view/profit thresholds eliminates blind creative spend.
+- **PROOF:** Benjamin Chen (Snag, $30K MRR in under 4 months after 44 prior abandoned apps) only turns creator TikTok clips into Meta paid ads (starting at $50/day) after crossing 50,000+ organic views and ~$1,000-$2,000 direct subscription profit per 100k organic views, pausing creatives immediately if ROAS drops below 1.0. ([source](https://www.youtube.com/watch?v=P4QodeA_lQ0))
+
+### `MKT-256` — tiktok_organic_distribution (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER lead zero-budget consumer app TikTok growth with unscripted founder talking-head personal branding on a single account.
+- **WHEN:** When launching a utility or screen-time mobile app organically on TikTok and Reels with zero initial ad budget.
+- **WHY:** Unscripted talking-head clips fail to visually demonstrate the product's visceral blocker trigger in the feed and cap distribution to one account's algorithmic reach, whereas high-volume multi-account UGC reaction demos rapidly surface winning hooks.
+- **PROOF:** Mau Baron (Prayer Lock, $20K+/month MRR) initially wasted time posting solo personal-branding TikToks showing his face without a strong script, gaining zero traction until switching to dozens of daily UGC reaction demos across multiple accounts showing the app blocking TikTok and Instagram. ([source](https://www.youtube.com/watch?v=yBjcmMhXSDk))
+
+### `MKT-259` — paid_social_creative_testing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER burn paid Meta ad budget on untested ad creatives or default to talking-head UGC before validating organic slideshow hooks
+- **WHEN:** When scaling a consumer health or utility mobile app through micro-influencer seeding and paid Meta user acquisition
+- **WHY:** Unvalidated Meta creatives spike CAC above subscription LTV and bleed cash immediately, while traditional talking-head UGC consistently underperforms fast-paced slideshow formats that deliver the app's hook visually.
+- **PROOF:** Cedric Roberge's initial Meta ads for Pep AI lost money until he paused untested paid creatives, ran 1,000+ creator DMs/week on trial bundles (4 videos + 4 stories + link-in-bio), found slideshow-style content outperformed talking-head UGC, and turned proven organic winners into Meta ads at ~$2.50 cost-per-download. ([source](https://www.youtube.com/watch?v=vbEKEWtnndU))
+
+## Tier A — Empirical Failure Modes & Postmortems (92)
 
 ### `MKT-016` — early-stage positioning & segmentation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT try to win early market share for an innovative startup by building a better product and charging half the incumbent competitor's price.
@@ -265,11 +511,59 @@
 - **WHY:** Blocking native OS screenshots turns every user attempt at cultural sharing into a black frame, severing the zero-CAC meme, quote-card, and social-reaction loop that makes paywalled video visible to non-subscribers.
 - **PROOF:** Launched in April 2020 with nearly $2B raised ($1.75B) and $1.1B slated for year-one content, Quibi enforced studio DRM that turned every mobile screenshot into a blank black frame, preventing millennial target audiences from sharing memes or reaction stills on social media. ([source](https://www.businessinsider.com/quibi-blocks-screenshots-viral-content-memes-sharing-streaming-content-shows-2020-4))
 
+### `MKT-208` — organic_social_distribution (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER optimize developer-tool social posts for broad 1M-view algorithmic virality instead of technical waitlist and open-source channels
+- **WHEN:** Running X (Twitter) organic distribution to sell a niche technical SaaS or developer library
+- **WHY:** Mass-appeal viral posts flood your funnel with non-buyer spectators and produce near-zero incremental checkout conversion compared to ordinary days, wasting content cycles while targeted waitlists and partial open-source repos convert actual buyers.
+- **PROOF:** Elia Kuratli (UI Arc) had a post on X hit nearly 1 million views with zero noticeable sales spike over normal days; his $95K/45-day revenue actually came from a 600-person waitlist and open-sourcing half the library to ~1,300–1,700 GitHub stars. ([source](https://www.youtube.com/watch?v=b1PpbnrdTIA))
+
+### `MKT-235` — paid_search_unit_economics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT kill bottom-of-funnel Google Search ads targeting exact developer-intent keywords solely because initial CPA exceeds short-term month-one LTV.
+- **WHEN:** When running paid search campaigns on high-intent infrastructure queries for a sticky developer API SaaS.
+- **WHY:** Evaluating recurring API infrastructure ads on immediate payback prematurely shuts down your highest-converting acquisition channel, sacrificing long-retention developer accounts whose full LTV dwarfs initial CPA.
+- **PROOF:** Miquel Palet (Late / getlate.dev) spent $15K-$20K/month from day one on Google and Meta ads targeting high-intent terms like "social media API" even while initial CPA outpaced short-term LTV, scaling to $40K/month in 7 months without social media. ([source](https://www.youtube.com/watch?v=E_rX4JJrYkY))
+
+### `MKT-239` — organic_seo (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT strip a niche SaaS or learning-tool homepage down to minimalist hero copy when targeting high-intent search queries.
+- **WHEN:** When relying on Google organic search as the primary $0-to-$10K/month acquisition channel for a utility or education website.
+- **WHY:** Design-minimalist homepages lack semantic keyword depth and topical context for search crawlers, preventing the highest-authority root domain URL from ranking for broad commercial-intent head terms.
+- **PROOF:** Jake Shimota (Excel Exercises) ignored standard minimal-landing-page advice and put 1,500 to 2,000 words of keyword-focused instructional text directly on his homepage alongside function-specific pages, driving his highest-intent organic search traffic from $0 to $10K/month. ([source](https://www.youtube.com/watch?v=pwvnH9S4j60))
+
+### `MKT-244` — seo_organic_acquisition (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT burn early budget on paid social ads or TikTok creator dances for high-intent privacy utility apps while ignoring Search Console impression-without-click gaps.
+- **WHEN:** When acquiring users for a utility iOS app whose core buyers actively search for specific problem-solving guides rather than impulse-buying from social feeds.
+- **WHY:** Paid social acquisition drains cash on low-intent browsers and requires constant creative churn, whereas daily automated guides targeting existing Google Search Console high-impression/zero-click queries compound high-intent installs at near-zero CAC.
+- **PROOF:** Rasty Turek grew Vaultaire from $66 in month 1 to $41,000+/month ($2K-$3K/day) with zero paid ads or TikTok videos by using an AI agent to query Google Search Console daily for impression-only terms and auto-publish targeted guides. ([source](https://www.youtube.com/watch?v=NuYO7DWzlaM))
+
+### `MKT-264` — engineering_as_marketing_seo (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT burn paid ad budget or write generic SEO blog posts when you can ship single-purpose free tools targeting KD < 10 utility keywords
+- **WHEN:** When a technical founder without ad budget or marketing expertise needs compounding organic B2B SaaS pipeline
+- **WHY:** Generic editorial posts get outranked by high-DR incumbents and paid ads stop working the moment spend pauses, whereas interactive micro-tools capture high-intent searchers directly.
+- **PROOF:** Bhanu Teja (SiteGPT) spent $0 on ads and built 50+ micro free tools targeting Ahrefs keywords with KD < 10 and >1,000 monthly searches (under 5 min each in Cursor), driving 90% of Google traffic and $500K+ total revenue. ([source](https://www.youtube.com/watch?v=Adl5_lJfkEE))
+
 ### `MKT-162` — facebook_ad_compliance_copy (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER use direct personal attributes or callouts like "you" or "you ladies" to identify the reader in Facebook ad primary text.
 - **WHEN:** Writing the opening hook lines of a Facebook ad targeting a specific local demographic or user attribute.
 - **WHY:** Facebook ad compliance algorithms penalize or reject copy that directly calls out personal attributes of the individual reader; copy must describe the target audience in the third person (e.g., "residents in this area") to pass review.
 - **PROOF:** Alex Hormozi breaking down Facebook ad copywriting compliance rules: warning never to write "you" or "you ladies" and instead calling out "residents that are in this area". ([source](https://www.youtube.com/watch?v=kGfzLjPNsBU))
+
+### `MKT-213` — short_form_virality (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER delete or shy away from polarizing ethical debate in TikTok or Reels comment sections when demonstrating a controversial AI utility
+- **WHEN:** Marketing a consumer AI tool (such as a real-time interview copilot) via raw, real-world short-form video demos
+- **WHY:** Sanitizing or suppressing polarized comments eliminates the reply velocity and watch-time loops that short-form algorithms require to push demos beyond small follower bases, stalling free organic acquisition.
+- **PROOF:** After 10+ early coding-only projects failed with zero traction, Jure Sotosek scaled his 4-app portfolio (including Wrumer, Optibase, and Parakeet AI) to $60K/mo by leaning into recruiter/user 'cheating' debates on TikTok Parakeet AI demos to fuel viral reach. ([source](https://www.youtube.com/watch?v=KpVPST_P4W8))
+
+### `MKT-215` — ugc_and_paid_social_scaling (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT abandon organic short-form channels over low 200-500 view counts or launch paid Meta ads before validating creator UGC hooks.
+- **WHEN:** Marketing a high-intent niche consumer mobile app on TikTok, Instagram Reels, and Meta Ads
+- **WHY:** Evaluating early short-form content on raw view counts misses 5-10% niche buyer conversion, and running untested studio ad creatives burns paid budget instead of amplifying organic micro-creator hooks that already proved conversion.
+- **PROOF:** Ethan Cajigas (CutCoach) found early TikTok/Reels videos pulled only 200-500 views yet converted at 5-10% due to hyper-specific wrestling intent, then partnered with small 1K-10K-view creators via DM and scaled only winning UGC videos into Meta ads to hit $20,000/month. ([source](https://www.youtube.com/watch?v=PIXXEAfo6MY))
+
+### `MKT-245` — app_store_optimization (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave secondary App Store localization fields (such as Spanish-Mexico in the US storefront) empty or filled with non-US keywords when targeting US App Store search.
+- **WHEN:** When configuring App Store Connect title, subtitle, and keyword metadata for an English-language iOS app targeting US search volume.
+- **WHY:** Apple's US App Store indexes additional secondary locales (like Mexican Spanish) for English US search queries; leaving them unused forfeits free incremental keyword slots that competitors use to rank for hyper-local search terms.
+- **PROOF:** John McEvoy scaled Momego to 5M+ downloads and 400K MAU without heavy ad spend by pairing hyper-local city transit keywords ("Chicago train", "New York subway") with secondary App Store localizations like Mexican Spanish to index extra US App Store keywords. ([source](https://www.youtube.com/watch?v=T5zMsTw8GWQ))
 
 ### `MKT-006` — b2b_product_positioning (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not assume that interviewing prospective customers beforehand about what features they want guarantees market adoption, pricing power, or product-market fit at launch.
@@ -601,6 +895,42 @@
 - **WHY:** Subscribers anchor willingness-to-pay and low churn on the master brand's quality guarantee; replacing it with an undifferentiated generic name discards decades of cultural halo and forces expensive re-education.
 - **PROOF:** Warner Bros. Discovery dropped "HBO" from HBO Max to launch "Max" in May 2023 to fold in Discovery+ reality shows; after consumer confusion and evidence that HBO prestige remained the primary retention anchor, WBD reversed course in May 2025 to restore the "HBO Max" name. ([source](https://www.theguardian.com/media/2025/may/14/hbo-max-warner-bros-discovery))
 
+### `MKT-204` — programmatic_seo (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely solely on generic editorial blog posts for organic SaaS acquisition when your app already ingests hundreds of thousands of marketplace listings.
+- **WHEN:** When building an organic SEO acquisition engine for a data-aggregating consumer or prosumer app without paid ad spend.
+- **WHY:** Generic editorial guides are easily commoditized by competitors and AI overviews, whereas exposing proprietary historical data as public indexable utility pages creates defensible long-tail search moats competitors cannot copy.
+- **PROOF:** Sam Salfi (Flipify, $25K/mo MRR) captures 80-90% of traffic organically with near-zero paid ads by turning Flipify's proprietary listing database into public used-price tracker pages that drive search and AI citations. ([source](https://www.youtube.com/watch?v=vJwTtUSi4NE))
+
+### `MKT-214` — programmatic_and_database_seo (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT leave curated database websites dependent on raw directory pages without commercial-intent SEO content and 301-clean migrations.
+- **WHEN:** Scaling a directory or curated database SaaS relying primarily on Google organic search acquisition
+- **WHY:** Unassisted database listings stall at an early search ceiling around $5K/month when they miss commercial-intent queries, and missing 301 redirects or poor indexation controls during migrations rapidly erode organic traffic.
+- **PROOF:** Rashid Khasanov hit an early $5,000/month revenue plateau on his database sites (Angel Match, Investor Hunt, Journalist Hunt) due to organic traffic limits before scaling past $32,000/month MRR via targeted keyword content, free tools, and structured SEO intent matching. ([source](https://www.youtube.com/watch?v=5-G9WHwQMwQ))
+
+### `MKT-229` — paid_acquisition_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on Meta or Google paid ads as your primary acquisition channel for health-adjacent, GLP-1, or peptide utility apps
+- **WHEN:** Launching a mobile utility app in a regulated health, supplement, GLP-1, or peptide category
+- **WHY:** Ad networks aggressively flag, reject, and ban ad accounts for health-adjacent and peptide keywords, stranding paid creatives and burning launch momentum while organic SEO and free web calculators convert high-intent searchers into App Store installs at zero CAC.
+- **PROOF:** Starter Story founder Kris Chase bypassed paid ads completely ($0 ad spend) for his peptide tracker PeptIQ due to strict Meta/Google health ad-policy friction and bans, instead using SEO blogs and free web calculators to generate ~590,000 Google clicks (~70% of acquisition) and scale to $14K-$15K MRR ($115K+ year-1 revenue) on a hard $30/mo or $130/yr paywall. ([source](https://www.youtube.com/watch?v=B7b_2LaWOzs))
+
+### `MKT-246` — app_store_optimization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expect App Store Optimization to generate immediate post-launch installs or extrapolate January habit-app revenue linearly across summer months.
+- **WHEN:** When forecasting first-year cashflow and organic ASO ramp timelines for a self-improvement, fitness, or habit-tracking mobile app.
+- **WHY:** New App Store listings sit buried pages deep in search results for months until review velocity accumulates over years, and self-improvement apps experience sharp summer revenue troughs offset primarily by January resolution spikes.
+- **PROOF:** When Sebastian Röhl launched HabitKit in November 2022, it was invisible pages deep in App Store search for months and took nearly 3 years of ASO iterations to hold top US rankings; revenue still drops predictably every summer before spiking each January. ([source](https://www.youtube.com/watch?v=gpn1jEoWT4A))
+
+### `MKT-247` — referral_loops (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use direct cash referral rewards to try to buy viral growth or manufacture a K-factor in a consumer mobile app.
+- **WHEN:** When designing referral incentives to accelerate user acquisition on a bootstrapped consumer mobile app.
+- **WHY:** Cash payouts attract mercenary reward-seekers with zero genuine product need who install solely to claim the payout and immediately churn, inflating acquisition costs while creating illusory top-of-funnel growth without product-led retention.
+- **PROOF:** An Nayal (Flamme, -VlJIgj6gM4) documented that cash referral rewards attracted misaligned, low-intent users and failed to create sticky growth ("you cannot buy a K-factor"), whereas scaling to 150-200 daily organic TikToks via used iPhone 8s drove 50M+ views and 250K+ downloads. ([source](https://www.botsi.com/blog))
+
+### `MKT-257` — competitive_positioning_seo (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT build a generic me-too clone of a billion-dollar AI SaaS without targeting unserved output formats from competitor negative reviews
+- **WHEN:** Entering a crowded billion-dollar AI tool category dominated by well-funded incumbents like Lovable or Bolt
+- **WHY:** Competing head-on for generic web-app prompts forces direct comparison against heavily funded incumbents with massive distribution; failing to ship the specific output targets incumbents ignore and missing high-intent '[competitor] alternatives/pricing' SEO captures zero switchers.
+- **PROOF:** David and Daniel grew Shipper to $50K/month without paid ads by mining negative reviews of major AI builders for unsupported outputs (native mobile apps and Chrome extensions) and ranking targeted SEO pages for competitor alternatives and pricing alongside Reddit and Product Hunt launches. ([source](https://www.youtube.com/watch?v=Nnpz1wsTjBI))
+
 ### `MKT-145` — hook_research_and_modeling (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT brainstorm ad headlines in a vacuum or copy only direct niche competitors instead of mining proven first-3-second hooks from organic feeds and unrelated industries.
 - **WHEN:** Developing new ad hooks or creative angles for paid campaigns in a competitive or saturated vertical.
@@ -666,6 +996,42 @@
 - **WHEN:** When rushing reactive satire spots onto social channels to flip a negative pop-culture storyline within days.
 - **WHY:** Speed-first reactive campaigns tie brand recovery directly to an outside actor's personal conduct; any emerging allegation against that actor forces an immediate scrub that compounds the original crisis narrative.
 - **PROOF:** After the December 2021 "And Just Like That..." premiere sent Peloton shares from $46.14 to $38.51, Peloton and Ryan Reynolds' Maximum Effort produced a cheeky counter-ad in under 48 hours starring Chris Noth ("Life's too short not to"), only to pull the ad shortly afterward when Noth became embroiled in real-world controversy (Business Insider; Canadian Cycling Magazine). ([source](https://cyclingmagazine.ca/sections/news/just-like-that-peloton-stock-dump-production-pause/))
+
+### `MKT-211` — creator_retainers (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER onboard 100 UGC creators on fixed retainers at launch or stuff TikTok videos with explicit discount codes and bio-link CTAs
+- **WHEN:** Launching an organic short-form UGC distribution channel on TikTok for a SaaS app
+- **WHY:** Fixed retainers across a massive unvetted roster incinerate cash upfront, while overt discount-code or bio-link CTAs trigger viewer ad-fatigue and kill organic algorithmic distribution compared to aggregate view-to-traffic tracking.
+- **PROOF:** Loïc Berthelot (Dropmagic) warns against launching with 100 creators or salesy bio-link/discount CTAs; he instead scaled with ~10 core creators on $500–$800/mo retainers plus capped view-milestone bonuses posting twice daily. ([source](https://www.youtube.com/watch?v=E79gCAIYC0E))
+
+### `MKT-224` — ugc_and_creator_ads (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT hire generic mass-UGC creator agencies when marketing hyper-niche, skill-specific consumer apps.
+- **WHEN:** When producing ad creative or social videos for specialized verticals such as combat sports, niche athletics, or technical hobbies.
+- **WHY:** Enthusiast buyers immediately detect outsiders faking domain technique, lingo, or culture, which collapses thumbstop and conversion rates compared to native practitioners.
+- **PROOF:** George Lampropoulos (Wrestle.ai, $40K/mo peak within a ~$120K/mo portfolio) explicitly banned generic UGC armies because outsiders could not fake authentic wrestling credibility, sourcing real wrestlers instead. ([source](https://www.youtube.com/watch?v=E_z1t_Iw9jM))
+
+### `MKT-232` — tiktok_media_buying (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch TikTok Smart+ app campaigns with under 6 videos, US-only geo targeting, or mid-learning-phase edits.
+- **WHEN:** When launching initial paid TikTok campaigns for a consumer AI utility app.
+- **WHY:** Fewer than 6 creatives starve automated ad testing, edits inside the ~7-day learning phase reset optimization, and defaulting solely to high-CPM US traffic often yields worse early ROAS than alternative geographies.
+- **PROOF:** Timo Köhler's ChartDetector AI playbook launches with at least 6 raw screen/hand-recording videos, leaves TikTok Smart+ untouched for ~7 days with broad country targeting, and tests non-US countries to achieve higher initial ROAS. ([source](https://www.youtube.com/watch?v=DPb-M0Vt4uI))
+
+### `MKT-233` — reddit_organic_distribution (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER drop bare external links promoting your content site in moderated subreddits instead of native full-text posts.
+- **WHEN:** When distributing early-stage interviews or articles on communities like r/Entrepreneur without existing brand authority.
+- **WHY:** Subreddit moderators and spam filters immediately delete naked self-promotional links and provoke ban petitions, cutting off organic traffic and newsletter acquisition before readers ever engage.
+- **PROOF:** Pat Walls had direct Starter Story links flagged and removed as spam on r/Entrepreneur; switching to pasting the full founder interview directly into the Reddit post hit the front page (50,000+ views) and converted 10% to newsletter signups. ([source](https://www.youtube.com/watch?v=T_wEmB5MapE))
+
+### `MKT-255` — creator_ugc_incentives (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay UGC creators flat per-video retainers without a view-based CPM performance component tied to organic reach.
+- **WHEN:** When contracting external UGC creators to produce high-volume organic TikTok hooks for consumer app acquisition.
+- **WHY:** Pure flat-fee payouts detach creator compensation from watch-time and hook retention, producing low-effort clips that stall below algorithmic distribution thresholds and starve the paid-ad creative pipeline of proven winners.
+- **PROOF:** Benjamin Chen (Snag, $30K MRR in <4 months) compensates UGC creators using a monthly retainer paired with a cost-per-thousand-views (CPM) performance structure, feeding videos that clear 50,000+ organic views directly into Meta paid ads. ([source](https://www.youtube.com/watch?v=P4QodeA_lQ0))
+
+### `MKT-260` — youtube_cta_placement (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT wait until the final outro of long-form YouTube tutorials to introduce your SaaS product and call-to-action
+- **WHEN:** When using evergreen tutorial and search-intent YouTube videos as the primary organic acquisition funnel for a SaaS product
+- **WHY:** Viewer retention drops sharply before the outro of technical tutorials, causing most high-intent prospects who already got their answer to exit before ever seeing the product pitch or signup link.
+- **PROOF:** Growing Arvow (formerly Journalist AI) from $0 to $70K-$79K/month via YouTube with $0 spent on paid ads, Vasco Monteiro found that placing CTAs strictly at the end of tutorials lost high-intent buyers and lifted signups by moving soft product bridges into the intro and middle segments. ([source](https://www.youtube.com/watch?v=VZ1XspToV1E))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (18)
 

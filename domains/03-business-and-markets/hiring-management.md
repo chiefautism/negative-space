@@ -1,9 +1,9 @@
-# Hiring, Management & Org Design (`146` walls · `4` code-provable [2.7%] · `142` informal-only · `23` Diamond S3)
+# Hiring, Management & Org Design (`149` walls · `4` code-provable [2.7%] · `145` informal-only · `26` Diamond S3)
 
 > Broken incentives, interview traps, retention killers & org pathologies  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (44)
 
 ### `ORG-185` — aca_variable_hour_aggregation_cliff (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat short-term temp assignments across separate client sites as independent part-time jobs under ACA measurement periods.
@@ -94,6 +94,18 @@
 - **WHEN:** When recruiting an elite producer or executive out of a tightly coupled team without hiring or reconstructing their supporting cast
 - **WHY:** Tacit team-specific coordination routines and complementary specialist handoffs drive a substantial fraction of elite knowledge-worker output, so severing the figurehead from their unit degrades performance even at an equally resourced competitor.
 - **PROOF:** Groysberg, Lee, & Nanda (2008, Management Science / HBS item 30726; 1988–1996 analyst panel): stars making lateral moves between comparably resourced firms suffer a 2-year performance drop when moving solo, whereas stars moving with integrated team members avoid the decline. ([source](https://www.hbs.edu/faculty/Pages/item.aspx?num=30726))
+
+### `ORG-224` — productized_services (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow discovery calls, status meetings, or uncapped concurrent client queues in a solo productized service business
+- **WHEN:** Operating a solo or tiny-team high-ticket creative/engineering subscription service facing sudden demand spikes
+- **WHY:** Synchronous meetings fragment deep production blocks and create unbounded scope expectations, while uncapped client intake turns viral demand into an unserviceable backlog that destroys delivery speed and forces burnout.
+- **PROOF:** When a viral X thread doubled DesignJoy's revenue overnight from $80K to $160K/mo with a 100+ waitlist, Starter Story founder Brett Williams suffered severe burnout under solo delivery until enforcing zero meetings, async Trello queues (1 active request at a time), and a hard cap of ~15-25 active clients. ([source](https://www.youtube.com/watch?v=vedkm3ZmHIE))
+
+### `ORG-225` — solo_service_operations (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer live discovery calls, recurring status meetings, or real-time Slack channels inside a solo productized service
+- **WHEN:** Operating a flat-rate subscription service solo without account managers or project coordinators
+- **WHY:** Synchronous calls and real-time Slack threads fragment deep creative blocks, create constant unread-message stress, and cap client throughput at traditional agency levels; forcing strictly asynchronous Trello boards preserves 100% of hours for deliverable execution.
+- **PROOF:** Brett Williams scaled DesignJoy to $1.3M+/year solo while keeping a 9-to-5 early on by banning all discovery calls, status meetings, and client Slack channels—routing every client request strictly asynchronously through a single Trello board. ([source](https://www.youtube.com/watch?v=dXKzST0FE-A))
 
 ### `ORG-056` — ma_franchise_ic_misclassification (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER classify service workers in Massachusetts as independent contractors under a franchise agreement when the company bills clients and remits net payouts.
@@ -257,7 +269,7 @@
 - **WHY:** The IRS taxes the exercise spread under AMT or upfront 83(b) income rules but provides zero tax refund if the company later goes bankrupt; victims remain personally liable for the tax bill while deducting worthless stock losses at just $3,000 of ordinary income per year.
 - **PROOF:** Tax postmortems of dot-com and post-ZIRP startup collapses documented by Creative Planning show employees who exercised ISOs or filed 83(b) elections at high 409A spreads owed massive phantom Alternative Minimum Tax (AMT) or upfront taxes on shares that went to $0, with capital losses capped at $3,000/year against ordinary income. ([source](https://creativeplanning.com/financial-insights/83b-election-impact/))
 
-## Tier A — Empirical Failure Modes & Postmortems (88)
+## Tier A — Empirical Failure Modes & Postmortems (89)
 
 ### `ORG-075` — hiring_fairness_metrics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT certify an automated resume ranking system as unbiased using only mean score parity across demographic groups
@@ -294,6 +306,12 @@
 - **WHEN:** When executives eliminate junior engineering requisitions to capture immediate AI-driven labor savings
 - **WHY:** Eliminating entry-level cohorts severs the internal apprenticeship funnel that builds domain-literate senior engineers and architectural reviewers, leaving the organization unable to staff edge-case judgment roles once senior attrition occurs 2-4 years later.
 - **PROOF:** After IBM's HR bot cleared 94% of routine requests but stalled on the 6% requiring ethical judgment, CHRO Nickle LaMoreaux warned that skipping entry-level hiring dries up the talent pipeline and IBM tripled US entry-level hiring for 2026; Gartner projects 50% of AI-cut companies will rehire similar functions by 2027. ([source](https://hooman.com/blogs/why-companies-rehire-engineers-after-ai-layoffs))
+
+### `ORG-226` — ops_automation_bottleneck (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER keep engineering focused on web-app features once manual regulatory paperwork and client onboarding calls bottleneck growth
+- **WHEN:** When scaling a tech-enabled tax, legal, or compliance subscription service past $50K MRR toward $1M ARR
+- **WHY:** Manual document preparation and onboarding calls scale linearly with headcount, causing support queues and filing SLAs to collapse even when paid acquisition works.
+- **PROOF:** Bohdan Drozdov (SavvyNomad, $1.7M/yr) halted web-product feature builds to lock engineering onto internal document/ops automation, hired full-time ops/support staff, and handed Google Ads to a specialist agency. ([source](https://www.youtube.com/watch?v=BHhg-l9AZpM))
 
 ### `ORG-072` — llm_resume_screening (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** NEVER deploy debiased LLMs as autonomous resume scorers assuming bias only penalizes historically underrepresented groups

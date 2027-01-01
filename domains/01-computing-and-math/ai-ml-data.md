@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`270` walls · `183` code-provable [67.8%] · `87` informal-only · `40` Diamond S3)
+# AI, Machine Learning & Data Science (`285` walls · `183` code-provable [64.2%] · `102` informal-only · `41` Diamond S3)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (149)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (160)
 
 ### `AIML-001` — agent_cot_monitoring (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -190,6 +190,12 @@
 - **WHEN:** When building, selling, or operating automated applicant-screening models deployed across multiple US employers.
 - **WHY:** Systematic algorithmic rejections across large numbers of applications (over 100 rejections) expose the AI screening vendor itself to direct legal liability in US courts rather than shielding liability through the hiring employers.
 - **PROOF:** HD-INC-030: A US court allowed a job applicant rejected over 100 times to sue the AI screening vendor directly, not just the employers (2025). ([source](https://huggingface.co/datasets/saffronandindia/ai-incident-library))
+
+### `AIML-387` — unit_economics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer a generous free tier on a bootstrapped AI consumer app funded by paid ads requiring 30-day ROAS payback.
+- **WHEN:** When launching an LLM-powered logging or consumer mobile utility without venture capital reserves to subsidize inference.
+- **WHY:** Free users burn recurring LLM API tokens while generating zero revenue, collapsing gross margins and stretching ad-spend payback past 30 days until paid acquisition runs out of working capital.
+- **PROOF:** Steve Hoyek (Journable, $100K/mo) enforced a hard paywall from day one rather than copying VC-backed calorie trackers' free tiers, maintaining strict 30-day ROAS profitability on Google Ads. ([source](https://www.youtube.com/watch?v=0pp4X58q_0s))
 
 ### `AIML-002` — agent_failure_attribution (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** Do not perform LLM or multimodal agent failure attribution by inspecting isolated steps or feeding unsegmented long trajectories without explicit dependency and failure-propagation graphs.
@@ -881,6 +887,66 @@
 - **WHY:** Adding an upward bias above an unbiased statistical estimator shifts the firm onto the upper tail of the error distribution, weaponizing the winner's curse: the firm wins nearly every auction where its model plus overlay overshoots true resale value while losing clean deals, inflating gross volume metrics right before balance-sheet impairment hits.
 - **PROOF:** Zillow Group securities class action (W.D. Wash. No. 21-cv-01551, complaint May 2022, MTD largely denied Dec 2022): Spring 2021 executive-mandated positive pricing overlays above Zestimate outputs drove artificial offer acceptance growth before forcing a $569M impairment across 18,000 homes on Nov 2, 2021. ([source](https://www.ktmc.com/zillow-class-action-lawsuit/))
 
+### `AIML-386` — unit_economics_and_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER lock an AI wrapper with variable per-call Whisper or LLM API costs into underpriced perpetual lifetime deals
+- **WHEN:** When pricing an AI micro-SaaS built on metered third-party transcription or LLM APIs
+- **WHY:** Heavy users generate perpetual variable inference and transcription expenses against a one-time payment, inverting unit economics negative over time. Lifetime tiers on variable-cost AI apps must be aggressively priced upward and paired with recurring subscription plans to defend gross margins.
+- **PROOF:** Louis Pereira (AudioPen, Starter Story) initially sold lifetime passes around ~$120 while running metered OpenAI Whisper and GPT API calls; recognizing the ongoing variable cost risk from heavy users, he raised the lifetime tier toward $150+ and balanced it with recurring annual plans to preserve ~70% gross margins at $15K+/month. ([source](https://www.youtube.com/watch?v=k2jecxFu2as))
+
+### `AIML-388` — pricing_models (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER keep an AI-inference SaaS on permanent Lifetime Deals as the core revenue model beyond initial pre-sale cash bootstrapping.
+- **WHEN:** When scaling an AI wrapper or scriptwriting SaaS that incurs ongoing OpenAI or Anthropic per-token API costs.
+- **WHY:** Lifetime license holders generate unbounded recurring LLM compute bills with zero future subscription revenue, turning heavy power-user cohorts margin-negative as usage scales.
+- **PROOF:** Gil Hildebrand used 50 lifetime licenses ($20K upfront) strictly to pre-fund Subscribr's 60-day build, then transitioned the core engine to tiered recurring subscriptions ($99-$499/mo pro/agency tiers) to protect AI compute margins. ([source](https://www.youtube.com/watch?v=7KqlwjBM_tM))
+
+### `AIML-389` — llm_cost_rate_limiting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch an AI wrapper publicly without authentication gates, per-user rate limits, or usage caps tied to API costs.
+- **WHEN:** When posting a new LLM-powered micro-tool to high-traffic communities like Reddit or Product Hunt
+- **WHY:** Viral free traffic scales inference requests exponentially faster than manual intervention, converting overnight distribution success into thousands of dollars of unrecoverable token costs.
+- **PROOF:** David Bressler built Excel Formula Bot on Bubble over a weekend and posted it completely free on Reddit without a login or paywall; overnight virality brought 100,000+ visitors querying the OpenAI API at once, leaving him with a ~$5,000 API bill at $0 revenue until adding a Tip Jar and Stripe tiers (~12% free-to-paid conversion). ([source](https://www.youtube.com/watch?v=IZsQqarWXtY))
+
+### `AIML-391` — ai_inference_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer flat unlimited AI generation on multi-step code or UI-synthesis SaaS subscriptions without strict credit metering.
+- **WHEN:** When pricing LLM-powered app builders or code-generation wrappers whose backend token usage scales with user prompt iterations.
+- **WHY:** Power users iterating on React Native exports and live UI previews trigger dozens of expensive multi-turn LLM calls per session, causing variable API costs to exceed flat monthly subscription prices and invert gross margins negative.
+- **PROOF:** Diego Roshardt (AppAlchemy, ~1,000 paying users at $17K MRR) spent ~$2,500/month on AI API backends (vs. $40 on Vercel and $20 on Cursor) and enforced credit-metered plans ($20/month Pro, $200/month Max) to protect ~70% profit margins. ([source](https://www.youtube.com/watch?v=BaWUPamqWlA))
+
+### `AIML-392` — pricing_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer an uncapped forever-free tier on a cloud speech-to-text app backed by per-minute Whisper or LLM API billing.
+- **WHEN:** When designing pricing and trial limits for an AI dictation or transcription SaaS whose backend invokes metered third-party speech APIs.
+- **WHY:** Every transcription minute triggers direct external API compute charges, so heavy free-tier users generate compounding variable inference losses with zero offsetting revenue unless trials are hard-capped by minutes or offloaded to local desktop models.
+- **PROOF:** Kourosh Ghaffari (Voicy, LrLDsvbdPr0) abandoned a permanent free tier because every OpenAI Whisper API transcription incurs direct cost, switching to a 30-minute no-card trial, $8.49/mo Pro, $260 lifetime deal, and local offline desktop models to reach $18K/month. ([source](https://www.youtube.com/watch?v=LrLDsvbdPr0))
+
+### `AIML-393` — media_rendering_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave core AI video-rendering pipelines on metered third-party media APIs like Cloudinary once output scales past MVP
+- **WHEN:** When scaling an automated AI video SaaS from initial prototype to hundreds of thousands of generated short-form clips.
+- **WHY:** Third-party media transformation APIs layer heavy per-minute and per-render markups over raw compute, eroding SaaS gross margins by more than half as recurring automated video volume compounds.
+- **PROOF:** Jacob Seeger (Faceless.video, $1M+ ARR, 850K+ users) built his MVP video pipeline on Cloudinary's API, then rewrote the video-generation engine in custom Python in-house—cutting video-generation costs by over 50%. ([source](https://www.youtube.com/watch?v=x9TUDb4sLE0))
+
+### `AIML-395` — llm_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer a freemium tier or flat unlimited-usage subscription on a multi-model LLM wrapper billed per token upstream.
+- **WHEN:** When monetizing an AI SaaS workspace that aggregates paid foundational model APIs like OpenAI, Anthropic, and Gemini under one subscription.
+- **WHY:** Upstream LLM providers charge variable per-token costs, so non-converting free users burn cash and heavy power users on flat unlimited plans consume far more API compute than their subscription fee covers, inverting gross margins negative.
+- **PROOF:** Dustin Stout (Magai, $100K/month AI workspace) avoided freemium plans and rejected flat unlimited-usage tiers from day one—charging $20/month upfront and structuring Standard, Pro, and Ultra tiers around monthly credit allotments with paid usage top-ups to protect API margins. ([source](https://www.youtube.com/watch?v=DV7bBCAABg4))
+
+### `AIML-396` — lifetime_deal_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER run a high-volume AppSumo lifetime deal on a hosted-API transcription or LLM app without strict usage caps and infrastructure buffers
+- **WHEN:** Scaling an AI audio/video SaaS via upfront lifetime deals where every user action triggers metered third-party Whisper or LLM API calls
+- **WHY:** Metered third-party transcription and LLM compute creates ongoing variable COGS against one-time upfront cash, while sudden user surges trigger server/upload failures, support backlogs, and customer backlash when monthly hour caps or export watermarks must be enforced.
+- **PROOF:** Blaine Bolus and Ramon Berrios scaled Castmagic to $120K/mo ($1M+ ARR) in 9 months partly via an AppSumo campaign (~10,000 users, ~$350K upfront), which brought server/upload errors during traffic spikes and user friction over transcription-hour caps, watermarks, and balancing OpenAI API costs against lifetime tiers. ([source](https://www.youtube.com/watch?v=b5JhfGHafZA))
+
+### `AIML-397` — freemium_token_burn (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer an uncapped or free-forever account tier on a bootstrapped AI app builder that incurs real LLM generation costs per prompt
+- **WHEN:** Monetizing a bootstrapped AI coding or app-generation SaaS competing without venture subsidies
+- **WHY:** Free accounts attract zero-intent tourists who repeatedly trigger expensive code-generation LLM calls without converting, burning founder runway on non-paying compute while starving product iteration of cash flow.
+- **PROOF:** Brothers David and Daniel scaled AI app builder Shipper to $50K/month with zero free accounts from day one, charging upfront credit plans starting at ~$25/month to filter for high-intent buyers and reinvest revenue directly into development. ([source](https://www.youtube.com/watch?v=Nnpz1wsTjBI))
+
+### `AIML-399` — llm_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer an unrestricted free trial on a bootstrapped AI app that executes heavy multi-step LLM generation per user session
+- **WHEN:** When pricing an AI developer workflow or document-generation SaaS with substantial upstream model API and token costs
+- **WHY:** Non-paying trial users consume expensive multi-turn LLM tokens on every generated blueprint or spec, turning viral traffic spikes into immediate negative gross margins.
+- **PROOF:** CJ Zafir (CodeGuide, $42K MRR in 90 days) enforced a strict no-free-trial pricing policy from day one because heavy AI PRD/tech-spec generation created high underlying API token costs unsustainable for a bootstrapped team. ([source](https://www.youtube.com/watch?v=0T55DRYqeeA))
+
 ### `AIML-021` — cuda_build_and_deployment (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not use precompiled vLLM wheels or build vLLM from source without running `python use_existing_torch.py` on NVIDIA RTX 5080 / RTX 5090 (Blackwell) GPUs while upstream vLLM lacks CUDA 12.8 and PyTorch 2.6 wheel support.
 - **WHEN:** Building and running vLLM on NVIDIA Blackwell (RTX 5080 or RTX 5090) prior to upstream vLLM moving to CUDA 12.8 and PyTorch 2.6.
@@ -899,7 +965,7 @@
 - **WHY:** Automation bias leads practitioners to treat confident LLM confirmation as independent verification, when the model simply confabulates consistency around its own non-existent cases, resulting in court sanctions.
 - **PROOF:** Mata v. Avianca (HD-INC-002, 2023, US): lawyer cited six non-existent cases and asked ChatGPT to confirm them. ([source](https://huggingface.co/datasets/saffronandindia/ai-incident-library))
 
-## Tier A — Empirical Failure Modes & Postmortems (112)
+## Tier A — Empirical Failure Modes & Postmortems (116)
 
 ### `AIML-262` — moving_average_artifacts (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER treat an empirical MA(q) autocorrelation signature as proof of a physical moving-average process when data underwent temporal averaging, smoothing, or interpolation.
@@ -1554,6 +1620,30 @@
 - **WHEN:** An interactive AI product that ran safely in a gated regional app or moderated demographic is ported to an open public social graph with reply-graph amplification
 - **WHY:** Safety boundaries depend on platform affordances, slang, dog-whistle encoding, and coordinated raid dynamics specific to the host network; assuming prior safety margins hold across cultural and moderation-architecture boundaries leaves zero-day gaps against locally organized adversarial playbooks.
 - **PROOF:** Microsoft Tay official postmortem (Mar 25, 2016, Peter Lee) & The Guardian (Mar 26, 2016): safety filtering validated on XiaoIce across ~40M users in China failed within 16 hours on US Twitter under coordinated adversarial attacks, forcing emergency takedown. ([source](https://www.theguardian.com/technology/2016/mar/26/microsoft-deeply-sorry-for-offensive-tweets-by-ai-chatbot))
+
+### `AIML-385` — ai_product_positioning (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER trap an AI agent product in $5-$10/month consumer wrapper pricing on messaging apps like WhatsApp where switching costs are zero.
+- **WHEN:** When positioning an LLM or voice-AI automation wrapper for sustainable gross margins and retention.
+- **WHY:** Consumer chat wrappers face commoditized competition, brutal monthly churn, and thin margins over API token costs, whereas B2B ad-funnel qualification protects high-ticket ad spend and supports 10x higher monthly pricing.
+- **PROOF:** Co-founder Timo Nikolai previously ran $5.99/mo ChatGPT wrappers on WhatsApp with no moat before co-founding Setter AI ($10K MRR), pivoting to $50+/mo B2B lead-qualification setters for solar, coaching, and financial services ad funnels. ([source](https://www.youtube.com/watch?v=3eY71OS4MFw))
+
+### `AIML-390` — inference_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer flat unlimited-generation subscriptions on GPU-heavy AI video pipelines without hardware-linked credit limits.
+- **WHEN:** When operating cloud GPU inference for multi-minute AI video and audio-reactive rendering tools.
+- **WHY:** Generative video inference incurs heavy cloud GPU costs scaling into thousands of dollars monthly; uncapped rendering lets power users invert unit economics and drain bootstrapped cash reserves.
+- **PROOF:** Nicolai Klemke noted Neural Frames' pricing is dictated directly by underlying hardware costs—requiring tiered credit-based plans ($20-$100+/mo) tied to rendered video duration—as cloud GPU bills ran into thousands monthly even at ~$17K MRR. ([source](https://www.youtube.com/watch?v=miEUhwSR2-0))
+
+### `AIML-394` — domain_grounding_and_hallucination (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ship a physical-equipment configuration AI wrapper backed only by raw LLM parametric memory without live rig lookup and gear-knob translation
+- **WHEN:** When building AI configuration assistants for physical consumer gear (amps, pedals, audio equipment) with non-standardized controls.
+- **WHY:** General LLMs hallucinate hardware control layouts and ignore the physical knob constraints of the user's actual equipment, returning unusable settings that break user trust on the first test.
+- **PROOF:** Kyan Santiago-Calling (ToneAdapt, $25K/mo MRR, 100K+ users) built ToneAdapt after ChatGPT repeatedly gave him inaccurate, generic guitar-tone advice; ToneAdapt had to combine live web search of the track's recorded rig with exact translation to the user's specific guitar, pickups, and amp knobs. ([source](https://www.youtube.com/watch?v=Q4k8JNYKJT0))
+
+### `AIML-398` — ai_unit_economics_paywall (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer an unconditioned free trial on an AI writing and graphic-generation SaaS positioned at $59-$99/month
+- **WHEN:** When launching an LLM and visual-generation SaaS whose per-user inference and rendering costs trigger on first use
+- **WHY:** Open free trials attract zero-intent tourists who burn expensive LLM and graphic-generation compute before churning, whereas upfront payment with a conditional annual guarantee filters for committed buyers.
+- **PROOF:** Lara Acosta's Kleo 2.0 eliminated free trials entirely at $59-$99/month ($999/year), requiring upfront payment protected only by a conditional 30-day money-back guarantee restricted primarily to annual plans while scaling to $60K/month. ([source](https://www.youtube.com/watch?v=XifgHi9R5Rc))
 
 ### `AIML-137` — pytorch_mps_backend (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT treat the PyTorch MPS operators coverage matrix (`pytorch-mps-ops-coverage`) as an exhaustive inventory of all PyTorch operators.

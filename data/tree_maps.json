@@ -1,1504 +1,4 @@
 {
-  "SALES-010": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-011": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-012": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-013": {
-    "node": "01_icp_positioning",
-    "stpa": "omitted"
-  },
-  "SALES-014": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "wrong_regime"
-  },
-  "SALES-015": {
-    "node": "05_pricing_packaging",
-    "stpa": "overdone"
-  },
-  "SALES-016": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-017": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-019": {
-    "node": "02_outbound_pipeline",
-    "stpa": "bad_timing"
-  },
-  "SALES-020": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-027": {
-    "node": "02_outbound_pipeline",
-    "stpa": "omitted"
-  },
-  "SALES-030": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "wrong_regime"
-  },
-  "SALES-031": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-033": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "omitted"
-  },
-  "SALES-034": {
-    "node": "03_discovery_qualification",
-    "stpa": "bad_timing"
-  },
-  "SALES-035": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "SALES-036": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-037": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "omitted"
-  },
-  "SALES-038": {
-    "node": "06_negotiation_closing",
-    "stpa": "overdone"
-  },
-  "SALES-039": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "wrong_regime"
-  },
-  "SALES-041": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-042": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-044": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "omitted"
-  },
-  "SALES-045": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-046": {
-    "node": "03_discovery_qualification",
-    "stpa": "omitted"
-  },
-  "SALES-049": {
-    "node": "03_discovery_qualification",
-    "stpa": "omitted"
-  },
-  "SALES-055": {
-    "node": "02_outbound_pipeline",
-    "stpa": "omitted"
-  },
-  "SALES-056": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-057": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-058": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-059": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-064": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-065": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "wrong_regime"
-  },
-  "SALES-067": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "overdone"
-  },
-  "SALES-068": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-069": {
-    "node": "05_pricing_packaging",
-    "stpa": "overdone"
-  },
-  "SALES-070": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "omitted"
-  },
-  "SALES-073": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-074": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-076": {
-    "node": "05_pricing_packaging",
-    "stpa": "overdone"
-  },
-  "SALES-077": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-079": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-080": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-081": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-085": {
-    "node": "03_discovery_qualification",
-    "stpa": "bad_timing"
-  },
-  "SALES-088": {
-    "node": "02_outbound_pipeline",
-    "stpa": "overdone"
-  },
-  "SALES-091": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-094": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-095": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-097": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "overdone"
-  },
-  "SALES-098": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-099": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-100": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-101": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "omitted"
-  },
-  "SALES-102": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "SALES-103": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-104": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-105": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "omitted"
-  },
-  "SALES-106": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-107": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-108": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-109": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-110": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "omitted"
-  },
-  "SALES-111": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-112": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-113": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-114": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-115": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-116": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-117": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-121": {
-    "node": "06_negotiation_closing",
-    "stpa": "bad_timing"
-  },
-  "SALES-122": {
-    "node": "06_negotiation_closing",
-    "stpa": "overdone"
-  },
-  "SALES-123": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-124": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-127": {
-    "node": "07_handoff_onboarding_impact",
-    "stpa": "omitted"
-  },
-  "SALES-130": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-131": {
-    "node": "07_handoff_onboarding_impact",
-    "stpa": "wrong_regime"
-  },
-  "SALES-132": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-134": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-135": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-139": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-140": {
-    "node": "01_icp_positioning",
-    "stpa": "omitted"
-  },
-  "SALES-141": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-142": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-145": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-146": {
-    "node": "07_handoff_onboarding_impact",
-    "stpa": "bad_timing"
-  },
-  "SALES-147": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-148": {
-    "node": "07_handoff_onboarding_impact",
-    "stpa": "omitted"
-  },
-  "SALES-149": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-150": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-152": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "SALES-153": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-155": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-157": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "SALES-158": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-163": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-164": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-165": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-166": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-167": {
-    "node": "06_negotiation_closing",
-    "stpa": "bad_timing"
-  },
-  "SALES-168": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "SALES-171": {
-    "node": "06_negotiation_closing",
-    "stpa": "overdone"
-  },
-  "SALES-173": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-174": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-175": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-178": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-180": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-182": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-183": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-184": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-185": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-186": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-187": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-188": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-190": {
-    "node": "05_pricing_packaging",
-    "stpa": "bad_timing"
-  },
-  "SALES-191": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-192": {
-    "node": "05_pricing_packaging",
-    "stpa": "overdone"
-  },
-  "SALES-193": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-194": {
-    "node": "05_pricing_packaging",
-    "stpa": "bad_timing"
-  },
-  "SALES-195": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-196": {
-    "node": "03_discovery_qualification",
-    "stpa": "overdone"
-  },
-  "SALES-197": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "overdone"
-  },
-  "SALES-198": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "omitted"
-  },
-  "SALES-199": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "omitted"
-  },
-  "SALES-200": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "bad_timing"
-  },
-  "SALES-201": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "wrong_regime"
-  },
-  "SALES-202": {
-    "node": "03_discovery_qualification",
-    "stpa": "bad_timing"
-  },
-  "SALES-203": {
-    "node": "03_discovery_qualification",
-    "stpa": "omitted"
-  },
-  "SALES-204": {
-    "node": "03_discovery_qualification",
-    "stpa": "omitted"
-  },
-  "SALES-206": {
-    "node": "03_discovery_qualification",
-    "stpa": "overdone"
-  },
-  "SALES-207": {
-    "node": "03_discovery_qualification",
-    "stpa": "omitted"
-  },
-  "SALES-208": {
-    "node": "05_pricing_packaging",
-    "stpa": "overdone"
-  },
-  "SALES-209": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-210": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-211": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-212": {
-    "node": "05_pricing_packaging",
-    "stpa": "overdone"
-  },
-  "SALES-213": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "overdone"
-  },
-  "SALES-214": {
-    "node": "07_handoff_onboarding_impact",
-    "stpa": "wrong_regime"
-  },
-  "SALES-215": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-217": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-218": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-219": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-220": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "wrong_regime"
-  },
-  "SALES-221": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-222": {
-    "node": "03_discovery_qualification",
-    "stpa": "wrong_regime"
-  },
-  "SALES-223": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "wrong_regime"
-  },
-  "SALES-225": {
-    "node": "03_discovery_qualification",
-    "stpa": "wrong_regime"
-  },
-  "SALES-226": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-227": {
-    "node": "04_demo_poc_product_fit",
-    "stpa": "wrong_regime"
-  },
-  "SALES-228": {
-    "node": "07_handoff_onboarding_impact",
-    "stpa": "omitted"
-  },
-  "SALES-230": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-231": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-232": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-233": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-234": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-235": {
-    "node": "02_outbound_pipeline",
-    "stpa": "bad_timing"
-  },
-  "SALES-236": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-239": {
-    "node": "02_outbound_pipeline",
-    "stpa": "bad_timing"
-  },
-  "SALES-240": {
-    "node": "02_outbound_pipeline",
-    "stpa": "omitted"
-  },
-  "SALES-241": {
-    "node": "02_outbound_pipeline",
-    "stpa": "bad_timing"
-  },
-  "SALES-243": {
-    "node": "02_outbound_pipeline",
-    "stpa": "omitted"
-  },
-  "SALES-245": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-247": {
-    "node": "02_outbound_pipeline",
-    "stpa": "overdone"
-  },
-  "SALES-248": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-249": {
-    "node": "02_outbound_pipeline",
-    "stpa": "overdone"
-  },
-  "SALES-252": {
-    "node": "02_outbound_pipeline",
-    "stpa": "omitted"
-  },
-  "SALES-253": {
-    "node": "02_outbound_pipeline",
-    "stpa": "bad_timing"
-  },
-  "SALES-254": {
-    "node": "02_outbound_pipeline",
-    "stpa": "bad_timing"
-  },
-  "SALES-256": {
-    "node": "02_outbound_pipeline",
-    "stpa": "wrong_regime"
-  },
-  "SALES-257": {
-    "node": "02_outbound_pipeline",
-    "stpa": "omitted"
-  },
-  "SALES-262": {
-    "node": "03_discovery_qualification",
-    "stpa": "overdone"
-  },
-  "SALES-263": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-264": {
-    "node": "06_negotiation_closing",
-    "stpa": "overdone"
-  },
-  "SALES-265": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "SALES-266": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "SALES-267": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-268": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-269": {
-    "node": "07_handoff_onboarding_impact",
-    "stpa": "omitted"
-  },
-  "SALES-270": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-271": {
-    "node": "05_pricing_packaging",
-    "stpa": "overdone"
-  },
-  "SALES-272": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-273": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-274": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-275": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-276": {
-    "node": "05_pricing_packaging",
-    "stpa": "wrong_regime"
-  },
-  "SALES-277": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-278": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "bad_timing"
-  },
-  "SALES-279": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "SALES-280": {
-    "node": "02_outbound_pipeline",
-    "stpa": "overdone"
-  },
-  "SALES-281": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-282": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "omitted"
-  },
-  "SALES-283": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-284": {
-    "node": "06_negotiation_closing",
-    "stpa": "wrong_regime"
-  },
-  "SALES-285": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-286": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-287": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "omitted"
-  },
-  "SALES-288": {
-    "node": "03_discovery_qualification",
-    "stpa": "bad_timing"
-  },
-  "SALES-289": {
-    "node": "01_icp_positioning",
-    "stpa": "wrong_regime"
-  },
-  "SALES-290": {
-    "node": "03_discovery_qualification",
-    "stpa": "wrong_regime"
-  },
-  "SALES-291": {
-    "node": "02_outbound_pipeline",
-    "stpa": "omitted"
-  },
-  "SALES-292": {
-    "node": "07_handoff_onboarding_impact",
-    "stpa": "overdone"
-  },
-  "SALES-293": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "omitted"
-  },
-  "SALES-294": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "omitted"
-  },
-  "SALES-295": {
-    "node": "05_pricing_packaging",
-    "stpa": "omitted"
-  },
-  "SALES-296": {
-    "node": "06_negotiation_closing",
-    "stpa": "overdone"
-  },
-  "SALES-297": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-298": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "bad_timing"
-  },
-  "SALES-299": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "bad_timing"
-  },
-  "SALES-300": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-301": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "wrong_regime"
-  },
-  "SALES-302": {
-    "node": "08_retention_expansion_scale",
-    "stpa": "bad_timing"
-  },
-  "SALES-303": {
-    "node": "06_negotiation_closing",
-    "stpa": "omitted"
-  },
-  "VC-001": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-007": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-008": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "omitted"
-  },
-  "VC-014": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "bad_timing"
-  },
-  "VC-015": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-016": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "overdone"
-  },
-  "VC-017": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "omitted"
-  },
-  "VC-018": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "wrong_regime"
-  },
-  "VC-019": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "overdone"
-  },
-  "VC-026": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "bad_timing"
-  },
-  "VC-035": {
-    "node": "02_seed_safes_dilution",
-    "stpa": "overdone"
-  },
-  "VC-040": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "overdone"
-  },
-  "VC-043": {
-    "node": "02_seed_safes_dilution",
-    "stpa": "bad_timing"
-  },
-  "VC-049": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "overdone"
-  },
-  "VC-052": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "bad_timing"
-  },
-  "VC-054": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "omitted"
-  },
-  "VC-055": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-057": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-058": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "bad_timing"
-  },
-  "VC-059": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-060": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-061": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-062": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-063": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-064": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-065": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-066": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-067": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-068": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-069": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-070": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-071": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-072": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-073": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-074": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-075": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-076": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-077": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "bad_timing"
-  },
-  "VC-078": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "overdone"
-  },
-  "VC-079": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-080": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-081": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-083": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-085": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-086": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "overdone"
-  },
-  "VC-088": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "bad_timing"
-  },
-  "VC-089": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-090": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-091": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-092": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-093": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-094": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-095": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "bad_timing"
-  },
-  "VC-096": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "wrong_regime"
-  },
-  "VC-097": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "wrong_regime"
-  },
-  "VC-098": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-100": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-101": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-102": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-103": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-105": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "overdone"
-  },
-  "VC-108": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-109": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-110": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "bad_timing"
-  },
-  "VC-111": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-112": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "bad_timing"
-  },
-  "VC-115": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-116": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "bad_timing"
-  },
-  "VC-118": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "omitted"
-  },
-  "VC-119": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "overdone"
-  },
-  "VC-120": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-121": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "omitted"
-  },
-  "VC-122": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "omitted"
-  },
-  "VC-123": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "omitted"
-  },
-  "VC-127": {
-    "node": "02_seed_safes_dilution",
-    "stpa": "bad_timing"
-  },
-  "VC-132": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-133": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "bad_timing"
-  },
-  "VC-134": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-135": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-136": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-137": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-138": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-139": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-141": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-142": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-143": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-144": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-148": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-150": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-152": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-153": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-155": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "omitted"
-  },
-  "VC-157": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "omitted"
-  },
-  "VC-159": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-161": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "bad_timing"
-  },
-  "VC-162": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "omitted"
-  },
-  "VC-163": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-165": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-166": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "wrong_regime"
-  },
-  "VC-167": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "wrong_regime"
-  },
-  "VC-168": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-169": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "omitted"
-  },
-  "VC-170": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-171": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-172": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-173": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-174": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-175": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "bad_timing"
-  },
-  "VC-176": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "omitted"
-  },
-  "VC-177": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "wrong_regime"
-  },
-  "VC-178": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "omitted"
-  },
-  "VC-179": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "omitted"
-  },
-  "VC-180": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "overdone"
-  },
-  "VC-181": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "omitted"
-  },
-  "VC-182": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "wrong_regime"
-  },
-  "VC-183": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "wrong_regime"
-  },
-  "VC-184": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "overdone"
-  },
-  "VC-185": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-186": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-187": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-188": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "omitted"
-  },
-  "VC-189": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "omitted"
-  },
-  "VC-190": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-191": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "bad_timing"
-  },
-  "VC-192": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-193": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "bad_timing"
-  },
-  "VC-194": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "omitted"
-  },
-  "VC-195": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-196": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-197": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-198": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-199": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-200": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "overdone"
-  },
-  "VC-201": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-202": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-203": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-204": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-205": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-206": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "bad_timing"
-  },
-  "VC-207": {
-    "node": "04_accounting_reporting_audits",
-    "stpa": "omitted"
-  },
-  "VC-208": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-209": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-210": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "bad_timing"
-  },
-  "VC-211": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-212": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-213": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-214": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "omitted"
-  },
-  "VC-215": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "bad_timing"
-  },
-  "VC-216": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "omitted"
-  },
-  "VC-217": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-218": {
-    "node": "05_ma_diligence_structuring",
-    "stpa": "wrong_regime"
-  },
-  "VC-219": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "omitted"
-  },
-  "VC-220": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-221": {
-    "node": "01_cofounder_incorporation",
-    "stpa": "wrong_regime"
-  },
-  "VC-222": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-223": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "omitted"
-  },
-  "VC-224": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-225": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "omitted"
-  },
-  "VC-226": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-227": {
-    "node": "02_seed_safes_dilution",
-    "stpa": "overdone"
-  },
-  "VC-228": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
-  "VC-229": {
-    "node": "06_distressed_lbo_restructuring",
-    "stpa": "omitted"
-  },
-  "VC-230": {
-    "node": "03_priced_rounds_governance",
-    "stpa": "wrong_regime"
-  },
   "CRYPTO-031": {
     "node": "07_side_channels_impl_perf",
     "stpa": "wrong_regime"
@@ -3339,6 +1839,1038 @@
     "node": "03_asymmetric_curves_signatures",
     "stpa": "wrong_regime"
   },
+  "SALES-010": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-011": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-012": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-013": {
+    "node": "01_icp_positioning",
+    "stpa": "omitted"
+  },
+  "SALES-014": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-015": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-016": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-017": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-019": {
+    "node": "02_outbound_pipeline",
+    "stpa": "bad_timing"
+  },
+  "SALES-020": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-027": {
+    "node": "02_outbound_pipeline",
+    "stpa": "omitted"
+  },
+  "SALES-030": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-031": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-033": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "omitted"
+  },
+  "SALES-034": {
+    "node": "03_discovery_qualification",
+    "stpa": "bad_timing"
+  },
+  "SALES-035": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-036": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-037": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "omitted"
+  },
+  "SALES-038": {
+    "node": "06_negotiation_closing",
+    "stpa": "overdone"
+  },
+  "SALES-039": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-041": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-042": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-044": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "omitted"
+  },
+  "SALES-045": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-046": {
+    "node": "03_discovery_qualification",
+    "stpa": "omitted"
+  },
+  "SALES-049": {
+    "node": "03_discovery_qualification",
+    "stpa": "omitted"
+  },
+  "SALES-055": {
+    "node": "02_outbound_pipeline",
+    "stpa": "omitted"
+  },
+  "SALES-056": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-057": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-058": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-059": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-064": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-065": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-067": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "overdone"
+  },
+  "SALES-068": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-069": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-070": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "omitted"
+  },
+  "SALES-073": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-074": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-076": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-077": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-079": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-080": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-081": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-085": {
+    "node": "03_discovery_qualification",
+    "stpa": "bad_timing"
+  },
+  "SALES-088": {
+    "node": "02_outbound_pipeline",
+    "stpa": "overdone"
+  },
+  "SALES-091": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-094": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-095": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-097": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "overdone"
+  },
+  "SALES-098": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-099": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-100": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-101": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-102": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-103": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-104": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-105": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-106": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-107": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-108": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-109": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-110": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-111": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-112": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-113": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-114": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-115": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-116": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-117": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-121": {
+    "node": "06_negotiation_closing",
+    "stpa": "bad_timing"
+  },
+  "SALES-122": {
+    "node": "06_negotiation_closing",
+    "stpa": "overdone"
+  },
+  "SALES-123": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-124": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-127": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "omitted"
+  },
+  "SALES-130": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-131": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "wrong_regime"
+  },
+  "SALES-132": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-134": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-135": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-139": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-140": {
+    "node": "01_icp_positioning",
+    "stpa": "omitted"
+  },
+  "SALES-141": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-142": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-145": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-146": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "bad_timing"
+  },
+  "SALES-147": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-148": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "omitted"
+  },
+  "SALES-149": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-150": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-152": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-153": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-155": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-157": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-158": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-163": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-164": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-165": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-166": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-167": {
+    "node": "06_negotiation_closing",
+    "stpa": "bad_timing"
+  },
+  "SALES-168": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-171": {
+    "node": "06_negotiation_closing",
+    "stpa": "overdone"
+  },
+  "SALES-173": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-174": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-175": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-178": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-180": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-182": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-183": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-184": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-185": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-186": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-187": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-188": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-190": {
+    "node": "05_pricing_packaging",
+    "stpa": "bad_timing"
+  },
+  "SALES-191": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-192": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-193": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-194": {
+    "node": "05_pricing_packaging",
+    "stpa": "bad_timing"
+  },
+  "SALES-195": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-196": {
+    "node": "03_discovery_qualification",
+    "stpa": "overdone"
+  },
+  "SALES-197": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "overdone"
+  },
+  "SALES-198": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "omitted"
+  },
+  "SALES-199": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "omitted"
+  },
+  "SALES-200": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "bad_timing"
+  },
+  "SALES-201": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-202": {
+    "node": "03_discovery_qualification",
+    "stpa": "bad_timing"
+  },
+  "SALES-203": {
+    "node": "03_discovery_qualification",
+    "stpa": "omitted"
+  },
+  "SALES-204": {
+    "node": "03_discovery_qualification",
+    "stpa": "omitted"
+  },
+  "SALES-206": {
+    "node": "03_discovery_qualification",
+    "stpa": "overdone"
+  },
+  "SALES-207": {
+    "node": "03_discovery_qualification",
+    "stpa": "omitted"
+  },
+  "SALES-208": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-209": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-210": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-211": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-212": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-213": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "overdone"
+  },
+  "SALES-214": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "wrong_regime"
+  },
+  "SALES-215": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-217": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-218": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-219": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-220": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-221": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-222": {
+    "node": "03_discovery_qualification",
+    "stpa": "wrong_regime"
+  },
+  "SALES-223": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-225": {
+    "node": "03_discovery_qualification",
+    "stpa": "wrong_regime"
+  },
+  "SALES-226": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-227": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-228": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "omitted"
+  },
+  "SALES-230": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-231": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-232": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-233": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-234": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-235": {
+    "node": "02_outbound_pipeline",
+    "stpa": "bad_timing"
+  },
+  "SALES-236": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-239": {
+    "node": "02_outbound_pipeline",
+    "stpa": "bad_timing"
+  },
+  "SALES-240": {
+    "node": "02_outbound_pipeline",
+    "stpa": "omitted"
+  },
+  "SALES-241": {
+    "node": "02_outbound_pipeline",
+    "stpa": "bad_timing"
+  },
+  "SALES-243": {
+    "node": "02_outbound_pipeline",
+    "stpa": "omitted"
+  },
+  "SALES-245": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-247": {
+    "node": "02_outbound_pipeline",
+    "stpa": "overdone"
+  },
+  "SALES-248": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-249": {
+    "node": "02_outbound_pipeline",
+    "stpa": "overdone"
+  },
+  "SALES-252": {
+    "node": "02_outbound_pipeline",
+    "stpa": "omitted"
+  },
+  "SALES-253": {
+    "node": "02_outbound_pipeline",
+    "stpa": "bad_timing"
+  },
+  "SALES-254": {
+    "node": "02_outbound_pipeline",
+    "stpa": "bad_timing"
+  },
+  "SALES-256": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
+  "SALES-257": {
+    "node": "02_outbound_pipeline",
+    "stpa": "omitted"
+  },
+  "SALES-262": {
+    "node": "03_discovery_qualification",
+    "stpa": "overdone"
+  },
+  "SALES-263": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-264": {
+    "node": "06_negotiation_closing",
+    "stpa": "overdone"
+  },
+  "SALES-265": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-266": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-267": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-268": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-269": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "omitted"
+  },
+  "SALES-270": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-271": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-272": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-273": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-274": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-275": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-276": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-277": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-278": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "bad_timing"
+  },
+  "SALES-279": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-280": {
+    "node": "02_outbound_pipeline",
+    "stpa": "overdone"
+  },
+  "SALES-281": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-282": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-283": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-284": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-285": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-286": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-287": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-288": {
+    "node": "03_discovery_qualification",
+    "stpa": "bad_timing"
+  },
+  "SALES-289": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-290": {
+    "node": "03_discovery_qualification",
+    "stpa": "wrong_regime"
+  },
+  "SALES-291": {
+    "node": "02_outbound_pipeline",
+    "stpa": "omitted"
+  },
+  "SALES-292": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "overdone"
+  },
+  "SALES-293": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-294": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-295": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-296": {
+    "node": "06_negotiation_closing",
+    "stpa": "overdone"
+  },
+  "SALES-297": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-298": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "bad_timing"
+  },
+  "SALES-299": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "bad_timing"
+  },
+  "SALES-300": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-301": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "wrong_regime"
+  },
+  "SALES-302": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "bad_timing"
+  },
+  "SALES-303": {
+    "node": "06_negotiation_closing",
+    "stpa": "omitted"
+  },
+  "SALES-304": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-305": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "omitted"
+  },
+  "SALES-306": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "omitted"
+  },
+  "SALES-307": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-308": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-309": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-310": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-311": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-312": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-313": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-314": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "overdone"
+  },
+  "SALES-315": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-316": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-317": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-318": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-319": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-320": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-321": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "omitted"
+  },
+  "SALES-322": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-323": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-324": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-325": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-326": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-327": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-328": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-329": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-330": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-331": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-332": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-333": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-334": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-335": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-336": {
+    "node": "05_pricing_packaging",
+    "stpa": "omitted"
+  },
+  "SALES-337": {
+    "node": "08_retention_expansion_scale",
+    "stpa": "omitted"
+  },
+  "SALES-338": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-339": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-340": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-341": {
+    "node": "01_icp_positioning",
+    "stpa": "wrong_regime"
+  },
+  "SALES-342": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-343": {
+    "node": "05_pricing_packaging",
+    "stpa": "overdone"
+  },
+  "SALES-344": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "wrong_regime"
+  },
+  "SALES-345": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-346": {
+    "node": "05_pricing_packaging",
+    "stpa": "wrong_regime"
+  },
+  "SALES-347": {
+    "node": "06_negotiation_closing",
+    "stpa": "bad_timing"
+  },
+  "SALES-348": {
+    "node": "04_demo_poc_product_fit",
+    "stpa": "overdone"
+  },
+  "SALES-349": {
+    "node": "02_outbound_pipeline",
+    "stpa": "wrong_regime"
+  },
   "SOCIAL-006": {
     "node": "04_boundaries_self_respect",
     "stpa": "wrong_regime"
@@ -3767,6 +3299,698 @@
     "node": "06_trust_commitment_longterm",
     "stpa": "omitted"
   },
+  "SOCIAL-223": {
+    "node": "03_attraction_polarity_calibration",
+    "stpa": "bad_timing"
+  },
+  "SOCIAL-224": {
+    "node": "01_first_impression_approach",
+    "stpa": "overdone"
+  },
+  "SOCIAL-225": {
+    "node": "01_first_impression_approach",
+    "stpa": "bad_timing"
+  },
+  "SOCIAL-226": {
+    "node": "02_texting_pacing_investment",
+    "stpa": "overdone"
+  },
+  "SOCIAL-227": {
+    "node": "03_attraction_polarity_calibration",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-228": {
+    "node": "03_attraction_polarity_calibration",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-229": {
+    "node": "03_attraction_polarity_calibration",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-230": {
+    "node": "02_texting_pacing_investment",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-231": {
+    "node": "01_first_impression_approach",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-232": {
+    "node": "01_first_impression_approach",
+    "stpa": "wrong_regime"
+  },
+  "VC-001": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-007": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-008": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "omitted"
+  },
+  "VC-014": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "bad_timing"
+  },
+  "VC-015": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-016": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "overdone"
+  },
+  "VC-017": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "omitted"
+  },
+  "VC-018": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "wrong_regime"
+  },
+  "VC-019": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "overdone"
+  },
+  "VC-026": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "bad_timing"
+  },
+  "VC-035": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "overdone"
+  },
+  "VC-040": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "overdone"
+  },
+  "VC-043": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "bad_timing"
+  },
+  "VC-049": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "overdone"
+  },
+  "VC-052": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "bad_timing"
+  },
+  "VC-054": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "omitted"
+  },
+  "VC-055": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-057": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-058": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-059": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-060": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-061": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-062": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-063": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-064": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-065": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-066": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-067": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-068": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-069": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-070": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-071": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-072": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-073": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-074": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-075": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-076": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-077": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-078": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "overdone"
+  },
+  "VC-079": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-080": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-081": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-083": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-085": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-086": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "overdone"
+  },
+  "VC-088": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-089": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-090": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-091": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-092": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-093": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-094": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-095": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-096": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "wrong_regime"
+  },
+  "VC-097": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "wrong_regime"
+  },
+  "VC-098": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-100": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-101": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-102": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-103": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-105": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "overdone"
+  },
+  "VC-108": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-109": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-110": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "bad_timing"
+  },
+  "VC-111": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-112": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "bad_timing"
+  },
+  "VC-115": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-116": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "bad_timing"
+  },
+  "VC-118": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "omitted"
+  },
+  "VC-119": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "overdone"
+  },
+  "VC-120": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-121": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "omitted"
+  },
+  "VC-122": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "omitted"
+  },
+  "VC-123": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "omitted"
+  },
+  "VC-127": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "bad_timing"
+  },
+  "VC-132": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-133": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-134": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-135": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-136": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-137": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-138": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-139": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-141": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-142": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-143": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-144": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-148": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-150": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-152": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-153": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-155": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "omitted"
+  },
+  "VC-157": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "omitted"
+  },
+  "VC-159": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-161": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-162": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "omitted"
+  },
+  "VC-163": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-165": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-166": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "wrong_regime"
+  },
+  "VC-167": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "wrong_regime"
+  },
+  "VC-168": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-169": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "omitted"
+  },
+  "VC-170": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-171": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-172": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-173": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-174": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-175": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "bad_timing"
+  },
+  "VC-176": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "omitted"
+  },
+  "VC-177": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "wrong_regime"
+  },
+  "VC-178": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "omitted"
+  },
+  "VC-179": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "omitted"
+  },
+  "VC-180": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "overdone"
+  },
+  "VC-181": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "omitted"
+  },
+  "VC-182": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "wrong_regime"
+  },
+  "VC-183": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "wrong_regime"
+  },
+  "VC-184": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "overdone"
+  },
+  "VC-185": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-186": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-187": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-188": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "omitted"
+  },
+  "VC-189": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "omitted"
+  },
+  "VC-190": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-191": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "bad_timing"
+  },
+  "VC-192": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-193": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "bad_timing"
+  },
+  "VC-194": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "omitted"
+  },
+  "VC-195": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-196": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-197": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-198": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-199": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-200": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "overdone"
+  },
+  "VC-201": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-202": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-203": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-204": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-205": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-206": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "bad_timing"
+  },
+  "VC-207": {
+    "node": "04_accounting_reporting_audits",
+    "stpa": "omitted"
+  },
+  "VC-208": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-209": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-210": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-211": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-212": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-213": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-214": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-215": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-216": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "omitted"
+  },
+  "VC-217": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-218": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-219": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "omitted"
+  },
+  "VC-220": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-221": {
+    "node": "01_cofounder_incorporation",
+    "stpa": "wrong_regime"
+  },
+  "VC-222": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-223": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "omitted"
+  },
+  "VC-224": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-225": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "omitted"
+  },
+  "VC-226": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-227": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "overdone"
+  },
+  "VC-228": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-229": {
+    "node": "06_distressed_lbo_restructuring",
+    "stpa": "omitted"
+  },
+  "VC-230": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
   "VC-231": {
     "node": "05_ma_diligence_structuring",
     "stpa": "wrong_regime"
@@ -3843,56 +4067,36 @@
     "node": "05_ma_diligence_structuring",
     "stpa": "wrong_regime"
   },
-  "SALES-304": {
-    "node": "06_negotiation_closing",
+  "VC-250": {
+    "node": "02_seed_safes_dilution",
     "stpa": "wrong_regime"
   },
-  "SALES-305": {
-    "node": "07_handoff_onboarding_impact",
+  "VC-251": {
+    "node": "05_ma_diligence_structuring",
     "stpa": "omitted"
   },
-  "SALES-306": {
-    "node": "07_handoff_onboarding_impact",
+  "VC-252": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-253": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-254": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "bad_timing"
+  },
+  "VC-255": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "overdone"
+  },
+  "VC-256": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "bad_timing"
+  },
+  "VC-257": {
+    "node": "04_accounting_reporting_audits",
     "stpa": "omitted"
-  },
-  "SOCIAL-223": {
-    "node": "03_attraction_polarity_calibration",
-    "stpa": "bad_timing"
-  },
-  "SOCIAL-224": {
-    "node": "01_first_impression_approach",
-    "stpa": "overdone"
-  },
-  "SOCIAL-225": {
-    "node": "01_first_impression_approach",
-    "stpa": "bad_timing"
-  },
-  "SOCIAL-226": {
-    "node": "02_texting_pacing_investment",
-    "stpa": "overdone"
-  },
-  "SOCIAL-227": {
-    "node": "03_attraction_polarity_calibration",
-    "stpa": "wrong_regime"
-  },
-  "SOCIAL-228": {
-    "node": "03_attraction_polarity_calibration",
-    "stpa": "wrong_regime"
-  },
-  "SOCIAL-229": {
-    "node": "03_attraction_polarity_calibration",
-    "stpa": "wrong_regime"
-  },
-  "SOCIAL-230": {
-    "node": "02_texting_pacing_investment",
-    "stpa": "wrong_regime"
-  },
-  "SOCIAL-231": {
-    "node": "01_first_impression_approach",
-    "stpa": "wrong_regime"
-  },
-  "SOCIAL-232": {
-    "node": "01_first_impression_approach",
-    "stpa": "wrong_regime"
   }
 }

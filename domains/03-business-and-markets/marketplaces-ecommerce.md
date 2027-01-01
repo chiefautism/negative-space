@@ -1,9 +1,9 @@
-# E-Commerce & Marketplaces (`104` walls · `17` code-provable [16.3%] · `87` informal-only · `25` Diamond S3)
+# E-Commerce & Marketplaces (`118` walls · `17` code-provable [14.4%] · `101` informal-only · `27` Diamond S3)
 
 > Disintermediation, cold-start failure, chargeback/return fraud & commingling  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
 
 ### `MKTPL-001` — ad_tech_auctions (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use a standard VCG auction when selling complementary goods or hybrid ad slots if competitive revenue is required.
@@ -130,6 +130,18 @@
 - **WHEN:** Automated repricers scrape competitor Buy Box or SKU prices at sub-daily cadence and condition upward/downward price steps directly on rivals' immediate matching responses
 - **WHY:** Reciprocal reaction functions act as short-term algorithmic commitments that penalize rival discounting automatically; even without explicit human agreements or classic punishment triggers, unilateral parameter tuning converges toward joint profit-maximizing supracompetitive equilibria and invites Section 2 / Section 5 monopolization enforcement.
 - **PROOF:** BTLJ (May 2025) & HBS Working Paper 22-050 (MacKay & Weinstein 2022): FTC + 19 states sued Amazon (Sept 2023) over 'Project Nessie' testing rival repricer matches to sustain >$1B in extra revenue; HBS shows simple symmetric reaction rules p2 = a + b*p1 unilaterally lock in collusive-level prices without explicit reward-punishment triggers. ([source](https://btlj.org/2025/05/implementation-of-algorithmic-pricing/))
+
+### `MKTPL-155` — marketplace_managed_services (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT stay locked into a pure self-serve B2B marketplace when third-party agencies are your only zero-churn power cohort
+- **WHEN:** When retention data on a two-sided creator or talent marketplace shows external agencies never churning while direct brand accounts drop off.
+- **WHY:** Large DTC brands want done-for-you outcomes rather than learning self-serve workflow tools, so third-party agencies buy your cheap software seat, mark up your creator network by thousands of dollars, and capture the margin while direct brand accounts churn.
+- **PROOF:** Elijah Khasabo (Vidovo) discovered through churn analysis that external agencies never churned because they resold Vidovo's creator network to brands at huge markups; launching Vidovo's own managed-services agency layer drove the majority of revenue toward $5M ARR (~$400K/mo). ([source](https://www.youtube.com/watch?v=62rs5mQlPoM))
+
+### `MKTPL-158` — restricted_ecosystems (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER require payment instruments or open-web app installs from end users trapped inside closed or restricted communication networks
+- **WHEN:** Building software for offline, incarcerated, or non-cardholding users reachable only via monitored text-only messaging portals
+- **WHY:** End users inside restricted networks lack app stores, browsers, and external payment rails, guaranteeing 0% checkout completion unless billing is decoupled to outside payers and delivered over native text-only channels.
+- **PROOF:** Jordan Rejaud (Parakeet Chat) reached $1.5M total revenue ($300K/yr) with $0 ad spend by decoupling the incarcerated user (who interacts via prison TRULINCS/Corrlinks text-only email) from outside family payers ($15–$20/mo) and rewarding inside word-of-mouth referrals with 1 free month. ([source](https://www.youtube.com/watch?v=bq3-qH-CpYQ))
 
 ### `MKTPL-054` — ipo_regulatory_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT bring a Section 10(b) or Rule 10b-5 IPO omission claim solely over an undisclosed foreign agency meeting when substantive risks are disclosed.
@@ -323,7 +335,49 @@
 - **WHY:** Pooling confidential real-time supply and discount data across rivals converts an analytics tool into an illegal Section 1 Sherman Act hub-and-spoke price-alignment mechanism, depriving the market of independent pricing centers and triggering federal/state antitrust injunctions and structural algorithm bans.
 - **PROOF:** DOJ v. RealPage proposed settlement (Nov 25, 2025; Paul, Weiss memo Dec 2, 2025): bars using unaffiliated landlords' non-public data in runtime price recommendations, bars price/localized data even in training (>=12-month-old non-price data only), and restricts 'sold out mode' strictly to the subject property's own data. ([source](https://www.paulweiss.com/insights/client-memos/practical-takeaways-from-the-doj-s-algorithmic-pricing-settlement))
 
-## Tier A — Empirical Failure Modes & Postmortems (49)
+### `MKTPL-154` — platform_scraping_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER build a subscription deal-alert app dependent on unapproved scraping of a single walled-garden marketplace like Facebook Marketplace without resilient multi-source fallback.
+- **WHEN:** When architecting real-time price-monitoring, arbitrage, or deal-alert apps that ingest third-party marketplace listings.
+- **WHY:** Anti-scraping countermeasures, DOM shifts, or Meta policy blocks can sever your sole data pipeline overnight, leaving paying subscribers on 1-minute or 10-minute polling tiers with an empty, dead product.
+- **PROOF:** Sam Salfi (Flipify, $25K/mo MRR) shut down his first iteration 4-5 years earlier at just 4-5 paying users because he could not maintain stable Facebook Marketplace scraping access, and even at $25K MRR still flags Meta blocking as Flipify's #1 existential single point of failure. ([source](https://www.youtube.com/watch?v=vJwTtUSi4NE))
+
+### `MKTPL-160` — app_store_fee_bypass (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch an early-stage niche app silently via App Store in-app purchases when you already own an email list or physical-product customer base
+- **WHEN:** When monetizing an existing community or email list with a new companion mobile app or pre-launch offer
+- **WHY:** Launching cold on the App Store forfeits 15-30% of gross revenue to platform fees and leaves you dependent on organic App Store search, while bypassing warm email demand wastes upfront non-dilutive cash flow.
+- **PROOF:** Umberto Mezzadra (Floga / PlayPauseBe) bypassed 15-30% App Store and Google Play commissions using RevenueCat web billing and an email launch sequence to his existing yoga card deck community, generating $120,000 in 24 hours before the app was finished. ([source](https://www.youtube.com/watch?v=DkmStHS8NP0))
+
+### `MKTPL-161` — affiliate_platform_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave a content or media business dependent on Amazon Associates affiliate commissions as a primary revenue pillar
+- **WHEN:** When monetizing high-traffic SEO blogs or YouTube channels through third-party affiliate links instead of owned DTC inventory
+- **WHY:** Amazon can unilaterally slash category commission rates overnight with zero negotiation, instantly vaporizing 50%+ of monthly affiliate cash flow regardless of your traffic volume.
+- **PROOF:** Kevin Espiritu (Epic Gardening) lost roughly $35,000/month overnight in 2020 when Amazon slashed gardening affiliate commission rates from ~8% down to 4%, forcing his pivot to owned Shopify DTC products starting with a $35,000 container of raised beds. ([source](https://www.youtube.com/watch?v=uBGbvKScavk))
+
+### `MKTPL-164` — platform_policy_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER build a B2B SaaS whose core value depends on automating actions against a single third-party social network's restrictive terms of service.
+- **WHEN:** When choosing a product wedge centered on automated outreach, scraping, or messaging on platforms like LinkedIn.
+- **WHY:** A single enforcement wave or API restriction from the host platform triggers sudden customer churn and revenue collapse overnight, trapping founders into sinking months into a structurally unrecoverable product.
+- **PROOF:** Samuel Rondot scaled UseArtemis (a LinkedIn and email outreach automation SaaS) to ~$15K MRR before LinkedIn tightened automation restrictions, causing revenue to drop sharply; Rondot noted he spent too much time on it and should have walked away sooner. ([source](https://www.youtube.com/watch?v=8BtHk-oNlN0))
+
+### `MKTPL-165` — inventory_seasonality (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT commit all bootstrapping working capital into a thermally sensitive physical SKU without validating warm-weather demand.
+- **WHEN:** When launching a physical D2C product (bedding, apparel, or seasonal gear) whose comfort or utility depends on temperature.
+- **WHY:** Seasonal temperature shifts collapse demand almost overnight while cash remains trapped in unsold warehouse stock, draining bank accounts toward zero and pushing founders toward distressed liquidation.
+- **PROOF:** Aaron Spivak and Lior Ohayon (Hush Blankets, started with $4,000) saw weighted-blanket sales drop nearly to zero their first summer with hundreds of unsold units and near-zero cash; calling ~2,000 buyers led to the cooling Hush Iced ($1.5M Kickstarter) and a $48M CAD exit. ([source](https://www.youtube.com/watch?v=IuoscQiQQLg))
+
+### `MKTPL-166` — supply_chain_inventory (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER choose slow ocean cargo freight over air shipping just to cut unit logistics costs during an active viral demand spike.
+- **WHEN:** When a physical DTC product with custom overseas packaging is experiencing explosive viral social-media demand and thin buffer stock.
+- **WHY:** Sea freight introduces multi-month transit delays that leave the store out of stock through peak hype; when inventory finally arrives, viral algorithmic momentum does not automatically resume, turning modest freight savings into months of lost revenue and stalled demand.
+- **PROOF:** Oliver Brocato (Tabs Chocolate, $11M/yr run rate) shipped custom overseas packaging via cargo boat instead of air freight to save upfront shipping costs, leaving Tabs out of stock for roughly 3 months during peak TikTok demand and crippling growth momentum that failed to rebound immediately after restocking. ([source](https://www.youtube.com/watch?v=5C3YCTL-36c))
+
+### `MKTPL-162` — hardware_manufacturing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER accept a bulk initial factory run of molded consumer goods without explicit pre-shipment de-flashing and tolerance QC sign-off.
+- **WHEN:** When committing limited startup savings into first-batch manufacturing tooling and inventory for a physical D2C product.
+- **WHY:** Unproven contract molders ship units covered in excess mold flash, forcing founders to spend hundreds of unpaid hours hand-trimming defective stock or write off their entire initial capital.
+- **PROOF:** KC Holiday and Ted Baker spent their entire $22,000 savings on QALO's tooling and 50,000 silicone rings, only for the factory to ship rings covered in excess silicone flash that the founders and their wives had to hand-trim in bed across 7 seasons of Lost. ([source](https://www.youtube.com/watch?v=GGxUH6EXF9I))
+
+## Tier A — Empirical Failure Modes & Postmortems (54)
 
 ### `MKTPL-079` — cold_start_ad_simulation (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT stuff rich, high-dimensional persona attributes into LLM user simulations when forecasting cold-start e-commerce ad performance.
@@ -583,6 +637,30 @@
 - **WHY:** Companies stay locked in a rent-seeking Prisoner's Dilemma paying ad platforms to defend brand names, yet when a dominant brand stops exact-match bidding, rivals rarely bid profitably on exact brand trademarks and organic listings retain user navigation.
 - **PROOF:** Blake, Nosko & Tadelis (2015, Econometrica) documented that after eBay halted brand-keyword SEM nationwide across search engines, anticipated competitor conquesting on exact brand queries was not observed and natural search captured 99.5% of lost Yahoo!/MSN brand clicks. ([source](https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf))
 
+### `MKTPL-157` — shopify_usage_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER surprise Shopify merchants with automatic revenue-based tier upgrades and zero free live-store plan without clear bill-jump alerts
+- **WHEN:** Pricing B2B e-commerce SaaS apps (like bundle or upsell widgets) using tiers tied to attributed store revenue
+- **WHY:** When an app automatically bumps merchants from $14.99/mo to $59.99+/mo on attributed revenue spikes—or blocks live stores from any free tier—budget merchants feel ambushed and retaliate with churn and public negative App Store reviews.
+- **PROOF:** Reviews of Erikas Mališauskas's Kaching Bundles show merchants caught off-guard by revenue-based tier jumps ($14.99/mo up to $59.99+/mo during sales spikes) and the absence of a free live-store tier, driving negative review friction. ([source](https://www.youtube.com/watch?v=vLLBzUZr6-s))
+
+### `MKTPL-159` — digital_product_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sell complex workflow templates as $10 impulse buys without dedicated onboarding docs and a support community, nor ignore 10% marketplace fee hikes
+- **WHEN:** Scaling digital productivity templates (like Notion workspaces) into a multi-million-dollar revenue stream
+- **WHY:** Low $10 standalone pricing caps AOV and leaves zero margin to fund documentation and Circle support needed to prevent refunds on complex databases, while flat 10% marketplace fees compress high-volume margins.
+- **PROOF:** Thomas Frank priced flagship Notion systems at $129 (Ultimate Brain) and $149 (Creator's Companion) in higher-AOV bundles backed by Circle support communities and evaluated checkout alternatives like Lemon Squeezy after Gumroad's 10% flat-fee shift. ([source](https://www.youtube.com/watch?v=OKl0C3zg0LU))
+
+### `MKTPL-163` — app_store_cashflow (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT default to monthly-only subscription pricing when funding paid social user acquisition under Apple App Store payout delays.
+- **WHEN:** When reinvesting revenue from a consumer iOS app into Meta or TikTok ads during rapid early scaling.
+- **WHY:** App Store settlement lags combined with small initial monthly charges starve working capital, halting ad-spend scaling before customer acquisition costs pay back.
+- **PROOF:** Tomer Cnaan (Cal Buddy, scaled from $1K launch month to $80K+/mo in 12 months) configured RevenueCat paywalls to push upfront annual plans specifically to protect cash flow against Apple payout delays while funding paid ads. ([source](https://www.youtube.com/watch?v=GQ27QVp3SzQ))
+
+### `MKTPL-167` — network_cold_start (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER open public App Store registration for a geo-social meetup app before pre-seeding 10,000+ waitlisted users and city-level density
+- **WHEN:** When launching a location-based social discovery app where new subscribers open a live map immediately after onboarding
+- **WHY:** Subscribers who clear onboarding and land on an empty local map churn permanently on day one, destroying retention and word-of-mouth before local network effects can ignite.
+- **PROOF:** Jay Raavi (NomadTable) avoided an empty-map launch by amassing a 12,000–15,000 user TikTok waitlist first and seeding local density city-by-city behind a 20+ screen verified onboarding flow. ([source](https://www.youtube.com/watch?v=0sO2OSN3jZw))
+
 ### `MKTPL-099` — meta_ads_creator_outreach (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT give up on creator-led Meta ads after getting ignored on cold emails instead of recruiting through Meta Creator Marketplace.
 - **WHEN:** Attempting initial outreach to find and brief creators for paid Meta video ad production without an existing influencer roster.
@@ -618,6 +696,12 @@
 - **WHEN:** When an Amazon seller account faces a Section 3 deactivation, IP hold, or verification lock
 - **WHY:** Amazon's automated entity-graph links banking, tax IDs, addresses, and device/IP fingerprints across storefronts. Creating a replacement account to bypass a frozen Buy Box or withheld balance triggers immediate related-account enforcement, turning a recoverable supply-chain dispute into permanent platform blacklisting.
 - **PROOF:** Amazon BSA compliance postmortems and e-commerce counsel playbooks confirm opening a related account during an active Section 3 dispute violates multiple-accounts policy and triggers permanent blacklisting across both entities. ([source](https://stockmanporopat.com/amazon-seller-attorney/funds))
+
+### `MKTPL-156` — shopify_app_engineering (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT ship Shopify storefront apps that inject product or cart widgets without theme-conflict isolation and clean uninstall cleanup
+- **WHEN:** Building Shopify App Store apps (bundles, quantity breaks, upsells) that modify live merchant theme templates and cart flows
+- **WHY:** Custom merchant themes and third-party page builders collide with injected DOM widgets, breaking variant/quantity passthrough to cart during traffic spikes and leaving orphaned code after uninstall—triggering 1-star reviews unless live support intervenes immediately.
+- **PROOF:** Merchant feedback on Erikas Mališauskas's Kaching Bundles ($4.5M/yr portfolio across 5 Shopify apps) highlights layout bugs, wrong variant/quantity cart passthrough under traffic spikes, and lingering post-uninstall theme code requiring aggressive customer support to protect 5-star App Store rankings. ([source](https://www.youtube.com/watch?v=vLLBzUZr6-s))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

@@ -3,7 +3,7 @@
 > **Experience = Compiled Negative Space** — with a **Metrics Tree** where a metric exists (Constrained Breakthrough Optimization), or **Minimal Criterion + Free Exploration** where no metric exists (taste, dating, art, life).  
 > Read the full **[`THESIS.md`](THESIS.md)** · **[`EPISTEMIC_AUDIT.md`](EPISTEMIC_AUDIT.md)** · **[`trees/`](trees/README.md)** · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)
 
-**`12,162`** distilled walls (**`100%` primary blood · `0%` Wikipedia**) strictly partitioned into **`3,563` code-provable (`29.3%`, [`data/code_provable.jsonl`](data/code_provable.jsonl))** + **`8,599` irreducible informal-only (`70.7%`, [`data/informal.jsonl`](data/informal.jsonl))** · **`2,751` Diamond S3** ([`data/diamond.jsonl`](data/diamond.jsonl)) · **`509`** offloaded static CLI oracle routes (**`36`** tools) · **`5,902`** obvious & **`1,392`** Wikipedia walls purged · **`85`** domains · **`6,733`** verified source URLs · **zero dependencies**.
+**`12,393`** distilled walls (**`100%` primary blood · `0%` Wikipedia**) strictly partitioned into **`3,567` code-provable (`28.8%`, [`data/code_provable.jsonl`](data/code_provable.jsonl))** + **`8,826` irreducible informal-only (`71.2%`, [`data/informal.jsonl`](data/informal.jsonl))** · **`2,816` Diamond S3** ([`data/diamond.jsonl`](data/diamond.jsonl)) · **`509`** offloaded static CLI oracle routes (**`36`** tools) · **`6,074`** obvious & **`1,392`** Wikipedia walls purged · **`85`** domains · **`6,893`** verified source URLs · **zero dependencies**.
 
 ---
 
@@ -14,8 +14,8 @@ Every single failure mode in the corpus is classified by **whether code can prov
 | Layer | Dataset | Count | What Breaks | Right Primitive |
 | :--- | :--- | ---: | :--- | :--- |
 | **Layer 0 — Static Tool Oracles** | [`data/oracle_routes.jsonl`](data/oracle_routes.jsonl) | **`509`** | Off-the-shelf static-analyzer bugs (SQLi, reentrancy, shell word-splitting, Postgres lock lint, UB sanitizers, chess tactics) | **Never mine or debate in prose.** Run deterministic CLI tools (`slither`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `semgrep`, `bandit`, `stockfish`) from [`agent-primitives`](https://github.com/chiefautism/agent-primitives). |
-| **Layer 1A — Code-Provable Negative Space** | [`data/code_provable.jsonl`](data/code_provable.jsonl) | **`3,563` (`29.3%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: "code_provable"` + exact `proof_harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |
-| **Layer 1B — Irreducible Informal-Only** | [`data/informal.jsonl`](data/informal.jsonl) | **`8,599` (`70.7%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Tagged `proof_mode: "informal_only"`. Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + `.negspace/local.jsonl` CEGIS memory. |
+| **Layer 1A — Code-Provable Negative Space** | [`data/code_provable.jsonl`](data/code_provable.jsonl) | **`3,567` (`28.8%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: "code_provable"` + exact `proof_harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |
+| **Layer 1B — Irreducible Informal-Only** | [`data/informal.jsonl`](data/informal.jsonl) | **`8,826` (`71.2%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Tagged `proof_mode: "informal_only"`. Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + `.negspace/local.jsonl` CEGIS memory. |
 
 ## Flagship Domain Experience Trees ([Browse `trees/` →](trees/README.md))
 
@@ -76,20 +76,20 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for a
 
 | Pillar | Directory | Domains | Walls | Code-Provable | Informal-Only | Diamond S3 | Scope |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Computing, Math & Security** | [`domains/01-computing-and-math/`](domains/01-computing-and-math/README.md) | 15 | **3,379** | 2,383 (70.5%) | 996 | 868 | Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks |
+| **Computing, Math & Security** | [`domains/01-computing-and-math/`](domains/01-computing-and-math/README.md) | 15 | **3,407** | 2,384 (70.0%) | 1,023 | 870 | Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks |
 | **Engineering, Hardware & Physical World** | [`domains/02-engineering-and-physical/`](domains/02-engineering-and-physical/README.md) | 23 | **2,896** | 599 (20.7%) | 2,297 | 630 | Space, aviation, robotics, optics, VLSI, electrical, grids, oil/gas, chemistry, metallurgy, mining, auto, rail, maritime, real estate & crisis physics |
-| **Business, Finance, Sales & Law** | [`domains/03-business-and-markets/`](domains/03-business-and-markets/README.md) | 16 | **2,621** | 188 (7.2%) | 2,433 | 632 | SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes |
+| **Business, Finance, Sales & Law** | [`domains/03-business-and-markets/`](domains/03-business-and-markets/README.md) | 16 | **2,819** | 191 (6.8%) | 2,628 | 692 | SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes |
 | **Strategy, Game Theory & Institutions** | [`domains/04-strategy-and-institutions/`](domains/04-strategy-and-institutions/README.md) | 8 | **720** | 219 (30.4%) | 501 | 194 | Macroeconomics, governance, intelligence/OSINT, game theory, poker/risk, chess/esports, military strategy & formal logic |
-| **Media, Communication & Craft** | [`domains/05-media-and-craft/`](domains/05-media-and-craft/README.md) | 10 | **929** | 147 (15.8%) | 782 | 156 | Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid |
+| **Media, Communication & Craft** | [`domains/05-media-and-craft/`](domains/05-media-and-craft/README.md) | 10 | **934** | 147 (15.7%) | 787 | 159 | Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid |
 | **Biology, Medicine & Human Dynamics** | [`domains/06-biology-and-human/`](domains/06-biology-and-human/README.md) | 13 | **1,617** | 27 (1.7%) | 1,590 | 271 | Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social |
 
 <details>
-<summary><strong>Computing, Math & Security</strong> — 15 domains · 3,379 walls (2,383 code-provable · 996 informal · 868 Diamond S3)</summary>
+<summary><strong>Computing, Math & Security</strong> — 15 domains · 3,407 walls (2,384 code-provable · 1,023 informal · 870 Diamond S3)</summary>
 
 | Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | ---: | ---: | ---: | ---: | --- |
 | [Mathematics, Statistics & Optimization](domains/01-computing-and-math/math.md) | 317 | 302 | 15 | 122 | Counterexamples, paradoxes, false-proof obstructions & numerical traps |
-| [Programming & Distributed Systems](domains/01-computing-and-math/programming.md) | 239 | 122 | 117 | 44 | Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency |
+| [Programming & Distributed Systems](domains/01-computing-and-math/programming.md) | 252 | 123 | 129 | 45 | Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency |
 | [Database Internals & Storage](domains/01-computing-and-math/databases-storage.md) | 335 | 294 | 41 | 94 | Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM |
 | [Cloud Infrastructure & SRE Outages](domains/01-computing-and-math/cloud-sre.md) | 224 | 107 | 117 | 58 | CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure |
 | [Compilers, UB & Formal Verification](domains/01-computing-and-math/compilers-ub.md) | 301 | 212 | 89 | 88 | Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes |
@@ -98,7 +98,7 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for a
 | [Cryptographic Protocols, ZK & MPC](domains/01-computing-and-math/crypto-protocols.md) | 460 | 437 | 23 | 130 | Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs |
 | [Social Engineering & Corporate Fraud](domains/01-computing-and-math/fraud-social-eng.md) | 87 | 11 | 76 | 24 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
 | [DeFi, Smart Contracts & MEV](domains/01-computing-and-math/defi-smart-contracts.md) | 225 | 195 | 30 | 66 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
-| [AI, Machine Learning & Data Science](domains/01-computing-and-math/ai-ml-data.md) | 270 | 183 | 87 | 40 | Data leakage, reward hacking, benchmark Goodharting, model collapse & drift |
+| [AI, Machine Learning & Data Science](domains/01-computing-and-math/ai-ml-data.md) | 285 | 183 | 102 | 41 | Data leakage, reward hacking, benchmark Goodharting, model collapse & drift |
 | [Networking, BGP, DNS, TCP & RF](domains/01-computing-and-math/networking-bgp-rf.md) | 105 | 59 | 46 | 32 | BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading |
 | [Semiconductors, VLSI & ASIC Tape-Out](domains/01-computing-and-math/semiconductors-vlsi.md) | 110 | 74 | 36 | 25 | CDC metastability, hold-time violations, antenna effect, electromigration & yield |
 | [Embedded Systems, RTOS & IoT](domains/01-computing-and-math/embedded-firmware.md) | 99 | 53 | 46 | 17 | Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking |
@@ -138,21 +138,21 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for a
 </details>
 
 <details>
-<summary><strong>Business, Finance, Sales & Law</strong> — 16 domains · 2,621 walls (188 code-provable · 2,433 informal · 632 Diamond S3)</summary>
+<summary><strong>Business, Finance, Sales & Law</strong> — 16 domains · 2,819 walls (191 code-provable · 2,628 informal · 692 Diamond S3)</summary>
 
 | Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | ---: | ---: | ---: | ---: | --- |
-| [Business & Chapter 11 Bankruptcies](domains/03-business-and-markets/bankruptcy-unit-econ.md) | 274 | 14 | 260 | 65 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
+| [Business & Chapter 11 Bankruptcies](domains/03-business-and-markets/bankruptcy-unit-econ.md) | 289 | 15 | 274 | 66 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
 | [Corporate Accounting & Tax Audits](domains/03-business-and-markets/accounting-forensics.md) | 180 | 4 | 176 | 62 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
-| [Venture Capital, Boards & M&A](domains/03-business-and-markets/vc-fundraising-ma.md) | 182 | 13 | 169 | 48 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
-| [E-Commerce & Marketplaces](domains/03-business-and-markets/marketplaces-ecommerce.md) | 104 | 17 | 87 | 25 | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
-| [Sales, Pricing & Negotiations](domains/03-business-and-markets/sales-pricing.md) | 215 | 12 | 203 | 28 | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
-| [Marketing, Branding & Growth](domains/03-business-and-markets/marketing-growth.md) | 128 | 0 | 128 | 15 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
-| [Product Design, UX & Human Factors](domains/03-business-and-markets/product-ux.md) | 90 | 3 | 87 | 14 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
+| [Venture Capital, Boards & M&A](domains/03-business-and-markets/vc-fundraising-ma.md) | 190 | 14 | 176 | 48 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
+| [E-Commerce & Marketplaces](domains/03-business-and-markets/marketplaces-ecommerce.md) | 118 | 17 | 101 | 27 | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
+| [Sales, Pricing & Negotiations](domains/03-business-and-markets/sales-pricing.md) | 258 | 13 | 245 | 42 | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
+| [Marketing, Branding & Growth](domains/03-business-and-markets/marketing-growth.md) | 189 | 0 | 189 | 37 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
+| [Product Design, UX & Human Factors](domains/03-business-and-markets/product-ux.md) | 134 | 3 | 131 | 32 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
 | [Restaurants, Retail & Franchising](domains/03-business-and-markets/retail-hospitality.md) | 122 | 1 | 121 | 14 | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
 | [Apparel, Textiles & Consumer Goods](domains/03-business-and-markets/apparel-cpg.md) | 122 | 14 | 108 | 18 | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
-| [Hiring, Management & Org Design](domains/03-business-and-markets/hiring-management.md) | 146 | 4 | 142 | 23 | Broken incentives, interview traps, retention killers & org pathologies |
-| [Law, Contracts & Corporate Governance](domains/03-business-and-markets/law-contracts.md) | 358 | 0 | 358 | 119 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
+| [Hiring, Management & Org Design](domains/03-business-and-markets/hiring-management.md) | 149 | 4 | 145 | 26 | Broken incentives, interview traps, retention killers & org pathologies |
+| [Law, Contracts & Corporate Governance](domains/03-business-and-markets/law-contracts.md) | 368 | 0 | 368 | 119 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
 | [Antitrust, Patents & Trademarks](domains/03-business-and-markets/antitrust-ip-patents.md) | 136 | 0 | 136 | 50 | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
 | [Investing, Trading & Financial Risk](domains/03-business-and-markets/investing-trading.md) | 203 | 69 | 134 | 56 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
 | [Insurance & Actuarial Risk](domains/03-business-and-markets/insurance-actuarial.md) | 150 | 30 | 120 | 43 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
@@ -178,14 +178,14 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for a
 </details>
 
 <details>
-<summary><strong>Media, Communication & Craft</strong> — 10 domains · 929 walls (147 code-provable · 782 informal · 156 Diamond S3)</summary>
+<summary><strong>Media, Communication & Craft</strong> — 10 domains · 934 walls (147 code-provable · 787 informal · 159 Diamond S3)</summary>
 
 | Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | ---: | ---: | ---: | ---: | --- |
 | [Public Speaking & Rhetoric](domains/05-media-and-craft/public-speaking-rhetoric.md) | 59 | 7 | 52 | 11 | Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede |
 | [PR Crises & Reputation Warfare](domains/05-media-and-craft/pr-crisis-reputation.md) | 82 | 2 | 80 | 15 | Streisand traps, non-apologies, SLAPP backfires & fabrication scandals |
 | [Academic Research & Peer Review](domains/05-media-and-craft/academic-publishing.md) | 88 | 16 | 72 | 19 | HARKing, predatory journals, salami slicing, paper mills & replication crises |
-| [Game Dev, Film & Virtual Economies](domains/05-media-and-craft/gamedev-film-media.md) | 124 | 29 | 95 | 23 | Netcode cheats, virtual hyperinflation, development hell & box-office flops |
+| [Game Dev, Film & Virtual Economies](domains/05-media-and-craft/gamedev-film-media.md) | 129 | 29 | 100 | 26 | Netcode cheats, virtual hyperinflation, development hell & box-office flops |
 | [Music Production & Audio Mastering](domains/05-media-and-craft/music-audio.md) | 90 | 22 | 68 | 18 | Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals |
 | [Film, Photography & Data Viz](domains/05-media-and-craft/film-photography-viz.md) | 163 | 9 | 154 | 16 | 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts |
 | [Writing, Storytelling & Craft](domains/05-media-and-craft/writing-storytelling.md) | 83 | 6 | 77 | 13 | Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees |
@@ -221,10 +221,10 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for a
 ```text
 negative-space/
 ├── data/
-│   ├── diamond.jsonl        # 2,751 counter-intuitive Diamond S3 walls only (agent fast-scan concentrate)
-│   ├── code_provable.jsonl  # 3,563 code-provable walls tagged with 13 executable proof harnesses
-│   ├── informal.jsonl       # 8,599 irreducible informal-only postmortem/court/SEC/FDA/org walls
-│   ├── constraints.jsonl    # 12,162 unified 100% primary-blood corpus (0% Wikipedia, 5,902 obvious purged)
+│   ├── diamond.jsonl        # 2,816 counter-intuitive Diamond S3 walls only (agent fast-scan concentrate)
+│   ├── code_provable.jsonl  # 3,567 code-provable walls tagged with 13 executable proof harnesses
+│   ├── informal.jsonl       # 8,826 irreducible informal-only postmortem/court/SEC/FDA/org walls
+│   ├── constraints.jsonl    # 12,393 unified 100% primary-blood corpus (0% Wikipedia, 6,074 obvious purged)
 │   ├── oracle_routes.jsonl  # 509 offloaded static-analyzer rules routed to 36 deterministic CLI tools
 │   └── manifest.json        # Compact taxonomy, epistemic split & Diamond S3 stats
 ├── domains/                 # 85 Markdown catalogs grouped into 6 pillars (Diamond S3 + epistemic badges)

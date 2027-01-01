@@ -16,7 +16,7 @@ DATA = ROOT / "data"
 DOMAINS_DIR = ROOT / "domains"
 
 # Cumulative purged counts tracked across mining waves
-PURGED_OBVIOUS_COUNT = 5902
+PURGED_OBVIOUS_COUNT = 6074
 PURGED_WIKIPEDIA_COUNT = 1392
 
 VALID_PROOF_MODES = ("code_provable", "informal_only")
@@ -678,7 +678,7 @@ def main() -> None:
     (ROOT / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
     print(
-        f"REBUILT v3.2.0 CORPUS: {len(enriched):,} 100% primary-blood walls "
+        f"REBUILT v3.3.0 CORPUS: {len(enriched):,} 100% primary-blood walls "
         f"({cp_count:,} code_provable [{cp_pct}%] + {inf_count:,} informal_only [{inf_pct}%] | {s3_count:,} Diamond S3) + "
         f"{len(oracles):,} Layer-0 static oracle routes across {oracle_tools_count} tools ({unique_urls:,} unique URLs)"
     )

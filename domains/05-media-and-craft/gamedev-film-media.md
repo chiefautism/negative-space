@@ -1,9 +1,9 @@
-# Game Dev, Film & Virtual Economies (`124` walls · `29` code-provable [23.4%] · `95` informal-only · `23` Diamond S3)
+# Game Dev, Film & Virtual Economies (`129` walls · `29` code-provable [22.5%] · `100` informal-only · `26` Diamond S3)
 
 > Netcode cheats, virtual hyperinflation, development hell & box-office flops  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
 
 ### `MEDIA-002` — deterministic_lockstep (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER assume IEEE-754 compliance alone enables cross-platform deterministic lockstep networking or input-only replay sharing across differing CPUs, compilers, or optimization flags.
@@ -76,6 +76,12 @@
 - **WHEN:** When over 50% of daily/monthly active players rely on an in-game marketplace and drop rates are tuned downward to prevent global market saturation.
 - **WHY:** Global marketplace liquidity aggregates millions of players' drops simultaneously, forcing designers to nerf personal drop probabilities; buying upgrades with currency becomes strictly faster than slaying monsters, converting the core gameplay loop into spreadsheet arbitrage.
 - **PROOF:** Blizzard Diablo III (launched May 2012; GDC March 2013 panel by Jay Wilson and Travis Day): out of ~1M daily and ~3M monthly players, over 50% used the Gold/Real-Money Auction Houses regularly; Wilson admitted it "really hurt the game" and Day worked to "refocus players away from farming the auction house and onto farming monsters." ([source](https://www.pcgamer.com/diablo-3-auction-house-jay-wilson/))
+
+### `MEDIA-176` — channel_audience_segmentation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER force narrow, high-intent software tutorials onto a massive, broad lifestyle YouTube channel just to leverage existing subscriber count
+- **WHEN:** Pivoting from ad/sponsorship-driven general content to selling high-ticket digital products like $129–$149 Notion systems
+- **WHY:** Chasing broad browse-algorithm views causes severe creator burnout while diluting click-through rates and commercial intent, whereas a fresh search-intent channel attracts buyers actively hunting for a paid system.
+- **PROOF:** Thomas Frank burned out chasing views and sponsorships on his ~3M-subscriber main channel and launched a separate niche channel (Thomas Frank Explains) focused solely on Notion tutorials, doubling his income past $100K/mo ($2.5M+ total) via evergreen email funnels. ([source](https://www.youtube.com/watch?v=OKl0C3zg0LU))
 
 ### `MEDIA-001` — anti_cheat_architecture (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER trust the client as authoritative on player movement or pathing outcomes to mask network latency.
@@ -293,13 +299,25 @@
 - **WHY:** Even when appellate courts reject respondeat superior over independent contractors or vacate retroactive fines for unannounced APA policy shifts (following the 2004 Golden Globe Awards and Young Broadcasting orders), omitting available live video delay exposes broadcasters to future recklessness liability.
 - **PROOF:** In CBS Corp. v. FCC (535 F.3d 167, 3d Cir. July 21, 2008), the Third Circuit vacated the $550,000 Super Bowl XXXVIII fine under the APA for departing from prior fleeting-material policy and held talent were independent contractors, yet warned that failing to deploy available video delay on live broadcasts can satisfy statutory "recklessness" (DOJ OSG Cert Petition, 2008). ([source](https://www.justice.gov/osg/brief/fcc-v-cbs-corp-petition-0))
 
+### `MEDIA-175` — game_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER gate core progression in an indie text-based or idle RPG behind restrictive energy mechanics, banner ads, and pay-to-progress automation locks.
+- **WHEN:** When designing monetization mechanics for niche idle, incremental, or text-based RPGs targeting organic Reddit gaming communities.
+- **WHY:** Incremental RPG players treat stamina gates and forced ad banners as hostile pay-to-win friction incompatible with continuous background progression, triggering community review-bombing and stalling organic Reddit word-of-mouth.
+- **PROOF:** Kenneth Law (Harpagia, $155K/year solo mobile game) stalled early due to severe r/incremental_games and r/iosgaming backlash over energy systems and ad banners, only surging to $13K-$15K/mo after removing both in favor of a one-time premium unlock plus optional buff ads. ([source](https://www.youtube.com/watch?v=axH1e2cZSrw))
+
+### `MEDIA-177` — newsletter_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER bolt a paid subscription tier onto a sponsorship-funded B2B newsletter without proving non-cannibalizing demand
+- **WHEN:** When monetizing a creator-led marketing newsletter whose primary revenue engine is B2B sponsorships
+- **WHY:** Paywalled tiers split editorial bandwidth and cap free subscriber growth, directly shrinking the total reach and sponsorship inventory that power high-six-figure newsletter economics.
+- **PROOF:** While scaling Marketing Examined to $845,601/year primarily via sponsorships and organic X/SEO distribution, Alex Garcia launched and subsequently had to shut down a paid newsletter tier ("Growth Marketing Examined"). ([source](https://www.youtube.com/watch?v=5MaPEK-yVVY))
+
 ### `MEDIA-159` — marketing_ip_positioning (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT strip the defining genre or setting noun from a flagship adaptation's title out of knee-jerk panic over an unrelated box-office bomb.
 - **WHEN:** When studio marketing executives delete a recognizable planetary or genre anchor from an unfamiliar literary IP's title late in campaign rollout.
 - **WHY:** Removing the setting cue leaves general audiences unable to decode what a $300M+ spectacle is about from an obscure protagonist name alone, gutting opening-weekend awareness and forcing massive corporate write-downs.
 - **PROOF:** John Carter box-office postmortem (CBC News, Apr 2012): On a production and marketing budget exceeding $300M, Disney shortened "John Carter of Mars" to "John Carter," grossing ~$284M worldwide and forcing a $200M write-down that triggered Walt Disney Studios chairman Rich Ross's resignation. ([source](https://www.cbc.ca/news/entertainment/disney-film-boss-quits-after-200m-john-carter-flop-1.1284276))
 
-## Tier A — Empirical Failure Modes & Postmortems (60)
+## Tier A — Empirical Failure Modes & Postmortems (62)
 
 ### `MEDIA-166` — virtual_ecology_faucet_drain (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER create an automated or background earning mode that pulls OS sensor counters to mint inflationary utility tokens while bypassing the asset durability repair sink.
@@ -360,6 +378,18 @@
 - **WHEN:** Venue utilities install new protective relay equipment inside incoming switchgear vaults specifically to guard against prior stadium outage vulnerabilities ahead of a flagship live broadcast.
 - **WHY:** A defective or miscalibrated protective relay installed to prevent cable faults can nuisance-trip under mega-event broadcast and stadium load profiles despite passing earlier events, instantaneously severing venue power and live feeds.
 - **PROOF:** During Super Bowl XLVII on Feb 3, 2013, a newly installed Entergy New Orleans protective relay in the Superdome switchgear "vault"—added after the 2011 Candlestick Park MNF outage and trouble-free during Jan 2013's Sugar Bowl—failed and tripped the split incoming substation feed, cutting half the stadium lights and halting the live CBS telecast for 34 minutes (The Guardian / NBC Sports, Feb 8, 2013). ([source](https://www.theguardian.com/sport/2013/feb/08/super-bowl-blackout-power-device))
+
+### `MEDIA-178` — web_game_monetization (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT lock the core daily loop of a viral casual web game behind a hard subscription paywall before capturing ad-monetized scale
+- **WHEN:** Monetizing a high-volume, short-session browser game built for daily social sharing
+- **WHY:** Gating the core daily challenge behind a paywall kills the group-chat FOMO and social sharing loop (53% share rate) required to hit hundreds of thousands of MAU, forfeiting high-margin programmatic display ad revenue for negligible subscription volume.
+- **PROOF:** Frank Michael Smith kept GeoSports' core daily trivia game free—scaling to 700K MAU and $40K+/month with $30K-$35K/month coming from programmatic web ads and the remainder from optional GeoGames Pro subscriptions. ([source](https://www.youtube.com/watch?v=s9aLA4IOSZE))
+
+### `MEDIA-179` — short_form_algorithm_decay (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT stop filming short-form videos yourself or keep UGC creators repeating formats that worked several months ago
+- **WHEN:** When managing an active TikTok/Instagram creator network after your initial viral app-install templates start fatiguing
+- **WHY:** Short-form platform algorithms expire winning formats within months, and creators disregard direction from founders who no longer test hooks in the feed themselves.
+- **PROOF:** Jay Raavi (NomadTable) remained one of his app's top-performing creators alongside ~60 contracted creators specifically to detect dying formats early and retain credibility when directing creative pivots. ([source](https://www.youtube.com/watch?v=0sO2OSN3jZw))
 
 ### `MEDIA-021` — anti_cheat_architecture (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** DO NOT expose an atomic REST API backend for a browser strategy/simulation game and expect client-side anti-bot defenses to stop automation.

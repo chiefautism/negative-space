@@ -1,9 +1,9 @@
-# Venture Capital, Boards & M&A (`182` walls · `13` code-provable [7.1%] · `169` informal-only · `48` Diamond S3)
+# Venture Capital, Boards & M&A (`190` walls · `14` code-provable [7.4%] · `176` informal-only · `48` Diamond S3)
 
 > SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (111)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (118)
 
 ### `VC-168` — ratchet_warrant_death_spiral (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT issue reset/full-ratchet warrants or variable-rate convertibles paired with S-1 resale registrations and 4.99%/9.99% ownership blockers to bridge a clinical cash gap.
@@ -220,6 +220,12 @@
 - **WHEN:** When raising or investing in a traditional Entrepreneurship Through Acquisition (ETA) search fund targeting a single lower-middle-market acquisition.
 - **WHY:** Aggregate asset-class returns are heavily skewed by an 11% right-tail cohort generating >10x MOIC; at the individual fund level, over one-third fail to buy anything (losing 100% of search capital) and nearly one-third of closed acquisitions lose money.
 - **PROOF:** 2024 Stanford Search Fund Study (US/Canada search funds since 1984 through Dec 2023): despite 35.1% aggregate pre-tax IRR and 4.5x MOIC, 37% of concluded search funds never acquire a company, 31% of acquisitions result in a loss (~66% partial loss, ~34% total 0x wipeout), and 27% of positive exits return only 1x-2x. ([source](https://www.gsb.stanford.edu/faculty-research/case-studies/2024-search-fund-study))
+
+### `VC-255` — spv_fee_math (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER layer multi-tier SPV-into-SPV carry (~40%) or deduct heavy upfront management fees on top of 20% syndicate carry
+- **WHEN:** Structuring Special Purpose Vehicles (SPVs) or secondary access vehicles for retail and accredited LPs
+- **WHY:** Upfront setup and management fees are deducted straight from invested principal rather than buying shares, turning 2x-3x gross paper outcomes into weak net returns that drive LP churn.
+- **PROOF:** Alex Pattis (Riverside Ventures / Last Money In, Starter Story) documented how standard SPV fee stacks (20% carry, 1%-10% admin fees, 0%-20% management fees, and ~40% stacked carry in SPV-into-SPV AI deals) erode principal, leading Riverside to drop management fees on non-lead deals. ([source](https://www.youtube.com/watch?v=p3xa6mpxvOY))
 
 ### `VC-001` — bankruptcy_asset_carveouts (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not assume a day-one Chapter 11 stalking-horse Asset Purchase Agreement will absorb every subsidiary in the filing debtor group.
@@ -653,6 +659,36 @@
 - **WHY:** Multi-quarter idiosyncratic earnings collapse clears the "durationally significant" MAE bar while ~20%-of-equity compliance remediation breaches regulatory reps—and Delaware's pro-sandbagging rule defeats seller claims that diligence put the buyer on notice.
 - **PROOF:** In Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018), Vice Chancellor Laster upheld Fresenius's April 22, 2018 termination of its $34/share acquisition—Delaware's first post-trial MAE termination—after Akorn's 2017 EBITDA fell 86% YoY (Q2-Q4 YoY operating income drops of 84%, 89%, 292%) and falsified FDA data created ~$900M (21% of equity value) in remediation liability. ([source](https://www.cozen.com/news-resources/publications/2018/a-delaware-first-chancery-court-upholds-termination-of-merger-based-on-mae))
 
+### `VC-250` — freemium_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER run a compute- and bandwidth-heavy browser media tool 100% free for over a year expecting raw user count alone to win VC backing.
+- **WHEN:** When operating a browser-based video, audio, or AI rendering tool on bootstrapped savings before institutional fundraising.
+- **WHY:** Unmonetized media processing drains founder runway while signaling to accelerators like YC that users will not pay; gating clean exports behind a watermark paywall tests real commercial value in 48 hours without blocking free acquisition.
+- **PROOF:** Sabba Keynejad (VEED.io, $40M+ ARR) ran VEED completely free for over a year after failing with The Ember, got rejected at the 2019 Y Combinator final interview for making $0, then shipped an export watermark paywall in 48 hours and got 20 paying users on day one. ([source](https://www.youtube.com/watch?v=PSx0vcUY-sk))
+
+### `VC-251` — ma_execution_and_cashflow (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enter a 6-to-7-month SaaS acquisition process with high personal burn and investor buyouts without separate cash runway
+- **WHEN:** Negotiating and closing a founder-led SaaS sale on marketplaces like Acquire.com while still funding operations and personal obligations
+- **WHY:** Due diligence and closing timelines stretch 6–7 months while founder focus freezes into a "sales coma," draining operating cash and forcing founders into emergency credit-card and personal debt just to avoid defaulting before wire settlement.
+- **PROOF:** Jeremy Redman scaled TaskMagic to $3M+ ARR and sold for mid-seven figures, but during the 6–7-month Acquire.com closing window he fell into a "sales coma," bought out early investors, covered a $9,000/mo mortgage, and racked up $250,000 in personal debt ($50,000 on credit cards). ([source](https://www.youtube.com/watch?v=iVy5J7iE-3Q))
+
+### `VC-252` — ma_earnout_structuring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a headline acquisition valuation as realized cash when the bulk of payout is locked inside aggressive multi-year revenue earnouts.
+- **WHEN:** Evaluating or negotiating an acquisition LOI for a bootstrapped SaaS business.
+- **WHY:** Heavy earnout structures shift post-exit execution risk onto the founders while stripping operational autonomy, turning a supposed exit into years of high-stress quota grinding for contingent payout.
+- **PROOF:** Tibo and Tom Jacquesson's ~$10M headline exit of Tweet Hunter and Taplio to lempire paid only $2M upfront with $8M structured as an earnout tied to aggressive multi-year revenue growth, causing intense operational and psychological strain. ([source](https://nocodeexits.substack.com/p/the-10-million-exit-that-became-a))
+
+### `VC-253` — micro_acquisitions (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT expect 3x-5x SaaS exit multiples when traffic depends on daily manual short-form posting and Google AdSense
+- **WHEN:** Building browser utility or gaming web properties monetized by display ads with the goal of a cash exit
+- **WHY:** Buyers price founder-dependent daily posting grinds and AdSense/school-filter policy exposure as buying a volatile job rather than durable software equity, compressing exit valuations below 1x annual revenue.
+- **PROOF:** Maddox Schmidlkofer (DuckMath, Starter Story) posted 9-12 videos/day via Repurpose.io to hit 150K+ DAU (1.5M MAU) and $15K-$20K/mo via AdSense, yet sold DuckMath to FreezeNova for $120,000 (<1x annual run-rate). ([source](https://www.youtube.com/watch?v=qIlX7cQ2UdU))
+
+### `VC-254` — vc_syndicates (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER commit to a founder as if you control blind-pool fund capital when raising deal-by-deal SPV allocations
+- **WHEN:** Syndicating startup allocations on tight closing deadlines from accredited LPs without locked-in fund commitments
+- **WHY:** Deal-by-deal LPs evaluate deals a la carte and churn unpredictably; falling short of minimum SPV thresholds forces canceled deals, out-of-pocket shortfalls, or emergency LP fee hikes.
+- **PROOF:** Alex Pattis (Riverside Ventures / Last Money In, Starter Story, $60M+ invested) warned that syndicate leads pretending to be traditional funds blow founder trust and suffer canceled SPVs when window-shopping LPs fail to hit minimum check thresholds. ([source](https://www.youtube.com/watch?v=p3xa6mpxvOY))
+
 ### `VC-206` — revenue_quality_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER pay software-multiple valuations before reconciling revenue mix against purchase-order margins, end-customer delivery, and reciprocal deals
 - **WHEN:** When valuing a high-margin SaaS or enterprise software target whose top-line growth depends on channel resellers, OEM bundles, or hardware appliances
@@ -671,7 +707,13 @@
 - **WHY:** Courts evaluate good faith across the whole executory record; buyers who withhold concerns, manufacture pretextual insolvency/MAE opinions, or materially breach regulatory efforts covenants forfeit termination defenses and face damages or specific performance.
 - **PROOF:** In Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018), the court contrasted Fresenius—which shared whistleblower findings, explored ways to salvage the deal, and abandoned a one-week antitrust delay tactic—with the buyers in Hexion v. Huntsman (2008) and IBP v. Tyson, who lost because they manufactured issues solely for litigation. ([source](https://www.cozen.com/news-resources/publications/2018/a-delaware-first-chancery-court-upholds-termination-of-merger-based-on-mae))
 
-## Tier A — Empirical Failure Modes & Postmortems (61)
+### `VC-257` — ma_financial_due_diligence (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT enter M&A due diligence with internal P&Ls that mix cash and accrual accounting without bank-statement and tax-return reconciliation
+- **WHEN:** When preparing monthly closes and financial data rooms to sell an online business to private equity or strategic buyers
+- **WHY:** Inconsistent accounting methods and discrepancies between internal P&Ls, bank statements, and filed tax returns cause sophisticated buyers to halt deals immediately—the #1 diligence killer.
+- **PROOF:** Thomas Smale (FE International, $1.1B+ in M&A sales) identifies messy books—mixing cash and accrual reporting or missing clean month-end closes—as the #1 reason online business acquisitions collapse in due diligence. ([source](https://my-cpe.com/insights/news-and-insights/business/the-hidden-red-flags-that-are-killing-m-a-deals))
+
+## Tier A — Empirical Failure Modes & Postmortems (62)
 
 ### `VC-097` — capital_budgeting_real_options (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT model the real option to abandon an investment as a call option or omit exit flexibility when valuing uncertain capital projects.
@@ -1026,6 +1068,12 @@
 - **WHEN:** When a startup cannot support its prior post-money valuation and insiders propose structured flat terms or a new lead demands a fixed post-round stake.
 - **WHY:** When a new investor demands a fixed post-round stake after prior anti-dilution adjustments, 100% of the extra adjustment shares are carved out of founders and employees; worse, flat-round 2x preferences or warrants permanently subordinate common equity far below an honest broad-based down round.
 - **PROOF:** Equidam (2026) and 1752vc (2026): Cooley Q2 2026 logged 12.1% down rounds (peaking at 33% in Q1 2024) and 8.4% pay-to-play; 1752vc demonstrates a flat round with 2x participating preference leaves common worse off at exit than a clean down round. ([source](https://www.1752.vc/learn/down-round))
+
+### `VC-256` — follow_on_allocations (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT count on slow retail SPV LP fundraising timelines to secure tight-deadline Series A or growth follow-on allocations
+- **WHEN:** Managing pro-rata or follow-on rounds for breakout companies backed earlier via an angel syndicate
+- **WHY:** Fast-moving Series A/growth rounds and ROFR windows close before deal-by-deal LPs wire commitments, locking syndicate leads out of their highest-upside winners.
+- **PROOF:** Alex Pattis (Riverside Ventures / Last Money In, Starter Story) identified this "allocation paradox": even with strong founder relationships in breakout portfolio companies, syndicates miss follow-on rounds when ROFRs and slow LP commitment speeds clash with fast institutional closes. ([source](https://www.youtube.com/watch?v=p3xa6mpxvOY))
 
 ### `VC-112` — founder_office_hours_scheduling (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT scatter office hours or external appointments across the workday instead of clustering them strictly at the end of the day.

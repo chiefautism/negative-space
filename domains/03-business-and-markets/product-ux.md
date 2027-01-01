@@ -1,9 +1,9 @@
-# Product Design, UX & Human Factors (`90` walls · `3` code-provable [3.3%] · `87` informal-only · `14` Diamond S3)
+# Product Design, UX & Human Factors (`134` walls · `3` code-provable [2.2%] · `131` informal-only · `32` Diamond S3)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
 
 ### `UX-112` — medical_device_ui_concurrency (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER rely on shared cursor-position state flags to infer that prescription or form editing is finished during asynchronous hardware transitions
@@ -52,6 +52,78 @@
 - **WHEN:** When safety-critical clinical or industrial consoles experience frequent nuisance pauses and expose a single-key "Proceed" override after developer error codes.
 - **WHY:** Habitual harmless halts condition operators to treat pauses as routine throughput friction and reflexively hit "Proceed"; when an opaque fault code masks a catastrophic overdose paired with a misleading underdose readout, single-key resumption repeats the lethal exposure.
 - **PROOF:** Leveson & Turner, Safeware Appendix A (March 21, 1986, ETCC Tyler, TX): Therac-25 halted with undocumented "malfunction 54" ("dose input 2" meaning too high or too low) and showed 6 monitor units delivered of 202 requested; accustomed to frequent benign pauses, the operator pressed "P" (Proceed), delivering a second massive overdose before the patient pounded on the shielded room door. ([source](https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf))
+
+### `UX-138` — paywall_sequencing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER drop new consumer mobile app users into an open explore-first free browse mode before showing the paywall after personalized onboarding.
+- **WHEN:** When configuring onboarding and Superwall or RevenueCat paywall triggers for consumer AI and beauty/utility mobile apps.
+- **WHY:** Unrestricted free exploration dissipates the peak intent created during personalized onboarding and lets curiosity-driven TikTok traffic bounce without ever confronting a purchase decision.
+- **PROOF:** Nicole Cheung (Glam Up & Sprout, $150K+/mo MRR each, 1M users in 6 months) ran Superwall A/B tests showing that placing a hard paywall immediately after personalized onboarding beat an explore-first layout by 50% in conversion rate. ([source](https://www.youtube.com/watch?v=32vqaJa90kw))
+
+### `UX-140` — mobile_onboarding_paywalls (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER let users freely explore a habit or utility mobile app before presenting the paywall
+- **WHEN:** Designing onboarding and paywall placement for an iOS consumer habit or utility app
+- **WHY:** Once users sample the free core utility, urgency evaporates and upgrade rates collapse; placing a hard paywall immediately after an onboarding flow that frames and agitates the user's pain multiplies conversion.
+- **PROOF:** Steven Cravotta (Puff Count) saw poor conversion letting users try the quit-vaping app for free before the paywall, and jumped free-to-paid conversion to 20-25% ($40K+ MRR) by switching to a hard paywall right after problem-agitating onboarding. ([source](https://www.youtube.com/watch?v=hKqLceTPLWM))
+
+### `UX-141` — ai_workflow_ux (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT ship a ComfyUI-style node-graph editor as the primary interface for domain professionals like architects and designers
+- **WHEN:** Building an AI image or rendering SaaS for non-engineer vertical practitioners who want fast client deliverables
+- **WHY:** Exposing node wiring and raw prompt engineering forces domain users to learn ML plumbing instead of getting client-ready output, stalling revenue near zero for years even when the underlying generation model is strong—until replaced by a guided conversational assistant.
+- **PROOF:** Piotr Obidowski spent 5 months building a flexible node-based editor for Visualizee and stayed stuck at $100–$150/month for 2 years; ripping out the node editor for a ChatGPT-style assistant ("Vizzy") that asks follow-up questions scaled revenue to ~$10K/month ($8K+ MRR). ([source](https://www.youtube.com/watch?v=TUN8Y8__QGU))
+
+### `UX-148` — mobile_monetization_paywalls (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER gate a consumer habit-tracker or gamified mobile app behind an immediate hard paywall before users can experience or share the core loop.
+- **WHEN:** Monetizing consumer habit, wellness, or gamified mobile apps that rely on organic peer sharing.
+- **WHY:** Forcing a hard paywall upfront prevents casual users from testing or sharing the product, strangling organic word-of-mouth loops before conversion can compound.
+- **PROOF:** Edwin (Levla, $20K/month habit tracker) rejected the conventional X/Twitter hard-paywall playbook in favor of a soft paywall with free trials, noting immediate hard paywalls kill organic word-of-mouth sharing loops. ([source](https://www.youtube.com/watch?v=_QlLLz8TbzQ))
+
+### `UX-150` — paywall_onboarding (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER show a cold subscription paywall on first app open before walking the user through a multi-step diagnostic onboarding flow.
+- **WHEN:** When converting cold TikTok or Instagram ad traffic on consumer AI self-improvement or utility apps.
+- **WHY:** Ad-click visitors have zero sunk investment or proof of tailored relevance; hitting them with a paywall before generating a personalized insight craters trial-to-paid conversion and breaks CAC payback.
+- **PROOF:** Will Baker (Glowly) routes users through a 12-to-15-step onboarding funnel that computes a personalized insight right before the paywall, lifting conversion to sustain ~$16 CAC vs $30-$35 LTV. ([source](https://www.youtube.com/watch?v=zrsGDDLP7WM))
+
+### `UX-155` — mobile_paywall_timing_and_churn (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expose the core AI output for free before a hard paywall on single-session curiosity mobile apps
+- **WHEN:** Monetizing consumer mobile AI apps (face rating, texting help, quick diagnostics) acquired via viral short-form video trends
+- **WHY:** Once a user satisfies their immediate curiosity with one free scan or reply, motivation collapses and they churn permanently without ever converting to a paid trial.
+- **PROOF:** Blake Anderson (RizzGPT / PlugAI, Umax, Cal AI) relied on interactive onboarding quizzes and Superwall-tested hard paywalls placed immediately after a user uploads a selfie or chat screenshot—before showing results—specifically because curiosity-driven viral apps suffer rapid 1-to-2-session churn if users get their answer upfront. ([source](https://www.youtube.com/watch?v=5u9u8yzPEpA))
+
+### `UX-158` — mobile_paywall_architecture (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch a paid-TikTok-acquired consumer mobile AI app with a soft paywall or multi-day free trial.
+- **WHEN:** When acquiring cold mobile app users via paid TikTok ads rather than free organic search.
+- **WHY:** Paid ad networks require immediate cash payback; hiding monetization behind 3-to-7-day trials delays revenue collection, cuts Day-1 ARPU, and starves ad budgets before trial conversions arrive.
+- **PROOF:** Timo Köhler scaled ChartDetector AI to $50K-$56K/month working ~20 hours/month by enforcing an aggressive hard paywall on first open with zero free trials after outcome-based onboarding, maintaining ~2.2x 7-day ROAS. ([source](https://www.youtube.com/watch?v=DPb-M0Vt4uI))
+
+### `UX-159` — mobile_paywall_sequencing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT place a mandatory account-registration or login screen ahead of the hard paywall after an interactive mobile-app onboarding quiz.
+- **WHEN:** When designing the first-run onboarding and monetization funnel for a subscription consumer mobile app.
+- **WHY:** Forcing account creation before showing the paywall introduces unnecessary authentication friction that breaks conversion momentum right after personalized-plan generation, leaking high-intent buyers before checkout.
+- **PROOF:** Julian Gargicevich placed Gravl's hard paywall immediately after the onboarding quiz and personalized workout plan summary—before the user ever reaches the login screen—capturing his first paid subscriber within 10 minutes of launching ads and scaling to $400K/month across 70K+ subscribers. ([source](https://www.youtube.com/watch?v=2dfMUtHlQik))
+
+### `UX-169` — paywall_onboarding_flows (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT drop users directly into a restricted free tier when they close your initial mobile onboarding paywall without triggering a reverse trial.
+- **WHEN:** When designing the first-session paywall dismissal path and trial mechanics for a freemium subscription mobile app.
+- **WHY:** Users who dismiss an upfront paywall before experiencing Pro utility never feel loss aversion for premium features, stranding paywall conversion below 1%—whereas granting a 7-day free Pro reverse trial hooks usage first and lifts paid conversion by an order of magnitude.
+- **PROOF:** John McEvoy (Momego) initially converted just 0.5% of users after switching to subscriptions; across ~10 onboarding/paywall A/B tests—including a reverse trial offering 1 free week of Pro upon closing the paywall—conversion jumped 16x from 0.5% to 8%, scaling Momego to $30K+ MRR. ([source](https://www.youtube.com/watch?v=T5zMsTw8GWQ))
+
+### `UX-171` — pricing_and_retention (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT price a two-player or couples consumer app on an individual per-seat subscription without a synchronized daily two-way habit loop.
+- **WHEN:** When designing monetization and retention mechanics for a paired-user consumer app such as couples, roommate, or co-parenting tools.
+- **WHY:** Individual billing creates friction because if one partner declines to pay or cancels, the remaining partner loses shared utility and churns—collapsing Day-30 retention into single digits unless billing covers the couple unit and a daily mutual loop anchors both users.
+- **PROOF:** An Nayal (Flamme, -VlJIgj6gM4) saw Day-30 retention stall at 4.2% despite PR spikes before lifting D30 retention above 50% with a daily two-partner question habit loop and pricing per couple/household rather than per person. ([source](https://www.botsi.com/blog/price-power-an-nayal-flamme-retention-tiktok))
+
+### `UX-173` — usage_based_pricing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT lock intermittent utility or B2B calling tools behind mandatory recurring monthly per-seat subscriptions
+- **WHEN:** When monetizing sporadic-use utilities like browser-based international calling or pay-per-use telecom tools
+- **WHY:** Occasional callers and business teams reject paying monthly subscription fees for idle seats, causing pre-checkout abandonment and immediate post-call cancellation churn.
+- **PROOF:** Denis Yurchak avoided rigid recurring subscriptions on Yadaphone, using pay-as-you-go minute credits plus $100 shared enterprise credit pools with zero per-seat fees—losing only 1 enterprise customer across dozens of tracked accounts. ([source](https://www.youtube.com/watch?v=88BbTpbWVpY))
+
+### `UX-181` — launch_churn_filtering (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT pivot your B2B SaaS positioning or slash $100/month pricing in panic when 50% of Product Hunt or Hacker News signups churn in month one
+- **WHEN:** When a tech-community launch spike generates ~$10K MRR in month one followed immediately by a ~50% wave of cancellations
+- **WHY:** Launch aggregators flood products with non-ICP curiosity seekers who never retain; slashing prices or altering the product for them destroys $1,700+ B2B LTV from real business buyers.
+- **PROOF:** Bhanu Teja (SiteGPT) saw nearly 50% of his ~$10K month-1 Hacker News/Product Hunt users churn immediately; holding his ~$100/mo B2B tier retained ~130 real businesses at $1,700–$1,800 LTV (~$13K MRR). ([source](https://www.youtube.com/watch?v=Adl5_lJfkEE))
 
 ### `UX-001` — dark-patterns (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely solely on self-reported UI selection prompts without systemic penalties, constraints, or counter-incentives when users choose between free and paid tiers on an unmonitored resource.
@@ -155,13 +227,115 @@
 - **WHY:** Mechanical switch chatter or un-debounced key polling duplicates a single "0" press into "00", silently multiplying the programmed infusion rate by 10x; without visible per-digit echo verification and hard drug-library rate bounds, the pump delivers a lethal overdose.
 - **PROOF:** FDA Examples of Reported Infusion Pump Problems (2005-2009: ~56,000 adverse event reports including injuries and deaths, 87 pump recalls): FDA explicitly documented infusion pump "key bounce" software failures interpreting a single keystroke as multiple keystrokes—turning a programmed 10 mL/hour infusion rate into 100 mL/hour. ([source](https://www.fda.gov/medical-devices/infusion-pumps/examples-reported-infusion-pump-problems))
 
+### `UX-142` — mobile_paywall_onboarding (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER bury a consumer mobile app paywall deep inside the experience where fewer than 20% of installers ever reach it
+- **WHEN:** Designing onboarding and monetization placement for a consumer AI utility iOS or Android mobile app
+- **WHY:** If 80% of downloads drop off before seeing the paywall, paid or viral top-of-funnel acquisition leaks 4 out of 5 monetization opportunities; surfacing a simplified paywall early in onboarding can triple daily revenue without extra traffic.
+- **PROOF:** Louis-David Paul-Hus discovered only ~20% of GlowUp users were seeing the paywall alongside an overly complex multi-option pricing layout; repositioning the paywall and simplifying tiers via Adapty A/B tests tripled daily revenue and scaled MRR from $30K to ~$100K ($1.2M ARR). ([source](https://www.youtube.com/watch?v=LYdJ3dfNCVs))
+
+### `UX-144` — b2b2c_guest_friction (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER gate a B2B2C restaurant waitlist SMS link behind a mandatory consumer app download and account signup
+- **WHEN:** Designing customer-facing queue/waitlist status notifications for hospitality or local service venues
+- **WHY:** Walk-in guests abandon or miss table-ready alerts while wrestling with App Store downloads and login forms, creating host-stand bottlenecks that incumbents inflict and opening an instant wedge for zero-app mobile web links.
+- **PROOF:** Joe Rozek built Waitly ($41K MRR) directly after a Yelp waitlist SMS link forced him to download the Yelp app and sign up just to view his brunch queue spot—by the time he logged in, his table was ready. ([source](https://www.youtube.com/watch?v=a1EXyJlSx9g))
+
+### `UX-146` — onboarding_and_activation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER gate an AI utility tool behind mandatory account signup before strangers can run one free test output
+- **WHEN:** When launching or growing a self-serve AI web tool reliant on cold search or social traffic
+- **WHY:** Cold visitors abandon registration forms before experiencing output quality, choking both top-of-funnel signups and paid conversion. Offering an ungated single-task free tool removes friction, captures high-intent SEO traffic, and proves value before requesting an account or upgrade.
+- **PROOF:** Berkan Cesur (SoundBoost.ai, Starter Story) made only $80,000 total over his first ~21 months while locking AI audio mastering and stem-splitting behind a rigid signup wall; launching a free, no-signup SEO vocal remover 10x'd monthly signups (3,000 to 30,000), lifted mastering conversion from 4% to 17%, and drove $165,000 in 4 months ($45K+/month). ([source](https://www.youtube.com/watch?v=orF-zpB9eTI))
+
+### `UX-147` — mobile_paywall_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ship a mobile utility app with an overly crippled freemium tier instead of a hard paywall with a 7-day free trial
+- **WHEN:** When monetizing a consumer iOS utility or AI tracker app distributed via short-form social traffic
+- **WHY:** A heavily restricted free tier frustrates new installers immediately after download, generating negative App Store reviews while converting poorly. An upfront hard paywall with a 7-day free trial sets clear expectations, lets committed users evaluate the full product, and protects store ratings.
+- **PROOF:** Florian Vates (MonAI, Starter Story) stalled around ~$300/month MRR for ~1.5 years while offering a severely limited freemium version that drew user complaints; replacing it with an upfront hard paywall paired with a 7-day free trial upon download significantly increased both conversion rates and App Store ratings. ([source](https://www.youtube.com/watch?v=rGLXc1GmsaI))
+
+### `UX-153` — workflow_automation_vs_chore_dashboards (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ship a self-serve detection dashboard for tedious compliance or enforcement work where users still execute the takedowns themselves
+- **WHEN:** Designing B2B SaaS for menial, multi-step operational chores like DMCA takedowns, marketplace complaints, or compliance filings
+- **WHY:** Detection is rarely the customer bottleneck; handing time-strapped operators a dashboard of instructions just creates another unworked to-do list, causing zero activation even at a $0 price point.
+- **PROOF:** Oliver Brocato (Bustem / Pasta) initially built a self-serve brand-protection SaaS that flagged counterfeiters and gave brands step-by-step takedown instructions; he gave it free to ~30 beta brands and 0 used it, before pivoting to AI detection + human enforcement specialists at $1,500-$5,000/mo (~$3K avg) and reaching $600K MRR. ([source](https://www.youtube.com/watch?v=PoEJ9t9rUb4))
+
+### `UX-154` — retention_and_agentic_workflows (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER compete as a manual-only scheduling dashboard in a red-ocean social media category without automated execution loops
+- **WHEN:** Building productivity or social-publishing SaaS where user motivation drops off after the initial setup week
+- **WHY:** Manual schedulers rely on daily user willpower; once users fall behind on content creation, the dashboard becomes dead weight and triggers massive double-digit monthly churn unless automated agents keep workflows running.
+- **PROOF:** Nevo David (Postiz) faced 15%-28% monthly churn when Postiz operated as a manual social scheduler in a red ocean against Buffer and Hootsuite; refactoring architecture so scheduled posts never fail, adding publishing streaks, and pivoting to agentic AI workflows (MCP servers and API autopilot) cut churn to 13%-14% and scaled MRR from $17K to $143K in 4 months. ([source](https://www.youtube.com/watch?v=n7Obxh9-Rc8))
+
+### `UX-160` — paywall_value_gating (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT reveal the core personalized quiz output for free and rely on secondary features to convert anxious consumer-app users on a downstream paywall.
+- **WHEN:** When monetizing a consumer utility or self-improvement mobile app built around an interactive diagnostic quiz.
+- **WHY:** Once users see their primary answer (such as a score or prediction) for free, their emotional urgency evaporates immediately, collapsing conversion rates on downstream annual or weekly subscription prompts.
+- **PROOF:** Michael Que's Go Tall has teen users input age, parents' heights, and habits in an onboarding quiz, then locks the ultimate payoff—the final height prediction and custom growth plan—behind a strict Superwall paywall ($35-$60+/year), scaling to $100K+/month. ([source](https://www.youtube.com/watch?v=EQfZCe3MkTU))
+
+### `UX-161` — b2b2c_onboarding (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER force event participants or tournament players to download a native mobile app to view live scores
+- **WHEN:** Designing venue or event SaaS where end-users only interact on-site during a single-day event
+- **WHY:** App-store login and download friction causes roughly half of on-site participants to abandon the app, breaking live leaderboards and forcing venue staff back onto manual paper workflows.
+- **PROOF:** Matt Robinson (Live Tourney, Starter Story) displaced incumbent Golf Genius across 150-200+ courses ($30K-$40K/mo, $350K+ ARR) after noting "ask a field to download an app and half of them won't," using a browser QR code on paper scorecards instead. ([source](https://www.youtube.com/watch?v=2_lpZ503ZGg))
+
+### `UX-163` — developer_tool_onboarding (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER require developers to supply live production database credentials or install an unproven binary to see first-run value in a dev tool.
+- **WHEN:** Launching an early-stage database, observability, or AI developer tool to security-conscious engineers with zero prior brand trust.
+- **WHY:** Engineers treat handing over production credentials or installing unverified binaries as unacceptable security and supply-chain risks, killing top-of-funnel activation before trust can form.
+- **PROOF:** Jonathan Fishner (ChartDB, $9K MRR) initially built an AI database client that stalled because developers refused to hand over DB credentials or install unknown software; pivoting to a zero-signup browser app accepting one pasted schema query hit 1,500+ GitHub stars in 72 hours. ([source](https://www.youtube.com/watch?v=7vz6b_Ohdl0))
+
+### `UX-166` — subscription_credit_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER reset unused monthly AI generation credits to zero at billing renewal for cyclical-demand SaaS users.
+- **WHEN:** When structuring recurring credit subscriptions for AI rendering tools like real estate staging where client volume fluctuates monthly.
+- **WHY:** Expiring paid credits each month triggers acute loss-aversion panic cancellations during slow listing months, whereas rolling over unused credits and offering a 10-for-12 annual tier removes the penalty for staying subscribed.
+- **PROOF:** Pauline Clavelloux (IACrea, €10k–€13k MRR / $100K+ ARR) found that resetting monthly AI home-staging credits drove churn during quiet months; enabling credit rollover and adding a 10-for-12 annual plan sharply reduced monthly churn. ([source](https://www.youtube.com/watch?v=mjCa8IFjM2E))
+
+### `UX-167` — retention_and_pmf (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave a viral LLM wrapper positioned as a single-use 'chat with your PDF' novelty instead of embedding it into recurring business workflows.
+- **WHEN:** When an AI tool goes viral on social media during a new model/API wave and pulls in thousands of curiosity signups.
+- **WHY:** Novelty signups upload one document out of curiosity and cancel within 30 days—producing ~27% month-one churn—forcing endless top-of-funnel acquisition until replaced by persistent website customer-support widgets and live tool integrations.
+- **PROOF:** Yasser Elsaid (Chatbase, $1M ARR in 117 days) suffered ~27% first-month churn early on because users treated 'chat with a PDF' as a fleeting novelty, forcing daily iterations into business website support agents and integrations (Stripe, Shopify, Cal.com). ([source](https://www.youtube.com/watch?v=E_sPvPHwpuk))
+
+### `UX-168` — plugin_defensibility (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT build standalone paid plugins around simple single-feature utilities that users or host platforms can easily replicate.
+- **WHEN:** When selecting new micro-SaaS or ecosystem plugin ideas on platforms like WordPress, WooCommerce, or Shopify.
+- **WHY:** Customers increasingly generate lightweight custom code snippets via AI vibecoding while core platform updates absorb simple add-on features, wiping out new-buyer demand for shallow utilities.
+- **PROOF:** Katie Keith (Barn2 Plugins, $11M+ lifetime revenue) analyzed her 20-plugin portfolio's 48%-58% new-sales drop and found easily replaceable utilities plunged while deeply integrated sticky infrastructure plugins kept growing (renewals held ~74% of revenue). ([source](https://www.youtube.com/watch?v=9sJ2R0rM3CA))
+
+### `UX-170` — paywall_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch a consumer app with all core features free and then retroactively lock those existing features behind a paywall when cash runs low.
+- **WHEN:** When introducing subscription paywalls to an existing free consumer mobile app after prioritizing user growth over day-one revenue.
+- **WHY:** Existing users treat previously free workflows as a baseline entitlement and reject retroactive paywalls with backlash and churn, forcing founders to keep legacy features free forever and restrict paywalls strictly to newly built, user-requested capabilities.
+- **PROOF:** An Nayal (Flamme, -VlJIgj6gM4) launched with zero monetization, nearly ran out of cash, and hit user backlash trying to paywall existing features ("if you give something for free and you ask them to pay later, people are not happy"), forcing a pivot to paywall only newly requested features. ([source](https://www.botsi.com/blog/price-power-an-nayal-flamme-retention-tiktok))
+
+### `UX-172` — retention_and_activation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ship a workflow SaaS that only organizes manual dashboard clicks when AI agents can execute the end-to-end work
+- **WHEN:** When building productivity or scheduling SaaS tools competing against legacy click-heavy dashboards like Hootsuite or Buffer.
+- **WHY:** Forcing users to manually draft, configure, and click through another dashboard leaves the core labor burden on the customer, causing rapid workflow fatigue and heavy early-month subscription cancellations once initial novelty fades.
+- **PROOF:** Nevo David (Postiz) bled 26%–28% monthly churn while operating as a manual social-scheduling dashboard; rebuilding Postiz into an agentic platform connected to Claude, ChatGPT, and MCP workflows to automate execution dropped monthly churn into the teens. ([source](https://www.youtube.com/watch?v=RPM4ImzcIFc))
+
+### `UX-178` — throughput_queue_constraints (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER let 'unlimited' flat-rate subscription clients submit multiple concurrent active requests at the same time
+- **WHEN:** Structuring fulfillment SLAs for an unlimited-queue productized design or dev subscription
+- **WHY:** Unbounded parallel requests allow clients to swamp a solo operator's capacity overnight, breaking 24-48 hour turnaround promises, triggering founder burnout, and spiking cancellations when delivery lags.
+- **PROOF:** Brett Williams prevented client overload and burnout at DesignJoy ($1.3M+/yr, $4,995/mo tier) by enforcing a strict 'one active request at a time' rule on Trello, keeping 24-48 hour turnarounds predictable and minimizing churn. ([source](https://www.youtube.com/watch?v=dXKzST0FE-A))
+
 ### `UX-103` — unversioned_platform_surface_breakage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume platform UI bridges, pixel APIs, or OAuth endpoints carry the same deprecation overlap guarantees as core REST/GraphQL APIs
 - **WHEN:** Architecting embedded storefront widgets, checkout pixels, or auth flows on host marketplace surfaces
 - **WHY:** Breaking mutations to unversioned host surfaces ship without release-candidate staging windows or 9-month deprecation clocks, causing silent frontend or tracking outages across all merchant storefronts simultaneously.
 - **PROOF:** Shopify's API Versioning specification guarantees 12-month support and 9-month overlap only for versioned GraphQL/Function/Polaris APIs, explicitly classifying Ajax API, App Home, App Bridge APIs, Catalog API, Customer Privacy API, Liquid, OAuth endpoints (including AccessScope), Shop Minis, Shop Pay Wallet, Storefront Web Components, and Web Pixels API as unversioned surfaces that "might change at any time." ([source](https://shopify.dev/docs/api/usage/versioning))
 
-## Tier A — Empirical Failure Modes & Postmortems (54)
+### `UX-152` — mobile_paywall_infrastructure (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hardcode mobile subscription paywalls, trial lengths, or pricing layouts directly inside compiled App Store release binaries.
+- **WHEN:** When iterating on monetization, trial durations, and plan structures for an AI consumer mobile app
+- **WHY:** Tying paywall copy, pricing, and trial logic to mobile binary releases slows monetization experiments to multi-week review cycles and traps revenue in suboptimal default offers.
+- **PROOF:** Anton Lebedev (Letterly) replaced hardcoded release-gated paywalls with remote paywall A/B testing via Adapty so his team could ship variants in minutes instead of waiting on developer and store review cycles; individual winning paywalls generated $127K and lifted MRR by 345%+ toward $215K-$250K+/month. ([source](https://www.youtube.com/watch?v=wvYej-2KWDg))
+
+### `UX-179` — onboarding_funnel_drop_off (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT place rigid age-based onboarding screens inside a consumer app's pre-paywall activation funnel without measuring screen-level drop-off
+- **WHEN:** When designing a multi-screen mobile onboarding sequence meant to educate users and transition them to a subscription paywall
+- **WHY:** Unnecessary demographic or age-gate questions break user momentum before value is demonstrated, silently killing account completion and starving the downstream paywall of qualified traffic.
+- **PROOF:** Cedric Roberge found that age-based onboarding screens in Pep AI dragged down conversion and killed signups; reworking and streamlining those screens inside his 16-screen Superwall-backed flow helped lift download-to-paid conversion to 15-17%. ([source](https://www.youtube.com/watch?v=vbEKEWtnndU))
+
+## Tier A — Empirical Failure Modes & Postmortems (69)
 
 ### `UX-113` — deployment_and_feature_flags (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER repurpose dormant legacy feature flags across fleet deployments without atomic version verification, and NEVER roll back only the updated nodes during a flag-mismatch incident
@@ -186,6 +360,42 @@
 - **WHEN:** When designing control-room annunciators or SCADA/PLC HMIs for relief valves, breakers, latches, or safety interlocks whose mechanical jamming could go undetected.
 - **WHY:** De-energizing a solenoid extinguishes the command indicator even if debris, spring failure, or mechanical binding jams the valve open; operators trust the "closed" light as physical ground truth, discount conflicting secondary temperatures and pressures, and fail to isolate the leaking path before catastrophic inventory loss.
 - **PROOF:** Three Mile Island Unit 2 partial core meltdown (March 28, 1979, NRC / ThinkReliability RCA): the pressurizer relief valve (PORV) indicator light displayed only whether the actuating solenoid was powered—showing "closed" once de-energized even though the relief valve failed to reseat and remained mechanically stuck open, delaying manual block-valve isolation until core uncovering and partial meltdown occurred. ([source](https://blog.thinkreliability.com/root-cause-analysis-case-study-three-mile-island))
+
+### `UX-145` — portfolio_power_law_allocation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER keep investing months of engineering into a single-feature iOS utility that shows no organic traction in its first 1-2 weeks.
+- **WHEN:** Operating a high-velocity portfolio of single-feature App Store subscription utilities
+- **WHY:** App portfolio returns obey a steep power law where roughly 15% of apps drive the bulk of MRR; over-iterating on dead launches starves the next rapid ASO bet that actually captures underserved search volume.
+- **PROOF:** Across Max Artemov's (@maks6361) 28+ iOS apps (~1,000+ paid subscribers), returns followed a steep power law where ~4 apps drove ~$1,500/month each (plus niche winners like a tree identifier at ~$483/month) while most apps earned negligible amounts; apps flat after 1-2 weeks were left low-maintenance. ([source](https://www.youtube.com/watch?v=vw2Yc4Y1PsU))
+
+### `UX-149` — platform_distribution (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT automatically skip Android to build iOS-only based on generic indie-hacker mobile dogma.
+- **WHEN:** Selecting target mobile operating systems for a gamified consumer habit or productivity app.
+- **WHY:** Following iOS-only orthodoxy blindly forfeits massive non-iOS demand in gaming-adjacent and global demographics, leaving the majority of addressable early revenue uncaptured.
+- **PROOF:** Defying standard indie-hacker advice to skip Android, Edwin shipped Levla ($20K/month) on Android, where over 70% of Levla's early traction and revenue actually originated. ([source](https://www.youtube.com/watch?v=_QlLLz8TbzQ))
+
+### `UX-151` — retention_metrics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER mistake shorter daily session duration for poor engagement or add friction to inflate screen time in a utility-tracking app.
+- **WHEN:** When analyzing platform engagement metrics (such as Google Play session duration) for daily logging or productivity tools.
+- **WHY:** Forcing users through 20-minute daily logging workflows induces habit fatigue and spikes subscription churn, whereas instant task completion strengthens daily retention despite lower screen time.
+- **PROOF:** A Google Play representative noted Journable (Steve Hoyek, $100K/mo) users spent a fraction of the in-app time of legacy calorie apps, which actually drove its retention by making macro logging lightning-fast. ([source](https://www.youtube.com/watch?v=0pp4X58q_0s))
+
+### `UX-165` — onboarding_paywall_moat (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT route cold short-form social traffic straight onto a minimal 1-screen paywall when your core app mechanic can be cloned in a weekend.
+- **WHEN:** When monetizing a simple, visually viral consumer mobile app driven by TikTok and Reels traffic.
+- **WHY:** Easy-to-clone mechanics immediately attract competitors who bid up creator CPMs; without multi-step habit diagnostics and psychological commitment during onboarding, cold social users bounce at the paywall without perceiving value.
+- **PROOF:** Jake Glacer (Erly) defended against fast copycats (Awake, Wayk, Pushy) by pairing his push-up alarm with a ~40-screen onboarding flow and digital commitment signature before presenting a Superwall paywall ($9.99/mo or $29.99/yr), turning 5,000+ monthly downloads into $50K/month. ([source](https://www.youtube.com/watch?v=uvIcGuN2iO8))
+
+### `UX-174` — mobile_paywall_gating (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER give away personalized AI scan scores, tailored routines, and ongoing AI coaching outside a paywall on a single-pain-point utility app.
+- **WHEN:** When monetizing a hyper-niche AI diagnostic and coaching iOS app via RevenueCat.
+- **WHY:** If users obtain their primary diagnostic score and personalized action plan for free, they extract the core one-shot utility and churn immediately without ever converting to a recurring subscription.
+- **PROOF:** Starter Story founder Lino Leighton scaled AbMaxx from zero to $50K-$55K MRR within months of launching v2 by locking core ab-scan scores, personalized workout routines, and the AI coach behind RevenueCat monthly and yearly subscription tiers. ([source](https://www.youtube.com/watch?v=RypUD_Fuaqw))
+
+### `UX-175` — community_onboarding_monetization (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER offer free trials on a paid peer community instead of upfront payment backed by a time-boxed money-back guarantee.
+- **WHEN:** When onboarding new members into a trust-dependent professional community where member quality drives retention.
+- **WHY:** Free trials attract uncommitted, transient drop-ins who extract value or lurk without investing in peer relationships, degrading cultural cohesion for paying members; an upfront paywall with a refund guarantee filters out tourists while keeping buyer risk low.
+- **PROOF:** Milly Tamati (Generalist World) explicitly banned free trials on her $250-$950 community memberships and replaced them with a 30-day money-back guarantee specifically to prevent transient drop-ins and protect community culture. ([source](https://www.youtube.com/watch?v=ICTRNFIdZvc))
 
 ### `UX-024` — navigation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT immediately collapse a hover-triggered dropdown or mega-menu the instant the cursor leaves the parent trigger area without a directional aiming corridor.
@@ -391,6 +601,42 @@
 - **WHY:** Consequential secondary alarms swamp human working memory within seconds, drowning out the root-cause anomaly; operators burn diagnostic bandwidth silencing alarms and scanning hundreds of lit indicators instead of isolating the primary casualty.
 - **PROOF:** Three Mile Island Unit 2 (March 28, 1979 partial core meltdown, ThinkReliability RCA): following the secondary feedwater loss, operators were inundated with dozens of simultaneous audible and flashing alarms lacking obvious priority across hundreds of control-room indications, masking the stuck-open PORV primary coolant leak. ([source](https://blog.thinkreliability.com/root-cause-analysis-case-study-three-mile-island))
 
+### `UX-156` — seo_and_free_tools (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER gate standalone micro-utilities (like screenshot editors or format converters) behind mandatory account creation when targeting organic search traffic
+- **WHEN:** Building top-of-funnel web tools to capture high-intent search visitors for a SaaS product
+- **WHY:** Forcing strangers from Google Search to verify an email and create an account before testing a quick utility causes immediate bounce and destroys link-sharing velocity, whereas ungated instant utility builds trust and converts users organically.
+- **PROOF:** Starter Story founder Joseph Lee unbundled Supademo's internal editing features into completely ungated free SEO web tools, which scaled to generate over 50% of Supademo's traffic and feed signups for the $250K/month core SaaS. ([source](https://www.youtube.com/watch?v=l4WEqPX52Cg))
+
+### `UX-157` — product_discovery (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER keep pushing features on a stalled SaaS without auditing whether users are hacking your tool into an unintended simpler workflow
+- **WHEN:** An existing SaaS plateaus at a few hundred users while support tickets or custom builds show off-label use cases
+- **WHY:** Continuing to add core-domain complexity ignores the actual job-to-be-done users are willing to hack around, trapping the team in a small niche while an obvious, narrower competitor gap goes unbuilt.
+- **PROOF:** Starter Story founder Abhishek Chakravarty's no-code chatbot builder BotFlow stagnated around ~200 users until usage analysis showed users were hacking chatbots into conversational forms (to escape Typeform's pricing and response caps), leading him to build Youform's MVP in 2 weeks and reach $10K-$11K/month. ([source](https://www.youtube.com/watch?v=_KaFS4Dxs5k))
+
+### `UX-164` — ios_paywall_experimentation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT hardcode iOS subscription paywalls and onboarding screens into App Store binary releases when iterating on conversion.
+- **WHEN:** Optimizing trial-to-paid conversion and annual plan upsells on a consumer iOS app fueled by social or paid user acquisition.
+- **WHY:** Waiting on App Store binary reviews for every layout, copy, or price test bottlenecks experiment velocity when ~90% of paywall tests yield zero lift.
+- **PROOF:** Yoni Smolyar (Brainrot, $400K/mo, 150K+ paying users) used Superwall for rapid dynamic paywall/onboarding experiments, noting 9 out of 10 tweaks fail while the 10th drives trajectory-changing conversion lifts. ([source](https://www.youtube.com/watch?v=hnxn16HtLIk))
+
+### `UX-176` — mobile_paywall_monetization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hardcode a single static paywall tier in an iOS subscription app binary instead of using remote paywall A/B testing.
+- **WHEN:** When monetizing impulse-install consumer mobile apps driven by viral short-form video hooks where subscription conversion happens immediately after download.
+- **WHY:** Hardcoding paywalls forces every pricing or cadence experiment through multi-day App Store review cycles, locking in suboptimal conversion rates and leaking ARPU while paid or viral install traffic hits an unoptimized funnel.
+- **PROOF:** Benjamin Chen (Snag, $30K MRR in <4 months) paired 4-to-5 hour Cursor/Claude Code/Supabase builds with Superwall remote paywall optimization to continuously test weekly, monthly, yearly, and one-time pricing tiers for traffic arriving from 3-second UGC hooks. ([source](https://www.youtube.com/watch?v=P4QodeA_lQ0))
+
+### `UX-177` — creator_saas_churn (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch a standalone habit-forming writing SaaS for beginners without embedding cohort accountability and cross-platform publishing.
+- **WHEN:** When selling a creator writing tool or habit-change cohort targeting beginners who lack an established daily publishing routine.
+- **WHY:** Beginners churn en masse once initial cohort motivation fades or multi-platform formatting friction triggers blank-page paralysis; without financial skin-in-the-game or integrated publishing templates, recurring SaaS retention collapses after the first 30 days.
+- **PROOF:** Dickie Bush (Ship 30 for 30 and Typeshare) saw beginners quit writing habits from blank-page fear and X/LinkedIn formatting friction—requiring a $50 refundable-on-completion Cohort 1 deposit in Ship 30 and embedding Typeshare templates and one-click cross-posting to curb SaaS drop-off churn. ([source](https://www.youtube.com/watch?v=OoFqTMPW_3E))
+
+### `UX-180` — data_curation_moat (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT build a niche creator or lead database using raw automated API scraping or price it at $250-$2,000/month recurring out of the gate
+- **WHEN:** When launching a specialized discovery directory or marketplace tool aimed at bootstrapped software and AI founders
+- **WHY:** Low-quality API scraping fills directories with dead profiles and irrelevant lifestyle accounts that burn customer trust, while $250-$2,000/month enterprise subscriptions price out indie founders and stall early cash validation.
+- **PROOF:** After wasting thousands on $250-$2,000/month scraped legacy influencer databases bloated with inactive and CPG-only accounts, Paulius Masalskas spent 50 days manually curating tech/AI creators for Creator Hunter and launched with lifetime early-access pricing, reaching $7K in 24 days and $30K-$40K+ total revenue across 350+ paid users. ([source](https://www.youtube.com/watch?v=jpSY4MlWX50))
+
 ### `UX-003` — accessibility_forms (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.
 - **WHEN:** When implementing live client-side form validation on web interfaces used by screen-reader users.
@@ -486,6 +732,24 @@
 - **WHEN:** Usage-based cloud hosts whose price-sensitive users insert third-party reverse proxies in front of metered origin endpoints.
 - **WHY:** External proxies mask origin request signals or bypass the host's native DDoS challenge layers, allowing automated bot loops to strike metered serverless functions and origin egress unchecked until massive overage invoices accrue.
 - **PROOF:** Postmortems of Vercel and Netlify bill-shock incidents revealed developers placing Cloudflare proxies in front of hosted apps to save bandwidth inadvertently broke native WAF/DDoS protection layers, leaving origin meters exposed to bot traffic. ([source](https://www.reddit.com/r/nextjs/comments/1knfwt5/vercels_pricing_makes_no_sense_if_you_get_hit_by/))
+
+### `UX-139` — paywall_conversion_ux (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER present a mobile subscription paywall as a plain bulleted list of paid features locked into app binaries
+- **WHEN:** When designing paywall screens and monetization flows for a consumer lifestyle or fitness app.
+- **WHY:** A plain feature list hides the concrete value gap between free and paid tiers, suppressing paid activation, while hardcoding paywall layouts into app binaries creates release bottlenecks that block rapid exit-offer and tier-comparison testing.
+- **PROOF:** Mauro Botanes' Symmetry team ($160K/mo) replaced a static feature-list paywall with a Free-vs-Pro comparison table via Superwall—increasing conversion by +1% and paid user activation by +5%—and paired a 41-screen soft-paywall flow with sequential exit-intent offers (timed discount, then trial) instead of dark-pattern hard traps. ([source](https://www.youtube.com/watch?v=OV09yPLf8BI))
+
+### `UX-143` — mobile_onboarding (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER send short-form mobile TikTok UGC traffic to a SaaS product without an immediate mobile-first visual wow factor
+- **WHEN:** Converting mobile phone viewers who saw a fast 15–30 second software demo in their TikTok feed
+- **WHY:** Mobile viewers bounce within seconds if onboarding requires desktop-style setup or delayed gratification, wasting hundreds of thousands of short-form views at near-zero signup conversion.
+- **PROOF:** Loïc Berthelot (Dropmagic) had to redesign Dropmagic's onboarding and UI with clean mobile animations and an instant early 'wow effect' because fast mobile demos failed to convert until users saw immediate value on phone screens. ([source](https://www.youtube.com/watch?v=E79gCAIYC0E))
+
+### `UX-162` — apple_mdm_enforcement (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT ship an iOS or macOS self-control blocker using only local app toggles without DNS and Apple Supervised MDM locks
+- **WHEN:** Building consumer accountability or parental content-filtering software on Apple iOS and macOS devices
+- **WHY:** Motivated users easily bypass browser extensions or uninstall standalone blocker apps in seconds, destroying product efficacy and triggering rapid refunds and churn.
+- **PROOF:** Ben Bozzay (Tech Lockdown, Starter Story) scaled to $15K+/mo by pairing cloud DNS traffic rules with an Apple Device Config Generator that enforces Supervised Mode MDM profiles so users cannot disable or delete restrictions. ([source](https://www.youtube.com/watch?v=ZGwQoRw7mh8))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
