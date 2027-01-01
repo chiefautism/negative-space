@@ -1,9 +1,9 @@
-# Cloud Infrastructure & SRE Outages (`137` distilled walls · `30` Diamond S3)
+# Cloud Infrastructure & SRE Outages (`197` distilled walls · `48` Diamond S3)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (110)
 
 ### `SRE-015` — multi_tenant_cloud_covert_channels (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume isolating or monitoring the memory subsystem prevents cross-core, cross-VM covert channels in public cloud multi-tenant environments.
@@ -59,6 +59,72 @@
 - **WHY:** Two identical 5-tuple UDP packets hit the kernel Netfilter conntrack DNAT table simultaneously, triggering an insert race condition that silently drops one packet; glibc receives no error and blocks for its hardcoded 5.00-second retransmission timeout before retrying.
 - **PROOF:** Linux Netfilter conntrack DNAT race analyses demonstrate parallel glibc A/AAAA UDP queries sharing a source port colliding on table insertion, silently dropping one packet and triggering glibc's 5.00-second timeout (mitigated by NodeLocal DNSCache over TCP). ([source](https://www.codewithkarani.com/blog/kubernetes-dns-timeouts-ndots-conntrack-race))
 
+### `SRE-198` — dns_automation_race_conditions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER decouple distributed DNS plan generation from multi-AZ plan enactors using one-time pre-flight staleness checks combined with age-based record cleanup
+- **WHEN:** Building multi-AZ active-active automation that applies versioned DNS plans across hundreds of thousands of endpoints with garbage collection
+- **WHY:** A check-then-act TOCTOU gap across slow multi-endpoint retries lets a lagging enactor overwrite newer DNS state with an obsolete plan at the exact instant another enactor deletes that obsolete generation, wiping active endpoint records and breaking automated recovery.
+- **PROOF:** AWS DynamoDB Disruption in US-EAST-1 (Oct 19–20, 2025): a delayed DNS Enactor passed its initial freshness check, stalled retrying endpoints, then overwrote dynamodb.us-east-1.amazonaws.com with a stale plan right as a fast Enactor's cleanup deleted old plans—emptying all IP records (11:48 PM–2:40 AM PDT) and wedging automated DNS updates. ([source](https://aws.amazon.com/premiumsupport/technology/pes/))
+
+### `SRE-202` — dns_drift_and_kerberos_spn (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER decommission legacy DNS records based on drift-detection checks alone or substitute a CNAME record for an A record on Kerberos-authenticated endpoints
+- **WHEN:** Cleaning up interim DNS/traffic-manager topologies or migrating hybrid-identity SSO endpoints between A and CNAME records
+- **WHY:** Drift detectors can misclassify active dependencies as orphaned, and Kerberos clients canonicalize CNAME targets when constructing Service Principal Names (SPNs), causing partial 403 authentication failures even after DNS resolution appears restored.
+- **PROOF:** Microsoft Entra ID Incident TMS9-J_8 (Feb 25–26, 2025): IPv6 cleanup deleted an active Traffic Manager and DNS record for autologon.microsoftazuread-sso.com at 16:42 UTC after a drift-check defect marked it unused; restoring it via a CNAME at 18:35 UTC left 6% of Kerberos clients failing SPN construction with 403s/timeouts for 6.5 extra hours until an exact A-record rollback at 01:05 UTC. ([source](https://azure.status.microsoft/en-us/status/history/?trackingId=TMS9-J_8))
+
+### `SRE-203` — non_deployment_rollout_bypass (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER exempt read-only operational or security scans from ring-based Safe Deployment Practices when they interact with host-level agents coupled to fail-safe node eviction interlocks
+- **WHEN:** Running fleet-wide security assessments, telemetry probes, or diagnostic scans across storage or compute hosts guarded by fail-safe health interlocks
+- **WHY:** Scans that do not mutate infrastructure can still exercise un-tested host-agent code paths simultaneously across every region; when paired with fail-safe node-isolation interlocks, an un-ringed global scan turns into a synchronous multi-region capacity outage.
+- **PROOF:** Azure Storage Multi-Region Incident YG6T-SK8 (Dec 13–14, 2026): an authorized internal security scan bypassed Safe Deployment Practices because it modified no infrastructure, triggering a day-one latent Host Agent defect across 57 Azure regions at 17:20 UTC; because the platform takes storage servers offline whenever Host Agent crashes, up to 10% of storage nodes per region went offline for up to 18.5 hours until 11:55 UTC Dec 14. ([source](https://azure.status.microsoft/en-us/status/history/))
+
+### `SRE-215` — autoscaling_wait_state_inversion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow CPU-utilization-based autoscalers to scale in a web tier while worker thread or connection occupancy is rising due to downstream network latency.
+- **WHEN:** When configuring multi-signal horizontal autoscaling policies on I/O-bound web or API tiers that call remote backends over potentially degraded networks.
+- **WHY:** Packet loss and backend timeouts stall worker threads in I/O wait, causing CPU usage to drop precisely as concurrency saturates; CPU-driven scale-in destroys healthy serving capacity first, then thread exhaustion triggers a violent scale-out stampede that exhausts the provisioning service's file descriptors and cloud quotas.
+- **PROOF:** Slack's Jan 4, 2021 outage postmortem (Feb 1, 2021): TGW packet loss stalled Apache worker threads waiting on backends, dropping CPU utilization and triggering automated downscaling (killing responders' SSH sessions) before thread saturation forced an attempted +1,200-server scale-out (7:01–7:15 AM PST) that choked `provision-service` on Linux open-file limits and AWS quotas. ([source](https://slack.engineering/slacks-outage-on-january-4th-2021/))
+
+### `SRE-221` — dynamic_content_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy dynamic rule templates whose input-field arity differs from compiled sensor-supplied inputs without exercising non-wildcard matchers on every declared field in validation.
+- **WHEN:** When shipping dynamically interpreted detection or policy templates against a fixed-arity host runtime.
+- **WHY:** Wildcard matchers in trailing fields short-circuit evaluation and never index into the runtime input array, masking an arity mismatch in tests and production for months until the first non-wildcard rule triggers an unhandled out-of-bounds read.
+- **PROOF:** CrowdStrike Channel File 291 RCA (July 19, 2024): Falcon sensor 7.11 (Feb 2024) defined an IPC Template Type with 21 input fields while sensor integration code supplied 20 values; wildcards masked the skew until a non-wildcard 21st-field rule crashed ~8.5M Windows hosts. ([source](https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf))
+
+### `SRE-222` — fleet_rollout_isolation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT exempt data-only or heuristic content updates from health-gated canary rings when the payload is parsed inside an early-boot kernel driver.
+- **WHEN:** When distributing dynamic signatures, heuristics, or config tables consumed before userspace networking starts.
+- **WHY:** A simultaneous global push detonates the entire fleet before telemetry or rollback signals can halt distribution, and crashing during early kernel boot traps endpoints in an offline reboot loop that prevents them from fetching the server-side revert.
+- **PROOF:** CrowdStrike Channel File 291 RCA (July 19, 2024): Rapid Response Content bypassed staged ring rollouts; although CrowdStrike reverted Channel File 291 in 78 minutes (04:09 to 05:27 UTC), ~8.5M Windows machines crashed in CSAgent.sys before networking initialized. ([source](https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf))
+
+### `SRE-226` — backpressure_and_backfill (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER couple real-time user-facing telemetry pipelines to strict sequential FIFO processing without a skip-forward real-time-first recovery bypass and graceful partial degradation.
+- **WHEN:** When building high-throughput ingestion and query pipelines buffered behind queues during partial capacity loss.
+- **WHY:** Strict ordering and completeness requirements turn partial node loss into a square-wave total outage for users, and upon compute restoration, choking on old buffered backlogs starves live real-time data for hours or days.
+- **PROOF:** Datadog March 8, 2023 Rethinking Reliability Postmortem: Strict ordering caused a square-wave user-facing outage and forced 450–750 engineers to coordinate recovery and phased product-by-product backfills until March 10, motivating live-first skip-forward redesigns. ([source](https://www.datadoghq.com/blog/engineering/rethinking-reliability/))
+
+### `SRE-236` — kubelet_qps_iam_starvation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave kubelet's default --kube-api-qps=5 unchanged on high-churn CI or autoscaling nodes where node-local IAM proxies depend on Pod IP status propagation.
+- **WHEN:** When autoscaling consolidates high-churn ephemeral pods onto fewer nodes running kube2iam or kiam metadata proxies.
+- **WHY:** Kubelet's low default 5 QPS API server rate limit queues Pod status writes behind rapid pod lifecycle churn, delaying Pod IP publication in kube-apiserver for minutes; node-local IAM proxies cannot map source Pod IPs to IAM roles during that gap, failing every newly scheduled pod's cloud API authentication despite pods being healthy.
+- **PROOF:** Zalando Continuous Delivery Platform June 11, 2019 incident (~1 hour build outage): cluster rescaling consolidated CI builder pods onto 1 node, where rapid pod creation/deletion saturated kubelet's default --kube-api-qps=5 limit, delaying Pod IP status updates for minutes and starving kube2iam AWS IAM credential lookups until QPS was raised to 50. ([source](https://k8s.af/))
+
+### `SRE-238` — pod_priority_preemption_cascade (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enable a nonzero globalDefault PriorityClass before all existing stateful production workloads have been assigned and rolled out with higher PriorityClasses.
+- **WHEN:** When rolling out Kubernetes Pod Priority and Preemption into shared clusters hosting stateful quorum services.
+- **WHY:** Pre-existing pods retain priority 0 while any newly scheduled pod—and every ReplicaSet replacement spawned after preemption—inherits the nonzero globalDefault priority and preempts remaining un-upgraded stateful pods, igniting a self-reinforcing preemption storm that destroys Dynamo/DHT write quorums.
+- **PROOF:** Grafana Labs Hosted Prometheus (Cortex) July 19, 2019 outage (26 minutes): deploying globalDefault medium priority before production Cortex Ingesters (4 cores, 15GB RAM) received high priority caused new Ingesters to preempt production Ingesters; ReplicaSet replacements inherited medium priority and preempted the remaining Ingesters in a chain reaction, breaking 3-way DHT write quorums and driving >10x auth-proxy OOM retry traffic. ([source](https://k8s.af/))
+
+### `SRE-240` — statefulset_orderedready_deadlock (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy quorum-based distributed databases in Kubernetes StatefulSets using the default OrderedReady podManagementPolicy.
+- **WHEN:** When recovering multi-pod StatefulSets after persistent-volume attachment failures or storage outages leave a lower-ordinal pod stuck.
+- **WHY:** OrderedReady enforces sequential ordinal startup and blocks all higher-ordinal pods until pod N becomes Ready; a single unavailable volume on pod #2 permanently stalls recovery of pods #3..K, preventing a quorum-tolerant database from serving on K-1 healthy replicas.
+- **PROOF:** Grafana Labs December 7-8, 2019 outage (6-23 hours, up to 20% query failures): after GCP SSD degradation crashed Cassandra StatefulSet pods, pod #2 could not reattach its volume; OrderedReady blocked all subsequent pods from starting until the StatefulSet was deleted and recreated with Parallel podManagementPolicy. ([source](https://grafana.com/blog/how-a-gcp-persistent-disk-incident-snowballed-into-a-23-hour-outage-and-taught-us-some-important-lessons/))
+
+### `SRE-248` — unstripped_internal_recursion_header (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on an internal HTTP recursion-guard header inside application middleware unless the framework itself cryptographically signs it or cannot be deployed without an edge proxy stripping it.
+- **WHEN:** Designing web framework middleware recursion guards that pass state across subrequests via HTTP headers when applications can run both behind a managed edge and self-hosted.
+- **WHY:** Assuming an upstream edge proxy always strips internal headers breaks security invariants in self-hosted topologies, letting untrusted requests forge the loop-breaker header to bypass auth middleware.
+- **PROOF:** Vercel Postmortem on Next.js Middleware Bypass (CVE-2025-29927, March 25, 2025): external clients could supply the internal x-middleware-subrequest recursion-prevention header to skip middleware execution on self-hosted Next.js standalone apps, whereas Vercel's edge proxy stripped it. ([source](https://vercel.com/blog/postmortem-on-next-js-middleware-bypass))
+
 ### `SRE-061` — windows_device_name_dos (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT route HTTP or JSP path parameters to Windows file APIs without rejecting reserved MS-DOS device names.
 - **WHEN:** Web or application servers running on Windows hosts that map URL segments to filesystem paths.
@@ -70,6 +136,30 @@
 - **WHEN:** Hosting private or custom PyPI-compatible wheel repositories on object storage like AWS S3
 - **WHY:** Package resolvers such as Poetry expect HTTP 404 when probing nonexistent resources or optional metadata; returning HTTP 403 because s3:ListBucket is omitted causes resolution to fail instead of treating the resource as absent.
 - **PROOF:** PyTorch issue #76557 (Pip packaging and publishing improvements in pytorch wheels for better integration with poetry, item 3) ([source](https://github.com/pytorch/pytorch/issues/76557))
+
+### `SRE-210` — network_switch_domino (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER apply preparatory configuration parameters to live network-fabric switches—even with target ports disabled—without checking vendor defect advisories across the switch-pair aggregation protocol.
+- **WHEN:** Pre-staging new network switches in active-active central-bank or payment backbone data centers ahead of a scheduled weekend activation.
+- **WHY:** Switch pairs coupled by control-plane aggregation protocols can propagate an undocumented configuration bug even when data ports are disabled, causing coupled switches to lose peer aggregation and simultaneously knocking out both primary and secondary sites within the same region.
+- **PROOF:** ECB OMG TARGET2 Postmortem (Dec 17, 2020, Slide 7) & Deloitte Review (Jul 2021, Para. 48): On Oct 23, 2020, a preparatory config parameter applied to 4CBnet-NG switches with ports logically disconnected and disabled triggered a vendor bug (known since May 2020, absent from manuals/release notes), collapsing switch aggregation across both German sites (~11h outage; intra-region failover infeasible after 4h). ([source](https://www.ecb.europa.eu/paym/groups/pdf/omg/2020/202012/2020-12-17_item_2_3_TARGET2_incident_on_23_October_2020.pdf))
+
+### `SRE-225` — os_daemon_cni_coupling (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER run CNI plugins that program kernel IP routes or policy rules alongside systemd-networkd v248+ without explicitly disabling foreign-rule management via ManageForeignRoutingPolicyRules=false.
+- **WHEN:** When running Kubernetes CNI plugins such as Cilium on Linux distributions with systemd-networkd enabled.
+- **WHY:** By default in systemd v248+, restarting systemd-networkd during a routine package upgrade treats CNI-installed routing policy rules and routes as foreign and flushes them, instantaneously severing pod-to-pod and node connectivity.
+- **PROOF:** Datadog March 8, 2023 Multi-Region Outage Postmortem: An Ubuntu 22.04 (systemd v249) security patch restarted systemd-networkd at 06:00 UTC, flushing Cilium's IP routing rules and severing networking across ~50–60% of Datadog's Kubernetes worker nodes. ([source](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/))
+
+### `SRE-242` — etcd_mvcc_nospace_lockout (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on physical disk-free alerts or etcd /health checks to catch MVCC quota exhaustion, nor skip defrag and alarm disarm after etcdctl compact.
+- **WHEN:** When high-churn controllers, CronJobs, or OIDC AuthRequest CRDs grow etcd MVCC history toward the default 2 GiB --quota-backend-bytes cap.
+- **WHY:** Deleting Kubernetes objects appends new MVCC revisions rather than reclaiming BoltDB space; reaching the 2 GiB logical quota triggers NOSPACE and locks the control plane read-only despite free OS disk and historical /health true responses, and compact alone neither shrinks the DB file nor clears the write lock without sequential defrag and explicit alarm disarm.
+- **PROOF:** etcd issue #8207 (demonstrating etcd returning {"health": "true"} while rejecting writes with mvcc: database space exceeded at quota) and Fullstaq June 2019 Dex AuthRequest postmortem (0.5 GiB of Dex AuthRequests in etcd caused List/Namespace-delete reconciliation loops to spike master load to 60 and lock out authentication). ([source](https://github.com/etcd-io/etcd/issues/8207))
+
+### `SRE-250` — systemd_networkd_foreign_route_flush (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER configure container or overlay routing rules solely via boot-time init scripts while permitting unattended OS updates to restart `systemd-networkd` mid-lifecycle.
+- **WHEN:** Managing Linux container or dyno host networking stacks where CNI plugins or custom boot scripts install host routing rules outside systemd .network files.
+- **WHY:** Newer systemd-networkd versions purge unmanaged "foreign" kernel routes upon daemon restart, silently blackholing pod-to-pod and outbound traffic on otherwise healthy running hosts until a full re-bootstrap or manual route re-injection occurs.
+- **PROOF:** Heroku Global Outage (June 10, 2025, 06:00 UTC): an unintended vendor OS update restarted systemd-networkd across production hosts, causing systemd to flush "foreign" container/dyno routing rules that were only applied on boot and severing routing for up to 24 hours. ([source](https://www.heroku.com/blog/summary-of-june-10-outage/))
 
 ### `SRE-005` — database_version_arch_migration (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT assume an existing Redis 5.x (x86 `z1d.xlarge`) replica `bgsave` backup pipeline remains reliable after migrating a cluster to Redis 6.0.9 on ARM (`r6gd.xlarge`) without post-migration RDB restore testing.
@@ -269,6 +359,246 @@
 - **WHY:** Even Google's TrueTime required sixteen dedicated senior SREs and extraordinary operational escalations—including contacting the US Air Force about malfunctioning satellites—to maintain clock uncertainty bounds.
 - **PROOF:** readme.zh.md (日期和时间 section): cites 'TrueTime 并不容易复制' noting Google's Spanner clock service required 16 senior SREs whose measures even included calling the US Air Force to tell them their satellites were malfunctioning. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
 
+### `SRE-191` — shadow_mode_resource_exhaustion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat simulate or shadow-mode rule rollouts as zero-blast-radius deployments without CPU complexity bounds and canary gating.
+- **WHEN:** When rolling out WAF rules, feature flags, or inspection filters in log-only or simulate mode across edge proxies.
+- **WHY:** Even when action execution is suppressed in simulate mode, the matching engine still pays the full evaluation cost on live traffic; catastrophic regex backtracking exhausts shared request-handling CPU cores and takes down the data plane regardless of blocking mode.
+- **PROOF:** Cloudflare July 2, 2019 outage postmortem: deploying a new WAF Managed Rule in non-blocking 'simulate' mode still executed regex evaluation on every HTTP/HTTPS request, pinning edge CPUs to ~100% globally and dropping 80% of traffic with HTTP 502s for 27 minutes (13:42-14:09 UTC). ([source](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/))
+
+### `SRE-192` — regex_engine_complexity_and_memory_guarantees (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on lazy quantifiers to make backtracking regex engines safe against super-linear worst-case inputs, and DO NOT run RE2 in thread pools without a shared regex cache.
+- **WHEN:** When matching untrusted network payloads against dynamic rule sets in multi-threaded edge proxies or WAFs.
+- **WHY:** Lazy quantifiers only alter match preference on succeeding paths and still explore exponential/super-linear backtracking trees on non-matching suffixes; switching to Thompson NFA/DFA (RE2) guarantees linear time per byte, but duplicating compiled DFAs per worker thread explodes memory usage.
+- **PROOF:** Cloudflare July 2, 2019 postmortem showed changing .*.*=.*; to lazy .*?.*?=.*; still required 5,353 backtracking steps on 20 'x' characters when the trailing semicolon failed; Cloudflare's 'Making the WAF 40% faster' postmortem noted per-thread RE2 DFA compilation caused massive memory consumption until a cross-thread shared regex cache was added. ([source](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/))
+
+### `SRE-193` — stale_cache_dnssec_timebomb (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow DNS or cryptographic caches to retain stale signed zones indefinitely after ingestion/parse errors, and DO NOT rely on per-request internal override tags if intra-PoP cache forwarding strips them.
+- **WHEN:** When implementing local zone preloading, stale-cache fallbacks, and request-tagged emergency overrides in distributed DNS resolvers.
+- **WHY:** Indefinite stale fallback masks ingestion failures for days or weeks until cryptographic signatures expire simultaneously across non-restarted hosts, turning a silent parser bug into a delayed global outage that resists request-tag overrides when peers forward un-tagged cache lookups.
+- **PROOF:** Cloudflare October 4, 2023 1.1.1.1 postmortem: long-running nodes kept the pre-September 21 root zone in memory after ZONEMD parse failures until DNSSEC signatures expired two weeks later on October 4 at 07:00 UTC, spiking SERVFAILs from 3% to 15% for 4 hours; the initial 'rec_disable_static' override rule failed because forwarded cache misses stripped internal request tags. ([source](https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/))
+
+### `SRE-194` — asymmetric_chaos_testing_hidden_dependencies (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify an active-active multi-DC control plane via partial slice chaos tests without full-facility power/network pull tests, and DO NOT allow GA services to depend synchronously on non-HA single-DC analytics clusters.
+- **WHEN:** When validating multi-datacenter active-active high availability topologies and gating General Availability (GA) service launches.
+- **WHY:** Testing only the nominal HA subset of a facility leaves non-HA colocation services running and masks hard runtime couplings from HA control-plane components to single-facility databases or message buses until the entire building goes dark.
+- **PROOF:** Cloudflare November 2, 2023 PDX-DC04 postmortem: Cloudflare had tested taking DCs 1 and 2 offline and the HA slice of PDX-DC04, but never all of PDX-DC04; when PDX-DC04 lost total power (Nov 2 11:44 UTC to Nov 4 04:25 UTC), HA control-plane services failed due to undeclared dependencies on PDX-DC04-only Kafka and ClickHouse clusters plus non-HA GA products. ([source](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/))
+
+### `SRE-195` — correlated_datacenter_power_cascade (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume N+1 utility feeds, parallel generators, UPS banks, and downstream switchboards fail independently; validate full-facility power loss, UPS-backed physical access, and breaker coordination settings end-to-end.
+- **WHEN:** When auditing Tier-III colocation facility power redundancy, generator grid-support programs, and multi-facility disaster recovery automation.
+- **WHY:** Single electrical faults, grid-intertie generator modes, mis-set breaker coordination curves, and unpowered physical access controls create common-mode failures that defeat redundant feeds and N+1 generators simultaneously, making automated control-plane failover and tested cold-boot runbooks mandatory.
+- **PROOF:** Cloudflare Nov 2, 2023 & March 26, 2024 PDX-DC04/PDX01 postmortems: on Nov 2, a 12,470V ground fault while running 1 utility feed + generators simultaneously tripped all 10 generators, UPS died in 4 minutes instead of 10, un-UPS-backed door access delayed manual generator restarts, and blown breakers lacked spares (72h cold rebuild); on Mar 26, 2024, mis-calibrated overcurrent trip settings on all 4 Circuit Switch Boards (CSBs) cascaded across both primary and redundant power paths, though Cloudflare's post-Nov automated failover restored control-plane APIs in 7 minutes. ([source](https://blog.cloudflare.com/major-data-center-power-failure-again-cloudflare-code-orange-tested/))
+
+### `SRE-196` — stale_failsafe_fallback_capacity_limit (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on a static or unmaintained 'safe minimum' fallback configuration whose capacity limits have been outgrown by production customer slots, especially when missing entries cause authoritative DNS to emit SERVFAIL.
+- **WHEN:** When designing automatic safe-mode fallbacks and default minimal tables for authoritative DNS and traffic-steering control planes.
+- **WHY:** Fail-safe defaults that are not continuously regenerated or capacity-checked silently rot below current production scale; falling back to a truncated table strips active customer slots and converts a bounded config parse error into a global outage.
+- **PROOF:** Akamai July 22, 2021 Edge DNS incident report (reproduced verbatim on APNIC): a formatting error in a weekly load-balancing config push triggered fallback to a 'safe minimum' VIP-only configuration that lacked Enhanced TLS slots > 6145; missing directives caused akamaiedge.net authoritative DNS to return global SERVFAILs for ~1 hour (15:45-16:44 UTC). ([source](https://blog.apnic.net/2021/07/27/opinion-why-is-this-unusual/))
+
+### `SRE-197` — bootstrap_healthcheck_eviction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow cold-start metadata bootstrap on request-serving hosts to share CPU/memory pools with live request handling behind health-check evictors
+- **WHEN:** Recovering a stateful routing fleet after a fleet-wide restart or cold-start event under live production traffic
+- **WHY:** Bootstrap cache population starves request-processing resources, driving up request latency so load balancers declare restarting nodes unhealthy and evict them—creating a restart-eviction loop that turns a brief fix into an hours-long metered crawl.
+- **PROOF:** AWS Kinesis Event in US-EAST-1 (Nov 25, 2020): recovering the multi-thousand-server front-end fleet could only proceed at a few hundred servers per hour because shard-map population contended with incoming request handling, threatening slow-host health-check eviction and extending full recovery to 10:23 PM PST. ([source](https://aws.amazon.com/message/11201/))
+
+### `SRE-199` — recovery_congestive_collapse (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow control-plane lease managers or load-balancer health-check failovers to operate unbounded when upstream propagation backlogs delay new instance networking
+- **WHEN:** Designing multi-stage compute, VPC network-propagation, and load-balancer recovery pipelines after an upstream control-plane outage
+- **WHY:** Post-outage lease reacquisition times out under queue depth and re-queues itself (congestive collapse), while premature target admission before VPC state propagates triggers oscillating health checks that auto-evict healthy capacity across AZs.
+- **PROOF:** AWS DynamoDB Disruption in US-EAST-1 (Oct 19–20, 2025): after DynamoDB DNS recovered at 2:25 AM PDT, EC2 DropletWorkflow Manager entered congestive collapse re-establishing timed-out droplet leases until selective host restarts at 4:14 AM; Network Manager's propagation backlog then left new instances unroutable, causing NLB health-check thrashing and AZ failovers until 2:09 PM PDT. ([source](https://aws.amazon.com/premiumsupport/technology/pes/))
+
+### `SRE-200` — heartbeat_payload_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER balance partitioned workloads solely by throughput or I/O while sizing per-host health-check heartbeats proportionally to partition count
+- **WHEN:** Designing cluster placement and liveness-heartbeat protocols for multi-tenant streaming or sharded storage cells
+- **WHY:** Skewed workloads with many idle or low-throughput shards pass I/O-based balancers but inflate heartbeat payloads past transmission deadlines, tricking the cell manager into evicting healthy hosts and triggering a cascading shard-redistribution storm.
+- **PROOF:** AWS Kinesis Data Streams Event in US-EAST-1 (July 30, 2024): during a 9:09 AM PDT deploy on an internal cell with many ultra-low-throughput shards, the cell manager packed huge shard counts onto a few hosts; oversized per-shard status messages timed out, causing false-positive failure evictions and connection-provisioning overload (2:45 PM–9:37 PM PDT). ([source](https://aws.amazon.com/premiumsupport/technology/pes/))
+
+### `SRE-201` — fail_static_expiry_and_state_loss (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow datacenter maintenance automation to deschedule logical cluster-manager groups across physical failure domains or rely on ephemeral unpersisted control-plane state under short fail-static windows
+- **WHEN:** Automating cluster maintenance scheduling and designing fail-static network control planes across multi-region cloud fabrics
+- **WHY:** Logical cluster groupings that cross physical boundaries bypass geographic fault isolation, and once a brief fail-static grace period expires, rebuilding non-persisted network-control state over an already-congested fabric multiplies recovery time by an order of magnitude.
+- **PROOF:** Google Cloud Networking Incident #19009 (June 2, 2019): a maintenance event in one physical datacenter at 11:45 US/Pacific descheduled logical clusters spanning multiple physical locations; after a few minutes of fail-static operation, BGP routes withdrew across US-central/east/west2/northamerica-northeast1/southamerica-east1 for up to 4h 25m while lost non-persisted control-plane config had to be rebuilt over the congested network. ([source](https://status.cloud.google.com/incident/cloud-networking/19009))
+
+### `SRE-204` — polymorphic_destructive_api_and_support_lockout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER expose a destructive deletion endpoint that accepts polymorphic parent and child identifiers (such as siteId and appId) without explicit resource-type discrimination and soft-delete staging
+- **WHEN:** Building administrative lifecycle APIs, bulk cleanup scripts, and support/authentication systems for multi-tenant SaaS platforms
+- **WHY:** Staging tests miss mismatched production IDs, polymorphic endpoints silently escalate child-app deletions into full-tenant destruction, and deleting tenant metadata simultaneously severs the support authentication and admin contact channels needed to respond.
+- **PROOF:** Atlassian April 5, 2022 PIR: passing cloud site IDs instead of Insight app IDs to an endpoint accepting both deleted 883 sites (775 customers) in 23 minutes; because Cloud URLs and System Admin contacts were deleted, customers were locked out of the support form and Atlassian lost proactive contact lists. ([source](https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage))
+
+### `SRE-206` — deployment_feature_flags (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER repurpose a legacy feature flag ID across a fleet without first purging the dormant dead-code handler and verifying binary parity on 100% of nodes.
+- **WHEN:** Deploying new routing or execution logic to a multi-server fleet where older binaries retain unreferenced legacy handlers keyed by reused flag bits.
+- **WHY:** If any node is missed during manual or non-atomic rollout, incoming traffic stamped with the new flag semantic invokes the obsolete handler on the stale node; if prior refactoring moved safety limits outside that dead handler, the stale node executes unbounded order loops.
+- **PROOF:** SEC Release No. 34-70694 (Oct 16, 2013): On Aug 1, 2012, Knight Capital repurposed a legacy flag for NYSE RLP on SMARS while missing 1 of 8 servers; 212 parent orders triggered dormant Power Peg code (whose cumulative share cap was relocated in a 2005 refactor), firing >4 million child executions across 397 million shares and losing >$440M-$460M in 45 minutes. ([source](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf))
+
+### `SRE-208` — gray_failure_active_active (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER design active-active failover triggers solely around total link/node death without automated gray-failure isolation and backpressure circuit breakers on cross-site state sync.
+- **WHEN:** Operating active-active payment authorization data centers where each site continuously synchronizes transaction state with its peer.
+- **WHY:** A partial hardware failure does not trip hard-down failover detectors, yet keeps the degraded primary site alive enough to pump delayed or malformed synchronization traffic into the healthy peer, saturating the peer's message backlog and taking down 100% of processing.
+- **PROOF:** Visa Europe response to UK Treasury Committee (Jun 15, 2018) & BoE Supervisory Action (Mar 2019): On Jun 1, 2018 (14:35-00:45 BST), a partial switch component failure in Visa's primary UK DC failed to trigger local failover and flooded the secondary active-active DC with sync backlog, failing 5.2M European card transactions (2.4M UK). ([source](https://www.parliament.uk/globalassets/documents/commons-committees/treasury/correspondence/2017-19/visa-response-150618.pdf))
+
+### `SRE-209` — settlement_fallback_corruption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow a fallback gross-settlement path to execute without enforcing its structural batch-size bounds and guaranteeing atomicity between ledger postings and balance updates.
+- **WHEN:** Operating tiered financial settlement engines where a primary optimization solver hands residual unsettled batches to a simpler gross-settlement fallback.
+- **WHY:** When extreme volume pushes the primary solver into a timeout loop, the fallback receives an abnormally large unsettled batch exceeding its hardcoded connection limit and aborts mid-run; if postings commit while balance updates are skipped, subsequent trades settle against stale balances.
+- **PROOF:** ECB Deloitte External Review of TARGET Services (Jul 2021, Paras. 41-43): On May 25, 2020 (740k instructions vs 340k 2019 avg), an NTS job hit 53GB/50GB OOM, the MOM solver looped and timed out, and the fallback Gross algorithm breached its 250-UoR limit and aborted—leaving 22 cash balances and 1,835 securities positions un-updated while postings applied, causing invalid settlements during a 12-hour outage. ([source](https://www.ecb.europa.eu/press/pr/date/2021/html/Report_external_review_TARGET_Services_incidents_2020.en.pdf))
+
+### `SRE-211` — failover_asymmetry_schema_drift (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a passive or secondary failover site as ready without live A2A/U2A firewall parity checks, nor activate parallel message-schema upgrades ahead of synchronized business-day boundaries.
+- **WHEN:** Maintaining multi-site RTGS clearing infrastructure and coordinating dual-schema release cutovers across coupled settlement platforms.
+- **WHY:** Missing firewall rules or misconfigured application-to-application endpoints on a secondary site remain invisible until an emergency failover strikes, while verbal ambiguity over cutover timing splits message-schema versions across coupled systems at the end-of-day boundary.
+- **PROOF:** ECB Deloitte External Review (Jul 2021, Paras. 44-46, 50-52): On Aug 11, 2020, a power maintenance error forced TARGET2 intra-region failover, where secondary-site misconfiguration and a missing subsystem firewall rule blocked A2A/U2A access (18h full recovery); on Nov 13, 2020, a verbal misunderstanding applied release 14.0's schema before business-day change, halting T2S liquidity except DKK. ([source](https://www.ecb.europa.eu/press/pr/date/2021/html/Report_external_review_TARGET_Services_incidents_2020.en.pdf))
+
+### `SRE-212` — ecosystem_failover_reconciliation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume downstream banks and ancillary payment systems can automatically reconnect or replay unacknowledged traffic after an inter-region central-rail failover.
+- **WHEN:** Designing cross-region disaster recovery and cut-off extension protocols for multi-bank clearinghouses, card networks, or RTGS rails.
+- **WHY:** Downstream participants often hardcode regional endpoints, lack automated message-replay buffers, or hit end-of-day batch closures during long outages, leaving settled interbank legs without corresponding ACH files and generating reconciliation breaks across participants.
+- **PROOF:** ECB OMG TARGET2 Postmortem (Dec 17, 2020, Slide 6): Following TARGET2's inter-region failover to Italy at 22:30 on Oct 23, 2020, many banks and ancillary systems lacked inter-region failover procedures, could not resend traffic (incapable or closed), missed ACH SEPA files for settled clearing legs, and experienced collateral/reconciliation breaks. ([source](https://www.ecb.europa.eu/paym/groups/pdf/omg/2020/202012/2020-12-17_item_2_3_TARGET2_incident_on_23_October_2020.pdf))
+
+### `SRE-213` — adaptive_ddos_mitigation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on static single-signature DDoS filters or assume emergency traffic offloading leaves stateful hosted checkout integrations unaffected.
+- **WHEN:** Defending regional payment gateways and hosted checkout surfaces against multi-wave, globally distributed DDoS attacks.
+- **WHY:** Adversaries mutate attack signatures immediately after each wave is filtered, forcing iterative rule adjustments while aggressive IP blocking and traffic offloading collaterally degrade stateful checkout components even after core transaction authorization recovers.
+- **PROOF:** Adyen Incident Update (Apr 21, 2025): Starting 18:51 CEST, a 3-wave DDoS peaking at millions of requests/min from shifting global IPs hit Adyen EU datacenters; each mitigated wave spawned a new signature, and deliberate mitigation/offloading kept Session Integrations, Secured Fields, and Pay by Link degraded beyond the 18:51-19:35 CEST core outage. ([source](https://www.adyen.com/knowledge-hub/mitigating-a-ddos-april-2025))
+
+### `SRE-214` — transit_gateway_burst_scaling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume cloud-managed cross-VPC transit gateways scale fast enough for overnight cold-cache traffic step-functions without pre-warming or explicit capacity reservations.
+- **WHEN:** When segmenting microservices across multi-account VPCs via managed transit hubs and serving workloads with deep holiday troughs followed by synchronized reconnect bursts.
+- **WHY:** Managed transit hubs scale reactively from observed load; an overnight jump from holiday trough to cold-client-cache morning peak exceeds the gateway's elastic ramp rate, saturating packet-per-second capacity and causing widespread silent packet loss across all downstream tiers.
+- **PROOF:** Slack's Jan 4, 2021 outage postmortem (Feb 1, 2021): first-Monday-after-holidays reconnects with cold client caches overloaded an AWS Transit Gateway bridging multi-account VPCs faster than AWS's transparent autoscaling reacted, dropping packets across zones until AWS engineers manually expanded TGW capacity by 10:40 AM PST. ([source](https://slack.engineering/slacks-outage-on-january-4th-2021/))
+
+### `SRE-216` — monitoring_cross_vpc_dependency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place dashboarding and alerting services in a separate VPC from their metrics databases across the same transit gateway used by production traffic, or share an un-isolated provisioning pipeline.
+- **WHEN:** When architecting multi-account VPC isolation for production microservices and internal SRE observability stacks.
+- **WHY:** When the shared transit hub degrades, dashboards fail simultaneously with production services, blinding incident responders, while shared provisioning bottlenecks prevent spinning up replacement observability capacity during the outage.
+- **PROOF:** Slack's Jan 4, 2021 outage postmortem (Feb 1, 2021): Slack's dashboarding and alerting service became unavailable early in the outage because it sat in a different VPC from its backend databases across the saturated TGW, and new dashboard instances could not be provisioned because `provision-service` was overwhelmed by the web-tier scale-up. ([source](https://slack.engineering/slacks-outage-on-january-4th-2021/))
+
+### `SRE-217` — cache_miss_scatter_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT front a sharded-database scatter query (fan-out to all shards) with an in-memory cache on a high-volume boot path without a bounded fallback or matching sharding key, even if the cached data is immutable.
+- **WHEN:** When rolling out cache control-plane changes or Consul/service-discovery upgrades in front of horizontally sharded SQL datastores.
+- **WHY:** Near-100% cache hit rates mask superlinear O(N_shards) query amplification; when faster cache-ring repairs (like Mcrib) accelerate node churn, even moderate cache-hit drops flood every shard with scatter queries, causing DB timeouts that prevent cache refills and trap the cluster in a metastable failure state.
+- **PROOF:** Slack's Feb 22, 2022 outage postmortem ("Slack's Incident on 2-22-22", Apr 26, 2022): sequential Consul agent restarts on 25% of hosts caused Mcrib to flush/replace Memcached nodes; misses on immutable Group DM lookups hit a Vitess keyspace sharded by user rather than channel, fanning scatter queries to every shard and locking the system in metastable overload until client boots were throttled. ([source](https://slack.engineering/slacks-incident-on-2-22-22/))
+
+### `SRE-218` — proxy_slot_allocation_staleness (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER write a fixed-slot load-balancer syncer that attempts to allocate slots for newly registered backends before reclaiming slots held by terminated instances.
+- **WHEN:** When maintaining fixed-capacity runtime server templates (e.g., HAProxy Runtime API slots) synced from a dynamic autoscaling service catalog.
+- **WHY:** Exceeding the static N*M slot ceiling causes add-before-delete sync loops to abort early and leave stale entries pinned; hours later, routine evening scale-down (which terminates oldest hosts first) deletes the minority of legacy backends still present in the frozen proxy state, causing sudden 503 outages.
+- **PROOF:** Slack's May 12, 2020 outage postmortem ("A Terrible, Horrible, No-Good, Very Bad Day at Slack", Jun 29, 2020): a morning 75% webapp scale-up exceeded HAProxy's N*M runtime slots; `haproxy-server-state-management` failed trying to seat new hosts before freeing dead ones, freezing stale host lists for 8 hours until 4:45 PM PST evening scale-down preferentially terminated the only older hosts still in HAProxy state. ([source](https://slack.engineering/a-terrible-horrible-no-good-very-bad-day-at-slack/))
+
+### `SRE-220` — zonal_upgrade_raid_cache_quorum (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER advance an automated zonal rolling OS upgrade on a quorum-replicated database before verifying both that rebuilt nodes have warm row caches and that no earlier zone exhibited degraded disk rebuild speeds.
+- **WHEN:** When executing zonal rolling OS upgrades on 3-zone ScyllaDB/Cassandra clusters using ephemeral local NVMe RAID-mirrored to persistent disks.
+- **WHY:** Taking an entire zone offline removes 33% of capacity and leaves zero quorum margin for ~45 minutes while RAID copies persistent disks onto wiped local NVMe SSDs; advancing to the next zone while prior nodes have cold row caches and a subtly degraded SSD collapses quorum and amplifies retry storms.
+- **PROOF:** Discord's Nov 6, 2023 authentication outage postmortem ("25% or 6 to 4", 10:52–11:43 AM PST): after upgrading zone [b] of `scylla-authentication` (where `b-2` had a subtly degraded NVMe SSD slowing its RAID sync), draining zone [c] after a 10-minute wait—with ~45-minute RAID restore lock-in and cold row caches—triggered client retry storms and collapsed HTTP 200 availability to ~25% for 50 minutes. ([source](https://discord.com/blog/25-percent-or-6-to-4-the-11-6-23-authentication-outage))
+
+### `SRE-223` — control_plane_validation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER validate dynamic content payloads solely against an external template schema without verifying parity against the deployed binary's compile-time input bindings.
+- **WHEN:** When maintaining a CI/CD validator that gates configuration or rule updates targeting multiple deployed agent versions.
+- **WHY:** If the validator treats the declared schema specification as ground truth rather than cross-checking the actual compiled sensor bindings, it certifies payloads that are internally schema-valid yet fatal to every live agent.
+- **PROOF:** CrowdStrike Channel File 291 RCA (July 19, 2024): The Content Validator checked the new IPC template instance against the 21-field Template Type definition instead of verifying that sensor 7.11+ code supplied 21 inputs, passing the defective file to production. ([source](https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf))
+
+### `SRE-224` — disaster_recovery_scaling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume single-customer restore runbooks scale to multi-hundred-tenant deletions, nor store incident-notification contact metadata solely inside the same deletable tenant store.
+- **WHEN:** When designing disaster recovery automation and customer incident communications for multi-product SaaS platforms.
+- **WHY:** Manual or semi-automated single-tenant restore workflows serialize cross-service reconstruction into a multi-week bottleneck, while wiping tenant admin records blinds incident responders as to which customers were impacted and whom to notify.
+- **PROOF:** Atlassian April 2022 PIR: DR tooling built for individual customer restores lacked bulk multi-product orchestration, and wiped site contact records initially obscured the scope (~400 estimated vs. 775 actual affected customers across 883 sites). ([source](https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage))
+
+### `SRE-227` — control_plane_recursion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER host Kubernetes cluster control planes as pods inside parent Kubernetes clusters whose nodes share the same un-isolated OS and CNI failure domain without an independent recovery path.
+- **WHEN:** When using Kubernetes-in-Kubernetes parent/child topologies to manage regional application cluster control planes.
+- **WHY:** A fleet-wide OS or networking regression hits both parent and child clusters simultaneously, creating a circular recovery deadlock where application clusters cannot be orchestrated or healed until every parent cluster VM and DaemonSet is manually restored first.
+- **PROOF:** Datadog March 8, 2023 Platform-Level Recovery Deep Dive: Child application clusters ran control-plane pods inside parent clusters whose VMs also ran systemd-networkd and Cilium, forcing sequential bottom-up restoration of parent VMs and Cilium before child clusters could recover. ([source](https://www.datadoghq.com/blog/engineering/2023-03-08-deep-dive-into-platform-level-recovery/))
+
+### `SRE-229` — service_discovery_cascades (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER restart service-discovery agents in-place on stateful cache nodes if agent shutdown automatically deregisters healthy cache capacity and rebalances hash rings.
+- **WHEN:** When rolling upgrades across service-discovery agents such as Consul co-located with distributed memory caches shielding relational shards.
+- **WHY:** Sequential agent deregistrations trigger continuous cache-routing churn and mass cache misses, unleashing scatter queries onto backend database keyspaces that lock the system into self-sustaining overload even after the upgrade is paused.
+- **PROOF:** Slack Feb 22, 2022 Postmortem ("Double Trouble with Datastores"): Routine sequential Consul agent upgrades on memcached nodes deregistered cache instances, destabilizing Mcrib hash rings and flooding Vitess/MySQL keyspaces with scatter queries that persisted after pausing upgrades. ([source](https://slack.engineering/slacks-incident-on-2-22-22/))
+
+### `SRE-230` — mysql_cross_region_failover (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit Raft-based database failover tools like Orchestrator to auto-promote MySQL primaries across regional WAN boundaries on brief partitions
+- **WHEN:** Configuring multi-datacenter MySQL topology managers with automated leader election and asynchronous cross-region replication
+- **WHY:** A sub-minute WAN partition lets remote quorum nodes promote a lagging cross-region replica, stranding recent primary writes on the isolated DC so automatic failback is impossible without data loss while trapping the app tier behind cross-continental write RTTs.
+- **PROOF:** GitHub postmortem (October 21–22, 2018; 24h 11m degradation): a 43-second optical link partition in US-East allowed US-West + public-cloud Orchestrator nodes to form Raft quorum and promote US-West MySQL primaries, stranding unreplicated East writes (954 writes on one busy cluster) and forcing East app tiers into fatal cross-country write latency for 40+ minutes before multi-TB backup restores. ([source](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/))
+
+### `SRE-231` — metastable_cache_scatter (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pair eager cache-node replacement/flushing with cache-miss Vitess scatter queries across all shards without overload shedding
+- **WHEN:** Designing cache membership control planes or servicing high-fanout client boot queries behind sharded SQL keyspaces
+- **WHY:** Faster automated cache-ring repair accelerates cache cold-churn during rolling maintenance; once cache misses force fan-out scatter queries across every database shard, DB latency timeouts prevent cache repopulation and trap the system in a self-sustaining metastable collapse.
+- **PROOF:** Slack 2-22-22 postmortem (February 22, 2022): a 25% Consul agent upgrade transiently deregistered Memcached nodes; Slack's faster Mcrib control plane immediately swapped in empty spares and flushed rejoining nodes, dropping cache hit rates until Group DM client-boot queries triggered Vitess scatter queries across every user-sharded keyspace shard on any miss—locking caches and DBs in a metastable failure state even after Consul restarts paused. ([source](https://slack.engineering/slacks-incident-on-2-22-22/))
+
+### `SRE-232` — service_mesh_discovery_cascade (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER mass-restart all service mesh proxy pods simultaneously while retaining zero-endpoint Kubernetes Services during control-plane version skew.
+- **WHEN:** When a service mesh (e.g. Linkerd) stops receiving endpoint updates due to etcd or apiserver timeouts and operators attempt a fleet-wide restart.
+- **WHY:** Cold-starting every mesh router wipes its last-known-good routing cache and forces all proxies to re-parse the full Kubernetes discovery snapshot simultaneously; if any Service was scaled to 0 replicas and version skew causes the proxy parser to throw on empty Endpoints, localized stale routing escalates into a 100% platform blackhole.
+- **PROOF:** Monzo October 27, 2017 outage (~1.5h impacting current account payments and prepaid cards): two weeks after growing etcd from 3 to 9 nodes, an etcd/apiserver timeout stalled Linkerd endpoint updates; restarting all several hundred Linkerd instances at 14:26 triggered a NullPointerException parsing a Service scaled to 0 replicas, collapsing the entire platform at 15:13 until the empty Service was deleted at 15:31. ([source](https://community.monzo.com/t/resolved-current-account-payments-may-fail-major-outage-27-10-2017/26296?page=5))
+
+### `SRE-233` — kubernetes_control_plane_dns_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER roll out a cluster-wide DaemonSet telemetry agent globally using only small staging clusters and short soak windows when node-local DNS caching masks control-plane collapse.
+- **WHEN:** When deploying per-node observability agents that execute Kubernetes API operations whose cost scales with cluster size across heterogeneous fleet sizes.
+- **WHY:** Small staging clusters never hit the O(nodes * objects) kube-apiserver saturation cliff, while on-node DNS caches serve stale-but-valid records for ~20 minutes after control-plane failure—letting a fast fleet rollout finish propagating to every large cluster before simultaneous DNS expiration triggers total service-discovery failure and locks admins out of kubectl.
+- **PROOF:** OpenAI December 11, 2024 outage (3:16 PM-7:38 PM PST, 4h22m full unavailability across ChatGPT, API, and Sora): a 3:12 PM PST telemetry rollout caused thousands of nodes to run cluster-size-scaling Kubernetes API calls; node DNS caching served stale records for ~20 minutes until cache expiry broke service discovery globally while apiserver saturation blocked rollbacks. ([source](https://status.openai.com/incidents/ctrsv3lwd797))
+
+### `SRE-234` — ingress_proxy_oom_retry_loop (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER configure an ingress proxy's internal max heap or buffer cap higher than its Kubernetes pod memory cgroup limit, nor roll filter-chain reorderings globally across regions.
+- **WHEN:** When operating Envoy or edge ingress proxies in Kubernetes behind mobile/client SDKs that automatically retry dropped connections.
+- **WHY:** A simultaneous global proxy crash converts normal traffic into a synchronized client-retry thundering herd on restart; any freshly booted proxy pod whose internal memory limit exceeds its Kubernetes cgroup limit accepts the retry flood, exceeds the pod memory ceiling before internal backpressure triggers, gets OOMKilled by kubelet, and stays trapped in an infinite crash loop.
+- **PROOF:** Spotify April 16, 2025 global outage (12:20-15:45 UTC): reordering custom Envoy rate-limiting filters across all regions simultaneously crashed every Envoy instance at 12:18 UTC; client retry storms spiked ingress load and exposed Envoy max heap exceeding Kubernetes pod memory limits, locking EU and US Envoy pods in OOMKill CrashLoopBackOff until perimeter capacity was scaled up. ([source](https://engineering.atspotify.com/2025/5/incident-report-spotify-outage-on-april-16-2025))
+
+### `SRE-235` — coredns_ndots_amplification_cascade (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run uncached Node.js or short-lived HTTP client pools with default Kubernetes ndots:5 against statically low-memory CoreDNS pods while hosting cluster alerting solely inside the cluster.
+- **WHEN:** When microservices repeatedly open short-lived connections to external domains (under 5 dots) without pod-local DNS caching or NodeLocal DNSCache.
+- **WHY:** Default ndots:5 amplifies every single uncached external lookup into up to 10 sequential search-domain queries (A+AAAA across search paths), turning a minor downstream retry spike into a 10x CoreDNS QPS flood that OOM-kills tightly capped CoreDNS pods; simultaneously, in-cluster Prometheus/Alertmanager cannot resolve external paging endpoints, blinding incident response.
+- **PROOF:** Zalando Fashion Store January 7, 2019 outage (>1 hour): downstream timeouts caused client retries on a Node.js aggregation service (no DNS cache, short HTTP connection lifetime, ndots:5 producing 10 DNS queries per external lookup), OOM-killing all 100Mi-limited CoreDNS pods in a continuous crash loop and disabling internal cluster alerting until memory limits were raised to 2000Mi. ([source](https://github.com/coredns/coredns/issues/2554))
+
+### `SRE-239` — edge_fallback_retry_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER layer independent fallback-and-retry paths in both an edge proxy and client applications against a shared central service, nor cap aggregate node open files at 10,000 for sidecar proxies.
+- **WHEN:** When edge-local caches/gateways and client edge apps both implement independent fallback routing to central microservices fronted by auth sidecars.
+- **WHY:** A cache URI mismatch returning 404s silently fails over 100% of edge traffic to the central API, where latency triggers retries at both the proxy and client-bypass layers (4x traffic amplification); the surge exhausts per-node open-file limits inside sidecar proxies and oscillates backend pools in and out of load-balancer health checks.
+- **PROOF:** Target June 15, 2019 Father's Day outage (~2h across ~1,800 stores plus 4:05-4:36 PM CT relapse): a June 3 SDM Proxy URI mismatch returned 404s from Autobahn store caches, silently routing all POS scans to central ILS; stacked SDM Proxy + POS bypass retries amplified load ~4x, pushing datastore reads to 1.5s p95, hitting a 10,000-FD worker cap on Go-Proxy sidecars, and flapping 50% of ILS instances unhealthy. ([source](https://tech.target.com/blog/hardening-the-registers))
+
+### `SRE-241` — crd_conversion_webhook_deadlock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER upgrade CRDs with a conversion webhook or deploy admission webhooks without isolating webhook pods, availability gates, and API server cacher retry load.
+- **WHEN:** When upgrading operators like cert-manager across CRD schema versions (e.g., v1alpha3 to v1) in production Kubernetes clusters.
+- **WHY:** When kube-apiserver cacher runs ListAndWatch across existing CRD objects, every un-migrated resource invokes synchronous conversion webhook HTTP calls; if webhook endpoints are unavailable or overwhelmed by the burst, cacher retry loops exhaust API server capacity and push every node's kubelet into NotReady.
+- **PROOF:** cert-manager GitHub issue #4187 (July 2021 EKS outage): upgrading cert-manager v1.0.3 -> v1.3.1 triggered storage/cacher ListAndWatch CRD conversion webhook bursts (Post https://cert-manager-webhook.cert-manager.svc:443/convert?timeout=30s: no endpoints available), saturating kube-apiserver until all cluster nodes went NotReady and had to be terminated. ([source](https://github.com/cert-manager/cert-manager/issues/4187))
+
+### `SRE-243` — gossip_recovery_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow fleet orchestration agents to queue unbounded state updates with exponential backoff against an expired control-plane mTLS CA and reconnect simultaneously into a gossip/CRDT mesh without rate-limiting or snapshot re-seeding.
+- **WHEN:** Designing distributed control-plane recovery paths where edge agents buffer state mutations and sync via a peer-to-peer gossip or CRDT engine after an outage.
+- **WHY:** Re-establishing control-plane trust turns queued local backlogs into a synchronized thundering herd of gossip diffs, saturating top-of-rack and upstream switch bandwidth and prolonging the outage after the initial failure is fixed.
+- **PROOF:** Fly.io Infra Log (October 22, 2024): an expired long-lived Consul CA certificate broke worker connections; re-keying Consul triggered backlogged flyd state updates through Corrosion, generating ~150 GB/s of gossip traffic that saturated upstream switch links until Corrosion was re-seeded from a snapshot. ([source](https://fly.io/infra-log/2024-10-26/))
+
+### `SRE-244` — kv_prefix_decommission_collision (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use unanchored prefix matching on hierarchical key-value paths in host decommissioning scripts, and NEVER assign a fresh mesh IPv4 address during live WireGuard recovery.
+- **WHEN:** Implementing automated node teardown or peer-pruning workflows against hierarchical KV stores (such as Consul KV) for overlay or WireGuard mesh topologies.
+- **WHY:** One node ID that is a string prefix of another causes silent over-deletion of healthy peers, while minting a replacement mesh IP invalidates existing peer routing tables and breaks active private-network sessions.
+- **PROOF:** Fly.io Infra Log (June 4, 2024): unexpected prefix matching on a Consul KV path during host decommissioning deleted two WireGuard mesh nodes instead of one, and manual reconfiguration assigned a host a new mesh IPv4 address, breaking 6PN private networking. ([source](https://fly.io/infra-log/2024-06-08/))
+
+### `SRE-245` — dataplane_jit_controlplane_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT place synchronous central control-plane API lookups inside the data-plane WireGuard INIT packet sniffing and just-in-time peer-installation path on edge gateways.
+- **WHEN:** Building multi-tenant VPN or overlay gateways (e.g., WireGuard-over-WebSockets) that dynamically authenticate or install peers on incoming handshake packets.
+- **WHY:** Burst connection churn from orchestration workloads turns handshake sniffing into a central-API lock contention storm, stalling the gateway event loop and blackholing even already-authorized traffic.
+- **PROOF:** Fly.io Infra Log (May 23, 2025): Frankfurt (fra) WireGuard-over-Websockets gateways became unresponsive due to contention in the JIT peer-install path—which sniffs WireGuard INIT packets and queries the central API—under heavy churn from Fly Managed Postgres (MPG). ([source](https://fly.io/infra-log/2025-05-24/))
+
+### `SRE-246` — metadata_format_false_absence_503 (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy replication metadata format changes to edge proxies without version-fenced deserialization fallbacks that distinguish parse failures from deleted backends.
+- **WHEN:** Updating shared service-discovery or routing metadata schemas consumed by stateless edge L4/L7 reverse proxies across distributed nodes.
+- **WHY:** Proxies that interpret incompatible or partially replicated metadata records as empty endpoint sets immediately sever traffic to healthy backends and emit 503s rather than holding last-known-good routes.
+- **PROOF:** Fly.io Infra Log (September 24, 2026): a Corrosion replication metadata format change rolled out in São Paulo (gru) caused metadata inconsistency across nodes, making fly-proxy treat healthy backends as missing and serve HTTP 503s for ~2.5 hours. ([source](https://fly.io/infra-log/broken-routing-gru/))
+
+### `SRE-247` — anycast_bgp_route_hairpinning (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER announce global Anycast BGP prefixes across PoPs without strict regional prefix filters and automated RTT/asymmetry de-preferencing to catch route leaks.
+- **WHEN:** Operating multi-continent Anycast BGP edge networks (e.g., via bird) where identical IP prefixes are advertised from multiple regional PoPs.
+- **WHY:** Unlike unicast outages that fail fast, an Anycast BGP leak silently hairpins intercontinental traffic to distant PoPs, exhausting transoceanic round-trip budgets and breaking latency-sensitive TLS and application handshakes.
+- **PROOF:** Fly.io Infra Log (March 5, 2026): a BGP route leak misdirected a large volume of North American traffic directly to Fly.io edge servers in Singapore (sin), spiking latency and causing intermittent disconnects until global routing was corrected. ([source](https://fly.io/infra-log/bgp-route-leak/))
+
+### `SRE-249` — regional_vpc_bpa_blast_radius (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy internal monitoring or auxiliary control-plane services inside the same cloud account as tenant VPCs with permissions to mutate regional AWS VPC Block Public Access controls.
+- **WHEN:** Managing multi-tenant cloud accounts where auxiliary observability or compliance services share IAM/VPC boundaries with customer-facing Internet Gateways.
+- **WHY:** Account- or region-scoped network compliance toggles such as AWS VPC BPA override per-VPC routing rules instantaneously, severing every tenant's public ingress and egress in one atomic API call.
+- **PROOF:** Supabase Postmortem (February 12, 2026): deploying a new internal monitoring service in us-east-2 inadvertently enabled AWS VPC Block Public Access (BPA) at the regional level, blocking all Internet Gateway traffic across every tenant VPC for 3 hours 42 minutes (21:12–00:54 UTC) while VPC peering stayed up. ([source](https://supabase.com/blog/supabase-incident-on-february-12-2026))
+
 ### `SRE-004` — container_cluster_networking (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT deploy Redis Cluster across multiple hosts inside Docker containers using default node self-advertisement without `announce-ip` and `announce-port` (or externally routable address overrides).
 - **WHEN:** Running a multi-host Redis Cluster where nodes execute inside Docker containers behind internal container network interfaces.
@@ -329,7 +659,13 @@
 - **WHY:** Unexpected operator precedence miscomputes required buffer lengths, producing undersized allocations that trigger memory corruption and service crashes.
 - **PROOF:** CWE-783; CVE-2026-7270 and CVE-2008-0599 (unparenthesized precedence errors miscalculate buffer sizes). ([source](https://cwe.mitre.org/data/definitions/783.html))
 
-## Tier A — Empirical Failure Modes & Postmortems (80)
+### `SRE-205` — concurrent_maintenance_and_mitigation_whiplash (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER execute concurrent traffic drains and capacity-scaling operations across regions of a shared stateful cluster, nor route mitigation traffic back into a region still actively scaling
+- **WHEN:** Performing regional maintenance, traffic shifting, and capacity scaling on critical-path Redis or state-coordination clusters for CI/CD runners
+- **WHY:** Unrelated operations collide on the same failover pool, and snapping traffic back to a region mid-scale triggers connection-limit cascades on surviving nodes that produce worse outage impact than the original fault.
+- **PROOF:** GitHub Availability Report July 2026: on July 25, 2026, draining a Redis region into a degraded peer caused 25% Actions infra failures; returning traffic during mitigation while the first region was still mid-scaling overloaded scaling Redis nodes, spiking infra failures to 60% and >5m delays to 30%. ([source](https://blog.github.com/news-insights/company-news/github-availability-report-july-2026/))
+
+## Tier A — Empirical Failure Modes & Postmortems (84)
 
 ### `SRE-024` — managed_database_disaster_recovery (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a deleted managed database's backups are permanently erased merely because they disappear from the cloud provider's web console after instance removal.
@@ -415,6 +751,18 @@
 - **WHY:** Shortening acquisition timeouts reduces tolerance for transient queue spikes; once latency crosses the tighter threshold, mass failures trigger retry storms and restarts that further degrade the database beyond recovery.
 - **PROOF:** PostHog Feature Flags Outage (2025-09-29): PR #38686 lowered DB connection timeout from 1s to 300ms just as writer DB load spiked from person ingestion, triggering immediate pool timeouts, crash loops, and a 108-minute outage. ([source](https://github.com/PostHog/post-mortems/blob/main/2025-09-29-flags-is-down.md))
 
+### `SRE-219` — go_forced_gc_heap_scan_cliff (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER store tens of millions of heap-allocated pointer objects in an in-memory Go cache expecting low allocation rates or GOGC tuning to eliminate periodic latency spikes.
+- **WHEN:** When running latency-sensitive Go services (Go 1.8–1.10+ runtimes) backed by large, long-lived in-memory LRU caches of mutable structs.
+- **WHY:** Go forces a full garbage collection at least every 2 minutes regardless of heap growth (`GOGC`) and must scan the entire live pointer graph of the LRU cache to verify reachability—producing clockwork 2-minute CPU/tail-latency cliffs that force shrinking the cache and eating database-miss latency instead.
+- **PROOF:** Discord's Feb 4, 2020 engineering post ("Why Discord is Switching from Go to Rust"): the Go Read States service holding tens of millions of Read States in an LRU cache hit clockwork latency and CPU spikes every ~2 minutes despite near-zero allocations and GOGC tuning, because Go's forced 2-minute GC scanned the entire live cache until rewritten in Rust (raising cache size to 8M entries with microsecond averages). ([source](https://discord.com/blog/why-discord-is-switching-from-go-to-rust))
+
+### `SRE-237` — vpc_cni_ip_exhaustion_autoscaler (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER size VPC-native Kubernetes Pod CIDR ranges by dividing subnet IPs by expected running pods without factoring in per-node 2x power-of-two CIDR block pre-allocation.
+- **WHEN:** When provisioning GKE VPC-native (Alias IP) or VPC CNI node pools with default max-pods-per-node=110 for low-pod-density memory/CPU-heavy nodes.
+- **WHY:** GKE reserves a per-node subnet mask holding at least 2x max-pods-per-node (a /24 of 256 IPs for default 110 max pods) to avoid rapid IP reuse regardless of how few pods actually run on each node; a /16 subnet exhausts at 256 nodes and freezes Cluster Autoscaler while tens of thousands of IPs sit unused.
+- **PROOF:** Loveholidays February 2020 GKE outage: a /16 secondary Pod subnet (65,536 IPs) hit hard IP exhaustion at just 256 nodes (Cluster Autoscaler ScaleUpFailed: IP space of subnetwork exhausted) because GKE's default 110 max-pods-per-node pre-allocated a /24 (256 IPs) per node (65,536 / 256 = 256). ([source](https://deploy.live/blog/when-gke-ran-out-of-ip-addresses/))
+
 ### `SRE-025` — patroni_high_availability (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not include Patroni's heartbeat query in `pg_stat_statements` tracking when running a Patroni version that supports excluding it.
 - **WHEN:** When running Patroni-managed PostgreSQL high-availability clusters (which default to a 2-second heartbeat timeout) alongside `pg_stat_statements`.
@@ -444,6 +792,12 @@
 - **WHEN:** When manually cleaning /var/tmp or /tmp directories on systemd 256+ hosts using systemd-tmpfiles(8) CLI flags.
 - **WHY:** Unlike --clean (which enforces configured age limits) and --remove (which only clears D/R/r-marked paths lacking flock(2) locks), --purge unconditionally deletes every file and directory created by any tmpfiles.d/ entry, wiping persistent autocreated trees like /home.
 - **PROOF:** systemd/systemd#33349: user skimmed systemd-tmpfiles(8) in systemd 256 and ran --purge instead of --clean or --remove to clear /var/tmp, triggering deletion of /home configuration and data directories. ([source](https://github.com/systemd/systemd/issues/33349))
+
+### `SRE-207` — incident_remediation_rollback (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER roll back healthy updated nodes to an older binary while live traffic already carries the new repurposed flags without first draining or rewriting that traffic.
+- **WHEN:** Mitigating a live production failure caused by flag or protocol mismatch between newly updated servers and a subset of stale servers.
+- **WHY:** Removing the new binary from the healthy majority turns a localized 1/N blast radius into an N/N fleet-wide failure, because every node now interprets live incoming new-format flags through the legacy broken code path.
+- **PROOF:** SEC Release No. 34-70694 analysis (Quantt): During the Aug 1, 2012 Knight Capital outage, responders uninstalled the new RLP code from the 7 correctly updated SMARS servers, exposing all incoming flagged orders to the defective Power Peg logic across all 8 servers and compounding the >$460M loss. ([source](https://www.quantt.co.uk/resources/how-a-software-bug-destroyed-a-400m-firm-in-45-minutes))
 
 ### `SRE-022` — iac_change_review (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely solely on peer review of an Infrastructure-as-Code pull request to catch wrong-target database decommissioning when reviewers trust the author's target selection.
@@ -750,6 +1104,12 @@
 - **WHEN:** When containerized services resolve external hostnames with fewer than five dots (e.g., api.stripe.com) under Kubernetes default /etc/resolv.conf.
 - **WHY:** Because 2 dots < ndots:5, glibc treats the hostname as relative and sequentially appends every cluster search domain (default.svc.cluster.local, svc.cluster.local, etc.) before querying the root FQDN—multiplying DNS QPS to CoreDNS with guaranteed NXDOMAIN responses.
 - **PROOF:** Kubernetes /etc/resolv.conf ndots:5 behavior forces 2-dot external domains like api.stripe.com through sequential local cluster search-path NXDOMAIN queries before attempting absolute resolution, amplifying CoreDNS load. ([source](https://medium.com/@a.warkhade98/the-issue-159436266391))
+
+### `SRE-228` — multi_tenant_blast_radius (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on coarse instance-wide lockouts or sandbox metadata snapshots as your sole containment and rollback plan in multi-tenant SaaS.
+- **WHEN:** When containing a security or permission-corruption incident in a multi-tenant platform where unrelated customers share compute pods and sandboxes mirror production migrations.
+- **WHY:** Shutting down shared pods to stop data exposure knocks offline thousands of unaffected non-add-on customers for hours, while running the same faulty migration on sandboxes destroys the reference snapshots admins need to reconstruct custom profiles.
+- **PROOF:** Salesforce May 17, 2019 Pardot outage: Containment shut down NA (including NA14) and EU instances for ~15 hours—locking out non-Pardot orgs—and left admins manually rebuilding corrupted profiles through May 21 because sandboxes were also hit. ([source](https://www.techtarget.com/news/Salesforce-outage-exposes-Pardot-marketing-automation-data/854305/))
 
 ### `SRE-021` — cloud_api_control_plane (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely on pressing Ctrl+C in a local CLI/IaC terminal to abort a destructive database deletion once the cloud API request has been dispatched.

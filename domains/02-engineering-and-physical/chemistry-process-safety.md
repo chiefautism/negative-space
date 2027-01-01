@@ -1,9 +1,9 @@
-# Chemistry & Industrial Process Safety (`83` distilled walls · `12` Diamond S3)
+# Chemistry & Industrial Process Safety (`90` distilled walls · `15` Diamond S3)
 
 > US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (73)
 
 ### `CHEM-087` — static_electricity_solvent_transfer (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely solely on standard equipment bonding and grounding without inerting, anti-static additives, or reduced flow rates when transferring nonconductive flammable liquids.
@@ -58,6 +58,24 @@
 - **WHEN:** Selecting structural and trim metals for high-pressure gaseous oxygen or liquid oxygen valves, seats, filters, and impingement elbows.
 - **WHY:** Aluminum's static passivity vanishes the instant rubbing, galling, or entrained-particle impact breaches the brittle Al2O3 film; bare aluminum exhibits a massive heat of combustion and low promoted-combustion threshold, consuming entire components in oxygen fires.
 - **PROOF:** NASA-STD-6001 / NSS 1740.15 oxygen compatibility standards (Everyspec / NASA O2 manual): while static Al tanks resist ignition via a 2342°C Al2O3 film, friction or particle impact strips that oxide skin and triggers violent promoted combustion, mandating Monel, nickel, or bronze in dynamic/filter zones. ([source](https://everyspec.com/NASA/NASA-NSS-PUBS/download.php?spec=NSS_1740x15.033322.pdf))
+
+### `CHEM-152` — process_instrumentation_saturation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on a single narrow-range level transmitter without full-column redundancy and out-of-range saturation latching during distillation or splitter startup.
+- **WHEN:** Specifying vessel level instrumentation, control-room HMI indicators, and startup alarm logic for hydrocarbon distillation columns
+- **WHY:** Once liquid floods past a linear level transmitter's upper tap, the sensor pegs or stops tracking column height—and specific-gravity shifts during heating can make the panel trace appear stationary or falling while liquid floods overhead lines into relief valves.
+- **PROOF:** CSB BP Texas City refinery report (March 23, 2005): ISOM raffinate splitter level transmitter LT-5100 maxed out and became flooded above its measurement range, giving operators deceptive panel readings that the level was dropping while the tower catastrophically overfilled. ([source](https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf))
+
+### `CHEM-158` — sulfidation_corrosion_inspection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on sample-based thickness checks instead of 100% component positive-material-identification and ultrasonic inspection on carbon-steel HF alkylation piping.
+- **WHEN:** Setting mechanical-integrity inspection programs for carbon-steel piping exposed to high-temperature sulfidation or HF alkylation service
+- **WHY:** Trace silicon-content variations across individual fittings cause localized corrosion rates orders of magnitude higher than adjacent spool pieces, allowing a single uninspected elbow to thin to paper thickness and rupture under normal operating pressure.
+- **PROOF:** CSB Philadelphia Energy Solutions (PES) HF Alkylation Unit report (June 21, 2019): accelerated sulfidation corrosion thinned an uninspected pipe elbow to a fraction of a card's thickness, rupturing and causing explosions that hurled a 38-ton fragment across the Schuylkill River. ([source](https://www.csb.gov/assets/1/6/pes_final_report_published_october_2022.pdf))
+
+### `CHEM-157` — piping_dead_leg_polymerization (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT leave valved-off or inactive piping dead legs filled with uninhibited butadiene-process liquids instead of mechanically blinding, draining, and purging them.
+- **WHEN:** Isolating idle piping circuits or managing stagnant dead legs in 1,3-butadiene and reactive-monomer petrochemical units
+- **WHY:** Even with zero external heating or flow, stagnant monomer trapped in a closed dead leg undergoes autonomous solid popcorn-polymer growth that expands relentlessly until internal mechanical stresses burst heavy-wall steel piping.
+- **PROOF:** CSB TPC Group Port Neches report (Nov 27, 2019, "The Danger of Popcorn Polymer"): self-propagating popcorn polymer grew unchecked inside an inactive piping dead leg for 114 days until internal solid expansion overpressurized and ruptured the pipe, causing major explosions. ([source](https://www.csb.gov/csb-releases-final-tpc-report-/))
 
 ### `CHEM-003` — chemical_process_scale_up (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not scale an exothermic chemical process directly from a laboratory-scale reactor (e.g., 1 liter) to full commercial production (e.g., 2,500 gallons) or expand batch size (e.g., by one-third) without re-evaluating total energy release and cooling capacity at production scale.
@@ -328,6 +346,30 @@
 - **WHEN:** Concentrating self-reactive chemicals by evaporation/distillation or storing low-SADT organic peroxides in flood- or grid-outage-prone plants.
 - **WHY:** Distillation continuously raises reactive solute concentration and bottoms temperature across a steep stability cliff where onset drops below boiler temperature, while common-mode loss of refrigeration lets self-heating peroxides cross their Self-Accelerating Decomposition Temperature (SADT).
 - **PROOF:** US CSB Concept Sciences Case Study (Feb 19, 1999; 5 dead when vacuum distillation concentrated hydroxylamine + potassium sulfate to explosive decomposition) & Arkema Crosby Final Report (Aug 31, 2017; Hurricane Harvey flood knocked out primary and backup power, driving organic peroxides past SADT). ([source](https://www.csb.gov/csb-releases-case-study-of-concept-sciences-explosion/))
+
+### `CHEM-153` — facility_siting_blast_zones (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT site portable work trailers or non-essential personnel buildings within the vapor-cloud dispersion and blast-overpressure footprint of active process units or vent stacks.
+- **WHEN:** Approving temporary turnaround trailers, contractor staging areas, and occupied building siting inside chemical plants or refineries
+- **WHY:** Lightweight portable trailers offer virtually zero blast resistance and fail catastrophically at low overpressures while concentrating personnel inside ground-level vapor-cloud zones who have no operational role on the unit.
+- **PROOF:** CSB BP Texas City refinery report (March 23, 2005): temporary portable work trailers were densely congregated feet away from the ISOM unit and blowdown drum stack, collapsing under the vapor-cloud blast and causing the bulk of 15 fatalities and 180 injuries. ([source](https://www.csb.gov/bp-america-texas-city-refinery-explosion/))
+
+### `CHEM-154` — pressure_relief_disposal (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT route pressure-relief discharges from volatile light-hydrocarbon towers into atmospheric blowdown drums and vent stacks instead of a closed flare header.
+- **WHEN:** Designing or modernizing emergency pressure-relief disposal systems for flammable liquid and light-hydrocarbon columns
+- **WHY:** During a column liquid overfill, flashing two-phase hydrocarbon discharge rapidly overwhelms an undersized blowdown drum and vents out the atmospheric stack as an unconfined vapor/liquid cloud that drifts directly to ground-level ignition sources.
+- **PROOF:** CSB BP Texas City refinery report (March 23, 2005): overpressurized ISOM raffinate splitter relief valves dumped tons of flammable hydrocarbons into an undersized blowdown drum and atmospheric stack, overflowing to produce a lethal ground-level vapor cloud explosion. ([source](https://www.csb.gov/assets/1/20/csbfinalreportbp.pdf))
+
+### `CHEM-155` — common_cause_flood_siting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER colocate primary power, emergency backup generators, and secondary cooling backups at the same flood-vulnerable ground elevation for thermally unstable chemicals.
+- **WHEN:** Engineering defense-in-depth refrigeration and emergency power layers for temperature-sensitive reactive chemicals in floodplains
+- **WHY:** Stacked independent-looking layers share a single hydrologic common-cause failure mode: rising floodwater disables electrical generators for crew safety and simultaneously floods liquid-nitrogen and trailer backups, leaving self-accelerating peroxides uncooled.
+- **PROOF:** CSB Arkema Crosby report (Hurricane Harvey, 2017): floodwaters exceeded equipment design elevations and inundated primary power, the backup generator for Low Temperature Warehouses 1–3 (forced offline when water covered its lower half), liquid nitrogen systems, and refrigerated trailers, causing organic peroxide fires. ([source](https://www.csb.gov/assets/1/20/final_arkema_draft_report_2018-05-23.pdf?16272))
+
+### `CHEM-156` — telemetry_blackout_exposure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT de-energize plant buildings during flood emergencies without preserving battery-backed isolated remote telemetry for critical chemical and wastewater monitoring.
+- **WHEN:** Defining hurricane ride-out procedures and emergency electrical isolation plans for continuous chemical storage sites
+- **WHY:** Cutting site power eliminates remote temperature and level visibility, forcing on-site personnel to wade repeatedly through energized floodwaters for manual readings just as hazardous thermal decomposition or tank overflows begin.
+- **PROOF:** CSB Arkema Crosby report (Hurricane Harvey, 2017): shutting down building power to manage rising water severed remote monitoring for the wastewater treatment facility and plant systems, forcing the ride-out crew to take hourly manual readings amid floodwaters. ([source](https://www.csb.gov/assets/1/20/final_arkema_draft_report_2018-05-23.pdf?16272))
 
 ### `CHEM-044` — process_isolation_line_clearing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not flush blocked reactor piping with hot water without positively isolating valves to water-reactive or hydrate-forming chemical feedlines.

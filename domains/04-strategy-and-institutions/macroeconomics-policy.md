@@ -1,9 +1,9 @@
-# Macroeconomics & Public Policy (`89` distilled walls · `13` Diamond S3)
+# Macroeconomics & Public Policy (`96` distilled walls · `17` Diamond S3)
 
 > Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (36)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (43)
 
 ### `ECON-018` — monetary_policy (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT charge positive interest on central-bank base-money loans while keeping the monetary base fixed and withholding central-bank net interest profits from fiscal or public circulation.
@@ -46,6 +46,30 @@
 - **WHEN:** Designing CCP end-of-waterfall loss-allocation rules and modeling equilibrium spillovers across clearing members and bilateral markets
 - **WHY:** Although VMGH extends CCP survival under extreme shortfalls beyond finite assessment caps, haircutting outgoing VM gains starves liquidity-constrained winning firms of cash needed to honor external bilateral and client obligations. Those secondary defaults cascade back across the payment network onto clearing members—inflicting greater equilibrium losses on members than if they had funded direct assessments or IMH.
 - **PROOF:** Paddrik & Zhang (OFR WP 20-04, June 2020, Appendix D, Fig. D.2 & Table D.1) compute network equilibria at α = 1.35× CCAR shock (Assessments cap at α=1.36, IMH at α=1.87): VMGH generates $4.9B total systemic loss vs $4.2B under Assessments/IMH, and clearing members themselves suffer higher absolute losses ($3.2B under VMGH vs $3.1B under Assessments and $3.0B under IMH). ([source](https://www.financialresearch.gov/working-papers/files/OFRwp-20-04_central-counterparty-default-waterfalls-and-systemic-loss.pdf))
+
+### `ECON-132` — envelope_theorem_mechanism_design (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deduce the integral envelope formula V(t) = V(0) + integral_0^t f_t(x(s), s) ds from monotonicity or a.e. differentiability without proving absolute continuity.
+- **WHEN:** Applying the envelope theorem to recover indirect utility or payment equivalence in mechanism design with arbitrary choice sets.
+- **WHY:** The Lebesgue Fundamental Theorem of Calculus fails for singular monotone functions that are not absolutely continuous, dropping non-zero jump or Cantor-singular terms from the expected-rent integral and invalidating Myerson-style characterization proofs.
+- **PROOF:** Paul Milgrom & Ilya Segal (2002, Econometrica, Theorem 2): monotonicity implies differentiability almost everywhere, not absolute continuity—the Cantor Devil's Staircase function is continuous, monotone, and has f'(t) = 0 almost everywhere, yet f(1) - f(0) = 1 != integral_0^1 f'(s) ds = 0; uniform integrability of f_t and absolute continuity of f(x, .) are required. ([source](https://web.stanford.edu/~isegal/envelope.pdf))
+
+### `ECON-134` — social_choice_and_voting (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extend Arrow's finite-dictator conclusion directly to infinite voter populations without accounting for non-principal ultrafilters ('invisible dictators').
+- **WHEN:** Analyzing social welfare aggregation or formalizing Arrow's theorem in infinite-agent or continuum economies.
+- **WHY:** Unlike finite sets where ultrafilters collapse to singletons, infinite voter sets allow non-constructive non-principal ultrafilters that satisfy non-dictatorship, Unanimity, and IIA simultaneously while disenfranchising cofinite subsets of voters.
+- **PROOF:** Alan Kirman & Dieter Sondermann (1972, JET; formalized in reverse mathematics on arXiv:2306.06471v2): Arrovian Unanimity and IIA force winning coalitions to form an ultrafilter; on finite sets every ultrafilter is principal (one dictator), whereas infinite sets admit non-principal ultrafilters via the Axiom of Choice with no individual dictator, concentrating power on measure-zero sets. ([source](https://arxiv.org/abs/2306.06471v2))
+
+### `ECON-135` — epistemic_finance_and_trade (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER invoke the Milgrom-Stokey No-Trade Theorem under a common prior without verifying that agents' information structures are partitional (S5-consistent).
+- **WHEN:** Modeling epistemic trading equilibria, bounded awareness, or asymmetric information under generalized possibility correspondences.
+- **WHY:** The no-trade proof relies on the law of iterated expectations across equivalence-class partitions; non-partitional knowledge fails to transmit opponents' conditioning events cleanly across higher-order beliefs, allowing mutually incompatible expectations to sustain trade.
+- **PROOF:** Paul Milgrom & Nancy Stokey (1982) vs Ariel Rubinstein & Asher Wolinsky (1990, 'On the Logic of Agreeing to Disagree', TAU Working Paper 35): when agents' possibility correspondences P_i(omega) are non-partitional (violating reflexivity or positive introspection), the martingale property of posterior expectations breaks down and common-knowledge speculative trade occurs despite a common prior. ([source](https://arielrubinstein.tau.ac.il/papers/35.pdf))
+
+### `ECON-136` — incomplete_markets_general_equilibrium (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume that introducing a new financial asset or partially completing incomplete markets is Pareto-improving in general equilibrium.
+- **WHEN:** Evaluating financial innovation, market completion, or welfare effects of new derivative contracts in multi-good economies with incomplete risk sharing.
+- **WHY:** In a second-best incomplete-markets economy, First Welfare Theorem guarantees do not hold; expanding trading opportunities changes endogenous wealth distributions and future spot prices, which can worsen every agent's equilibrium terms of trade simultaneously.
+- **PROOF:** Oliver Hart (1975, Journal of Economic Theory, 'On the Optimality of Equilibrium when the Market Structure is Incomplete', cited in HHS incomplete-markets dissertation): constructed an explicit general-equilibrium counterexample where adding a new security alters future spot-commodity prices via pecuniary externalities so severely that all agents are strictly worse off in the new equilibrium. ([source](https://ex.hhs.se/dissertations/222004-FULLTEXT01.pdf))
 
 ### `ECON-001` — capital_taxation (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT tax nominal capital gains without indexing the cost basis for inflation.
@@ -220,6 +244,24 @@
 - **WHEN:** Designing CCP initial margin models and cross-market liquidity stress scenarios for abrupt volatility spikes
 - **WHY:** Backward-looking VaR IM models drift down during calm markets and then spike violently on volatility jumps, whereas slower-moving bilateral IM regimes remain flat—creating an abrupt, unpredictable cash drain toward CCPs at the exact moment participants face peak Variation Margin outflows and forcing procyclical asset sales.
 - **PROOF:** BCBS-CPMI-IOSCO (Review of Margining Practices, Oct 2021) documents that during March 2020's 'dash for cash', variation margin calls surged sharply above Feb 2020 levels and centrally cleared Initial Margin spiked substantially with wide dispersion across/within asset classes, whereas non-centrally cleared IM stayed relatively stable. ([source](https://www.bis.org/publications/202110-consultation-review-margining-practices))
+
+### `ECON-130` — public_goods_and_budget_balance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER attempt to tune Groves pivot terms h_i(v_{-i}) to achieve exact budget balance alongside efficiency and DSIC over unrestricted quasilinear domains.
+- **WHEN:** Designing dominant-strategy truthful public-good or social-choice mechanisms with monetary transfers and expecting zero net subsidy.
+- **WHY:** Because h_i(v_{-i}) cannot depend on agent i's report without breaking dominant-strategy truthfulness, the identity (n-1) sum_i v_i(x*(v)) + sum_i h_i(v_{-i}) = 0 cannot hold across all local variations of type profiles.
+- **PROOF:** Green-Laffont (1977) & Holmstrom (1979) uniqueness and impossibility theorems (Levin, Stanford Econ 285 notes): any efficient DSIC mechanism on a convex quasilinear domain must be a Groves mechanism, and the Clarke pivot rule yields p_i(v) <= 0 for all agents, producing a strict budget deficit whenever pivotal agents alter the social optimum. ([source](https://web.stanford.edu/~jdlevin/Econ%20285/Vickrey%20Uniqueness.pdf))
+
+### `ECON-131` — bilateral_trade_and_bargaining (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER claim an asymmetric-information bilateral trading mechanism is ex-post efficient, Bayesian IC, IR, and budget-balanced—nor apply the impossibility when type supports do not overlap.
+- **WHEN:** Analyzing bilateral bargaining, double auctions, or quoting Myerson-Satterthwaite impossibility on specific valuation and cost distributions.
+- **WHY:** Overlapping supports create a positive-probability region where information rents exceed total gains from trade without external subsidy, whereas disjoint supports with guaranteed gains from trade bypass the impossibility completely via a fixed posted price.
+- **PROOF:** Roger Myerson & Mark Satterthwaite (1983, JET; Ohio State Game Theory Lecture 11): for continuous independent private buyer value v and seller cost c with overlapping supports, the expected virtual surplus deficit forces a subsidy to achieve ex-post efficiency; conversely, if inf(v) > sup(c) (non-overlapping supports), any posted price p in [sup(c), inf(v)] trivially satisfies all four properties. ([source](https://www.asc.ohio-state.edu/peck.33/gametheory/gameL11.pdf))
+
+### `ECON-133` — social_choice_and_voting (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER invoke Gibbard-Satterthwaite manipulability when the effective outcome range has only two alternatives or preferences are restricted to single-peaked domains.
+- **WHEN:** Applying Gibbard-Satterthwaite impossibility to binary referenda, non-surjective rules, or one-dimensional ideological/spatial policy spaces.
+- **WHY:** Restricting the domain to single-peaked rankings eliminates Condorcet cycles, and restricting the range to two outcomes removes the third alternative needed for the inductive dictatorship step, allowing genuinely strategy-proof democratic rules.
+- **PROOF:** Allan Gibbard (1973) & Mark Satterthwaite (1975) theorem proofs (University of Pittsburgh CS1699 notes): the impossibility requires a surjective range of at least three alternatives and unrestricted linear-order domain; with two alternatives simple majority rule is strategy-proof and non-dictatorial, and on single-peaked domains the Median Voter rule is strategy-proof. ([source](https://people.cs.pitt.edu/~kirk/CS1699Fall2014/gibbard-sat.pdf))
 
 ## Tier A — Empirical Failure Modes & Postmortems (50)
 

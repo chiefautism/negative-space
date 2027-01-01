@@ -1,9 +1,9 @@
-# Orbital Mechanics & Spacecraft (`95` distilled walls · `25` Diamond S3)
+# Orbital Mechanics & Spacecraft (`108` distilled walls · `27` Diamond S3)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (74)
 
 ### `SPACE-001` — aerospace_telemetry_anomaly_detection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
@@ -112,6 +112,12 @@
 - **WHEN:** When selecting ball-to-race conformity and operating speed regimes for boundary-lubricated R4 space bearings
 - **WHY:** Tighter 52% curvature improves theoretical Hertzian load capacity over 54% curvature but amplifies ball-speed variation and torque irregularities that shear and deplete scant lubricant faster. Likewise, higher speeds (1000 rpm) can fail in fewer total revolutions than 500 rpm despite thicker EHD films, precipitating dry cage instability and retainer fracture.
 - **PROOF:** NASA NESC 40-motor vacuum test (Dube et al., 45th Aerospace Mechanisms Symp. 2020, R4 bearings, 2.9 kg preload = 855 MPa): 5 of 6 failures had 52% curvature (440C steel failed at 436M revs vs 5.30-5.37B revs for Si3N4 hybrid at 3000 rpm / 60 C), and 3 of 4 steel failures occurred at 1000 rpm at lower revs than 14 surviving 500 rpm motors. ([source](https://www.esmats.eu/amspapers/pastpapers/pdfs/2020/dube.pdf))
+
+### `SPACE-160` — hypergolic_valve_cavitation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on post-decontamination teardown measurements or ambient qualification alone for Teflon-seated NTO oxidizer thruster poppets.
+- **WHEN:** Qualifying or investigating hypergolic NTO RCS thrusters with soft Teflon valve poppets exposed to high thermal soakback and tight orifice clearances.
+- **WHY:** NTO seeping behind an inadequately retained Teflon poppet combines with thermal soakback to extrude the polymer into the flow path, shrinking the orifice and lowering the temperature at which NTO vaporizes and cavitates into two-phase flow—choking chamber pressure and tripping fail-off FDIR—while post-test decontamination retracts the swollen Teflon and erases the geometric failure signature.
+- **PROOF:** NASA Starliner CFT Program Investigation Report (Feb 5, 2026, Sec. 4.5.6): 5 SM RCS thrusters triggered fail-off FDIR during ISS rendezvous on June 6, 2024, causing temporary loss of 6DOF control; Summer 2024 WSTF testing reproduced persistent thrust degradation and CT/borescope inspection confirmed NTO-side Teflon poppet extrusion that partially retracted after decontamination. ([source](https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf?emrc=76e561))
 
 ### `SPACE-009` — autonomous_rendezvous_and_proximity_operations (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT grow sampling-based spacecraft trajectory trees (such as FMT*) across arbitrary collision-free CWH states without restricting expansion to actively-safe samples.
@@ -365,6 +371,54 @@
 - **WHY:** On-orbit running expels conductive grease thickener from the ball track, raising bearing resistance nearly 100x and elevating breakdown voltage so larger charge packets accumulate. Even 0.38 V GEO deep charging or 27-316 nJ micro-discharges in 100 nm EHL films (~10^7 V/m at 1 V) decompose hydrocarbons, liberate hydrogen (embrittling steel), and cumulatively pit races until seizure years later.
 - **PROOF:** Bialke (ESMATS 2017) measured R4 bearing resistance climbing from 5 MOhm to 60 MOhm over 100 h run-in (nearly 100x higher resistivity without grease thickener) and 3000 rpm breakdown reaching 23 V; MDPI Aerospace 12(2):98 (2025) computes 0.38 V GEO charging (>300 mV NEMA MG-1) and cumulative EDM damage down to 27 nJ per shock. ([source](https://www.mdpi.com/2226-4310/12/2/98))
 
+### `SPACE-161` — flight_test_anomaly_attribution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER close hardware anomaly investigations by attributing component failures to a concurrent off-nominal software duty cycle without ground-testing the hardware.
+- **WHEN:** Triaging multiple subsystem failures that occur alongside an obvious mission-profile or software timing error during a flight test.
+- **WHY:** When a conspicuous software bug drives actuators beyond qualified pulse counts, teams write off simultaneous hardware faults as artifacts of the off-nominal profile—masking underlying physical defects like poppet extrusion or thermal instability until they recur on nominal crewed flights.
+- **PROOF:** NASA Starliner CFT Program Investigation Report (Feb 5, 2026, pp. 264, 293): on OFT-1 (Dec 20, 2019), Starliner's MET clock latched at L-10:23:53 instead of L-0, driving excessive RCS firings and 10 thruster failures (9 high Pc-sensor temp, 1 high solenoid temp); teams blamed the MET anomaly without post-OFT thruster ground testing, allowing SM RCS fail-offs to recur on OFT-2 and CFT. ([source](https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf?emrc=76e561))
+
+### `SPACE-162` — propellant_seal_compatibility (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on elastomeric O-rings or polymeric Teflon seals as primary barriers against NTO vapor permeation in adjacent pressurant manifolds.
+- **WHEN:** Designing nitrogen tetroxide (NTO) propulsion doghouses where helium pressurant manifolds share flanges or vent paths near oxidizer valves.
+- **WHY:** NTO vapor permeates across polymeric Teflon seals and imperfect flange tolerances into adjacent EPDM helium O-rings; combined with poor gland fill/squeeze tolerances and repressurization cycles that shift the sealing surface, chemical degradation turns polymeric barriers into controlled leaks across multiple manifolds.
+- **PROOF:** NASA Starliner CFT Program Investigation Report (Feb 5, 2026, Sec. 4.6.4, p. 85): 7 of 8 Service Module helium manifolds leaked during the June-Sept 2024 CFT mission; investigators identified NTO vapor permeation across Teflon thruster flange seals degrading EPDM O-rings alongside insufficient gland fill and squeeze tolerances. ([source](https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf?emrc=76e561))
+
+### `SPACE-163` — telemetry_observability_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify a propulsion system with an expendable service module using low-rate chamber-pressure telemetry without high-rate onboard storage.
+- **WHEN:** Architecting fault detection (FDIR) and flight-test instrumentation for disposable propulsion modules that burn up before post-flight inspection.
+- **WHY:** Because the hardware cannot be recovered after reentry, low-frequency chamber-pressure telemetry aliases rapid transient drops from cavitation or valve sticking into indistinguishable sensor spikes—forcing engineers to guess between transducer faults and physical thruster degradation across flights.
+- **PROOF:** NASA Starliner CFT Program Investigation Report (Feb 5, 2026, Exec. Summary p. 3, Sec. 4.5 p. 27): low thruster chamber-pressure sample rates and lack of onboard data storage on OFT-1 and OFT-2 prevented diagnosis of thruster fail-offs on an expendable SM that burns up prior to landing, enabling launch of CFT with unresolved hardware flaws. ([source](https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf?emrc=76e561))
+
+### `SPACE-164` — fault_tolerance_safety_reviews (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER defer Phase I safety reviews past Preliminary Design Review or normalize single-fault-tolerant deorbit architectures via orbital safe-haven workarounds.
+- **WHEN:** Certifying crewed spacecraft propulsion systems under shared-assurance contracts where two-fault tolerance is required for reentry.
+- **WHY:** Holding Phase I hazard reviews after PDR locks in 1-fault-tolerant hardware layouts that cannot be retrofitted without major redesign, while stacked variances and reliance on an orbital safe haven (such as the ISS) mask the fact that losing a single remaining thruster during descent reduces crew survival to zero fault tolerance.
+- **PROOF:** NASA Starliner CFT Program Investigation Report (Feb 5, 2026, pp. 3, 24, 97-98): SM Propulsion PDR occurred in Jan 2012—a year before Phase I Safety Review (May 2013)—leaving a missing two-fault-tolerance deorbit capability undetected until CFT pre-launch; meanwhile Variance CCTS-VR-0001 waived CM RCS to 1FT, and a CM thruster failure during descent (suspected carbazic acid + CO2 corrosion) dropped descent control to zero fault tolerance. ([source](https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf?emrc=76e561))
+
+### `SPACE-167` — hil_test_reverification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat a full-scale hardware-in-the-loop test as valid verification after fixing a sensor wiring mistake discovered during that test without re-running it.
+- **WHEN:** Conducting integrated flight-software and sensor deployment tests where test-harness wiring errors mask anomalous transient signals.
+- **WHY:** A miswired sensor channel breaks the physical signal path during the integrated test, hiding genuine switch-bounce bugs that only appear on live hardware; fixing the harness afterward without repeating the full-scale deployment test leaves flight software unverified against real transient physics.
+- **PROOF:** NASA Young Report (March 28, 2000) & NASA LLIS Lesson 938 (Mars Polar Lander, Dec 3, 1999): a preflight full-scale test of MPL's landing software had miswired touchdown sensors that masked the leg-deployment transient defect; technicians corrected the wiring afterward but never repeated the full-scale test. ([source](https://llis.nasa.gov/lesson/938))
+
+### `SPACE-168` — verification_method_substitution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER replace a planned physical-stimulus test (such as centrifuge acceleration) with a unit test without verifying that the substitute tests physical polarity.
+- **WHEN:** Tailoring verification matrices under cost-capped schedules where component-level continuity checks are substituted for environmental stimulus tests.
+- **WHY:** An electrical unit test verifies only circuit continuity and switch actuation under bench stimulus, not the physical sign of the inertial sensing vector; when engineering drawings invert the sensor footprint, drawing inspections certify that hardware matches the wrong drawing while continuity passes.
+- **PROOF:** NASA Genesis Mishap Investigation Board Report (pp. 23-30, Root Cause 1.1 & 4.1, Sept 8, 2004 crash at 193 mph / 311 kph): a planned centrifuge test for the SRC-AU G-switches was deleted and summarized in two review slides as "SRC AU 3-g test approach validated; moved to unit test; separate test not required," but the unit test verified only continuity while relay-card drawings inverted the G-switches 180 degrees. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/149414main_genesis_mib.pdf))
+
+### `SPACE-169` — heritage_hardware_adaptation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER waive end-to-end functional polarity verification on heritage avionics whenever PCB layouts, mounting orientations, or subassemblies are modified.
+- **WHEN:** Adapting flight-proven avionics from a prior mission onto a new spacecraft sample return capsule with redesigned relay cards.
+- **WHY:** Heritage status creates misplaced confidence that suppresses independent drawing reviews and Red Team scrutiny; changing board geometry or mounting frames can silently flip an asymmetric inertial sensor 180 degrees relative to the deceleration vector while preserving identical part numbers and schematics.
+- **PROOF:** NASA Genesis MIB Report (Sec. 4.1 & 5.1, Root Cause 4.1, pp. 24-30): Genesis adapted Stardust SRC-AU avionics, but LMSS modified the relay-card layout and inverted both redundant A-side and B-side G-switches 180 degrees; technicians built the boards exactly to the flawed drawings, preventing the entry sequence timer from ever closing during atmospheric braking. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/149414main_genesis_mib.pdf))
+
+### `SPACE-170` — systems_engineering_alignment_control (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT restrict Pointing and Alignment control documents to optical instruments while excluding internal directional sensors such as mechanical G-switches.
+- **WHEN:** Defining spacecraft-level alignment sign conventions, closeout photo checklists, and end-to-end EDL systems engineering verification.
+- **WHY:** Sensors omitted from the master alignment/phasing control document fall outside the formal polarity audit chain during CDR and closeout inspection—allowing a 180-degree mechanical mounting inversion inside a sealed avionics box to pass assembly closeout photos without any alignment sign check.
+- **PROOF:** NASA Genesis MIB Report (Sec. 5.1, Root Cause 5.1 & Contributing Factor 2.1, pp. 29-30): Genesis's G-switch sensors were not identified as having a critical alignment in the Pointing and Alignment Document (Phasing Plan), and no Systems Engineer was assigned to the end-to-end EDL function, leaving the inverted relay-card switches unflagged through closeout. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/149414main_genesis_mib.pdf))
+
 ### `SPACE-121` — cryogenic_turbopump_fod_control (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT clean propellant plumbing with plastic scouring pads without a high-temperature bake-out before turbopump integration.
 - **WHEN:** When preparing internal feed lines upstream of tight-clearance expander-cycle turbopumps like the RL10.
@@ -395,7 +449,7 @@
 - **WHY:** During lubricant starvation, speed-proportional viscous torque drops while speed-independent Coulombic torque climbs, marking the transition to dry-cage instability. Unpowered resting or thermal soaking only redistributes trace residual oil briefly; resuming biased rotation triggers violent cage instability and irreversible cage fracture within hours.
 - **PROOF:** Dube et al. (NASA LaRC / NESC 2020) observed viscous torque collapsing to zero on Motor 40 prior to dry-cage instability (12-20 dB acoustic spikes at 1400-2400 Hz); 37-day rests plus 30-day 60 C heat soaks on failed motors 33, 36, and 29 yielded only 45 h, 7 h, and 260,000 revs before probable cage fracture/re-failure. ([source](https://www.esmats.eu/amspapers/pastpapers/pdfs/2020/dube.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (30)
+## Tier A — Empirical Failure Modes & Postmortems (34)
 
 ### `SPACE-055` — ground_transport_tribology (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT transport lubricated deployable spacecraft mechanisms across long distances by road without re-verifying or re-applying dry lubricants prior to launch.
@@ -438,6 +492,12 @@
 - **WHEN:** When operating a pulsed space-debris tracking radar (e.g., 10 ns amplitude-modulated pulse synthesis) against high-velocity orbital targets producing strong Doppler shifts and requiring fine range separation.
 - **WHY:** Under digital matched filtering, nested Barker codes exhibit worse Doppler-shift resilience, coarser range resolution, and a higher peak-to-sidelobe ratio than amplitude-modulated chirps, causing Doppler-induced correlation loss and high range sidelobes that degrade or mask weak debris returns.
 - **PROOF:** Design of pulsed waveforms for space debris detection with ATLAS (arXiv:2107.02311v1): experimental receiver tests and simulations at 10 ns pulse resolution confirmed amplitude-modulated chirps outperform nested Barker codes in Doppler resilience, range resolution, and peak-to-sidelobe ratio. ([source](http://arxiv.org/abs/2107.02311v1))
+
+### `SPACE-166` — edl_sensor_state_machine (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sample or latch binary touchdown-switch states prior to terminal-descent arming altitude without clearing pre-arming buffers and debouncing transients.
+- **WHEN:** Designing entry-descent-landing (EDL) software that transitions from pyrotechnic leg deployment on parachute to powered terminal descent.
+- **WHY:** Pyrotechnic leg unfolding induces mechanical shock and contact bounce in Hall-effect touchdown switches; if software reads un-cleared pre-arming registers or lacks transient immunity when touchdown logic activates at terminal radar cutoff (~40 m), it interprets the stale deployment spike as ground contact and shuts down descent engines midair.
+- **PROOF:** NASA Mars Program Independent Assessment Team (Young Report, March 28, 2000, on the Dec 3, 1999 loss of the $165M Mars Polar Lander): Hall-effect leg-deployment transients on parachute were most likely latched as a false touchdown signal, shutting off descent engines ~40 m above Mars for a ~22 m/s (50 mph) impact. ([source](https://astronautix.com/mars-polar-lander-false-touchdown/))
 
 ### `SPACE-052` — contingency_rescue_operations (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT mount an accelerated crew-rescue launch using a sister vehicle before isolating and mitigating the ascent-debris hazard that crippled the stranded vehicle.
@@ -559,6 +619,18 @@
 - **WHY:** Even if >2.5 mm aluminum shielding blocks <1 MeV deep-charging electrons from reaching the rotor, differential surface charging during Earth-shadow transitions or geomagnetic substorms injects ESD return currents into the structural ground. This transiently floats the stator reference ground relative to the isolated rotor, driving EDM breakdown across the bearing film.
 - **PROOF:** MDPI Aerospace 12(2):98 (2025, Section 2.2.2) models how surface ESD currents injected into the satellite structural ground float the flywheel stator reference ground (U2), creating stator-to-rotor shaft voltage across the EHL oil film independently of 2.5 mm Al deep-charging shielding. ([source](https://www.mdpi.com/2226-4310/12/2/98))
 
+### `SPACE-165` — spacecraft_rf_command_link (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy a spacecraft command transceiver without narrowband RF front-end filtering tuned to reject adjacent-band terrestrial interference.
+- **WHEN:** Designing S-band or TDRS forward command links expected to serve as the manual override path when autonomous onboard guidance fails.
+- **WHY:** Without a tight front-end bandpass filter, out-of-band RF noise saturates the receiver during orbital phases—severing ground command uplink at the exact moment an autonomous software fault (such as a latched MET clock or bad valve-mapping table) requires urgent manual burns or an in-orbit software patch.
+- **PROOF:** NASA/Boeing OFT-1 Investigation Update (July 7, 2020, Space.com summary of 80 corrective actions): after Starliner's MET clock fault missed the Dec 20, 2019 orbit-insertion burn, ground controllers were temporarily blocked from commanding a manual burn because an overly wide transceiver passband admitted TDRS forward-link interference; a separate valve-mapping software bug also required an emergency in-orbit patch to avert an in-space collision. ([source](https://www.space.com/nasa-boeing-starliner-test-flight-investigation-complete.html))
+
+### `SPACE-172` — independent_metrology_cross_check (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER certify a flight-critical aspheric optical surface from a single novel metrology instrument while dismissing contradicting auxiliary tests as setup noise.
+- **WHEN:** Figuring primary optics where an unverified master reflective null corrector disagrees with secondary refractive or inverse null tests.
+- **WHY:** A misassembled null corrector produces an ultra-smooth, zero-residual interferogram against the wrong conic curve—creating an illusion of perfection—so teams dismiss lower-precision auxiliary tests that actually expose the true spherical aberration as defective test setups.
+- **PROOF:** Hubble Space Telescope Optical Systems Failure Report Synopsis (OPTI 521 / Allen Board, Nov 1990, Univ. of Arizona): Perkin-Elmer certified the 2.4-m primary mirror (0.4-wave rms wavefront error at 632.8 nm) using only its novel Reflective Null Corrector and discounted both a Feb 1981 inverse null corrector interferogram and a May 1981 refractive null corrector test that revealed the spherical aberration before launch. ([source](https://wp.optics.arizona.edu/optomech/wp-content/uploads/sites/53/2016/10/521-synopsis-Tianquan-Su.pdf))
+
 ### `SPACE-063` — propulsion_telemetry_diagnostics (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT treat an RS-25 Major Component Failure (MCF) status flag in the Engine Status Word as either an immediate Engine Limit Exceeded abort or a self-contained root-cause diagnosis.
 - **WHEN:** When monitoring Vehicle Data Table (VDT) telemetry from Space Shuttle Main Engine / RS-25 controllers during hot-fire tests or ascent.
@@ -576,3 +648,9 @@
 - **WHEN:** When inspecting slow-motion optical footage of booster relight and supersonic exhaust plumes captured on rolling-shutter cameras.
 - **WHY:** A rolling shutter samples different horizontal sensor rows at sequential instants in time, aliasing high-frequency acoustic density waves (sound waves) in the exhaust plume into false horizontal banding across the frame.
 - **PROOF:** Scott Manley's slow-motion breakdown of Starship Flight 14 booster relight footage, explaining that horizontal banding in the plume was a moving-shutter scan timing effect sampling acoustic density waves in the exhaust. ([source](https://www.youtube.com/watch?v=BznLzTXhNaI))
+
+### `SPACE-171` — optical_metrology_null_corrector (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER insert ad-hoc shims or spacers into a master metrology fixture when precision adjustment screws run out of travel without diagnosing the optical beam path.
+- **WHEN:** Calibrating a custom reflective null corrector (RNC) with laser-interferometer metering rods to figure a large aspheric telescope mirror.
+- **WHY:** If anti-reflective coating flakes off a metering-rod field cap, the interferometer beam reflects off the stray shiny cap edge instead of the rod end—producing a false focus null that drives adjustment screws past their travel limits; adding washers or spacers satisfies the bogus interferometer reading and builds a systematic error directly into the mirror figure.
+- **PROOF:** NASA Hubble Space Telescope Optical Systems Failure Report (Allen Board, Nov 1990, via Untaught Archive): anti-reflective coating flaked off a metering-rod field cap in Perkin-Elmer's RNC, causing the interferometer beam to reflect off the cap; technicians inserted spacers when screws ran out of travel, displacing the field lens by 1.3 mm and polishing Hubble's 2.4-m mirror perimeter ~2.2 microns too flat (10x out of spec). ([source](https://untaughtarchive.com/blog/hubble-mirror-flaw/))

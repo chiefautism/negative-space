@@ -1,9 +1,9 @@
-# Game Theory & Mechanism Design (`118` distilled walls · `38` Diamond S3)
+# Game Theory & Mechanism Design (`129` distilled walls · `41` Diamond S3)
 
 > Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (68)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (79)
 
 ### `GAME-002` — algorithmic_game_theory (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures.
@@ -130,6 +130,24 @@
 - **WHEN:** Structuring creditor sweeteners to achieve >90% participation in a distressed sovereign bond swap.
 - **WHY:** An active RUFO clause turns into a self-imposed settlement trap: offering holdouts better terms triggers mandatory multi-billion-dollar repricing across the entire restructured pool, paralyzing negotiated resolution until the clause expires.
 - **PROOF:** Argentina 2005 & 2010 Exchange Prospectuses (RUFO expiring Dec 31, 2014): obligated Argentina to match any better holdout terms for the 93% who took ~30 cents on the dollar, deadlocking NML Capital settlement until RUFO expired for the 2016 deal. ([source](https://restructuring.weil.com/case-overviews/second-circuit-construes-pari-passu-clause-in-argentine-bond-issuance-but-the-saga-continues/))
+
+### `GAME-180` — epistemic_game_theory (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume backward induction in finite perfect-information games remains coherent at off-equilibrium nodes under naive Common Knowledge of Rationality.
+- **WHEN:** Proving backward-induction uniqueness or modeling belief updating at off-equilibrium nodes in multi-stage perfect-information games like Centipede.
+- **WHY:** At any node ruled out by backward induction, conditioning on reaching that node contradicts the assumption that prior movers were rational, leaving continuation beliefs undefined and generating paradoxes between deductive equilibrium and observed play.
+- **PROOF:** Robert Aumann (1995, 'Backward Induction and Common Knowledge of Rationality') vs Ken Binmore / Robert Rosenthal's (1981) Centipede Game: if a player reaches a late decision node that backward induction forbids, the antecedent 'common knowledge of rationality' is falsified at that node, collapsing material Bayesian conditioning unless counterfactual belief revision or substantive rationality is explicitly modeled. ([source](http://ma.huji.ac.il/raumann/pdf/36.pdf))
+
+### `GAME-183` — combinatorial_auctions_vcg (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume Vickrey-Clarke-Groves (VCG) auction revenue increases monotonically with bidder entry or higher bids in combinatorial package auctions.
+- **WHEN:** Designing or proving revenue and monotonicity properties for multi-item combinatorial VCG auctions where bidders value bundles as complements.
+- **WHY:** Because VCG charges each winner only the externality imposed on others' next-best allocation, complementary package bids by losing competitors can cancel out marginal externalities and drive equilibrium payments below the core to zero.
+- **PROOF:** Lawrence Ausubel & Paul Milgrom (2004/2006, 'The Lovely but Lonely Vickrey Auction'): when goods are complements (violating the gross substitutes condition), adding a third competing bidder or increasing losing bids can alter opportunity-cost externalities such that VCG seller revenue collapses all the way to zero. ([source](https://milgrom.people.stanford.edu/wp-content/uploads/2005/12/Lovely-but-Lonely-Vickrey-Auction-072404a.pdf))
+
+### `GAME-188` — mechanism_design_correlated_types (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume private information rents remain strictly positive or independent of mechanism design when agents' valuation distributions are correlated.
+- **WHEN:** Bounding information rents or proving revenue equivalence in Bayesian mechanism design whenever types are not statistically independent.
+- **WHY:** Even arbitrarily weak correlation allows the mechanism designer to construct truth-inducing conditional side bets that punish misreporting in expectation while keeping truthful expected transfers equal to zero, wiping out all buyer information rent.
+- **PROOF:** Jacques Cremer & Richard McLean (1985, 1988, reviewed in Klemperer 1999, Nuffield College): proved that whenever bidders' joint belief matrix satisfies a full-rank correlation condition, a designer can attach zero-expectation side-bet lotteries conditioned on opponents' reports to achieve full (100%) surplus extraction under Bayesian IC and interim IR. ([source](https://www.nuffield.ox.ac.uk/economics/papers/1999/w12/ectheorya.pdf))
 
 ### `GAME-005` — all_pay_auctions (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not apply standard zero-failure all-pay auction equilibrium strategies when participating agents have a non-zero probability of failing to participate.
@@ -412,6 +430,54 @@
 - **WHEN:** Structuring bespoke manufacturing or supply partnerships requiring dedicated, non-redeployable tooling or plants.
 - **WHY:** Relationship-specific investments generate appropriable quasi-rents once sunk; due to inherent contractual incompleteness, the counterparty can threaten walkaway or demand price cuts post-investment, making vertical integration necessary to prevent opportunism.
 - **PROOF:** Klein, Crawford & Alchian, "Vertical Integration, Appropriable Rents, and the Competitive Contracting Process" (1978): Fisher Body's GM-specific stamping plants generated appropriable quasi-rents and bilateral hold-up pressure. ([source](https://www.nber.org/system/files/working_papers/w13540/w13540.pdf))
+
+### `GAME-181` — equilibrium_existence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply Kakutani's or Glicksberg's fixed-point theorem to claim Nash equilibrium existence when payoffs jump discontinuously at ties or boundaries.
+- **WHEN:** Proving existence of pure or mixed Nash equilibria in price competition, spatial Hotelling models, or auctions with discontinuous tie-breaking rules.
+- **WHY:** Discontinuous payoffs break the closed-graph (upper hemicontinuity) requirement of Kakutani's theorem and the continuity requirement of Glicksberg's mixed-extension theorem, so limit profiles of finite approximations need not be equilibria.
+- **PROOF:** Dasgupta & Maskin (1986) and Philip Reny (1999) better-reply security framework (reviewed in Tian, Texas A&M): in Bertrand price competition or timing games with tie-breaking jumps, best-response correspondences fail upper hemicontinuity and pure-strategy argmax sets can be empty, requiring diagonal/transfer continuity or better-reply security instead of standard Kakutani hypotheses. ([source](http://people.tamu.edu/~gtian/On%20the%20Existence%20of%20Nash%20Equilibrium%20in%20Discontinuous%20Games.pdf))
+
+### `GAME-182` — equilibrium_existence (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER infer Nash equilibrium existence over unbounded or open strategy spaces without proving coercivity or compactification bounds on best responses.
+- **WHEN:** Formulating games with infinite, open, or unbounded action sets such as uncapped bidding, capacity, or timing choices.
+- **WHY:** Without compactness of strategy spaces or an explicit coercivity condition confining best responses to a compact subset, maximizing sequences escape to the boundary or infinity and fixed-point theorems fail completely.
+- **PROOF:** Glicksberg-Fan fixed-point counterexamples on non-compact domains (lecture notes by Xiang Sun, 2015): in a two-player game on [0, infinity) where each player wants to pick a strictly larger number than their opponent, best-response correspondences drift to infinity without attaining a supremum, violating compactness and leaving no Nash equilibrium. ([source](https://www.xiangsun.org/wp-content/uploads/2013/02/notes-2015-game.pdf))
+
+### `GAME-184` — combinatorial_auctions_vcg (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER claim VCG or Generalized Vickrey Auctions are coalition-proof or false-name-proof in anonymous multi-item combinatorial settings.
+- **WHEN:** Deploying or specifying VCG combinatorial auctions in open or internet environments without strict identity verification and anti-collusion rules.
+- **WHY:** VCG truthfulness only protects against unilateral misreports under fixed bidder identities; losing coalitions or a single agent splitting bids across sybil/shill accounts can manipulate marginal externalities to lower winning prices or extract surplus.
+- **PROOF:** Makoto Yokoo, Yuko Sakurai & Shigeo Matsubara (AAAI 2000; Games and Economic Behavior 2004): proved it is impossible for any combinatorial auction protocol to be simultaneously Pareto-efficient and false-name-proof, and exhibited exact GVA counterexamples where a single bidder splits demand across two fictitious identities to slash total payment. ([source](https://cdn.aaai.org/AAAI/2000/AAAI00-017.pdf))
+
+### `GAME-185` — mechanism_design_budgets (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply quasilinear VCG truthfulness and Pareto-efficiency proofs when bidders face hard private financial budget constraints.
+- **WHEN:** Designing auctions or allocation mechanisms (such as ad-slot or spectrum markets) where buyers have hard spending caps.
+- **WHY:** Hard budget limits introduce infinite marginal disutility of money above the cap, destroying quasilinearity and causing VCG payments calculated from marginal externalities to exceed a bidder's available cash.
+- **PROOF:** Shahar Dobzinski, Ron Lavi & Noam Nisan (FOCS 2008 / GEB 2012, 'Multi-unit Auctions with Budget Limits'): proved that VCG fails incentive compatibility and individual rationality under budget caps, and established an impossibility theorem showing no deterministic incentive-compatible multi-unit auction is always Pareto-optimal when budgets are private. ([source](https://www.cs.huji.ac.il/~noam/focs-budget.pdf))
+
+### `GAME-186` — auction_theory_ret (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER invoke the Revenue Equivalence Theorem to equate first-price and second-price auction revenues when bidders are risk-averse.
+- **WHEN:** Comparing expected seller revenue across sealed-bid first-price and second-price/ascending auction formats in empirical or theoretical models.
+- **WHY:** In a first-price auction, raising one's bid slightly trades a small drop in winning surplus for a higher probability of winning, acting as insurance against losing, whereas second-price dominant-strategy bidding offers no such risk-hedging benefit.
+- **PROOF:** Eric Maskin & John Riley (1984, Econometrica; UCLA research notes): proved that when bidders exhibit constant or decreasing absolute risk aversion, equilibrium bids in a first-price sealed-bid auction are strictly higher than under risk neutrality, causing first-price auctions to strictly revenue-dominate second-price and English auctions. ([source](http://www.econ.ucla.edu/riley/research/asyRES.PDF))
+
+### `GAME-187` — auction_theory_ret (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate Revenue Equivalence from Independent Private Values to affiliated or common-value auctions where format leaks information.
+- **WHEN:** Designing or modeling auctions for mineral rights, spectrum, financial assets, or other items with correlated or common valuation components.
+- **WHY:** Affiliated signals link each bidder's payment to opponents' private information; concealing competitor signals in sealed-bid formats forces bidders to shade bids more aggressively against the winner's curse, breaking revenue invariance across formats.
+- **PROOF:** Paul Milgrom & Robert Weber (1982, Econometrica, 'A Theory of Auctions and Competitive Bidding'): proved the Linkage Principle for affiliated signals, showing expected seller revenue obeys English (open ascending) >= Second-Price Sealed-Bid >= First-Price Sealed-Bid because public dropout observations mitigate the winner's curse. ([source](https://www.cs.princeton.edu/courses/archive/spr10/cos444/papers/milgrom_weber82.pdf))
+
+### `GAME-189` — repeated_games_folk_theorem (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply the Fudenberg-Maskin discounted Folk Theorem for n >= 3 players without verifying full dimensionality of the feasible payoff set.
+- **WHEN:** Proving that patient players can sustain any individually rational payoff vector as a subgame-perfect equilibrium in n-player repeated games.
+- **WHY:** Without full n-dimensionality of feasible payoffs, punishment phases cannot simultaneously penalize a lone deviator while granting strictly higher continuation payoffs to the punishers, causing punisher incentive compatibility to collapse.
+- **PROOF:** Drew Fudenberg & Eric Maskin (1986, Econometrica, Example 3, analyzed in Lones Smith's NEU1 notes): in a three-player game where every outcome yields identical payoffs to all three players, the feasible payoff set lies on a 1D line (empty interior in R^3), making it impossible to reward punishers relative to a deviator and blocking strictly individually rational SPNE payoffs. ([source](https://users.ssc.wisc.edu/~lsmith9/wp-content/uploads/2016/12/NEU1.pdf))
+
+### `GAME-190` — matching_markets (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat Gale-Shapley Deferred Acceptance as dominant-strategy incentive compatible for both sides of a two-sided matching market.
+- **WHEN:** Designing two-sided clearinghouses (school choice, medical residency, labor markets) using Deferred Acceptance and claiming full strategy-proofness.
+- **WHY:** Stability pins down a lattice of core matchings where the receiving side faces a trade-off against the proposing side's optimal match, creating strict incentives for receivers to misreport capacity or truncate acceptable partners to force a more preferred stable matching.
+- **PROOF:** Alvin Roth (1982, Mathematics of Operations Research, 'The Economics of Matching: Stability and Incentives'): proved that no stable matching mechanism can make truth-telling a dominant strategy for all agents on both sides simultaneously; under Proposer-Optimal DA, only the proposing side is strategy-proof while receiving hospitals/colleges can strictly improve outcomes by truncating preference lists. ([source](https://stanford.edu/~alroth/papers/1982_MOR_EconomicsOfMatching.pdf))
 
 ## Tier A — Empirical Failure Modes & Postmortems (26)
 

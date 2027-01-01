@@ -1,9 +1,9 @@
-# Database Internals & Storage (`300` distilled walls · `85` Diamond S3)
+# Database Internals & Storage (`335` distilled walls · `94` Diamond S3)
 
 > Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (180)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (208)
 
 ### `DB-031` — distributed_locking_redlock (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not use Redlock (locking 3 of 5 independent Redis nodes) to protect money or enforce strict safety invariants; restrict Redis locks strictly to efficiency (avoiding duplicate work).
@@ -370,6 +370,48 @@
 - **WHEN:** Designing multi-node Redis Cluster architectures that rely on PUBLISH/SUBSCRIBE for inter-service messaging or high-volume fanout.
 - **WHY:** Redis Cluster broadcasts every PUBLISH message to every node in the cluster regardless of subscriber location, bounding total throughput by bisection_bandwidth / (N_nodes * msg_size). Scaling up nodes degrades throughput linearly in the negative direction—50 nodes with 5 KB messages over 1 Gbps collapses to ~500 RPS, far below a single Redis instance (>100K RPS).
 - **PROOF:** Redis issue #2672 (https://github.com/redis/redis/issues/2672): shows broadcasting every publish across all cluster nodes caps 10-node 1 KB throughput at 12.5K RPS and 50-node 5 KB throughput at 500 RPS on 1 Gbit/s. ([source](https://github.com/redis/redis/issues/2672))
+
+### `DB-412` — postgres_xid_wraparound (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume raising maintenance_work_mem above 1 GB accelerates emergency PostgreSQL XID wraparound VACUUM passes
+- **WHEN:** Provisioning high-RAM failover nodes or tuning maintenance_work_mem to speed up autovacuum or single-user VACUUM during an XID wraparound crisis
+- **WHY:** PostgreSQL historically caps dead-tuple TID array allocation in VACUUM at an internal 1 GB ceiling regardless of higher maintenance_work_mem settings, so extra RAM only helps shared_buffers/effective_cache_size while a single multi-terabyte un-frozen relation keeps the entire cluster locked in read-only wraparound refusal.
+- **PROOF:** Sentry postmortem (July 20, 2015; published July 23, 2015): after hitting Postgres XID wraparound shutdown and failing over to 256 GB RAM hardware with 100 GB intended for maintenance, Sentry discovered maintenance_work_mem has a hard internal 1 GB cap for the dead-tuple TID tracking paths, leaving the 100 GB unused while a single massive event-mapping table blocked write recovery until truncated. ([source](https://blog.sentry.io/transaction-id-wraparound-in-postgres/))
+
+### `DB-415` — metadata_catalog_leak (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER query database catalog metadata tables like ClickHouse system.columns without an explicit database predicate or feed unchecked query rows into fixed-capacity proxy parsers
+- **WHEN:** Tightening or expanding database schema/catalog RBAC permissions when downstream pipelines query system metadata views to build edge configs
+- **WHY:** Unqualified system-catalog queries silently multiply output cardinality the moment permission grants expose shadow/replica schemas, blowing past downstream preallocation limits and creating intermittent global oscillation during rolling database permission deployments.
+- **PROOF:** Cloudflare postmortem analysis (November 18, 2025; 11:05–17:06 UTC): granting ClickHouse read permissions on underlying r0 tables caused `SELECT name, type FROM system.columns WHERE table = 'http_requests_features'` (missing a database filter) to emit duplicate rows, exceeding a hardcoded 200-feature limit in Rust fl2_worker_thread (`Result::unwrap()` panic, 5xx across ~20% of web traffic) while 5-minute staggered node rollouts caused global oscillation mistaken for a DDoS. ([source](https://roundz.ai/blog/postmortem-deep-dive-cloudflare-november-2025-outage))
+
+### `DB-420` — postgres_query_planner (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let PostgreSQL prepared statements default to custom-plan re-planning on high-TPS multi-partition tables or rebuild parent indexes serially on multi-TB partitions
+- **WHEN:** Operating multi-terabyte partitioned PostgreSQL clusters at thousands of TPS with parameterized queries or major-version upgrades
+- **WHY:** When planning time exceeds execution time across many partitions, PostgreSQL's repeated custom plans saturate CPU; simultaneously, multi-TB partition index rebuilds pin `xmin` across days and push the cluster toward XID wraparound or multi-week downtime.
+- **PROOF:** Adyen 50 TB PostgreSQL case study (March 14, 2018; 5,000+ TPS): custom planning saved a few ms of execution while burning ~100 ms per query in prepare CPU until generic plans were forced; additionally, a 30+ TB single partition made whole-table index rebuilds take days while blocking `xmin` and ticking toward XID wraparound, requiring per-partition indexing first and volume-snapshot upgrades (15 min total vs 4–5 weeks). ([source](https://howdatabaseswork.com/stories/))
+
+### `DB-424` — lsm_tombstone_amplification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model high-churn deletes or write explicit NULLs to sparse columns in LSM-tree stores like Cassandra without bounding gc_grace_seconds to your repair cadence
+- **WHEN:** Designing schemas, bulk-deletion flows, or cross-cluster migrations on LSM-tree datastores (Cassandra, ScyllaDB, RocksDB)
+- **WHY:** In LSM trees every delete and explicit NULL column write persists as a tombstone that every range/partition read must scan past until compaction after `gc_grace_seconds`, causing catastrophic read latency spikes, GC freezes, and stalled streaming migrations.
+- **PROOF:** Discord storage postmortems (January 13, 2017 & March 6, 2023): each Discord message wrote ~12 tombstones by inserting NULL into unused columns, and a channel with millions of deleted messages took 20 seconds to read 1 live message (with 10s JVM GC pauses across 12 nodes) until `gc_grace_seconds` was cut from 10 days to 2 days; later, migrating trillions of messages from 177 Cassandra nodes to 72 ScyllaDB nodes stalled at 99.9999% on uncompacted tombstone token ranges. ([source](https://howdatabaseswork.com/stories/))
+
+### `DB-426` — mvcc_index_write_amplification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER add secondary indexes to write-heavy PostgreSQL tables without accounting for physical ctid index-rewrite amplification and physical WAL replication volume
+- **WHEN:** Designing high-update transactional schemas and cross-datacenter physical replication topologies on PostgreSQL heap storage
+- **WHY:** Unlike InnoDB's primary-key-indirected secondary indexes, PostgreSQL heap updates allocate new physical tuple versions and must update all affected physical-pointer secondary indexes, multiplying SSD write amplification and cross-DC physical WAL bandwidth.
+- **PROOF:** Uber Engineering migration analysis (July 26, 2016): in PostgreSQL 9.2's MVCC heap layout, secondary indexes point to physical tuple locations (`ctid`), so a single logical `UPDATE` that moves a tuple or touches indexed columns rewrites 4 to 12+ physical index entries and ships every modified page via physical WAL across WAN links to cross-DC replicas—prompting Uber's migration to InnoDB (PK-indexed secondary indexes + logical binlog). ([source](https://howdatabaseswork.com/stories/))
+
+### `DB-428` — crdt_dualwrite_tombstone_asymmetry (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER roll out a dual-write distributed state format migration that records tombstones for previously unseen keys exclusively in the new schema format.
+- **WHEN:** Migrating an eventually consistent CRDT or gossip-replicated state engine (such as SQLite/cr-sqlite) between wire or storage schema versions via transitional dual-write mode.
+- **WHY:** Readers still consuming the old format miss unseen-key tombstones and retain phantom NAT or port bindings, creating asymmetric routing blackholes where outbound egress succeeds while inbound return packets are dropped.
+- **PROOF:** Fly.io Infra Log (November 1, 2026): Corrosion v2 dual-write mode in Stockholm (arn) recorded deletes for unseen rows exclusively in v2, desynchronizing static egress IPv4 port allocations so outbound packets exited but return traffic failed for ~2 days across 4 apps. ([source](https://fly.io/infra-log/arn-outbound-ipv4-broken/))
+
+### `DB-429` — healthcheck_triggered_sqlite_migration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run automatic schema migrations on database connection-open inside a daemon binary that is also invoked by out-of-band health checks or CLI probes.
+- **WHEN:** Embedding local SQLite state caches inside node daemons whose binary also serves health-check, status, or diagnostic subcommands.
+- **WHY:** Read-only monitoring probes silently mutate the on-disk schema before or out-of-order with the primary daemon rollout, leaving the live gateway daemon throwing SQL errors against mismatched columns.
+- **PROOF:** Fly.io Infra Log (August 26, 2026): a wggwd deploy broke new WireGuard peer additions because an automated monitoring health-check command opened the local SQLite peer cache and triggered SQL schema migrations against desynced/unmerged code expectations. ([source](https://fly.io/infra-log/))
 
 ### `DB-369` — two_phase_and_balancing_transfers (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pass zero in user_data_128, user_data_64, or user_data_32 on a post_pending_transfer or void_pending_transfer expecting the resolution transfer to have empty metadata.
@@ -995,6 +1037,114 @@
 - **WHY:** Redis 6/7 io-threads synchronize via a fan-out/fan-in barrier with the main thread, leaving I/O threads idle while the main thread executes commands (~57% of time on Redis 7.0 with 6 extra I/O threads) while the main thread still spends ~43% of its time on I/O-related memory management, response formatting, and unbatched dictionary lookups.
 - **PROOF:** Redis issue #12489 (https://github.com/redis/redis/issues/12489): EC2 Graviton 3 r7g.2xl benchmarks on Redis 7.0 (--io-threads 7 with read offloading) reach 390K rps, with the main thread spending 57% of time in processPendingCommandAndInputBuffer and 43% in I/O-related work while io-threads sit idle 57% of the time. ([source](https://github.com/redis/redis/issues/12489))
 
+### `DB-399` — capacity_drain_guardrails (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ship an operational capacity-drain tool without hard minimum-capacity floor guards, subsystem scope isolation, and rate limits against large-scale cold restarts
+- **WHEN:** Operating distributed metadata index or placement fleets whose cold-start integrity checks have outgrown historical recovery times
+- **WHY:** A single mis-scoped drain command can drop core metadata subsystems below quorum, triggering cold restarts whose validation latency grows nonlinearly with years of accumulated object state while blocking every storage API and dependent service.
+- **PROOF:** AWS S3 Disruption in US-EAST-1 (Feb 28, 2017): an incorrect input to a billing-debugging command at 9:37 AM PST removed servers supporting the S3 index and placement subsystems, forcing cold metadata-integrity restarts untested at current regional scale—stalling GET/LIST/DELETE until 1:18 PM PST and PUT until 1:54 PM PST. ([source](https://aws.amazon.com/message/41926/))
+
+### `DB-400` — metadata_bloat_retry_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER couple storage-node availability disqualification to synchronous retrieval of unbounded feature-inflated metadata lists without payload-size isolation and admission throttling
+- **WHEN:** Adding secondary index or multi-partition metadata features to a distributed storage engine whose nodes periodically renew membership leases
+- **WHY:** Product features that multiply metadata payload size silently erode timeout headroom; a minor network transient then cascades into fleet-wide membership-renewal timeouts, self-disqualification of healthy storage nodes, and retry saturation that locks out administrative recovery.
+- **PROOF:** AWS DynamoDB Disruption in US-East (Sept 20, 2015): rapid Global Secondary Index (GSI) adoption doubled or tripled partition membership list sizes; a brief 2:19 AM PDT network blip triggered simultaneous renewals that exceeded retrieval timeouts, disqualifying storage nodes, driving ~55% error rates, and blocking admin scale-up APIs until requests were paused at 5:06 AM PDT. ([source](https://aws.amazon.com/premiumsupport/technology/pes/))
+
+### `DB-401` — backup_version_and_alerting_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT determine database backup binary versions from local filesystem state on the executing host or route backup failure alerts over unauthenticated email without DMARC signing
+- **WHEN:** Scheduling logical database backups (e.g., pg_dump) from application servers or multi-version Omnibus packages with automated retention pruning
+- **WHY:** When version detection defaults to an older client binary because the data directory is absent on worker nodes, every backup fails at startup while retention jobs keep deleting older snapshots; if failure emails fail DMARC checks, the entire backup chain silently empties to zero bytes.
+- **PROOF:** GitLab.com Jan 31, 2017 postmortem: pg_dump ran on app workers lacking $PGDIR/PG_VERSION, silently falling back to pg_dump 9.2 against Postgres 9.6 and failing; DMARC-unsigned cron failure emails were rejected, and retention cleanup emptied S3 before the 18h outage and 6h data loss. ([source](https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/))
+
+### `DB-403` — cross_region_consensus_failover (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow automated database consensus failover tools (such as Orchestrator/Raft) to promote primaries across WAN/regional boundaries when applications cannot tolerate cross-region write RTT
+- **WHEN:** Deploying Raft-coordinated automated primary promotion across multiple geographic regions with asynchronous or semi-synchronous replication
+- **WHY:** A sub-minute network partition triggers majority-quorum promotion in a remote region; once the link heals, unreplicated writes on the old primary prevent safe failback, trapping the application tier in unbearable cross-country write latency and multi-terabyte backup rebuilds.
+- **PROOF:** GitHub Oct 21, 2018 post-incident analysis: a 43-second optical partition between US East hub and East DC allowed US West + East cloud Orchestrator nodes to form a Raft quorum and promote West primaries; East kept unreplicated writes (e.g., 954 on one cluster), forcing a 24h11m fail-forward rebuild from cloud backups. ([source](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/))
+
+### `DB-405` — failover_discovery_and_fencing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on cooperative Virtual IP (VIP) release, primary read_only demotion, or DNS TTL propagation to fence an old database primary during automated failover
+- **WHEN:** Implementing automated primary-replica failover and client write routing across multi-AZ or multi-DC MySQL clusters
+- **WHY:** Unreachable or hung primaries cannot cooperate to surrender VIPs or close existing TCP connections, leaving clients split across old and new primaries depending on network path and DNS cache expiry.
+- **PROOF:** GitHub MySQL High Availability engineering report: cooperative ARP/VIP handoff and DNS-based discovery stalled when dead primaries refused to release VIPs, caused dual-VIP split-brain by shortest network path, and left persistent client sockets connected until replaced by Orchestrator+Consul+GLB/HAProxy hard-stop-after. ([source](https://blog.github.com/engineering/infrastructure/mysql-high-availability-at-github/))
+
+### `DB-406` — multi_tenant_selective_restore (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT design multi-tenant disaster recovery solely around full-cluster restores or new-ID site recreation when immutable tenant IDs are embedded across distributed stores and third-party apps
+- **WHEN:** Architecting backup/restore pipelines for multi-tenant microservices where tenants share database shards and third-party ecosystems cache tenant IDs
+- **WHY:** Point-in-time single-store backups cannot cleanly restore a large subset of deleted tenants into live shared shards; generating fresh immutable IDs forces O(services x apps) data remapping, while ad-hoc cross-service recovery creates PITR timestamp drift across stores.
+- **PROOF:** Atlassian April 5-18, 2022 PIR: restoring 883 deleted sites inside shared active shards via new cloudIds ("Restoration 1") took ~70 steps and ~48h/batch (3 weeks projected); switching to ID-preserving "Restoration 2" cut steps to ~30 (~12h/batch), but still required 14 days, 450+ support validators, and caused >5m PITR skew for 57 customers. ([source](https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage))
+
+### `DB-408` — stale_leader_bootstrap_and_pause_bypass (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow newly provisioned database-routing orchestrators to boot with local stale topology files or allow automated maintenance jobs to ignore incident freeze/pause flags
+- **WHEN:** Replacing or scaling nodes in Raft/leader-elected database routing control planes alongside scheduled maintenance automation
+- **WHY:** If a new node can win leadership before synchronizing authoritative topology, it publishes retired endpoints as valid; if maintenance automation ignores global pause locks and triggers re-elections before the bad node is drained, the identical outage recurs immediately.
+- **PROOF:** GitHub Availability Report October 2026: on Oct 7, 2026, a replacement write-routing machine booted with stale records listing retired DB servers, won leader election, passed validation, and sent writes to retired hosts (8.9% failures, 12K+ orgs); 2h later, an automated maintenance job ignored the pause flag, forced a re-election, and repeated the outage (9.3% failures, 11K+ orgs). ([source](https://blog.github.com/news-insights/company-news/github-availability-report-october-2026/))
+
+### `DB-413` — postgres_xid_wraparound (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER monitor PostgreSQL XID wraparound headroom solely at the cluster average or assume standalone VACUUM meets multi-TB recovery SLAs
+- **WHEN:** Operating key-sharded PostgreSQL clusters or designing disaster runbooks for modulo 2^32 transaction ID exhaustion
+- **WHY:** Hot-key hashing skew causes one shard to exhaust the 2^31 safe XID horizon independently while averages look safe; once shutdown triggers, standalone VACUUM on TB-scale tables can take days or weeks while failed-write retry queues and error logs saturate application-server disks.
+- **PROOF:** Mailchimp / Mandrill postmortem (February 4–5, 2019; 05:35 UTC Feb 4 to 22:09 UTC Feb 5): hashing skew concentrated writes on shard4 so it hit XID wraparound while sibling shards stayed healthy, standalone VACUUM was estimated at up to 40 days, retry logs/queues filled every app-server local disk, and recovery only succeeded in ~1 hour after truncating TB-scale Search and Url tables. ([source](https://mailchimp.com/what-we-learned-from-the-recent-mandrill-outage/))
+
+### `DB-414` — replication_lag_feedback_loops (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER extrapolate database replica catch-up ETA linearly or leave strict queue TTLs active while draining multi-hour outage backlogs
+- **WHEN:** Recovering lagging MySQL read replicas or re-enabling multi-million-item async webhook and job queues after an extended primary failover
+- **WHY:** Rising daytime primary write throughput competes with replay I/O and read traffic on lagging replicas, bending catch-up onto an asymptotic power-decay curve or reversing it; meanwhile, backlog items aged past fixed TTLs get silently discarded the instant consumers resume.
+- **PROOF:** GitHub postmortem (October 21–22, 2018): after restoring East Coast MySQL primaries from multi-TB backups, replica lag catch-up followed a power-decay curve rather than a linear rate—and actually began increasing again as morning US/EU write load rose until extra cloud read replicas were provisioned—while ~200,000 of 5M+ queued webhook payloads were silently dropped on re-enablement due to an internal TTL. ([source](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/))
+
+### `DB-416` — read_replica_consistency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route multi-query transactions across randomly balanced MySQL read replicas or let proxy rebalancing override hash-pinned replica affinity
+- **WHEN:** Implementing monotonic read consistency via SQL proxies (such as ProxySQL) over asynchronously replicated MySQL read-replica pools
+- **WHY:** Indexing over healthy-only nodes amplifies single-replica flaps into global session-to-replica remappings, while secondary proxy load-balancing passes silently override hash pinning—sending successive reads in one logical operation to differently lagged timelines.
+- **PROOF:** Shopify Engineering analysis (February 22, 2021): multi-query flows hitting replicas with uneven lag (e.g., 0s vs 5s) returned mutually inconsistent foreign-key states; even with `/* consistent_read_id:UUID */` hashing in ProxySQL, indexing only over currently *available* servers reshuffled unrelated sessions on any single node flap, and ProxySQL's secondary connection-drift rebalancing (e.g., 3:1 vs 1:1) silently broke pinned affinity until disabled. ([source](https://shopify.engineering/read-consistency-database-replicas))
+
+### `DB-421` — logical_migration_bloat (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER declare a logical database migration (such as AWS DMS) storage-sized or cutover-ready without auditing post-copy heap bloat and scheduling VACUUM FULL
+- **WHEN:** Performing major-version PostgreSQL upgrades or cross-engine migrations via logical CDC/DMS tools on multi-terabyte partitioned tables
+- **WHY:** Logical row-stream insertion lands without source visibility maps or vacuum history and outpaces autovacuum, silently inflating tables up to 3x on disk and exhausting target storage before cutover unless `VACUUM FULL` is budgeted into the migration plan.
+- **PROOF:** Notion PostgreSQL 12-to-15 migration case (Postgres.FM 100, June 7, 2024): migrating a 20 TB table (16 partitions at ~1 TB each) via AWS DMS at 1 TB per 12–14 hours produced target partitions ~3x the source on-disk size (~3 TB each); a 2-week investigation confirmed the cause was heap bloat (not TOAST) from logical inserts outpacing autovacuum, fully reversed only by `VACUUM FULL`. ([source](https://howdatabaseswork.com/stories/))
+
+### `DB-422` — pgbouncer_reshard_connection_math (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reshard a saturated database fleet without sharding the connection pooler tier first and recalculating pooler-to-host multiplication
+- **WHEN:** Horizontally splitting overloaded PostgreSQL or MySQL shards behind a fleet of stateless connection poolers
+- **WHY:** Increasing physical database hosts while keeping a global pooler topology multiplies total backend connections hitting the old hot primaries during dual-write/replication cutover, crashing exhausted hosts at the exact moment headroom is lowest.
+- **PROOF:** Notion Great Re-shard postmortem (July 17, 2023): tripling 32 hot PostgreSQL hosts (>90% CPU) to 96 hosts (keeping 480 logical shards) across ~100 PgBouncer instances (6 conns/shard = 600 conns/shard) would have multiplied per-old-host connections 3x to ~1,800 during logical replication cutover; Notion had to split PgBouncer into 4 groups of 24 DBs first and skip indexes during copy (cutting sync from 3 days to 12 hours). ([source](https://howdatabaseswork.com/stories/))
+
+### `DB-423` — cdc_kafka_upsert_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER feed high-ratio random-upsert OLTP CDC streams from sharded Postgres into insert-optimized cloud warehouses via per-shard batch connectors
+- **WHEN:** Building CDC-to-data-warehouse ingestion pipelines (Debezium/Kafka/Fivetran) out of sharded transactional databases with update-heavy workloads
+- **WHY:** Sharding multiplies per-shard connector management overhead while append/insert-optimized columnar warehouses suffer severe file-rewrite amplification and missed SLAs on 90%-update random-edit streams unless routed through an upsert-native lake format like Hudi over Kafka.
+- **PROOF:** Notion Data Lake postmortem (July 1, 2024): after sharding Postgres across 480 schemas, 90% of CDC upserts across 200B+ blocks were updates—causing 480 hourly Fivetran connectors into insert-optimized Snowflake to exceed 24-hour ingestion windows and time out permission-tree queries; replacing them with Postgres -> Debezium CDC -> Kafka -> Hudi on S3 cut ingestion to minutes/2 hours and saved >$1M/year. ([source](https://howdatabaseswork.com/stories/))
+
+### `DB-425` — connection_storm_timeout_inversion (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER pair sub-second client socket timeouts with unbounded new-connection retries against cache-eviction-bound databases like MongoDB WiredTiger
+- **WHEN:** Configuring client driver timeouts, connection-pool churn, and server-side query deadlines on cache-sensitive primary databases
+- **WHY:** Short client socket timeouts tear down TCP connections on the first cache-miss slowdown and force immediate reconnects, converting modest I/O paging latency into a TCP/thread-creation storm that starves cluster heartbeats and triggers leader-election thrashing.
+- **PROOF:** Fortnite / Epic Games outage postmortem (April 11–12, 2018; 17h 45m outage, 7 failed recovery attempts over 22h): v3.5 call-pattern shifts pushed WiredTiger evictions to 4.5x baseline and dirty cache to 29 GB; a 200 ms client socket timeout aborted slow queries and opened new connections, triggering a connection storm that starved `mongod` heartbeats and caused cascading leader elections—fixed by raising socket timeout to 30 s while setting server `maxTimeMS` to 500 ms and throttling new connections via `mongos`. ([source](https://howdatabaseswork.com/stories/))
+
+### `DB-430` — ebs_burst_budget_healthcheck_cascade (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT share a single burstable EBS Disk IO Budget volume between unbounded tenant SQL workloads and control-plane health checks without reserving dedicated I/O headroom or non-blocking liveness probes.
+- **WHEN:** Running managed PostgreSQL instances on burstable network-attached block storage (such as AWS EBS gp3) alongside co-located API and Auth sidecars.
+- **WHY:** Depleting the burst IO balance drops storage throughput to baseline instantaneously, stalling sidecar health checks and triggering cascading restarts or false-unhealthy failovers on an otherwise intact database process.
+- **PROOF:** Supabase Disk IO & Nano/Free-tier incident architecture docs: once unindexed sequential scans or cache misses exhaust the EBS gp3 Disk IO Budget, IOPS throttling drives CPU I/O wait high enough that PostgREST, Auth health checks, and direct SQL queries time out concurrently without Postgres crashing. ([source](https://supabase.com/kb/troubleshooting/exhaust-disk-io))
+
+### `DB-431` — transitive_sts_secret_controlplane_failure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER couple live database query proxy routing to synchronous control-plane secret-distribution or cloud IAM/STS chains; always enforce static stability with local topology caching (`--srv-topo-cache-ttl`).
+- **WHEN:** Designing cloud-managed sharded databases (e.g., Vitess vtgate/vttablet) whose control plane relies on cloud object storage and STS for secrets and branching.
+- **WHY:** Transitive cloud control-plane chains (branch service -> secrets -> S3 -> STS -> DynamoDB) fail together during regional cloud incidents; only data-plane proxies that cache topology and auth locally survive the control-plane blackout.
+- **PROOF:** PlanetScale Postmortem (October 20, 2025): AWS DynamoDB DNS failure degraded AWS STS and S3, knocking out PlanetScale's secret-distribution and branch control plane at 07:13 UTC, yet existing customer Vitess databases stayed online due to static stability and local topology caching. ([source](https://planetscale.com/blog/aws-us-east-1-incident-2025-10-20))
+
+### `DB-432` — autoscaling_proxy_draining_starvation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER keep diurnal scale-out/scale-in instance termination and draining cycles enabled for stateless database proxies (`vtgate`) when cloud instance launch capacity is degraded.
+- **WHEN:** Operating autoscaled stateless SQL proxy fleets (such as Vitess vtgate) and scheduled maintenance drainers inside cloud regions subject to provisioning capacity crunches.
+- **WHY:** Scale-down or rolling replacement jobs keep terminating live proxy capacity even while upstream cloud APIs reject replacement instance launches, causing a ratcheting capacity collapse before peak traffic arrives.
+- **PROOF:** PlanetScale Postmortem (October 20, 2025): EC2 provisioning bottlenecks in us-east-1 threatened customers relying on diurnal vtgate autoscaling; PlanetScale had to halt automated instance termination/draining, defer background backups, and default new databases to us-east-2. ([source](https://planetscale.com/blog/aws-us-east-1-incident-2025-10-20))
+
+### `DB-433` — correlated_disk_reattach_rate_limit (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enforce steady-state rate limits on persistent disk re-attachment orchestration or telemetry ingestion without sizing for correlated fleet-wide workload restarts.
+- **WHEN:** Designing PaaS orchestration controllers that migrate and re-attach persistent volumes for stateful databases across host machines.
+- **WHY:** Conservative rate limits built to protect storage backends during routine node drains serialize mass recovery after a correlated restart and choke logging pipelines, turning a 20-minute compute blip into a multi-hour stateful outage.
+- **PROOF:** Render Root Cause Analysis (March 26, 2024): after an unintended platform-wide restart at 16:07 UTC, stateless sites recovered in ~20 minutes, whereas Postgres, Redis, and attached-disk services stalled for hours (paid until 18:45 UTC, free until 20:00 UTC) due to disk-migration throttling and saturated logging. ([source](https://render.com/blog/root-cause-analysis-extended-service-disruption-3-26-24))
+
 ### `DB-014` — database_backup_and_recovery (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely exclusively on Firebird's standard whole-database backup utility (gbak) when you need to recover individual corrupted tables.
 - **WHEN:** Backing up Firebird databases that may suffer localized table corruption requiring selective table-level restoration.
@@ -1085,7 +1235,25 @@
 - **WHY:** Mismatched encoding tables can transcode ASCII digits and punctuation into Unicode fullwidth characters (`；` instead of `;`), causing literal ASCII delimiter matching to miss every separator and silently ingest the entire row as one column.
 - **PROOF:** https://github.com/duckdb/duckdb/issues/19267 — In DuckDB 1.4.0 JDBC with the `encodings` extension, `read_csv('test.csv', delim=';', decimal_separator=',', encoding='windows-1251-2000', header=true)` decodes `1,4;1,4;Інсуліни` into fullwidth `１，４；１，４；Інсуліни` and collapses all fields into one column. ([source](https://github.com/duckdb/duckdb/issues/19267))
 
-## Tier A — Empirical Failure Modes & Postmortems (119)
+### `DB-402` — replication_resync_operator_traps (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER perform manual replica resynchronization without explicit host-role prompts and explicit documentation of silent blocking windows in base-backup tools
+- **WHEN:** Rebuilding a lagging PostgreSQL standby via manual data-directory cleanup and pg_basebackup under high production write load
+- **WHY:** Latent restart hazards like oversized max_connections semaphore limits plus undocumented silent stalls in pg_basebackup (even under --verbose and strace) create high-stress ambiguity during which a single misdirected shell wipe destroys the primary instead of the standby.
+- **PROOF:** GitLab.com Jan 31, 2017 incident report & postmortem: after max_connections=8000 blocked Postgres restart when raising max_wal_senders to 32, pg_basebackup hung silently in poll() for up to 10 minutes; an exhausted engineer ran rm -rf on db1 instead of db2, wiping ~300 GB to 4.5 GB in 1-2 seconds. ([source](https://about.gitlab.com/blog/gitlab-dot-com-database-incident/))
+
+### `DB-404` — replication_catchup_and_backlog_ttl (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER project replica catch-up ETAs linearly during recovery or drain paused async queues without first suspending or extending payload expiration TTLs
+- **WHEN:** Restoring asynchronous read replicas under live production traffic and replaying multi-hour paused webhook or build queues after an outage
+- **WHY:** Rising foreground write rates turn replica catch-up into a power-decay curve where lag can re-expand under peak load, while static event TTLs silently discard hundreds of thousands of valid queued events the moment paused workers resume draining.
+- **PROOF:** GitHub Oct 21, 2018 post-incident analysis: linear interpolation at 06:51 UTC predicted 2h recovery, but catch-up followed a power-decay curve as morning traffic rose, increasing lag by 13:15 UTC until extra East replicas were added; at 16:45 UTC backlog drain, ~200,000 of 5M+ queued webhooks were dropped by expired internal TTLs. ([source](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/))
+
+### `DB-407` — online_schema_migration_abort_hazard (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT cancel an in-flight online schema backfill (such as Vitess VReplication) in production without verifying whether the abort codepath drops target backing tables while leaving vschema references live
+- **WHEN:** Running or aborting Vitess/VReplication online keyspace backfills or index migrations on live transactional databases
+- **WHY:** Cancellation paths in online migration tools are rarely tested end-to-end and can tear down newly created backing tables while leaving routing metadata (`vschema`) pointing to the deleted table, immediately failing all writes.
+- **PROOF:** GitHub Availability Report July 2026: on July 24, 2026, canceling an erroring Vitess backfill workflow at 19:17 UTC executed an unexpected codepath that dropped the target keyspace backing table while leaving its vschema reference intact, breaking 113,930 PR creation attempts across 50,904 users for 57 minutes. ([source](https://blog.github.com/news-insights/company-news/github-availability-report-july-2026/))
+
+## Tier A — Empirical Failure Modes & Postmortems (126)
 
 ### `DB-088` — postgresql_query_observability (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not leave `pg_stat_statements` tracking enabled for all queries by default in production PostgreSQL clusters when you are not actively investigating an issue.
@@ -1218,6 +1386,18 @@
 - **WHEN:** When deduplicating or auditing capped balancing transfers or two-phase postings by relying on idempotency error codes to detect payload drift.
 - **WHY:** A balancing transfer stores the actual capped amount transferred rather than the requested maximum. On retry, create_transfers returns exists_with_different_amount only if the retry's maximum amount is strictly insufficient to cover the amount actually transferred; any retry with a larger or equal cap returns exists even though the amount differs from the original submission (similarly, retrying a full post_pending_transfer returns exists for any amount >= the pending amount).
 - **PROOF:** docs/reference/transfer.md (section "flags.balancing_debit") and docs/reference/requests/create_transfers.md (section "exists") ([source](https://github.com/tigerbeetle/tigerbeetle/blob/main/docs/reference/transfer.md))
+
+### `DB-418` — postgres_connection_contention (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER raise PostgreSQL max_connections as a remediation when PgBouncer client wait queues saturate under load
+- **WHEN:** Triaging PgBouncer `cl_waiting > 0` / `avg_wait_time` saturation spikes or sizing PostgreSQL `max_connections` behind autoscaling app workers
+- **WHY:** PostgreSQL's process-per-connection model incurs superlinear `GetSnapshotData` proc-array scanning, lock-manager contention, and kernel context-switch thrashing past a low core-multiple ceiling, turning extra backend slots into negative-throughput fuel for saturation cascades.
+- **PROOF:** MonPG & MVPFactory PostgreSQL pooler analyses: PostgreSQL forks one OS process per connection that participates in every `GetSnapshotData` proc-array scan and lock-manager check (idle backends included); beyond ~200–300 active connections on an 8-core primary, raising `max_connections` (e.g., to 500–800) actively drops total throughput and deepens PgBouncer `cl_waiting` queues, whereas cutting server concurrency increases work per second. ([source](https://monpg.app/blog/postgresql-pgbouncer-transaction-pooling-pitfalls))
+
+### `DB-419` — postgres_query_planner (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER filter high-frequency PostgreSQL queries on unindexed json column expressions assuming ANALYZE statistics prevent nested-loop plan flips
+- **WHEN:** Querying semi-structured PostgreSQL `json` fields in multi-table joins where `ANALYZE` runs after table growth or data skew
+- **WHY:** Because `ANALYZE` skips `json` key/value distributions, the planner anchors cost estimates on a static 0.1% selectivity guess—driving join cardinality errors of orders of magnitude that trigger sudden nested-loop join collapses as outer tables grow.
+- **PROOF:** Heap / Malisper PostgreSQL engineering autopsy: PostgreSQL does not collect histograms or MCVs for `json` columns and instead assumes any `json` filter matches a hardcoded `0.1%` magic selectivity regardless of whether real selectivity is `80%` or `0.0001%`; at Heap, this forced catastrophic nested-loop join flips (10 ms to 10 min) until nested loops were globally disabled. ([source](https://malisper.me/the-four-horsemen-behind-thousands-of-postgres-outages/))
 
 ### `DB-149` — sql_server_deadlock_diagnostics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER query %%lockres%% to resolve a SQL Server KEY deadlock hash without forcing the exact index tied to the deadlock's HOBT_ID
@@ -1686,6 +1866,36 @@
 - **WHEN:** Refactoring terminology or internal identifiers across an established wire-protocol server with drop-in upgrade guarantees.
 - **WHY:** Commands like INFO and ROLE emit exact role strings parsed by client drivers, failover orchestration, and monitoring tools. Renaming ~1,500 source occurrences and protocol tokens in-place breaks drop-in backward compatibility for existing clients while invalidating open PRs and private downstream forks.
 - **PROOF:** Redis issue #5335 (https://github.com/redis/redis/issues/5335): notes that INFO and ROLE protocol replies depend on existing role strings and that 1500 source occurrences break PRs, private trees, and drop-in backward compatibility. ([source](https://github.com/redis/redis/issues/5335))
+
+### `DB-409` — lsm_hot_partition_quorum_blast (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route unbounded concurrent client reads for a single hot partition directly to an LSM-tree quorum datastore without an upstream consistent-hashed request-coalescing layer.
+- **WHEN:** When partitioning multi-tenant chat or event streams by `(channel_id, time_bucket)` across Cassandra or ScyllaDB with quorum reads.
+- **WHY:** In LSM-tree databases, writes hit append-only commit logs and memtables while reads must merge memtables and multiple on-disk SSTables; an @everyone burst on one large channel unleashes unbounded concurrent reads onto three quorum replica nodes, saturating I/O and degrading latency for unrelated partitions on those nodes.
+- **PROOF:** Discord's Mar 6, 2023 architecture autopsy ("How Discord Stores Trillions of Messages"): on a 177-node Cassandra cluster, hot-partition read concurrency on large servers saturated replica nodes under quorum consistency, driving p99 read latency to 40–125 ms and compaction backlogs until Rust data services with channel-keyed consistent hashing and request coalescing plus ScyllaDB (72 nodes, 15 ms p99) isolated the traffic. ([source](https://discord.com/blog/how-discord-stores-trillions-of-messages))
+
+### `DB-410` — lsm_tombstone_scan_timeout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume full-cluster token-range migrations over Cassandra/LSM stores will complete at steady scan throughput without pre-compacting tombstone-dense token ranges.
+- **WHEN:** When streaming trillions of rows across token ranges during live Cassandra-to-ScyllaDB migrations or full-range scans.
+- **WHY:** Even high-throughput parallel token-range readers stall completely on ranges packed with uncompacted deletion tombstones, because scanning millions of tombstones exhausts read timeouts before returning a single live row—blocking cutover at 99.9999%.
+- **PROOF:** Discord's Mar 6, 2023 architecture autopsy ("How Discord Stores Trillions of Messages"): Discord's Rust migrator streamed trillions of messages at up to 3.2M/sec (cutting migration time from 3 months to 9 days), then stalled indefinitely at 99.9999% timing out on uncompacted Cassandra tombstone ranges until operators manually compacted those ranges. ([source](https://discord.com/blog/how-discord-stores-trillions-of-messages))
+
+### `DB-411` — unscoped_scatter_gather_amplification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy a horizontal SQL sharding proxy that silently falls back to full scatter-gather across all shards for high-frequency queries missing a shard key.
+- **WHEN:** When building an AST-parsing routing proxy in front of horizontally sharded Postgres tables with legacy application call sites.
+- **WHY:** Every scatter-gather query fans out to every physical shard simultaneously, imposing the same read load per node as an unsharded database and canceling out horizontal scaling gains unless shadow-plan analysis flags and bans unscoped queries prior to cutover.
+- **PROOF:** Figma's DBProxy and shadow planning architecture (SoftwareLetters #153 & pganalyze E71): Figma logged live production query plans to Snowflake via shadow planning and restricted DBProxy's supported SQL subset to single-colo shard-keyed joins (~90% of queries), because popular unscoped queries fan out to every shard and negate horizontal sharding. ([source](https://www.softwareletters.com/p/sl-153-architecture-at-scale-2-figma-shard-postgres-with-views-first-move-the-bytes-later))
+
+### `DB-417` — pgbouncer_transaction_pooling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run PgBouncer in transaction pooling mode with session-scoped SQL commands or mix driver SQL DEALLOCATE with PgBouncer 1.21+ protocol statement tracking
+- **WHEN:** Deploying PgBouncer `pool_mode = transaction` in front of ORMs/drivers that use prepared statements, session GUCs, or advisory locks
+- **WHY:** Backends rotate across clients at every COMMIT without automatic cleanup by default, while intercepting protocol-level `PQprepare` rewrites statement names server-side so driver-generated text `DEALLOCATE` or `PREPARE` commands collide or fail intermittently under load.
+- **PROOF:** Crunchy Data (October 19, 2023) & MonPG engineering postmortems: in PgBouncer transaction mode, `server_reset_query_always` defaults to OFF so `DISCARD ALL` does not run between transactions—leaking `SET` GUCs, temp tables, and `pg_advisory_lock` across clients—while PgBouncer 1.21+ renames protocol-prepared statements to `PGBOUNCER_1`, causing drivers that emit SQL `DEALLOCATE <original_name>` to crash with `prepared statement does not exist`. ([source](https://www.crunchydata.com/blog/prepared-statements-in-transaction-mode-for-pgbouncer))
+
+### `DB-427` — postgres_replication_slot_wal_bloat (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER decommission PostgreSQL read replicas without dropping their replication slots or enable hot_standby_feedback without bounding long standby analytical queries
+- **WHEN:** Managing PostgreSQL streaming replication slots, replica teardown automation, or analytical read-replica offloading with `hot_standby_feedback`
+- **WHY:** Orphaned replication slots retain WAL files without bound until primary storage fills completely, while `hot_standby_feedback` transfers standby long-query bloat risk back onto the primary by blocking VACUUM from reclaiming dead tuples and advancing `xmin`.
+- **PROOF:** Fujitsu Enterprise Postgres production failure analysis: inactive PostgreSQL replication slots force the primary to retain `pg_wal` segments indefinitely until disk exhaustion halts all writes (`ERROR: could not write to file "pg_wal/...": No space left on device`), while long-running reporting queries on standbys either get canceled mid-flight (`conflict with recovery`) or—if `hot_standby_feedback` is enabled—pin the primary's `xmin` horizon and bloat live primary tables. ([source](https://www.postgresql.fastware.com/blog/5-postgresql-performance-bottlenecks))
 
 ### `DB-135` — alembic_concurrent_index_autocommit (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT call Alembic op.drop_index or op.create_index inside a default migration transaction without autocommit_block and postgresql_concurrently=True.

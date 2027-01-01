@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`155` distilled walls · `38` Diamond S3)
+# Investing, Trading & Financial Risk (`163` distilled walls · `41` Diamond S3)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (91)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (99)
 
 ### `FIN-002` — backtest_overfitting_mean_reversion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT calibrate or select a trading rule by running alternative model configurations through a historical backtest simulation when prices follow a discrete Ornstein-Uhlenbeck process.
@@ -178,6 +178,24 @@
 - **WHEN:** Setting leverage caps, prime-brokerage credit limits, and stress-capital buffers on managed-floor or pegged FX pairs
 - **WHY:** A credible central-bank peg suppresses historical volatility near zero, encouraging extreme 50×–200× leverage while masking unsustainable balance-sheet intervention pressure. When the peg snaps without warning, price jumps discontinuously across an empty order book where stop-loss orders fail to execute until far below zero equity, converting client leverage directly into unrecoverable broker insolvency.
 - **PROOF:** CRS Report IN10230 documents that on Jan 15, 2015, after accumulating ~$556B in EUR assets (~85% of Swiss GDP) defending the 1.20 EUR/CHF floor since Sept 2011, the SNB abruptly removed the cap; CHF surged ~30% vs EUR, bankrupting Alpari Ltd (insolvency Jan 19, 2015) and leaving FXCM (50×+ leverage rules) with >$225M in uncollectible client shortfalls (>200× margin on some accounts), requiring a $300M Leucadia rescue loan. ([source](https://www.everycrsreport.com/reports/IN10230.html))
+
+### `FIN-209` — derivatives_pricing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER apply standard risk-neutral put-call parity or assume European call prices increase with maturity when discounted underlyings are strict local martingales.
+- **WHEN:** Pricing options or enforcing no-arbitrage parity identities in continuous-time asset bubble models under an ELMM Q.
+- **WHY:** When a discounted asset price S_t is a strict local martingale under Q, E_Q[S_T] < S_0 strictly; expectation-based forward prices diverge from replication cost, put-call parity fails by S_0 - E_Q[S_T], and call prices can strictly decrease with maturity.
+- **PROOF:** Soumik Pal & Philip Protter (2007), 'Strict Local Martingales, Bubbles, and No Early Exercise', show that for S_t modeled as the reciprocal of a 3D Bessel process under Q, European call prices decay monotonically with maturity T and put-call parity fails by the lost mass. ([source](https://pi.math.cornell.edu/~soumik/strictlocmgle4.pdf))
+
+### `FIN-210` — arbitrage_pricing_theory (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume an arbitrage-free market under general admissible integrands remains arbitrage-free after changing numéraire or inverting an exchange rate.
+- **WHEN:** Inverting a strictly positive FX rate or switching numéraire in continuous-time semi-martingale pricing models.
+- **WHY:** Strict local martingality is not preserved under reciprocal transformation: an arbitrage-free strict local martingale 1/S_t admits an equivalent local martingale measure, yet inverting it to S_t can produce a process that allows arbitrage with general admissible strategies.
+- **PROOF:** Freddy Delbaen & Walter Schachermayer ('Arbitrage Possibilities in Bessel Processes and Their Relations to Local Martingales') prove that 1/Bes^3 is a strict local martingale and arbitrage-free, whereas its reciprocal Bes^3 admits arbitrage under general admissible integrands. ([source](https://www.mat.univie.ac.at/~schachermayer/pubs/preprnts/prpr0071.pdf))
+
+### `FIN-214` — synthetic_prime_brokerage (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER calibrate prime-brokerage initial margin or liquidation-horizon haircuts assuming your own book represents the counterparty's total market footprint in synthetic OTC derivatives.
+- **WHEN:** Pricing concentration add-ons, liquidity haircuts, and counterparty credit limits for hedge funds or family offices trading opaque bilateral swaps.
+- **WHY:** Total return swaps split legal share ownership across prime-broker hedges while bypassing 13D/beneficial-ownership transparency, so each dealer assumes it can liquidate its slice smoothly until all dealers fire-sell the same illiquid float simultaneously.
+- **PROOF:** Paul, Weiss Credit Suisse Report (July 29, 2021) & FINMA Archegos Release (July 24, 2023): Archegos replicated identical concentrated single-name TRS positions (e.g., ViacomCBS) across multiple prime brokers simultaneously—reaching $120B gross exposure on $9–10B equity ($24B at CS alone, >8% float in one issuer)—causing ~$10B Street-wide fire-sale losses ($5.5B at CS). ([source](https://www.finma.ch/en/news/2023/07/20230724-mm-archegos/))
 
 ### `FIN-172` — after_hours_pin_risk (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER leave near-the-money short options positions unflattened into the 4:00 p.m. ET expiration close assuming OTM settlement or protective spread legs eliminate overnight assignment risk.
@@ -526,6 +544,36 @@
 - **WHEN:** Auditing FX settlement risk hierarchies, correspondent bank book transfers, or internal banking-group settlement flows
 - **WHY:** Scheduling two currency legs at the same timestamp on a single clearer's ledger or across banking affiliates does not enforce conditional atomicity: without explicit loss-protection or single-entity legal finality, one leg can debit unconditionally while the counter-leg fails due to credit-line exhaustion or host-country ring-fencing moratoriums, silently leaving full principal exposed.
 - **PROOF:** Glowka & Nilsson (BIS Quarterly Review, Dec 2022, fn 4 & Table 1) warn that simultaneous on-us settlement differs from PvP because timed legs settle unconditionally and one leg may settle even if the other fails; $2.2 trillion/day (31% of deliverable FX turnover in April 2022) remained at risk via non-PvP and unprotected on-us channels, following losses such as KfW's €300M loss to Lehman (2008) and Barclays' $130M loss (March 2020). ([source](https://www.bis.org/publications/qr-202212/fx-settlement-risk-unsettled-issue))
+
+### `FIN-211` — fundamental_theorem_asset_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume every absolutely continuous local martingale measure in an incomplete continuous market is equivalent to the physical measure P.
+- **WHEN:** Analyzing the geometry of pricing measures in incomplete continuous-time markets with non-unique ELMMs.
+- **WHY:** Equivalence to P is not closed in the convex set of local martingale measures; non-uniqueness forces boundary local martingale measures that are absolutely continuous with respect to P yet assign zero probability to P-non-null events.
+- **PROOF:** Freddy Delbaen & Walter Schachermayer ('The Existence of Absolutely Continuous Local Martingale Measures', citing Delbaen-Schachermayer 1994a Example 7.7) prove that whenever the set of local martingale measures for continuous S has more than one element, non-equivalent absolutely continuous local martingale measures exist. ([source](https://people.math.ethz.ch/~delbaen/ftp/preprints/ACMM.pdf))
+
+### `FIN-212` — asset_liability_management (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER exempt held-to-maturity (HTM) fixed-income portfolios from interest-rate risk hedges or economic-capital limits solely because accounting rules exclude unrealized AOCI losses from CET1 regulatory capital.
+- **WHEN:** Designing bank treasury investment policy, interest-rate risk limits, or capital-adequacy governance for banks holding long-duration fixed-income securities.
+- **WHY:** Accounting insulation (HTM non-mark-to-market and Category IV AOCI opt-out) hides real market-value insolvency only while deposits stay put. Once forced to sell AFS or raise capital, unrealized HTM losses become instantly visible to uninsured depositors, converting an accounting duration mismatch into an immediate solvency run.
+- **PROOF:** Federal Reserve SVB Review (April 28, 2023) & OIG Material Loss Review (Sept 25, 2023): SVB parked surging deposits in long-duration Treasuries and agency MBS (~65% >5y maturity, HTM/assets ~6x peers), removed rising-rate hedges by July 2022 to preserve short-term NII, and accumulated massive off-CET1 unrealized losses; selling $21B AFS at a $1.8B after-tax loss on March 8, 2023 triggered a $42B single-day run. ([source](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf))
+
+### `FIN-213` — prime_brokerage_margining (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER finance long-tenor equity "bullet swaps" with fixed dollar initial margin that does not reset upward automatically as the underlying position appreciates.
+- **WHEN:** Structuring initial margin schedules and reset clauses for OTC equity total return swaps and synthetic prime brokerage financing.
+- **WHY:** When dollar initial margin stays static while stock prices double or triple, the percentage collateral buffer shrinks inversely with price appreciation—giving the counterparty maximum leverage precisely at peak valuation right before a mean-reversion crash.
+- **PROOF:** Paul, Weiss Credit Suisse Special Committee Report (SEC Ex. 99.2, July 29, 2021) & BoE PRA Final Notice: Archegos's ~24-month "bullet" total return swaps froze initial margin in dollar terms for only a 5 bps fee upcharge; as single-name tech longs surged toward ~$24B gross notional at CS, IM % eroded and effective leverage spiked before CS's $5.5B loss in March 2021. ([source](https://www.sec.gov/Archives/edgar/data/1053092/000137036821000064/a210729-ex992.htm))
+
+### `FIN-215` — repo_and_otc_margining (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER waive reverse-repo haircuts (100% financing) or Potential Future Exposure (PFE) initial margin on OTC derivatives for prestigious counterparties based on daily two-way variation margin alone.
+- **WHEN:** Setting bilateral credit terms, repo haircuts, and ISDA initial-margin schedules for leveraged funds and institutional trading counterparties.
+- **WHY:** Daily variation margin only settles yesterday's price moves; during a liquidity shock, asset values gap below collateral value faster than close-out and replacement take place, leaving zero-haircut creditors immediately undercollateralized.
+- **PROOF:** President's Working Group on Financial Markets LTCM Report (April 1999, p. 11–17): Competitive pressure led banks to eliminate repo haircuts and rely on daily mark-to-market variation margin with <$5M loss thresholds and zero PFE collateral for LTCM, leaving dealers exposed to sudden gapping losses across >$1.4T gross notional derivatives in August–September 1998. ([source](https://home.treasury.gov/system/files/236/hedgfund.pdf))
+
+### `FIN-216` — crowded_unwind_liquidity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER return equity capital to investors without proportionally shrinking gross balance-sheet and derivatives positions, nor build positions exceeding market exit depth.
+- **WHEN:** Managing fund redemptions, capital distributions, and position-size limits relative to exchange open interest and dealer market depth.
+- **WHY:** Returning capital while holding gross exposures constant mechanically spikes leverage, while holding >5–10% of market open interest turns any forced liquidation into self-inflicted market impact that triggers margin calls across every remaining position.
+- **PROOF:** President's Working Group on Financial Markets LTCM Report (April 1999): At year-end 1997, LTCM returned ~$2.7B (36% of equity) down to $4.8B without reducing its >$100B securities book or >$1.4T notional derivatives (holding >5–10% open interest in major futures); when losses hit in September 1998, positions could not be unwound without destructive price impact, forcing a $3.6B 14-bank consortium rescue. ([source](https://home.treasury.gov/system/files/236/hedgfund.pdf))
 
 ### `FIN-132` — market_data_quality_assurance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER run backtest signals on free historical data sources like yfinance before plotting prices for gaps or absurd jumps and counting trading days per year.

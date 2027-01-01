@@ -1,9 +1,9 @@
-# Piloting, IFR/IMC & ATC (`220` distilled walls · `34` Diamond S3)
+# Piloting, IFR/IMC & ATC (`224` distilled walls · `35` Diamond S3)
 
 > Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (199)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (203)
 
 ### `AVIA-070` — asrs_part107_part61_currency_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT continue exercising Part 107 remote pilot privileges using a Part 61 recurrent certificate after your manned-aircraft flight review expires.
@@ -112,6 +112,12 @@
 - **WHEN:** When designing flight-deck aural alerting systems for takeoff configuration faults and cabin pressurization or altitude warnings
 - **WHY:** Pilots conditioned to associate a specific horn signature with ground takeoff-configuration faults suffer expectation bias when it triggers during climb, misinterpreting an acute cabin-altitude emergency as a nuisance configuration or equipment-cooling issue until hypoxia incapacitates them.
 - **PROOF:** AAIASB investigation of Helios Airways Flight 522 (Boeing 737-300, Grammatiko crash): an identical warning horn served both ground Takeoff Configuration Warning and in-flight High Cabin Altitude Warning (>10,000 ft, triggered at 12,040 ft), causing fatal misdiagnosis. ([source](https://www.faa.gov/lessons_learned/transport_airplane/accidents/HCY522))
+
+### `AVIA-352` — structural_retention_kinematics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume missing vertical arrestor bolts on a pressure-seated door plug will cause immediate failure on flight one or be visible on walkarounds.
+- **WHEN:** Designing or analyzing pressure-seated fuselage plugs whose load-bearing stop pads rely on vertical position maintained by shear/arrestor bolts.
+- **WHY:** Under cabin differential pressure, friction at the 12 stop pads holds the plug in place during cruise, while brief low-g inertial unloading and depressurization transients allow the plug to ratchet upward incrementally over dozens of cycles until the stop pins clear the stop pads by ~0.5 inches and blow outward mid-climb.
+- **PROOF:** NTSB Aviation Investigation Report AIR-25-04 (June 24, 2025, Sec. 1.10.1.3 & Findings 3-4, 11): Alaska Airlines Boeing 737-9 N704AL flew 510 hours / 154 cycles after delivery (Oct 31, 2023) with all 4 vertical arrestor and upper guide track bolts missing; QAR data showed 0.40-0.45 g excursions reducing effective plug weight from 63 lbs to 25 lbs as it ratcheted upward invisibly until separating at 14,830 ft on Jan 5, 2024. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/air2504.pdf))
 
 ### `AVIA-163` — autothrottle_lvl_chg_alt_hold_trap (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER manually retard autothrottles to idle in LVL CHG and then snap into ALT HOLD without immediately verifying thrust recovery and airspeed trend.
@@ -646,6 +652,24 @@
 - **WHEN:** When engineering fly-by-wire flight-control law transitions and air-data failure hand-offs for high-altitude transport aircraft
 - **WHY:** Simultaneous dropout of autopilot, autothrust, and normal envelope protections during airspeed disagreement triggers acute startle and cognitive overload; without direct angle-of-attack indication, pilots cannot separate spurious airspeed warnings from actual wing stall.
 - **PROOF:** BEA final report on Air France Flight 447 (Airbus A330, Atlantic Ocean, 2009): ice-crystal pitot blockage caused airspeed anomalies that disconnected autopilot and autothrust into degraded law; lacking direct AoA cockpit indication, the crew sustained an unrecognized aerodynamic stall to impact. ([source](https://bea.aero/fileadmin/uploads/tx_elyextendttnews/presentation.rapport.final.05juillet2012.en_04.pdf))
+
+### `AVIA-351` — manufacturing_traceability_qa (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER gate quality-assurance re-inspection solely on voluntary removal records when disturbing a previously signed-off safety-critical assembly.
+- **WHEN:** Managing multi-stage aircraft assembly and out-of-sequence rework where subsystems arrive pre-installed from a supplier prior to local structural repairs.
+- **WHY:** Once an upstream supplier or prior station signs off an installation, QA assumes closure unless a removal record or nonconformance tag is generated; if technicians bypass complex removal-record procedures during adjacent rework and close interior blankets over the area, no downstream gate has a trigger to inspect missing retention bolts.
+- **PROOF:** NTSB Aviation Investigation Report AIR-25-04 (June 24, 2025, Findings 12, 14, 18, 22): Spirit AeroSystems installed the left MED plug and its 4 bolts before delivery, but Boeing Renton personnel opened the plug on Sept 1, 2023 to rework 5 damaged rivets without generating a removal record under BPI "Perform Part or Assembly Removal" and without properly short-stamping IP "OK to Install Blankets," leaving the plug unbolted and uninspected. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/air2504.pdf))
+
+### `AVIA-353` — human_factors_quality_systems (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT design manufacturing quality-escape mitigations around component defects alone while omitting action-centric interlocks for nonroutine human work.
+- **WHEN:** Building quality management systems (QMS/SMS) and corrective-action workflows for assembly lines experiencing high workforce turnover and reduced experience.
+- **WHY:** Part-centric controls verify incoming hardware tolerances but fail when inexperienced personnel perform rare, undocumented removals under unstructured on-the-job training; without physical or process interlocks on disturbing critical fasteners, decades-old procedural compliance gaps repeat despite paper corrective actions.
+- **PROOF:** NTSB Aviation Investigation Report AIR-25-04 (June 24, 2025, Findings 13, 15-16, 20-21, 24): Boeing's BPI "Perform Part or Assembly Removal" had documented compliance failures for at least 10 years before the Jan 5, 2024 accident; none of the on-duty door team had experience opening an MED plug, and Boeing's quality-escape guidance focused on components rather than human actions. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/air2504.pdf))
+
+### `AVIA-354` — flight_recorder_retention (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on 2-hour looping Cockpit Voice Recorders and manual circuit-breaker pulls after survivable landings to preserve flight-deck audio.
+- **WHEN:** Specifying cockpit voice recorder retention durations and crew post-incident securing checklists for survivable in-flight emergencies.
+- **WHY:** After a survivable emergency landing, aircraft electrical buses often remain powered on the ramp during passenger deplaning, crew debriefs, and maintenance handoffs; a 120-minute circular buffer overwrites the entire accident sequence before maintenance reaches the circuit breaker.
+- **PROOF:** NTSB Aviation Investigation Report AIR-25-04 (June 24, 2025, Sec. 1.8.1, pp. 23-24): Alaska 1282's L3Harris FA2100 120-minute CVR remained powered after landing in Portland until maintenance pulled the breaker; recovered audio began at 1831:29—1 hour 20 minutes after the 1712:33 depressurization—completely overwriting the accident flight audio. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/air2504.pdf))
 
 ### `AVIA-006` — aircraft_turnaround_maintenance_isolation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT re-engage a tagged-out circuit breaker on a faulted dual-channel FQIS processor during an aircraft turnaround to verify an earlier diagnosis without restoring single-channel isolation (or grounding the aircraft if gauges remain blank).

@@ -1,9 +1,9 @@
-# Manufacturing & Medical Devices (`203` distilled walls · `27` Diamond S3)
+# Manufacturing & Medical Devices (`210` distilled walls · `27` Diamond S3)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (123)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (124)
 
 ### `MFG-020` — metal_detection_and_process_equipment (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not rely solely on permanent magnetic traps or ferrous-only metal detectors to catch metallic wear debris when product-contacting equipment uses austenitic stainless steel.
@@ -743,7 +743,13 @@
 - **WHY:** Electronically transmitting controlled technical data abroad purely to obtain a price quote or supplier bid constitutes an unauthorized export under ITAR § 128.11 and EAR, triggering simultaneous DDTC, BIS, and DOJ False Claims Act enforcement when parts link to DoD or NASA programs.
 - **PROOF:** 3D Systems Corp. (~$27M Feb/Mar 2023 coordinated settlement: DDTC $20M 36-month Consent Agreement with $10M suspended + SCO, BIS $2.77775M for 19 EAR violations, and DOJ FCA $2.27M-$4.54M) after Quickparts emailed aerospace/spacecraft CAD and metal alloy powder data to China and Germany for quotes. ([source](https://www.justice.gov/usao-ndtx/pr/3d-printing-company-pay-454-million-settle-false-claims-act-allegations-export))
 
-## Tier A — Empirical Failure Modes & Postmortems (80)
+### `MFG-295` — aerospace_assembly_configuration (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER permit out-of-sequence assembly using temporary fasteners or incomplete supplier subassemblies without an immutable per-joint configuration ledger
+- **WHEN:** Substituting temporary hardware on final assembly lines to work around upstream parts shortages or incomplete deliveries
+- **WHY:** When temporary fasteners combine with lost sub-tier production records and ambiguous rework instructions, engineers lose configuration control over which composite joints hold temporary vs. certified fasteners—forcing teardown and indefinite flight-test holds.
+- **PROOF:** Zhao (Rutgers, Dec 2013, Exhibits 6-8) records that 787 LN-1 used temporary fasteners whose replacement was blocked by lost supplier production records, followed by a 6-month Dec 2008 slip after poorly written Boeing instructions caused wrongly installed fasteners at final assembly. ([source](http://zhao.rutgers.edu/787-paper-12-02-2013.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (86)
 
 ### `MFG-155` — small_batch_enclosure_manufacturing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume buying an off-the-shelf enclosure and CNC-machining custom cutouts ("semi-custom") is inexpensive in small production quantities.
@@ -960,6 +966,42 @@
 - **WHEN:** When substituting glass-filled Nylon/PC/ABS late in DFM to fix cosmetic sink without coring or thinning heavy boss walls.
 - **WHY:** Although glass fibers reduce volumetric shrinkage and sink in thick sections, anisotropic fiber orientation along melt-flow paths causes unequal shrinkage between flow and cross-flow directions, triggering severe warpage and curl across adjacent thin walls rather than fixing the underlying thermal-mass imbalance.
 - **PROOF:** Protolabs Design Tips ("Improving Part Design with Uniform Wall Thickness": glass-fiber filler reduces sink in thick sections yet induces flow-dependent warp in thin areas; recommends coring thick cross-sections instead). ([source](https://www.protolabs.com/resources/design-tips/improving-part-design-with-uniform-wall-thickness/))
+
+### `MFG-289` — connected_device_auth_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER require live cloud-server round-trips to fetch or validate Bluetooth Low Energy encryption keys for core physical vehicle actuation such as unlocking, motor assist, or gear shifting.
+- **WHEN:** When architecting smartphone-controlled mobility or connected hardware whose physical lifespan exceeds corporate solvency horizons.
+- **WHY:** Coupling local Bluetooth actuation to vendor-hosted key servers turns corporate insolvency or server decommissioning into immediate fleet-wide physical bricking of customer-owned hardware.
+- **PROOF:** VanMoof S3/X3 e-bikes (€2,500–€3,000) fetched Bluetooth encryption keys from VanMoof servers upon mobile app login; when VanMoof filed for payment deferment on July 12, 2023 and entered bankruptcy in July 2023, bikes risked permanent immobilization if servers went dark until third-party enthusiasts and competitor Cowboy Bikes released emergency key-extraction tools (Pragmatic Engineer, July 13, 2023). ([source](https://blog.pragmaticengineer.com/the-pulse-vanmoof/))
+
+### `MFG-290` — proprietary_parts_warranty_economics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER engineer high-wear electro-mechanical subsystems as proprietary non-standard SKUs serviceable only at company-owned hubs before field MTBF is empirically validated.
+- **WHEN:** When designing consumer electro-mechanical vehicles or appliances for multi-country DTC distribution without third-party repair compatibility.
+- **WHY:** Rejecting off-the-shelf industry standards forces every defect through proprietary parts pipelines and company-run hubs, creating two-way freight and technician burn while supplier shutdowns during insolvency leave even rescue acquirers unable to repair existing fleets.
+- **PROOF:** VanMoof 1.0 built custom frames, e-shifters, and smart cartridges spanning ~500 proprietary SKUs serviceable only in dedicated hubs (50 cities by 2020); after its July 2023 bankruptcy halted supplier production and dissolved the service network, acquirer Lavoie/McLaren Applied had to restart all 500 SKUs from scratch through 2024 (VanMoof Blog, June 28, 2024). ([source](https://www.vanmoof.com/blog/en/update-spare-parts-availability))
+
+### `MFG-291` — dfm_electromechanical_routing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route non-modular main power and controller wiring harnesses internally through high-cycle steering head tubes without replaceable quick-disconnect service loops and strain relief.
+- **WHEN:** When packaging concealed internal cable routing for industrial aesthetics in e-bikes, scooters, or articulated robotic joints.
+- **WHY:** Continuous steering oscillation fatigues concealed conductors inside the head tube, causing intermittent motor/controller communication dropouts that require full chassis disassembly to replace.
+- **PROOF:** VanMoof S3/X3 bicycles suffered recurring Error 45 (MOTOR_CABLE) and Error 48 loss-of-assist faults caused by internal wiring harnesses fracturing inside the steering head tube, forcing €499+ full-harness teardowns at specialist repair centers (VanFoom official VanMoof service partner FAQ). ([source](https://www.vanfoom.nl/en/faq/))
+
+### `MFG-292` — electromechanical_overengineering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT replace mature shock-tolerant mechanical transmissions with exposed custom electronic shifters unless the electronic assembly passes full water-ingress, vibration, and stall-load validation.
+- **WHEN:** When digitizing drivetrain shifting or safety-critical mechanical linkages on high-vibration micromobility or field robotics hardware.
+- **WHY:** Electronic actuators in high-shock drivetrain zones introduce fragile gearboxes and bus faults whose warranty replacement cost overwhelms unit margins and forces costly mechanical retrofits.
+- **PROOF:** VanMoof S3/X3 models suffered systemic Error 44 (SHIFTER_COMM) electronic e-shifter failures whose durable field fix is stripping out the electronics for a €369+ mechanical AutoHub retrofit—the exact mechanical architecture VanMoof reverted to for its S6 model (VanFoom service FAQ). ([source](https://www.vanfoom.nl/en/faq/))
+
+### `MFG-293` — safety_critical_ui_homologation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER ship digital instrument-cluster or safety-indicator UI builds without pixel-level automated verification against statutory font-size, color, and ignition-check illumination rules.
+- **WHEN:** When building software-defined digital instrument clusters or regulatory safety displays for road vehicles and regulated machinery.
+- **WHY:** Treating regulatory telltales as flexible UI widgets leads to illegal font dimensions, wrong indicator hues, or missed bulb-check sequences that trigger mandatory federal safety recalls even without mechanical defects.
+- **PROOF:** On June 12, 2024, Fisker issued its first Ocean SUV NHTSA recall because digital instrument panel software rendered brake, park, and ABS warning telltales in non-compliant font sizes and colors and failed to illuminate multiple warning lights during the ignition cycle (TechCrunch). ([source](https://techcrunch.com/2025/08/30/the-fall-of-ev-startup-fisker-a-comprehensive-timeline/))
+
+### `MFG-294` — post_acquisition_cloud_sunset (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bind third-party watchface/app ecosystems or device cloud services to a single vendor-hosted store without open binary archival export and configurable endpoint fallback.
+- **WHEN:** When designing wearable or IoT hardware ecosystems reliant on vendor-operated app stores, voice transcription, or cloud timeline APIs.
+- **WHY:** Once an OEM shuts down or is acquired, temporary acquirer server grace periods eventually expire, severing thousands of third-party apps and core device features unless archived and re-hosted externally prior to shutdown.
+- **PROOF:** After Pebble shut down in December 2016, acquirer Fitbit kept the Pebble Appstore online for 1.5 years before shutting it down in July 2018; legacy watches avoided mass feature loss only because Rebble scraped all 13,000 community apps/metadata beforehand and reverse-engineered timeline, weather, and voice services (Eric Migicovsky, Nov 18, 2025). ([source](https://ericmigi.com/blog/pebble-rebble-and-a-path-forward/))
 
 ### `MFG-119` — monolithic_slab_drying (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER leave the center pith intact or wedge another rigid piece of wood inside a hollowed green tree round while drying thick monolithic cross-sections.

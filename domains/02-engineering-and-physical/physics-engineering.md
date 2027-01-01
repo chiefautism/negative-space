@@ -1,9 +1,9 @@
-# Physics & Hard Engineering (`66` distilled walls · `20` Diamond S3)
+# Physics & Hard Engineering (`76` distilled walls · `22` Diamond S3)
 
 > Aerospace, civil, structural, nuclear, thermal & control-system disasters  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
 
 ### `PHYS-009` — geotechnical_computational_mechanics (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT use standalone FEM to model post-failure slope runout, and do NOT use standalone MPM to model slope failure initiation.
@@ -106,6 +106,18 @@
 - **WHEN:** Stepping spinning, rolling, or torque-loaded thin rigid bodies (such as cables or capsules with small axial inertia) on stock SolverVBD rather than exp-map or MuJoCo routes.
 - **WHY:** The first-order Cayley-like target normalize(q + dt/2 * omega * q) maps requested rotation x = dt^2*tau/I to 2*atan(x/2) (under-rotating and wrapping light bodies) and bleeds (omega*dt)^2 / 12 of rotational energy every step regardless of contact stiffness or friction.
 - **PROOF:** alloy docs/known_gaps/vbd-rigid-first-order-rotation.md: a 12-segment rod twisted only 0.51 and 0.21 of TL/(GJ) at 0.01/0.03 Nm, and rolling down a 20 deg incline lost 15% energy (0.830 expected accel) independently of contact stiffness or damping. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/vbd-rigid-first-order-rotation.md))
+
+### `PHYS-123` — encased_tendon_corrosion (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER encase primary high-strength steel stay cables inside mildly prestressed concrete shells exposed to cyclic traffic and marine chloride aerosols
+- **WHEN:** Designing or inspecting long-span cable-stayed bridges in coastal or de-icing salt environments where tendon durability depends on barrier encapsulation
+- **WHY:** Low initial prestress cannot prevent tensile micro-cracking under live traffic and creep; cracks admit moisture and chlorides while the concrete shell traps corrosive electrolytes against high-strength steel and blinds visual and NDT inspection.
+- **PROOF:** Forensic reports on Genoa's Polcevera Viaduct / Morandi Bridge (August 14, 2018): Pier 9 stay cables encased in concrete shells with ~10 MPa initial compression micro-cracked under traffic and creep, trapping marine chlorides and reducing strand tensile strength from ~1800 MPa to ~1100 MPa before a 210 m span collapsed. ([source](https://www.movesolutions.it/post/the-morandi-bridge-collapse-and-what-it-changed))
+
+### `PHYS-128` — embankment_hydraulic_fracturing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER backfill deep, steep-sided key trenches in jointed rock abutments with erodible compacted silt lacking downstream protective filters
+- **WHEN:** Engineering earthfill dam cutoff trenches and core materials across fractured volcanic or karstic abutment rock during initial reservoir impoundment
+- **WHY:** Differential settlement against steep rock trench walls induces soil arching that drops lateral confining stress inside the core; pressurized water entering unsealed rock joints hydraulically splits the silt core and carves a runaway piping tunnel.
+- **PROOF:** Independent Panel to Review Cause of Teton Dam Failure (June 5, 1976): steep key trenches in jointed rhyolite caused soil arching that lowered minor principal stress in the windblown loess silt core below filling reservoir pressure, triggering hydraulic fracturing, piping, and total dam breach. ([source](https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/1976failure.pdf))
 
 ### `PHYS-103` — capacitor_dielectric_absorption (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER remove a temporary short-circuiting strap from a high-voltage capacitor bank after reading 0 V and treat the terminals as permanently de-energized without leaving a physical shorting bar clamped
@@ -293,6 +305,42 @@
 - **WHY:** Because soft solids collide strictly via spherical particles centered at surface mesh vertices with no triangle-face collision primitive, any rod thinner than the inter-sphere gap slips right through undetected without triggering penetration warnings.
 - **PROOF:** alloy docs/known_gaps/rod-on-soft-body-falls-through.md: a 1.5 mm radius copper wire dropped onto a silicone pad (12.5 mm vertex spacing, 2.5 mm vertex radius) left a 4.5 mm collision-free gap and fell straight through to the floor at 0.15 s with sim.check()['ok'] == True. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-on-soft-body-falls-through.md))
 
+### `PHYS-119` — bridge_vessel_collision_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave fracture-critical main-span piers over navigable channels evaluated only against historical vessel displacements from original construction
+- **WHEN:** Managing legacy fracture-critical truss or cable-stayed bridges spanning commercial deep-draft shipping channels after vessel beams and displacements grow
+- **WHY:** Existing timber/rubber fenders or small dolphins sized for legacy ships are overridden or bypassed by modern mega-vessels, leaving fracture-critical piers exposed to brittle lateral shear collapse at annual frequencies orders of magnitude above AASHTO risk limits.
+- **PROOF:** NTSB MIR-25-40 / MIR-25-10 (March 26, 2024): AASHTO collapse risk modeling showed Baltimore's Francis Scott Key Bridge carried an annual collapse frequency of 0.0029 (~29x the 0.0001 acceptable threshold, ~1 in 340 years) under modern ship traffic when MV Dali struck unarmored Pier 17 and dropped the central truss spans. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2510.pdf))
+
+### `PHYS-120` — flat_slab_punching_shear (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT treat localized flat-slab punching-shear distress as isolated when no alternate load paths exist between columns and an adjacent tower
+- **WHEN:** Inspecting reinforced concrete flat-plate slabs or plaza decks exhibiting localized slab-column cracking or corrosion-driven spalling near primary building frames
+- **WHY:** Once a single punching-shear joint loses capacity, its gravity load redistributes silently onto adjacent marginal connections over days or weeks; when the deck detaches, tearing forces across structural ties can trigger instantaneous progressive collapse of the connected tower.
+- **PROOF:** NIST NCST investigation of Champlain Towers South (June 24, 2021): pool-deck slab-column connection K-13.1 failed in punching shear ~3 weeks prior (early June 2021) and L-13.1 ~1 week prior, shedding dead load onto understrength neighboring joints until the deck dropped and triggered progressive tower collapse. ([source](https://www.nist.gov/news-events/news/2026/06/nist-releases-technical-findings-what-caused-2021-partial-collapse))
+
+### `PHYS-121` — rehabilitation_dead_load (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER install heavy waterproofing overlays, sand setting beds, pavers, or enlarged planters atop aging flat slabs without recalculating punching-shear margins
+- **WHEN:** Authoring waterproofing, drainage, or hardscape rehabilitation specifications on elevated concrete parking or pool decks suffering water intrusion
+- **WHY:** Remedial assemblies designed to arrest reinforcement corrosion add substantial sustained dead load directly to vulnerable slab-column perimeters, shrinking punching-shear safety factors below unity faster than corrosion repair restores capacity.
+- **PROOF:** NIST NCST investigation of Champlain Towers South (built 1981, collapsed June 24, 2021): a 15-year pool-deck rehabilitation added a waterproofing membrane, sand setting bed, and pavers atop the original sloping topping alongside heavier north-side planters on already understrength slab-column joints. ([source](https://www.nist.gov/disaster-and-failure-studies/video-transcript-nists-technical-findings-ncst-investigation-june-24))
+
+### `PHYS-122` — as_built_rebar_verification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely solely on original design drawings for structural capacity audits without field verification of column lap-splice lengths and rebar spacing over columns
+- **WHEN:** Conducting 40-year recertifications or structural forensics on reinforced concrete flat-plate buildings built before modern detailing inspection regimes
+- **WHY:** As-built deviations such as fewer top bars directly over column capitals and shortened column lap splices severely reduce punching-shear and axial transfer capacity, invalidating theoretical safety margins computed from nominal drawings.
+- **PROOF:** NIST NCST replica testing (Univ. of Washington & Univ. of Minnesota) for Champlain Towers South (June 24, 2021): forensic examination found wider-than-specified top-bar spacing with fewer bars crossing over columns and longitudinal column lap splices shorter than design specifications. ([source](https://www.nist.gov/disaster-and-failure-studies/champlain-towers-south-collapse/news-and-updates))
+
+### `PHYS-124` — structural_redundancy_topology (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT design balanced cable-stayed viaduct frames where rupture of a single primary stay cable destroys static equilibrium without alternate load paths
+- **WHEN:** Selecting stay-cable spacing and pylon load-transfer topology for long-span bridges carrying heavy commercial truck traffic
+- **WHY:** Replacing multi-stay parallel fan cables with sparse primary stays eliminates cable-loss redundancy and creates very high-cycle corrosion-fatigue failure modes where losing one member triggers progressive collapse of the entire balanced frame.
+- **PROOF:** Polcevera Viaduct / Morandi Bridge forensic analysis (August 14, 2018): each A-frame pylon carried its deck on only four rigid concrete-encased stays (two per side); corrosion-fatigue failure of the single south stay on Pier 9 immediately collapsed global equilibrium across a 210-meter section. ([source](https://ascelibrary.org/doi/10.1061/%28ASCE%29BE.1943-5592.0001807))
+
+### `PHYS-127` — spillway_stagnation_uplift (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER construct thin spillway concrete chute slabs directly over embedded underdrains where unsealed joints can admit high-velocity stagnation uplift pressure
+- **WHEN:** Designing or inspecting high-velocity concrete dam spillway chutes overlying erodible rock foundations and sub-slab drainage systems
+- **WHY:** High-velocity flow entering open joints converts kinetic energy into intense sub-slab stagnation pressure; thinned concrete sections over drain pipes act as weak diaphragms, blowing upward well below design flood discharge and exposing bedrock to rapid scour.
+- **PROOF:** Independent Forensic Team (IFT) report on Oroville Dam spillway (February 7, 2017): at ~52,500 cfs (far below ~300,000 cfs design), high-velocity water injected into joints/cracks generated stagnation uplift that blew out slabs thinned to 7 inches or less over underdrains, prompting 188,000 evacuations. ([source](http://npdp.stanford.edu/sites/default/files/other_materials/independent_forensic_team_report_final_01-05-18_-_copy.pdf))
+
 ### `PHYS-086` — truss_bridge_connections (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT dismiss visible bowing or out-of-plane distortion in truss gusset plates as benign fabrication variance
 - **WHEN:** Conducting routine fracture-critical steel truss bridge inspections and reviewing historical inspection photos
@@ -310,6 +358,18 @@
 - **WHEN:** maintaining pulsed-power crowbar switches, steering diode stacks, and inductive load circuits fed by HV capacitor banks
 - **WHY:** Failed steering diodes, auxiliary control transformers, or trapped inductive ring-down transients isolate sections of the discharge bus from the main crowbar or ground hook, energizing disconnected leads when technicians shift harnesses.
 - **PROOF:** Fermilab operational shock reports (including accelerator division chassis incidents and OSTI pulsed-power analyses) showing unsequenced maintenance on crowbar/diode paths and inductive loads leaves full DC or transient ring-down voltages on supposedly isolated cable ends. ([source](https://lss.fnal.gov/archive/2025/conf/fermilab-conf-25-0060-esh.pdf))
+
+### `PHYS-125` — truss_gusset_buckling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT stage heavy repaving aggregates, equipment, or dead-load overlays over truss bridge panel nodes without independently recalculating gusset plate buckling capacity
+- **WHEN:** Planning deck rehabilitation, overlay placement, or construction material staging atop legacy steel deck-truss highway bridges
+- **WHY:** Factor-of-two gusset plate sizing errors can remain hidden under decades of normal traffic near yield, then buckle abruptly when concentrated temporary construction stockpiles land directly above the understrength node.
+- **PROOF:** NTSB/HAR-08/03 (I-35W Mississippi River Bridge, August 1, 2007): 1960s designer Sverdrup & Parcel sized U10 gusset plates at 0.5 inches instead of ~1 inch; repaving sand, gravel, and equipment stockpiled directly over node U10 pushed the undersized U10W gussets into buckling collapse. ([source](https://www.ntsb.gov/safety/safety-recs/recletters/H08_1.pdf))
+
+### `PHYS-126` — unshored_post_tensioning (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER retension post-tensioning rods inside an unshored, actively cracking concrete truss node whose member-to-deck interface rests on a cold joint
+- **WHEN:** Diagnosing or remediating growing nodal cracking on single-plane, non-redundant post-tensioned concrete trusses over live traffic
+- **WHY:** In a single-plane truss lacking alternate load paths, tightening post-tensioning tendons across a cracked cold joint injects additional shear and axial force directly into an overstressed shear-friction plane, precipitating sudden brittle blowout.
+- **PROOF:** NTSB/HAR-19/02 (FIU Pedestrian Bridge, March 15, 2018): FIGG Bridge Engineers underestimated shear-friction capacity at the member 11/12 deck cold joint; after wide cracks formed Feb 24 and March 10, retensioning member 11 PT rods without shoring triggered immediate shear blowout of the 174-foot span. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf))
 
 ## Tier A — Empirical Failure Modes & Postmortems (15)
 

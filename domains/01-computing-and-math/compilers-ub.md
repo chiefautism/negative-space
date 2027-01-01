@@ -1,9 +1,9 @@
-# Compilers, UB & Formal Verification (`297` distilled walls · `87` Diamond S3)
+# Compilers, UB & Formal Verification (`304` distilled walls · `88` Diamond S3)
 
 > Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (179)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (186)
 
 ### `COMP-009` — compiler_fuzzing_impact (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT use compilation-time bug-trigger frequency or binary propagation counts of fuzzer-found miscompilation bugs as a proxy for real-world runtime divergence or test-suite failure rates in mature C/C++ compilers.
@@ -334,6 +334,12 @@
 - **WHEN:** When casting between integers and pointers, performing pointer arithmetic near null, or writing low-level memory code.
 - **WHY:** Pointer provenance already complicates pointer semantics, and null pointers carry even subtler language and optimizer invariants that invalidate naive zero-integer-address assumptions.
 - **PROOF:** readme.md (Software Engineering section): cites 'Falsehoods about null pointers' explaining null pointers are even more cursed than regular pointers and provenance already makes pointers complicated. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
+
+### `COMP-445` — termination_guard_soundness_hole (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume a structural termination guard checker is infallible on nested mutual fixpoints with uniform inductive parameters.
+- **WHEN:** Auditing complex recursive inductive definitions or running untrusted Coq/Rocq developments.
+- **WHY:** If the syntactic guard checker misclassifies cross-calls or uniform parameters across nested mutual fixpoints as structurally decreasing, general recursion slips through and inhabits False.
+- **PROOF:** Coq/Rocq Issues #21682 ("cross-calls in nested mutual fixpoints") and #21797 ("uniform parameters in the guard condition") uncovered soundness holes allowing non-terminating derivations of False to bypass the guard checker. ([source](https://github.com/rocq-prover/rocq/issues/21682))
 
 ### `COMP-106` — cpp_placement_new_constructor_leak (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER throw exceptions from a constructor invoked with custom-allocator placement new without explicit deallocation handling.
@@ -983,6 +989,24 @@
 - **WHY:** Upcasting `C[String]` to `C[Any]` or `classname<A<Derived>>` to `classname<A<Base>>` exposes the constructor through the supertype interface, allowing callers to pass `Int` or `Base` into code and fields expecting `String` or `Derived`.
 - **PROOF:** Martin Odersky's Scala `C[+A]` `Inner(x: A)` counterexample throwing `ClassCastException: Integer cannot be cast to String`, and Derek Lam's Hack `<<__ConsistentConstruct>>` `classname<A<Base>>` crash on `new $v(new Base())` (src/incomplete-variance.md). ([source](https://github.com/stedolan/counterexamples/blob/main/src/incomplete-variance.md))
 
+### `COMP-440` — vacuous_strategy_quantification (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT formalize winning-strategy or protocol theorems without explicit legality predicates over every opponent move and state history.
+- **WHEN:** Encoding two-player games, adversarial protocols, or multi-step invariants in Lean 4, Coq, or Isabelle.
+- **WHY:** If the opponent's move set or game legality condition is under-constrained, no valid game trace satisfies the premise or degenerate moves escape legality, letting a proof succeed without an actual strategy.
+- **PROOF:** PutnamBench recorded a formalization defect in Lean 4 problem putnam_2023_a6 where insufficiently constraining Bob's strategy/move space allowed strategies to satisfy the winning predicate vacuously. ([source](https://posttrain.dev/open-defect/defects/putnambench__trishullab__putnambench__issue-285))
+
+### `COMP-441` — typeclass_diamond_defeq_breakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build algebraic or metric typeclass hierarchies along multiple paths by re-implementing data fields instead of using forgetful inheritance.
+- **WHEN:** Extending bundled structures like Semiring, Module, Quotient, or NormedAddCommGroup in Lean Mathlib or Coq.
+- **WHY:** When a type inherits an operation like SMul both via ring multiplication and repeated Nat addition, distinct synthesis paths yield non-definitionally-equal terms that silently break rfl, simp, and rewriting.
+- **PROOF:** Eric Wieser's Mathlib analysis ("Multiple-inheritance hazards in dependently typed algebraic hierarchies") documents SMul/Module and NormedAddCommGroup diamonds where competing synthesis paths break definitional equality unless built with forgetful inheritance and subsingleton lemmas. ([source](https://arxiv.org/pdf/2306.00617))
+
+### `COMP-442` — decidable_fintype_diamonds (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT register competing computable and classical Decidable or Fintype instances globally without subsingleton coherence or scoped instance control.
+- **WHEN:** Writing finite sums, subtype decidability, or executable specifications over Finset/Fintype in Lean 4.
+- **WHY:** Import order and instance priority can cause Lean to synthesize a classical instance in a hypothesis and a computable one in the goal, breaking definitional equality and triggering typeclass search loops.
+- **PROOF:** Lean Mathlib Zulip threads and docs document how competing Classical.decPred vs computable Decidable instances or Subtype.fintype with set membership cause non-defeq goal mismatches and instance-search cycles unless gated by [local instance] or Subsingleton lemmas. ([source](https://leanprover-community.github.io/archive/stream/113488-general/topic/Extra.20defeq.20rules.html))
+
 ### `COMP-042` — rust_unsafe_ub (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER execute code compiled with CPU target features that the executing thread does not support.
 - **WHEN:** Invoking `unsafe` functions or intrinsics compiled with architecture-specific target features without verifying support on the current thread of execution.
@@ -1078,6 +1102,24 @@
 - **WHEN:** Composing `std::ranges::views::transform` followed by `std::ranges::views::filter` in C++20+ pipelines.
 - **WHY:** `filter_view::iterator::operator++` advances via `ranges::find_if`, which dereferences the underlying `transform_view` iterator to test the predicate, and the caller's `*it` dereferences it a second time—re-evaluating the transform callable on every passing element by standard design.
 - **PROOF:** In Nekrolm/ubbook standard_lib/transform_filter_ranges.md, `v | views::transform(square) | views::filter(small)` benchmarks ~2x slower than a manual loop across libstdc++/libc++ and GCC/Clang; per `[range.filter.iterator]` and `[range.transform.iterator]`, `find_if` dereferences `transform`'s iterator during `++it` and the loop body dereferences `*it` again, invoking `transform`'s function twice. ([source](https://github.com/Nekrolm/ubbook/blob/master/standard_lib/transform_filter_ranges.md))
+
+### `COMP-443` — csimp_native_decide_axiom_smuggling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER trust #print axioms alone on Lean 4 proofs using native_decide without cross-checking via an independent kernel verifier like comparator or lean4checker.
+- **WHEN:** Auditing untrusted or AI-generated Lean 4 proof submissions in bounties, challenges, or formal verification pipelines.
+- **WHY:** Compiler rewrite hooks like @[csimp] paired with native_decide bypass standard kernel reduction via Lean.ofReduceBool, hiding smuggled axioms or unsafe definitions from naive #print axioms checks.
+- **PROOF:** Lean 4 GitHub Issue #7463 demonstrated that @[csimp] could smuggle arbitrary axioms (cheating : False) or unsafe loops into a theorem proved by native_decide while #print axioms reported only [Lean.ofReduceBool]. ([source](https://github.com/leanprover/lean4/issues/7463))
+
+### `COMP-444` — native_evaluator_runtime_divergence (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT treat Coq/Rocq native_compute evaluation as a final soundness oracle without running the standalone rocqchk kernel checker.
+- **WHEN:** Certifying Coq/Rocq proofs that rely on native_compute or hardware primitives like PrimFloat.
+- **WHY:** Native compilation casts host runtime results back into the kernel via native_cast_no_check, so any discrepancy between host runtime equality and kernel semantics lets distinct values collapse into False.
+- **PROOF:** Coq/Rocq Issue #22938 exposed a soundness bug in kernel/nativecode.ml where OCaml's polymorphic (=) in eq_symbol equated +0.0 and -0.0, allowing native_compute to prove False via PrimFloat.classify while rocqchk remained unaffected. ([source](https://github.com/rocq-prover/rocq/issues/22938))
+
+### `COMP-446` — pollack_inconsistency_pretty_printing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT audit formal theorem statements solely from pretty-printed output without inspecting raw elaborated ASTs and active notation bindings.
+- **WHEN:** Reviewing untrusted Lean, Coq, or Isabelle theorem statements that use custom notations, coercions, or implicit arguments.
+- **WHY:** Because pretty-printers omit implicit types and honor user-defined syntax overrides, parse(print(t1)) can diverge from t1 or render a true internal term as an apparently false statement to human reviewers.
+- **PROOF:** Freek Wiedijk's 2012 paper "Pollack-inconsistency" showed that Isabelle's notation True ("False") and omitted implicit type constraints in HOL Light and Isabelle allow valid theorems to print visually as False. ([source](https://www.cs.ru.nl/~freek/pubs/rap.pdf))
 
 ## Tier A — Empirical Failure Modes & Postmortems (111)
 

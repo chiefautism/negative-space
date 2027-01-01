@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`114` distilled walls · `27` Diamond S3)
+# Power Grids, Blackouts & Dams (`121` distilled walls · `29` Diamond S3)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (92)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (99)
 
 ### `GRID-013` — grid_topology_robustness (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not evaluate or optimize electric power grid topology robustness against cascading failures using purely topological graph metrics that ignore power flow physics.
@@ -148,6 +148,18 @@
 - **WHEN:** When designing protection coordination and NERC TPL-007 GMD mitigation for EHV grids over high-resistivity bedrock with grounded-wye transformers and shunt reactive banks.
 - **WHY:** Quasi-DC geomagnetically induced currents (<0.1 Hz) bias transformer cores into asymmetric half-cycle saturation, simultaneously turning transformers into massive reactive power sinks while flooding the grid with even and odd harmonics (2nd, 3rd, 4th, 5th); if SVCs and capacitor banks trip on harmonic distortion, reactive support vanishes right as VAR demand explodes.
 - **PROOF:** 1989 Hydro-Quebec Geomagnetic Storm Blackout: GIC-saturated transformers flooded 735 kV lines with harmonics and VAR deficits, tripping 7 SVCs in 92 seconds and collapsing ~9,500 MW from James Bay into a system-wide blackout. ([source](https://www.hydroquebec.com/learning/notions-de-base/tempete-mars-1989.html))
+
+### `GRID-177` — demand_response_fuel_coupling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow natural-gas production, gathering, or compression meters feeding power generators to enroll in electric demand-response or interruptible-load curtailment programs.
+- **WHEN:** Structuring utility interruptible-load tariffs, demand-response enrollment eligibility, and emergency curtailment contracts
+- **WHY:** Demand-response curtailment triggers precisely during extreme grid capacity stress—the exact window when thermal generators require maximum fuel throughput—causing fuel-supply infrastructure to actively power itself down when the grid needs fuel most.
+- **PROOF:** FERC-NERC February 2021 Winter Storm Uri joint report (ERCOT): investigations uncovered natural-gas supply meters directly linked to generator fuel chains enrolled in demand-response and emergency load-reduction programs, shutting down right at peak gas demand. ([source](https://www.ferc.gov/news-events/news/final-report-february-2021-freeze-underscores-winterization-recommendations))
+
+### `GRID-182` — bess_clean_agent_deflagration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy clean-agent gaseous suppression (e.g., Novec 1230) in walk-in lithium-ion battery containers without forced deflagration venting and thermal-runaway cooling.
+- **WHEN:** Designing fire protection, gas detection, and emergency responder entry protocols for containerized lithium-ion BESS units
+- **WHY:** Clean-agent gases extinguish open flame by oxygen/heat displacement without cooling the cells, allowing silent thermal runaway to pump flammable pyrolysis gas into a sealed enclosure that detonates as a backdraft deflagration the moment responders open the door.
+- **PROOF:** DNV GL & UL FSRI reports on the April 19, 2019 APS McMicken BESS explosion (Surprise, AZ): Novec 1230 failed to halt cell thermal runaway; combustible gases accumulated for ~3 hours until opening the door admitted oxygen and triggered a violent deflagration injuring firefighters. ([source](https://www.nfpa.org/news-blogs-and-articles/nfpa-journal/2021/07/26/ess))
 
 ### `GRID-002` — cascading_failure_interaction_graphs (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not restrict cascading-failure interaction analysis solely to physically adjacent components or static physical topology models.
@@ -545,6 +557,30 @@
 - **WHY:** Single-cell tests omit multi-cell radiative/conductive cascades, secondary pyrolysis of module plastics, and peak transient gas release rates; sizing ventilation or blast panels from cell-only values causes overpressure failure during real propagation.
 - **PROOF:** Post-McMicken code analyses (Exxfire / DNV) document that UL 9540A large-scale module and unit testing is required to measure actual gas generation rates, flammability, and thermal propagation behavior to size NFPA 855/68/69 controls (exxfire.com). ([source](https://exxfire.com/blog/what-is-deflagration-risk-in-battery-energy-storage-and-how-is-it-managed/))
 
+### `GRID-176` — gas_electric_interdependency (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT leave upstream natural-gas wellheads, processing plants, or electric pipeline compressors on standard rolling-blackout distribution feeders without critical-load exclusion.
+- **WHEN:** Designing electric utility load-shed circuits and critical-load registries in grids dependent on gas-fired generation
+- **WHY:** Manual or automatic electrical load shedding de-energizes gas compressors and wellheads, dropping pipeline pressure and starving thermal power plants of fuel—forcing more generator trips and deeper load shedding in a compounding grid-collapse feedback loop.
+- **PROOF:** FERC-NERC February 2021 Winter Storm Uri joint report (ERCOT): local distribution companies omitted most gas production, processing, and compressor stations from critical-load lists, causing rolling blackouts to cut gas pressure and trip additional gas-fired power plants. ([source](https://www.ferc.gov/news-events/news/final-report-february-2021-freeze-underscores-winterization-recommendations))
+
+### `GRID-178` — coupled_sector_winterization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT mandate cold-weather winterization solely for electric power generators while leaving upstream gas wellheads, gathering lines, and processing plants un-winterized.
+- **WHEN:** Establishing regional grid reliability standards and cold-weather readiness requirements across coupled gas-electric markets
+- **WHY:** Even fully winterized power plants with uninterrupted station power trip offline when un-winterized upstream gas wells and processing trains freeze mechanically and cut pipeline supply pressure during prolonged cold snaps.
+- **PROOF:** FERC-NERC February 2021 Winter Storm Uri joint report: frozen natural-gas components and lost gas production caused severe fuel shortages that tripped thermal generation offline, prompting FERC-NERC to require coordinated physical winterization across gas assets as well as power plants. ([source](https://www.ferc.gov/sites/default/files/2023-11/24_Winter-Storm_Elliot_1107_1300.pdf))
+
+### `GRID-179` — bess_suppression_short_circuit (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on building-level water deluge fire suppression as the primary thermal-runaway control in high-density indoor NMC battery storage halls without module-level electrical isolation and barriers.
+- **WHEN:** Specifying fire-suppression architecture for multi-megawatt indoor Nickel Manganese Cobalt (NMC) lithium-ion battery energy storage facilities
+- **WHY:** Water cannot halt oxygen-releasing internal cell thermal runaway and risks bridging energized high-voltage DC racks, forcing firefighters to shut down suppression mid-incident to avoid worsening electrical arcs and let the hall burn out.
+- **PROOF:** WECC/CA reports on the January 16, 2025 Vistra Moss Landing Phase 1 (Moss 300, ~100,000 NMC modules) fire: responders disabled active fixed water suppression due to electrical short-circuit hazards and let sections burn out, damaging ~55% of batteries and forcing ~1,200 evacuations. ([source](https://www.waterboards.ca.gov/centralcoast/board_info/agendas/2025/apr/item11_stfrpt.pdf))
+
+### `GRID-180` — bess_legacy_code_grandfathering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT grandfather early pre-NFPA 855 indoor utility-scale battery storage halls without retroactive thermal-propagation, gas-venting, and state-of-charge hazard audits.
+- **WHEN:** Auditing legacy utility-scale stationary energy storage installations built prior to modern NFPA 855 fire safety standards
+- **WHY:** Pre-standard indoor halls pack tens of thousands of high-energy modules into a single uncompartmentalized volume lacking propagation separation and deflagration venting, allowing one cell fault to cascade across the entire building.
+- **PROOF:** WECC and CPUC GESS reviews following the January 16, 2025 Vistra Moss Landing Phase 1 fire (~100,000 modules, ~55% damaged): legacy pre-NFPA 855 design prompted industry-wide retroactive evaluation and CPUC auditing of BESS suppression, SOC, and containment protocols. ([source](https://www.wecc.org/sites/default/files/documents/progress_report/2025/Moss%20Landing%20BESS%20Fire%20Report%20Final%2012.22.25.pdf))
+
 ### `GRID-137` — synchroscope_breaker_closing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT close a synchronization breaker merely because the synchroscope needle passes straight up while still rotating.
 - **WHEN:** Manually synchronizing a power plant or island grid to the main grid using a synchroscope or phase-difference lamp.
@@ -556,6 +592,12 @@
 - **WHEN:** Conducting PWR outage walkdowns and Boric Acid Corrosion Control (BACC) inspections on insulated RPV heads.
 - **WHY:** Dry surface crust from benign flange leaks visually conceals active wet sub-crust boric-acid corrosion tunneling sideways along CRDM J-groove welds beneath mirror insulation. Leaving deposits uncleaned allows deep structural cavities to grow undetected across multiple fuel cycles.
 - **PROOF:** NRC NUREG-1823 and NRC Bulletins 2001-01 and 2002-01/02 findings on Davis-Besse, documenting how accumulated boric-acid crust and insulation interference masked multi-year active carbon-steel wastage beneath surface deposits. ([source](https://www.nrc.gov/docs/ML0430/ML043000274.pdf))
+
+### `GRID-181` — bess_stranded_energy_remediation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER treat an extinguished utility-scale lithium-ion BESS fire as electrochemically inert without staged de-energization and long-horizon thermal monitoring during cleanup.
+- **WHEN:** Planning post-fire overhaul, stranded-energy decommissioning, and hazardous waste handling after a lithium-ion BESS fire
+- **WHY:** Fire-damaged modules retain substantial stranded electrical and chemical energy behind compromised separators; mechanical disturbance, moisture shifts, or residual faults can trigger delayed short-circuits and flare-ups months into remediation.
+- **PROOF:** EPA Region 9 and Moss Landing response records for the Jan 16, 2025 Vistra fire: remediation required submerging tens of thousands of still-charged damaged modules in controlled saltwater baths to de-energize them, yet a cleanup flare-up still occurred in September 2026. ([source](https://www.mosslandingresponse.com/))
 
 ## Tier A — Empirical Failure Modes & Postmortems (22)
 

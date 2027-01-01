@@ -1,9 +1,9 @@
-# Social Engineering & Corporate Fraud (`67` distilled walls · `20` Diamond S3)
+# Social Engineering & Corporate Fraud (`69` distilled walls · `20` Diamond S3)
 
 > BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (36)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (37)
 
 ### `FRAUD-111` — identity_theft_charging_unit (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER split repeated fraudulent uses of a single stolen payment card obtained in one course of conduct into multiple RCW 9.35.020(1) identity theft counts.
@@ -221,7 +221,13 @@
 - **WHY:** The Equity Receiver assumes all rights and powers of the fraudulent entities and management to bring plenary asset-collection actions against individual investor households to recover distributed funds on behalf of the claimant pool.
 - **PROOF:** Johnson v. Studholme, 619 F. Supp. 1347 (D. Colo. 1985) (CFTC No. 81-F-999 Equity Receiver for Chilcott Futures Fund suing Joseph and Renabelle Studholme to collect assets for claimants). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (29)
+### `FRAUD-153` — open_source_governance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER grant release-signing authority or sole tarball-publishing rights to a single unvetted co-maintainer without independent provenance and social-pressure governance checks
+- **WHEN:** When governing co-maintainer promotion and release-signing delegation in critical foundational open-source dependencies
+- **WHY:** Patient adversaries exploit solo-maintainer burnout with years of legitimate patches plus sockpuppet complaints to acquire signing keys; downstream distros that trust signed tarballs automatically propagate the backdoor across OS ecosystems.
+- **PROOF:** Openwall oss-security Mar 30, 2024 archive of Lasse Collin's statement & Rapid7 Apr 1, 2024 advisory: after multi-year contributions and coordinated sockpuppet pressure on an overworked solo maintainer, alias Jia Tan received GitHub release-signing access and published backdoored XZ Utils 5.6.0/5.6.1 tarballs signed by Jia Tan's key into Debian sid, Kali, OpenSUSE Tumbleweed, Arch, and Fedora Rawhide/40 beta before Andres Freund's Mar 29, 2024 anomaly report. ([source](https://www.openwall.com/lists/oss-security/2024/03/30/27))
+
+## Tier A — Empirical Failure Modes & Postmortems (30)
 
 ### `FRAUD-045` — spear_phishing_feature_engineering (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume adding LinkedIn social-profile features improves ML spear-phishing classifiers over pure email stylometry
@@ -384,6 +390,12 @@
 - **WHEN:** When receiving a spoofed account-limitation email (e.g., from service@intl.paypal.com) displaying an old password in plain text inside the To: name or body.
 - **WHY:** Spammers spoof official sender addresses and merge stolen third-party breach databases into phishing templates, sometimes mixing up columns so the victim's leaked password renders as their recipient name; seeing the password proves a prior third-party breach, not active access to the spoofed account or an authentic in-account alert.
 - **PROOF:** Security StackExchange #57295 ("Paypal sent an email addressing me with one of my old passwords as my name", 54-vote answer) detailing spoofed service@intl.paypal.com mail-merge field swaps printing a breached password in the To: field. ([source](https://security.stackexchange.com/questions/57295/paypal-sent-an-email-addressing-me-with-one-of-my-old-passwords-as-my-name))
+
+### `FRAUD-152` — mfa_recovery_downgrade (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER retain SMS or voice-call fallback verification inside helpdesk or IdP account-recovery flows alongside hardware or push MFA
+- **WHEN:** When designing fallback authentication paths for account recovery and outsourced IT support desks
+- **WHY:** Security collapses to the weakest recovery factor: adversaries deliberately induce resets or claim lost devices to force a downgrade from FIDO/push MFA onto carrier-controlled SMS channels susceptible to SIM swapping.
+- **PROOF:** Group-IB Scattered Spider threat profile: across 130+ compromised organizations (9,931+ credentials in 0ktapus, MGM's $100M+ loss, and Caesars' reported $15M ransom payout after third-party IT desk compromise), operators routinely exploited SMS fallback via carrier SIM swapping (MITRE T1111) and MFA push fatigue whenever stronger factors were unavailable or resettable. ([source](https://www.group-ib.com/masked-actors/scatteredspider/))
 
 ### `FRAUD-093` — sms_toll_fraud (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER reply to unsolicited "Hi" or "Are you there?" SMS messages from unknown numbers, even with replies containing zero personal data.

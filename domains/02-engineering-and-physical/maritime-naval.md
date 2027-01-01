@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`81` distilled walls · `16` Diamond S3)
+# Naval Architecture & Shipping (`87` distilled walls · `21` Diamond S3)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
 
 ### `SHIP-043` — maritime_wrongful_death_preemption (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER assume general federal maritime wrongful-death law (Moragne) displaces state wrongful-death and survival statutes for non-seafarers in territorial waters.
@@ -83,6 +83,12 @@
 - **WHY:** External elastomeric seals only grip the outer jacket; once a jacket is breached in a flooded space, hydrostatic pressure forces water through interstitial conductor strands directly into distant dry switchboards.
 - **PROOF:** The DMAIB investigation into the Emma Mærsk stern flooding and US Navy damage reports established that unsealed transits fail under hydrostatic backpressure while water wicks longitudinally inside stranded cable cores past intact bulkhead glands into dry compartments. ([source](https://cdn1.gopublic.dk/dmaib/media/8645/emma-maersk-flooding-of-engine-room-on-1-february-2013.pdf))
 
+### `SHIP-153` — list_induced_suction_loss (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER place main propulsion lubricating-oil pump suction bellmouths asymmetrically off-center without baffling or dual-side pickups rated for sustained heavy heel
+- **WHEN:** Designing or certifying main propulsion sump geometry and lube-oil pump intakes for vessels subject to severe storm rolling and sustained wind-induced heel
+- **WHY:** Even with full sump oil inventory, sustained list shifts the free surface laterally away from an off-center bellmouth, causing air ingestion, sudden lube-oil pressure trip, and total loss of propulsion precisely when steering into heavy seas is vital.
+- **PROOF:** NTSB/MAR-17/01 (SS El Faro, October 1, 2015): under a sustained starboard list calculated at 18 degrees or greater in Hurricane Joaquin, the starboard-biased main lube-oil pump bellmouth became unsubmerged, starving suction and tripping main steam propulsion on low oil pressure. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/spc1801.pdf))
+
 ### `SHIP-139` — demurrage_time_bar_timezone (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER log completion-of-discharge timestamps or count 30-day/90-day charterparty demurrage claim deadlines using your trading desk's home time zone or UTC.
 - **WHEN:** Submitting or defending tanker demurrage claims under Shellvoy 5/6 or similar strict-documentation voyage charterparty time-bar clauses.
@@ -94,6 +100,30 @@
 - **WHEN:** Deciding whether to shift ballast or flood opposite wing tanks in response to an unexplained static heel after damage or slack-tank transfer
 - **WHY:** At an angle of loll (KG > KM), transverse righting arm at upright is negative; shifting weight across the centerline forces the hull to snap past vertical onto its opposite loll angle or past downflooding immersion.
 - **PROOF:** Naval stability analyses and damage-control engineering studies show that adding slack water to counterflood a negative-GM ship increases free-surface moment and lowers freeboard, driving violent flopping to the opposite side or immediate capsizing instead of uprighting. ([source](https://www.researchgate.net/publication/344064507_Chapter_7_Effect_of_free_surface_of_liquids_on_stability))
+
+### `SHIP-150` — electrical_blackout_cascade (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER seat wire-label banding sleeves onto or adjacent to metal ferrules inside spring-clip terminal blocks for safety-critical control loops
+- **WHEN:** Wiring marine switchboard undervoltage release (UVR) and breaker control circuits exposed to continuous propulsion and auxiliary diesel vibration
+- **WHY:** An enlarged sleeve diameter prevents the ferrule from locking deep inside the spring-clip cage, passing static continuity checks in port until engine vibration intermittently opens the UVR holding circuit and trips primary power breakers simultaneously.
+- **PROOF:** NTSB MIR-25-40 (DCA24MM031, March 26, 2024): MV Dali lost electrical power approaching Baltimore's Francis Scott Key Bridge after improper wire-label banding on a wire ferrule prevented full seating in a spring-clip terminal block, causing vibration-induced open-circuiting of an undervoltage release (UVR) loop that tripped main supply breakers. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
+
+### `SHIP-151` — fuel_system_redundancy (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER operate a maintenance fuel flushing pump lacking redundancy or automatic restart as an online service pump for propulsion or generator diesels
+- **WHEN:** Configuring auxiliary diesel generator fuel supply lines during restricted-waterway or pilotage transits where blackout recovery seconds determine allision risk
+- **WHY:** Even after main bus power or emergency generators recover, a non-auto-restarting flushing pump remains latched off, starving recovering online generators of fuel pressure and converting a recoverable transient blackout into an unrecoverable propulsion and steering outage.
+- **PROOF:** NTSB MIR-25-40 (March 26, 2024): MV Dali crew used a low-capacity maintenance fuel flushing pump without redundancy or auto-restart to feed online diesel generators DG3 and DG4; when the initial blackout stopped the pump, fuel pressure collapse tripped the generators into a second catastrophic blackout before Pier 17 impact. ([source](https://www.ntsb.gov/investigations/Documents/Board%20Summary%20Contact%20of%20Containership%20Dali%20with%20Francis%20Scott%20Key%20Bridge.pdf))
+
+### `SHIP-152` — weather_routing_latency (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely on graphical third-party weather-routing overlays for storm avoidance without accounting for cumulative model-generation and satellite download latency
+- **WHEN:** Routing vessels near intensifying tropical cyclones using graphical onboard routing software fed by asynchronous offshore email files
+- **WHY:** Clean graphical tracks obscure end-to-end data staleness; compounding forecast production lag and shipboard polling delays can place a vessel across a storm's actual recurving eye wall even as stale charts project safe clearance.
+- **PROOF:** NTSB/MAR-17/01 (SS El Faro, October 1, 2015): Bon Voyage System (BVS) cyclone data carried an inherent ~6-hour generation lag plus a 5h43m download delay (emailed Sept 30 at 23:02, downloaded Oct 1 at 04:45), leaving the graphical plot ~12 hours stale while fresher NHC text advisories arrived via Sat-C. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-155` — confined_channel_hydrodynamics (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER exceed critical squat speed or apply reactive hard-over rudder angles to fight bank-induced yaw in narrow shallow canals under beam winds
+- **WHEN:** Piloting ultra-large container vessels with towering windage stacks through confined, shallow single-lane waterways under strong crosswinds
+- **WHY:** High speed increases shallow-water squat (degrading rudder effectiveness) while narrow banks pair bow cushion pushing the bow away with stern suction pulling the stern in; hard-over corrections overshoot into self-amplifying yaw oscillations across the channel.
+- **PROOF:** Panama Maritime Authority (PMA) investigation into Ever Given (March 23, 2021; 400 m x 59 m): excessive Suez Canal speed in crosswinds/sandstorm amplified squat, bow cushion, and stern bank suction; reactive hard-over rudder orders drove oscillating bank-to-bank yaw culminating in wedged grounding. ([source](https://gcaptain.com/wp-content/uploads/2023/07/Final-Investigation-Report-Ever-Given-23-March-2021.pdf))
 
 ### `SHIP-041` — maritime_wrongful_death_damages (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER rely on loss-of-society damages for surviving nondependent parents or siblings in a maritime wrongful-death suit on state territorial waters.
@@ -322,6 +352,12 @@
 - **WHEN:** Deploying boundary-cooling hoses, fixed deluge sprinklers, or shoreside fireboat streams onto wide hangar, vehicle, or superstructure decks
 - **WHY:** Free-surface moment scales with the cube of compartment width; pooling water high in the hull simultaneously raises the center of gravity and induces a massive virtual GM loss that flips the vessel.
 - **PROOF:** Accident investigations and IMO/SHK free-surface modeling (including MV Estonia wide-deck sloshing and SS Normandie upper-deck firefighting water accumulation) prove thin uncompartmentalized water sheets erase transverse metacentric height (GM) and cause rapid capsizing. ([source](https://shk.se/download/18.4687375319b230b9ea9a7/1765884979411/S-200_20%20ESTONIA%20-%20MV%20ESTONIA%20Final%20Report%20-%20ONLINE2.pdf))
+
+### `SHIP-154` — roro_downflooding_cascade (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT leave unmonitored weather-deck scuttles or openings above cargo holds containing lashed vehicles or exposed internal seawater piping
+- **WHEN:** Securing semi-exposed weather decks and Ro-Ro cargo holds prior to heavy-weather passages where deck-edge water pooling can occur
+- **WHY:** Localized ingress through a single open scuttle breaks vehicle lashings via buoyancy before gross freeboard drops, turning floating cars into battering rams that rupture internal seawater piping and multiply flooding rates beyond bilge capacity.
+- **PROOF:** NTSB/MAR-17/01 (SS El Faro, October 1, 2015): seawater pooled on the semi-exposed second deck drained through an unsealed watertight scuttle into cargo hold No. 3, floating stowed automobiles off their lashings so loose vehicles ruptured internal seawater piping and accelerated downflooding. ([source](https://maritime-executive.com/article/video-ntsb-meets-to-consider-el-faro-conclusions))
 
 ## Tier A — Empirical Failure Modes & Postmortems (25)
 

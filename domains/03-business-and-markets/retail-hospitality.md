@@ -1,4 +1,4 @@
-# Restaurants, Retail & Franchising (`114` distilled walls · `13` Diamond S3)
+# Restaurants, Retail & Franchising (`116` distilled walls · `13` Diamond S3)
 
 > Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
@@ -311,7 +311,7 @@
 - **WHY:** Courts enforce statutory notice timelines and cure periods strictly; minor date conflicts or skipped cure opportunities defeat summary judgment and expose suppliers to wrongful-termination litigation.
 - **PROOF:** In Titan Products v. Compañía Cervecera de Puerto Rico, courts denied summary judgment where a termination notice cited conflicting dates and misread statutory 30-to-90-day cure period interactions under franchise law. ([source](https://libationlawblog.com/2026/10/20/florida-beer-distributor-termination-titan-franchise-law/))
 
-## Tier A — Empirical Failure Modes & Postmortems (58)
+## Tier A — Empirical Failure Modes & Postmortems (60)
 
 ### `RETAIL-050` — perishable_markdown_cadence (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
@@ -528,6 +528,18 @@
 - **WHEN:** When appointing a statewide wine or spirits distributor whose warehouse and fleet economics depend on a few national spirits anchors.
 - **WHY:** If anchor suppliers exit to a rival wholesaler, the distributor's route density collapses and it can abruptly shutter state operations, leaving smaller brands cut off from retail accounts mid-season.
 - **PROOF:** After major supplier terminations shifted lines to rivals like Reyes Beverage Group amid rising costs, #2 US wine/spirits distributor RNDC shut down its California operations, laying off 1,700+ workers and stranding thousands of brands. ([source](https://www.naw.org/mdm/news/alcohol-distributor-rndc-to-lay-off-over-1700-in-california-exit/))
+
+### `RETAIL-179` — erp_master_data_governance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER launch an automated ERP/WMS replenishment pipeline without blocking invariants on dimensional units, case-pack integers, and barcode schemas
+- **WHEN:** Populating SKU master catalogs across greenfield retail distribution centers before store opening
+- **WHY:** Automated container-cubing and shelf-allocation algorithms execute literally on corrupt physical fields (entering inches as centimeters shrinks linear dimensions ~2.5x and volume ~16x), causing physical freight to miss computed slots and gridlock DCs while stores sit empty.
+- **PROOF:** Target Canada's 2013 rollout (Data Ikenga / Canadian Business 2016) entered 75,000 SKUs manually without validation, leaving ~30% accuracy (vs. 98-99% in the U.S.) with inches entered as centimeters, forcing automated replenishment shutoffs and a $5.4B write-down across 133 stores. ([source](https://dataikenga.com/writing/target-canada.html))
+
+### `RETAIL-180` — erp_accounting_model_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER customize a packaged retail ERP's core inventory-valuation primitive (purchase-price vs. retail-price accounting) instead of adapting business processes or switching platforms
+- **WHEN:** Scoping an international retail ERP replacement when legacy accounting conventions conflict with the vendor's reference data model
+- **WHY:** Valuation basis is wired into every ledger posting, margin calculation, markdown rule, and store transfer; rewriting a retail-price ERP core to operate on purchase prices triggers compounding custom-code complexity, latency regressions, and multi-year technical obsolescence.
+- **PROOF:** Lidl canceled its 7-year SAP eLWIS project in 2018 after spending ~€500M (LogiNext, Sept 3, 2018) because Lidl valued stock at purchase prices while SAP for Retail required retail prices, forcing core modifications that crippled performance and forced reversion to legacy Wawi. ([source](https://www.loginext.nl/en/artikelen/lidl-trekt-stekker-uit-sap-project-van-eu500-miljoen))
 
 ### `RETAIL-071` — kitchen_portion_control (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER allow kitchen staff to eyeball portions or use mismatched scoops instead of calibrated portion tools (such as a standardized 4-ounce scoop).

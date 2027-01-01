@@ -1,9 +1,9 @@
-# Programming & Distributed Systems (`233` distilled walls · `41` Diamond S3)
+# Programming & Distributed Systems (`242` distilled walls · `43` Diamond S3)
 
 > Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (117)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (122)
 
 ### `PROG-022` — distributed-transactions (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT issue reads at max_u64 that ignore uncommitted locks immediately after an async commit transaction while expecting linearizable read-your-writes.
@@ -88,6 +88,18 @@
 - **WHEN:** Building URL validators, SSRF protections, IP allowlists/blocklists, or network parsers accepting user-supplied host strings.
 - **WHY:** IPv4 addresses allow omitted octets, single integer decimal forms, and octal notations alongside varied IPv6 encodings, enabling non-canonical IP representations to evade naive regex or string-based security filters.
 - **PROOF:** Kevin Deldycke's awesome-falsehood Networks section citing Mattias Geniar ("There's more than one way to write an IP address", ma.ttias.be) on omitted parts, decimal/octal notations, and IPv6. ([source](https://github.com/kdeldycke/awesome-falsehood))
+
+### `PROG-429` — randomized_data_structures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER compute a Bloom filter's false-positive rate as (1 - e^(-kn/m))^k by assuming the k queried bit positions are independent.
+- **WHEN:** When deriving exact false-positive probabilities for Bloom filters or multi-probe bitmaps of size m after inserting n items.
+- **WHY:** Conditioned on inserting n elements into m bits, the total number of set bits induces a subtle positive correlation across the k probed positions, causing the independent-Bernoulli product formula to strictly underestimate the true false-positive rate.
+- **PROOF:** Bose et al. (Information Processing Letters, 2008) exposed the independence fallacy in Bloom's formula, and Christensen, Roginsky, and Jimeno (IPL, 2010) corrected Bose et al.'s residual conditioning flaw to prove the exact FPR is strictly higher. ([source](https://www.nist.gov/publications/new-analysis-false-positive-rate-bloom-filter))
+
+### `PROG-430` — randomized_data_structures (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT assume 2-wise, 3-wise, or 4-wise independent hash families suffice for O(1) expected time in linear probing.
+- **WHEN:** When replacing full randomness with k-wise independent hash functions in open-addressed linear probing hash tables.
+- **WHY:** Linear probing creates contiguous clusters whose expected-time concentration requires fifth-moment bounds; with only 4-wise independence, correlated collision bursts inflate expected search and insertion times from O(1) to logarithmic.
+- **PROOF:** Mihai Pătraşcu and Mikkel Thorup (ICALP 2010, arXiv:1302.5127), "On the k-Independence Required by Linear Probing and Minwise Independence", proved 2-, 3-, and 4-wise independence fail with Omega(log n) expected time, matching 5-wise sufficiency. ([source](https://arxiv.org/abs/1302.5127))
 
 ### `PROG-042` — homomorphic-encryption (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pre-generate a TFHE-rs radix WoPBS lookup table with WopbsKey::generate_lut_radix(&ct, ...) and reuse it after operations like server_key.smart_mul that alter the ciphertext's degree or carry state.
@@ -521,6 +533,24 @@
 - **WHY:** Unicode code points do not map 1:1 to user-perceived characters or string length, and non-Latin-1 scripts violate naive assumptions about encoding boundaries and reversible uppercase/lowercase transformations.
 - **PROOF:** readme.md (Internationalization section): cites 'Let's Stop Ascribing Meaning to Code Points', 'Unicode misconceptions' (on case, encodings, string length), and 'Breaking Our Latin-1 Assumptions'. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
 
+### `PROG-428` — dynamic_data_structures (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume polylogarithmic amortized update bounds proven for an oblivious adversary survive when an adversary adapts to outputs.
+- **WHEN:** When analyzing amortized dynamic graph algorithms, dynamic dictionaries, or cuckoo hashing whose outputs or rebuilds are visible to callers.
+- **WHY:** Oblivious analyses assume update sequences are independent of internal randomness; once an adversary observes outputs or rebuild timing, it can repeatedly force worst-case collisions or rebuilds on every step, exhausting potential-function credit.
+- **PROOF:** arXiv:2111.03980 and arXiv:2510.20341 ("Separations between Oblivious and Adaptive Adversaries for Natural Dynamic Graph Problems") prove polylog(n) oblivious-adversary amortized update times jump to n^(1-o(1)) adaptive-adversary lower bounds under OMv/BMM. ([source](https://arxiv.org/abs/2510.20341))
+
+### `PROG-431` — computational_models (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER grant unit-cost O(1) operations to unbounded-width registers with multiplication or bit-vector casting in a RAM model.
+- **WHEN:** When proving polynomial-time or sub-logarithmic algorithm bounds under a Word-RAM or unit-cost arithmetic cost model.
+- **WHY:** Charging O(1) time to registers whose bit-width can grow exponentially lets a polynomial-step program pack an entire exponential-space Turing tape into one word via iterated squaring and bit-masking, collapsing PSPACE into P.
+- **PROOF:** Juris Hartmanis and János Simon (1974) proved that a unit-cost RAM with unconstrained register growth and multiplication/bit-shifts collapses P = PSPACE, prompting Fredman and Willard (1990) to enforce w >= log_2(n) bounded words in the transdichotomous Word RAM. ([source](https://arxiv.org/html/2612.33089v3))
+
+### `PROG-433` — synchronous_identity_gating (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER gate stateless catalog browsing behind synchronous, multi-agency identity-proofing and external database handshakes at account creation
+- **WHEN:** Designing public intake portals that combine high-concurrency read browsing with external KYC, credit-bureau, or tax-eligibility verification
+- **WHY:** Coupling read-heavy anonymous discovery to stateful, rate-limited third-party RPCs turns the slowest external identity dependency into a global availability choke point that exhausts connection pools and blocks even casual browsing.
+- **PROOF:** Healthcare.gov's Oct 1, 2013 launch required creating an account via synchronous Federal Data Services Hub calls to SSA, IRS, and Experian before browsing plans; at 5x tested load in hour two, IDV handshakes backed up and crashed registration until the Tech Surge decoupled browsing from auth. ([source](https://aiinstitute.hbs.edu/platform-rctom/submission/the-failed-launch-of-www-healthcare-gov/))
+
 ### `PROG-002` — build_systems_perl_dependencies (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not run OpenSSL 1.1.0+ (post-`refactor-build`) MinGW builds in CI environments using only the Perl core packages that sufficed for OpenSSL 1.0.2 or 1.1.0-pre1/2.
 - **WHEN:** When configuring or building OpenSSL after the `refactor-build` changes on MinGW / Windows CI (e.g., AppVeyor).
@@ -707,7 +737,7 @@
 - **WHY:** The flat-memory abstraction leaks through hardware memory hierarchies, causing non-contiguous memory fetches to take significantly more nanoseconds than sequential fetches and silently wrecking loop performance.
 - **PROOF:** Joel Spolsky in 'The Law of Leaky Abstractions', observing that iterating over a large 2D array exposes leaky memory abstractions where certain memory fetches take far more nanoseconds than others. ([source](https://www.joelonsoftware.com/2002/11/11/the-law-of-leaky-abstractions/))
 
-## Tier A — Empirical Failure Modes & Postmortems (109)
+## Tier A — Empirical Failure Modes & Postmortems (113)
 
 ### `PROG-265` — js_prototype_constructor_rce (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER allow untrusted or user-controlled keys in bracket property lookups (obj[key]) even on primitive strings without blocking "constructor".
@@ -1164,6 +1194,30 @@
 - **WHEN:** When building checkout, shipping, compliance, or service-provisioning logic keyed on a user's country code.
 - **WHY:** Enclaves and exclaves residing inside another nation follow distinct passage rights, import rules, currencies, utilities, and health service arrangements that cannot be inferred from their sovereign country code.
 - **PROOF:** readme.md (Geography section): cites 'Enclave and exclave' noting that passage rights, importing goods, currency, utilities, health services, and host-nation cooperation in enclaves do not follow from a country code. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.md))
+
+### `PROG-432` — erp_valuation_model_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER customize a packaged ERP's core accounting valuation basis to invert its native pricing model (e.g., forcing purchase-price stock valuation onto a retail-price engine)
+- **WHEN:** Selecting or customizing COTS retail/financial ERP software whose canonical data model conflicts with your unit-economics ledger basis
+- **WHY:** Every downstream module (replenishment, tax, margin, GL posting, analytics) assumes the platform's canonical valuation invariant; inverting it forces pervasive overrides across standard code paths, breaking upgrades and scaling linearly in complexity with every business rule.
+- **PROOF:** Lidl's 2011–July 2018 'eLWIS' SAP for Retail project (~€500M estimated sunk cost) was cancelled after 7 years because SAP for Retail models inventory at retail shelf prices while Lidl's legacy Wawi valued stock at supplier purchase prices, triggering compounding customization bloat. ([source](https://thedailytechwire.com/case-studies/lidl-sap-elwis/))
+
+### `PROG-434` — master_data_physical_geometry (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER launch automated distribution centers and ERP auto-replenishment while product master data retains unvalidated physical dimensions, units of measure, or case-pack counts
+- **WHEN:** Connecting automated warehouse management (WMS) and ERP replenishment systems to a greenfield retail or logistics SKU catalog
+- **WHY:** Automated routing, slotting, and replenishment algorithms treat master-data geometry as physical truth; imperial-vs-metric or pack-size mismatches physically jam warehouse flows and trigger phantom stockouts alongside overflowing backrooms.
+- **PROOF:** Target Canada launched 133 stores and Manhattan Associates DCs on SAP in under 24 months with up to 70% flawed master data across ~75,000 SKUs (inches entered as centimeters; case packs of 12 vs 10); DCs choked on unroutable cartons while shelves sat empty, driving a $5.4B write-down, $2B operating losses, and 17,600 job losses. ([source](https://contra.com/p/WFllBMqr-industry-research-target-canada-sap-failure))
+
+### `PROG-435` — automated_forecasting_commitments (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER wire a newly deployed demand-forecasting engine directly into binding factory production orders without shadow-mode validation against legacy merchandising signals
+- **WHEN:** Connecting new supply-chain optimization or AI demand-planning software directly to long-lead-time manufacturing commitments
+- **WHY:** Data synchronization glitches invert SKU demand rankings across long supplier lead times, locking factory capacity into unsellable inventory while starving flagship high-margin SKUs.
+- **PROOF:** In 2000, Nike's $400M overhaul centered on i2 Technologies demand-planning software (paired with SAP ERP and Siebel CRM) suffered configuration and data-sync bugs that over-ordered slow-moving shoes and under-ordered top-selling Air Jordans, causing $100M+ in lost quarterly sales and a ~20% overnight stock drop. ([source](https://meltingspot.io/en/blog/nike-supply-chain-failure-100-million-dollar-inventory-glitch))
+
+### `PROG-436` — ground_up_rewrite_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER discard a battle-tested production codebase to write a clean-sheet replacement from scratch in a fast-moving competitive market.
+- **WHEN:** When legacy code looks messy and engineering proposes a multi-year clean-sheet rewrite instead of incremental strangler refactoring.
+- **WHY:** Ugly conditionals and workarounds in production code encode years of undocumented edge cases, platform quirks, and bug fixes; deleting them forces you to rediscover every bug while competitors ship features against a moving parity target.
+- **PROOF:** As documented by Joel Spolsky in "Things You Should Never Do, Part I" (April 2000), Netscape skipped version 5.0 for three years to rewrite Netscape 6.0 from scratch; during the multi-year parity freeze Microsoft Internet Explorer captured the browser market. ([source](https://www.joelonsoftware.com/2000/04/06/things-you-should-never-do-part-i/))
 
 ### `PROG-124` — database-operations (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT run MongoDB index compaction on a single-node instance or an active primary serving live production traffic.

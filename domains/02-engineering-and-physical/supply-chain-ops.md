@@ -1,9 +1,9 @@
-# Supply Chain & Logistics Operations (`137` distilled walls · `34` Diamond S3)
+# Supply Chain & Logistics Operations (`147` distilled walls · `34` Diamond S3)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
 
 ### `OPS-005` — aviation_accidents (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT assume standard sequenced canopy-then-seat ejection timing remains collision-free during an aerodynamic flat spin.
@@ -329,6 +329,54 @@
 - **WHY:** Under 19 U.S.C. § 1592, the Importer of Record owes a non-delegable duty of reasonable care; trusting supplier origin or HTS claims without independent verification constitutes at least negligence, exposing the importer to penalties up to domestic value or duty multiples plus successor/officer liability if the entity dissolves.
 - **PROOF:** 19 U.S.C. § 1592 non-delegable Importer of Record duty of reasonable care, negligence/gross-negligence/fraud penalties up to domestic merchandise value, and corporate veil-piercing / successor liability. ([source](https://www.torrestradelaw.com/posts/Import-Violations%3A-What-You-Need-to-Know-about-19-USC--1592/111))
 
+### `OPS-185` — airline_irregular_operations (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run aircraft and passenger re-routing optimizers sequentially ahead of crew-legality optimizers without joint feasibility constraints
+- **WHEN:** During airline irregular operations (IROPS) recovery when cancellations displace crews across a point-to-point network
+- **WHY:** An aircraft-first optimizer constructs flight schedules that ignore FAA crew duty/rest limits and crew physical locations, producing locally valid aircraft plans that fail crew pairing downstream and trigger secondary cancellation waves that invalidate prior crew solutions.
+- **PROOF:** SWAPA's Jan 6, 2023 postmortem of Southwest's Dec 2022 meltdown documents Dispatch's Baker optimizer ignoring crew rules and feeding infeasible plans into SkySolver (which also decoupled pilot and flight-attendant runs), forcing >50% daily schedule cuts Dec 26-29. ([source](https://www.swapa.org/news/2023/swapa-provides-in-depth-look-at-winter-meltdown/))
+
+### `OPS-186` — combinatorial_crew_scheduling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy an iterative local-repair crew solver whose per-run issue ceiling falls below peak simultaneous disruption volume
+- **WHEN:** Designing or capacity-testing automated crew-reassignment engines for hub closures or winter-storm network shocks
+- **WHY:** When simultaneous disruptions exceed the solver's batch ceiling inside a <24-hour window, schedulers must slice cancellations into sequential runs; each later wave destroys earlier pairings while crew duty clocks expire, collapsing optimization into unscalable manual pairing.
+- **PROOF:** Per SWAPA (Jan 6, 2023), Southwest's SkySolver could only process 200-300 disruptions at a time; when Dec 22-25 short-notice winter storm cancellations exceeded that cap, later batches unraveled earlier pairings and forced manual phone routing. ([source](https://www.swapa.org/news/2023/swapa-provides-in-depth-look-at-winter-meltdown/))
+
+### `OPS-187` — crew_rest_and_auxiliary_ops (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume an optimizer-computed crew reassignment is legally executable without real-time hotel and ground-rest booking capacity
+- **WHEN:** Scheduling out-of-base crew layovers and short-notice reassignments near statutory FAA and union rest limits
+- **WHY:** Statutory crew rest clocks cannot begin until lodging is secured; when manual hotel desks saturate under short-notice surges, crews lack rooms, forcing report-time resets that invalidate the optimizer's pairing graph and create more uncovered flights.
+- **PROOF:** SWAPA's Jan 6, 2023 postmortem (Key Point #7) recorded that CHATNOC hotel-desk saturation during Dec 2022 left crews without rooms, forcing rest resets, ~1,000 pilot duty days >15 hours, and >350 non-domicile pairing terminations. ([source](https://www.swapa.org/news/2023/swapa-provides-in-depth-look-at-winter-meltdown/))
+
+### `OPS-188` — operational_state_synchronization (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT maintain asynchronous read replicas between crew-scheduling state and airport gate or dispatch execution systems
+- **WHEN:** Reassigning pilots and flight attendants across multi-leg aircraft turns during high-velocity schedule perturbations
+- **WHY:** Even hours after scheduling updates crew assignments, stale gate manifests cause ops agents and captains to hold departures for manual verification, burning finite crew duty clocks and triggering cascade illegalities on already-paired flights.
+- **PROOF:** SWAPA (Jan 6, 2023, Key Point #8) documented OpsSuite gate crew manifests diverging from CWA/CSS flight-attendant revisions made hours earlier during Dec 2022, causing reconciliation delays, legality expirations, and scheduling phone overload. ([source](https://www.swapa.org/news/2023/swapa-provides-in-depth-look-at-winter-meltdown/))
+
+### `OPS-189` — network_recovery_heuristics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER purge flights via a greedy "cancel anything un-crewed" rule without modeling downstream aircraft flows and deadhead promotion
+- **WHEN:** Thinning an airline schedule to reset a disrupted point-to-point network after widespread crew displacement
+- **WHY:** Canceling an un-crewed leg severs the through-routing of already-assigned crews and aircraft on downstream legs, stranding intact crews who then need deadhead repositioning—while rigid deadhead-promotion blocks force empty ferry flights to rebalance the network.
+- **PROOF:** SWAPA (Jan 6, 2023, Key Points #9-#10) showed Southwest's un-crewed purge misconnected intact crews and failed to promote deadheaders to operating legs, requiring >500 empty ferry flights and contributing to nearly 17,000 canceled flights and a $140M DOT penalty (Prospect, Dec 18, 2023). ([source](https://prospect.org/2023/12/18/2023-12-18-140-million-fine-southwest-cancellations/))
+
+### `OPS-191` — aerospace_contract_incentives (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER tie supplier payouts exclusively to final integrated system delivery when individual suppliers can cut local QA and engineering costs by delaying
+- **WHEN:** Structuring multi-tier risk-sharing partnerships for complex, interdependent capital-goods development programs
+- **WHY:** When Tier-1 partners self-fund upfront R&D and only collect upon prime delivery, controllable delay damages get socialized across all partners; locally, each firm maximizes profit by under-investing in engineers, testing, and training—making multi-year delays Nash-rational.
+- **PROOF:** Yao Zhao's empirical-game-theoretic study ("Why 787 Slips Were Inevitable?", Rutgers, Dec 2013) proves Boeing's 787 risk-sharing partnerships turned controllable delays into a Prisoner's Dilemma, driving 4 of 7 major delays, a 40-month delivery slip (May 2008 to Sept 2011), and $11B+ Boeing cost overrun. ([source](http://zhao.rutgers.edu/787-paper-12-02-2013.pdf))
+
+### `OPS-192` — tier_n_bottleneck_procurement (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow fragmented Tier-1 partners to procure shared specialized subcomponents independently without prime-level capacity and volume commitments
+- **WHEN:** Launching a new hardware architecture (such as composite airframes) reliant on specialized Tier-2/3 parts across global suppliers
+- **WHY:** Fragmented Tier-1 ordering masks aggregate demand from bottleneck Tier-2/3 suppliers and eliminates volume guarantees; when lead times stretch to 60 weeks and the prime squeezes unit price instead of securing capacity, shortages stall every parallel assembly line.
+- **PROOF:** Zhao (Rutgers, Dec 2013, Exhibits 7-8 & 13) notes Alcoa quoted 60-week fastener lead times while bargaining for volume/price terms; Boeing's decentralized sourcing and subsequent price squeeze prolonged the fastener shortage behind the Oct 2007 7-month first-flight delay. ([source](http://zhao.rutgers.edu/787-paper-12-02-2013.pdf))
+
+### `OPS-193` — contract_manufacturer_commitments (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT issue 12-month rolling OEM demand forecasts that trigger custom component buys at contract manufacturers without explicit demand-collar liability caps
+- **WHEN:** Managing rolling forecasts with contract manufacturers for custom hardware during volatile demand regimes
+- **WHY:** Even when top-level finished-goods purchase orders look cancellable, contract manufacturers procure Peloton-specific, non-returnable components off the 12-month rolling forecast—leaving the OEM liable for massive termination settlements and obsolete-part write-downs when demand drops.
+- **PROOF:** Peloton's FY2022 Form 10-K (June 30, 2022, Notes 6 & 10) reports $337.6M accrued in supplier settlements to exit purchase commitments (plus $97.3M post-year-end), $334.7M remaining off-book CM component commitments, and $224.9M excess/obsolete inventory reserve adjustments, pushing Connected Fitness gross margin to -11.3%. ([source](https://www.sec.gov/Archives/edgar/data/1639825/000163982522000117/pton-20220630.htm))
+
 ### `OPS-004` — aviation_accidents (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT allow repetitive ATC radio inquiries to pull crew attention away from flying and diagnosing an aircraft-control or fire emergency.
 - **WHEN:** In-flight loss-of-control or cockpit-fire emergencies while ATC repeatedly requests status updates over the radio.
@@ -383,7 +431,7 @@
 - **WHY:** A Prior Disclosure under 19 U.S.C. § 1592 caps civil penalties, but that protection vanishes irreversibly the instant CBP opens an investigation or receives an EAPA allegation—leaving the business exposed to full statutory penalty multiples.
 - **PROOF:** 19 U.S.C. § 1592 Prior Disclosure rule capping civil penalties only if filed prior to the commencement of a CBP or EAPA investigation. ([source](https://www.strtrade.com/trade-news-resources/str-trade-report/march/cbp-updates-regulations-on-investigating-ad-cv-duty-evasion-claims))
 
-## Tier A — Empirical Failure Modes & Postmortems (70)
+## Tier A — Empirical Failure Modes & Postmortems (72)
 
 ### `OPS-072` — bullwhip_network_topology (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER widen a supply network hoping to dampen the layer-wise bullwhip effect when market demand comes from the same stationary process.
@@ -762,6 +810,18 @@
 - **WHEN:** When sizing unit economics, garage leases, and fleet density for urban car-sharing networks.
 - **WHY:** Commercial fleet operators cannot store idle vehicles for free on residential driveways; one-way demand asymmetry clumps cars in low-demand zones overnight while commercial garage leases and municipal parking fines scale with fleet size, destroying utilization margins.
 - **PROOF:** Car2Go (Share Now) exited North America, BlueIndy shut down in Indianapolis, Revel scaled back urban mobility, and Zipcar 10-K filings highlight fixed leased parking-space overhead and fleet utilization sensitivity against depreciation and maintenance. ([source](https://www.sec.gov/Archives/edgar/data/1131457/000119312512107248/d263579d10k.htm))
+
+### `OPS-190` — logistics_event_semantics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER reuse an overloaded timestamp field across suppliers, carriers, and distribution centers without strict state-transition semantics
+- **WHEN:** Integrating greenfield ERP, warehouse management, and vendor EDI feeds under compressed rollout deadlines
+- **WHY:** If upstream senders log a timestamp as dispatched-to-DC while downstream planners read it as received-and-put-away, allocation engines schedule store shipments against phantom stock not yet on the dock, triggering dock gridlock and store stockouts.
+- **PROOF:** ZDNet's Target Canada investigation (Feb 11, 2016) documented the "in-DC" date being interpreted inconsistently as vendor ship-to-DC date versus physical arrival in the DC, compounding phantom inventory and warehouse overflow across 124-133 stores. ([source](https://www.zdnet.com/article/billion-dollar-failures-how-bad-decisions-and-poor-it-killed-target-canada/))
+
+### `OPS-194` — demand_forecasting_mismatch (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER replace advance retailer-committed order books with statistical demand-extrapolation engines on long-lead seasonal or hype-driven SKUs
+- **WHEN:** Deploying predictive demand-planning software for product lines with 9-month manufacturing lead times and pre-committed retailer futures orders
+- **WHY:** Historical statistical extrapolation misreads regime shifts and hype cycles, locking overseas factories into excess runs of weak SKUs while starving flagship launches months before retail sell-through can correct production.
+- **PROOF:** In June 2000 (CIO.com, Jun 15, 2004), Nike's $40M+ i2 demand planner over-ordered slow sellers like Air Garnett and under-ordered Air Jordans, wiping out >$100M in sales, cutting Q3 earnings ~28%, dropping Nike's stock 19.8%, and forcing Nike back to order-grounded SAP ERP for sneakers. ([source](https://www.cio.com/article/264637/enterprise-resource-planning-nike-rebounds-how-nike-recovered-from-its-supply-chain-disaster.html))
 
 ### `OPS-034` — aviation_accidents (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT withhold a 'minimum fuel' or abnormal-system advisory from ATC when weather, icing, or vector delays threaten fuel reserves.

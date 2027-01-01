@@ -1,9 +1,9 @@
-# Business & Chapter 11 Bankruptcies (`214` distilled walls · `49` Diamond S3)
+# Business & Chapter 11 Bankruptcies (`226` distilled walls · `49` Diamond S3)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (153)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (161)
 
 ### `BIZ-004` — bank_holding_company_ring_fencing (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not assume a parent bank holding company's Chapter 11 bankruptcy filing forces the closure or operational freeze of its subsidiary bank branches.
@@ -917,13 +917,61 @@
 - **WHY:** Under indivisible cross-defaulted triple-net master leases, operators cannot selectively shed underwater buildings in distress; unprofitable sites siphon cash from healthy properties or sister home-health divisions until the entire enterprise breaches coverage covenants and enters Chapter 11.
 - **PROOF:** HCR ManorCare's 289-facility NNN master lease ($39.5M/month minimum rent) amassed $445M-$446M in unpaid rent arrears and $7.1B total debt before its March 2018 Chapter 11 wiped out equity and forced landlord Quality Care Properties (QCP) to abandon REIT status to take ownership. ([source](https://www.privateequityinternational.com/hcr-manorcare-files-for-bankruptcy-with-7-1-billion-in-debt-reuters/))
 
+### `BIZ-282` — cloud_tethered_asset_transfer (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER couple vehicle operability and OTA updates to monolithic vendor cloud infrastructure without pre-built tenant data export and standalone cloud-transfer capability.
+- **WHEN:** When designing connected vehicles or commercial hardware fleets whose residual resale or liquidation value depends on continued telematics and OTA patching.
+- **WHY:** If vehicle telemetry and OTA control planes cannot be migrated off the OEM's cloud during insolvency, bulk fleet buyers face acquiring stranded hardware and can halt closing, forcing emergency IP licensing and multi-year cloud escrow deals.
+- **PROOF:** On October 8, 2024, Fisker told $46.25M fleet buyer American Lease (~3,300 Ocean SUVs) it could not transfer required vehicle data to a non-Fisker server, threatening to derail Chapter 11 confirmation until a last-minute settlement granted American Lease a non-exclusive IP license and 5-year Fisker cloud funding starting January 1, 2025 (Davis Polk, Oct 21, 2024; TechCrunch). ([source](https://www.davispolk.com/experience/fisker-confirms-and-consummates-chapter-11-plan))
+
+### `BIZ-284` — indenture_automatic_acceleration (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER initiate subsidiary or parent Chapter 11 filings without modeling automatic debt acceleration clauses across senior convertible note indentures.
+- **WHEN:** When planning distressed corporate restructurings or subsidiary bankruptcy filings in capital structures carrying convertible senior notes.
+- **WHY:** Filing a subsidiary Chapter 11 case under standard senior indentures constitutes an automatic Event of Default that accelerates 100% of future note principal and interest immediately, wiping out equity recovery.
+- **PROOF:** Fisker Group Inc.'s June 17, 2024 Chapter 11 petition (Case No. 24-11390, D. Del.) triggered an Event of Default under its July 11, 2023 Senior Indenture for 2.50% Convertible Senior Notes due 2026, automatically accelerating all principal and interest and leaving equity holders with zero recovery (SEC Form 8-K Items 1.03 & 2.04, June 17, 2024). ([source](https://www.sec.gov/Archives/edgar/data/1720990/000119312524167032/d798771d8k.htm))
+
+### `BIZ-286` — intragroup_outsourcing_governance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat an intra-group IT subsidiary executing a core platform migration as an internal upgrade exempt from arm's-length outsourcing risk gates and independent dress-rehearsal audits
+- **WHEN:** Migrating regulated banking or critical infrastructure platforms onto a parent-company or affiliate IT subsidiary's stack
+- **WHY:** Corporate affiliation induces blind executive deference to parent-group assurances, bypassing independent volume-simulation sign-off, contractual SLAs, and viable rollback engineering.
+- **PROOF:** In Dec 2022 FCA/PRA Final Notices fining TSB £48.65M (on top of £330M+ direct costs and £32.7M redress), UK regulators ruled TSB improperly treated Banco Sabadell's SABIS Spain as an internal upgrade rather than critical outsourcing, glossing over unresolved dress-rehearsal flaws before locking out 5.2M customers on April 20–22, 2018. ([source](https://www.geldards.com/insights/tsb-fined-48-65m-by-the-fca-and-pra-for-operational-resilience-failings/))
+
+### `BIZ-288` — renegotiation_liability_waiver_trap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER sign contractor liability waivers during distressed mid-project ERP renegotiations just to keep the vendor at the table before verifying independent defect-remediation viability
+- **WHEN:** Renegotiating troubled enterprise integration contracts when a prime vendor threatens walk-away over shifting requirements
+- **WHY:** Waiving prior breach/liability claims out of sunk-cost desperation eliminates financial accountability precisely when complex domain rules (e.g., healthcare shift awards) remain unverified, leaving the client bearing 100% of post-launch stabilization costs.
+- **PROOF:** Queensland Health's March 14, 2010 SAP/Workbrain payroll rollout (IBM) failed across complex health awards, mispaying ~78,000 workers, forcing 1,000+ manual clerks, and costing A$1.2B–A$1.25B; the 2013 Chesterman Commission of Inquiry exposed how a mid-project liability waiver signed during renegotiations crippled the state's legal recovery against IBM. ([source](https://www.govtechreview.com.au/content/gov-tech/article/back-in-court-mdash-ibm-vs-qld-government-961723659))
+
+### `BIZ-289` — depositor_run_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER model bank deposit stickiness using historical retail-branch run curves when over half the deposit base is uninsured, industry-concentrated, and digitally connected.
+- **WHEN:** Sizing liquidity buffers, deposit-runoff assumptions, and contingency funding plans for banks or fintechs serving tightly networked institutional or startup treasuries.
+- **WHY:** Common VC investors and social networks synchronize withdrawal decisions across thousands of corporate accounts within hours, while mobile/API wires execute instant transfers—collapsing multi-week historical bank-run timelines into a single business day.
+- **PROOF:** Federal Reserve SVB Review (April 28, 2023) & OIG MLR (Sept 2023): Over 94% of SVB's year-end 2022 deposits were uninsured and concentrated in VC-backed tech firms; on March 9, 2023, depositors initiated over $40B ($42B) in single-day withdrawals with $100B+ expected next day (~85% of deposit base), vs Wachovia's $10B over 8 days in 2008. ([source](https://oig.federalreserve.gov/reports/board-material-loss-review-silicon-valley-bank-sep2023.pdf))
+
+### `BIZ-290` — liquidity_contingency_planning (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT count central-bank discount-window or wholesale repo lines in Contingency Funding Plans without live periodic borrowing drills and pre-positioned, operationally verified collateral.
+- **WHEN:** Certifying bank contingency funding plans (CFPs) and emergency liquidity capacity before stress events occur.
+- **WHY:** Unverified legal documentation, unpledged securities custodianship, and untested settlement rails take days to clear under panic conditions, rendering theoretical borrowing capacity completely inaccessible during an intraday digital run.
+- **PROOF:** Federal Reserve SVB Review (April 28, 2023): SVBFG's July 2022 ILST shortfall plan relied on expanding repo capacity and central-bank facilities, yet SVB failed to test its discount-window borrowing capacity in 2022 and lacked completed collateral/operational arrangements when the March 9, 2023 run hit. ([source](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf))
+
+### `BIZ-291` — liquidity_coverage_failure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat statutory Liquidity Coverage Ratio (LCR) compliance as sufficient protection against confidence runs by wealthy depositors or early-redeemable term deposits.
+- **WHEN:** Stress-testing bank liquidity buffers, term-deposit stickiness assumptions, and wealth-management funding concentration beyond Basel LCR baselines.
+- **WHY:** Standard LCR weights underestimate how rapidly high-net-worth clients execute digital transfers and assume contractual term deposits remain locked until maturity, whereas banks under reputational stress honor early-breakage requests to avoid signaling insolvency.
+- **PROOF:** FINMA Report "Lessons Learned from the CS Crisis" (Dec 19, 2023): LCR modeled CHF 91B of 30-day outflows, yet Credit Suisse suffered CHF 138B in Q4 2022 deposit withdrawals (on a ~CHF 370B base), including 51% of all term deposits withdrawn early and 81% of investment-bank deposits lost digitally. ([source](https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf))
+
+### `BIZ-292` — central_bank_collateral_cliff (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER assume ordinary central-bank Emergency Liquidity Assistance (ELA) can bridge a full-scale G-SIB run without pre-staged collateral far exceeding LCR high-quality liquid assets.
+- **WHEN:** Planning resolution liquidity, collateral encumbrance limits, and lender-of-last-resort access for large or globally systemically important banks.
+- **WHY:** Once market counterparties cut repo lines and uninsured deposits flee, a bank exhausts central-bank-eligible unencumbered collateral long before deposit outflows stabilize, creating an insolvency-like funding cliff without extraordinary state backstops.
+- **PROOF:** FINMA CS Lessons Learned Report (Dec 19, 2023): Standard SNB liquidity assistance required full eligible collateral at all times; as Credit Suisse's March 2023 withdrawals hit CHF 168B in total SNB support, eligible collateral exhausted, forcing emergency Swiss Federal Council ordinances for uncollateralized-preferential ELA+ and Public Liquidity Backstop (PLB) alongside UBS acquisition. ([source](https://www.finma.ch/en/~/media/finma/dokumente/dokumentencenter/myfinma/finma-publikationen/cs-bericht/20231219-finma-bericht-cs.pdf))
+
 ### `BIZ-121` — adversary_proceeding_waiver (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT pursue a declaratory judgment or lien-validity ruling over an automatic-stay violation via a Rule 9014 contested-matter motion without an explicit Rule 7001(2), (7), and (9) waiver stipulation.
 - **WHEN:** When a party seeks declaratory relief and lien invalidation arising from a § 362(a)(4) stay violation by contested-matter motion rather than an adversary complaint.
 - **WHY:** Federal Rule of Bankruptcy Procedure 7001(2), (7), and (9) entitles opposing parties to formal adversary-proceeding procedures for lien validity, equitable relief, and declaratory judgments, barring Rule 9014 motion adjudication absent an explicit waiver stipulation.
 - **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): U.S. Bank sought a declaratory judgment under § 362(a)(4), and the court proceeded by Rule 9014 motion only because counsel stipulated to waive adjudication as an adversary proceeding under Fed. R. Bankr. P. 7001(2), (7), and (9). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (44)
+## Tier A — Empirical Failure Modes & Postmortems (48)
 
 ### `BIZ-140` — startup_cash_flow_contingency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT rely on future investor fundraising as your sole survival plan when default dead, even if revenue is growing faster than 5x per year.
@@ -1188,6 +1236,30 @@
 - **WHEN:** When designing charging logistics and battery architecture for dockless micro-mobility fleets.
 - **WHY:** Whole-vehicle overnight pickup bounties scale steeply for stranded or dispersed units, turning charging and retrieval into the single largest variable cost per trip; a single $10-$20 retrieval bounty wipes out the gross contribution of multiple entire charge cycles.
 - **PROOF:** Leaked Bird financial data showed $3.65 average revenue per ride (at $1.00 unlock + $0.15/min) yielding ~$0.70 net ride profit (19% margin) before depreciation and overhead, as charging alone cost ~$1.72 per ride on top of $0.51 maintenance, while "Charger"/"Juicer" bounties ranged from $3-$6 standard up to $10-$20 for hard-to-find units. ([source](https://news.crunchbase.com/venture/the-revenue-costs-and-margins-behind-birds-scooters/))
+
+### `BIZ-281` — checkout_surface_disintermediation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER build a standalone one-click checkout layer without owning either the merchant storefront platform or the underlying payment vault
+- **WHEN:** Building B2B2C fintech, checkout, or identity middleware that sits on top of existing commerce platforms and PSPs
+- **WHY:** Incumbents that already hold merchant relationships and saved payment credentials can ship the identical UX natively at zero customer acquisition cost, rendering a third-party button redundant and impossible to distribute.
+- **PROOF:** Fast raised $124.5M ($102M Series B led by Stripe on Jan 26, 2021 at ~$580M valuation) yet earned only ~$600k in 2021 revenue (1/50th of rival Bolt) while burning up to $10M/month; NPR's Feb 2022 investigation found named partners did not deploy Fast across all products, and Fast shut down April 5, 2022 as Shopify Shop Pay and Stripe Link owned the native checkout surface. ([source](https://www.venturegraph.me/articles/fast-startup-failure-2022))
+
+### `BIZ-283` — statutory_recall_remediation_priority (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER budget Chapter 11 reorganizations or liquidations assuming federal safety recalls can be satisfied by supplying parts while shifting repair labor onto vehicle owners.
+- **WHEN:** When modeling distressed OEM restructuring waterfalls or Chapter 11 wind-downs involving NHTSA-regulated motor vehicles.
+- **WHY:** Federal motor vehicle safety law prohibits charging owners for recall repair labor; attempting a parts-only carve-out triggers DOJ/NHTSA objections that block bankruptcy plan confirmation until full parts-and-labor remediation is funded.
+- **PROOF:** On September 18, 2024, Fisker proposed covering recall parts while requiring Ocean owners to pay labor out-of-pocket; on October 7, 2024, the DOJ (for NHTSA) objected that shifting recall labor costs to owners is illegal, forcing Fisker to reverse and fund full recall remediation before its Chapter 11 plan was confirmed on October 16, 2024 (TechCrunch timeline). ([source](https://techcrunch.com/2025/08/30/the-fall-of-ev-startup-fisker-a-comprehensive-timeline/))
+
+### `BIZ-285` — non_captive_user_adoption_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER roll out high-friction, multi-step ERP order-entry workflows to independent commission-only sellers who lack salaried employer lock-in
+- **WHEN:** Replacing order-management or CRM front-ends used by contractors, franchisees, gig workers, or direct-sales representatives
+- **WHY:** Salaried staff must endure broken enterprise UX, whereas independent part-time sellers have near-zero switching costs and immediately churn when administrative friction exceeds their modest earnings margin, destroying the revenue base before bugs can be patched.
+- **PROOF:** Avon piloted its SAP + WebSphere 'Service Model Transformation' ('Promise') system in Canada in May 2013; login failures, unsaved orders, and added steps drove ~16,000 part-time Canadian reps to quit (over one-third under one 300-rep leader), forcing global cancellation in Dec 2013 with a $100M–$125M write-down. ([source](https://www.computerworld.com/article/1509310/avon-halts-work-on-big-sap-implementation-cites-lack-of-roi.html))
+
+### `BIZ-287` — kpi_gaming_replenishment_override (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT tie local store or supply-chain KPIs to in-stock percentages while permitting manual overrides of automated ERP replenishment triggers during data failures
+- **WHEN:** Managing distributed retail or fulfillment operators under strict KPI targets during an unstable ERP rollout
+- **WHY:** Manual overrides to hit surface KPIs sever the closed-loop demand-sensing signal between point-of-sale and vendor purchasing, masking catastrophic inventory divergence until physical cash burn forces liquidation.
+- **PROOF:** Target Canada postmortems documented staff bypassing data blocks with ad-hoc manual entries and overriding or switching off automated SAP replenishment triggers to game local in-stock KPIs, distorting true demand signals to suppliers and blinding Minneapolis headquarters to systemic collapse. ([source](https://contra.com/p/WFllBMqr-industry-research-target-canada-sap-failure))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (17)
 

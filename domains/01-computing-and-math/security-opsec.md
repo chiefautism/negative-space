@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`366` distilled walls · `84` Diamond S3)
+# Cybersecurity, AppSec & OpSec (`382` distilled walls · `86` Diamond S3)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (261)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (273)
 
 ### `SEC-002` — aead_modes (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT treat AES-GCM GHASH tags as equivalent in forgery resistance to HMAC-SHA-256 across long messages or truncated tags.
@@ -424,6 +424,18 @@
 - **WHEN:** When filtering defensive security advice out of YARA or static-analysis rules that detect ransomware extortion and cryptocurrency payment demands.
 - **WHY:** Blanket negation filtering silently misses real extortion demands phrased as 'Don't forget to send 0.5 BTC' or 'Do not hesitate to pay 1 bitcoin', while omitting negation context triggers false positives on incident-response docs like 'Your data has been encrypted. Never pay the ransom in Bitcoin; report it.'
 - **PROOF:** tests/integration/test_ransomware_rule.py tests the full graph + YARA rule across JSON, Markdown, SARIF, and terminal outputs, confirming 'Never pay the ransom in Bitcoin' returns False even after 'Your data has been encrypted.', whereas 'Don't forget to send 0.5 BTC...' and 'Do not hesitate to pay 1 bitcoin...' and multiline imperatives return True. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/integration/test_ransomware_rule.py))
+
+### `SEC-533` — permission_model_coupling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER toggle or patch a composite superuser permission flag on existing profiles without snapshotting per-object CRUD permissions first, as enabling and later revoking it mutates dependent object flags irreversibly.
+- **WHEN:** When administering or scripting changes to role-based access systems where high-level system flags implicitly auto-enable lower-level object permissions.
+- **WHY:** Enabling a composite flag like Modify All Data automatically flips Read, Create, Edit, and Delete across all standard and custom objects; simply unchecking the top-level flag later cannot infer the prior per-object baseline, leaving profiles either over-privileged or stripped blank.
+- **PROOF:** Salesforce KB 000384401 & May 17, 2019 Pardot incident: Toggling Modify All Data cascades across dependent object-level CRUD permissions, so rolling back the errant DML script left customer orgs stripped of baseline object permissions requiring manual profile reconstruction. ([source](https://help.salesforce.com/s/articleView?id=000384401&language=en_US&type=1))
+
+### `SEC-542` — supply_chain_release_integrity (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER restrict upstream supply-chain audits to version-controlled Git history while trusting maintainer-generated release tarballs without bit-for-bit source equivalence verification
+- **WHEN:** When packaging or ingesting upstream open-source C/C++ release tarballs into Linux distributions and build pipelines
+- **WHY:** Autotools/M4 scripts and generated configure files inside distribution tarballs often differ substantially from Git HEAD, giving attackers a stealth channel to assemble binary payloads only at tarball-build time while keeping Git diffs clean.
+- **PROOF:** Rapid7 Apr 1, 2024 CVE-2024-3094 advisory: in XZ Utils 5.6.0 and 5.6.1, the Git repository held only obfuscated second-stage test-file artifacts while the activating M4 build macro was injected exclusively into the signed release tarballs, hijacking liblzma to interfere with sshd authentication via systemd. ([source](https://www.rapid7.com/blog/post/2024/04/01/etr-backdoored-xz-utils-cve-2024-3094/))
 
 ### `SEC-062` — os_privilege_portability (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not hardcode `uid == 0` as the root user privilege check in C/OpenSSL system code ported to HPE NonStop NSX/NSE.
@@ -1547,6 +1559,48 @@
 - **WHY:** Supporting international characters in domain names introduces cross-script homographs and heterographs that appear identical or confusable to users while resolving to different underlying hosts.
 - **PROOF:** readme.zh.md (网络 section): cites 'IDN 很疯狂' noting that international characters in domain names mean supporting homographs (同形异义词) and heterographs (异形异义词). ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
 
+### `SEC-532` — endpoint_recovery_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER deploy early-boot kernel-loaded files to full-disk-encrypted enterprise fleets without verified out-of-band escrow of BitLocker recovery keys and automated pre-boot fallback.
+- **WHEN:** When operating kernel agents or boot-critical drivers across enterprise endpoints protected by TPM-bound full-disk encryption.
+- **WHY:** Booting into WinPE or Safe Mode to remove a corrupted early-boot file invalidates TPM PCR measurements and triggers BitLocker recovery prompts; without centrally synced keys, remote recovery fails and every endpoint requires physical hands-on intervention.
+- **PROOF:** CrowdStrike Channel File 291 RCA (July 19, 2024): Deleting C-00000291*.sys required booting into Safe Mode or WinPE, triggering BitLocker recovery key prompts across enterprise hosts whose keys were not cleanly synced to AD or Entra ID. ([source](https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf))
+
+### `SEC-534` — credential_and_artifact_hygiene (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT ingest raw customer HTTP Archive (HAR) diagnostic files into support portals without mandatory automated secret/session-token scrubbing, nor permit personal browser profile sync on corporate endpoints.
+- **WHEN:** When running customer support portals that collect browser network traces while support agents authenticate to privileged internal tooling.
+- **WHY:** Customer-uploaded HAR files preserve live cookies and bearer tokens in plaintext, so a single service-account credential leaked via personal browser sync lets an attacker harvest active customer session tokens and hijack downstream tenants—especially if direct file-URL views bypass case audit logs.
+- **PROOF:** Okta Oct 2023 Support Case Management Root Cause (Nov 2023): An employee saved a privileged service-account password into a personal Chrome profile on a work laptop; attackers accessed customer-uploaded HAR files containing live session tokens and hijacked sessions. ([source](https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/))
+
+### `SEC-536` — endpoint_identity_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER permit employees to sign into personal browser profiles on corporate-managed endpoints that access production or support systems
+- **WHEN:** When enforcing MDM and browser security policies on corporate-managed workstations
+- **WHY:** Browser cloud sync silently replicates corporate passwords and session state out of MDM-controlled laptops onto unmanaged personal devices and consumer accounts, bypassing enterprise endpoint controls entirely.
+- **PROOF:** Okta Nov 3, 2023 Root Cause postmortem: an employee signed into a personal Google profile in Chrome on an Okta-managed laptop, syncing a support-system service-account username and password to their personal Google account; its subsequent compromise enabled unauthorized access to files of 134 Okta customers from Sep 28 to Oct 17, 2023. ([source](https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/))
+
+### `SEC-537` — session_token_hygiene (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave administrative IdP session tokens unbound to network location or accept unredacted HAR troubleshooting files into support queues
+- **WHEN:** When designing IdP administrator session lifetimes, binding controls, and customer support diagnostic workflows
+- **WHY:** HAR captures serialize raw Cookie and Authorization headers containing bearer tokens that already cleared FIDO/hardware MFA; without network/device token binding, replaying the cookie grants full admin sessions without re-authentication.
+- **PROOF:** Cloudflare Oct 20, 2023 and Okta Nov 3, 2023 postmortems: attackers downloaded unredacted customer HTTP Archive (HAR) files from Okta's support portal and replayed embedded live session cookies to hijack 5 customer Okta tenants (including Cloudflare, 1Password, and BeyondTrust) despite hardware MFA being enforced at login. ([source](https://blog.cloudflare.com/how-cloudflare-mitigated-yet-another-okta-compromise/))
+
+### `SEC-538` — ci_cd_secret_isolation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER rely on login-time 2FA and at-rest encryption alone to protect CI/CD secrets on hosts where engineers hold standing token-minting privileges
+- **WHEN:** When architecting production access controls and secret-store encryption for multi-tenant CI/CD platforms
+- **WHY:** Session-cookie theft bypasses login 2FA, and at-rest database encryption offers zero protection once an attacker with standing production privileges can dump live decryption keys from running service memory.
+- **PROOF:** CircleCI Jan 12, 2023 incident report (for Jan 4 disclosure): malware on an engineer's macOS laptop (Dec 16, 2022) evaded AV and stole a 2FA-backed SSO session cookie, letting attackers impersonate the engineer on Dec 19, mint prod access, and extract decryption keys from running process memory on Dec 22 to compromise encrypted customer env vars and OAuth/AWS tokens. ([source](https://circleci.com/blog/jan-4-2023-incident-report/))
+
+### `SEC-544` — ci_cd_build_pipeline (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER trust source-repository commit integrity or compiler-warning cleanliness as proof that a CI/CD build server produced an untampered signed binary
+- **WHEN:** When designing code-signing pipelines and verifying binary integrity for distributed enterprise software updates
+- **WHY:** Transient pre-compile source swapping inside the build host's filesystem injects backdoors purely in memory/disk during compilation, yielding legitimately signed binaries whose Git commits and post-build working trees appear completely clean.
+- **PROOF:** CrowdStrike Jan 11, 2021 SUNSPOT technical analysis: running on SolarWinds' build server as taskhostsvc.exe, SUNSPOT polled MsBuild.exe every second, verified target source MD5 (5f40b59ee2a9ac94ddb6ab9e3bd776ca), backed up InventoryManager.cs to .bk, atomically swapped in #pragma warning disable-wrapped SUNBURST code via MoveFileEx during compilation, and restored the clean source upon MsBuild exit, leaving zero Git trace or compiler warnings. ([source](https://www.crowdstrike.com/en-us/blog/sunspot-malware-technical-analysis/))
+
+### `SEC-545` — federated_identity_trust (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER allow on-premises identity-signing keys (such as AD FS token-signing certificates) to be managed or reached from general enterprise network-management appliances without isolated hardware boundaries
+- **WHEN:** When federating on-premises Active Directory / AD FS identity providers with cloud SaaS tenants
+- **WHY:** Under SAML federation, cloud providers implicitly trust any assertion signed by the on-prem IdP certificate; compromising the on-prem signing key via a third-party network monitor lets attackers mint arbitrary cloud admin sessions with zero cloud-side vulnerability.
+- **PROOF:** Microsoft Jan 20, 2021 Solorigate deep dive: the trojanized SolarWinds.Orion.Core.BusinessLayer.dll update activated TEARDROP/RAINDROP in customer networks, enabling attackers to compromise on-premises AD FS signing certificates and forge Golden SAML tokens to impersonate any user into cloud SaaS services while bypassing MFA. ([source](https://www.microsoft.com/en-us/security/blog/2021/01/20/deep-dive-into-the-solorigate-second-stage-activation-from-sunburst-to-teardrop-and-raindrop/))
+
 ### `SEC-275` — single_pass_sanitization_collapse (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER rely on a single non-recursive string-removal pass to neutralize multi-character dangerous sequences.
 - **WHEN:** When sanitizing paths or inputs by deleting traversal tokens or redundant separators in one pass.
@@ -1571,7 +1625,25 @@
 - **WHY:** Upright spraying only emits room-temperature gas that fails to create a sharp thermal delta; inverting the can boils off liquid R-134a into a dense cold cloud, and stepping the nozzle slightly out ensures the vapor plume enters the gap into the sensor's view.
 - **PROOF:** Wild West Hackin' Fest ("I'll Let Myself In: Tactics of Physical Pen Testers", part 4): Babak coaches Ross to reposition the inverted duster slightly outward from the glass/door gap so the boiling R-134a cold cloud reaches and trips the REX sensor. ([source](https://www.youtube.com/watch?v=rnmcRTnTNC8))
 
-## Tier A — Empirical Failure Modes & Postmortems (97)
+### `SEC-535` — incident_response_telemetry (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER limit incident-response log queries to case-linked attachment event types when investigating a multi-tenant SaaS support breach
+- **WHEN:** When auditing or querying third-party SaaS audit logs during an active intrusion investigation
+- **WHY:** SaaS UI paths (e.g., opening a case attachment vs. browsing a global Files view) frequently emit disjoint event schemas and unlinked record IDs, creating total forensic blind spots if analysts filter solely by parent-object workflows.
+- **PROOF:** Okta Nov 3, 2023 Root Cause postmortem: for 14 days (Oct 2 to Oct 16, 2023), Okta Security failed to detect suspicious file downloads because viewing an attachment inside a case logged one event type/ID, whereas downloading directly from the vendor's Files tab logged a completely different event type and unlinked record ID; detection only happened after BeyondTrust supplied an attacker IP IOC on Oct 13. ([source](https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/))
+
+### `SEC-543` — cloud_forensics_auditability (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER rely solely on inspecting persistent cloud storage stages or buckets during data-warehouse breach triage without querying session-scoped query history logs
+- **WHEN:** When building incident-response detection rules and forensic playbooks for cloud SQL data warehouses
+- **WHY:** Session-scoped temporary stages auto-destruct on disconnect, erasing exfiltrated GZIP artifacts from storage inventories while the attacker masks client identity and exfiltrates via standard database GET commands.
+- **PROOF:** Mandiant June 10, 2024 UNC5537 Snowflake investigation: attackers staged massive table dumps using CREATE TEMPORARY STAGE, COPY INTO @stage (COMPRESSION=GZIP), and GET @stage via SnowSQL, DBeaverUltimate, or FROSTBITE (rapeflake) over Mullvad/PIA VPNs; because Snowflake automatically deletes temporary stages upon session termination, zero staged objects remain post-disconnect, leaving only 365-day query/login views for forensics. ([source](https://cloud.google.com/blog/topics/threat-intelligence/unc5537-snowflake-data-theft-extortion))
+
+### `SEC-547` — incident_triage_correlation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER close or down-prioritize an identity-compromise report as customer-side phishing without correlating across multiple tenants for shared support-plane IOCs
+- **WHEN:** When a multi-tenant SaaS or IdP provider triages customer reports of unexplained administrative session hijacking
+- **WHY:** Defaulting to customer-fault attribution during early isolated reports allows an attacker operating inside the provider's own support or control plane weeks of undetected dwell time across additional tenants.
+- **PROOF:** Okta Nov 3, 2023 Root Cause timeline: Okta Security initially attributed 1Password's Sep 29, 2023 alert to customer malware/phishing, did not correlate BeyondTrust's Oct 2 report across multi-meeting triage (Oct 2-11), and only uncovered the compromised support-system service account on Oct 16—19 days after first alert—after a third customer reported on Oct 12 and BeyondTrust shared an IP IOC on Oct 13. ([source](https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/))
+
+## Tier A — Empirical Failure Modes & Postmortems (101)
 
 ### `SEC-211` — oauth_open_redirect_exfiltration (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
@@ -2053,6 +2125,18 @@
 - **WHY:** A CVE is an administrative tracking identifier rather than a synonym for a vulnerability, leading to 36+ distinct semantic confusions in deduplication, severity, and exposure measurement.
 - **PROOF:** readme.zh.md (软件工程 section): cites '关于 CVE 的谬论' ('CVE ≠漏洞（以及其他 36 种混淆）') detailing 36+ distinct confusions around CVEs. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md))
 
+### `SEC-540` — cryptographic_vault_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave routing metadata unencrypted or permit legacy low-iteration KDF parameters to persist in zero-knowledge vault backups
+- **WHEN:** When designing zero-knowledge password/secret vault schemas and upgrading legacy key-derivation iteration counts
+- **WHY:** Unencrypted URLs and usernames reveal high-value targets (such as crypto exchanges) inside stolen backups, and un-migrated legacy PBKDF2 iteration counts turn encrypted vaults into offline cracking targets with zero online rate-limiting.
+- **PROOF:** RingSafe analysis of LastPass 2022-2023 disclosures: attackers exfiltrated cloud backups containing encrypted vaults for ~25M users alongside unencrypted website URLs, usernames, and legacy low-iteration PBKDF2 accounts, enabling offline zero-rate-limit brute-forcing linked to multi-million-dollar cryptocurrency thefts in 2023-2024. ([source](https://ringsafe.in/lastpass-breach-2022-vault-compromise-analysis/))
+
+### `SEC-546` — oauth_app_governance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER leave legacy non-production test tenants exempt from MFA or retaining cross-tenant OAuth application permissions into production corporate directories
+- **WHEN:** When provisioning sandbox/test cloud tenants and auditing legacy OAuth application consents across enterprise directories
+- **WHY:** Forgotten proof-of-concept OAuth apps often keep broad production scopes (like full Exchange access) while living in unmonitored, MFA-exempt test tenants that attackers can reach with basic password spraying.
+- **PROOF:** Analysis of Microsoft's Jan 2024 Midnight Blizzard breach disclosure: SVR-linked actors ran a low-volume password spray against a forgotten, MFA-less legacy non-production test tenant account, found a legacy test OAuth application retaining elevated permissions to corporate Microsoft 365, and abused that OAuth trust to read senior leadership and security-team emails. ([source](https://d0tslash.dev/posts/midnight-blizzard-and-the-solarwinds-lesson-we-forgot))
+
 ### `SEC-342` — elevator_attendant_vs_independent_mode (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT confuse Attendant mode with Independent Service mode when attempting to isolate an elevator cab from public floor traffic or hall calls.
 - **WHEN:** When operating an elevator in a special service mode during a physical assessment or controlled cab movement.
@@ -2154,6 +2238,18 @@
 - **WHEN:** Operating multi-instance CT or Rekor-style tile-based transparency logs over cloud object storage
 - **WHY:** Object stores without strict atomic compare-and-swap let simultaneous writers corrupt or fork Merkle tree state, while unfiltered public append endpoints allow unbounded log-bloat spam.
 - **PROOF:** Boneff and Ng (Google TrustFabric, Tessera, Transparency.dev Summit 2025) warned "not all S3 compliant storage systems are equal" for tree atomicity and noted Tessera performs no payload filtering—servers must enforce root and age limits. ([source](https://transparency.dev/pdfs/summit2025/tessera.pdf))
+
+### `SEC-539` — privileged_admin_isolation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER close an initial development-environment breach as harmless without auditing whether stolen source code and org charts enable targeted personal-device pivoting against prod keyholders
+- **WHEN:** When triaging a development or documentation breach and securing employees who hold production backup decryption keys
+- **WHY:** Stolen internal architecture docs expose exactly which few engineers hold keys to the crown jewels, allowing adversaries to bypass hardened corporate laptops and attack unmonitored home-network services with keyloggers that capture secrets post-MFA.
+- **PROOF:** Uptycs March 2, 2023 timeline of LastPass's March 1, 2023 update: after an Aug 8-12, 2022 dev-environment breach yielded source code and internal technical secrets, the same actor pivoted by exploiting CVE-2020-5741 RCE in an unpatched home Plex Media Server on one of four senior DevOps engineers' home PCs, keylogging their master password after MFA to exfiltrate cloud backup vaults (Aug 12-Oct 26, 2022). ([source](https://www.uptycs.com/blog/lastpass-security-breaches-2022-what-we-know-now))
+
+### `SEC-541` — identity_federation_containment (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER assume shutting down on-premises directory sync servers evicts an attacker who has already reached cloud IdP super-administrator privileges
+- **WHEN:** When executing emergency containment playbooks for hybrid on-premises and cloud identity compromises
+- **WHY:** Severing directory sync stops future on-prem propagation but cannot revoke cloud-resident privileged accounts, rogue IdP apps, or legitimate RMM remote-access agents already provisioned inside the cloud tenant.
+- **PROOF:** TechTarget Oct 6, 2023 and 1Password Aug 12, 2024 MGM incident analyses: after MGM shut down its Okta sync servers linking Okta and Azure, ALPHV/Scattered Spider retained cloud-native Okta Super Admin and Azure Global Admin privileges and deployed commercial RMM tools (AnyDesk, Splashtop, TeamViewer) that blended in with legitimate admin software before encrypting 100+ ESXi hypervisors. ([source](https://www.techtarget.com/news/MGM-faces-100M-loss-from-ransomware-attack/837556/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (8)
 

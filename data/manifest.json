@@ -1,75 +1,75 @@
 {
   "schema_version": "2.0.0",
-  "total_constraints": 10115,
-  "primary_blood_count": 10115,
+  "total_constraints": 10566,
+  "primary_blood_count": 10566,
   "primary_blood_pct": 100.0,
   "encyclopedia_count": 0,
-  "diamond_s3_count": 1996,
+  "diamond_s3_count": 2129,
   "diamond_path": "data/diamond.jsonl",
-  "practitioner_s2_count": 8119,
-  "spec_scope_count": 8010,
-  "craft_scope_count": 2105,
+  "practitioner_s2_count": 8437,
+  "spec_scope_count": 8431,
+  "craft_scope_count": 2135,
   "verifiability": {
-    "non_formal": 9471,
-    "partial_sim": 644
+    "non_formal": 9854,
+    "partial_sim": 712
   },
   "oracle_routes_count": 492,
   "oracle_tools_count": 32,
-  "purged_obvious_count": 5219,
+  "purged_obvious_count": 5441,
   "purged_wikipedia_count": 1392,
   "total_domains": 85,
   "total_pillars": 6,
-  "unique_source_urls": 5320,
+  "unique_source_urls": 5691,
   "tiers": {
-    "S": 5780,
-    "A": 3778,
+    "S": 6180,
+    "A": 3829,
     "B": 557
   },
   "pillars": [
     {
       "slug": "01-computing-and-math",
       "title": "Computing, Math & Security",
-      "count": 2928,
-      "diamond_s3": 723,
+      "count": 3265,
+      "diamond_s3": 829,
       "domains": [
         {
           "domain": "math",
           "path": "domains/01-computing-and-math/math.md",
           "title": "Mathematics, Statistics & Optimization",
-          "count": 135,
-          "diamond_s3": 55,
+          "count": 317,
+          "diamond_s3": 122,
           "focus": "Counterexamples, paradoxes, false-proof obstructions & numerical traps"
         },
         {
           "domain": "programming",
           "path": "domains/01-computing-and-math/programming.md",
           "title": "Programming & Distributed Systems",
-          "count": 233,
-          "diamond_s3": 41,
+          "count": 242,
+          "diamond_s3": 43,
           "focus": "Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency"
         },
         {
           "domain": "databases_storage_internals",
           "path": "domains/01-computing-and-math/databases-storage.md",
           "title": "Database Internals & Storage",
-          "count": 300,
-          "diamond_s3": 85,
+          "count": 335,
+          "diamond_s3": 94,
           "focus": "Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM"
         },
         {
           "domain": "cloud_devops_sre_incidents",
           "path": "domains/01-computing-and-math/cloud-sre.md",
           "title": "Cloud Infrastructure & SRE Outages",
-          "count": 137,
-          "diamond_s3": 30,
+          "count": 197,
+          "diamond_s3": 48,
           "focus": "CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure"
         },
         {
           "domain": "compilers_pl_formal_verification",
           "path": "domains/01-computing-and-math/compilers-ub.md",
           "title": "Compilers, UB & Formal Verification",
-          "count": 297,
-          "diamond_s3": 87,
+          "count": 304,
+          "diamond_s3": 88,
           "focus": "Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes"
         },
         {
@@ -84,8 +84,8 @@
           "domain": "security_opsec",
           "path": "domains/01-computing-and-math/security-opsec.md",
           "title": "Cybersecurity, AppSec & OpSec",
-          "count": 366,
-          "diamond_s3": 84,
+          "count": 382,
+          "diamond_s3": 86,
           "focus": "OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain"
         },
         {
@@ -100,7 +100,7 @@
           "domain": "cyber_social_engineering_fraud",
           "path": "domains/01-computing-and-math/fraud-social-eng.md",
           "title": "Social Engineering & Corporate Fraud",
-          "count": 67,
+          "count": 69,
           "diamond_s3": 20,
           "focus": "BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading"
         },
@@ -116,16 +116,16 @@
           "domain": "ai_ml_data",
           "path": "domains/01-computing-and-math/ai-ml-data.md",
           "title": "AI, Machine Learning & Data Science",
-          "count": 252,
-          "diamond_s3": 37,
+          "count": 263,
+          "diamond_s3": 39,
           "focus": "Data leakage, reward hacking, benchmark Goodharting, model collapse & drift"
         },
         {
           "domain": "telecommunications_networking_rf",
           "path": "domains/01-computing-and-math/networking-bgp-rf.md",
           "title": "Networking, BGP, DNS, TCP & RF",
-          "count": 85,
-          "diamond_s3": 25,
+          "count": 100,
+          "diamond_s3": 30,
           "focus": "BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading"
         },
         {
@@ -157,31 +157,31 @@
     {
       "slug": "02-engineering-and-physical",
       "title": "Engineering, Hardware & Physical World",
-      "count": 2368,
-      "diamond_s3": 435,
+      "count": 2432,
+      "diamond_s3": 450,
       "domains": [
         {
           "domain": "physics_engineering",
           "path": "domains/02-engineering-and-physical/physics-engineering.md",
           "title": "Physics & Hard Engineering",
-          "count": 66,
-          "diamond_s3": 20,
+          "count": 76,
+          "diamond_s3": 22,
           "focus": "Aerospace, civil, structural, nuclear, thermal & control-system disasters"
         },
         {
           "domain": "space_aerospace_orbital",
           "path": "domains/02-engineering-and-physical/space-orbital.md",
           "title": "Orbital Mechanics & Spacecraft",
-          "count": 95,
-          "diamond_s3": 25,
+          "count": 108,
+          "diamond_s3": 27,
           "focus": "Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics"
         },
         {
           "domain": "aviation_piloting_atc",
           "path": "domains/02-engineering-and-physical/aviation-piloting.md",
           "title": "Piloting, IFR/IMC & ATC",
-          "count": 220,
-          "diamond_s3": 34,
+          "count": 224,
+          "diamond_s3": 35,
           "focus": "Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion"
         },
         {
@@ -212,8 +212,8 @@
           "domain": "energy_grid_oil_renewables",
           "path": "domains/02-engineering-and-physical/power-grids-dams.md",
           "title": "Power Grids, Blackouts & Dams",
-          "count": 114,
-          "diamond_s3": 27,
+          "count": 121,
+          "diamond_s3": 29,
           "focus": "Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures"
         },
         {
@@ -228,8 +228,8 @@
           "domain": "chemistry_lab_industrial_safety",
           "path": "domains/02-engineering-and-physical/chemistry-process-safety.md",
           "title": "Chemistry & Industrial Process Safety",
-          "count": 83,
-          "diamond_s3": 12,
+          "count": 90,
+          "diamond_s3": 15,
           "focus": "US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities"
         },
         {
@@ -252,7 +252,7 @@
           "domain": "manufacturing",
           "path": "domains/02-engineering-and-physical/manufacturing-devices.md",
           "title": "Manufacturing & Medical Devices",
-          "count": 203,
+          "count": 210,
           "diamond_s3": 27,
           "focus": "FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps"
         },
@@ -276,15 +276,15 @@
           "domain": "maritime_naval_shipping",
           "path": "domains/02-engineering-and-physical/maritime-naval.md",
           "title": "Naval Architecture & Shipping",
-          "count": 81,
-          "diamond_s3": 16,
+          "count": 87,
+          "diamond_s3": 21,
           "focus": "Free surface effect, parametric rolling, bow-door capsizing & Vasa stability"
         },
         {
           "domain": "supply_chain_logistics",
           "path": "domains/02-engineering-and-physical/supply-chain-ops.md",
           "title": "Supply Chain & Logistics Operations",
-          "count": 137,
+          "count": 147,
           "diamond_s3": 34,
           "focus": "Cascading failures, JIT fragility, human factors, CRM & single points of failure"
         },
@@ -349,14 +349,14 @@
     {
       "slug": "03-business-and-markets",
       "title": "Business, Finance, Sales & Law",
-      "count": 2177,
-      "diamond_s3": 463,
+      "count": 2209,
+      "diamond_s3": 468,
       "domains": [
         {
           "domain": "business_bankruptcy",
           "path": "domains/03-business-and-markets/bankruptcy-unit-econ.md",
           "title": "Business & Chapter 11 Bankruptcies",
-          "count": 214,
+          "count": 226,
           "diamond_s3": 49,
           "focus": "SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths"
         },
@@ -396,15 +396,15 @@
           "domain": "marketing",
           "path": "domains/03-business-and-markets/marketing-growth.md",
           "title": "Marketing, Branding & Growth",
-          "count": 109,
-          "diamond_s3": 4,
+          "count": 113,
+          "diamond_s3": 6,
           "focus": "Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution"
         },
         {
           "domain": "product_ux_design",
           "path": "domains/03-business-and-markets/product-ux.md",
           "title": "Product Design, UX & Human Factors",
-          "count": 66,
+          "count": 71,
           "diamond_s3": 6,
           "focus": "Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps"
         },
@@ -412,7 +412,7 @@
           "domain": "hospitality_retail_restaurants",
           "path": "domains/03-business-and-markets/retail-hospitality.md",
           "title": "Restaurants, Retail & Franchising",
-          "count": 114,
+          "count": 116,
           "diamond_s3": 13,
           "focus": "Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion"
         },
@@ -436,7 +436,7 @@
           "domain": "law_contracts",
           "path": "domains/03-business-and-markets/law-contracts.md",
           "title": "Law, Contracts & Corporate Governance",
-          "count": 295,
+          "count": 296,
           "diamond_s3": 96,
           "focus": "83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses"
         },
@@ -452,8 +452,8 @@
           "domain": "investing_trading",
           "path": "domains/03-business-and-markets/investing-trading.md",
           "title": "Investing, Trading & Financial Risk",
-          "count": 155,
-          "diamond_s3": 38,
+          "count": 163,
+          "diamond_s3": 41,
           "focus": "Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales"
         },
         {
@@ -485,15 +485,15 @@
     {
       "slug": "04-strategy-and-institutions",
       "title": "Strategy, Game Theory & Institutions",
-      "count": 545,
-      "diamond_s3": 123,
+      "count": 563,
+      "diamond_s3": 130,
       "domains": [
         {
           "domain": "economics_macro_policy",
           "path": "domains/04-strategy-and-institutions/macroeconomics-policy.md",
           "title": "Macroeconomics & Public Policy",
-          "count": 89,
-          "diamond_s3": 13,
+          "count": 96,
+          "diamond_s3": 17,
           "focus": "Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique"
         },
         {
@@ -516,8 +516,8 @@
           "domain": "negotiation_game_theory",
           "path": "domains/04-strategy-and-institutions/game-theory-strategy.md",
           "title": "Game Theory & Mechanism Design",
-          "count": 118,
-          "diamond_s3": 38,
+          "count": 129,
+          "diamond_s3": 41,
           "focus": "Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship"
         },
         {

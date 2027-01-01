@@ -1,15 +1,21 @@
-# Marketing, Branding & Growth (`109` distilled walls · `4` Diamond S3)
+# Marketing, Branding & Growth (`113` distilled walls · `6` Diamond S3)
 
 > Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
 
 ### `MKT-176` — medspa_glp1_compounding_chargebacks (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER market compounded semaglutide/GLP-1 peptides as "generic," "identical," or "FDA-approved" equivalents to Ozempic/Wegovy, or add B12 to dodge compounding bans.
 - **WHEN:** Selling cash-pay GLP-1 weight-loss memberships at MedSpas using compounded semaglutide billed via standard credit-card merchant processors.
 - **WHY:** FDA warning letters and state AG deceptive-trade suits over false equivalence claims trigger waves of patient "goods not as described / unapproved drug" credit card chargebacks, pushing chargeback ratios past processor thresholds and freezing or terminating merchant payouts.
 - **PROOF:** The FDA issued sweeps of warning letters penalizing MedSpas and telehealth clinics marketing compounded GLP-1 drugs as "generic," "identical," or "FDA-approved" equivalents to brand-name Ozempic or Wegovy. ([source](https://www.fda.gov/news-events/press-announcements/fda-warns-30-telehealth-companies-against-illegal-marketing-compounded-glp-1s))
+
+### `MKT-187` — experimental_validity_trap (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER generalize blind single-sip preference tests into full-product replacement decisions without testing full-serving fatigue and brand-attachment loss.
+- **WHEN:** When market research uses isolated, decontextualized sensory A/B tests to justify reformulating an iconic consumer product.
+- **WHY:** Single-sip blind tests structurally favor sweeter, high-impact stimuli that cause palate fatigue over a full 12-oz serving, and blind protocols completely conceal the emotional identity and loyalty backlash triggered when the original is removed.
+- **PROOF:** Coca-Cola ran ~200,000 blind taste tests showing consumers preferred sweeter Merchandise 7X over original Coke and Pepsi, yet launching New Coke on April 23, 1985 and pulling original Coke ignited 8,000+ daily hotline complaints (up from 400) and hoarding, forcing Coca-Cola Classic's return 79 days later on July 11, 1985. ([source](https://www.coca-colacompany.com/about-us/history/new-coke-the-most-memorable-marketing-blunder-ever))
 
 ### `MKT-052` — ftc_common_enterprise_liability (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT split deceptive ad marketing and backend hosting across separate corporate entities expecting corporate separateness to block FTC injunctions.
@@ -155,7 +161,7 @@
 - **WHY:** Lead buyers inherit the consent defects of the aggregator under federal agency and vicarious liability doctrines. High-volume autodialer or text blasts with invalid consent expose the retaining law firm—not just the vendor—to multi-million-dollar statutory class-action damages.
 - **PROOF:** Under the Telephone Consumer Protection Act (47 U.S.C. § 227) and FCC vicarious-liability rules, law firms buying leads generated via defective web-form consent or autodialers face direct class-action liability of $500 per negligent call/text and up to $1,500 per willful violation. ([source](https://www.broughtonpartners.com/what-lawyers-need-to-know-about-legal-marketing-fraud-in-2025/))
 
-## Tier A — Empirical Failure Modes & Postmortems (66)
+## Tier A — Empirical Failure Modes & Postmortems (69)
 
 ### `MKT-016` — early-stage positioning & segmentation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT try to win early market share for an innovative startup by building a better product and charging half the incumbent competitor's price.
@@ -168,6 +174,12 @@
 - **WHEN:** When building ad-fraud defenses against distributed botnets or click farms that target specific search queries and ad slot ranks.
 - **WHY:** Hard-blocking alerts fraud operators that their IP pool or script signature was detected, prompting rapid rotation; silently routing them to a sinkhole ("virtual kingdom") lets clicks appear successful while neutralizing billing impact and offloading wasted latency onto the fraudster.
 - **PROOF:** HN thread "Inside Google's Secret War Against Ad Fraud" (Veteran cpeterso), discussing Google's "virtual kingdom" trap for IPs in Europe, Brazil, Mexico, and Ukraine searching identical English strings and always clicking the third ad down. ([source](https://news.ycombinator.com/item?id=9628967))
+
+### `MKT-185` — reference_price_anchoring (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT eliminate high-low anchor prices and coupons cold-turkey in a promotion-conditioned retail demographic expecting flat pricing to read as fair.
+- **WHEN:** When replacing frequent markdowns and coupons with Everyday Low Pricing (EDLP) across an established retail customer base.
+- **WHY:** Shoppers anchored to inflated ticket prices plus 50%-off coupons derive transactional utility from the perceived discount spread; removing the high anchor makes the exact same net price look more expensive and eliminates the urgency trigger that drives store visits.
+- **PROOF:** Under CEO Ron Johnson (launched February 1, 2012), JCPenney scrapped ~590 annual promotions and coupons where 73% of revenue had come from >=50%-off sales and 0.2% at full price; FY2012 comp sales plunged 25.2% (revenue fell ~$4.3B from $17.3B to ~$13B), and Johnson was fired in April 2013 after 17 months. ([source](https://www.dimensionlabs.io/blog/ending-coupons-everyday-low-pricing))
 
 ### `MKT-162` — facebook_ad_compliance_copy (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use direct personal attributes or callouts like "you" or "you ladies" to identify the reader in Facebook ad primary text.
@@ -492,6 +504,18 @@
 - **WHEN:** Scaling a consumer OTA above regulatory thresholds or competing in commoditized hotel distribution reliant on paid search
 - **WHY:** If unit economics require multiple repeat bookings to amortize a 30%–52% initial Google CAC, any rule or supplier loyalty tactic that diverts the second stay to direct channels strands the OTA as an unprofitable top-of-funnel lead generator for hotels.
 - **PROOF:** Expedia's FY2022 10-K disclosed $6.100B selling and marketing (52.3% of $11.7B total revenue, including $5.428B direct traffic-gen costs); post-DMA analysis shows Booking.com's gatekeeper data-sharing and parity bans let hotels convert OTA-acquired guests into direct repeat bookings while Booking bears the Google CPC acquisition cost. ([source](https://whiteskyhospitality.com/the-backdoor-conquest-how-expedia-is-breaking-booking-coms-european-monopoly/))
+
+### `MKT-186` — visual_brand_equity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER strip a CPG flagship's primary peripheral-vision visual anchor and brand typography simultaneously during a packaging overhaul.
+- **WHEN:** When redesigning retail packaging for a high-frequency grocery staple purchased under seconds-long shelf scanning.
+- **WHY:** Shoppers navigate crowded aisles via pre-attentive pattern matching (iconic silhouette, color block, wordmark orientation) rather than reading copy; erasing those cues causes loyal buyers to miss the SKU or mistake it for a generic private label.
+- **PROOF:** In January 2009, Tropicana spent $35M with Arnell Group to replace its iconic orange-with-straw graphic and horizontal logo on Pure Premium cartons with a glass of juice and vertical text; sales dropped 20% (~$30M-$35M lost in weeks, >$50M total loss), forcing reversal after 46 days on February 23, 2009. ([source](https://www.thebrandingjournal.com/2015/05/what-to-learn-from-tropicanas-packaging-redesign-failure/))
+
+### `MKT-188` — master_brand_dilution (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER strip a high-prestige anchor brand from a product name to accommodate lower-tier catalog breadth under a generic umbrella label.
+- **WHEN:** When merging a prestige, trust-anchored flagship service with mass-market or unscripted content libraries.
+- **WHY:** Subscribers anchor willingness-to-pay and low churn on the master brand's quality guarantee; replacing it with an undifferentiated generic name discards decades of cultural halo and forces expensive re-education.
+- **PROOF:** Warner Bros. Discovery dropped "HBO" from HBO Max to launch "Max" in May 2023 to fold in Discovery+ reality shows; after consumer confusion and evidence that HBO prestige remained the primary retention anchor, WBD reversed course in May 2025 to restore the "HBO Max" name. ([source](https://www.theguardian.com/media/2025/may/14/hbo-max-warner-bros-discovery))
 
 ### `MKT-145` — hook_research_and_modeling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT brainstorm ad headlines in a vacuum or copy only direct niche competitors instead of mining proven first-3-second hooks from organic feeds and unrelated industries.

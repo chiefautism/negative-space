@@ -1,9 +1,9 @@
-# Product Design, UX & Human Factors (`66` distilled walls · `6` Diamond S3)
+# Product Design, UX & Human Factors (`71` distilled walls · `6` Diamond S3)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (11)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (12)
 
 ### `UX-108` — mode_confusion_controls (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER decouple linked ('ganged') multi-actuator controls as an implicit side effect of transferring station ownership one channel at a time on a touchscreen
@@ -65,13 +65,19 @@
 - **WHY:** Human reviewers share the same UI-induced mental model when reviewing raw input flags rather than computed consequences; adding more approvers without changing the representation creates an illusion of safety while failing to catch $500M+ errors.
 - **PROOF:** PRMIA Citibank-Revlon Case Study (Feb 2022, pp. 3-5): Citibank's 'six eyes protocol' (Wipro maker, Wipro checker, Citibank approver) failed to catch the $900M Revlon miswire because all three reviewers inspected the same confusing Flexcube UI without a confirmation box explicitly displaying the resolved $900M principal transfer amount. ([source](https://prmia.org/common/Uploaded%20files/ORM%20Designation/PRMIA_Citibank-Revlon_021122.pdf))
 
+### `UX-114` — local_first_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route latency-sensitive LAN hardware control and local media libraries exclusively through cloud relays during an app rewrite.
+- **WHEN:** When migrating a connected-hardware ecosystem (speakers, appliances, smart-home devices) from LAN control to a cloud backend for mobile hardware.
+- **WHY:** Moving local discovery, music queues, and daily alarms behind cloud round-trips turns reliable LAN appliances into latency-prone, outage-vulnerable hardware and breaks offline local library playback.
+- **PROOF:** Sonos May 7, 2024 app rewrite shifted speaker control toward cloud infrastructure for Sonos Ace headphones, breaking local speaker discovery, queue editing, local libraries, and morning alarms—contributing to an 8.3% FY2024 revenue drop where Sonos's SEC filing explicitly cited "challenges resulting from our recent app rollout." ([source](https://www.sec.gov/Archives/edgar/data/1314727/000131472724000026/sono-20240928.htm))
+
 ### `UX-103` — unversioned_platform_surface_breakage (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT assume platform UI bridges, pixel APIs, or OAuth endpoints carry the same deprecation overlap guarantees as core REST/GraphQL APIs
 - **WHEN:** Architecting embedded storefront widgets, checkout pixels, or auth flows on host marketplace surfaces
 - **WHY:** Breaking mutations to unversioned host surfaces ship without release-candidate staging windows or 9-month deprecation clocks, causing silent frontend or tracking outages across all merchant storefronts simultaneously.
 - **PROOF:** Shopify's API Versioning specification guarantees 12-month support and 9-month overlap only for versioned GraphQL/Function/Polaris APIs, explicitly classifying Ajax API, App Home, App Bridge APIs, Catalog API, Customer Privacy API, Liquid, OAuth endpoints (including AccessScope), Shop Minis, Shop Pay Wallet, Storefront Web Components, and Web Pixels API as unversioned surfaces that "might change at any time." ([source](https://shopify.dev/docs/api/usage/versioning))
 
-## Tier A — Empirical Failure Modes & Postmortems (45)
+## Tier A — Empirical Failure Modes & Postmortems (49)
 
 ### `UX-070` — disabled_submit_button_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** NEVER disable a multi-field form's Continue/Submit button until validation passes unless the form is tiny and shows live per-rule visual checkmarks as the user types.
@@ -246,6 +252,30 @@
 - **WHEN:** Operating a $40-$200/month paid community or alumni network on Circle, Discord, or Skool
 - **WHY:** Typical 7% monthly churn leaves ~43% annual retention and >12%/mo turns over the member base every 8-9 months; when top 5%-10% contributors leave or posts sit 24 hours unanswered in empty channels, reverse Metcalfe's Law collapses perceived value and accelerates mass exodus.
 - **PROOF:** Paid-community benchmarks report 7%-10% typical monthly churn (~43% annual retention at 7%/mo) and >12%/mo death-spiral turnover triggered when 24-hour unanswered posts signal an empty room. ([source](https://focus-digital.co/average-churn-rate-subscription-services/))
+
+### `UX-115` — usage_metric_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER bill software creators per end-user install when end-users, subscription bundles, or malicious actors can trigger installs without marginal revenue.
+- **WHEN:** When designing metered usage-based pricing for developer tools, SDKs, or game runtimes distributed across third-party storefronts.
+- **WHY:** Decoupling the billing trigger (installs) from the developer's revenue event (net sales) creates uncapped liability on free, bundled, or pirated copies and hands hostile users an install-bombing vector to bankrupt small studios.
+- **PROOF:** Unity's September 12, 2023 Runtime Fee proposed $0.20 per install past 200,000 lifetime installs and $200,000 revenue on Personal/Plus tiers; developers immediately exposed install-bombing, charity-bundle, and Xbox Game Pass liability risks, forcing a rollback and full cancellation in September 2024. ([source](https://www.shacknews.com/article/137028/unity-engine-runtime-fees))
+
+### `UX-116` — telemetry_misinterpretation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat declining telemetry click-counts on a core navigation anchor as proof that the anchor can be safely removed without breaking orientation.
+- **WHEN:** When usage analytics show power users bypassing a legacy launcher via pins or shortcuts and product teams propose replacing it with a full-screen paradigm.
+- **WHY:** Telemetry records interaction frequency, not spatial orientation or fallback recovery paths; removing the desktop Start anchor and hiding OS controls in invisible hot corners broke enterprise muscle memory and spiked retraining costs.
+- **PROOF:** Microsoft removed the Start button in Windows 8 (2012) citing declining Windows 7 Start-menu click telemetry in favor of full-screen Metro UI; enterprise IT skipped deployment (using Classic Shell/Start8 workarounds), forcing a Start button return in Windows 8.1 (2013) and hybrid Start menu in Windows 10 (2015). ([source](https://venturebeat.com/mobile/microsoft-explains-start-button-windows-8?utm_source=dlvr.it&utm_medium=tumblr&amp))
+
+### `UX-117` — habit_loop_disruption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT merge high-frequency intimate peer messaging with algorithmic creator/publisher feeds inside a single navigation surface to chase ad impressions.
+- **WHEN:** When redesigning a social app whose daily open-rate is anchored by deterministic, chronological peer communication.
+- **WHY:** Interleaving friend Stories with algorithmic publisher content breaks spatial muscle memory and degrades the deterministic social loop, lowering session frequency even among retained users.
+- **PROOF:** Snapchat's early-2018 redesign mingled friend communication and media feeds, triggering >1M petition signatures and Kylie Jenner's tweet; in Q2 2018 Snap reported its first-ever DAU decline from 191M (Q1 2018) to 188M (~3M lost), which CEO Evan Spiegel blamed on lower usage frequency from redesign disruption. ([source](https://techcrunch.com/2018/08/07/snapchat-earnings-q2-2018/))
+
+### `UX-118` — viral_loop_self_sabotage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER block native screenshots, clipping, and social sharing on a consumer media launch in the name of intellectual-property protection.
+- **WHEN:** When launching a paid short-form or mobile-native media platform competing for attention in social-feed ecosystems.
+- **WHY:** Modern audience acquisition depends on zero-friction user-generated memes, screenshots, and shared clips as free distribution; DRM blackouts sever the word-of-mouth loop while failing to stop determined piracy.
+- **PROOF:** Quibi launched in April 2020 ($1.75B raised) with screenshots and screen recordings disabled and no native social sharing to protect ~$100,000/minute Hollywood IP; unable to generate organic social virality or hit subscriber targets, Quibi announced its shutdown in October 2020 after 6 months. ([source](https://www.latimes.com/entertainment-arts/business/story/2020-10-22/quibi-closing-reaction))
 
 ### `UX-003` — accessibility_forms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.

@@ -1,9 +1,9 @@
-# Networking, BGP, DNS, TCP & RF (`85` distilled walls · `25` Diamond S3)
+# Networking, BGP, DNS, TCP & RF (`100` distilled walls · `30` Diamond S3)
 
 > BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
 
 ### `NET-006` — bgp_hijack_bounty_verification (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not let the victim prefix owner adjudicate BGP-filtering bounty payouts or omit commit-before-reveal between filterers and route monitors.
@@ -89,11 +89,35 @@
 - **WHY:** ARIN NRPM Section 8.3 locks recently acquired IPv4 space from outbound transfer for 12 months, while Section 8.5 forces buyers to justify functional need (>=50% utilization within 24 months)—creating forced illiquidity and clawback/revocation exposure for false justification.
 - **PROOF:** ARIN Number Resource Policy Manual (NRPM) Section 8.3 bars source entities from transferring IPv4 space for 12 months after receiving an allocation/transfer, while Section 8.5 requires recipients to show plans to utilize at least 50% of requested space within 24 months. ([source](https://www.arin.net/resources/registry/transfers/))
 
+### `NET-146` — cni_bgp_label_selector_collapse (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER upgrade a Kubernetes control plane across minor versions without auditing every CNI BGP/route-reflector nodeSelector against deprecated node-role labels that silently evaluate to empty sets.
+- **WHEN:** When upgrading clusters to Kubernetes 1.24+ while running Calico BGP route reflectors or network controllers selecting node-role.kubernetes.io/master.
+- **WHY:** Kubernetes 1.24 drops the legacy master role label in favor of control-plane; because a declarative label selector matching zero nodes is syntactically valid and raises no admission or preflight error, Calico silently decommissions all BGP route reflectors and blackholes inter-node pod traffic.
+- **PROOF:** Reddit "Pi-Day Outage" on March 14, 2023 (314 minutes / >5 hours global outage): upgrading the legacy production cluster from Kubernetes 1.23 to 1.24 removed node-role.kubernetes.io/master, causing Calico BGP route-reflector selectors to match zero nodes and collapse cluster-wide pod-to-pod routing. ([source](https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/))
+
+### `NET-147` — netfilter_conntrack_udp_race (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER route parallel dual-stack UDP DNS lookups from glibc or musl pods through kube-proxy iptables or IPVS DNAT without NodeLocal DNSCache, single-request-reopen, or kernel conntrack clash patches.
+- **WHEN:** When multi-threaded containers send parallel IPv4 (A) and IPv6 (AAAA) UDP DNS requests over the same socket through Netfilter DNAT/SNAT.
+- **WHY:** Because UDP connect(2) sends no packet, both parallel queries enter nf_conntrack_in simultaneously unconfirmed, race in get_unique_tuple or pick different DNAT endpoints, and collide in __nf_conntrack_confirm; the kernel silently increments insert_failed and drops one packet without ICMP/RST, stalling glibc for its 5-second retry timeout.
+- **PROOF:** Weaveworks weave#3287 & Kubernetes #56903 (analyzed in Lambda.lt kernel postmortem): parallel A and AAAA UDP queries collide in __nf_conntrack_confirm (visible via conntrack -S insert_failed), silently dropping packets and causing exact 5,000ms bimodal DNS lookup stalls under both iptables and IPVS round-robin. ([source](https://lambda.lt/blog/2018/racy_conntrack.html))
+
+### `NET-149` — coredns_autoscaler_stale_conntrack (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER enable automatic horizontal downscaling on UDP CoreDNS pods during low-load periods without NodeLocal DNSCache TCP fallback.
+- **WHEN:** When cluster-proportional-autoscaler or HPA terminates CoreDNS pods while kube-proxy relies on Netfilter conntrack for UDP ClusterIP routing.
+- **WHY:** If kube-proxy encounters an error purging the UDP conntrack entry for a terminated CoreDNS pod IP, subsequent DNS queries continue matching the stale NAT tuple and route directly into a dead pod IP blackhole until unrelated node/pod churn forces a table rewrite.
+- **PROOF:** Preply February 28, 2020 production DNS outage (26 minutes TTM, 15,000 events dropped across services A, B, and C): CoreDNS-autoscaler scaled CoreDNS pods from 3 to 2 during low load, and kube-proxy failed to delete UDP conntrack entry {100.64.0.10, 100.110.33.231}, blackholing lookups until a later deploy triggered conntrack rewrite. ([source](https://medium.com/preply-engineering/dns-postmortem-e169efd45afd))
+
 ### `NET-073` — cisco_ios_outbound_community_verification (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER treat 'show ip bgp neighbor ... advertised-routes' or 'debug ip bgp update out' on classic Cisco IOS as evidence of outbound community tagging.
 - **WHEN:** Auditing or troubleshooting an outbound eBGP route-map that attaches BGP communities on a classic Cisco IOS router.
 - **WHY:** Unlike Juniper gear, classic Cisco IOS does not display communities added by outbound route-maps in either 'show ip bgp neighbor <ip> advertised-routes' or 'debug ip bgp update out', creating a local verification blind spot that requires verifying from the remote peer or an upstream lab/looking glass.
 - **PROOF:** Classic Cisco IOS outbound community blind spot in NetworkEngineering.SE 'Cisco BGP - see communities on advertised-routes?' ([source](https://networkengineering.stackexchange.com/questions/5433/cisco-bgp-see-communities-on-advertised-routes))
+
+### `NET-139` — bgp_empty_match_local_pref_leak (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+- **DON'T:** DO NOT delete a prefix-list condition inside a router policy term instead of deactivating the term, and NEVER set iBGP local-preference on leaked/export policies above local compute route preference.
+- **WHEN:** When editing Junos/BGP policy-statement match blocks or assigning transitive iBGP local-preference values across backbone links.
+- **WHY:** In router policy evaluation, a term with an empty 'from' clause defaults to matching every route in the RIB; combined with a higher transitive iBGP local-preference, a single router instantaneously overrides local compute routes across the entire backbone and collapses under global traffic.
+- **PROOF:** Cloudflare July 17, 2020 backbone outage postmortem: removing 'prefix-list 6-SITE-LOCAL' inside Junos '6-BBONE-OUT term 6-SITE-LOCAL from' created an empty match clause that exported all BGP routes with transitive local-preference 200 (beating local edge compute local-preference 100), pulling all backbone traffic to Atlanta and dropping global network traffic by ~50% across 20 PoPs for 27 minutes (21:12-21:39 UTC). ([source](https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/))
 
 ### `NET-002` — 5g_protocol_security (`SCAR-S2` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do NOT decouple abstract protocol-level formal verification from implementation-level fuzzing when auditing 5G and beyond protocol stacks.
@@ -245,6 +269,54 @@
 - **WHY:** FCC anti-warehousing rules require 50% constellation deployment by a hard statutory date; factory or rocket launch bottlenecks force conditional waivers that strip spectrum priority rights on late satellites, subordinating the fleet to interference from rival constellations.
 - **PROOF:** On June 5, 2026, the FCC Space Bureau granted Amazon Project Kuiper a limited extension of its July 2026 50% milestone (~1,618 satellites) to July 30, 2027, under punitive conditions temporarily stripping spectrum priority rights for late-launched satellites. ([source](https://www.fcc.gov/document/sb-acts-kuipers-request-extend-or-waive-interim-milestone))
 
+### `NET-137` — bgp_optimizer_more_specific_leak (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT deploy internal BGP traffic-engineering optimizers that de-aggregate /20 or larger customer prefixes into /21+ more-specifics without NO_EXPORT tagging, RPKI maxLength validation, and transit prefix filtering.
+- **WHEN:** When running automated BGP path optimizers or accepting customer/peer BGP announcements in multi-homed transit networks.
+- **WHY:** Because Longest Prefix Matching strictly prefers more-specific /21 routes over legitimate /20 aggregates, any optimizer-synthesized sub-prefix that leaks past missing NO_EXPORT communities, IRR as-set filters, or RPKI maxLength checks hijacks global traffic into undersized edge networks.
+- **PROOF:** Cloudflare June 24, 2019 deep-dive postmortem: DQE Communications (AS33154) used a Noction BGP optimizer that split Cloudflare's 104.26.0.0/20 (ROA maxLength=20) into /21s and leaked 101 prefixes via customer Allegheny Technologies (AS396531) and Verizon (AS701), attracting ~15% of Cloudflare's global traffic for 2+ hours (10:34-12:38 UTC). ([source](https://blog.cloudflare.com/the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-monday/))
+
+### `NET-138` — bgp_tier1_aspath_filtering (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER accept a BGP route announcement from a customer or peer session when its AS-PATH already contains another Tier-1 transit ASN.
+- **WHEN:** When writing ingress BGP AS-PATH import policies on Tier-1 transit and settlement-free peering routers.
+- **WHY:** By definition Tier-1 networks are settlement-free full-mesh peers without upstream transit providers; seeing another Tier-1 ASN behind a customer or peer proves a valley-free routing violation (route leak) that diverts global traffic through non-transit paths.
+- **PROOF:** Cloudflare June 24, 2019 BGP leak postmortem: Verizon (AS701) propagated leaked paths like 701_396531_33154_3356_13335 containing Tier-1 AS3356 (Level3) or AS174 (Cogent), whereas Telia (AS1299), NTT (AS2914), and AT&T (AS7018) rejected any peer route containing another Tier-1 ASN and suffered zero traffic disruption. ([source](https://blog.cloudflare.com/the-deep-dive-into-how-verizon-and-a-bgp-optimizer-knocked-large-parts-of-the-internet-offline-monday/))
+
+### `NET-140` — bgp_policy_term_ordering_and_stagger (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT exclude high-criticality architectural tiers from early canary stages of a stepped network rollout, and NEVER approve sequential BGP policy diffs that reorder accept terms below explicit-reject terms.
+- **WHEN:** When deploying sequential router policy changes across heterogeneous data-center topologies such as spine-leaf Multi-Colo PoPs.
+- **WHY:** Because BGP policy terms execute top-to-bottom, subtle term reordering behind a catch-all reject silently withdraws critical internal prefixes; if the rollout schedule omits the new architectural tier until the final batch, the very first exposure hits all critical hubs simultaneously while breaking out-of-band management and internal load distribution.
+- **PROOF:** Cloudflare June 21, 2022 outage postmortem: reordering terms in AGGREGATES-OUT placed 4-ADV-SITE-LOCALS and 6-ADV-SITE-LOCALS below REJECT-THE-REST, while the stagger plan skipped all 19 Multi-Colo PoP (MCP) spines until the final step—withdrawing site-local prefixes at 4% of PoPs carrying 50% of global requests for 75 minutes (06:27-07:42 UTC), breaking Multimog load balancing so small clusters overloaded and causing manual rollback collisions. ([source](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/))
+
+### `NET-141` — dns_presentation_format_unknown_rrtype (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT distribute DNS zones internally in text presentation format instead of DNS binary wire format when downstream parsers must survive new DNS Resource Record types.
+- **WHEN:** When building internal DNS zone ingestion, validation, and redistribution pipelines for recursive or authoritative resolvers.
+- **WHY:** Unlike DNS binary wire format where RDLENGTH lets any compliant parser treat unknown RRTYPEs as opaque bytes, text presentation format varies per record type and causes strict zone parsers to fail the entire zone load whenever upstream registries introduce a new RRTYPE.
+- **PROOF:** Cloudflare October 4, 2023 1.1.1.1 postmortem: because the DNS root zone was distributed internally in text presentation format rather than binary wire format (which carries RDLENGTH for opaque RFC 3597 handling), the edge static_zone parser failed on the newly added ZONEMD record starting September 21, 2023. ([source](https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/))
+
+### `NET-142` — bgp_rtbh_hijack_and_rpki_valid_leak (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT rely on RPKI Route Origin Validation alone to block BGP route leaks or accept third-party /32 Remote-Triggered Blackhole (RTBH) announcements under loose IRR AS-SET filters.
+- **WHEN:** When designing BGP route-leak defenses, DFZ prefix-length policies, and DDoS Remote-Triggered Blackhole ingestion filters.
+- **WHY:** RPKI ROAs only attest origin AS and maxLength—they cannot detect an RPKI-Valid path leak (requiring ASPA or OTC) and are routinely bypassed on RTBH sessions where permissive AS-SET filters let unauthorized networks inject /32 blackhole routes for anycast IPs.
+- **PROOF:** Cloudflare June 27, 2024 1.1.1.1 incident postmortem: AS262504 leaked 1.1.1.0/24 upstream via AS1031 with valid origin AS13335 (making the Type-1 valley leak RPKI-Valid), while AS267613 originated an unauthorized 1.1.1.1/32 that a Tier-1 provider accepted as an RTBH blackhole route under loose AS-SET filtering, dropping 1.1.1.1 traffic across 300+ networks in 70 countries. ([source](https://blog.cloudflare.com/cloudflare-1111-incident-on-june-27-2024/))
+
+### `NET-144` — bgp_health_withdrawal_cascade (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER configure edge DNS servers to withdraw their public BGP route advertisements solely on loss of reachability to internal core data centers without a global quorum or maximum-withdrawal circuit breaker.
+- **WHEN:** When deploying anycast or edge authoritative DNS servers whose BGP route announcements are gated by automated backend reachability probes.
+- **WHY:** A local health-check rule intended to stop one isolated edge PoP from serving stale answers turns into a synchronized global kill switch when a backbone partition severs all PoPs at once—every healthy DNS server withdraws its BGP prefixes simultaneously, erasing the entire organization from internet routing tables.
+- **PROOF:** Meta's Oct 4, 2021 outage postmortem ("More details about the October 4 outage", Oct 5, 2021): a backbone command disconnected all data centers globally, causing every operational edge DNS server to declare itself unhealthy and withdraw its BGP routes simultaneously, making Meta unreachable for ~6 hours while public DNS retry traffic surged ~30x (zof.ai analysis). ([source](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/))
+
+### `NET-145` — dnssec_aggressive_nsec_rollback (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER un-sign an authoritative DNSSEC zone immediately after deleting the DS record from the parent TLD, and never skip DNSSEC validation on wildcard records for absent RR types such as AAAA.
+- **WHEN:** When enabling or rolling back DNSSEC on domains containing wildcard DNS records under `.com` or other TLDs with fixed DS record TTLs.
+- **WHY:** Omitting existing RR types from wildcard NSEC bitmaps causes RFC 8198 aggressive-NSEC resolvers to cache non-existence for A records upon AAAA lookups ("NODATA poisoning"); panic-unsigning the zone before the parent TLD's 24-hour DS TTL expires converts partial NODATA errors into global SERVFAIL validation failures.
+- **PROOF:** Slack's Sep 30, 2021 DNSSEC outage postmortem ("The Case of the Recursive Resolvers", Nov 29, 2021): Route 53 omitted `A` in signed NSEC type bitmaps for AAAA queries on `*.slack.com`, poisoning RFC 8198 aggressive-NSEC resolvers (8.8.8.8) for `app.slack.com`; pulling the `.com` DS record and un-signing via Terraform triggered a 24-hour global SERVFAIL because `.com` caches DS records for a non-modifiable 24h TTL. ([source](https://slack.engineering/what-happened-during-slacks-dnssec-rollout/))
+
+### `NET-148` — kube_proxy_conntrack_cleanup_churn (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER run kube-proxy in iptables mode across CoreDNS rollouts under high UDP DNS QPS (~10k QPS) on Kubernetes v1.32+ without NodeLocal DNSCache or migrating to nftables/eBPF.
+- **WHEN:** When CoreDNS endpoints churn on high-DNS-QPS nodes using kube-proxy iptables mode on Kubernetes v1.32 or newer.
+- **WHY:** Replacing batch conntrack -D deletion with individual netlink entry deletions in v1.32+ slows cleanup of ~140k UDP conntrack flows from ~0.7 seconds to over 7 minutes, locking kube-proxy's syncProxyRules loop and preventing fresh iptables endpoint programming if CoreDNS pods roll again within the cleanup window.
+- **PROOF:** Kubernetes upstream issue #135323 (Nov 2025): at ~10,000 DNS QPS (~282,121 UDP conntrack entries), rolling CoreDNS pods on v1.33 blocked syncProxyRules for 7m27.8s deleting 133,750 conntrack entries individually via netlink versus 0.7s for 140,366 entries via batch conntrack -D on v1.31. ([source](https://github.com/kubernetes/kubernetes/issues/135323))
+
 ### `NET-001` — 5g_fuzz_testing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do NOT apply the same identifier-mutation strategy to both integrity-vulnerable and confidentiality-vulnerable protocol identifiers during 5G RRC fuzzing.
 - **WHEN:** When fuzz-testing 5G NSA RRC connection implementations after identifying credential vulnerabilities in protocol models.
@@ -275,7 +347,7 @@
 - **WHY:** A 1:1 SWR often occurs over a very narrow slice of spectrum while climbing steeply toward the opposite band edge—even rising from near 1:1 at one end of 6 meters to roughly 4:1 at the other—causing tuner faults or severe power drop-off outside the sweet spot.
 - **PROOF:** Oklahoma Ham Radio (David) in 'SWR and Feedline Losses' plotting low/mid/high SWR across 6 meters and showing the curve climbing from near 1:1 at the low end up to ~4:1 at the high end. ([source](https://www.youtube.com/watch?v=eQKxbSWEyzM))
 
-## Tier A — Empirical Failure Modes & Postmortems (40)
+## Tier A — Empirical Failure Modes & Postmortems (43)
 
 ### `NET-048` — ca_issuance_bgp_hijack_lockdown (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT leave critical domains open to automated 'spur of the moment' TLS certificate issuance across default trusted CAs when defending against BGP hijacking.
@@ -324,6 +396,12 @@
 - **WHEN:** When operating colocation cages or VPS racks billed on 5-minute 95th-percentile port polling across a 30-day billing cycle.
 - **WHY:** The discarded top 5% of 5-minute samples covers only ~36 cumulative hours per month; once rolling or multi-day volumetric DDoS attacks exhaust that 36-hour grace window, un-scrubbed flood traffic entering your port redefines your 95th-percentile billing rate to the attack peak.
 - **PROOF:** Colocation 95th-percentile transit polls ports every 5 minutes and discards the top 5% (~36 hours per 30-day month); multi-day DDoS floods exceeding 36 cumulative hours reset the billable rate near the flood peak, turning a 50 Mbps baseline under a 1 Gbps flood into thousands of dollars in overages. ([source](https://guardx.to/learning/95th-percentile-billing))
+
+### `NET-150` — conntrack_node_ram_coupling (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER halve worker node RAM sizes while sharding downstream microservices behind high-RPS proxy pods without explicitly overriding kernel nf_conntrack_max.
+- **WHEN:** When downsizing Kubernetes node machine types to lower-RAM SKUs or increasing downstream service shard fan-out behind proxy pods.
+- **WHY:** Linux and GKE kernels size nf_conntrack_max proportionally to node RAM (~5 entries per MB on GKE); cutting node memory in half slices connection-tracking table capacity by 50% at the exact moment downstream sharding multiplies active NAT flows, silently filling conntrack and resetting TCP/HTTP connections.
+- **PROOF:** Loveholidays 2020 conntrack postmortem (10,000+ RPS aggregation proxy spiking 4x): halving node pool RAM while sharding a 100+ instance downstream service doubled tracked flows while halving GKE's RAM-proportional nf_conntrack_max (~5 entries/MB), exhausting node_nf_conntrack_entries and causing org.apache.http.NoHttpResponseException and HAProxy connection resets. ([source](https://deploy.live/blog/kubernetes-networking-problems-due-to-the-conntrack/))
 
 ### `NET-070` — ixp_ipv6_junos_prefix_filtering (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER apply published Juniper IPv6 BGP filter snippets verbatim or reject 2001::/32 and 2002::/16 with 'orlonger' on an IXP eBGP policy.
@@ -505,6 +583,12 @@
 - **WHY:** Trenching fiber past an MDU counts as a home passed on investor decks but yields 0% serviceable households if landlords block interior access or enforce legacy exclusive-wiring deals, locking up street CapEx with zero revenue conversion.
 - **PROOF:** ISE Magazine and Adtran MDU deployment analyses document how unexecuted Right-of-Entry agreements and interior wiring hurdles strand street-passed MDU complexes in an unmonetizable availability gap, forcing staged common-pathway builds before drop CapEx. ([source](https://www.isemag.com/fttx-optical-networks/article/55408527/mdu-fiber-has-reached-its-later-moment))
 
+### `NET-143` — bgp_max_prefix_session_teardown (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT push routing-table updates to DDoS scrubbing centers without validating advertised prefix counts against peer BGP maximum-prefix session limits.
+- **WHEN:** When generating or modifying BGP route announcements for anycasted DDoS scrubbing centers or customer transit sessions.
+- **WHY:** BGP peers enforce hard maximum-prefix thresholds that automatically tear down the entire peering session when exceeded, converting an unintended prefix-table growth into a complete loss of reachability to scrubbing centers.
+- **PROOF:** ThousandEyes analysis of Akamai's June 17, 2021 Prolexic Routed outage: inadvertently exceeding a routing table / maximum-prefix limit caused peering service providers to drop BGP connections to Akamai Prolexic scrubbing centers, producing widespread packet loss and loss of reachability across customer networks. ([source](https://www.thousandeyes.com/blog/akamai-prolexic-routed-outage-analysis))
+
 ### `NET-096` — proxy_cross_compilation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** DO NOT rely on Envoy's default Bazel build pipeline out-of-the-box to compile Envoy binaries on ARM edge or embedded targets
 - **WHEN:** When building Envoy binaries or container images for ARM architectures (such as Raspberry Pi) where official ARM images are absent
@@ -516,3 +600,9 @@
 - **WHEN:** When provisioning multi-tenant VPS, reseller hosting, or shared IPv4 allocations without automated egress quarantine and KYC.
 - **WHY:** When compromised tenants or snowshoe spammers generate unresolved abuse complaints, Spamhaus escalates from single-IP listings to entire /24 subnets, instantly breaking outbound SMTP for every clean customer on the block and exposing the hoster to rack termination.
 - **PROOF:** Spamhaus Blocklist (SBL) escalates persistent or structurally negligent host abuse to entire CIDR blocks/subnets (such as a /24 block of 256 IPs), causing Google, Microsoft, and Yahoo to reject mail for every clean tenant and prompting upstream carriers to threaten BGP disconnection. ([source](https://www.spamhaus.org/resource-hub/bulletproof-hosting/bulletproof-hosting-cutting-off-the-facilitators/))
+
+### `NET-151` — ingress_endpoint_termination_race (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+- **DON'T:** NEVER close listening sockets immediately on SIGTERM in pods behind Kubernetes Ingress or cloud load balancers without a preStop sleep longer than endpoint reprogramming lag.
+- **WHEN:** When pods terminate during rolling updates, HPA scale-downs, or node drains behind asynchronous external Ingress controllers (GCE/ALB/NGINX).
+- **WHY:** Kubernetes issues SIGTERM/preStop concurrently with EndpointSlice removal rather than waiting for load-balancer convergence; slow cloud Ingress controllers continue routing new requests to the terminating pod IP for seconds after SIGTERM, converting immediate graceful listener shutdown into client-facing 502 errors.
+- **PROOF:** Ravelin July 2019 GKE Ingress postmortem ("Kubernetes' dirty endpoint secret and Ingress"): rolling deployments and integration tests produced intermittent 502 Bad Gateway errors because GCE Ingress removed endpoints slower than parallel SIGTERM delivery, resolved only by sleeping in preStop while continuing to serve requests. ([source](https://philpearl.github.io/post/k8s_ingress/))

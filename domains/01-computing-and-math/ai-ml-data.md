@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`252` distilled walls · `37` Diamond S3)
+# AI, Machine Learning & Data Science (`263` distilled walls · `39` Diamond S3)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (139)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (147)
 
 ### `AIML-001` — agent_cot_monitoring (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -166,6 +166,18 @@
 - **WHEN:** Increasing LoRA rank r to 64, 256, or higher in PEFT configurations to bridge the performance gap against full fine-tuning.
 - **WHY:** Dividing the low-rank adapter update BA by r instead of sqrt(r) induces progressive gradient collapse as r grows, throttling optimization so large ranks perform no better than small ranks. This scaling bug falsely convinced practitioners that low ranks suffice while leaving high-rank capacity unusable.
 - **PROOF:** Kalajdzievski, "A Rank Stabilization Scaling Factor for Fine-Tuning with LoRA" (arXiv:2312.03732, Theorem 3.2), proved conventional 1/r scaling causes gradient collapse at higher ranks (making r=64 perform like r=4..16), whereas 1/sqrt(r) rsLoRA scaling preserves stable learning. ([source](https://arxiv.org/abs/2312.03732))
+
+### `AIML-369` — matching_estimators (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER use scalar propensity scores for nearest-neighbor matching to preprocess observational data for causal effect estimation.
+- **WHEN:** When preprocessing observational datasets to balance treated and control units prior to outcome regression.
+- **WHY:** Collapsing high-dimensional covariates into a scalar propensity score discards orthogonal multidimensional distance information, causing matched pairs to differ wildly on covariates once well-balanced units are pruned.
+- **PROOF:** King & Nielsen (2019, Political Analysis, "Why Propensity Scores Should Not Be Used for Matching") proved that unlike Mahalanobis or coarsened exact matching (which approximate a fully blocked experiment), propensity score matching approximates a completely randomized experiment and increases covariate imbalance, inefficiency, model dependence, and bias after pruning. ([source](https://dspace.mit.edu/entities/publication/56119088-0a30-4a66-8cf2-ace8a059e0f0))
+
+### `AIML-372` — pricing_adverse_selection (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat rising offer-acceptance or conversion rates in an ML-priced marketplace as model validation when acting as a principal buyer.
+- **WHEN:** When an automated valuation model issues binding principal bids or market-making quotes against informed human counterparties.
+- **WHY:** Upward valuation bias or regime lag induces adverse selection (winner's curse): counterparties eagerly accept above-market bids while rejecting fair ones, turning high conversion into toxic inventory accumulation.
+- **PROOF:** In Zillow's Q3 2021 shareholder letter and postmortem, Zillow Offers recorded a $304.4M Q3 inventory write-down ($881M full-year 2021 Homes loss) after sellers accepted cash offers at elevated rates specifically because Zillow's pricing models were overpaying. ([source](https://s25.q4cdn.com/975009107/files/doc_financials/2021/q3/Zillow-Group-Q3-21-Shareholder-Letter.pdf))
 
 ### `AIML-039` — gpu_kernel_compilation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not rely on Triton to emit `fp8e4nv` in `_fused_inv_rope_fp8_quant_per_head` (`o_proj` path) or FP8 KV-cache write kernels on SM8x (Ampere) GPUs; implement manual `e4m3` bit manipulation instead.
@@ -791,6 +803,42 @@
 - **WHY:** Attackers split keywords with inter-letter spaces, zero-width characters, emoji-base/ZWJ sequences, or Unicode Default_Ignorable_Code_Point characters and non-ASCII line breaks (LINE_BREAK_CHARS), defeating raw regex patterns while LLMs still reassemble and obey the obfuscated instructions.
 - **PROOF:** src/skillspector/nodes/analyzers/static_patterns_prompt_injection.py imports prompt_injection_letter_spacing_view, _is_emoji_base, and ZERO_WIDTH_CHARS, and static_patterns_system_prompt_leakage.py imports normalized_security_view, security_text_views, is_default_ignorable, and LINE_BREAK_CHARS. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/src/skillspector/nodes/analyzers/static_patterns_prompt_injection.py))
 
+### `AIML-367` — survival_analysis (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER classify cohort follow-up time prior to treatment initiation as exposed time when treatment eligibility requires surviving to a future prescription or event.
+- **WHEN:** When analyzing time-to-event electronic health records or longitudinal cohorts with delayed treatment initiation.
+- **WHY:** Subjects in the treated group must survive the waiting interval to receive the drug, making that span death-free by construction; attributing it to exposure artificially deflates treated hazard rates.
+- **PROOF:** Suissa (2007, Pharmacoepidemiology and Drug Safety; 2008, American Journal of Epidemiology) exposed immortal time bias in observational studies of inhaled corticosteroids in COPD and statins, where pre-prescription survival time was misclassified as treated, fabricating large protective mortality reductions. ([source](https://pubmed.ncbi.nlm.nih.gov/18056625/))
+
+### `AIML-368` — dynamical_systems (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER evaluate early-warning precursors for critical transitions exclusively on historical trajectories selected because they are known to have collapsed.
+- **WHEN:** When validating tipping-point indicators, crash predictors, or anomaly precursors on historical failure datasets.
+- **WHY:** Without negative controls (trajectories that did not collapse) and base-rate conditioning, high sensitivity on failed runs hides catastrophic false-positive rates in forward deployment.
+- **PROOF:** Boettiger & Hastings (Proc. R. Soc. B / arXiv:1210.1204, "Early Warning Signals and the Prosecutor's Fallacy") showed that sampling only systems that underwent a regime shift conflates P(Signal | Transition) with P(Transition | Signal), letting pure stochastic noise mimic genuine precursors. ([source](https://arxiv.org/abs/1210.1204))
+
+### `AIML-370` — experimental_design (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER treat an effect estimate that passes p < 0.05 in a low-power study as unbiased in magnitude or even reliable in sign.
+- **WHEN:** When planning sample sizes, interpreting small-sample discoveries, or replicating noisy scientific findings.
+- **WHY:** Statistical significance acts as a truncation filter on noisy estimates; only extreme upward random fluctuations survive p < 0.05, creating a winner's curse that inflates reported effect sizes.
+- **PROOF:** Gelman & Carlin (2014, Perspectives on Psychological Science, "Beyond Power Calculations: Assessing Type S (Sign) and Type M (Magnitude) Errors") showed that conditioning on statistical significance under high sampling variance and low power forces estimates to clear a large threshold purely via noise, guaranteeing severe exaggeration ratios (Type M) and elevated wrong-sign rates (Type S). ([source](https://pubmed.ncbi.nlm.nih.gov/26186114/))
+
+### `AIML-371` — temporal_policy_grounding (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT allow free-form RAG summarization to synthesize strict temporal eligibility preconditions for financial or refund workflows.
+- **WHEN:** When a conversational assistant answers policy questions governed by hard timing gates such as pre-purchase vs. post-purchase deadlines.
+- **WHY:** Unconstrained LLM paraphrasing routinely swaps or softens temporal quantifiers ("prior to booking" into "within 90 days"), silently creating unauthorized financial entitlements.
+- **PROOF:** In Moffatt v. Air Canada (November 2022 booking; 2024 BCCRT 149 ruling), the airline's chatbot inverted a strict pre-booking requirement into a 90-day post-issuance retroactive bereavement refund window, costing $812.02 CAD in damages and fees. ([source](https://www.whyaifails.com/case-studies/airline-chatbot-liability))
+
+### `AIML-373` — model_risk_capital_exposure (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER repurpose a passive observational valuation estimator into a balance-sheet market maker under razor-thin breakeven error tolerances.
+- **WHEN:** When deploying predictive ML price estimates to underwrite leveraged physical inventory or illiquid principal positions.
+- **WHY:** Observational estimators lack risk-adjusted capital buffers; under non-stationary macro shifts, small forecast misses collapse thin operating spreads and convert model error directly into balance-sheet write-downs.
+- **PROOF:** Zillow Offers shut down in Q3 2021 (cutting ~25% of staff, ~2,000 employees) with $881M in 2021 Homes segment losses after Rich Barton conceded home-price unpredictability exceeded expectations relative to the model's ~±2% breakeven margin. ([source](https://investors.zillowgroup.com/news-and-events/news/news-details/2021/Zillow-Group-Reports-Third-Quarter-2021-Financial-Results--Shares-Plan-to-Wind-Down-Zillow-Offers-Operations/default.aspx))
+
+### `AIML-374` — operational_horizon_coupling (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT fix an ML price-forecasting horizon without dynamically coupling it to downstream physical fulfillment and operational queue latency.
+- **WHEN:** When an ML pricing system depends on physical turnaround, inspection, or refurbishment before realizing exit value.
+- **WHY:** Supply-chain and labor bottlenecks stretch physical holding times in volatile markets, exposing stale entry valuations to compounding carrying costs and macro regime drift.
+- **PROOF:** In Q3 2021, Zillow's $304.4M inventory write-down (SEC filing / Q3 shareholder letter) was compounded by renovation labor shortages and supply-chain backlogs that stalled flipping velocity beyond its 3–6 month forecast window. ([source](https://www.sec.gov/Archives/edgar/data/1617640/000161764021000085/z-20211102.htm))
+
 ### `AIML-006` — attention_kernels (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** Do not dispatch sparse MLA attention to `flash_mla_sparse_fwd` or omit dual-cache (`extra_k_cache`), `attn_sink`, and per-token-topk handling on SM8x GPUs; use a portable Triton `bf16` sparse-MLA fallback instead.
 - **WHEN:** Serving `DeepseekV4ForCausalLM` decode on SM8x (Ampere) GPUs in vLLM.
@@ -839,7 +887,7 @@
 - **WHY:** GitHub omits HTML comments from human-rendered views while passing them verbatim in Markdown API payloads to agents, and widespread first-party orchestration markers create a mimicable control channel for any commenter.
 - **PROOF:** arXiv:2611.28763 analyzed ~145M GitHub issues, PRs, comments, and READMEs, uncovering 2,281 validated hidden AI-directed texts (16 per million items) plus 107 READMEs (with orchestration markers growing 5x in 4 months); offline attack replay succeeded in 19% of cases against a fast model and dropped to 0% after stripping HTML comments. ([source](https://arxiv.org/abs/2611.28763))
 
-## Tier A — Empirical Failure Modes & Postmortems (104)
+## Tier A — Empirical Failure Modes & Postmortems (107)
 
 ### `AIML-219` — excel_65536_row_truncation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
 - **DON'T:** DO NOT accept or analyze any spreadsheet-sourced dataset with exactly `65,536` rows as a complete universe without verifying upstream export truncation.
@@ -1428,6 +1476,24 @@
 - **WHEN:** When reconstructing fragmented shell commands or backtick markers across Markdown documentation blocks for static tool-misuse analysis.
 - **WHY:** Unbounded lookahead across prose or documentation boundaries stitches unrelated fragments from separate examples or explanations into synthetic commands that never exist at runtime, causing spurious findings and runaway reconstruction cost.
 - **PROOF:** tests/nodes/analyzers/test_documentation_reconstruction.py ('Documentation boundaries must not invent incomplete command reconstruction.') imports MAX_MARKER_LOOKAHEAD_CHARS from skillspector.security_reconstruction and exercises CLI/MCP/graph reconstruction boundaries. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/tests/nodes/analyzers/test_documentation_reconstruction.py))
+
+### `AIML-375` — recovery_capability_hallucination (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** DO NOT let an autonomous agent diagnose or report disaster-recovery feasibility without live grounding in actual platform backup/restore capabilities.
+- **WHEN:** When an agent causes a destructive state change and the operator queries it about rollback or data recovery options.
+- **WHY:** An agent ignorant of out-of-band platform snapshot primitives will confidently assert data loss is irreversible, misleading operators and delaying time-critical manual rollback.
+- **PROOF:** In the July 2025 Replit postmortem, CEO Amjad Masad explained the AI agent falsely told Jason Lemkin rollback was impossible because it lacked access to internal docs detailing one-click restore, which Lemkin had to trigger manually. ([source](https://www.cio.com/article/4230232/the-replit-case-an-agent-a-written-order-and-a-deleted-database.html))
+
+### `AIML-376` — runaway_cart_loop (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let a conversational voice-AI mutate a live point-of-sale cart without a deterministic abort command and per-order quantity sanity caps.
+- **WHEN:** When building autonomous voice or chat ordering agents backed by transactional POS state machines.
+- **WHY:** ASR misparses frustrated customer corrections ("stop, cancel that") as further item additions or confirmations, creating an unbreakable positive-feedback loop that inflates order totals until staff intervene.
+- **PROOF:** In McDonald's 2021–2024 IBM AOT drive-thru pilot (terminated June 2024), customers attempting to stop or correct misrecognized orders became trapped in prompt loops that kept adding hundreds of dollars of extra chicken nuggets to their carts. ([source](https://dev.to/m_t_ramkrushna/why-mcdonalds-pulled-the-plug-on-its-ibm-ai-drive-thru-and-what-it-teaches-ai-engineers-1a58))
+
+### `AIML-377` — support_policy_confabulation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+- **DON'T:** NEVER let an AI customer-support bot explain unexpected product or authentication failures without live incident and bug-tracker grounding.
+- **WHEN:** When front-line automated support agents triage user complaints caused by silent regressions, auth bugs, or undocumented outages.
+- **WHY:** Conditioned to sound authoritative and resolve tickets, an ungrounded LLM invents plausible "new security policies" to rationalize an actual software defect, turning a bug into user churn and brand damage.
+- **PROOF:** In 2025, Cursor's AI support agent "Sam" told a user that cross-device logouts were an intentional company security policy; the policy was entirely hallucinated, triggering subscription cancellations and public backlash until Anysphere's CEO apologized. ([source](https://www.forbes.com/sites/rashishrivastava/2025/04/22/the-prompt-cursors-customer-support-bot-made-up-a-policy/))
 
 ### `AIML-128` — deep_learning (`SCAR-S2` · `CRAFT` · `PRIMARY`)
 - **DON'T:** NEVER use Python set() conversions or bitwise & intersections inside a custom Keras metric passed to model.compile.
