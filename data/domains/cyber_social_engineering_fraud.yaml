@@ -3,9 +3,9 @@ pillar: 01-computing-and-math
 title: Social Engineering & Corporate Fraud
 focus: BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading
 stats:
-  total: 87
+  total: 91
   code_provable: 11
-  informal_only: 76
+  informal_only: 80
   diamond_s3: 24
 walls:
   - id: FRAUD-171
@@ -954,6 +954,30 @@ walls:
     why: Forgers deliberately exploit Nazi-era archival gaps with fabricated gallery stickers and staged 1920s-camera photographs; once one prominent connoisseur endorses and a museum exhibits the work, subsequent buyers treat the citation loop as verified provenance.
     proof: "Wolfgang Beltracchi (SPIEGEL 2012; 2011 Cologne conviction on 14 works out of 55 suspect paintings): forged \"Jägers/Knops\" collections, fake Flechtheim stickers, and 1920s-film photos fooled Centre Pompidou ex-director Werner Spies on 7 fake Max Ernsts and collectors Steve Martin & Reinhold Würth."
     src: https://www.spiegel.de/international/germany/spiegel-interview-with-wolfgang-beltracchi-confessions-of-a-genius-art-forger-a-819934.html
+  - id: FRAUD-173
+    subdomain: ico_shortfall_concealment
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: closing a public token offering or capital raise that misses its stated minimum target or relies on an insider backstop commitment
+    forbid: NEVER conceal a failed fundraising or ICO target shortfall while allowing founders to skip publicly promised personal backstop purchases.
+    instead: Publish audited final raise proceeds and on-chain proof of any committed founder backstop settlement immediately at offering close, or automatically refund subscribers via escrow.
+    why: Hiding an initial capital shortfall distorts circulating supply, overstates treasury runway to subsequent depositors, and normalizes deceptive public disclosures from inception.
+    proof: "Celsius Examiner Report (Feb 2023): During Celsius's 2018 ICO, the company failed to raise its anticipated $50 million target, never disclosed the deficit publicly, and CEO Alex Mashinsky never purchased the 11.7 million token shortfall he had committed to cover."
+    src: https://natlawreview.com/article/celsius-bankruptcy-case-february-2-2023
+  - id: FRAUD-174
+    subdomain: discretionary_admin_lulling
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: remediating community discovery of unlocked admin privileges or discretionary treasury withdrawal access in a DeFi protocol
+    forbid: DO NOT rely on management AMA pledges of advance public notice as a substitute for cryptographic smart-contract custody locks on treasury or LP reserves.
+    instead: Eliminate admin withdrawal keys on-chain immediately or transfer LP tokens to an immutable timelock rather than issuing verbal or social-media pre-disclosure promises.
+    why: Verbal transparency pledges leave technical expropriation paths fully intact; under market stress or greed, insiders routinely bypass social commitments while investors mistakenly price the promise as a hard technical constraint.
+    proof: "SEC v. SafeMoon LLC (1:23-cv-08138, para. 70): After SafeMoon plunged nearly 50% on April 21, 2021 over unlocked LP control, Karony and Smith promised AMA viewers they would disclose any LP usage \"ahead of time,\" then silently withdrew >$1.2M in BNB and SFM on May 6, 2021 with zero disclosure."
+    src: https://www.sec.gov/files/litigation/complaints/2023/comp-pr2023-229.pdf
   - id: FRAUD-057
     subdomain: persuasion_authority_exploitation
     tier: B
@@ -976,3 +1000,28 @@ walls:
     why: When simulated phishes are indistinguishable from legitimate daily emails and failures trigger penalties, employees experience the program as an unfair trap, generating organizational pushback rather than progressive resilience; effective programs instead use non-punitive comprehension framing and graduated difficulty.
     proof: "Employee pushback against senior IT security team's role-targeted simulations mimicking daily work/social-media emails when framed as punitive tests in Security.SE #207389."
     src: https://security.stackexchange.com/questions/207389/when-is-phishing-education-going-too-far
+  - id: FRAUD-172
+    subdomain: exchange_treasury_commingling
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: operating a centralized trading venue alongside an affiliated market-making or proprietary hedge fund entity
+    forbid: NEVER commingle exchange customer deposits with an affiliated proprietary trading desk or hedge fund under shared omnibus bank or wallet accounts.
+    unless: customer funds are held in bankruptcy-remote segregated custody and any affiliate credit facility is fully overcollateralized with third-party custody and explicit opt-in consent
+    instead: Enforce legally segregated qualified-custodian client trust accounts with daily cryptographic proof-of-liabilities reconciliation and zero affiliate sweep permissions.
+    why: When an exchange shares omnibus custody with an affiliated trading desk, trading losses at the affiliate silently turn customer deposits into unbacked credit, creating a bank-run insolvency hidden behind normal exchange UI balances.
+    proof: "SEC v. Samuel Bankman-Fried (2022-219): FTX raised over $1.8 billion (~$1.1B from ~90 U.S. investors) while secretly diverting billions in customer deposits to Alameda Research for venture bets, real estate, and political donations."
+    src: https://www.sec.gov/newsroom/press-releases/2022-219
+  - id: FRAUD-175
+    subdomain: fabricated_onchain_adoption
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: citing real-world payment volume, merchant adoption, or enterprise partner integrations to sell native network tokens
+    forbid: NEVER market an off-chain commercial payment app as settling live retail transactions on your public blockchain without verifiable on-chain transaction proofs.
+    instead: Publish verifiable public block-explorer transaction hashes, settlement wallet addresses, and independent attestation reconciling reported merchant volume to on-chain state transitions.
+    why: Fabricated real-world settlement utility creates a false fundamental floor under speculative token demand, concealing zero organic fee velocity until litigation or forensic chain analysis exposes the database-only facade.
+    proof: "SEC v. Terraform Labs (SDNY fraud verdict & $4.5B settlement, April 2024): Do Kwon and Terraform repeatedly told investors that South Korean payment app Chai processed real-world transactions on the Terra blockchain, whereas SEC and South Korean probes established Chai transactions did not settle on Terra."
+    src: https://www.skadden.com/insights/publications/2024/01/the-distributed-ledger

@@ -3,9 +3,9 @@ pillar: 02-engineering-and-physical
 title: Real Estate & Construction
 focus: Structural collapses, defective materials, liens, zoning & leveraged busts
 stats:
-  total: 235
-  code_provable: 41
-  informal_only: 194
+  total: 238
+  code_provable: 42
+  informal_only: 196
   diamond_s3: 41
 walls:
   - id: REAL-009
@@ -1985,6 +1985,20 @@ walls:
     why: Even with zero prior delinquency, exit-rate repricing compresses debt proceeds sized to 1.25x DSCR on 30-year amortization and 65% LTV, creating a multi-million-dollar equity shortfall at maturity that forces either fresh sponsor cash-in or transfer to special servicing.
     proof: "CRED iQ's December 2026 loan-level analytics showed 62% of maturing 2021-2022 multifamily loans ($18.4B at a 3.38% median coupon) need $2.2B in new equity to refinance (e.g., Austin's 1,072-unit Monterey Ranch at a 2.60% Fannie Mae coupon earning $7.4M NOI supports ~$84M against $134M due Oct. 2028), while 82% of the $13.9B in 2027 CMBS loans failing the refinance test were still current."
     src: https://cred-iq.com/blog/
+  - id: REAL-440
+    subdomain: structural_steel_connections
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: physics_fea_sim
+    if: Designing multi-story steel-framed buildings with widely spaced upper-floor columns and cantilevered perimeter bays supporting concrete slabs.
+    forbid: NEVER leave cantilevered exterior steel framing bays untied to rigid interior structure or omit engineer-of-record review of primary upper-floor steel connections.
+    unless: Cantilever spans are short, self-equilibrating back-spans anchored continuously to verified rigid frames with stamped connection calculations.
+    instead: Detail positive axial and moment tie-backs from perimeter cantilevers into stiff core framing and enforce stamped engineer-of-record connection capacity checks on every transfer beam and splice.
+    why: Untied perimeter cantilevers and over-spaced columns amplify rotation and shear at under-reviewed upper-floor connections, triggering sudden connection failure that cascades downward through partially cured decks.
+    proof: "Hard Rock Hotel New Orleans (October 12, 2019; OSHA willful violation against Heaslip Engineering LLC): upper-floor vertical columns were spaced too far apart, cantilevers exceeded specs, exterior bays failed to tie into rigid lower framing, and 16th-floor connections were inadequately reviewed (3 dead)."
+    src: https://www.enr.com/articles/49097-osha-cites-engineer-10-contractors-for-violations-before-hard-rock-collapse
   - id: REAL-038
     subdomain: capital_allocation_hold_vs_sell
     tier: A
@@ -2557,6 +2571,32 @@ walls:
     why: "Under 40 CFR 312.20(a)-(b), the overall report expires at one year, but five core elements expire at 180 days, silently rendering a 7-to-11-month-old report legally non-compliant; likewise, reusing a seller's report without updating buyer-specific 312.20(c) knowledge destroys AAI."
     proof: Under 40 CFR 312.11 and 312.20(a)-(c) (87 FR 76578 and 89 FR 52389), ASTM E1527-13 expired Feb. 13, 2024 and E2247-16 expired June 24, 2025, while any Phase I whose interviews, lien search, government records review, visual inspection, or EP declaration is >180 days old at closing fails AAI despite sitting inside the 1-year window.
     src: https://isienvironmental.com/blog/what-is-a-phase-i-environmental-site-assessment-report/
+  - id: REAL-438
+    subdomain: concrete_bridge_construction
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Casting concrete truss diagonals and nodes onto a previously cured concrete deck slab across a construction joint carrying high inclined strut forces.
+    forbid: NEVER leave a precast or staged concrete truss-to-deck nodal cold joint smooth-troweled or omit amplitude-verified surface roughening and shear-friction dowels across the interface.
+    unless: The entire truss node and deck segment are cast monolithically in a single continuous pour without a cold joint.
+    instead: Enforce specified macro-roughened aggregate amplitude on the cold-joint surface plus dedicated shear-friction reinforcement anchored across the joint, verified by an independent peer review of load and capacity calculations.
+    why: High horizontal compression components from diagonal truss members rely on aggregate interlock and clamping friction across construction joints; smooth cold-joint planes allow abrupt slip and shear plane separation.
+    proof: "FIU Pedestrian Bridge (March 15, 2018; NTSB/HAR-19/02): northern member 11/12 nodal cold joint had smooth rather than intentionally roughened concrete surfaces lacking shear-friction capacity, compounded by FIGG Bridge Engineers calculation errors and failed peer review (6 dead)."
+    src: https://www.enr.com/articles/48005-ntsbs-fiu-bridge-collapse-investigation-finds-many-problems
+  - id: REAL-439
+    subdomain: composite_steel_concrete_shoring
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Pouring elevated composite metal-deck concrete slabs onto under-designed or long-span upper-floor steel framing during multi-story construction.
+    forbid: NEVER strip temporary concrete-slab shoring within days of upper-floor pours—or work without shoring drawings on site—when steel beams depend on cured composite action.
+    unless: The bare steel framing alone is explicitly engineered and inspected to carry full wet concrete and construction live loads unshored.
+    instead: Maintain engineered multi-floor shoring and reshoring with approved drawings on site until concrete cylinder breaks confirm design strength, and verify bare non-composite steel capacity for wet concrete dead loads.
+    why: Early shoring removal (~3 days post-pour) dumps heavy immature concrete weight onto bare, non-composite steel beams before the slab develops stiffness or bond, overloading under-designed members into progressive collapse.
+    proof: "Hard Rock Hotel New Orleans (October 12, 2019; OSHA citations): 16th-floor steel beams were severely under-designed, beam shoring/falsework plans were missing on site, and temporary shores were stripped as early as 3 days post-pour before upper floors collapsed (3 workers killed)."
+    src: https://www.osha.gov/news/newsreleases/dallas/20200403
   - id: REAL-263
     subdomain: sponsor_underwriting_audit
     tier: B

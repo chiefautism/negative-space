@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Physics & Hard Engineering
 focus: Aerospace, civil, structural, nuclear, thermal & control-system disasters
 stats:
-  total: 103
-  code_provable: 56
-  informal_only: 47
-  diamond_s3: 40
+  total: 109
+  code_provable: 61
+  informal_only: 48
+  diamond_s3: 43
 walls:
   - id: PHYS-009
     subdomain: geotechnical_computational_mechanics
@@ -296,6 +296,48 @@ walls:
     why: Grid power outages during severe hurricanes disable powered damping mechanisms at peak wind demand, while static face-wind tables miss across-wind vortex-shedding dynamic moments that Database-Assisted Design proved can exceed along-wind overturning moments.
     proof: "Citicorp Center crisis (1978) & NIST DAD reanalysis (2019): Crediting Citicorp's powered tuned mass damper only raised collapse threshold from a 16-year to a 55-year storm (and failed if power went out during Hurricane Ella); NIST's 2019 DAD study (500 pressure sensors at 1,000 Hz) proved 1970 NYC static face-wind tables (20–35 psf) missed dominant across-wind vortex-shedding overturning moments."
     src: https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case
+  - id: PHYS-156
+    subdomain: structural_steel_connections
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Evaluating a shop-drawing change on multi-tier suspended walkways where a continuous hanger rod is split into staggered rods terminating at an intermediate box beam.
+    forbid: NEVER approve splitting a continuous multi-tier tension hanger rod at an intermediate beam without recalculating that intermediate beam connection for the cumulative lower-tier loads.
+    unless: The intermediate beam flange, web, and weld seam are explicitly sized and stiffened for the sum of all suspended tiers below it.
+    instead: Keep the tension rod continuous through the upper beam so each level transfers only its own reaction, or redesign the intermediate box beam and washer seat for N times cumulative dead plus live loads.
+    why: Offsetting a continuous rod onto two separate rods routes the entire lower walkway weight through the upper box beam before entering the ceiling rod, doubling shear and pull-through stress at the upper nut-washer interface.
+    proof: "Hyatt Regency Kansas City (July 17, 1981; NBS/NIST): splitting continuous 4th-to-2nd floor hanger rods doubled the 4th-floor box-beam connection load, cutting ultimate capacity from ~60% to ~31% of code and killing 114 people."
+    src: https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf
+  - id: PHYS-158
+    subdomain: prestressed_concrete_trusses
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: physics_fea_sim
+    if: Structural cracking appears and grows at a post-tensioned concrete truss-to-deck nodal connection after span placement or dead-load transfer.
+    forbid: NEVER re-tension post-tensioning rods inside a cracked concrete truss diagonal to close structural cracks while the span carries dead load and traffic remains open below.
+    unless: The span is fully unloaded on falsework and independent peer-reviewed calculations confirm the cracked node can resist the added horizontal PT shear component.
+    instead: Immediately close the roadway underneath, install temporary shoring under the span, and complete a full nodal strut-and-tie and interface shear-friction recalculation before altering any tendon forces.
+    why: Increasing post-tensioning force in an inclined truss diagonal injects additional horizontal shear directly into the already fractured truss-to-deck nodal joint, driving the compromised concrete interface past residual shear capacity.
+    proof: "FIU Pedestrian Bridge (March 15, 2018; NTSB/HAR-19/02, FIGG Bridge Engineers): crew re-tensioned PT rods inside diagonal member 11 while SW 8th Street remained open, triggering instant nodal shear failure at the member 11/12 node (6 dead, 10 injured)."
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf
+  - id: PHYS-160
+    subdomain: offshore_structural_fatigue
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: physics_fea_sim
+    if: Designing fixed bottom-founded offshore platforms in deep open-ocean water (~185 ft) where slender tubular legs rely on submerged lateral X-bracing.
+    forbid: NEVER use un-preloaded underwater pin-connected X-bracing joints to laterally stabilize slender deep-water offshore legs exposed to continuous cyclic ocean waves.
+    unless: The offshore structure sits in shallow sheltered water or uses tensioned cables/rigid welded nodes with zero reversible pin backlash.
+    instead: Use rigid full-penetration welded tubular K/X-node jacket joints qualified against high-cycle saltwater corrosion-fatigue curves, eliminating slack-prone submerged pin clearances.
+    why: Any clearance inside submerged pin joints turns reversing ocean wave loads into millions of impact-hammering cycles, accelerating fretting wear, stress concentration, and fatigue fracture until lateral bracing disconnects.
+    proof: "Texas Tower No. 4 (January 15, 1961; U.S. Air Force / Senate Preparedness Subcommittee): standing in 185 ft of water 63 miles off Long Island, underwater pin-connected X-bracing hammered and fatigued from cyclic Atlantic waves, collapsing in a winter storm (28 dead)."
+    src: https://www.pdhengineer.com/texas-tower-collapse-2026-december/
   - id: PHYS-079
     subdomain: containment_sump_debris_transport
     tier: S
@@ -1076,6 +1118,34 @@ walls:
     why: "Cross-solver rod contacts are mediated by an external coupler softer than either solver's native contact enforcement; reducing dt does not mitigate the sink depth, so thin underlying wires exceed the half-radius PEN_FAIL threshold."
     proof: "alloy docs/known_gaps/rod-chain-on-elastic-rod-sinks.md: a 4 mm chain rod resting across a 1.5 mm clamped VBD copper wire sank 1.5 mm (100% radius) at both dt=0.01 and 0.005 s, latching PEN_FAIL at 0.285 s; across a 3 mm wire it sank 2.5 mm (84% radius)."
     src: https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-chain-on-elastic-rod-sinks.md
+  - id: PHYS-157
+    subdomain: structural_steel_connections
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: physics_fea_sim
+    if: Supporting suspended floor beams via threaded hanger rods passing vertically through built-up hollow box beams made from two welded channels.
+    forbid: NEVER seat a high-load tension hanger nut and washer directly against the welded longitudinal flange seam of a hollow box beam built from toe-to-toe steel channels.
+    unless: Load levels are negligible or full-penetration internal diaphragms transfer bearing directly into both channel webs without flexing the flange tips.
+    instead: Insert full-depth internal bearing stiffener plates inside the box section or use an open wide-flange section with thick spreader plates verified against flange bending and weld-seam tearing.
+    why: Seating a small washer directly over a toe-to-toe channel weld seam concentrates vertical bearing onto unsupported thin flange tips and the longitudinal weld throat, causing local curling and weld unzipping far below rod yield.
+    proof: "Hyatt Regency Kansas City (July 17, 1981; NBS/NIST): even the original single-rod toe-to-toe twin-channel box-beam detail achieved only ~60% of Kansas City Building Code capacity before the two-rod change reduced it to ~31% (114 dead, 216 injured)."
+    src: https://www.govinfo.gov/content/pkg/GOVPUB-C13-14d3d8005fa5ca3b6bfbff927e5f644c/pdf/GOVPUB-C13-14d3d8005fa5ca3b6bfbff927e5f644c.pdf
+  - id: PHYS-159
+    subdomain: bridge_pier_vessel_allision
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Operating pre-1980s non-redundant truss or cable-stayed bridges across commercial shipping channels transited by post-Panamax cargo vessels.
+    forbid: NEVER leave fracture-critical main channel piers of legacy long-span bridges defended only by lightweight fenders once deep-draft vessel displacement exceeds original design assumptions.
+    unless: Bridge piers sit in shallow water or behind natural shoals physically impassable to deep-draft commercial vessels.
+    instead: Run modern vessel-impact probability and kinetic-energy assessments and install independent sacrificial concrete or rock-filled dolphins engineered to deflect or arrest loaded ship bows before pier contact.
+    why: Vessel impact energy scales linearly with mass and quadratically with velocity, so modern 200+ million-pound container ships shatter legacy pier fenders and shear non-redundant piers, triggering progressive span collapse.
+    proof: "Francis Scott Key Bridge (March 26, 2024; NTSB): Pier 17 protection was overwhelmed by the 984-ft, 213-million-pound loaded container ship M/V Dali after electrical blackout, collapsing the main truss spans and killing 6 road-maintenance workers."
+    src: https://www.ntsb.gov/news/press-releases/Pages/NR20251118.aspx
   - id: PHYS-040
     subdomain: articulation_driveline_slip_joint_lubrication
     tier: A
@@ -1186,6 +1256,19 @@ walls:
     why: PWSCC propagates circumferentially as well as axially, creating a non-isolable nozzle-ejection LOCA hazard, and empirical susceptibility rankings based on bulk head temperature cannot bound hidden boric-acid wastage beneath crusty deposits or insulation.
     proof: After both axial and circumferential CRDM nozzle cracks were found at Oconee 1 & 3 and Arkansas Unit 1 (Nov 2000-Apr 2001), NRC Bulletin 2001-01 ordered high-susceptibility plant inspections by Dec 31, 2001 and prepared a Davis-Besse shutdown order, but granted a deferral until Feb 16 / March 2002—when outage inspection uncovered severe RPV head degradation (MIT 22.091 Lec 21, 2008).
     src: https://ocw.mit.edu/courses/22-091-nuclear-reactor-safety-spring-2008/11aa2b738227449b41cb659620d7da1b_MIT22_091S08_lec21.pdf
+  - id: PHYS-161
+    subdomain: offshore_structural_integrity
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: "An offshore platform exhibits severe chronic sway (\"Old Shaky\") or confirmed underwater X-bracing failure following a major hurricane."
+    forbid: NEVER keep personnel stationed aboard an offshore platform after storm inspection reveals failed subsea lateral bracing or chronic low-frequency structural vibration.
+    unless: Redundant independent structural paths have been verified by divers and structural analysis to survive the peak seasonal storm return period.
+    instead: Evacuate all operational personnel immediately upon confirming loss of primary subsea bracing redundancy and keep the facility unmanned until full structural capacity is restored.
+    why: Losing primary underwater bracing multiplies the effective unbraced buckling length of slender legs, dropping lateral collapse resistance below routine winter storm wave forces even before visible topside distress worsens.
+    proof: "Texas Tower No. 4 (1961 Senate Preparedness Investigating Subcommittee chaired by Sen. John Stennis): despite chronic vibration (\"Old Shaky\"), September 1960 Hurricane Donna damage, and crew requests to evacuate, TT-4 remained manned until collapsing on Jan 15, 1961 (28 dead)."
+    src: https://www.govinfo.gov/app/details/CHRG-87shrg70733
   - id: PHYS-134
     subdomain: subsea_cable_recovery_mechanics
     tier: B

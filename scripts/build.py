@@ -316,7 +316,7 @@ def write_domain_yaml(path: Path, doc: dict) -> None:
     items = sorted(
         doc["walls"],
         key=lambda x: (
-            0 if int(x["surprisal"]) >= 3 else 1,
+            -int(x["surprisal"]),
             -int(x.get("confirmations", 1)),
             0 if x["tier"] == "S" else (1 if x["tier"] == "A" else 2),
             0 if x["proof_mode"] == "code_provable" else 1,
@@ -405,7 +405,7 @@ def build_trees(domain_docs: dict[str, dict]) -> list[dict]:
             items = sorted(
                 by_node[n_slug],
                 key=lambda r: (
-                    0 if int(r["surprisal"]) >= 3 else 1,
+                    -int(r["surprisal"]),
                     -int(r.get("confirmations", 1)),
                     0 if r["tier"] == "S" else (1 if r["tier"] == "A" else 2),
                     r["id"],
@@ -498,12 +498,14 @@ def main() -> None:
     idx_lines = [
         "# negative-space — Compact Always-On Domain Index (<170 lines)",
         "# Pure YAML data repo: grep data/domains/<domain>.yaml or trees/<domain>.yaml directly (zero CLI, zero install).",
-        "version: 4.0.0",
+        "version: 5.0.0",
         "stats:",
         f"  total_walls: {total}",
         f"  code_provable: {cp_count}",
         f"  informal_only: {inf_count}",
         f"  diamond_s3: {s3_count}",
+        f"  practitioner_s2: {surprisals[2]}",
+        f"  foundational_s1: {surprisals[1]}",
         f"  with_unless_boundary: {with_unless}",
         f"  with_instead_escape: {with_instead}",
         f"  multi_source_confirmed: {multi_confirmed}",

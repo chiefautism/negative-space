@@ -3,11 +3,25 @@ pillar: 03-business-and-markets
 title: Corporate Accounting & Tax Audits
 focus: WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s
 stats:
-  total: 180
-  code_provable: 4
-  informal_only: 176
-  diamond_s3: 62
+  total: 207
+  code_provable: 8
+  informal_only: 199
+  diamond_s3: 69
 walls:
+  - id: ACCT-263
+    subdomain: venture_debt_service_solvency
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: A pre-profit fintech or tech-enabled services startup draws senior secured credit facilities alongside equity rounds to fund recurring operating losses and working-capital gaps.
+    forbid: NEVER use senior secured debt facilities to finance negative gross margins or recurring operating burn rather than self-liquidating working capital or revenue-backed assets with >2.0x debt-service coverage.
+    unless: Debt is structured as a non-recourse SPV receivables warehouse where borrower defaults are ring-fenced from the parent operating entity.
+    instead: Restrict debt exclusively to ring-fenced asset-backed facilities with matched maturities, maintain unrestricted cash exceeding 100% of total debt principal until EBITDA turns positive, and model 300+ bps rate-shock covenants.
+    why: Unlike equity, venture debt carries hard amortization schedules, MAC clauses, and senior liquidation priority—so when equity markets freeze, debt service drains remaining cash and forces an abrupt creditor-driven shutdown or asset seizure.
+    proof: Both Bench Accounting ($65.4M in liabilities, >$51M owed to National Bank of Canada vs. $2.8M cash at Dec 2024 collapse) and Plastiq (missed interest on $43M debt leading to May 2023 Chapter 11) collapsed rapidly once equity raises stalled under senior debt obligations.
+    src: https://techcrunch.com/2025/02/05/bench-burned-through-135-million-before-shutting-down/
   - id: ACCT-043
     subdomain: litigation_contingency_footnote_bankruptcy_lag
     tier: S
@@ -635,6 +649,70 @@ walls:
     why: "IRC §6672 'responsible person' status turns on functional control over disbursement priority rather than officer title or stock ownership; third parties outside the corporation who dictate paying vendors over the IRS pierce all corporate boundaries and become 100% jointly and severally liable for unpaid employee withholding."
     proof: Per U.S. Bankruptcy Court SBSE Associate Area Counsel outline (2008), §6672 TFRP liability has been sustained against outside lenders (Adams v. United States, 504 F.2d 73 (7th Cir. 1974)), accounting firms (Quattrone Accountants, Inc. v. IRS, 895 F.2d 921 (3d Cir. 1990)), sureties (McCarty v. United States, 437 F.2d 961 (Ct. Cl. 1971)), and bookkeepers controlling disbursement priority (Bax v. United States, 92-2 U.S.T.C. ¶ 50,354).
     src: https://www.wieb.uscourts.gov/sites/default/files/chambers/svk/LouJones/lj12.9.08outline.pdf
+  - id: ACCT-243
+    subdomain: compliance_audit_vs_seller_note_hedge
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Acquiring a healthcare, reimbursement-heavy, or compliance-regulated business where a seller note is expected to offset unknown compliance risks
+    forbid: NEVER assume a large seller note hedges against billing fraud or skimp on specialized regulatory/billing auditors during diligence
+    unless: Revenue is 100% private-pay POS with zero third-party insurer, Medicaid, or government reimbursement audits or clawback exposure.
+    instead: Hire top-tier specialized regulatory/billing auditors rather than budget generalists, investigate every explained-away billing discrepancy without deferring to seller narratives, and if fraud emerges post-close, compare net litigation recovery against operational EBITDA rebuild before spending years in court
+    why: A seller note does not reimburse lost working capital, regulatory clawbacks, or the operational hole left when a clinical seller must be removed for fraud; worse, litigating against a judgment-proof or fleeing seller distracts leadership when rebuilding EBITDA creates far higher equity value at exit multiples.
+    proof: "Jason Jackson's search fund bought Unified Dental thinking it did $7M rev / $1.5M SDE, using 50% seller note as a hedge and hiring a $9K billing auditor instead of a $20K firm (who let the seller explain away $10K in discrepancies); weeks post-close a $17/hr employee exposed Medicaid fraud—true numbers were $4.5M rev / -$500K EBITDA—requiring firing half the 90-person staff over 18 months (and dropping a $1M lawsuit after investor math showed $166K EBITDA growth at 6x equaled the recovery)."
+    src: https://acquiringminds.co/articles/jason-jackson-futaleufu-partners
+  - id: ACCT-247
+    subdomain: customer_concentration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating customer concentration in manufacturing, tool-and-die, or multi-SKU B2B acquisitions where top accounts sit near 10%-15% of revenue
+    forbid: DO NOT rely solely on top-line revenue percentage (10%-15% rule of thumb) to declare customer concentration safe during acquisition underwriting
+    unless: Gross and contribution margins are verified to be uniform within +/-5 percentage points across every customer cohort in the QoE
+    instead: Calculate customer-level gross margin and contribution-margin/EBITDA concentration across the top 10 customers before pricing or leveraging the acquisition
+    why: One high-margin legacy customer representing only 10%-15% of revenue can supply ~50% of total EBITDA when remaining accounts are low-margin filler; losing that account cripples debt-service capacity while revenue barely appears concentrated on paper
+    proof: Scott Duncan acquired F&M Tool and Die ($3.6M-$4.2M revenue, ~25% / $1M-$1.2M EBITDA) believing its top client at 10%-15% of revenue met safe SBA thresholds; that single client generated closer to 50% of EBITDA, and when it stopped buying, half of earnings vanished, driving a 7-year collapse to zero and personal bankruptcy.
+    src: https://acquiringminds.co/articles/scott-duncan-f-m-tool-and-die
+  - id: ACCT-252
+    subdomain: erp_architecture_mismatch
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: "Migrating a retail or distribution business whose operational workflows track inventory differently than the target ERP's native data schema."
+    forbid: "DO NOT customize a standardized ERP's core accounting model to replicate a fundamentally incompatible legacy valuation logic."
+    unless: The variance is isolated to a read-only reporting view rather than core general-ledger, purchasing, and inventory-posting tables.
+    instead: "Either adapt business processes to the ERP's native purchase/cost model prior to implementation or select an ERP/federated layer built for the native valuation logic."
+    why: "Bending an ERP's core inventory-valuation engine via heavy custom ABAP/extensions breaks upgrade paths and creates combinatorial regression bugs across pricing, tax, and replenishment modules until complexity kills the project."
+    proof: "Lidl spent 7 years and wrote off ~EUR 500M abandoning its SAP Retail project in 2018 because SAP natively tracked inventory at purchase price while Lidl's operations tracked inventory at retail/shelf price, causing unsustainable custom code."
+    src: https://www.henricodolfing.ch/en/case-study-12-lidls-e500-million-sap-debacle/
+  - id: ACCT-258
+    subdomain: ma_tax_structuring
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Selling a C-corp SaaS company held for 5+ years where founders expect federal capital-gains exclusion under Qualified Small Business Stock (QSBS) rules
+    forbid: DO NOT defer asset-vs-stock purchase structure negotiation until definitive APA drafting when sellers rely on QSBS Section 1202 tax exclusion.
+    unless: "Target is an LLC/S-corp ineligible for QSBS or buyer pays an explicit cash gross-up covering the seller's incremental ordinary/corporate double-tax spread."
+    instead: Lock in Stock Purchase Agreement structure (and any Section 338(h)(10) step-up price gross-up) explicitly in the LOI term sheet before entering exclusive due diligence.
+    why: Buyers default to asset purchases to obtain tax depreciation step-ups and leave historical liabilities behind, which automatically voids QSBS stock-sale treatment and destroys after-tax proceeds at the closing table.
+    proof: ZoomShift founder Jon Hainstock (now Quiet Light advisor) nearly lost his 7-figure bootstrapped SaaS exit at the goal line in late 2019 when the PE buyer drafted an asset purchase instead of a stock sale, disqualifying hundreds of thousands of dollars in QSBS tax savings until late renegotiation.
+    src: https://www.jonhainstock.com/blog/sell-saas-business
+  - id: ACCT-264
+    subdomain: off_book_liability_masking
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: recording internal exchange liabilities, fiat-settlement balances, or historical ledger migrations across corporate entities
+    forbid: NEVER reallocate related-party deficits into generically named internal sinkhole subaccounts that strip corporate affiliate identifiers from ledger queries.
+    instead: Bind every internal account ID at database-schema level to a verified beneficial-owner entity key and block balance transfers into unowned legacy or alias accounts without dual-control audit signoff.
+    why: Ledger queries, auditor exports, and investor diligence filter liabilities by known affiliate identifiers; stripping entity tags from a sinkhole subaccount hides multi-billion-dollar insolvency in plain sight on the production database.
+    proof: "CFTC & SEC complaints against FTX (Dec 2022): SBF directed executives to bury Alameda's ~$8B mid-2022 fiat liability inside an unlabeled internal account (`fiat@ftx.com` / \"FTX fiat old\", nicknamed \"the weird Korean account\") lacking `*@alameda-research.com` tags."
+    src: https://www.theblock.co/news/business/2022-12-15-ftx-used-weird-korean-account-to-mask-alameda-liabilities-cftc-says-195261
   - id: ACCT-144
     subdomain: factoring_concentration_cap_cliff
     tier: A
@@ -691,6 +769,19 @@ walls:
     why: IRC §1(h)(7) taxes the non-excluded portion of 50% (3-year) or 75% (4-year) QSBS gains at a 28% statutory maximum plus 3.8% NIIT (31.8% vs 23.8% standard LTCG); additionally, pre-conversion LLC/S-corp built-in appreciation is locked out of §1202 via FMV basis under §1202(i), exceeding the $15M annual issuer cap sets future-year exclusion to zero, and California completely ignores §§1202 and 1045.
     proof: Per Madras Accountancy analysis of post-July 4, 2025 IRC §1202 tiered rules and IRC §1(h)(7), selling QSBS with an $8,000,000 gain at Year 3 (50% exclusion) taxes the unexcluded $4,000,000 at 31.8% (28% + 3.8% NIIT) for $1,272,000 federal tax (15.9% effective rate vs 0% at Year 5), while California taxes 100% of the gain.
     src: https://madrasaccountancy.com/blog-posts/qsbs-and-the-qualified-small-business-stock-exclusion
+  - id: ACCT-267
+    subdomain: discounted_token_underwriting
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: compensating market makers or ecosystem partners with large blocks of discounted or loaned issuer tokens
+    forbid: DO NOT structure service agreements as discounted, zero-cost-returnable token loans to trading firms that immediately distribute unlocked tokens to retail markets.
+    unless: the offering and secondary distribution are properly registered or covered by a verified valid securities-law exemption
+    instead: Structure compensation in transparent registered offerings or strictly locked vesting schedules subject to securities-law resale restrictions and statutory-underwriter compliance.
+    why: Free-option token loans let market makers act as undisclosed distribution conduits to retail buyers while carrying zero downside risk, dumping supply into hyped markets and triggering statutory underwriter liability.
+    proof: "SEC Order 33-11349 (Dec 20, 2024): From Nov 2019 to May 2022, Tai Mo Shan took LUNA token loans from Terraform with options to return at no cost or buy at a discount, then rapidly resold LUNA on U.S. platforms—acting as an unregistered statutory underwriter under Sections 5(a)/(c) and paying $73.45M disgorgement plus $36.73M penalty."
+    src: https://www.sec.gov/files/litigation/admin/2024/33-11349.pdf
   - id: ACCT-139
     subdomain: job_borrow_overbilling_illusion
     tier: S
@@ -715,6 +806,32 @@ walls:
     why: Booking-to-stay settlement lags create volatile, path-dependent balance-sheet remeasurement exposure across deferred merchant bookings and merchant accounts payable. Static or revenue-only forward hedges mismatch daily shifts in currency mix and cancellation timing, locking in unexpected P&L FX losses when rates swing.
     proof: "Expedia Group's FY2022 10-K discloses $40M in net foreign exchange rate losses in 2022 (and $48M in 2021) despite holding $2.8B notional in FX forwards, because the net asset/liability composition of foreign-denominated cash, AR, deferred merchant bookings, and merchant AP fluctuates daily."
     src: https://s202.q4cdn.com/757635260/files/doc_financials/2022/ar/EXPE2022-Annual-Report-FINAL.pdf
+  - id: ACCT-261
+    subdomain: baas_fbo_ledger_reconciliation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: sql_db_repro
+    if: A sponsor bank holds end-user funds in pooled For Benefit Of (FBO) custodial accounts while delegating individual sub-ledger accounting solely to a BaaS middleware vendor.
+    forbid: NEVER allow a BaaS middleware provider to maintain the sole authoritative sub-ledger for pooled bank FBO accounts without real-time, bank-owned shadow ledger replication and daily three-way reconciliation.
+    instead: Require the sponsor bank to ingest atomic transaction-level sub-ledger feeds, enforce a daily automated three-way invariant (SUM(end_user_balances) == bank_FBO_settled_cash), and freeze outbound sweeps immediately upon any break.
+    why: When middleware goes dark or enters bankruptcy, the physical cash at the bank decouples from digital ownership records; the bank cannot legally disburse pooled funds without risking over-distribution, trapping all customer deposits indefinitely.
+    proof: Synapse Financial Technologies filed Chapter 11 on April 22, 2024 with ~$265M owed to 100,000+ end-users against ~$180M held across partner banks like Evolve Bank & Trust, leaving an unexplained $60M-$96M shortfall reported by trustee Jelena McWilliams and the CFPB.
+    src: https://www.bankingdive.com/news/synapse-85-million-shortfall-partner-banks-mcwilliams/718796/
+  - id: ACCT-262
+    subdomain: unit_economics_gross_margin
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: A tech-enabled services startup combines proprietary software with in-house human operators (bookkeepers, clinicians, claims analysts) and sells subscriptions at flat SaaS pricing.
+    forbid: NEVER price a human-in-the-loop service at fixed software rates or value it on SaaS revenue multiples while variable operator labor hours scale linearly with customer count.
+    instead: Isolate and audit fully burdened labor COGS per account monthly, enforce tiered usage/complexity pricing that guarantees >60% contribution margin before scaling sales, and require automated workflow coverage thresholds before cutting prices.
+    why: If per-customer human labor and onboarding costs approach or exceed flat subscription fees, adding new ARR linearly expands operating losses and debt load rather than generating operating leverage.
+    proof: Bench Accounting grew revenue to ~$49M but burned ~$135M from 2012 to December 2024 because human bookkeeper costs crushed unit economics; Canadian insolvency filings revealed $65.4M in liabilities (including >$51M owed to National Bank of Canada) against only $2.8M in cash.
+    src: https://techcrunch.com/2025/01/16/failed-fintech-startup-bench-racked-up-over-65-million-in-debt-documents-reveal/
   - id: ACCT-041
     subdomain: securitization_lease_model_validation
     tier: S
@@ -1694,6 +1811,84 @@ walls:
     why: "The IRS need not pursue the employer first and corporate automatic stays do not shield officers; paying net wages hoping future revenue covers taxes, obeying a boss under threat of termination, or yielding to creditor coercion all satisfy §6672 'willfulness,' and the resulting 100% penalty is statutory non-dischargeable tax debt in personal Chapter 7/11 bankruptcy."
     proof: Per 11 U.S.C. §§523(a)(1)(A), 507(a)(8)(C) and United States v. Sotelo, 436 U.S. 268 (1978), plus Howard v. United States, 711 F.2d 729 (5th Cir. 1983), Kalb v. United States, 505 F.2d 506 (2d Cir. 1974), and La Salle v. U.S. Dept. of Treasury, 832 F.2d 390 (7th Cir. 1987), TFRP survives personal bankruptcy and is not excused by firing threats or lender coercion.
     src: https://www.wieb.uscourts.gov/sites/default/files/chambers/svk/LouJones/lj12.9.08outline.pdf
+  - id: ACCT-242
+    subdomain: unlicensed_revenue_cash_payroll_qoe
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating an owner-operated trades or rural blue-collar business priced under 3x SDE where the seller pulls back on transition commitments late in the deal
+    forbid: NEVER underwrite reported SDE without verifying trade-license legality of every revenue line and auditing off-book cash payroll or employee bonuses
+    unless: 100% of revenue runs through regulated third-party clearinghouses/franchisors with verified payroll-tax filings matching bank-cleared wages and zero cash disbursements.
+    instead: Verify state/municipal contractor licenses against every invoiced service code, interview technicians on compensation structure (W-2 vs cash bonuses), and treat any last-minute seller reduction in transition support as a hard stop triggering re-trade or walk-away
+    why: Revenue from unlicensed work cannot legally continue under a compliant buyer and cash bonuses paid off-book directly overstate sustainable EBITDA—instantly cutting true cash flow by >50% while triggering technician walkouts once cash pay ends.
+    proof: Dan Burnside acquired Parker Mechanical (rural Colorado HVAC) for $2.1M (<3x $800K reported SDE) after the seller backed out of a promised 3-month transition; on his first Saturday post-close he found 15% of revenue was illegal unlicensed plumbing and 15–25% of EBITDA was masked by unreported cash bonuses—erasing >50% of stated earnings before key-tech defections (1/3 of profit), 3x local competitors, and a 25-year-cool summer forced personal bankruptcy.
+    src: https://acquiringminds.co/articles/dan-burnside-parker-mechanical
+  - id: ACCT-245
+    subdomain: healthcare_billing_diligence
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Evaluating a healthcare or Medicaid-reimbursed SMB acquisition where billing compliance drives reported cash flow
+    forbid: NEVER hire a budget solo billing auditor or allow the seller to explain away flagged Medicaid/insurance claim anomalies during diligence
+    unless: The acquisition is strictly an asset purchase of equipment/real estate with zero legacy payer numbers, zero inherited receivables, and independent payor re-credentialing
+    instead: Retain an accredited healthcare compliance and billing-audit firm ($20,000+ tier) with zero seller intermediation to sample raw claims against clinical charts and payer audit correspondence
+    why: Budget auditors can be talked past compliance red flags by a persuasive seller; once fraudulent Medicaid claims are stripped out post-close, a supposed $1.5M SDE practice flips deeply negative (-$500k/yr) and exposes the buyer to payer clawbacks and criminal probes
+    proof: Jason Jackson (Unified Dental Care, Detroit) saved money by hiring a $9,000 independent billing auditor instead of a $20,000 firm; the auditor let the seller explain away red flags, and weeks post-close Medicaid fraud flipped $1.5M expected SDE into roughly -$500,000/yr losses (seller later extradited from the Dominican Republic).
+    src: https://acquiringminds.co/articles/jason-jackson-futaleufu-partners
+  - id: ACCT-255
+    subdomain: qoe_physical_diligence
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Acquiring a manufacturing, distribution, or emerging-market add-on where working capital and balance-sheet inventory drive enterprise value.
+    forbid: DO NOT close an asset-heavy or cross-border add-on acquisition relying solely on audited financial statements without an independent physical inventory and channel count.
+    unless: The purchase price is structured with an escrow or holdback exceeding 50% of inventory value released only after post-close physical verification.
+    instead: Conduct an independent physical cycle count, warehouse site verification, and customer-confirmation audit as a hard condition precedent to closing.
+    why: Fraudulent sellers can fabricate paper invoices and ledger sub-balances across subsidiaries; only independent physical inspection of warehouses, serial numbers, and third-party customer confirmations catches fictitious inventory before cash leaves escrow.
+    proof: Caterpillar paid ~$653M for ERA Mining (Siwei) in mid-2012, then took a $580M goodwill impairment write-down in Jan 2013 after post-close physical inventory counts exposed multi-year coordinated accounting fraud at Siwei.
+    src: https://www.businessinsider.com/accounting-fraud-at-caterpillar-chinese-subsidiary-2013-1
+  - id: ACCT-256
+    subdomain: software_revenue_forensics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Evaluating a high-multiple software or tech-enabled add-on acquisition where reported organic growth and gross margins far exceed peers.
+    forbid: NEVER accept headline software ARR/margin metrics in M&A diligence without forensic disaggregation of hardware pass-throughs, reseller round-tripping, and revenue-recognition timing.
+    unless: "The target's cash collections match 100% of recognized recurring revenue directly from verified end-user bank receipts with zero channel intermediaries."
+    instead: Run forensic journal-entry testing on quarter-end spikes, reseller/VAR sell-through vs. sell-in, and capitalized R&D/hardware bundling before signing.
+    why: Reclassifying pass-through hardware or reciprocal reseller deals as software revenue artificially inflates gross margins and recurring multiples—meaning a buyer paying 10x+ revenue overpays by billions for zero-margin pass-through volume.
+    proof: HP acquired Autonomy for $11.1B in late 2011 and recorded an $8.8B write-down ~1 year later, attributing >$5B to pre-close accounting improprieties including allegedly mischaracterizing low-margin hardware sales as high-margin software revenue.
+    src: https://www.theguardian.com/business/2012/nov/20/hewlett-packard-autonomy-improprieties-writedown
+  - id: ACCT-257
+    subdomain: saas_ma_financial_dd
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Bootstrapping a multi-entity SaaS (e.g., US and foreign subsidiaries) toward a marketplace or PE exit under a 60-to-90-day exclusivity LOI
+    forbid: DO NOT go to market on Acquire.com or with PE buyers using multi-entity cash-basis books without pre-built accrual P&Ls and payment-to-ledger reconciliation.
+    unless: Sub-$100K single-entity Stripe-only micro-SaaS sold all-cash with zero deferred annual contracts where raw processor exports suffice.
+    instead: Convert to accrual accounting, consolidate intercompany ledgers, and reconcile Stripe/bank payouts to MRR/ARR cohorts 6–12 months before listing so diligence data rooms answer QoE requests within days.
+    why: Scrambling to build accrual P&Ls across entities mid-diligence steals founder bandwidth from growth, causing trailing revenue to decelerate while late financial responses erode buyer trust and kill the LOI.
+    proof: "Growth-X (Riccardo Pisano & Roy Mor, >500 B2B clients, 11 employees, $0 raised) listed on Acquire.com and signed 3 LOIs over 2 years; the first two deals collapsed after 3 months of diligence because cash-basis books across US and Israeli entities stalled P&L generation and slowed growth (\"I lost millions on two pages of numbers\")."
+    src: https://practicalfounders.com/articles/saas-exit-financials-due-diligence/
+  - id: ACCT-259
+    subdomain: quality_of_earnings_dd
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Pricing an e-commerce or SaaS acquisition on a 3x–5x TTM EBITDA/SDE multiple from seller-supplied summary workbooks
+    forbid: "DO NOT accept seller-prepared EBITDA spreadsheets or \"one-time\" add-back schedules without rebuilding COGS and operating expense formulas directly from general ledger exports."
+    unless: Total deal size is sub-$50K and purchase price is below 1.5x verified cash deposits net of processor payouts.
+    instead: Perform an independent Quality of Earnings (QoE) rebuild mapping bank statements and monthly GL periods cell-by-cell so mis-referenced prior-year rows and recurring add-backs are stripped out before closing.
+    why: Because M&A prices multiply earnings by 3x–5x, every $1 of understated expense or recurring cost misclassified as a one-time add-back inflates enterprise value by $3–$5, turning minor spreadsheet errors into 30–50% valuation haircuts.
+    proof: On a $3.5M e-commerce acquisition priced at ~4x reported $900K TTM EBITDA, Ex-PwC QoE diligence uncovered a hidden formula error pulling prior-year expense data into recent high-cost months, cutting true EBITDA by 50% to $450K and reducing purchase price by ~$1.5M.
+    src: https://theaccountingway.com/case-studies/ma-due-diligence-saved-buyer-1-5m
   - id: ACCT-143
     subdomain: factoring_dilution_contra_setoff
     tier: A
@@ -1970,6 +2165,45 @@ walls:
     why: "Crossing the 3x Base Amount cliff converts ALL parachute payments above 1x Base Amount (not just the slice above 3x) into 'excess parachute payments' hit by a 20% non-deductible §4999 excise tax on the recipient plus total §280G corporate deduction loss; foreign corporations (§7701(a)(5)) with zero US deductions still expose US-taxpayer officers or 1% shareholders to the 20% excise tax."
     proof: Per Sullivan & Cromwell LLP analysis of IRC §§280G/4999 (Journal of Compensation and Benefits, July/Aug. 2017), a $100 Base Amount with $500 in CIC payments exceeds the $300 (3x) threshold and makes $400 (all excess over 1x) an excess parachute payment—triggering an $80 (20%) excise tax—and applies to foreign corporations with US-taxpayer DIs.
     src: https://www.sullcrom.com/SullivanCromwell/_Assets/PDFs/General/Friestedt_Journal_Compensation_Benefits_July_August_2017.pdf
+  - id: ACCT-248
+    subdomain: partner_credential_controls
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Acquiring a licensed trade contractor (electrical, HVAC, plumbing) where an outside master license holder is brought in as partner/qualifier to operate permits
+    forbid: DO NOT grant bank-disbursement, AP approval, or unchecked treasury authority to a credential-holding partner hired solely to satisfy trade licensing requirements
+    unless: The incoming buyer personally holds the state master trade license or hires a salaried W-2 qualifier with zero equity, zero check-signing power, and zero AP/AR system permissions
+    instead: Separate licensing/field authority from cash controls via buyer-only bank admin access, dual-signature disbursements, monthly bank reconciliations, and a Year-1 contracting working-capital reserve
+    why: "Combining an unvetted credentialed qualifier with construction working-capital lag creates asymmetric leverage: the license holder can embezzle cash while threatening operational shutdown if removed during Year-1 payroll crunches"
+    proof: While scaling Miller Companies from early electrical acquisition Gopher Electric ($500k purchase that posted a $300,000 Year-1 working-capital loss forcing retirement liquidation for payroll) to $12M revenue / $3M EBITDA, Chandra Rao brought in a master electrician license partner who embezzled funds and had to be bought out.
+    src: https://acquiringminds.co/articles/chandra-rao-miller-companies
+  - id: ACCT-250
+    subdomain: inventory_cost_accounting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Acquiring an e-commerce, distribution, or physical-product business whose P&L reflects cash-basis inventory purchases or unverified COGS estimates
+    forbid: NEVER rely on QuickBooks cash-basis COGS or seller-stated inventory balances without SKU-level landed-cost reconciliation and dead-stock aging before closing
+    unless: The business is pure drop-ship/zero-inventory with automated per-order supplier invoice matching tied directly to bank settlements
+    instead: Conduct a physical SKU inventory count, restate accrual COGS by period using landed costs, and write down obsolete SKUs during pre-close QoE before locking the purchase price
+    why: Timing mismatches in inventory purchasing and misallocated landed costs artificially inflate gross margins and historical SDE; restating COGS accurately routinely cuts apparent earnings by ~20% and exposes stale unsalable stock
+    proof: "During due diligence on Jarom Wren's acquisition of Vanlife Outfitters (70% equity purchase with $150k down), cost-accounting errors forced restated financials that dropped reported SDE by roughly 20% (from over $1M down into the $750k-$1M range)."
+    src: https://acquiringminds.co/articles/jarom-wren-vanlife-outfitters
+  - id: ACCT-266
+    subdomain: ad_hoc_ledger_controls
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: operating a crypto or financial lending platform holding customer deposits across multiple trading strategies and wallet pools
+    forbid: NEVER manage multi-billion-dollar lending assets and liabilities in ad-hoc manual spreadsheets created retroactively under regulatory pressure.
+    unless: total balance-sheet assets are trivial during pre-launch prototype testing with zero external customer funds
+    instead: Maintain an immutable double-entry general ledger integrated directly with custody wallet APIs and external counterparty feeds with daily automated trial-balance closure from day one.
+    why: Manual spreadsheets lack double-entry integrity, timestamped audit trails, and real-time reconciliation, causing management to misprice asset-liability mismatches and fail to detect creeping insolvency until withdrawals freeze.
+    proof: "Celsius Examiner Report (Shoba Pillay, Case No. 22-10964 MG): Founded in 2017, Celsius did not begin tracking its balance sheet until May 2021 after confrontation with New Jersey's Bureau of Securities, and then relied on Google Sheets to track firm-wide positions."
+    src: https://tw.tradingview.com/news/cointelegraph:1ff68dd3f:0-celsius-had-insufficient-accounting-and-operational-controls-says-examiner/
   - id: ACCT-112
     subdomain: password_policy_audit_compliance
     tier: B
@@ -1992,3 +2226,119 @@ walls:
     why: "Auditors blindly mapping answers to checklist wording (such as \"MFA\") can fail to recognize equivalent technical implementations (such as describing TOTP and WebAuthn as \"2FA\"), creating unnecessary follow-up friction or mislogged gaps."
     proof: "HN veteran atonse in \"Our security auditor is an idiot (2011)\" (id=36382456), recounting a SOC 2 auditor re-asking \"do you have any MFA configured\" after hearing a minute-long explanation of TOTP and WebAuthn referred to as \"2FA\"."
     src: https://news.ycombinator.com/item?id=36382456
+  - id: ACCT-254
+    subdomain: erp_master_data_integrity
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Standing up a new retail footprint or integrating acquired store banners onto an automated SAP supply-chain and inventory engine.
+    forbid: NEVER launch an automated ERP replenishment system under compressed M&A timelines using unvalidated, manually entered SKU master data.
+    unless: Stores run manual human-reviewed ordering overrides until physical cycle counts verify SKU barcodes, case-pack counts, and vendor lead times.
+    instead: Enforce automated schema/dimension/unit-of-measure validation gates requiring >=99.5% master-data accuracy before enabling automated store replenishment.
+    why: "Automated replenishment amplifies master-data errors exponentially: wrong case-pack dimensions and lead times trigger phantom stockouts and duplicate purchase orders that choke warehouses while leaving store shelves bare."
+    proof: After acquiring 220 Zellers leaseholds ($1.8B) and opening 130+ stores in <2 years, Target Canada launched SAP with up to 70% inaccurate data across 75,000 SKUs—causing gridlocked DCs, empty shelves, a $7B write-off, and 17,600 layoffs.
+    src: https://meltingspot.io/en/blog/target-canada-erp-failure-7-billion-dollar-disaster
+  - id: ACCT-241
+    subdomain: wip_accounting_qoe_omission
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating a construction, contracting, or percentage-of-completion business financed with maximum SBA and conventional leverage
+    forbid: NEVER skip an independent Quality of Earnings and WIP job-costing audit on project-based or construction acquisitions to save diligence fees
+    unless: Target revenue is 100% cash-on-delivery transactional retail with audited GAAP statements and zero open multi-month contracts or WIP schedules.
+    instead: Commission an independent QoE that reconciles job-by-job Work-in-Progress (WIP) schedules, historical bid-to-actual gross margins, and 60–80+ day AR aging directly against bank deposits before waiving diligence contingencies
+    why: Sellers can artificially pull forward revenue and EBITDA right before a sale by under-bidding jobs or inflating percentage-of-completion WIP estimates; without a forensic QoE, the buyer inherits low-margin backlog and 60–80 day receivables that immediately breach working capital under fixed debt service.
+    proof: Justin Willess skipped a formal QoE on an $8.5M construction/janitorial acquisition ($12M rev, claimed $2.5M SDE) and relied on self-review with CPAs; post-close, inflated WIP reports and under-bid pre-sale contracts cut actual gross margins from 39% pro forma to 30% (~$1M lost profit), forcing him to drain his final $170K from his 401(k) for payroll before closing in Sept 2023.
+    src: https://acquiringminds.co/articles/justin-willess-construction-business
+  - id: ACCT-246
+    subdomain: qoe_and_wip_accounting
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Acquiring a project-based construction or contracting business ($8.5M+ EV) funded with personal retirement rollovers (ROBS) and SBA/conventional debt
+    forbid: NEVER skip a third-party Quality of Earnings (QoE) and Work-in-Progress (WIP) revenue-recognition audit to save $20,000 or accelerate deal closing
+    instead: Mandate an independent QoE with job-level WIP cost-to-complete tie-outs, bank-statement proof of cash, and verified net working capital pegs before waiving diligence contingencies
+    why: Percentage-of-completion and WIP schedules in contracting are trivially inflated on internal P&Ls to manufacture phantom $2.5M SDE; without a QoE, hidden margin compression and working capital deficits trigger immediate payroll insolvency even while top-line revenue grows
+    proof: Justin Willess skipped a $20,000 formal QoE when buying an $8.5M Northern Virginia construction/janitorial subcontractor ($12M revenue, $2.5M claimed SDE) using nearly $1M of 401(k) ROBS equity; post-close he found inflated WIP reports and thin margins, and despite growing revenue to $18M, the firm went bankrupt in September 2023, wiping out his $1M 401(k).
+    src: https://acquiringminds.co/articles/justin-willess-construction-business
+  - id: ACCT-249
+    subdomain: qoe_sde_addbacks
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Valuing an SMB from a broker Confidential Information Memorandum (CIM) add-back schedule at a 3x-5x SDE/EBITDA multiple
+    forbid: NEVER price an SMB acquisition or submit binding debt underwriting on unverified broker CIM add-backs, double-counted owner perks, or projected savings
+    unless: The seller presents audited GAAP financials paired with a sell-side QoE from an independent reputable firm whose workpapers are fully open to buyer re-verification
+    instead: Verify every add-back line item against raw invoices and bank statements in an independent QoE, budgeting for initial CIM numbers to swing +/-40% ($0.60-$1.40 per claimed dollar)
+    why: Valuation multiples amplify every dollar of bogus add-backs (a 4x multiple turns one $150,000 double-counted expense into $600,000 of excess purchase price), saddling the business with permanent debt service its real cash flow cannot support
+    proof: On Acquiring Minds, Guardian Due Diligence founder Elliott Holland documents that early SMB CIM financials are typically only +/-40% accurate ($0.60-$1.40 on the dollar) and demonstrates how a single flawed $150,000 add-back (such as mixing personal dividends into expenses) at a 4x multiple causes a $600,000 overpayment swing.
+    src: https://www.youtube.com/watch?v=_v541KduxDI
+  - id: ACCT-251
+    subdomain: erp_big_bang_cutover
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Consolidating multiple legacy ERP systems inherited from prior M&A rollups into a single S/4HANA or cloud ERP instance at a core distribution hub.
+    forbid: "NEVER force a \"big bang\" ERP cutover across unstandardized post-M&A manufacturing plants after internal UAT and integration tests have failed."
+    unless: All automated order-to-cash, WMS pick-pack-ship, and financial close integration tests pass 100% end-to-end shadow-volume runs for 30 days.
+    instead: Halt go-live on hard test-gate failures, stabilize business processes per entity first, and roll out incrementally by pilot plant or module with parallel run validation.
+    why: Overriding failed UAT gates during a big-bang cutover breaks physical order-to-cash execution at the hub, simultaneously halting customer shipments and corrupting SOX financial reporting controls.
+    proof: Operating ~21 ERPs across 50 entities post-Colomer/Elizabeth Arden buyouts, Revlon pushed a Feb 2018 SAP S/4HANA go-live in Oxford, NC despite failed tests—causing $64M in unfulfilled shipments, $53.6M in remediation costs, and internal-control weaknesses.
+    src: https://intent-solutions.ai/revlon-erp-failure/
+  - id: ACCT-260
+    subdomain: saas_arr_verification
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Auditing high-growth B2B SaaS ARR claims during M&A or late-stage investment due diligence
+    forbid: NEVER rely on summary ARR spreadsheets or PDF customer invoices during SaaS diligence without three-way reconciliation against bank deposits, live billing APIs, and customer confirmations.
+    unless: Target provides audited Big-4 GAAP financial statements with direct read-only billing-system API verification already completed.
+    instead: Pull raw Stripe/bank-feed cash receipts directly, cross-check against executed MSA/order-form PDFs, and verify top accounts via independent customer confirmation calls.
+    why: Manual ARR trackers and static invoice PDFs decouple easily from collected cash; unchecked spreadsheet overrides mask non-paying or churned contracts until post-close audits trigger massive valuation write-downs and litigation.
+    proof: "HeadSpin CEO Manish Lachwani fabricated/altered customer invoices and spreadsheet trackers to inflate SaaS ARR past a $1B+ valuation; a post-discovery internal audit slashed HeadSpin's valuation by 70% to $300M, forced investor repayments, and led to SEC fraud charges and an 18-month prison sentence."
+    src: https://www.sec.gov/enforcement-litigation/litigation-releases/lr-25182
+  - id: ACCT-265
+    subdomain: custody_wallet_commingling
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: introducing a new segregated custody tier to satisfy regulators or distinguish client-owned assets from yield-bearing deposits
+    forbid: DO NOT launch segregated custody or non-yield wallet tiers on top of existing omnibus main wallets without isolated on-chain addresses and automated reconciliation.
+    instead: Deploy dedicated per-tier custody infrastructure with automated 1:1 on-chain reserve checks before onboarding deposits, halting transfers automatically if tier balance exceeds segregated wallet holdings.
+    why: Without technical wallet isolation and real-time reconciliation, liquidity shortages in yield pools silently bleed into purported custody accounts, destroying legal asset title and leaving customers facing bankruptcy shortfalls.
+    proof: "Celsius Examiner Interim Report (Case No. 22-10964 MG): Launched April 15, 2022 under New Jersey regulatory pressure, Celsius Custody and Withhold accounts were commingled in Main wallets without controls, leaving Custody wallets underfunded by $50.5M by June 24, 2022 (a further 24% drop after the June 12 freeze)."
+    src: https://tw.tradingview.com/news/cointelegraph:1ff68dd3f:0-celsius-had-insufficient-accounting-and-operational-controls-says-examiner/
+  - id: ACCT-244
+    subdomain: owner_labor_deferred_capex_sde_inflation
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Structuring an SBA acquisition with a non-guarantor operating partner where the retiring seller ran the business ultra-lean with family labor and zero debt
+    forbid: "NEVER model SBA debt capacity on owner-operated \"lean\" SDE without normalizing unpaid spouse labor, below-market rent, and deferred fleet maintenance capex"
+    unless: "Seller ran the company absentee with audited market-rate management payroll, third-party fleet maintenance records, and an arm's-length lease already reflected in historical EBITDA."
+    instead: "Add market-rate GM/admin/mechanic payroll, arm's-length rent, and independent 90-day fleet/equipment inspection capex back into operating expenses before sizing the SBA loan, and inject extra equity to cap debt service if an operator decline leaves you as sole guarantor"
+    why: Mom-and-pop frugality (unpaid spouse admin, owner doing mechanic repairs, skipped fleet upkeep) inflates reported SDE; when an absentee/partnered buyer replaces free labor with paid staff and absorbs 12 months of deferred repairs in 90 days, 90% SBA leverage leaves zero margin for debt service.
+    proof: "Landon Mance bought Nevada Tree Service ($1.1–1.2M rev, ~$600K reported SDE) for $1.65M ($1.8M total project cost with $100K WC) using $1.2M SBA debt at 10–11% ($16.5K/mo), $500K own equity, and $50K from operator Luke (5% equity, no PG); unpaid spouse labor, owner-mechanic work, and deferred equipment repairs exceeding a full year's budget in 90 days would have breached cash flow had Landon used 90% SBA leverage instead of injecting $500K equity."
+    src: https://acquiringminds.co/articles/landon-mance-nevada-tree
+  - id: ACCT-253
+    subdomain: erp_cutover_timing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Unifying supply chain and manufacturing ERPs across acquired or regional plants in a seasonal CPG, retail, or distribution business.
+    forbid: NEVER schedule a multi-factory ERP go-live within 90 days of peak seasonal shipping volume.
+    unless: The cutover is strictly limited to non-fulfillment corporate HR/payroll modules that have zero coupling to WMS, MRP, or EDI order flow.
+    instead: Lock ERP cutover windows strictly to off-peak troughs with a minimum 90-day hypercare buffer and pre-built safety-stock reserves.
+    why: Post-cutover master-data and workflow glitches inevitably reduce throughput during the first 4-8 weeks; hitting peak order volume during that ramp multiplies stockouts, penalty chargebacks, and manual overtime.
+    proof: Haribo executed an SAP S/4HANA cutover across 16 factories in 10 countries in October 2018—right before the Q4 holiday rush—resulting in stalled supermarket deliveries, empty shelves, and a 25% YoY core sales decline.
+    src: https://www.panorama-consulting.com/haribo-erp-failure/

@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: E-Commerce & Marketplaces
 focus: Disintermediation, cold-start failure, chargeback/return fraud & commingling
 stats:
-  total: 118
-  code_provable: 17
-  informal_only: 101
-  diamond_s3: 27
+  total: 127
+  code_provable: 22
+  informal_only: 105
+  diamond_s3: 30
 walls:
   - id: MKTPL-001
     subdomain: ad_tech_auctions
@@ -44,6 +44,34 @@ walls:
     why: "Slower sellers anticipate that faster algorithms will immediately undercut any moderate price cut, destroying their incentive to compete for price-sensitive buyers and causing them to raise list prices toward captive segments—which lifts equilibrium prices and profits across both fast and slow firms at consumers' expense."
     proof: "HBS Working Paper 22-050 (MacKay & Weinstein 2022, citing Brown & MacKay 3.5M hourly observations across 5 retailers, 2018-2019): weekly-updating rivals priced >25% higher than a 2x/day repricer; asymmetric pricing technology raised average equilibrium prices >5%, cut consumer surplus 4.1% (~$300M/yr extrapolated), and boosted fastest-firm profits 22%."
     src: https://www.hbs.edu/ris/Publication%20Files/22-050_ec28aaca-2b94-477f-84e6-e8b58428ba43.pdf
+  - id: MKTPL-173
+    subdomain: full_stack_fixed_cost_trap
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Competing in a low-ticket ($15-$20) rapid-delivery category against well-funded third-party marketplace aggregators
+    forbid: NEVER vertically integrate real estate, kitchens, and dedicated 15-20 minute courier fleets simultaneously against asset-light aggregators without a large AOV premium
+    unless: Unless proprietary branded SKUs sustain >60% gross margins and high multi-order batch density per courier trip
+    instead: Stay asset-light on either production or last-mile delivery, or restrict operations to dense single-hub B2B/catering batches with high average order values
+    why: Owning both physical production and idle-capacity courier fleets locks in rigid fixed overhead, allowing asset-light aggregators to out-subsidize customer acquisition on identical delivery speeds without kitchen fixed costs
+    proof: Sprig raised $56.7M under Gagan Biyani, reached ~$20M revenue delivering $15-$20 meals in 15-20 minutes, but burned ~$850k/month against UberEats subsidies and shut down in May 2017
+    src: https://www.businessinsider.com/cofounder-udemy-sprig-failed-silicon-valley-what-happened-2020-5
+  - id: MKTPL-174
+    subdomain: cyclical_spread_compression
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    if: Building a digital B2B brokerage marketplace (freight, commodities, staffing) funded on tech-company equity multiples
+    forbid: NEVER run high fixed software-engineering OpEx and physical asset pools against a percentage spread on volatile commodity spot rates without a down-cycle reserve
+    unless: Unless revenue comes from fixed per-seat SaaS fees insulated from underlying commodity spot-rate cycles
+    instead: Stress-test unit economics against a 30%+ spot-rate contraction and finance physical asset pools via off-balance-sheet debt or guaranteed volume commitments
+    why: Percentage brokerage spreads shrink proportionally during spot-rate downturns, instantly wiping out contribution margin while software R&D and trailer leases stay fixed—and starving M&A exits because strategic buyers suffer the same downturn simultaneously
+    proof: Convoy raised ~$1.1B hitting a $3.8B valuation in April 2022, collapsed when spot freight rates fell ~30% in the 2023 freight recession atop drop-and-hook trailer costs, laid off 533 staff, and shut down in October 2023
+    src: https://www.freightwaves.com/news/convoy-co-founder-reflects-on-digital-brokerages-rise-and-fall
   - id: MKTPL-061
     subdomain: low_ticket_bizopp_rule_trap
     tier: S
@@ -264,6 +292,19 @@ walls:
     why: End users inside restricted networks lack app stores, browsers, and external payment rails, guaranteeing 0% checkout completion unless billing is decoupled to outside payers and delivered over native text-only channels.
     proof: Jordan Rejaud (Parakeet Chat) reached $1.5M total revenue ($300K/yr) with $0 ad spend by decoupling the incarcerated user (who interacts via prison TRULINCS/Corrlinks text-only email) from outside family payers ($15–$20/mo) and rewarding inside word-of-mouth referrals with 1 free month.
     src: https://www.youtube.com/watch?v=bq3-qH-CpYQ
+  - id: MKTPL-168
+    subdomain: seo_asset_due_diligence
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Acquiring an SEO-dependent content or Amazon affiliate website on a curated marketplace (e.g., Empire Flippers) that discloses a historical Google manual action or prior algorithm drop
+    forbid: "NEVER treat a seller's claim of a \"resolved\" Google manual action or broker platform vetting as proof that organic rankings are clean without auditing replacement backlink cohorts."
+    unless: Organic search contributes <20% of revenue or the asset is priced at <12x monthly net profit strictly for its email list, brand, or proprietary product IP.
+    instead: Pull full Google Search Console manual-action/disavow logs and Ahrefs/Semrush anchor-velocity diffs across the post-penalty period; reject any site that replaced disavowed links with new paid link networks or lacks non-search traffic.
+    why: Brokers verify historical payouts during a short cooling-off window, but when a seller fixes a penalty by buying links from the same kind of link farm, the next Google update strips remaining rankings and wipes out ~90% of enterprise value.
+    proof: Hooshmand paid $50,000 ($52,500 total) on Empire Flippers (~32x monthly earnings, already down from $80K–$90K pre-update) for an Amazon affiliate site that passed cooling-off, then crashed 80%+ in traffic (500 sessions/day to near zero) to ~$5,000 value ($40,000 net loss) after prior manual-action links were simply swapped for fresh paid backlinks.
+    src: https://hooshmand.net/empire-flippers-failure-story/
   - id: MKTPL-079
     subdomain: cold_start_ad_simulation
     tier: A
@@ -739,6 +780,19 @@ walls:
     why: Sea freight introduces multi-month transit delays that leave the store out of stock through peak hype; when inventory finally arrives, viral algorithmic momentum does not automatically resume, turning modest freight savings into months of lost revenue and stalled demand.
     proof: Oliver Brocato (Tabs Chocolate, $11M/yr run rate) shipped custom overseas packaging via cargo boat instead of air freight to save upfront shipping costs, leaving Tabs out of stock for roughly 3 months during peak TikTok demand and crippling growth momentum that failed to rebound immediately after restocking.
     src: https://www.youtube.com/watch?v=5C3YCTL-36c
+  - id: MKTPL-169
+    subdomain: fba_aggregator_controls
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Acquiring or selling into a multi-brand Amazon FBA aggregator roll-up during peak consumer demand cycles
+    forbid: DO NOT scale e-commerce M&A roll-ups on pro-forma synergy multiples when target brands lack audited general ledgers and centralized SKU-level inventory controls.
+    unless: Deals are funded strictly out of audited operating free cash flow with zero asset-backed debt covenants tied to inflated pro-forma EBITDA.
+    instead: Enforce ERP-level general ledger reconciliation across every acquired brand prior to subsequent acquisitions, stress-test COGS/FBA fee inflation, and cap single-SKU reorder commitments with two-person sign-off.
+    why: Rolling up 2-3x EBITDA sellers at 7x on pandemic demand spikes without functioning accounting controls turns minor demand normalization and FBA fee hikes into existential inventory write-downs and debt defaults.
+    proof: "Thrasio acquired 200+ Amazon FBA brands at up to 7x EBITDA despite allegedly lacking a functioning general ledger (2020 audit unfinished until mid-2022) and committing a $450M \"fat-finger\" inventory order ($800M excess inventory), burning $2M–$3M/day across $3.4B raised before filing Chapter 11 in Feb. 2024 ($500M debt cut) and facing a Dec. 2024 trustee lawsuit."
+    src: https://rollupeurope.com/p/rollups-from-hell-vol-3-thrasio-atm-for-the-founders-with-an-amazon-side-hustle
   - id: MKTPL-075
     subdomain: two_sided_marketplace_promotions
     tier: A
@@ -883,6 +937,20 @@ walls:
     why: RBF carries fixed factor fees (e.g., $115k repaid on $100k) yielding 30%-60%+ effective APRs via top-line GMV sweeps. When CAC rises or growth stalls, trailing-revenue underwriting cuts new advance limits right when cash is tight, while the fixed gross-revenue sweep drains cash ahead of fixed payroll and overhead—forcing brands to stack multiple RBF lines in a liquidity pyramid until default.
     proof: DTC credit-crunch postmortems show Wayflyer and Clearco cohort-based RBF models suffered portfolio defaults when payback periods blew out from 60-90 days to 12+ months post-iOS 14.5, and brands stacking 10% daily/weekly GMV sweep advances at 30%-60% effective APRs starved fixed payroll and overhead.
     src: https://www.letstalkshop.com/blog/dtc-customer-acquisition-cost-benchmarks
+  - id: MKTPL-175
+    subdomain: balance_sheet_inventory_trap
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    if: Operating a peer-to-peer marketplace for high-ticket depreciating physical assets such as used vehicles or machinery
+    forbid: NEVER guarantee cash-buyout inventory backstops off an equity balance sheet while burning $7M/month on luxury perks and high-CAC acquisition
+    unless: Unless inventory turns in under 14 days funded by dedicated asset-backed floorplan credit facilities
+    instead: Finance asset inventory exclusively via non-recourse floorplan credit lines with strict aging turn-time caps (<30 days), or remain a pure inspection-and-escrow intermediary
+    why: Guaranteed seller buyouts convert an asset-light marketplace into a leveraged dealer holding depreciating physical stock; when late-stage financing stalls, trapped inventory and bloated SG&A burn trigger rapid insolvency
+    proof: Beepi raised ~$149M-$150M at a $560M peak valuation, burned ~$7M/month across ~300 staff with guaranteed car buyouts and lavish spending (including a $7M office renovation), and went bust in 2016-2017 after Fair.com and DGDG deals collapsed
+    src: https://techcrunch.com/2017/02/16/car-startup-beepi-sold-for-parts-after-potential-exits-to-fair-and-then-dgdg-broke-down/
   - id: MKTPL-012
     subdomain: checkout_fulfillment_attribution
     tier: A
@@ -1301,6 +1369,32 @@ walls:
     why: Subscribers who clear onboarding and land on an empty local map churn permanently on day one, destroying retention and word-of-mouth before local network effects can ignite.
     proof: Jay Raavi (NomadTable) avoided an empty-map launch by amassing a 12,000–15,000 user TikTok waitlist first and seeding local density city-by-city behind a 20+ screen verified onboarding flow.
     src: https://www.youtube.com/watch?v=0sO2OSN3jZw
+  - id: MKTPL-170
+    subdomain: platform_dependency_impairment
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Valuing a SaaS app, plugin, or theme business whose entire customer acquisition and billing funnel runs inside a single host marketplace (e.g., Shopify Theme/App Store)
+    forbid: NEVER underwrite a Shopify-app or theme-ecosystem acquisition at peak multiple without haircutting cash flows for single-platform fee, API, and marketplace-ranking changes.
+    unless: At least 70% of ARR originates from direct off-platform contracts with portable billing and proprietary data workflows.
+    instead: Model a 30–50% platform-rule-change haircut on terminal growth/multiples during diligence and verify multi-platform revenue diversification before assigning goodwill.
+    why: Host platforms unilaterally alter revenue shares, store rankings, and competing native features; buyers who capitalize peak single-store earnings into permanent goodwill suffer massive post-close impairment write-downs.
+    proof: "WeCommerce (re-merged into Andrew Wilkinson's Tiny Ltd., after peaking at $1.2B market cap on $40M revenue / $7M EBITDA) suffered a $54.3M goodwill impairment on the WeCommerce CGU in financial filings through 2026 after Shopify Theme Store dynamics and e-commerce headwinds compressed operating performance."
+    src: https://rollupeurope.com/p/rollups-from-hell-vol-2-tiny-ltd-is-the-struggling-berkshire-hathaway-of-internet-ripe-for-a-bending
+  - id: MKTPL-176
+    subdomain: b2b_offline_invoicing_leakage
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Building a B2B marketplace connecting enterprise buyers with vetted suppliers or specialized service vendors
+    forbid: NEVER rely on discovery fees or optional checkout when B2B buyers and suppliers share high-ACV repeat relationships and offline invoicing incentives
+    unless: Unless transactions are strictly one-off spot purchases where buyer-supplier pairs rarely transact twice
+    instead: Embed the platform into mandatory B2B settlement, Net-30/60 credit underwriting, compliance/W-9/COI tracking, and ERP/PO reconciliation so off-platform invoicing creates real operational friction
+    why: High-ACV B2B relationships repeat over multi-year horizons, giving both parties strong financial incentive to take invoicing offline to bypass a 5-15% take rate unless credit terms, compliance, and reconciliation depend on staying on-platform
+    proof: Cross-marketplace postmortems compiled in Failory and semanser/awesome-startup-postmortems document repeated B2B marketplace failures where buyers and suppliers moved to direct Net-30 invoicing after initial matching, starving GMV monetization
+    src: https://www.failory.com/failures
   - id: MKTPL-098
     subdomain: meta_ads_creator_negotiation
     tier: B
@@ -1323,3 +1417,31 @@ walls:
     why: Over-restricting what a creator can say strips out their natural cadence and audience-tested instincts, consistently producing stiffer, worse-performing ads than briefs that combine essential guardrails with delivery flexibility.
     proof: "Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business', drawing on his dual perspective as advertiser and creator) observes that strictly scripted ad integrations consistently underperform ads where creators have flexibility to sound natural."
     src: https://www.youtube.com/watch?v=IRyR9PzSnM8
+  - id: MKTPL-171
+    subdomain: disintermediation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Launching a recurring two-sided service marketplace with a high per-transaction take rate
+    forbid: NEVER treat initial buyer-provider matching as a durable moat without locking repeat bookings into platform-exclusive workflows
+    unless: Unless the transaction is strictly one-off or regulated escrow is legally mandatory on every repeat order
+    instead: Embed ongoing workflow value—such as liability insurance, automated rescheduling, tax/payout tooling, and replacement guarantees—or front-load monetization via first-job discovery fees
+    why: Once a buyer and service provider establish trust on job one, both capture immediate economic surplus by cutting out a 15-30% recurring commission, collapsing repeat LTV while CAC stays fixed
+    proof: Homejoy ($40M raised by Adora and Aaron Cheung) suffered widespread off-platform cleaner-client bypass and <20% one-month retention before shutting down in July 2015
+    src: https://aiinstitute.hbs.edu/platform-digit/submission/homejoy-a-silicon-valley-darlings-path-to-the-grave/
+  - id: MKTPL-172
+    subdomain: low_frequency_logistics_economics
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Pricing a physical-logistics or concierge marketplace with a flat consumer convenience fee like $5 pickup and packing
+    forbid: NEVER subsidize per-order courier, packaging, and warehouse labor costs on a low-frequency consumer habit assuming scale alone will invert unit economics
+    unless: Unless high-density urban B2B pickup batching pushes marginal stop cost below the flat fee
+    instead: Price logistics fees above fully loaded variable cost per stop from day one, or target high-frequency B2B shippers with batched multi-parcel route density
+    why: Door-to-door residential courier dispatch hits physical route-density limits; when every order loses cash and average consumers ship only a few times per year, growth multiplies cash burn instead of creating leverage
+    proof: Shyp raised $62M under CEO Kevin Gibbon promising $5 residential pickup-and-pack service, lost money on every consumer pickup, failed a late B2B SMB pivot, and shut down in March 2018
+    src: https://qz.com/work/1239854/kevin-gibbon-wrote-an-apology-letter-for-his-failed-company

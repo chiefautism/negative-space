@@ -117,8 +117,8 @@ def main() -> None:
             seen_ids.add(cid)
             if w["tier"] not in ("S", "A", "B"):
                 errors.append(f"{cid}: invalid tier {w['tier']}")
-            if w["surprisal"] not in (2, 3):
-                errors.append(f"{cid}: invalid/obvious surprisal={w['surprisal']}")
+            if w["surprisal"] not in (1, 2, 3):
+                errors.append(f"{cid}: invalid surprisal={w['surprisal']}")
             if w["scope"] not in ("spec", "craft"):
                 errors.append(f"{cid}: invalid scope {w['scope']}")
             pm = w["proof_mode"]

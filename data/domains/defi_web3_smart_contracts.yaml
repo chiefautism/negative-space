@@ -3,11 +3,68 @@ pillar: 01-computing-and-math
 title: DeFi, Smart Contracts & MEV
 focus: Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges
 stats:
-  total: 225
-  code_provable: 195
+  total: 221
+  code_provable: 191
   informal_only: 30
   diamond_s3: 66
 walls:
+  - id: DEFI-182
+    subdomain: evm_lowlevel_call_empty_code
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
+    confirmations: 3
+    if: When executing low-level EVM calls (call, staticcall, or delegatecall) against user-supplied, unverified, or not-yet-deployed target addresses.
+    forbid: DO NOT treat a true return boolean from a low-level call, staticcall, or delegatecall as proof of execution without verifying target code existence.
+    unless: Calling a known EVM precompile address (such as 0x01-0x0a), which has zero bytecode and must be validated via expected return data.
+    instead: Check target.code.length > 0 before low-level calls (or use OpenZeppelin Address.functionCall) and verify expected non-empty return data when decoding results.
+    why: In the EVM, calling an address with no deployed bytecode always returns success=true without running any logic, causing contracts that only check the boolean return flag to falsely assume an external action or validation succeeded.
+    proof: "Cyfrin Solodit Audit Checklist SOL-LL-3 (EVM low-level call to address without code returning success) | Also confirmed by: Cyfrin audit-checklist SOL-EC-12; kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unsafe-low-level-call.md (Successful call to non-existent contract section citing Solidity v0.8.15 co"
+    src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
+    extra_src:
+      - https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unsafe-low-level-call.md
+  - id: DEFI-017
+    subdomain: erc20_abi_compatibility
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
+    confirmations: 2
+    if: When interacting in Solidity with arbitrary or legacy ERC-20 tokens—including tokens that return a bool on some methods but omit it on others.
+    forbid: NEVER call ERC-20 transfer, transferFrom, or approve through a standard IERC20 interface expecting a bool return value without handling empty return data.
+    unless: Interacting exclusively with a closed allowlist of audited ERC-20 tokens known to return a standard 32-byte bool on every transfer and approve call.
+    instead: Use OpenZeppelin SafeERC20 (safeTransfer, safeTransferFrom, forceApprove) which handles both empty return data and boolean return values via low-level calls.
+    why: "Tokens such as USDT, BNB, and OMG omit the bool return value on some or all ERC-20 methods; Solidity's ABI decoder reverts when trying to decode a 32-byte bool from a zero-length return buffer, causing every withdrawal or transfer call for that token to fail and permanently trapping funds."
+    proof: "BNB returns a bool for some ERC-20 methods while omitting it on others, which caused BNB tokens to become permanently stuck in Uniswap v1 (reproduced by MissingReturns.sol in d-xo/weird-erc20). | Also confirmed by: Trail of Bits non-standard-tokens.md Missing Return Data / Transfer Success Status section."
+    src: https://github.com/d-xo/weird-erc20
+    extra_src:
+      - https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/non-standard-tokens.md
+  - id: DEFI-304
+    subdomain: algorand_smart_sig_lease_replay
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
+    confirmations: 2
+    if: Algorand smart signatures or delegate signatures meant to permit only one execution per validity window (up to 1000 blocks).
+    forbid: NEVER rely solely on FirstValid and LastValid bounds to enforce once-per-period execution in an Algorand smart signature without a fixed Lease check.
+    unless: The LogicSig authorizes a one-time atomic rekey/close-out of the entire signing account so subsequent transactions cannot validate against it.
+    instead: Enforce a deterministic non-zero Txn.lease() derived from the period index alongside FirstValid/LastValid bounds in every periodic Algorand smart signature.
+    why: Because anyone can tweak unvalidated transaction fields to alter the transaction hash within the same validity window, identical-logic transactions replay repeatedly.
+    proof: "Trail of Bits not-so-smart-contracts/algorand/time_based_replay_attack: FirstValid/LastValid checks without a non-zero Lease allow multiple withdrawals per period. | Also confirmed by: Trail of Bits Not So Smart Contracts Algorand vulnerability table: Time-based Replay Attack."
+    src: https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/time_based_replay_attack/README.md
+    extra_src:
+      - https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/README.md
   - id: DEFI-004
     subdomain: amm_fee_accounting
     tier: S
@@ -15,6 +72,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: When calculating swap fees on a large single-sided token sale in a broker or AMM contract.
     forbid: "NEVER average or weight swap fees over the pool's asset ratio instead of the actual token amount sold."
     why: Ratio-averaged fees fail to scale proportionally with sold volume, allowing a single large SPOT sale to be systematically overpaid.
@@ -27,23 +86,15 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When protocol state transitions span multiple interacting contracts via EVM message passing.
     forbid: NEVER rely solely on local single-contract reentrancy guards (`nonReentrant`) to protect multi-contract DApps.
+    unless: All state mutations across every participating contract are finalized strictly before any external call or share a single unified reentrancy lock.
+    instead: Share a unified cross-contract reentrancy lock (via a central Vault/Registry transient storage slot) and finalize all cross-contract accounting before external calls.
     why: Per-contract mutex locks do not synchronize across separate contract addresses, allowing cross-contract reentrancy against shared protocol invariants.
     proof: Sentinel evaluation across 70 vulnerable contracts (arXiv:2605.25207v1), citing ~80M USD DApp reentrancy losses and >40% coverage gains from external lock registries.
     src: http://arxiv.org/abs/2605.25207v1
-  - id: DEFI-017
-    subdomain: erc20_abi_compatibility
-    tier: S
-    surprisal: 3
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: When interacting in Solidity with arbitrary or legacy ERC-20 tokens—including tokens that return a bool on some methods but omit it on others.
-    forbid: NEVER call ERC-20 transfer, transferFrom, or approve through a standard IERC20 interface expecting a bool return value without handling empty return data.
-    why: "Tokens such as USDT, BNB, and OMG omit the bool return value on some or all ERC-20 methods; Solidity's ABI decoder reverts when trying to decode a 32-byte bool from a zero-length return buffer, causing every withdrawal or transfer call for that token to fail and permanently trapping funds."
-    proof: BNB returns a bool for some ERC-20 methods while omitting it on others, which caused BNB tokens to become permanently stuck in Uniswap v1 (reproduced by MissingReturns.sol in d-xo/weird-erc20).
-    src: https://github.com/d-xo/weird-erc20
   - id: DEFI-018
     subdomain: erc20_allowance_semantics
     tier: S
@@ -51,8 +102,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Executing transferFrom where the sender address equals msg.sender across heterogeneous ERC-20 implementations.
     forbid: NEVER call transferFrom(address(this), dst, amt) (or transferFrom(src, dst, amt) where src == msg.sender) assuming it behaves identically to transfer(dst, amt) without requiring or preserving allowance.
+    unless: The token contract is verified to bypass allowance checks when src == msg.sender, or the contract has explicitly self-approved type(uint256).max.
+    instead: Branch on src == address(this) (or src == msg.sender) to call safeTransfer(dst, amt) directly instead of calling safeTransferFrom(address(this), dst, amt).
     why: "Implementations like OpenZeppelin and Uniswap-v2 still attempt to decrease the caller's allowance from src even when src == msg.sender, causing calls without prior self-approval to revert unlike DSToken where transferFrom degrades to transfer semantics."
     proof: DSToken skips allowance decrement on self-transferFrom (ERC20.sol), whereas OpenZeppelin and Uniswap-v2 always decrement allowance (TransferFromSelf.sol).
     src: https://github.com/d-xo/weird-erc20
@@ -63,8 +118,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Clearing or resetting allowances with approve(spender, 0) across arbitrary ERC-20 tokens including BNB.
     forbid: NEVER assume approve(spender, 0) is a universally safe no-op or allowance-reset operation across all ERC-20 tokens.
+    unless: The token contract is strictly allowlisted and verified not to revert on zero-amount approve(spender, 0) calls.
+    instead: Check current allowance(owner, spender) first and invoke approve(spender, 0) only inside a conditional SafeERC20.forceApprove fallback when direct approval fails.
     why: Tokens like BNB explicitly revert on zero-value approvals, so calling approve(spender, 0) to clear an allowance or perform a zero-value approval aborts the transaction.
     proof: BNB reverts when approve(address, 0) is called with a zero value amount; documented in ApprovalWithZeroValue.sol.
     src: https://github.com/d-xo/weird-erc20
@@ -75,8 +134,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Writing universal token-approval helpers intended to support arbitrary ERC-20 tokens (e.g., both USDT/KNC and BNB).
     forbid: NEVER hardcode either a direct approve(spender, M) overwrite or an unconditional approve(spender, 0) reset as a one-size-fits-all approval flow for arbitrary ERC-20s.
+    unless: The integration only supports a closed, audited token allowlist whose zero-approval and overwrite behavior has been explicitly tested.
+    instead: Route all arbitrary ERC-20 approvals through OpenZeppelin SafeERC20.forceApprove so direct overwrites work on BNB-like tokens and 0-reset retries work on USDT-like tokens.
     why: A direct non-zero overwrite reverts on USDT/KNC when existing allowance > 0, while an unconditional approve(spender, 0) reset reverts on BNB, so any static strategy without conditional allowance handling breaks on one of the two token classes.
     proof: "USDT/KNC revert on approve(spender, M) when current allowance N > 0 (Approval.sol, uniswap-v2-periphery PR #26), whereas BNB reverts on approve(spender, 0) (ApprovalWithZeroValue.sol)."
     src: https://github.com/d-xo/weird-erc20
@@ -87,8 +150,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Integrating arbitrary ERC-20 tokens and scaling balances, prices, or rates using token decimals().
     forbid: DO NOT assume ERC-20 tokens have at most 18 decimals or perform unguarded 10**decimals / 18-decimal normalization arithmetic.
+    unless: Token onboarding strictly enforces decimals() <= 18 at registration and rejects any token outside the supported precision bounds.
+    instead: Validate decimals() bounds on token onboarding and compute signed scaling deltas safely (multiplying vs dividing based on decimals <= 18 vs > 18) with Math.mulDiv.
     why: Tokens with more than 18 decimals (e.g., 24 decimals) exceed expected scaling ranges and trigger unexpected arithmetic overflows and reverts, causing contract liveness failures.
     proof: "YAM-V2 uses 24 decimals (illustrated in weird-erc20's HighDecimals.sol)."
     src: https://github.com/d-xo/weird-erc20
@@ -99,6 +166,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Reading totalSupply() or performing supply-dependent calculations inside a transaction that can interact with flash-mintable tokens like DAI.
     forbid: NEVER assume ERC20.totalSupply() has a realistic upper bound below type(uint256).max during a single transaction.
     why: A flash-mintable token allows anyone to mint up to type(uint256).max tokens for the duration of a single transaction as long as they are returned by transaction end, temporarily inflating totalSupply() to type(uint256).max.
@@ -111,6 +180,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: Designing protocols whose security or liquidity assumptions rely on flash loans being bounded by pre-existing token supply.
     forbid: NEVER assume tokens lent or present mid-transaction existed in circulating supply before the start of the transaction.
     why: "Unlike standard flash loans, flash minting creates tokens out of thin air for the transaction's duration and only requires repayment by the end of the transaction, bypassing any cap imposed by pre-transaction circulating supply."
@@ -123,6 +194,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Granting max uint256 approval and subsequently asserting allowance(owner, spender) == type(uint256).max.
     forbid: "DO NOT assume calling approve(spender, type(uint256).max) stores type(uint256).max in the token's allowances mapping."
     why: Special-case logic converts uint256(-1) to type(uint96).max, so systems expecting the stored allowance to equal the uint256(-1) input fail allowance checks or invariant comparisons.
@@ -135,8 +208,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: Depositing into vault-type contracts where a user can pass amount == type(uint256).max to a token transfer function.
     forbid: NEVER credit a user in contract storage with the caller-supplied amount argument passed to transferFrom without measuring the actual balance received.
+    unless: The vault explicitly rejects amount == type(uint256).max inputs and only integrates audited standard ERC-20s that transfer exact requested amounts.
+    instead: Compute actualReceived = balanceAfter - balanceBefore around safeTransferFrom and credit the depositor solely with actualReceived.
     why: "The token transfers only the user's balance while returning without revert, causing contracts that credit the nominal amount argument in storage to mint or credit up to type(uint256).max for a small balance."
     proof: "cUSDCv3 special-cases amount == type(uint256).max in transfer functions to transfer only the sender's actual balance rather than type(uint256).max."
     src: https://github.com/d-xo/weird-erc20
@@ -147,6 +224,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Reading ERC-20 name() or symbol() metadata on-chain or off-chain via standard ERC-20 string ABI interfaces.
     forbid: DO NOT decode ERC-20 name() or symbol() metadata strictly as ABI string types.
     why: Tokens encoding name or symbol as fixed-width bytes32 instead of dynamic string violate the ERC-20 string ABI expectation and cause ABI decoding failures when consumed as strings.
@@ -159,8 +238,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Exposing a token-recovery function (e.g., rescueFunds) or asset-gating check on contracts holding proxied ERC-20 tokens that expose multiple contract addresses.
     forbid: "NEVER guard pool reserves in rescueFunds or asset-exclusion logic with a single-address mapping check like require(!isPoolToken[token])."
+    unless: The contract exposes no token-sweep or rescueFunds function, or rescueFunds sweeps only explicitly allowlisted non-vault assets verified against solvency invariants.
+    instead: "Verify post-sweep contract solvency via reserve/liability invariants across all supported pools instead of relying on a single-address !isPoolToken[token] blacklist."
     why: "A proxied token with multiple addresses shares the same underlying balances across aliases, so checking !isPoolToken[token] only blocks the registered address and allows an owner or caller to pass an unregistered alias address of the pool token and drain the entire pool."
     proof: "Proxied.sol shows an owner calling rescueFunds with a secondary proxy address of a pool token to bypass require(!isPoolToken[token]) and steal all pool funds."
     src: https://github.com/d-xo/weird-erc20
@@ -171,8 +254,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Calling permit() directly on arbitrary ERC-20 tokens using EIP-2612 parameters (owner, spender, value, deadline, v, r, s).
     forbid: DO NOT assume any ERC-20 token exposing permit() implements the EIP-2612 signature and parameter layout.
+    unless: Integrating only a fixed token allowlist whose exact permit() ABI (EIP-2612 vs DAI-style allowed bool) has been verified on-chain.
+    instead: Support Permit2 for universal off-chain approvals or dispatch per-token permit adapters keyed by token metadata rather than assuming EIP-2612 layout.
     why: Tokens with DAI-style permit signatures use incompatible function signatures and semantics, causing EIP-2612 permit calls to fail or execute unintended behavior unless routed through an adapter like Permit2.
     proof: DAI, RAI, GLM, STAKE, CHAI, HAKKA, USDFL, and HNY implement a non-EIP-2612 DAI-like permit() function (DaiPermit.sol).
     src: https://github.com/d-xo/weird-erc20
@@ -183,8 +270,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Calling permit() on an untrusted or arbitrary ERC-20 address that may have a permissive fallback function and no native permit implementation.
     forbid: NEVER rely on token.permit() reverting when a token does not support permit() before executing subsequent approval-dependent logic.
+    unless: Every permit() call is immediately followed by verifying allowance(owner, spender) >= expectedValue before proceeding.
+    instead: Wrap permit() in a helper that verifies allowance(owner, spender) increased to the required amount—or route gasless approvals through Permit2.
     why: If the token does not revert on an unrecognized permit() selector, the call completes as a silent no-op and execution continues to subsequent contract logic without the expected signature verification or state change.
     proof: Tokens lacking permit() can accept the call without reverting (phantom function / no-op), allowing later lines of code to execute unexpectedly.
     src: https://github.com/d-xo/weird-erc20
@@ -195,8 +286,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: When building smart contract systems like Uniswap V2 or Balancer pools that store token balances in contract storage rather than reading balanceOf directly on every calculation.
     forbid: NEVER rely on cached internal token reserve variables without atomic synchronization when holding rebasing, airdrop-accruing, or externally mintable/burnable ERC-20 tokens.
+    unless: Only non-rebasing, fixed-balance-per-holder ERC-20 tokens are accepted and unsolicited balance surpluses are handled via explicit skim()/sync().
+    instead: Wrap rebasing tokens into fixed-share wrappers (such as wstETH) before accounting, or pair internal reserve tracking with atomic balanceOf() sync()/skim() reconciliation.
     why: "Tokens such as Ampleforth (rebasing), Compound-style governance airdrop tokens, and mintable/burnable tokens change a contract's underlying balance outside of transfer/transferFrom calls, causing cached reserves to go stale and misprice trades or misallocate liquidity unless atomically updated."
     proof: Ampleforth rebases modify pool token balances externally, requiring supported Uniswap and Balancer pools to be special-cased so their cached balances are atomically updated during the rebase procedure.
     src: https://github.com/d-xo/weird-erc20
@@ -207,6 +302,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: When designing permissionless smart contracts that rely on safe-transfer return-value checks (requiring empty return data or decoded true) to support pathological real-world ERC-20 tokens.
     forbid: "DO NOT assume a Uniswap-V2-style safeTransfer wrapper makes a contract universally compatible with every deployed ERC-20 token's return-value behavior."
     why: Some pathological tokens declare a bool return type in their ABI and successfully execute the token transfer while explicitly returning false; any safe-transfer wrapper that reverts when a decoded bool equals false will reject valid transfers, making universal return-value handling impossible.
@@ -219,8 +316,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: Executing fee transfers, reward distributions, or settlement sweeps where the computed token amount can evaluate to 0 on tokens like LEND.
     forbid: NEVER invoke transfer(to, 0) or transferFrom(from, to, 0) without guarding for amount > 0 when supporting arbitrary ERC-20 tokens.
+    unless: Interacting strictly with allowlisted ERC-20 tokens confirmed to treat zero-value transfers as valid no-ops.
+    instead: Guard all protocol transfer and fee-sweep calls with if (amount > 0) before invoking safeTransfer or safeTransferFrom.
     why: Tokens such as LEND revert when transfer or transferFrom is called with amount == 0, turning what the caller expects to be a zero-value no-op into a full transaction revert.
     proof: LEND reverts on zero-value token transfers; documented in RevertZero.sol.
     src: https://github.com/d-xo/weird-erc20
@@ -231,6 +332,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: overdone
     if: Approving or transferring large uint256 values (between 2^96 and 2^256 - 2) on governance/compound-style ERC-20 tokens.
     forbid: DO NOT pass amounts larger than type(uint96).max to ERC-20 approve() or transfer() on arbitrary tokens.
     why: Tokens storing balances or allowances in uint96 revert whenever an approve or transfer amount exceeds type(uint96).max, causing unexpected transaction failures.
@@ -243,6 +346,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: Building DeFi adapters, vaults, or join contracts that hold or process upgradable ERC-20 tokens (e.g., USDC, USDT, TUSD).
     forbid: DO NOT integrate upgradable ERC-20 tokens into protocol adapters without upgrade-detection logic that freezes interactions upon an upgrade.
     why: Without automated upgrade detection and circuit-breaker freezing, the protocol continues executing against modified token rules immediately after an owner upgrade, exposing protocol accounting or funds to semantic mismatches.
@@ -255,8 +360,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Deploying protocols that interact with both native chain currency and ERC-20 tokens on networks with native-currency ERC-20 wrappers/precompiles.
     forbid: NEVER treat native currency handling (msg.value) and ERC-20 transfer accounting as independent assets on chains where the native currency has an ERC-20 representation.
+    unless: The deployment chain has no native-currency ERC-20 wrapper precompile (like standard Ethereum L1 where ETH and WETH have distinct accounting).
+    instead: Reject the native ERC-20 alias address in ERC-20 deposit/withdrawal/rescue paths on dual-representation chains (e.g., Celo/Polygon) or unify both through one wrapped-token ledger.
     why: Because the ERC-20 contract directly manipulates the same underlying native currency balance, protocols accounting for native ETH/CELO/POL separately from the ERC-20 token suffer double-spending and pool-draining exploits.
     proof: Celo CELO (0x471EcE3750Da237f93B8E339c536989b8978a438), Polygon POL (0x0000000000000000000000000000000000001010), and zkSync Era ETH (0x000000000000000000000000000000000000800A); caused a critical native-pool draining vulnerability in Uniswap V4 on CELO.
     src: https://github.com/d-xo/weird-erc20
@@ -267,8 +376,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When a commit-and-reveal randomness protocol permits advancing and computing the output even if some committed secrets are never revealed.
     forbid: "DO NOT allow a commit-and-reveal PRNG contract to proceed without every participant's revealed secret as a workaround for reveal-withholding DoS."
+    unless: Revealing or withholding cannot alter the output distribution—specifically under threshold BLS signatures where any t-of-n shares reconstruct one unique deterministic beacon.
+    instead: Use a threshold-signature randomness beacon or VRF where abstentions cannot bias the outcome, rather than dropping unrevealed commit-reveal XOR inputs.
     why: An attacker with money riding on the outcome can submit many separate commits and selectively withhold or reveal individual secrets at the end to bias the final XOR result.
     proof: "Trail of Bits Not-So-Smart-Contracts bad_randomness attack scenario: a staked participant submits a large number of commits and reveals only the subset that steers the XOR result in their favor."
     src: https://github.com/crytic/not-so-smart-contracts/blob/master/bad_randomness/README.md
@@ -279,8 +392,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When external integrations query `view` functions during an ongoing state transition prior to state finalization.
     forbid: NEVER leave `view` or `staticcall`-accessible functions unprotected against dirty intermediate state during mutating calls.
+    unless: All state changes complete before any external call (including native ETH sends) so view functions never observe dirty intermediate reserves or supply.
+    instead: Expose a transient-storage or storage reentrancy lock getter checked by view functions, or enforce strict checks-effects-interactions before ETH/token transfers.
     why: Because `staticcall` forbids storage writes, standard state-mutating reentrancy guards skip `view` calls, exposing stale state via Read-Only Reentrancy.
     proof: Sentinel proxy Read-Only Reentrancy (ROR) analysis across 70 vulnerable contracts (arXiv:2605.25207v1).
     src: http://arxiv.org/abs/2605.25207v1
@@ -291,8 +408,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When a yield optimizer wraps third-party markets (such as Pendle Standardized Yield tokens) and credits pool LP/reward tokens based on market contract calls.
     forbid: NEVER allow permissionless or unverified external market/yield-wrapper contracts as inputs to shared staking and reward-harvesting accounting.
+    unless: Market registration is permissioned behind governance/factory verification and rewards/balances are isolated per market with no shared vault callbacks.
+    instead: Restrict market/yield-wrapper onboarding to an authenticated factory registry check (e.g., marketFactory.isValidMarket(market)) combined with nonReentrant guards.
     why: An attacker can deploy a counterfeit market and malicious SY contract mimicking legitimate yield-bearing tokens, deposit it to mint protocol LPT/PRT, and inject arbitrary callback code into reward-harvesting execution paths.
     proof: "Penpie Reentrancy Exploit (2024-09-03): attacker created fake Pendle markets using malicious Standardized Yield (SY) contracts, minted LPT/PRT, and passed the fake market into PendleStaking.batchHarvestMarketRewards(), enabling ~$27M theft across Ethereum and Arbitrum."
     src: https://github.com/DeFiHackLabs/DeFi-Hack-Chronicle/blob/main/public/data/hacks/20240903-Penpie.json
@@ -303,8 +424,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: omitted
     if: When perpetuals or clearing-house fee accounting allows order parameters (e.g., integrator fees or rebates) to produce a negative net fee expression.
     forbid: NEVER compute fees or rebates in unsigned integer arithmetic (such as Move u256) without clamping or rejecting negative intermediate values before crediting collateral.
+    unless: Rebates are bounded at order validation such that rebate <= protocolFee before any unsigned subtraction or balance update runs.
+    instead: Perform net fee/rebate calculations in signed integer arithmetic (or explicitly assert fee >= rebate and clamp rebates) before crediting any user collateral.
     why: An unchecked unsigned subtraction underflows to near the type maximum (~1.15×10^77 for u256), and if the collateral module treats that value as a positive fee credit, a tiny deposit inflates into astronomical withdrawable collateral.
     proof: "AftermathFi Perpetuals Negative Fee Exploit (2026-04-29): negative integrator fee calculation underflowed unsigned u256 to ~1.15×10^77, inflating 100 USDC deposits per position across 14 Sui txs to drain 1,141,052.06 USDC."
     src: https://github.com/DeFiHackLabs/DeFi-Hack-Chronicle/blob/main/public/data/hacks/20260429-AftermathFi.json
@@ -315,8 +440,11 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When a gas-optimized DEX router holds ERC-20 user approvals and decodes dynamic swap routes and settlement transferFrom parameters from raw calldata.
     forbid: NEVER parse custom packed calldata in low-level EVM routers (Huff/assembly) without enforcing exact calldata length bounds and preventing trailing bytes from aliasing settlement addresses.
+    instead: Use standard ABI-decoded structs or enforce exact calldata bounds checking in assembly routers, and hold zero persistent user ERC-20 approvals via Permit2.
     why: "If the parser reads past the intended route payload or does not reject/isolate trailing bytes, an attacker can append arbitrary bytes that get reinterpreted as the transferFrom source address during settlement, draining any victim's ERC-20 allowance granted to the router."
     proof: "Ekubo Protocol HuffRouter Exploit (2026-05-05): attacker appended trailing calldata bytes reinterpreted as transferFrom addresses during settlement across 85 iterations of 0.2 WBTC in a single block (tx 0x770bc9...), draining ~$1.42M across Ethereum and Arbitrum."
     src: https://github.com/DeFiHackLabs/DeFi-Hack-Chronicle/blob/main/public/data/hacks/20260505-EkuboProtocol.json
@@ -327,6 +455,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When contract execution behavior or branching can vary depending on remaining or caller-supplied gas.
     forbid: DO NOT allow external callers to pass arbitrary gas limits into execution paths without explicit gas checks.
     why: A caller can supply a carefully calculated gas limit so specific sub-operations run out of gas while outer execution continues, forcing unintended execution paths and griefing state transitions.
@@ -339,6 +469,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: wrong_regime
     if: When using OpenZeppelin TransparentUpgradeableProxy versions >=3.2.0 and <4.8.3 with exposed implementation selectors.
     forbid: DO NOT deploy OpenZeppelin TransparentUpgradeableProxy versions >=3.2.0 and <4.8.3 where non-decodable calldata can collide with admin selectors.
     why: A function selector clash combined with non-decodable calldata disrupts the ifAdmin forwarding path, breaking proxy transparency for non-admin callers.
@@ -351,6 +483,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
     if: When deploying governance contracts inheriting OpenZeppelin GovernorVotesQuorumFraction >=4.3.0 <4.7.2 with mutable quorum.
     forbid: NEVER use OpenZeppelin GovernorVotesQuorumFraction versions >=4.3.0 and <4.7.2 when governance quorum parameters can be lowered.
     why: Because quorum values were not checkpointed per proposal snapshot, lowering quorum retroactively allows previously failed proposals to meet quorum and pass.
@@ -363,6 +497,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: bad_timing
     if: When using OpenZeppelin Initializable >=3.2.0 <4.4.1 for proxy initialization outside atomic construction.
     forbid: NEVER allow untrusted external calls inside initializer()-protected flows on OpenZeppelin Initializable versions >=3.2.0 and <4.4.1.
     why: Nested subcalls or reentrancy within the same transaction can invoke initializer()-guarded functions multiple times, allowing state to be re-initialized.
@@ -375,8 +511,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Submitting validator deposits of 32 ETH from a liquid staking protocol to the Ethereum Beacon DepositContract.
     forbid: "NEVER call Ethereum's DepositContract::deposit from an LSD protocol without verifying DepositContract.get_deposit_root against an expected root."
+    unless: Every 32 ETH validator deposit for a pubkey is atomic with a verified initial deposit signature or executed after the pubkey already exists in the beacon state.
+    instead: Pass an expectedDepositRoot into the LSD deposit call and assert DepositContract.get_deposit_root() == expectedDepositRoot before submitting the 32 ETH deposit.
     why: "A malicious validator can front-run the protocol by calling DepositContract::deposit with 1 ETH and their own withdrawal credentials; because only the initial deposit sets withdrawal credentials and the protocol's subsequent 32 ETH call is treated as a top-up without overwriting them, the attacker gains control of all 33 ETH."
     proof: "Solodit/Cyfrin SOL-Defi-LSD-1: Ethereum DepositContract 1 ETH front-running exploit capturing 32 ETH of LSD user funds via immutable initial withdrawal credentials."
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -387,8 +527,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: When pricing tokens via Balancer pool oracles for collateral checks, liquidations, or swaps.
     forbid: "NEVER use Balancer's getTimeWeightedAverage oracle for asset pricing in DeFi smart contracts."
+    unless: Cross-checking a verified active Balancer oracle pool against an independent Chainlink feed with a strict deviation circuit breaker.
+    instead: "Price collateral and liquidations using Chainlink Price Feeds (or Uniswap V3 TWAPs on deep pools with Chainlink fallback) rather than Balancer's getTimeWeightedAverage."
     why: "Balancer's TWAP only updates when transactions like swaps occur inside that pool, so inactive pools return stale prices that diverge from true market value."
     proof: "Cyfrin Audit Checklist SOL-Integrations-Balancer-2: getTimeWeightedAverage updates only on pool transactions, yielding stale non-market prices."
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -399,22 +543,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When building Gnosis Safe modules or signature-gated workflows that rely on the Safe nonce for signature uniqueness or ordering.
     forbid: DO NOT implement or integrate a Gnosis Safe execTransactionFromModule() path that omits incrementing the Safe nonce when downstream logic uses that nonce.
     why: If execTransactionFromModule() executes a module transaction without incrementing the Safe nonce, signature validation logic relying on that nonce breaks or permits signature collisions and replay issues.
     proof: Cyfrin Solodit Audit Checklist SOL-Integrations-GS-2 (Gnosis Safe execTransactionFromModule nonce increment check)
-    src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
-  - id: DEFI-182
-    subdomain: evm_lowlevel_call_empty_code
-    tier: S
-    surprisal: 3
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: When executing low-level EVM calls (call, staticcall, or delegatecall) against user-supplied, unverified, or not-yet-deployed target addresses.
-    forbid: DO NOT treat a true return boolean from a low-level call, staticcall, or delegatecall as proof of execution without verifying target code existence.
-    why: In the EVM, calling an address with no deployed bytecode always returns success=true without running any logic, causing contracts that only check the boolean return flag to falsely assume an external action or validation succeeded.
-    proof: Cyfrin Solodit Audit Checklist SOL-LL-3 (EVM low-level call to address without code returning success)
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
   - id: DEFI-210
     subdomain: evm_function_pointer_arbitrary_jump
@@ -423,6 +557,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Using Solidity function-type variables in contracts that also contain inline assembly blocks writing to memory or storage
     forbid: NEVER manipulate or assign Solidity function-type variables via inline assembly such as mstore or unchecked pointer arithmetic
     why: While Solidity prevents pointer arithmetic on function types, inline assembly instructions like mstore can overwrite the underlying code jump offset of a function-type variable, enabling an attacker to jump to arbitrary EVM bytecode instructions and bypass state checks.
@@ -435,8 +571,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Invoking EVM precompiled contracts via low-level call or staticcall in Solidity or inline assembly
     forbid: NEVER treat a true boolean return from a low-level call to an EVM precompile as proof that the precompile execution succeeded.
+    unless: Precompile presence is confirmed on every target EVM chain and the caller explicitly validates returndatasize and decoded non-zero output invariants.
+    instead: Assert both success == true and exact expected returndatasize (plus semantic output validity, e.g. recovered != address(0) for ecrecover) on every precompile call.
     why: EVM precompiled contracts still return success == true even when they encounter an error or fail; a failed precompile call signals failure by returning empty data (return data size of 0), so ignoring return data size treats silent precompile failures as valid execution.
     proof: "Cyfrin Solodit Audit Checklist SOL-LL-4: low-level precompile calls return success with returndatasize == 0 on failure"
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -447,23 +587,15 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: Integrating arbitrary ERC20 tokens in DeFi vaults, routers, or pools using Solmate transfer wrappers
     forbid: DO NOT use Solmate ERC20.safeTransferLib for arbitrary or user-supplied token addresses without verifying contract code existence.
+    unless: The token address is an immutable or governance-allowlisted ERC-20 contract verified at deployment to contain non-empty bytecode.
+    instead: Verify token.code.length > 0 on user-supplied token addresses before calling Solmate SafeTransferLib, or use OpenZeppelin SafeERC20 which checks code existence.
     why: Unlike OpenZeppelin SafeERC20, Solmate ERC20.safeTransferLib omits contract existence checks on the target token address, allowing calls to EOAs or undeployed addresses to succeed silently without moving any tokens and opening a honeypot attack vector.
     proof: "Cyfrin Solodit Audit Checklist SOL-Token-FE-8: Solmate ERC20.safeTransferLib missing contract existence check enables honeypot attacks"
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
-  - id: DEFI-295
-    subdomain: algorand_smart_signatures
-    tier: S
-    surprisal: 3
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: Allowing recurring time-based payouts from stateless Algorand smart signatures.
-    forbid: DO NOT implement periodic Algorand smart signature payments without enforcing a transaction lease.
-    why: Because smart signatures are stateless, omitting a transaction lease lets an attacker replay the same periodic payment transaction multiple times.
-    proof: "Trail of Bits Not So Smart Contracts Algorand vulnerability table: Time-based Replay Attack."
-    src: https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/README.md
   - id: DEFI-300
     subdomain: algorand_asa_opt_in_dos
     tier: S
@@ -471,6 +603,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: Algorand contracts distributing ASAs across multiple user addresses in one atomic transaction or group.
     forbid: DO NOT push Algorand Standard Assets to multiple recipients in a single contract operation without a pull-based fallback.
     why: Algorand requires accounts to opt in to an ASA before receiving it; one opted-out recipient causes the entire multi-recipient transfer to revert and DoS others.
@@ -483,23 +617,13 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Algorand smart contracts executing inner transactions whose application account acts as Sender and tracks internal collateral balances.
     forbid: NEVER submit Algorand inner transactions without explicitly setting TxnField.fee to zero and relying on outer-transaction fee pooling.
     why: "Default inner transaction fees are deducted from the application's ALGO balance, creating unbooked fee losses that under-collateralize wrapped-asset reserves."
     proof: "Trail of Bits not-so-smart-contracts/algorand/inner_transaction_fee: wrapped-ALGO minting inner AssetTransfer omits zero-fee setting, draining ALGO backing."
     src: https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/inner_transaction_fee/README.md
-  - id: DEFI-304
-    subdomain: algorand_smart_sig_lease_replay
-    tier: S
-    surprisal: 3
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: Algorand smart signatures or delegate signatures meant to permit only one execution per validity window (up to 1000 blocks).
-    forbid: NEVER rely solely on FirstValid and LastValid bounds to enforce once-per-period execution in an Algorand smart signature without a fixed Lease check.
-    why: Because anyone can tweak unvalidated transaction fields to alter the transaction hash within the same validity window, identical-logic transactions replay repeatedly.
-    proof: "Trail of Bits not-so-smart-contracts/algorand/time_based_replay_attack: FirstValid/LastValid checks without a non-zero Lease allow multiple withdrawals per period."
-    src: https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/algorand/time_based_replay_attack/README.md
   - id: DEFI-306
     subdomain: starknet_l1_l2_felt_address_bounds
     tier: S
@@ -507,8 +631,11 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Ethereum L1 Solidity contracts encoding Starknet L2 recipient addresses as uint256 for L1-to-L2 cross-chain deposits.
     forbid: NEVER pass an unchecked uint256 L2 recipient address from Ethereum L1 to a Starknet bridge without asserting 0 < to < STARKNET_FIELD_PRIME.
+    instead: Require 0 < to && to < STARKNET_FIELD_PRIME in the Ethereum L1 bridge deposit function before invoking sendMessageToL2.
     why: Cairo addresses are felt values bounded by P = 2^251 + 17 * 2^192 + 1; uint256 values >= P map to unexpected or zero addresses on L2, stranding bridged funds.
     proof: "Trail of Bits not-so-smart-contracts/cairo/L1_to_L2_address_conversion: uint256 exceeds Cairo felt prime P = 2^251 + 17 * 2^192 + 1, causing L2 address mismatch."
     src: https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cairo/L1_to_L2_address_conversion/README.md
@@ -519,8 +646,11 @@ walls:
     scope: craft
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 02_vault_math_rounding_shares
+    stpa: wrong_regime
     if: Writing balance validation or arithmetic in Starknet Cairo smart contracts.
     forbid: NEVER use Cairo felt252 for balance subtraction or >= 0 threshold checks.
+    instead: "Use Cairo's checked unsigned integer types (u128, u256) with explicit overflow/underflow checks for all token balances, arithmetic, and threshold comparisons."
     why: felt252 operates modulo a 252-bit prime P without overflow or underflow reverts, so subtracting amt > balance wraps into a huge non-negative field element that passes >= 0 assertions.
     proof: Trail of Bits not-so-smart-contracts Cairo check_balance felt252 underflow vulnerability
     src: https://github.com/crytic/building-secure-contracts/blob/master/not-so-smart-contracts/cairo/arithmetic_overflow/README.md
@@ -531,6 +661,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Designing two-way Starknet L2-to-L1 token withdrawal bridges using send_message_to_l1_syscall.
     forbid: NEVER enforce stricter recipient or payload checks on L1 than on the L2 bridge burn.
     why: Asymmetrical validation lets L2 burn tokens and emit an L1 message that L1 depositFromL2 subsequently rejects, permanently destroying user funds without L1 release.
@@ -543,6 +675,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Aggregating borrowed Coins or multiplying asset prices inside BeginBlocker or EndBlocker.
     forbid: NEVER invoke panicking sdk.Coins.Add or unchecked sdk.Int.Mul inside Cosmos ABCI hooks.
     why: Any panic inside an ABCI block hook halts the entire chain; unsorted coin denominations panic in Coins.Add and large oracle prices overflow sdk.Int.Mul or sdk.Dec operations.
@@ -555,6 +689,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Implementing Cosmos SDK module invariants that verify module token custody.
     forbid: NEVER assert strict equality between x/bank SpendableCoins and custom module deposit totals.
     why: Any user can send dust directly to a module account via x/bank, bypassing custom deposit hooks so SpendableCoins exceeds internal accounting and triggers a chain-halting invariant failure.
@@ -567,6 +703,8 @@ walls:
     scope: craft
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Writing JavaScript Promise-based tests (.then/.catch) to verify that an unauthorized Solidity transaction reverts.
     forbid: NEVER place assert.fail() in a .then() chain followed by a bare .catch() block without asserting that error.message is not the assertion failure itself.
     why: If the unauthorized contract call unexpectedly succeeds, assert.fail() throws an AssertionError that immediately triggers the very same .catch() block, swallowing the failure and producing a false-positive passing test.
@@ -579,8 +717,11 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: Deploying Groth16 verifiers on-chain (e.g., snarkjs Solidity verifiers) for mixers, airdrops, bridges, or anonymous voting
     forbid: DO NOT use raw Groth16 proof bytes or proof hashes as on-chain replay/nullifier keys in smart contract verifiers
+    instead: Compute on-chain nullifiers and replay keys solely from committed public inputs (e.g., poseidon(secret, pathIndex)) verified inside the ZK circuit, never from proof bytes.
     why: Groth16 proofs (pi_A, pi_B, pi_C) are algebraically re-randomizable by scaling curve points with arbitrary field scalars without knowing the witness; any observer in the mempool can mutate an already-mined proof into a brand-new valid proof for the exact same statement and double-spend.
     proof: Groth16 algebraic malleability and snarkJS verifier audits documenting re-randomization of (pi_A, pi_B, pi_C) without witness knowledge, requiring circuit-bound nullifiers.
     src: https://github.com/iden3/snarkjs/issues/383
@@ -591,6 +732,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: tla_dst_chaos
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When pairing latest-message-driven fork choice with supermajority finality gadgets (such as Gasper / Casper FFG) in PoS consensus.
     forbid: DO NOT rely on unmodified LMD-GHOST fork choice without equivocation discounting and timely-attestation weights under partially synchronous networks.
     why: "Because LMD-GHOST counts only each validator's latest vote, an adversary can release timed split attestations to equalize competing forks and stall 2/3 finality."
@@ -603,6 +746,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: tla_dst_chaos
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When tuning LMD-GHOST fork-choice weights for scheduled slot proposers against delayed or withheld adversarial blocks.
     forbid: NEVER omit temporary fork-choice Proposer Boost or miscalibrate boost weight below adversarial withheld-attestation capacity in slot-based PoS.
     why: An adversary with minimal stake can withhold a block and self-attestations ex-ante, releasing them later to reorg out subsequent honest blocks.
@@ -615,8 +760,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: "Implementing manual account closure or rent reclamation in Solana programs outside Anchor's #[account(close = ...)] macro."
     forbid: NEVER close a Solana account solely by draining its lamports to zero without zeroing data and overwriting the Anchor discriminator.
+    unless: "Using Anchor's #[account(close = destination)] constraint, which automatically drains lamports, zeroes data, and writes CLOSED_ACCOUNT_DISCRIMINATOR."
+    instead: "Zero out all account data bytes and overwrite the 8-byte discriminator with Anchor's CLOSED_ACCOUNT_DISCRIMINATOR whenever manually closing a Solana account."
     why: The Solana runtime only garbage-collects zero-lamport accounts after the transaction finishes, so an attacker can refund lamports in a subsequent instruction within the same atomic transaction to revive stale account state and bypass initialization guards.
     proof: "Anchor mitigates this via #[account(close = destination)] which zeroes data and writes CLOSED_ACCOUNT_DISCRIMINATOR; manual closures missing these steps fail revival checks (fuzzinglabs.com, vaultcheck.ai)."
     src: https://vaultcheck.ai/downloads/solana-technical-guide.pdf
@@ -627,8 +776,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: "Calling untrusted external addresses via `(bool success, ) = target.call{gas: stipend}(...)` in withdrawals, unstaking, or callback hooks"
     forbid: NEVER make external calls—even with a tiny gas stipend and discarded return data—to untrusted targets in critical user flows without bounding RETURNDATACOPY
+    unless: The target address is a trusted, immutable contract whose maximum return payload size is bounded and verified.
+    instead: Use Nomad/ExcessivelySafeCall (assembly call copying at most N bytes of returndata) when calling untrusted addresses so returnbombs cannot exhaust caller memory gas.
     why: "Solidity (up to at least 0.8.26) automatically issues `RETURNDATACOPY` for the entire return or revert buffer in the caller's frame even when return bytes are omitted, allowing a capped callee to force quadratic memory-expansion OOG in the caller."
     proof: "kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unbounded-return-data.md (Victim.callAttacker with gas: 2500 and omitted return bytes vs Attacker.returnExcessData under Solidity 0.8.26)"
     src: https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unbounded-return-data.md
@@ -639,17 +792,38 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: bad_timing
     if: "Building relayers or multisig forwarders that record replay protection (`executed[hash] = true`) and swallow failed sub-calls or continue execution"
     forbid: NEVER mark a meta-transaction payload as executed in a relayer before enforcing a minimum gasleft() requirement inside the sub-call
+    unless: Sub-call failure causes the entire outer relayer transaction to revert so the failed payload is never marked as executed.
+    instead: Follow EIP-2771/4337 forwarder patterns that assert gasleft() >= userMinGas * 64 / 63 inside the sub-call or revert the outer transaction whenever the inner call fails.
     why: "A malicious forwarder can supply just enough gas for the outer relayer to set `executed[_data] = true` while starving the inner `call` of gas, permanently burning the signed payload and censoring the user's transaction."
     proof: "kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/insufficient-gas-griefing.md (Relayer.relay setting executed[_data] = true before innerContract.call without Executor gasleft() check)"
     src: https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/insufficient-gas-griefing.md
+  - id: DEFI-380
+    subdomain: lp_migration_skimming
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
+    if: migrating automated market maker liquidity from a deprecated pool version (e.g., V1 to V2) for a protocol token
+    forbid: NEVER execute an unverified manual DEX pool migration by withdrawing V1 liquidity to an EOA and using drained base-asset reserves to wash-buy the V2 pool.
+    instead: Execute migrations atomically via an audited, single-transaction on-chain migrator contract that transfers 100% of withdrawn underlying reserves directly into the target pool and locks the new LP tokens.
+    why: Non-atomic manual migrations create a high-noise cover window where insiders can skim reserves, dump tokens, and recycle stolen base-pair liquidity (BNB) into the new shallow pool to manufacture an artificial price spike that lures retail inflows.
+    proof: "SEC v. SafeMoon LLC (1:23-cv-08138, paras. 77-87): On May 12, 2021, Smith and Karony removed 14,800 BNB + 963B SFM from LPV1 but added only 13,500 BNB + 867B SFM to LPV2, later withdrew 3.8T SFM + 56,940 BNB (~$68.6M), sold 4.1T SFM for $8.83M, and used 58,221 BNB from LPV1 in timed drips (\"50bnb buy every 5 minutes\") to artificially pump LPV2."
+    src: https://www.sec.gov/files/litigation/complaints/2023/comp-pr2023-229.pdf
   - id: DEFI-024
     subdomain: erc20_blocklists
     tier: S
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Operating permissionless pools (e.g., Uniswap LPs) or multi-user contracts holding blocklistable tokens like USDC or USDT.
     forbid: NEVER assume a compliant smart contract is safe from blocklisting just because the protocol itself avoids sanctioned activity.
     why: "Regulatory action targeting a single participant (e.g., one Uniswap LP) or an extortion attempt against users can prompt the token owner to blocklist the entire pool contract address, freezing every honest user's funds simultaneously."
@@ -661,8 +835,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 03_oracles_flashloans_liquidity
+    stpa: overdone
     if: When an Aave-forked or pooled lending protocol exposes mintUnbacked() to mint pTokens/aTokens that serve as valid borrow collateral against shared real reserves.
     forbid: NEVER allow a bridge/mint role (such as BRIDGE_ROLE mintUnbacked) to mint unbacked receipt/collateral tokens without hard per-asset mint caps and collateral isolation.
+    unless: Unbacked bridge-minted receipt tokens are strictly non-collateralizable (LTV = 0) and capped by a per-asset, per-epoch mint ceiling.
+    instead: Disable collateral borrowing (LTV = 0) on unbacked bridge-minted assets or enforce hard per-asset mint caps and collateral isolation against shared pool reserves.
     why: Once an attacker gains BRIDGE_ROLE (or compromises the key holding it), they can mint millions of unbacked pTokens out of thin air and immediately borrow out every real asset in the lending pools, turning an isolated mint privilege into total TVL insolvency.
     proof: "Purrlend Exploit (2026-04-25): attacker granted themselves BRIDGE_ROLE, minted ~2,000,000 pUSDm and ~4,850,000 pUSDC via mintUnbacked, and borrowed real assets against the unbacked pToken collateral to drain ~$1.52M across HyperEVM and MegaETH."
     src: https://github.com/DeFiHackLabs/DeFi-Hack-Chronicle/blob/main/public/data/hacks/20260425-Purrlend.json
@@ -672,6 +850,8 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 03_oracles_flashloans_liquidity
+    stpa: bad_timing
     if: When a centrally mintable synthetic token is whitelisted as borrow collateral on third-party lending protocols with hard-asset liquidity.
     forbid: DO NOT rely on post-incident admin key recovery and burning unspent tokens as loss containment when the mintable synthetic asset is accepted as collateral in external money markets.
     why: Even a small fraction of unauthorized minted supply deposited into a lending market before key revocation immediately extracts real borrowable assets (WBTC/ETH) and leaves the lending protocol with irreversible bad debt once the synthetic collateral is burned or depegs.
@@ -683,6 +863,8 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When a custody contract holds >100 separate user or LP lock entries on an EVM network supporting EIP-7702 delegation.
     forbid: NEVER assume high per-pool gas overhead or transaction friction will slow down the draining of hundreds of fragmented LP locks once admin unlock privileges are breached.
     why: An attacker can attach EIP-7702 delegator code to their EOA to batch-loop unlock and withdrawal calls across 1,400+ pools in a single atomic transaction flow, leaving zero block-interval window for manual intervention.
@@ -695,8 +877,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: When a lending protocol permits permissionless collateral additions on underwater or near-threshold positions in the public mempool.
     forbid: NEVER allow borrowers to block or invalidate pending liquidations by front-running with a tiny collateral top-up.
+    unless: Collateral additions to underwater positions are blocked once health factor < 1, or top-ups must restore health factor strictly above a safe buffer.
+    instead: Require minimum collateral top-up sizes (or reject collateral additions that leave a position liquidatable/near-threshold) so borrowers cannot grief keepers with 1-wei front-runs.
     why: "A borrower monitoring the mempool can front-run a liquidator's transaction by adding a minimal amount of collateral to push health just above the threshold, causing liquidator transactions to revert and griefing protocol solvency."
     proof: "Cyfrin Solodit checklist SOL-Defi-Lending-6: users can grief liquidators and prevent liquidation by front-running and slightly increasing collateral."
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -707,8 +893,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: When a liquid staking ERC20 token accrues rewards via periodic on-chain exchange-rate updates and supports immediate redemption.
     forbid: NEVER pair public-mempool staking exchange-rate repricing updates with instant ETH withdrawals in a Liquid Staking protocol.
+    unless: Withdrawals settle asynchronously across an epoch/claim queue using the post-epoch finalized rate or rewards vest linearly over time.
+    instead: Stream LSD staking rewards continuously over an epoch vesting window or route withdrawals through an asynchronous queued claim with an exit delay.
     why: Because staking rewards monotonically raise the ERC20-to-ETH exchange rate, an attacker can front-run the repricing transaction with a large ETH deposit and immediately back-run it with an instant withdrawal at the higher rate, draining ETH risk-free; repricing must go through private mempools alongside withdrawal queues.
     proof: "Cyfrin Solodit checklist SOL-Defi-LSD-2: instant withdrawals allow a risk-free sandwich attack around exchange-rate repricing updates (front-run deposit, back-run withdraw) to drain ETH."
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -719,6 +909,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Wrapping external contract calls in try/catch blocks inside state-transition paths.
     forbid: NEVER assume a try/catch block catches failures safely without reserving adequate gas.
     why: Insufficient forwarded gas triggers unexpected subcall failure and misrouted catch execution.
@@ -731,8 +923,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: wrong_regime
     if: Computing share prices, collateral values, or pool weights for Balancer Boosted Pools.
     forbid: DO NOT read totalSupply to measure circulating BPT on a Balancer Boosted Pool.
+    unless: Interacting strictly with non-boosted standard Balancer pools that do not pre-mint phantom BPT into the Balancer Vault.
+    instead: Read getActualSupply() (or getVirtualSupply() on pre-minted BPT pools) instead of totalSupply() when pricing or accounting Balancer Boosted Pool BPTs.
     why: Boosted Pools pre-mint Phantom BPT held by the pool itself, so only virtualSupply reflects circulation.
     proof: Cyfrin audit-checklist SOL-Integrations-Balancer-3
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -743,8 +939,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Onboarding third-party ERC20 tokens into protocol vaults, pools, or accounting ledgers.
     forbid: DO NOT integrate tokens that expose multiple contract addresses for balance updates.
+    unless: The multi-address token is isolated inside a dedicated canonical single-address wrapper and all arbitrary sweep/rescue paths are disabled.
+    instead: Screen tokens during onboarding for legacy double-entry proxy addresses and reject multi-entrypoint ERC-20s unless wrapped in a single-address adapter.
     why: Tokens with multiple entry points for balance updates violate single-address balance assumptions and allow state tracking across addresses to diverge.
     proof: Trail of Bits token_integration.md checklist item requiring a single token address.
     src: https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/token_integration.md
@@ -755,8 +955,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: When a fractional-algorithmic stablecoin relies on a multi-minute Time-Weighted Average Price to resist flash loans while allowing instant redemptions
     forbid: NEVER price volatile redemption collateral using a lagging TWAP oracle in an open mint-redeem stablecoin contract
+    unless: Redemptions settle asynchronously via a delayed queue/auction or apply conservative min(spot, TWAP) pricing with strict per-block exit caps.
+    instead: Use low-latency Chainlink or Pyth feeds paired with conservative min(spot, TWAP) bounds and circuit breakers for open mint-redeem stablecoin pricing.
     why: During a rapid market drop, the TWAP reports a historical average price well above the falling real-time spot price. Arbitrageurs buy discounted stablecoins, redeem them at the inflated TWAP rate for hard collateral plus excess newly minted tokens, and dump those tokens into spot—converting a market dip into a risk-free extraction loop.
     proof: "On June 16, 2021, Iron Finance's 10-minute TWAP oracle lagged TITAN's vertical spot crash from over $60 toward $0, enabling risk-free IRON redemption arbitrage that flooded TITAN supply and pushed IRON well below $0.70."
     src: https://thedefiant.io/news/defi/iron-finance-implodes-after-bank-run
@@ -767,8 +971,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: overdone
     if: When a decentralized CDP stablecoin accepts a centralized fiat-backed stablecoin at a fixed 1:1 swap ratio to tighten its peg
     forbid: NEVER give a decentralized stablecoin uncapped 1:1 Peg Stability Module exposure to a single fiat-backed stablecoin
+    unless: The PSM backs an explicitly wrapped/custodial claim on that single asset rather than a multi-collateral decentralized stablecoin.
+    instead: Enforce hard per-collateral debt ceilings, dynamic de-peg circuit breakers (via Chainlink feeds), and diversified reserves on every PSM module.
     why: Arbitrageurs flood the module with whichever centralized stablecoin carries the highest risk or lowest yield, turning the decentralized stablecoin into a wrapped proxy for commercial bank deposits. When a partner bank fails and halts weekend redemptions, the centralized token depegs and transmits TradFi banking contagion directly into DeFi.
     proof: "During the March 2023 Silicon Valley Bank collapse, $3.3B (~8%) of Circle's USDC reserves were trapped at SVB, driving USDC to ~$0.87 and pulling MakerDAO's DAI below $0.90 due to heavy USDC backing inside Maker's Peg Stability Module."
     src: https://www.binance.com/en/square/post/22382541651570
@@ -779,8 +987,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: When a DeFi lending protocol liquidates underwater vaults via short-duration English auctions on a gas-constrained blockchain
     forbid: NEVER deploy on-chain English collateral liquidation auctions without minimum price floors and congestion-resilient keeper windows
+    unless: Liquidations execute via instant fixed-discount oracle swaps or Dutch auctions with oracle-anchored reserve floors rather than time-boxed English auctions.
+    instead: Replace short-duration English auctions with oracle-floored Dutch auctions (such as MakerDAO Liquidations 2.0) and congestion-aware auction extension windows.
     why: Severe market crashes trigger simultaneous L1 gas spikes that block oracle updates and price out competing liquidator bots. Without reserve floors, uncontested auctions clear at zero bids, converting temporary price volatility into permanent protocol bad debt that forces emergency governance-token dilution.
     proof: "During MakerDAO's March 12–13, 2020 \"Black Thursday\" >35% ETH crash, Ethereum gas spikes delayed oracles and crowded out competing keeper bids, letting bots win ~$8.32M in ETH for 0-DAI bids and leaving ~5.67M DAI in bad debt covered by dilutive MKR auctions."
     src: https://medium.com/@whiterabbit_hq/black-thursday-for-makerdao-8-32-million-was-liquidated-for-0-dai-36b83cac56b6
@@ -790,11 +1002,45 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When academic researchers or engineers evaluate static analyzers or security tools against scraped Ethereum mainnet contracts.
     forbid: "DO NOT benchmark Ethereum smart-contract analysis tools on mainnet contract datasets without accounting for zero-interaction 'failed honeypots'."
     why: Honeypot authors deploy test contracts on mainnet containing intentional compiler/language traps that receive zero real user transactions, skewing false-positive/detection-rate benchmarks if treated as organic contracts.
     proof: Trail of Bits honeypot research found a large minority of mainnet honeypot contracts had zero interactions and likely served as developer testing environments that can skew academic tool effectiveness metrics.
     src: https://github.com/crytic/not-so-smart-contracts/blob/master/honeypots/README.md
+  - id: DEFI-180
+    subdomain: amm_spot_reserve_flashloan
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
+    confirmations: 3
+    if: When a DeFi protocol integrates Uniswap or similar AMM pools for valuation, collateralization, or mint/redeem ratios.
+    forbid: DO NOT rely on AMM liquidity pool token reserves as an unguarded source of truth for asset pricing, collateral value, or share accounting.
+    why: An attacker can use a flash loan within a single transaction to temporarily skew the AMM pool reserves before interacting with the protocol, distorting reserve-derived prices or ratios to extract value.
+    proof: "Cyfrin Solodit Audit Checklist SOL-Integrations-Uniswap-5 (flash-loan manipulation of Uniswap pool reserves) | Also confirmed by: Cyfrin Solodit Audit Checklist SOL-AM-PMA-2 (\"Is the price calculated from DEX liquidity pool spot prices?\"): flash loans temporarily drain or skew DEX liquidit; Cyfrin audit-checklist SOL-Defi-Oracle-13"
+    src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
+  - id: DEFI-201
+    subdomain: evm_ecrecover_signature_malleability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
+    confirmations: 2
+    if: When verifying off-chain ECDSA signatures via ecrecover and storing used signatures in a mapping to prevent replay attacks.
+    forbid: DO NOT key signature replay protection on the signature bytes/hash (v, r, s); always track replay state using the signed message hash and nonce.
+    why: "ECDSA signatures passed to ecrecover are mathematically non-unique: an attacker lacking the private key can transform (v, r, s) into an alternate valid tuple recovering the same signer address, bypassing signatureUsed[sigHash] checks and replaying the authorized action."
+    proof: "SWC-117 / CWE-347 (transaction_malleability.sol ecrecover signature replay) | Also confirmed by: kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/signature-malleability.md (signatureUsed[signature] mapping exploited via secp256k1 (r, -s mod n) com"
+    src: https://github.com/SmartContractSecurity/SWC-registry/blob/master/entries/docs/SWC-117.md
+    extra_src:
+      - https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/signature-malleability.md
   - id: DEFI-001
     subdomain: abi_and_interfaces
     tier: S
@@ -802,6 +1048,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When a calling contract invokes an external contract via a Solidity interface or ABI definition.
     forbid: "NEVER define a Solidity interface whose function parameter types differ from the target contract's implementation (such as `uint` vs `int` instead of matching canonical `uint256`/`int256` types)."
     why: "Method IDs are derived from the canonical function signature string; any type mismatch between interface and implementation produces two different 4-byte selectors, causing the call to miss the target function and silently execute the contract's `fallback` function."
@@ -814,6 +1062,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When managing monotonic sequence-ID bounds in Solidity multisig contracts.
     forbid: NEVER expose internal sequence-ID insertion functions such as tryInsertSequenceId as public instead of private in multisig wallets.
     why: An unprivileged caller can insert a sequence ID near MAXINT, permanently blocking all subsequent wallet transactions.
@@ -826,6 +1076,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: crypto_poc_script
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Programmable blockchain transactions using basic Stealth Address (SA) schemes to unlink transaction outputs from recipient public addresses.
     forbid: Do NOT deploy basic single-mechanism blockchain Stealth Address (SA) protocols when key leakage or quantum adversaries are within the threat model.
     why: Basic SA constructions leak keying material under key-leakage conditions and rely on assumptions vulnerable to quantum attacks, allowing adversaries to break transactional anonymity and link outputs back to recipient addresses.
@@ -838,6 +1090,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: wrong_regime
     if: When auditing or designing on-chain governance and control primitives in DeFi protocols.
     forbid: Do not misattribute flash-loan governance exploits to flash loans themselves or rely on any DeFi control mechanism where authority can be rented for a single instant.
     why: Blaming flash loans obscures the architectural flaw—rentable instantaneous authority—and fails to enforce proposal-time snapshots or multi-block execution delays, leaving control vulnerable whenever temporary liquidity can be borrowed for one transaction.
@@ -850,6 +1104,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: python_math_sim
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: Allocating resources by eliciting private agent information in mechanisms whose outcomes are not immune to early information disclosure and where participants cannot unconditionally trust the operator.
     forbid: Do not run resource-allocation mechanisms that depend on early or sequential private information disclosure on a centralized mechanism designer when designer trust cannot be assumed.
     why: Sequential or early-sensitive information disclosure creates an asymmetry that an untrusted centralized designer can exploit or manipulate, while making post-hoc auditing hard or impossible compared to decentralized blockchain execution.
@@ -862,8 +1118,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: bad_timing
     if: Updating ERC-20 allowances for tokens with approval-race protection (such as USDT or KNC) from an existing allowance N > 0 to a new amount M > 0.
     forbid: NEVER call approve(spender, M) with M > 0 when an existing non-zero allowance N > 0 may already be set on approval-race-protected tokens.
+    unless: Using SafeERC20.forceApprove or interacting solely with tokens verified to allow non-zero-to-non-zero approve() overwrites.
+    instead: Use OpenZeppelin SafeERC20.forceApprove(token, spender, amount), which attempts a direct overwrite and falls back to approve(0) then approve(amount) only on failure.
     why: Tokens implementing approval-race protection explicitly revert any approve(spender, M) call where M > 0 and current allowance N > 0, breaking callers that attempt to overwrite an active allowance directly without resetting to 0 first.
     proof: "USDT and KNC reject non-zero-to-non-zero approvals, causing real-world failures documented in Uniswap/uniswap-v2-periphery PR #26 and Approval.sol."
     src: https://github.com/d-xo/weird-erc20
@@ -874,6 +1134,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: Passing a dynamic spender address (which may equal address(0)) into IERC20.approve(spender, amt) across arbitrary ERC-20 tokens such as OpenZeppelin ERC-20s.
     forbid: NEVER call approve(address(0), amt) unconditionally in generic ERC-20 integration code without special-casing the zero address.
     why: "Tokens following OpenZeppelin's zero-address guard revert whenever spender is address(0), causing any caller that treats approve(address(0), amt) as harmless to fail with a transaction revert."
@@ -886,6 +1148,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Custodying or pooling blocklistable ERC-20 tokens (such as USDC or USDT) inside a shared smart contract address.
     forbid: NEVER assume ERC-20 balances held by a smart contract remain permanently transferable or immune to third-party freeze.
     why: Token admins (malicious, compromised, or acting under regulatory/extortion pressure) can add the contract address to the blocklist, forbidding all transfers to and from the contract and permanently trapping all funds held there.
@@ -898,6 +1162,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Computing ratios, exchange rates, fees, or share amounts in integer arithmetic with low-decimal ERC-20 tokens (e.g., USDC at 6 decimals or Gemini USD at 2 decimals).
     forbid: NEVER assume ERC-20 tokens use 18 decimals or perform unscaled integer division without accounting for low decimals().
     why: Low decimal granularity leaves tiny integer representations per unit of value, causing Solidity integer division and rounding truncation to produce much larger than expected precision loss.
@@ -910,6 +1176,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: When accounting for incoming ERC-20 transfers in AMMs, vaults, or escrow contracts—even when integrating tokens that currently charge zero transfer fees.
     forbid: NEVER credit a depositor or update pool invariants using the nominal amount argument passed to transferFrom or transfer without measuring actual pre- and post-transfer balanceOf deltas.
     why: Fee-on-transfer tokens (e.g., STA, PAXG) deduct a fee during transfer so the recipient receives less than the requested amount, and major tokens like USDT and USDC can activate transfer fees in the future; trusting the nominal amount inflates internal balance accounting relative to real holdings and lets attackers drain pool reserves.
@@ -922,6 +1190,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Integrating pausable ERC-20 tokens (such as BNB or ZIL) into smart contracts that require guaranteed transfer liveness.
     forbid: NEVER rely on ERC-20 transfers being unconditionally available without admin-halt risk in settlement or withdrawal paths.
     why: "A malicious or compromised token admin can invoke the contract's pause switch at any time, halting all token transfers and locking or disrupting downstream contract operations."
@@ -934,6 +1204,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Integrating upgradable ERC-20 tokens (such as USDC or USDT) into smart contracts that depend on fixed token invariants.
     forbid: "NEVER assume an ERC-20 token's implementation logic or transfer semantics are immutable once integrated."
     why: Token owners can push arbitrary logic upgrades at any point in time, altering token semantics and silently breaking downstream contracts that depend on past behavior.
@@ -946,6 +1218,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Attempting to permanently remove tokens from circulation by sending them to the zero address.
     forbid: NEVER burn ERC-20 tokens by calling transfer(address(0), amount) or transferFrom(src, address(0), amount).
     why: Standard-derived tokens such as OpenZeppelin ERC-20 reject address(0) as a recipient and revert, breaking protocols that rely on zero-address transfers for token burning.
@@ -958,6 +1232,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When protocols accept arbitrary ERC token transfers or invoke user-defined external interfaces.
     forbid: NEVER assume rule-based reentrancy detectors cover reentrancy triggered via ERC token hooks or custom user-defined interfaces.
     why: Rule-based scanners check narrow Ether-transfer idioms and miss 88%+ of real victim contracts exploited through token callbacks and custom interfaces.
@@ -970,6 +1246,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Testing or auditing EVM smart-contract compilers on contracts that manage high-value unpatchable assets and exercise storage, data locations, control flow, contract calls, or inline assembly.
     forbid: Do not rely solely on crash/robustness fuzzing or cross-configuration differential oracles to validate EVM smart-contract compilers (solc, solx, vyper) against miscompilations.
     why: Miscompilations succeed compilation without crashing while altering bytecode semantics relative to source semantics, and differential oracles fail when compiler configurations cannot be cleanly matched or analyzers lack compiler-specific support.
@@ -982,6 +1260,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Auditing or gas-optimizing Solidity contracts containing constant expressions such as exponentiation with a zero exponent.
     forbid: Do NOT assume the Solidity compiler automatically constant-folds or optimizes out trivial constant arithmetic expressions in emitted EVM bytecode.
     why: Solc leaves unoptimized low-level opcodes in the compiled EVM bytecode instead of folding constants at compile time, directly increasing execution gas costs paid by users since gas scales with opcode count and type.
@@ -994,6 +1274,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Whenever a contract implements `pancakeCall` or equivalent AMM flash-swap hooks while holding idle token balances.
     forbid: NEVER execute repayments or spend contract balances inside a flash-swap callback (`pancakeCall`) without verifying both `msg.sender` and the swap initiator.
     why: Any external actor can initiate a flash swap targeting the contract, causing the unguarded callback to spend its idle balances to settle the swap.
@@ -1006,6 +1288,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When an auction or competitive contract must reimburse an outbid leader before recording a new bidder.
     forbid: NEVER synchronously push an Ether refund to the previous leader/frontrunner inside a function that advances auction or game state (use pull-over-push instead).
     why: "A malicious contract can become the frontrunner and intentionally fail/revert whenever Ether is pushed to it, causing every higher bid's refund attempt to revert and permanently stalling the auction with the attacker as the de facto winner."
@@ -1018,6 +1302,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: overdone
     if: When external users can append elements to a dynamically sized storage array that a contract function must iterate through.
     forbid: DO NOT iterate over an unbounded, user-growable array in a single `for` loop without multi-block checkpointing (e.g., storing the iterator and breaking via a `while` loop below a gas threshold).
     why: An attacker can spam transactions to bloat the array until iterating over it exceeds the transaction/block gas limit, causing every execution of the loop to run out of gas and revert permanently.
@@ -1030,6 +1316,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
     if: When designing the `propose`, `vote`, and `execute` state transitions of a smart-contract treasury governance module.
     forbid: Do not allow a governance proposal to be proposed, voted on, and executed within the same block (never omit at least a one-block delay before `execute`).
     why: "Because a flash loan must be borrowed and repaid inside a single atomic transaction (and therefore within a single block), allowing `execute` in the creation block lets an attacker's callback chain `propose -> vote -> execute -> repay` atomically before the borrowed tokens must be returned."
@@ -1042,6 +1330,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When interacting with or auditing King-of-the-Hill contracts on mainnet that appear to offer an easy `Stake()` ownership claim followed by `withdraw()`.
     forbid: DO NOT assume an `onlyOwner` modifier protects funds you can claim after calling a public takeover function like `Stake()` without verifying both reference the exact same `owner` storage variable.
     why: "Honeypot contracts exploit Solidity scope/storage tricks so that `Stake()` mutates a different variable than the `owner` variable qualifying the `onlyOwner` modifier on `withdraw()`, permanently locking the victim's deposited ETH."
@@ -1054,8 +1344,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: bad_timing
     if: When a token holder attempts to reduce or modify a previously granted non-zero ERC-20 `approve` allowance.
     forbid: NEVER change an existing non-zero ERC-20 allowance directly via `approve(spender, newAmount)` without resetting the allowance to `0` first.
+    unless: The spender is an immutable, trusted contract that only pulls exact user-authorized amounts, or the approval uses EIP-2612 permit or increaseAllowance/decreaseAllowance.
+    instead: Reset the existing allowance to 0 first (or use increaseAllowance/decreaseAllowance or single-use EIP-2612 permit/Permit2 signatures) before setting the new allowance.
     why: Because pending transactions are visible in the mempool before block inclusion, the spender can frontrun the second `approve` with `transferFrom` for the old allowance (`100`) and then execute a second `transferFrom` for the new allowance (`50`), draining `150` tokens.
     proof: "ERC-20 `approve`/`transferFrom` race condition: when Alice lowers Bob's allowance from 100 to 50, Bob frontruns with `transferFrom(100)` before `approve(50)` mines and then calls `transferFrom(50)` to spend 150 tokens total (race_condition)."
     src: https://github.com/crytic/not-so-smart-contracts/blob/master/race_condition/README.md
@@ -1066,6 +1360,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: bad_timing
     if: When calling state-dependent contract functions (like `buy`) while another party can submit competing transactions (like `changePrice`) before block inclusion.
     forbid: NEVER assume state parameters (such as token prices) observed when submitting a transaction will remain valid when the transaction is mined.
     why: "There is an execution gap between transaction creation and blockchain acceptance during which an adversary can inspect the pending transaction and submit a higher-priority transaction that alters the contract state before the victim's transaction executes."
@@ -1078,6 +1374,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: bad_timing
     if: When implementing token-weighted voting in a smart-contract governance system exposed to uncollateralized flash loans.
     forbid: "Do not compute on-chain governance voting power using a voter's instantaneous (\"now\") token balance."
     why: A flash loan lets an attacker borrow an arbitrary majority of tokens for zero collateral within a single transaction; reading current token balances at vote time allows rented one-transaction liquidity to push the vote tally over the majority threshold and authorize a treasury drain.
@@ -1090,6 +1388,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: bad_timing
     if: When a smart contract computes or stores PRNG state on-chain while users can still submit or time entries within the same or subsequent blocks.
     forbid: "NEVER generate or store a contract's random number on-chain before all participant entries have been finalized."
     why: Everything stored in a smart contract is publicly visible and off-chain computers are faster than the blockchain, allowing attackers to inspect state and precalculate the generated number off-chain before the end of the block.
@@ -1102,8 +1402,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: When collecting hashed secret commits from participants and requiring every participant to reveal their secret before XORing them into a random output.
     forbid: DO NOT use a strict all-participant commit-and-reveal hash-XOR scheme to generate on-chain randomness.
+    unless: Every participant locks a slashable bond strictly exceeding the maximum payoff gain from aborting a round, forfeited to honest revealers upon timeout.
+    instead: Generate on-chain randomness using threshold beacons (e.g., drand/threshold BLS), Chainlink VRF, or a Verifiable Delay Function (VDF) instead of all-or-nothing XOR reveals.
     why: Once earlier participants reveal, the last person to reveal can compute how their secret affects the final XOR result and execute a permanent Denial of Service by never submitting their secret.
     proof: "Trail of Bits Not-So-Smart-Contracts bad_randomness commit-and-reveal analysis: once all hashes are committed, the final participant knows the XOR outcome and can permanently halt generation by refusing to reveal."
     src: https://github.com/crytic/not-so-smart-contracts/blob/master/bad_randomness/README.md
@@ -1114,6 +1418,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: Inside any single-transaction claim flow exposed to flash-loaned liquidity (e.g., WBNB).
     forbid: NEVER compute token claim, mint, or reward payouts directly from instantaneous AMM pair spot reserves.
     why: Flash-loaned capital temporarily skews spot reserves within the same transaction, inflating calculated claim amounts before loan repayment.
@@ -1126,6 +1432,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Developing static analyzers, linters, or security verification tools targeting Solidity smart contracts.
     forbid: Do NOT rely on the official Solidity grammar, documentation, or source-level AST alone when building smart-contract security or static-analysis tools.
     why: The Solidity compiler (solc) accepts language constructs explicitly forbidden by the official grammar and documentation and emits EVM bytecode for them, making the compiler—not the spec or source syntax—the sole canonical definition of on-chain execution.
@@ -1138,6 +1446,8 @@ walls:
     scope: craft
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Writing or auditing compound expressions and conditionals in Solidity without explicit parenthesization.
     forbid: Do not assume Solidity operator precedence matches JavaScript, C, or other mainstream programming languages.
     why: Despite borrowing JavaScript-style syntax, Solidity defines non-standard operator precedence rules that silently invert evaluation order compared to mainstream languages, routing contract execution into unintended code paths.
@@ -1150,6 +1460,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Deploying or interacting with Solidity smart contracts on an EVM blockchain without independent bytecode/IR verification.
     forbid: Do NOT assume smart-contract code that compiles cleanly under Solidity is type-safe or free of compile-time-detectable errors.
     why: The Solidity compiler omits compile-time type checks on defective code and deploys it on-chain anyway, forcing users who interact with the contract to pay real gas fees to miners to execute flawed logic.
@@ -1162,6 +1474,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: When protocol pricing or collateral valuation reads instantaneous Algebra pool spot state within a single transaction.
     forbid: NEVER use an Algebra DEX spot price as an on-chain valuation oracle without manipulation resistance.
     why: Single-block DEX spot prices can be shifted atomically with temporary capital, corrupting downstream protocol accounting.
@@ -1174,6 +1488,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: When a yield vault or lending protocol computes share values on-chain during deposit/withdraw transactions that can be bundled with flash loans.
     forbid: NEVER price vault deposits, withdrawals, or share mint/burn ratios directly from manipulable spot AMM pool reserves or single-source spot prices.
     why: An attacker can borrow massive liquidity via flash loan in the same transaction to skew AMM pool ratios, deposit or withdraw at the distorted vault share price, reverse the AMM swap, and extract the price discrepancy.
@@ -1186,6 +1502,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: omitted
     if: When a protocol supports arbitrary or low-decimal ERC-20 tokens in transfers, fees, or share math.
     forbid: DO NOT divide or scale token amounts without handling low-decimal tokens that round down to zero.
     why: Low-decimal token amounts truncate to zero under integer division, producing insufficient or zero calculated amounts that cause subsequent operations to revert or stall in a denial-of-service state.
@@ -1198,6 +1516,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When transactions or signed payloads can fail without invalidating their authorization or execution state.
     forbid: DO NOT omit nonces or single-execution replay protections on signed or relayed actions that can fail.
     why: Without nonces or equivalent single-use invalidation, a failed transaction payload remains valid and can be replayed later under changed state conditions to execute unintended operations.
@@ -1210,6 +1530,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: omitted
     if: When compiling with Solidity `>0.8.0` and operating on variables whose values can approach type min/max limits.
     forbid: DO NOT rely solely on Solidity `>=0.8.0` checked arithmetic without validating variable bounds against revert conditions.
     why: Checked arithmetic in Solidity `>0.8.0` does not wrap silently—variables exceeding their type bounds trigger mandatory reverts, breaking contract execution paths unless inputs and bounds are explicitly checked.
@@ -1222,6 +1544,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: wrong_regime
     if: When implementing arithmetic, division, or bounds logic inside Yul assembly blocks in Solidity >=0.8.0.
     forbid: DO NOT perform unchecked arithmetic or division inside Solidity inline assembly blocks assuming compiler safety checks apply.
     why: Inline assembly bypasses Solidity checked arithmetic, so overflow, underflow, and division by zero silently wrap or evaluate to zero instead of reverting.
@@ -1234,6 +1558,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When using OpenZeppelin <4.7.3 single-bytes ECDSA.recover or tryRecover with replay protection keyed on the raw signature.
     forbid: NEVER track signature bytes hashes for replay protection when calling single-bytes ECDSA.recover or ECDSA.tryRecover in OpenZeppelin <4.7.3.
     why: Because both 65-byte and EIP-2098 compact signature encodings are accepted, a valid signature can be re-encoded in the alternate form to bypass signature-based replay checks.
@@ -1246,6 +1572,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: bad_timing
     if: Executing multi-hop swaps or multi-step AMM routes prior to transferring output tokens to the user.
     forbid: "NEVER enforce a user's minimum output slippage check only on intermediate swap hops instead of the final user transfer."
     why: Enforcing slippage limits only on intermediate swaps leaves the final conversion step unchecked, allowing the transaction to succeed while transferring fewer tokens to the user than their specified minimum.
@@ -1258,6 +1586,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When reading Chainlink or similar price feeds on an L2 rollup where sequencer downtime can occur.
     forbid: DO NOT consume Layer 2 price oracle data without first verifying the rollup sequencer uptime feed is active.
     why: If the L2 sequencer goes offline, on-chain oracle updates stall and price feeds report stale values, exposing protocol valuations to mispricing.
@@ -1270,6 +1600,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: When integrating multiple oracle feeds whose decimals() return values may differ across assets or providers.
     forbid: "NEVER aggregate or compare multiple price feeds without explicitly normalizing each feed's decimal precision."
     why: Unnormalized decimal differences across price feeds introduce orders-of-magnitude scaling errors into collateral, debt, and exchange-rate calculations.
@@ -1282,6 +1614,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: When pricing pegged, wrapped, or liquid-staked tokens in lending, vault, or collateralized protocols.
     forbid: DO NOT substitute a base asset price feed for a wrapped or staked derivative like WBTC or stETH.
     why: Using an ETH feed for stETH or a BTC feed for WBTC ignores asset-specific depeg events, leaving the protocol overvaluing depegged collateral.
@@ -1294,6 +1628,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When Merkle proofs are computed off-chain before the corresponding root or proof submission is confirmed on-chain.
     forbid: DO NOT publish Merkle root updates or proof claims without accounting for the mempool front-running window.
     why: The delay between off-chain proof generation and on-chain publication allows front-running transactions to alter state or intercept proof-dependent operations.
@@ -1306,6 +1642,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When verifying Merkle proofs for token airdrops, reward claims, or address-restricted entitlements.
     forbid: NEVER construct claimable Merkle tree leaves without hashing the authorized claimer address into each leaf.
     why: Omitting the recipient address from hashed Merkle leaves decouples proofs from ownership, allowing unauthorized callers to reuse valid proofs and claim funds.
@@ -1318,6 +1656,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: bad_timing
     if: When stacking multiple Solidity function modifiers on externally callable state-mutating functions.
     forbid: DO NOT place other state-accessing or external-calling modifiers ahead of the NonReentrant modifier.
     why: Modifiers execute sequentially; running other modifiers before NonReentrant leaves their pre- and post-execution logic unprotected by the reentrancy lock.
@@ -1330,6 +1670,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When bridging tokens or sending cross-chain messages via Chainlink CCIP sender contracts.
     forbid: DO NOT invoke Chainlink CCIP ccipSend without validating destinationChainSelector against an allowlist.
     why: Unvalidated destinationChainSelector values let senders dispatch messages or tokens to unsupported or unintended chains where assets can be lost.
@@ -1342,6 +1684,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: When integrating Chainlink VRF subscriptions where operators fund LINK dynamically or protocol state depends on pending VRF requests.
     forbid: NEVER allow Chainlink VRF randomness fulfillment flows to assume immediate execution when the operator LINK subscription balance can drop below the request fee.
     why: Insufficient LINK pushes the VRF request into a pending state until the subscription is refilled; once refilled, the pending fulfillment transaction can be frontrun, exposing state transitions to adversarial ordering.
@@ -1354,22 +1698,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: bad_timing
     if: When executing Uniswap swaps on behalf of users or protocol vaults where slippage tolerance protects against adverse execution.
     forbid: NEVER compute Uniswap swap minimum-output slippage thresholds on-chain from current pool state at transaction execution time.
     why: "On-chain slippage calculations read manipulable pool state at execution time, allowing an attacker to move the price beforehand so the contract's computed slippage bound accepts a sandwiched or drained swap output instead of an off-chain user-supplied asset minimum."
     proof: Cyfrin Solodit Audit Checklist SOL-Integrations-Uniswap-1 (on-chain Uniswap slippage calculation manipulation)
-    src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
-  - id: DEFI-180
-    subdomain: amm_spot_reserve_flashloan
-    tier: S
-    surprisal: 2
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: When a DeFi protocol integrates Uniswap or similar AMM pools for valuation, collateralization, or mint/redeem ratios.
-    forbid: DO NOT rely on AMM liquidity pool token reserves as an unguarded source of truth for asset pricing, collateral value, or share accounting.
-    why: An attacker can use a flash loan within a single transaction to temporarily skew the AMM pool reserves before interacting with the protocol, distorting reserve-derived prices or ratios to extract value.
-    proof: Cyfrin Solodit Audit Checklist SOL-Integrations-Uniswap-5 (flash-loan manipulation of Uniswap pool reserves)
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
   - id: DEFI-181
     subdomain: uniswap_v3_slot0_manipulation
@@ -1378,8 +1712,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: When integrating Uniswap V3 pools for sensitive price discovery, exchange rates, liquidations, or collateral valuations.
     forbid: NEVER read Uniswap V3 pool.slot0 to compute sensitive prices, exchange rates, or collateral valuations instead of a TWAP or Chainlink oracle.
+    unless: Reading slot0 strictly for non-binding off-chain UI quotes or when gated by a tight deviation check against a Chainlink feed.
+    instead: Query Uniswap V3 pool.observe() over a multi-minute TWAP window paired with a Chainlink price feed sanity check and liquidity-depth guard.
     why: pool.slot0 returns instantaneous spot state that can be cheaply manipulated with flash loans inside the same block, enabling attackers to sandwich-attack users or exploit mispriced protocol operations.
     proof: Cyfrin Solodit Audit Checklist SOL-Integrations-Uniswap-9 (Uniswap V3 pool.slot0 flash-loan sandwich manipulation)
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -1390,6 +1728,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: When deploying cross-chain bridges, omnichain vaults, or multi-chain messaging protocols handling ERC20 tokens across distinct chains.
     forbid: DO NOT hardcode or assume identical ERC20 token decimals across different blockchains when bridging or accounting for multi-chain assets.
     why: The same logical ERC20 token can be deployed with different decimal precisions across chains, so forwarding unscaled token amounts without chain-specific decimal adjustment causes massive over-minting or under-crediting.
@@ -1402,6 +1742,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When accepting off-chain signed approvals, meta-transactions, or authorizations on EVM smart contracts.
     forbid: NEVER verify off-chain ECDSA signatures without binding them to a single-use nonce, block.chainid, and EIP-712 structured domain data.
     why: Omitting a consumed nonce or block.chainid from the signed EIP-712 digest allows an attacker to replay the same valid signature repeatedly on the original chain or across other chains and forks.
@@ -1414,6 +1756,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: When calculating exchange rates, collateral ratios, fees, or vault shares across arbitrary or mixed ERC20 tokens.
     forbid: "NEVER perform arithmetic across multiple ERC20 tokens assuming uniform decimals without querying and normalizing each token's decimals()."
     why: ERC20 tokens can use differing decimal precisions, so combining unnormalized balances in shared formulas produces order-of-magnitude calculation errors and mispriced transfers or collateral checks.
@@ -1426,6 +1770,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: When implementing EIP-2612 gasless permit approvals on ERC20 tokens or integrating external permit tokens.
     forbid: DO NOT deploy or integrate an ERC2612 permit-enabled token that omits or misimplements the standard DOMAIN_SEPARATOR() function.
     why: Missing DOMAIN_SEPARATOR() breaks standard EIP-2612 domain separation and permit digest verification, introducing vulnerabilities in gasless approval handling and breaking compliant integrators.
@@ -1438,23 +1784,13 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When contract outcomes depend on transaction ordering and submitted inputs are visible prior to block inclusion.
     forbid: NEVER award prizes, execute un-slippage-bounded trades, or accept plaintext secrets based on first-come-first-served transaction order in the public mempool.
     why: "Unconfirmed transactions propagate openly across P2P nodes before mining/validation, letting an observer extract the plaintext solution or profitable call parameters and broadcast a competing transaction with a higher gas price so miners include the attacker's transaction first."
     proof: SWC-114 / CWE-362 (Ethereum mempool gas-price front-running race condition)
     src: https://github.com/SmartContractSecurity/SWC-registry/blob/master/entries/docs/SWC-114.md
-  - id: DEFI-201
-    subdomain: evm_ecrecover_signature_malleability
-    tier: S
-    surprisal: 2
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: When verifying off-chain ECDSA signatures via ecrecover and storing used signatures in a mapping to prevent replay attacks.
-    forbid: DO NOT key signature replay protection on the signature bytes/hash (v, r, s); always track replay state using the signed message hash and nonce.
-    why: "ECDSA signatures passed to ecrecover are mathematically non-unique: an attacker lacking the private key can transform (v, r, s) into an alternate valid tuple recovering the same signer address, bypassing signatureUsed[sigHash] checks and replaying the authorized action."
-    proof: SWC-117 / CWE-347 (transaction_malleability.sol ecrecover signature replay)
-    src: https://github.com/SmartContractSecurity/SWC-registry/blob/master/entries/docs/SWC-117.md
   - id: DEFI-205
     subdomain: ecdsa_signature_replay_malleability
     tier: S
@@ -1462,6 +1798,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Verifying off-chain signed messages via ecrecover in meta-transactions, gasless relays, or transferProxy-style authorization flows
     forbid: NEVER include the ECDSA signature bytes in the replay-protection hash or omit contract address binding and processed-hash tracking
     why: Because ecrecover is susceptible to signature malleability, an attacker can derive an alternate valid signature for the same message; if the signature itself is hashed for deduplication or if processed message hashes and the verifying contract address are omitted, the same authorization can be replayed across calls or contracts.
@@ -1474,6 +1812,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: "Implementing signature-verification fallbacks to accommodate smart-contract callers or proxy relayers that cannot produce EOAs' ECDSA signatures"
     forbid: NEVER infer authenticity of an off-chain signed payload from msg.sender instead of verifying the signature via ecrecover()
     why: Assuming a message originated from its claimed signer whenever msg.sender matches allows intermediate proxy or relayer contracts to spoof or replay unverified payloads, bypassing cryptographic authenticity guarantees.
@@ -1486,6 +1826,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Accepting arbitrary call data from untrusted forwarders or relayers to dispatch a sub-call whose failure does not revert the outer transaction
     forbid: NEVER execute unverified external sub-calls in a relayer or forwarder without enforcing minimum gas or reverting on sub-call failure
     why: A malicious forwarder can supply just enough gas for the outer relayer frame to complete while starving the inner sub-call of sufficient gas, causing the sub-call to fail out-of-gas and effectively censoring user transactions.
@@ -1498,6 +1840,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: bad_timing
     if: Using OpenZeppelin ERC777 (<3.4.0-rc.0) with custom _beforeTokenTransfer hooks during burns
     forbid: NEVER override _beforeTokenTransfer for custom state on OpenZeppelin ERC777 <3.4.0-rc.0
     why: During token burns, _beforeTokenTransfer runs before the external send hook on the sender, while actual balances and totalSupply update afterwards, letting reentrancy observe stale state.
@@ -1510,6 +1854,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Minting single-token batches (batch size 1) with OpenZeppelin ERC721Consecutive >=4.8.0 <4.8.2
     forbid: NEVER mint size-1 batches using OpenZeppelin ERC721Consecutive >=4.8.0 and <4.8.2
     why: Single-token batches skip updating receiver balances in ERC721Consecutive, causing subsequent transfers from that receiver to overflow the balance reported by balanceOf.
@@ -1522,6 +1868,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Verifying smart contract signatures via SignatureChecker in OpenZeppelin >=4.1.0 <4.7.1 on Solidity >=0.8.0
     forbid: DO NOT assume SignatureChecker.isValidSignatureNow never reverts on OpenZeppelin >=4.1.0 <4.7.1
     why: Solidity 0.8 abi.decode reverts when raw return data overflows the target type, causing non-standard EIP-1271 contracts to revert inside isValidSignatureNow instead of returning false.
@@ -1534,6 +1882,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: bad_timing
     if: Minting ERC1155 tokens to a contract implementing onERC1155Received in OpenZeppelin >=4.2.0 <4.3.3
     forbid: NEVER read totalSupply as synchronized inside onERC1155Received on OpenZeppelin >=4.2.0 <4.3.3
     why: "The mint flow updates the receiver's balance and invokes the external onERC1155Received hook before updating totalSupply, exposing inconsistent supply state during the callback."
@@ -1546,6 +1896,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Implementing or overriding _debitFrom in a LayerZero ONFT cross-chain NFT bridge contract
     forbid: NEVER omit both token ownership and sender transfer-permission checks inside a LayerZero ONFT _debitFrom implementation.
     why: "If _debitFrom fails to verify both that the specified owner actually owns the tokenId and that the caller/sender holds transfer approval or ownership permissions, an unauthorized caller can bridge or debit another user's NFT."
@@ -1558,23 +1910,13 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Building cross-chain messaging contracts on LayerZero that receive sequential messages into a User Application
     forbid: DO NOT deploy a LayerZero User Application without implementing ILayerZeroUserApplicationConfig and a functional forceResumeReceive.
     why: Without implementing ILayerZeroUserApplicationConfig and exposing forceResumeReceive, an unexpected or reverting cross-chain payload cannot be cleared or bypassed, leaving the LayerZero message queue permanently blocked for subsequent messages.
     proof: "Cyfrin Solodit Audit Checklist SOL-Integrations-LayerZero-5: missing ILayerZeroUserApplicationConfig.forceResumeReceive blocks message queue"
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
-  - id: DEFI-284
-    subdomain: erc20_abi_decoding
-    tier: S
-    surprisal: 2
-    scope: craft
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: Interacting with non-standard ERC20 tokens that return no data from transfer calls.
-    forbid: NEVER call transfer using a strict bool-returning ERC20 interface without return-data checks.
-    why: Solidity enforces automatic return data size checks when ABI-decoding an expected bool, causing every transfer call to revert on empty return data.
-    proof: Trail of Bits non-standard-tokens.md Missing Return Data / Transfer Success Status section.
-    src: https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/non-standard-tokens.md
   - id: DEFI-296
     subdomain: algorand_asa_id_verification
     tier: S
@@ -1582,6 +1924,8 @@ walls:
     scope: craft
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: Algorand smart contracts or smart signatures authorizing or accounting for ASA deposits and swaps.
     forbid: NEVER accept or credit an Algorand Standard Asset transfer without asserting Txn.xfer_asset() equals the exact expected asset ID.
     why: Unchecked AssetTransfer transactions let an attacker supply a worthless ASA instead of the expected pool asset, minting LP shares or draining real value.
@@ -1594,6 +1938,8 @@ walls:
     scope: craft
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Algorand stateful applications verifying companion calls in an atomic transaction group (such as flash loan borrow/repay pairs).
     forbid: NEVER validate a paired Algorand ApplicationCall in an atomic group without asserting its OnComplete field equals the expected action (e.g., NoOp).
     why: Setting OnComplete to ClearState routes execution to the clear-state program instead of the approval program, bypassing method-level validation checks.
@@ -1606,6 +1952,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Depositing L1 ERC20 assets into an L1-to-L2 bridge via sendMessageToL2.
     forbid: NEVER escrow L1 tokens in a Starknet bridge without L1-to-L2 message cancellation.
     why: Starknet sequencers do not guarantee L1-to-L2 message execution during gas spikes; without startL1ToL2MessageCancellation and cancelL1ToL2Message, failed messages permanently lock escrowed L1 funds.
@@ -1618,6 +1966,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: overdone
     if: Running automatic state updates, interest accrual, or slashing in Tendermint ABCI block hooks.
     forbid: NEVER iterate over unbounded user or loan arrays inside Cosmos BeginBlocker or EndBlocker.
     why: ABCI BeginBlocker and EndBlocker execute without gas metering, so nested loops over unbounded positions let attackers spam tiny loans until block processing stalls and halts the chain.
@@ -1630,6 +1980,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: wrong_regime
     if: Deriving cToken-style share prices using live module account balances in Cosmos SDK keepers.
     forbid: NEVER compute Cosmos lending token exchange rates from raw x/bank SpendableCoins balances.
     why: Because x/bank allows unsolicited transfers directly into module accounts, raw SpendableCoins includes unrecorded donations that arbitrarily skew the calculated exchange rate.
@@ -1642,6 +1994,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Handling multi-actor or delegated Cosmos SDK messages containing separate signer and target fields.
     forbid: NEVER persist or authorize against a Cosmos message identity field different from GetSigners().
     why: Tendermint only verifies signatures against addresses returned by GetSigners(); reading an unchecked msg.Author field in the msgServer handler lets any valid signer impersonate arbitrary users.
@@ -1654,6 +2008,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Replacing a single-owner isOwner modifier with a shared group validOwner modifier where addOwner and transfers both require validOwner.
     forbid: DO NOT allow a group-owned multi-signature wallet to remove an owner (including the creator) when doing so leaves zero valid owners.
     why: If an owner removes the creator or sole remaining owner, the owner set drops to zero and every validOwner-gated function—including addOwner and fund transfers—becomes permanently uncallable, locking all ETH forever.
@@ -1666,6 +2022,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When upgrading, initializing, or indexing cross-chain message-root mappings in optimistic or light-client bridges.
     forbid: NEVER map an uninitialized zero-hash (0x00) sentinel to a valid or acceptable root in Merkle message verification.
     why: Storage lookups for unproven messages return 0x00 by default; marking 0x00 as acceptable collapses proof verification and allows unbacked minting.
@@ -1678,6 +2036,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When verifying Secp256k1 or Ed25519 guardian or validator signatures in Solana bridge or settlement programs.
     forbid: DO NOT read cross-instruction signature precompile results via load_instruction_at or unvalidated sysvar account parameters.
     why: Deprecated introspection helpers parse caller-supplied account bytes without checking the Sysvar111... address, allowing spoofed precompile verification records.
@@ -1690,6 +2050,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When designing cross-chain execution dispatchers that verify keeper quorums and forward payloads on the destination chain.
     forbid: "DO NOT allow cross-chain message execution relays to invoke arbitrary target contracts and selectors with the bridge manager's own authority."
     why: If the manager contract holds administrative privilege over its key-storage contract, a cross-chain call can route directly into keeper key-rotation routines.
@@ -1702,6 +2064,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: python_math_sim
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: When designing PoS proposer-selection beacons using per-slot signature mixing (such as RANDAO) without VDFs or threshold randomness.
     forbid: NEVER assume sequential commit-reveal randomness accumulators resist bias when an actor can observe and withhold trailing epoch reveals.
     why: A proposer controlling trailing epoch slots computes resulting seeds in advance and selectively skips blocks to bias next-epoch leadership odds.
@@ -1714,6 +2078,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: tla_dst_chaos
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When bootstrapping cold-start nodes, recovering long-offline clients, or verifying historical PoS validator transitions in bridges.
     forbid: NEVER sync a PoS full node or on-chain light client from genesis without enforcing a fresh out-of-band Weak Subjectivity Checkpoint.
     why: Unbonded validators who already withdrew stake can rewrite an alternative history from past epochs at zero computational cost and zero slashable risk.
@@ -1726,6 +2092,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Bridging 256-bit Solidity uint256 values into a SNARK verifier whose scalar field prime p (e.g., BN254 or zokratesPrime) is smaller than 2^256.
     forbid: NEVER accept uint256 public inputs, nullifiers, or Merkle zero-leaves in an EVM smart contract without requiring value < SNARK_SCALAR_FIELD on-chain.
     why: Values x and x + p are distinct uint256 values on-chain (bypassing nullifier-spent mappings or corrupting zero leaves) yet reduce to the exact same scalar field element inside the circuit, enabling double-spends or Merkle proof overflows.
@@ -1738,6 +2106,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Splitting a single logical Merkle tree insertion across multiple Solana instructions that hold a lock on shared tree state across slots.
     forbid: "NEVER key a multi-instruction Solana state lock on the initiator's signer pubkey instead of the per-execution temporary storage PDA."
     why: "Binding the lock to signer.key lets the same signer interleave two concurrent multi-instruction transactions, overwriting filled_subtrees[] with the second transaction's data while finalizing payment for the first to insert an unpaid UTXO."
@@ -1750,6 +2120,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: Writing Solidity >=0.8.0 minting, vesting, or delta accounting functions that accept uint256 amounts and compare or accumulate them against int256 state variables.
     forbid: NEVER cast an unbounded uint256 input to signed int256 in Solidity >=0.8.0 supply-cap or accounting checks without bounding value <= uint256(type(int256).max), because explicit signed casts do not revert on overflow.
     why: "Even in Solidity >=0.8.0 where arithmetic overflows revert, explicit integer sign conversions like int256(value) silently reinterpret any uint256 >= 2^255 as a negative int256. The cap check int256(value) + totalMinted < totalMintable trivially passes, totalMinted becomes deeply negative, and balances[msg.sender] += value credits >= 2^255 tokens."
@@ -1762,6 +2134,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: Implementing ETH flash-loan pools that hold user balances alongside flash-loan liquidity and verify post-callback solvency via aggregate contract balance checks.
     forbid: "NEVER enforce flash-loan repayment solely by checking the pool contract's raw ETH balance (such as balanceBefore) when the pool also exposes internal balance accounting."
     why: Checking only raw contract ETH balance before and after the flash-loan callback cannot distinguish genuine loan repayment from returning borrowed funds through another internal accounting path, leaving the aggregate balance intact during the loan while inflating claimable liabilities that drain the pool afterward.
@@ -1774,6 +2148,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: omitted
     if: Implementing token sale, minting, or swap validation functions (such as is_valid_buy) that relate wei_amount to tokens_amount using EVM integer arithmetic.
     forbid: NEVER validate token-purchase payments with truncating integer division that allows a strictly positive token amount to compute a required wei payment of zero.
     why: Because integer division truncates fractional remainders toward zero, small positive token quantities or unscaled denominators produce a required payment of wei_amount == 0 while tokens_amount >= 1, letting attackers repeatedly acquire free tokens on non-reverting execution paths.
@@ -1786,6 +2162,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: wrong_regime
     if: Auditing or symbolically verifying contracts that accumulate user-supplied values across multiple calls into persistent storage variables.
     forbid: NEVER treat single-transaction symbolic checks or per-call input bounds as sufficient proof against integer overflow on cumulative state variables such as sellerBalance.
     why: Two individually non-overflowing calls to a state-mutating function like add(x) can sum past the unsigned integer maximum on the second transaction, wrapping sellerBalance below the first deposit even though every single-transaction trace appears safe.
@@ -1798,6 +2176,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Deriving Program Derived Addresses (PDAs) in Solana Rust or Anchor instructions to enforce unique per-seed state accounts.
     forbid: NEVER pass a caller-supplied bump seed to Pubkey::create_program_address without verifying it matches Pubkey::find_program_address.
     why: Multiple valid off-curve bump values (<255) exist for the same logical seed set, allowing an attacker to supply a non-canonical bump to spawn shadow PDAs that bypass uniqueness checks or double-claim per-user allocations.
@@ -1810,6 +2190,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Performing Cross-Program Invocations (CPIs) to token, swap, or external callback programs using program-owned PDA authority.
     forbid: NEVER execute invoke_signed with PDA signer seeds against an UncheckedAccount or unvalidated caller-supplied program ID.
     why: "Solana CPI forwards the caller's PDA signer privileges directly to the invoked program account; substituting a malicious program ID inherits the PDA signature inside that CPI frame to drain vaults or reassign account ownership."
@@ -1822,6 +2204,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: Accepting external LP tokens or wrapped pool shares as collateral in Solana lending, stablecoin, or vault programs.
     forbid: NEVER trust an SPL token account or mint field as valid collateral without checking the root bank, mint authority, and pool provenance.
     why: SPL token accounts only prove balance under an arbitrary mint; if the program fails to verify the mint matches a trusted, program-derived pool or bank account, an attacker can mint worthless custom LP tokens to back unlimited protocol debt.
@@ -1834,6 +2218,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Reading auxiliary state accounts (e.g., CLMM tick arrays or reward accumulators) passed by the caller during fee claims or swaps.
     forbid: NEVER deserialize fee-accumulator, tick, or oracle accounts without verifying both AccountInfo::owner and canonical PDA seed derivation.
     why: "In Solana's stateless-program architecture, any caller can create an arbitrary account with identical byte layout and inflated fee-growth fields; without checking program ownership and PDA derivation, the instruction pays out phantom fees from real pools."
@@ -1846,6 +2232,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Writing generic Move modules on Aptos or Sui that index balances, collateral, or permissions by type parameter <T>.
     forbid: NEVER accept an unconstrained generic type parameter T or unauthenticated phantom type in Move pool, vault, or capability accounting.
     why: "While Move's linear type system prevents duplicating Coin<T> instances, any external module can define a worthless struct and pass it as T unless gated by a registered pool witness or type registry, spoofing collateral or reward accounting."
@@ -1858,6 +2246,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: tla_dst_chaos
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Writing custom ibc-go modules or ICS-20 transfer middleware that escrow coins in module accounts across chains.
     forbid: NEVER assume IBC packet timeouts will cleanly refund escrowed tokens without verifying channel-close and light-client expiry edge cases.
     why: If a counterparty channel closes abruptly or its IBC light client expires before a MsgTimeout is relayed, missing fallback or recovery paths leave original user tokens permanently stranded inside the source module escrow account.
@@ -1870,6 +2260,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: tla_dst_chaos
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Implementing custom IBC packet callbacks or middleware wrapping ICS-20 token transfer escrow and mint logic.
     forbid: NEVER allow both OnTimeoutPacket and OnAcknowledgementPacket error handlers to refund escrow without atomic packet commitment deletion.
     why: If a packet commitment is not strictly consumed and verified once per sequence number across both timeout and acknowledgement paths, a relayer or edge-case race can trigger duplicate refunds from the module escrow, inflating supply or draining reserves.
@@ -1882,41 +2274,53 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: Writing factory contracts that deploy arbitrary runtime `bytes memory bytecode` via Yul `create` or `create2` for zkSync Era or multi-chain EVM deployments
     forbid: NEVER deploy contracts using runtime-supplied bytecode in assembly create/create2 on zkSync Era without compile-time bytecode visibility
     why: zkSync Era deploys via bytecode hashes in EIP-712 `factoryDeps` and rewrites Yul `datasize`/`dataoffset` at compile time; dynamic runtime bytecode cannot be pre-hashed by the compiler and silently fails despite working on Ethereum Mainnet.
     proof: kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unsupported-opcodes.md (myFactory dynamic bytecode create example vs zkSync ContractDeployer and factoryDeps)
     src: https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unsupported-opcodes.md
-  - id: DEFI-366
-    subdomain: evm_call_semantics
+  - id: DEFI-381
+    subdomain: amm_lp_token_custody
     tier: S
     surprisal: 2
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
-    if: Performing low-level `address.call`, `delegatecall`, or `staticcall` on an arbitrary or unverified target address
-    forbid: "NEVER omit an extcodesize check or contract-existence verification before treating a low-level call's boolean success as proof of execution"
-    why: Unlike high-level contract calls where Solidity inserts `extcodesize` or ABI-decoding checks, the EVM returns `success == true` for low-level calls to EOAs or non-existent/destructed contracts, letting state transitions proceed as if the callee ran.
-    proof: kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/unsafe-low-level-call.md (Successful call to non-existent contract section citing Solidity v0.8.15 control-structures docs)
-    src: https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/unsafe-low-level-call.md
-  - id: DEFI-368
-    subdomain: ecdsa_signature_verification
+    stage: 01_token_erc20_quirks
+    stpa: omitted
+    if: deploying a fee-on-transfer token contract that automatically pairs collected tax tokens into a DEX liquidity pool
+    forbid: DO NOT market an auto-liquidity token pool as locked when transaction-tax liquidity deposits mint redeemable LP tokens to an owner-controlled EOA or multisig.
+    unless: an explicit, immutable governance timelock with public multi-day withdrawal delay is documented and enforced in bytecode
+    instead: Route `addLiquidity` LP token recipients directly to the zero/burn address (`0x000...dEaD`) or an immutable, non-upgradeable on-chain timelock contract with zero admin withdrawal hooks.
+    why: Even if initial seed liquidity is locked, every subsequent swap tax mints fresh LP tokens representing real pool reserves; routing those newly minted LP tokens to an owner EOA lets insiders silently rug-pull growing pool liquidity at will.
+    proof: "SEC v. SafeMoon LLC et al. (1:23-cv-08138, Nov 1, 2023): SafeMoon's 10% tax sent 5% to PancakeSwap LP while claiming LP was locked for 4+ years, but minted LP tokens to the Contract Owner Address—allowing >$200M in asset extraction (including 2,900 BNB / ~$860k for a custom Porsche 911 & NFT) and a ~50% crash on April 20-21, 2021."
+    src: https://www.sec.gov/files/litigation/complaints/2023/comp-pr2023-229.pdf
+  - id: DEFI-382
+    subdomain: subsidized_yield_demand_trap
     tier: S
     surprisal: 2
     scope: spec
     proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: Implementing replay protection for ECDSA-signed meta-transactions, claims, or permits on secp256k1
-    forbid: NEVER track signature replay protection by mapping raw signature bytes instead of the hashed message payload or explicit nonce
-    why: "Due to elliptic curve x-axis symmetry on secp256k1, anyone can compute `(r, -s mod n)` from a valid `(r, s)` without the private key, producing a distinct valid signature byte string that bypasses `signatureUsed[signature]` checks."
-    proof: "kadenzipfel/smart-contract-vulnerabilities:vulnerabilities/signature-malleability.md (signatureUsed[signature] mapping exploited via secp256k1 (r, -s mod n) complementary signature)"
-    src: https://github.com/kadenzipfel/smart-contract-vulnerabilities/blob/master/vulnerabilities/signature-malleability.md
+    harness: python_math_sim
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
+    if: designing a DeFi money-market or savings protocol whose advertised deposit APR exceeds organic borrower interest revenue
+    forbid: DO NOT advertise fixed high-yield stablecoin savings rates funded by issuer treasury subsidies without disclosing organic borrow-yield deficits and reserve depletion.
+    unless: yield is variable and strictly bounded by auditable on-chain protocol cash flows without treasury top-ups
+    instead: Bind deposit APR dynamically to realized borrower utilization revenue (`borrow_rate * utilization`) and publish real-time reserve-runway telemetry on-chain whenever subsidies exist.
+    why: A fixed subsidized APR creates reflexive deposit growth detached from real borrow demand; as deposits scale, the subsidy burn rate accelerates until reserve exhaustion forces a rate cut or triggers a bank-run death spiral.
+    proof: "SEC v. Terraform Labs (SDNY summary judgment, Dec 2023): Terraform promoted Anchor Protocol as paying a \"20% fixed\" APR on UST—\"by far the highest stablecoin yield in the market\"—relying on treasury subsidies to manufacture UST demand before the $45 billion May 2022 collapse."
+    src: https://www.skadden.com/insights/publications/2024/01/the-distributed-ledger
   - id: DEFI-086
     subdomain: zkvm_rollups_verification
     tier: S
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: General-purpose zkVMs executing Rust programs to generate succinct cryptographic proofs for decentralized applications and blockchain rollups.
     forbid: Do NOT treat manual security audits alone as sufficient assurance against soundness or completeness bugs in production Rust zkVMs powering rollups or dApps.
     why: Complex constraint systems and execution semantics create subtle edge cases where invalid executions pass verification (soundness failure) or valid executions fail (completeness failure) that human auditors miss without automated systematic testing.
@@ -1928,6 +2332,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
     if: When a multi-chain lending protocol governs upgradeable pool proxies and admin ownership across chains via a single multisig configuration.
     forbid: NEVER allow a low-threshold multisig (such as 3-of-11) to execute immediate, untimelocked proxy implementation upgrades or Pool Provider ownership transfers.
     why: Compromising just the minimum quorum of signers (3 of 11) grants instantaneous administrative control to swap pool implementations to pre-deployed malicious contracts across every chain simultaneously before monitoring or users can exit.
@@ -1939,6 +2345,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
     if: When deploying an EVM lending protocol across multiple chains (e.g., HyperEVM and MegaETH) controlled by Gnosis Safe multisigs and an ACLManager.
     forbid: NEVER reuse the same low-threshold (2/3) multisig wallet with instant, untimelocked ACLManager role-granting power across multiple chain deployments.
     why: A single 2-of-3 Safe compromise lets the attacker replay Safe execTransaction calls on every chain within minutes, granting arbitrary admin and minting roles to an attacker EOA without any timelock delay for defenders to pause or revoke.
@@ -1950,6 +2358,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
     if: When legacy or active custody contracts retain administrative ownership-transfer methods with power over locked assets.
     forbid: DO NOT leave Ownable custody contracts without two-step ownership acceptance (Ownable2Step), timelocks, and real-time alerting on transferOwnership events.
     why: Absent automated ownership-change alerts and a timelock delay, an attacker silently acquires contract ownership and gets multi-day dwell time to fund gas wallets and stage drain contracts while affected projects remain completely unaware.
@@ -1961,6 +2371,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When a validator-relayed bridge supports multiple batch-submission function selectors across different relayer addresses and asset classes.
     forbid: NEVER expose multiple bridge batch-submission entrypoints (e.g., distinct selectors per token type or relayer path) without unified per-window outflow caps and identical quorum validation.
     why: Attackers who compromise multiple validator keys cycle across relayer identities and alternate batch selectors in parallel, bypassing single-entrypoint monitoring and extracting heterogeneous asset classes before defenders correlate the calls.
@@ -1972,6 +2384,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When a cross-chain bridge holds millions in custody governed solely by off-chain validator batch signatures.
     forbid: DO NOT allow validator-signed bridge batch withdrawals to settle multi-million-dollar custody exits immediately without a per-batch outflow cap or challenge timelock.
     why: With zero per-batch ceiling or challenge delay, compromised validator keys convert fraudulent batch messages into finalized multi-million-dollar token transfers in ~3 minutes, giving defenders no reaction window before funds are swapped to ETH and routed to exchanges.
@@ -1983,6 +2397,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When securing rollup or cross-chain L1 bridge ETH and ERC20Vault custody with Trusted Execution Environment (SGX) proof attestations.
     forbid: NEVER use a single SGX enclave signing key as the sole root of trust authorizing withdrawals across L1 native-ETH bridge and ERC-20 vault contracts without multi-prover heterogeneity.
     why: Once an SGX enclave key is leaked or extracted, the attacker can forge valid enclave-signed authorizations to empty both the native ETH bridge and ERC20Vault transferOut paths simultaneously without tripping any independent cryptographic verifier.
@@ -1994,6 +2410,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When bridge withdrawals are split across separate native-ETH bridge contracts and ERC20Vault transferOut paths holding multi-token reserves.
     forbid: NEVER omit rolling-window cumulative outflow circuit breakers shared across paired L1 native-ETH bridge and ERC20Vault custody contracts.
     why: Even when individual withdrawals are split into dozens of smaller transactions, lacking a shared rolling-window outflow cap across both vaults lets an attacker drip and drain 10 distinct assets over nearly four hours straight into CEX deposit addresses before manual halting.
@@ -2005,6 +2423,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: When building light-client bridges that verify rotating validator subsets or headers without validating state transitions or weak-subjectivity bounds.
     forbid: DO NOT treat unbonded or small-committee light-client header signatures as equivalent to full economic finality across cross-chain bridges.
     why: Small or expired committees lack full slashable stake guarantees; compromised or stale committee keys can sign arbitrary state roots to a trusting light client.
@@ -2017,6 +2437,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: ml_eval_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When detecting reentrancy with LLMs under constrained labeled vulnerability data.
     forbid: DO NOT train or deploy end-to-end LLMs directly on raw smart contract text without CFG/DFG-grounded atomic task decomposition.
     why: Without decomposing into external-call identification, state updates, and CFG/DFG data-flow ordering, LLMs underperform traditional static analyzers.
@@ -2029,6 +2451,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When a user workflow requires submitting two sequential transactions to complete one logical action.
     forbid: NEVER split a state-sensitive action across two separate transactions without locking or validating against intervening calls.
     why: Separating an action across two transactions exposes a public mempool window between the first and second call where an attacker can intervene and alter contract state before completion.
@@ -2041,6 +2465,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: overdone
     if: Implementing emergency pause mechanisms on lending, borrowing, or debt protocols with active user positions.
     forbid: NEVER allow user debt to continue accruing while simultaneously blocking debt repayment during a protocol pause.
     why: If a protocol blocks debt repayment during a paused state while continuing to accrue debt on existing positions, users cannot manage or close their positions and accumulate unpayable liabilities while paused.
@@ -2053,6 +2479,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When making low-level external calls to arbitrary or external contracts followed by required cleanup or accounting.
     forbid: DO NOT perform state-critical post-call logic without reserving sufficient gas for tasks after an external call.
     why: An external call that consumes all forwarded gas can starve post-call operations of gas, causing subsequent protocol actions to halt.
@@ -2065,6 +2493,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When writing paired functions such as deposit/withdraw, add/delete, or whitelist enrollment and removal.
     forbid: NEVER implement inverse state-transition pairs without symmetrically reversing every field updated on entry.
     why: Asymmetries such as leaving fields set, skipping counter decrements, or omitting a removal path leave orphaned or inconsistent state across protocol lifecycles.
@@ -2077,6 +2507,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: When integrating lending, vault, or yield strategies that route user operations through Aave pools.
     forbid: DO NOT assume Aave protocol interactions always succeed without handling upstream Aave pause states.
     why: When Aave is paused, external calls to its pools fail, freezing dependent contract workflows unless pause-resilient fallback behavior exists.
@@ -2089,6 +2521,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: When integrating Rocket Pool rETH redemptions in withdrawal queues, vaults, or liquidation flows on Ethereum.
     forbid: DO NOT invoke Rocket Pool rETH burn() unconditionally without checking RocketDepositPool ETH liquidity or handling reverts gracefully.
     why: When RocketDepositPool holds insufficient ETH for the redemption, rETH burn() reverts unconditionally, causing denial-of-service or stuck user funds in protocols that lack liquidity pre-checks or graceful revert handling.
@@ -2101,6 +2535,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: omitted
     if: When a contract stores per-transaction entries, queues, or iterates over user-initiated operations
     forbid: DO NOT accept zero-amount or sub-minimum dust transactions in state-mutating protocol entrypoints
     why: Without a minimum transaction amount threshold, attackers can submit zero-value or dust transactions at minimal capital cost to clog processing queues or exhaust protocol resources via dust spamming.
@@ -2113,22 +2549,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When user transactions depend on shared protocol state, balances, or thresholds observable in the public mempool
     forbid: NEVER allow negligible dust-amount calls from an arbitrary caller to mutate shared preconditions checked by subsequent user transactions
     why: "An attacker observing a pending legitimate transaction can front-run it with a negligible dust amount that alters the checked state or execution flow, causing the victim's transaction to revert."
     proof: "Cyfrin Solodit Audit Checklist SOL-AM-FrA-3 (\"Can users maliciously cause others' transactions to revert by preempting with dust?\"): preempting legitimate calls with non-material dust amounts breaks state assumptions and triggers reverts."
-    src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
-  - id: DEFI-222
-    subdomain: dex_spot_price_flashloan
-    tier: A
-    surprisal: 2
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: When a DeFi protocol prices collateral, liquidations, swaps, or shares on-chain using AMM pool data
-    forbid: NEVER compute asset valuations or collateral prices directly from instantaneous DEX liquidity pool spot reserves
-    why: Spot prices read directly from DEX liquidity pool reserves can be distorted within a single transaction using flash loans that temporarily drain or skew one side of the pool, enabling undercollateralized borrows or favorable swaps.
-    proof: "Cyfrin Solodit Audit Checklist SOL-AM-PMA-2 (\"Is the price calculated from DEX liquidity pool spot prices?\"): flash loans temporarily drain or skew DEX liquidity pools, corrupting instantaneous spot price readings."
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
   - id: DEFI-223
     subdomain: cross_chain_signature_replay
@@ -2137,6 +2563,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When a protocol deploys identical signature-verifying contracts across multiple EVM chains or forks
     forbid: NEVER verify off-chain user signatures without binding them to a chain-specific domain separator or chain ID
     why: A valid ECDSA/EIP-712 signature generated for execution on one chain remains cryptographically valid if replayed on another chain with the same contract address and state, enabling unauthorized execution.
@@ -2149,6 +2577,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
     if: When removing active entries from an indexed storage array that subsequent logic iterates over or counts by length
     forbid: "DO NOT use Solidity's delete keyword alone to remove an element from a dynamic storage array"
     why: "Calling delete arr[i] only resets the slot at index i to its default zero value without shrinking array.length or shifting elements, leaving zeroed gaps that corrupt length-based accounting and iteration."
@@ -2161,6 +2591,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: omitted
     if: When a contract iterates over a list of recipients to pay out funds proportionally to their shares
     forbid: DO NOT distribute pooled funds across shareholders in a loop using proportional division without assigning residual dust to the final transfer
     why: Integer truncation in per-recipient share calculations causes the sum of loop payouts to fall slightly below the total pool balance, leaving unallocated dust funds trapped or breaking exact-balance invariants.
@@ -2173,6 +2605,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: When a smart contract routes funds through an AMM swap on behalf of the protocol or pooled users.
     forbid: DO NOT execute a protocol-initiated AMM token swap without first computing minAmountOut from a validated, manipulation-resistant rate source.
     why: Executing a swap without a pre-calculated minAmountOut (or deriving it from an unvalidated or manipulable price source) lets MEV searchers sandwich the transaction, extracting value through unfavorable swap execution rates.
@@ -2185,6 +2619,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: bad_timing
     if: When designing DeFi pools, staking vaults, or reward distributors exposed to flash-borrowed capital within a single transaction or block.
     forbid: NEVER allow users to withdraw funds in the same block as a deposit, loan, or state-changing protocol interaction when flashloan vectors apply.
     why: Permitting deposit and withdrawal within the same block lets an attacker deploy zero-capital flashloan liquidity to distort share prices, voting weights, or reward snapshots and exit with profit before the block closes.
@@ -2197,8 +2633,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: When tracking user deposits, pool reserves, or share exchange rates in contracts that hold ERC20 tokens or native ETH.
     forbid: DO NOT rely on token.balanceOf(address(this)) or address(this).balance as the source of truth for protocol internal accounting.
+    unless: The contract is an AMM pool using balance-delta invariants with permissionless sync()/skim() where excess tokens belong to the caller.
+    instead: Track deposits and pool reserves in internal state variables updated strictly by measured post-minus-pre transfer deltas (balanceAfter - balanceBefore).
     why: Anyone can send ERC20 tokens via direct transfer (or force-send ETH via selfdestruct or coinbase) bypassing protocol deposit hooks, inflating raw balances and breaking share-price, reserve, or solvency accounting.
     proof: "Cyfrin Solodit checklist SOL-Defi-General-3: direct asset transfers outside protocol logic break accounting whenever contracts rely on balanceOf or address.balance."
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -2209,6 +2649,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: omitted
     if: When pool withdrawals, fee rounding, or share burns can leave a minimal 1-wei residual amount in the contract.
     forbid: DO NOT assume a pool or vault drains cleanly to zero without explicitly handling a 1-wei residual balance state.
     why: Leaving 1 wei in a pool without explicit dust-handling logic causes rounding discrepancies, division-by-zero or underflow edge cases on subsequent interactions, or permanently locked residual funds.
@@ -2221,6 +2663,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: When building lending markets that permit atomic multi-action execution or flash-assisted position management.
     forbid: DO NOT allow the same token to be both lent (deposited as collateral) and borrowed within a single transaction.
     why: Lending and borrowing the identical asset within one transaction lets an attacker combine flash loans or rapid price inflation to artificially loop leverage, manipulate utilization or accounting, and drain protocol liquidity atomically.
@@ -2233,22 +2677,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
     if: When storing operator, validator, or delegation state across multiple inter-related mappings or arrays that reference each other by index to save gas.
     forbid: NEVER update gas-optimized parallel or indexed storage structures for operators and validators without enforcing cross-structure index invariants.
     why: Update functions that overwrite records containing indexes into another storage location without updating or validating the reciprocal reference silently desynchronize the linked structures, corrupting validator and operator accounting.
     proof: "Cyfrin Solodit checklist SOL-Defi-LSD-6: functions updating gas-optimized inter-related operator/validator storage structures can corrupt state by overwriting records that hold indexes into another storage location."
-    src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
-  - id: DEFI-255
-    subdomain: amm_spot_price_oracles
-    tier: A
-    surprisal: 2
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: Valuing collateral, minting, or liquidating positions using on-chain AMM pool ratios.
-    forbid: DO NOT rely directly on AMM spot prices as an oracle without tamper-resistance checks.
-    why: Spot reserves on an AMM can be skewed within a single transaction via flashloans to misprice assets.
-    proof: Cyfrin audit-checklist SOL-Defi-Oracle-13
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
   - id: DEFI-256
     subdomain: staking_reward_accounting
@@ -2257,6 +2691,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: bad_timing
     if: Executing deposits, withdrawals, transfers, or reward claims in staking contracts.
     forbid: NEVER mutate staking balances or trigger claims without calling updateRewards first.
     why: Omitting the reward update checkpoint computes payouts against stale global or per-user reward indices.
@@ -2269,22 +2705,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: overdone
     if: Making external calls where callers or untrusted contracts control payload or return handling.
     forbid: DO NOT forward unbounded or large data payloads to untrusted external addresses.
     why: Large calldata or return data processing enables gas-exhaustion griefing that stalls execution.
     proof: Cyfrin audit-checklist SOL-EC-8
-    src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
-  - id: DEFI-258
-    subdomain: low_level_call_existence
-    tier: A
-    surprisal: 2
-    scope: spec
-    proof_mode: code_provable
-    harness: exploit_poc_repro
-    if: Invoking dynamic or user-supplied target addresses using Solidity low-level calls.
-    forbid: NEVER perform low-level call, delegatecall, or staticcall without verifying target code exists.
-    why: EVM low-level calls return success=true when targeting undeployed or self-destructed addresses.
-    proof: Cyfrin audit-checklist SOL-EC-12
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
   - id: DEFI-261
     subdomain: protocol_self_actor_aliasing
@@ -2293,6 +2719,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Validating caller-supplied recipient, spender, or actor addresses in protocol methods.
     forbid: DO NOT accept protocol-owned contract addresses as normal user or receiver inputs.
     why: Treating internal protocol contracts as external actors corrupts internal balances and invariants.
@@ -2305,6 +2733,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: omitted
     if: Implementing deposits, withdrawals, fees, or swaps that accept arbitrary user-chosen amounts.
     forbid: DO NOT allow split smaller calls to yield a different state than one aggregate call.
     why: Non-associative rounding or fee truncation lets callers split transactions to extract value or evade fees.
@@ -2317,6 +2747,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: Integrating Aave borrowing flows backed by assets configured in isolation mode.
     forbid: NEVER assume Aave isolated-asset borrows will succeed without handling debt-ceiling saturation.
     why: "Hitting an isolated asset's maximum debt ceiling reverts subsequent borrows and locks dependent flows."
@@ -2329,6 +2761,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Accepting Lido staked ETH as collateral, vault deposits, or pool reserves in DeFi protocols
     forbid: DO NOT integrate raw rebasing stETH into DeFi accounting logic expecting static balances when wstETH is available.
     why: Because stETH is a rebasing token whose token balances mutate externally over time, protocols that cache raw balances or assume non-rebasing ERC20 semantics suffer accounting drift and integration failures that wrapping via non-rebasing wstETH avoids.
@@ -2341,6 +2775,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Designing push-based payouts, sweeps, or protocol-controlled transfers for arbitrary ERC20 tokens
     forbid: NEVER assume an ERC20 token can be transferred to any arbitrary address without receiver-side restrictions.
     why: Tokens such as LUSD block or restrict transfers to certain receiver addresses; if protocol flows push tokens directly to restricted recipients or fail to accommodate receiver blacklisting, core transfers and settlements revert.
@@ -2353,6 +2789,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Implementing or auditing ERC20 token contracts where the token owner invokes transferFrom(sender, recipient, amount) with sender == msg.sender.
     forbid: DO NOT decrement token allowance inside ERC20 transferFrom() when the sender address equals msg.sender.
     why: Decreasing allowance when the sender is already the caller corrupts allowance and balance accounting during self-initiated transferFrom() calls, causing unexpected failures or desynchronized approval tracking.
@@ -2365,6 +2803,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Integrating legacy CryptoPunks collections into escrow, marketplace, or vault contracts alongside standard ERC721 transfer and approval flows.
     forbid: NEVER assume CryptoPunks supports ERC721 transferFrom() or call offerPunkForSaleToAddress() without front-running protection.
     why: CryptoPunks predates ERC721 and lacks transferFrom(); relying on offerPunkForSaleToAddress() without strict ownership and execution validation exposes a front-running vector where malicious actors can claim punk ownership.
@@ -2377,6 +2817,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: tla_dst_chaos
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: Operating Cosmos DeFi protocols with on-chain price voting or emergency circuit breakers.
     forbid: "NEVER route emergency Pause or oracle price-update messages through Tendermint's default FIFO mempool."
     why: "Tendermint's default FIFO mempool lacks fee-based ordering, letting attackers stuff blocks with cheap spam to freeze stale oracle prices or front-run emergency Pause transactions during exploits."
@@ -2389,6 +2831,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: overdone
     if: "When a lending market permits a founder or large insider to borrow stablecoins against concentrated holdings of the protocol's own volatile token"
     forbid: NEVER allow single-insider native token collateral positions to exceed available on-chain liquidation depth
     why: "Standard loan-to-value limits assume orderly marginal liquidation; when a single borrower's collateral exceeds spot market depth, forced liquidation drives execution price below debt value before bots can unwind. The lending protocol absorbs bad debt at the exact moment its native token collapses."
@@ -2401,6 +2845,8 @@ walls:
     scope: craft
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: Setting up stateful property fuzzing across interacting contracts such as a flash-loan pool, a reward distributor, or a separate receiver contract.
     forbid: NEVER fuzz a multi-contract DeFi protocol in Echidna using only the default single-contract target without enabling allContracts or explicit forwarding wrappers.
     why: Without allContracts enabled, the fuzzer restricts transaction generation to the single harness contract and never invokes external entrypoints on sibling protocol contracts directly, completely missing cross-contract attack sequences like flash-borrowing from one pool to manipulate another.
@@ -2413,6 +2859,8 @@ walls:
     scope: craft
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: Testing smart contract functions that process arbitrary-length arrays, batch payouts, or dynamic queue inputs with property-based fuzzers.
     forbid: "NEVER rely on fuzzing dynamic calldata array parameters (e.g., uint256[] calldata) directly in Echidna to uncover unbounded-loop DoS or large-batch edge cases."
     why: Echidna caps dynamic array inputs at 32 elements to bound deserialization cost and memory usage, so bugs that only manifest above 32 elements (such as block-gas exhaustion, pagination off-by-ones, or quadratic storage blowup) remain unreachable unless modeled via storage push()/pop() helpers.
@@ -2425,6 +2873,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: tla_dst_chaos
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: Building block proposals from an operation pool of gossiped proposer slashings across epoch boundaries where exited validators approach `withdrawable_epoch`.
     forbid: "NEVER use \"not yet slashed\" as a proxy for \"still slashable\" when selecting queued slashing operations for inclusion in a new consensus block."
     why: Once an exited validator crosses `withdrawable_epoch`, it becomes unslashable even though its `slashed` flag remains false; including the stale slashing causes honest block proposals to fail consensus validation.
@@ -2437,6 +2887,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: "Porting account-based Aptos or EVM protocol logic to Sui's object-centric consensus model using shared objects."
     forbid: NEVER rely on multi-transaction sequential ordering or exclusive custody assumptions for Sui objects exposed via public_share_object.
     why: Shared objects on Sui are globally accessible to concurrent transactions across validators; assuming linear single-caller state progression enables cross-transaction state interleavings, front-running, and invariant violations.
@@ -2449,6 +2901,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: Implementing custom Aptos/Sui Move VM natives, gas schedules, or protocol structures backed by dynamic object fields.
     forbid: NEVER allow unbounded loops over dynamic fields or uncalibrated native cryptographic calls without explicit Move gas-schedule bounds.
     why: Mismatch between Move interpreter or adapter gas accounting and actual CPU or storage cost allows attackers to trigger validator DoS via cheap loops or bloat state indefinitely until legitimate transactions exceed block gas limits.
@@ -2461,6 +2915,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: zk_circuit_poc
+    stage: 05_governance_upgrades_proxies
+    stpa: omitted
     if: Configuring Security Council emergency powers and upgradeable proxy governance on Optimistic or ZK L2 rollups.
     forbid: NEVER grant an un-timelocked L1 multisig authority to upgrade rollup bridge or verifier contracts faster than the forced-inclusion window.
     why: Even with a formally verified forced-inclusion hatch and fraud or validity proof system, an un-timelocked multisig can push an instant L1 contract upgrade that invalidates queued exits or drains escrowed L1 collateral before users can escape.
@@ -2473,6 +2929,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 02_vault_math_rounding_shares
+    stpa: wrong_regime
     if: Converting larger `uint`/`int` values to narrower types (`uint8`, `uint16`, `uint128`) for packed structs, timestamps, or token amounts in Solidity >=0.8.0
     forbid: NEVER rely on Solidity >=0.8.0 checked arithmetic to prevent overflow/underflow when explicitly downcasting integer types
     why: Solidity >=0.8.0 only checks arithmetic operators, not explicit typecasts; downcasting truncates high-order bits silently without reverting, turning `258` into `2` and corrupting packed balances or deadlines.
@@ -2485,6 +2943,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Integrating arbitrary external ERC-20 tokens into vaults, DEXs, or bridges using standard `IERC20` interface calls without SafeERC20 wrappers
     forbid: NEVER assume every ERC-20 token returns a boolean on transfer/transferFrom and permits zero-value or zero-address transfers
     why: Non-compliant tokens (like original BNB) omit return data—causing ABI-decoding reverts in Solidity—or revert on `0`-amount and `0x0` transfers, breaking withdrawal/sweep flows and permanently locking funds in the contract.
@@ -2496,6 +2956,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When scanning complex multi-contract Solidity systems where existing static tools drop below 10% F1.
     forbid: DO NOT treat local intra-contract static warnings without inter-contract slicing and reachability verification as sufficient for complex smart contracts.
     why: Without Inter-contract Program Dependency Graph slicing and symbolic reachability verification, tools miss cross-contract paths and emit excessive unreachable warnings.
@@ -2507,6 +2969,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When running off-the-shelf reentrancy detectors across diverse production contracts, where baseline average precision is 0.5%.
     forbid: DO NOT ship raw alerts from a single rule-based reentrancy scanner directly to developers or CI gates without secondary filtering.
     why: Overwhelming false positives degrade triage trust while fixed rules fail to generalize to novel reentrancy patterns.
@@ -2518,6 +2982,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When auditing patches for DoS, Bad Randomness, or Time Manipulation in open-source Solidity codebases.
     forbid: DO NOT assume developer adherence to academic security fixes in Reentrancy or Arithmetic extends to Denial of Service, Bad Randomness, or Time Manipulation.
     why: Lower guideline adherence and literature gaps push developers toward ad-hoc fixes with inconsistent long-term sustainability.
@@ -2529,6 +2995,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When benchmarking LLM or static analyzers intended for contemporary DeFi protocols.
     forbid: NEVER evaluate or train modern DeFi security detectors on outdated Solidity v0.4 vulnerability datasets.
     why: Legacy v0.4 compiler semantics and bug patterns do not reflect modern Solidity architectures or real-world DeFi exploit classes.
@@ -2540,6 +3008,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: When modeling DeFi business-logic flaws rather than isolated syntactic bugs.
     forbid: NEVER use coarse single-layer labels to categorize real-world DeFi audit vulnerabilities.
     why: Single-layer tags collapse distinct root causes and business-logic semantics, obscuring why complex DeFi protocols actually fail.
@@ -2551,6 +3021,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: wrong_regime
     if: When comparing Reentrancy (RE) and Unhandled Exceptions (UX) analyzers for production deployment.
     forbid: NEVER select or benchmark smart contract vulnerability scanners using synthesized test suites alone.
     why: Synthesized benchmarks skew toward artificial idioms that invert tool rankings relative to real-world crowdsourced contracts.
@@ -2562,6 +3034,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_reentrancy_access_control
+    stpa: omitted
     if: When transferring admin, owner, or critical privileged roles to a new address.
     forbid: DO NOT implement critical privilege or ownership transfers as a single-step immediate overwrite.
     why: A one-step transfer immediately reassigns privileges without confirmation from the recipient, leaving no safeguard against unintentional misconfiguration or malicious owner changes.
@@ -2573,6 +3047,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_oracles_flashloans_liquidity
+    stpa: overdone
     if: When implementing an emergency pause mechanism across a DeFi lending, vault, or staking protocol.
     forbid: NEVER gate user withdraw or debt-repayment entrypoints behind a global protocol pause modifier.
     why: Blocking withdrawals or loan repayments during a global pause traps user collateral and prevents borrowers from deleveraging, enabling a malicious or compromised operator to force liquidations or permanently freeze exits.
@@ -2584,8 +3060,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_oracles_flashloans_liquidity
+    stpa: omitted
     if: Integrating external oracle price feeds into immutable smart contracts.
     forbid: NEVER hardcode immutable price feed addresses without an upgrade or fallback mechanism.
+    unless: An immutable primary feed is paired with an automated circuit-breaker fallback to a secondary oracle and permissionless emergency withdrawal.
+    instead: Point immutable contracts to a timelock-governed oracle registry or dual-oracle fallback router rather than hardcoding a single immutable feed address.
     why: Deprecated or inaccurate hardcoded feeds cannot be swapped, leaving pricing logic permanently broken.
     proof: Cyfrin audit-checklist SOL-Defi-Oracle-9
     src: https://github.com/Cyfrin/audit-checklist/blob/main/checklist.json
@@ -2595,6 +3075,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Sending cross-chain messages through Chainlink CCIP routers with gas or version configs.
     forbid: NEVER hardcode Chainlink CCIP extraArgs parameters directly inside immutable contract logic.
     why: CCIP protocol upgrades or destination gas changes render rigid hardcoded extraArgs incompatible.
@@ -2606,6 +3088,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_oracles_flashloans_liquidity
+    stpa: wrong_regime
     if: Routing or executing Uniswap V3 swaps on-chain across arbitrary token pairs
     forbid: DO NOT hard-code a single Uniswap V3 pool fee tier parameter inside protocol swap functions.
     why: Uniswap V3 liquidity for a token pair is fragmented across multiple fee tiers; hard-coding a single fee tier forces swaps through potentially illiquid or wrong pools instead of letting callers supply the active fee tier.
@@ -2617,6 +3101,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: omitted
     if: Requesting verifiable randomness via Chainlink VRF on blockchains susceptible to chain reorganizations
     forbid: "DO NOT configure a low Chainlink VRF request confirmation count without evaluating the target chain's re-org depth."
     why: "Choosing a request confirmation number smaller than the chain's realistic re-org depth exposes VRF randomness requests and fulfillments to chain reorganization risks, undermining randomness finality."
@@ -2628,6 +3114,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_token_erc20_quirks
+    stpa: wrong_regime
     if: Deploying or integrating multi-chain protocols that rely on bridged or canonical tokens like USDT across networks
     forbid: NEVER assume a canonical token or dependency shares identical upgradability properties across different EVM chains.
     why: "The same asset can be immutable on one chain and upgradable on another—for example, USDT is non-upgradable on Ethereum but upgradable on Polygon—meaning an integration's immutability assumptions on L1 fail silently on other chains."
@@ -2639,6 +3127,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: Compiling and deploying Solidity or inline-assembly contracts across heterogeneous EVM chains and L2 rollups
     forbid: DO NOT deploy contracts to L2s like Arbitrum or Optimism without verifying every EVM opcode and operation is supported.
     why: Target chains such as Arbitrum and Optimism do not uniformly support every EVM opcode or low-level operation available on Ethereum mainnet, causing deployment failures or broken runtime behavior on incompatible chains.
@@ -2650,8 +3140,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_governance_upgrades_proxies
+    stpa: overdone
     if: Architecting smart contract upgrade paths before writing implementation or storage code.
     forbid: DO NOT choose delegatecall proxy upgradeability when contract migration meets system requirements.
+    unless: External integrations require preserving a single permanent contract address for user approvals or immutable registries where state migration is infeasible.
+    instead: Deploy immutable contracts with timelocked parameter registries and explicit opt-in migration paths instead of delegatecall proxies whenever state can migrate.
     why: Delegatecall proxy patterns introduce persistent upgradeability attack surface and storage risks that clean contract migration architectures avoid.
     proof: Trail of Bits guidelines.md Upgradeability section favoring contract migration over delegatecall proxies.
     src: https://github.com/crytic/building-secure-contracts/blob/master/development-guidelines/guidelines.md
@@ -2661,6 +3155,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_bridges_mev_sequencers
+    stpa: wrong_regime
     if: Compiling contracts with Solidity >=0.8.20 (Shanghai default) for deployment across multiple L2s or alt-EVM chains
     forbid: NEVER assume Solidity >=0.8.20 bytecode executes on every EVM-compatible chain without verifying PUSH0 opcode support
     why: Solidity >=0.8.20 emits the Shanghai `PUSH0` (`0x5f`) opcode by default, causing deployment or execution to revert as an invalid opcode on EVM-compatible chains that have not yet activated Shanghai.
@@ -2673,6 +3169,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: exploit_poc_repro
+    stage: 05_governance_upgrades_proxies
+    stpa: bad_timing
     if: Inheriting multiple base contracts that override shared hooks, modifiers, or access-control methods via `super`
     forbid: NEVER order Solidity multiple-inheritance lists from most-specific to most-general without accounting for right-to-left C3 linearization
     why: Solidity applies reverse C3 linearization from right to left (`is Base, Override` gives `Override` priority); reversing the order silently changes which base implementation wins and can bypass intended overrides.

@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Cloud Infrastructure & SRE Outages
 focus: CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure
 stats:
-  total: 224
+  total: 228
   code_provable: 107
-  informal_only: 117
-  diamond_s3: 58
+  informal_only: 121
+  diamond_s3: 61
 walls:
   - id: SRE-015
     subdomain: multi_tenant_cloud_covert_channels
@@ -427,6 +427,42 @@ walls:
     why: Residual trust in expired or cross-scope signing keys allows token forgery across tenant boundaries, while paywalling essential audit logs prevents defenders from detecting forged-token access across affected tenants.
     proof: The 2024 DHS/CISA CSRB review of the Summer 2023 Microsoft Exchange Online intrusion (Storm-0558) found an unrevoked legacy MSA signing key enabled forged tokens across 22 organizations (~60,000 State Department emails), detected only because an agency held Purview Audit Premium logs.
     src: https://www.cisa.gov/resources-tools/resources/CSRB-Review-Summer-2023-MEO-Intrusion
+  - id: SRE-279
+    subdomain: disaster_recovery_automation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Running bulk cleanup or legacy-app deprecation scripts against multi-tenant cloud control-plane deletion endpoints.
+    forbid: NEVER expose maintenance deletion APIs that accept parent tenant site IDs and child application IDs interchangeably without type guards and dry-run diffs.
+    instead: Use strongly typed resource identifiers with prefix validation, enforce mandatory dry-run blast-radius previews with two-person approval, and replace immediate hard-deletes with a 14-day soft-delete quarantine.
+    why: Synchronous database replication propagates unguarded control-plane hard-deletes across replicas instantaneously, and untyped ID lists allow a miscommunication between teams to escalate a per-app cleanup into mass tenant destruction.
+    proof: "Atlassian April 5, 2022 outage: an Insight legacy-app deactivation script received customer site IDs instead of app IDs between 07:38–08:01 UTC, hard-deleting 883 sites belonging to 775 customers."
+    src: https://www.atlassian.com/engineering/post-incident-review-april-2022-outage
+  - id: SRE-280
+    subdomain: disaster_recovery_automation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Operating multi-tenant cloud databases where automated backup restore tooling is built and tested only for isolated single-customer recoveries.
+    forbid: DO NOT benchmark disaster-recovery RTO solely on single-tenant restore workflows when a shared script or control-plane bug can delete hundreds of tenants at once.
+    instead: Build and stress-test automated parallel multi-tenant, multi-product orchestration tooling capable of concurrent container provisioning, DB snapshot stitching, and permission remapping under mass-outage load.
+    why: Single-tenant manual recovery procedures serialize human coordination across container provisioning, database snapshots, and cross-product state stitching, causing RTO to scale linearly or worse with blast radius.
+    proof: "Atlassian April 2022 Post-Incident Review: despite intact backups with <5 minutes of data loss, manual single-site DR tooling stretched recovery for 775 affected customers across 14 days (April 5 to April 18, 2022)."
+    src: https://www.atlassian.com/engineering/post-incident-review-april-2022-outage
+  - id: SRE-281
+    subdomain: untested_backup_restore
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Operating automated backup jobs whose asset corpus grows steadily toward fixed media or volume limits without independent alerting and restore tests.
+    forbid: NEVER write backup-failure alert logs to the same capacity-constrained storage system or skip periodic test restores from tape/object backups.
+    instead: Decouple alert/monitoring pipelines from backup storage volumes, enforce hard capacity alerts below media limits, and require automated periodic restore verification of full directory trees.
+    why: Co-locating failure logs with exhausted backup volumes silences error reporting precisely when backups stop recording, leaving teams trusting stale partial archives until catastrophic data loss hits.
+    proof: "Pixar Toy Story 2 (1998) incident: assets exceeded the 4 GB backup tape limit so backups quietly stalled while a full log volume suppressed error alerts; after rm -r -f * wiped ~90% of files, only Galyn Susman's home SGI copy saved the film."
+    src: https://thenextweb.com/news/how-pixar-almost-deleted-toy-story-2-twice
   - id: SRE-041
     subdomain: kubernetes_cpu_throttling
     tier: A
@@ -1798,6 +1834,18 @@ walls:
     why: While binary deployments crawl through dogfood and canary PoPs over hours, exempting global KV rule pushes propagates a toxic configuration to every edge server worldwide in ~2 seconds, leaving zero healthy regions to absorb traffic.
     proof: "Cloudflare July 2, 2019 postmortem: Cloudflare's Quicksilver KV store propagated the toxic WAF rule across >180 cities at p99 = 2.29 seconds, bypassing the DOG/PIG/Canary PoP staging pipeline mandated for normal software releases."
     src: https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/
+  - id: SRE-282
+    subdomain: storage_isolation_backups
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Hosting production databases and their automated cloud backups/snapshots under shared IAM/control-plane credentials or within a single datacenter building.
+    forbid: NEVER store database backups, snapshots, or object-lock vaults inside the same cloud root account or physical datacenter building as production compute.
+    instead: Replicate immutable (S3 Object Lock / Vault Lock) backups cross-region into a separate security-isolated cloud account with independent MFA and zero deletion permissions from production credentials.
+    why: Shared control-plane credentials let a single account compromise delete all snapshots simultaneously, while shared physical buildings or power zones let a single fire destroy both primary and backup media together.
+    proof: "Code Spaces (June 17, 2014) shut down permanently after a console intruder wiped EC2, EBS snapshots, AMIs, and S3 backups in the same AWS account during a 12-hour DDoS; OVHcloud's March 9–10, 2021 SBG2 Strasbourg fire incinerated Bati Courtage's paid same-building backups alongside primary servers (ruled a fault Jan 26, 2023)."
+    src: https://www.infoworld.com/article/2608076/murder-in-the-amazon-cloud.html
   - id: SRE-071
     subdomain: service_mesh_sidecar_traffic
     tier: A

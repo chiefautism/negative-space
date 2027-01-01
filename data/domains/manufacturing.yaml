@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Manufacturing & Medical Devices
 focus: FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps
 stats:
-  total: 223
-  code_provable: 6
-  informal_only: 217
-  diamond_s3: 31
+  total: 248
+  code_provable: 10
+  informal_only: 238
+  diamond_s3: 37
 walls:
   - id: MFG-227
     subdomain: glaze_fit_thermal_expansion
@@ -285,6 +285,58 @@ walls:
     why: "Real-world sweat, skin oils, lotion, and soap act as surfactants that alter water viscosity and wick past glue seals at a molecular level during weeks of user flexing (\"midlife mortality\"), corroding internal processors and batteries."
     proof: Jawbone founders Hosain Rahman, Yves Behar, and Roelof Botha disclosed (Sequoia Crucible Moments, going from ~$4B valuation to liquidation) that pure-H2O lab tests missed soap, lotion, and skin-oil seal penetration plus elastic flexing, forcing a 2011 UP recall and late-2012 redesign.
     src: https://sequoiacap.com/podcast/crucible-moments-jawbone
+  - id: MFG-309
+    subdomain: copacker_margin_compression
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Expanding high-volume shelf-stable or refrigerated beverage lines across national retail and foodservice channels.
+    forbid: NEVER scale a low-ticket high-volume liquid CPG brand with >50% of production locked in third-party full-service co-packers at sub-30% gross margins.
+    unless: Unless retail pricing supports >55% raw gross margin even after paying full-service co-packer tolling, packaging markup, and inbound freight.
+    instead: Rationalize low-velocity SKUs and shift to hybrid or co-located core manufacturing (partnering scaled facilities like Ya Ya Foods) to strip out stacked third-party tolling markups.
+    why: Third-party co-packers layer tolling fees, changeover charges, and startup inefficiencies onto heavy liquid COGS, leaving sub-30% gross margin brands mathematically unable to absorb wholesale and freight costs.
+    proof: "Oatly's pre-IPO supply footprint relied ~53% on co-packing (vs. ~20% self-manufacturing and ~27% hybrid), compressing gross margins into the 14%-26% range before Oatly sold two plants to Ya Ya Foods in a hybrid deal and slashed SKUs to recover."
+    src: https://www.foodnavigator.com/Article/2021/08/17/Oatly-CEO-We-continue-to-prioritize-growth-investments-over-profitability-in-next-few-years
+  - id: MFG-322
+    subdomain: factory_automation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Automating final assembly tasks involving deformable wiring harnesses, fabrics, insulation mats, or high-variance human dexterity steps
+    forbid: NEVER deploy rigid lights-out robotics and tightly coupled conveyors on compliant soft goods or unstabilized general-assembly steps
+    unless: Rigid, millimeter-repeatable body-in-white welding or stamping cells where part geometry is strictly fixtured
+    instead: "Stabilize the assembly sequence manually first (\"automate last\"), decouple stations with physical WIP buffers, and restrict robotics to structured, repeatable rigid-body tasks"
+    why: Robots lack human tacit improvisation for deformable parts; on tightly coupled conveyor grids, a single failed robot grip halts every upstream and downstream station simultaneously.
+    proof: "Tesla's 2017-2018 Fremont Model 3 \"alien dreadnought\" automation of wiring and fiberglass mats (\"flufferbot\") on tightly coupled conveyors stalled far short of 6,000/week targets, contributing to a $710M Q1 2018 net loss and >$1B cash burn until Tesla ripped out conveyors for a manual sprung-tent line."
+    src: https://airisk.mit.edu/ai-incidents/30-poor-performance-of-tesla-factory-robots
+  - id: MFG-323
+    subdomain: capex_roi
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Building capital-intensive automated factories in high-cost markets to replace multi-material, rapidly changing consumer-goods supply chains
+    forbid: DO NOT justify heavy fixed-automation CAPEX on local-reshoring labor savings when specialized material ecosystems and style agility sit elsewhere
+    unless: High-volume, mono-material commodity products with multi-year design stability and localized raw material inputs
+    instead: Model full Total Cost of Ownership including retooling rigidity, mechatronics maintenance, and supplier proximity, and co-locate automated cells inside agile existing supplier clusters
+    why: Hyper-specialized automation converts variable labor costs into rigid stranded CAPEX that cannot adapt when consumer styles shift or when 90% of sub-component vendors remain across an ocean.
+    proof: Adidas built automated Speedfactories in Ansbach and Atlanta that produced only ~1M pairs/year (out of 360M-400M total), could not make leather or cupsole shoes, and lacked the 90%+ Asian footwear supplier ecosystem, forcing closure of both plants by April 2020.
+    src: https://www.therobotreport.com/adidas-closing-german-us-robot-speedfactories/
+  - id: MFG-326
+    subdomain: mechanism_overengineering
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Specifying mechanical force, torque, or actuation complexity for a consumer or light-commercial hardware device
+    forbid: NEVER engineer actuators, transmissions, or enclosures for extreme peak force before benchmarking minimum viable mechanical work against cheap or manual baselines
+    unless: Industrial or clinical equipment where ergonomic safety, repetitive-strain elimination, or sterile containment requires automated high-force actuation regardless of manual feasibility
+    instead: Run a 1-week physical benchmark comparing hand operation and simple low-force mechanisms (such as dual pinch rollers) before writing actuator and structural requirements
+    why: Designing around a sensational spec like 4 tons of simultaneous platen force multiplies structural mass, gear hardness, and power-supply cost to solve a physics problem that does not exist for the end user
+    proof: Juicero engineered its press for 4 tons (8,000 lbs) of force to compress an entire 64-sq-in pulp pack at once, yet Bloomberg showed hand-squeezing yielded 7.5 oz in 90 seconds versus 8 oz in ~2 minutes from the $699/$399 press, triggering full refunds and shutdown Sept 1, 2017
+    src: https://aayushjain.com/graveyard/juicero
   - id: MFG-287
     subdomain: bga_pad_geometry
     tier: A
@@ -297,6 +349,19 @@ walls:
     why: CTE mismatch between silicon/package (3–7 ppm/C) and FR-4 (14–18 ppm/C) concentrates cyclic shear strain on outer corner balls; SMD pads overlap copper with solder mask, forming a sharp notch right at the mask boundary that accelerates fatigue crack propagation, whereas Non-Solder-Mask-Defined (NSMD) pads allow sidewall wetting for larger interfacial area and lower stress concentration.
     proof: Jiahon IPC-9701 solder-joint reliability evaluation and JinnHoo BGA cracking analysis (3–7 ppm/C package vs. 14–18 ppm/C FR-4 CTE mismatch, peak shear at outer DNP balls, NSMD sidewall wetting vs. SMD mask stress riser).
     src: https://jiahon.com.tw/en/cte-mismatch-ipc-9701a-thermal-cycling-reliability/
+  - id: MFG-319
+    subdomain: oee_metrics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Rolling out OEE dashboards on production lines where operators or supervisors can edit downtime codes, ideal cycle times, or scrap counts
+    forbid: DO NOT tie supervisor bonuses to raw OEE percentages or rely on manual HMI downtime and scrap entry without automated PLC reconciliation
+    instead: Decouple OEE from punitive pay, capture cycle counts and micro-stops directly from PLC/sensor pulses, lock ideal cycle times in versioned engineering masters, and reconcile good counts against ERP material consumption
+    why: "Goodhart's Law turns OEE into a gaming target: reclassifying 20-30 minute jams as scheduled stops, inflating ideal cycle times, and hiding scrap creates phantom factory capacity that breaks ERP delivery promises."
+    proof: Evocon audits show manually reported plant OEE sits falsely at 90-100% while automated capture reveals true OEE up to 50% lower (50-70%), and Walker Reynolds documents legacy baselines collapsing to 30-40% once real-time automated OEE replaces management estimates of 60%+.
+    src: https://evocon.com/articles/how-oee-gets-manipulated/
   - id: MFG-155
     subdomain: small_batch_enclosure_manufacturing
     tier: A
@@ -352,6 +417,18 @@ walls:
     why: Unclassified devices lack product-specific regulations primarily because they existed before specific rules took effect, not because they are deregulated; FDA general controls (registration, listing, basic QMS) still apply to every unclassified product, and the bulk of them still require a 510(k).
     proof: "leanRAQA ('Medical Device 101: FDA Medical Device Classification | 5 Minute MedTech Brief') warning that general controls apply to unclassified products and the bulk of unclassified devices still require 510(k)s."
     src: https://www.youtube.com/watch?v=l9iqgrdLlfc
+  - id: MFG-320
+    subdomain: shop_floor_adoption
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Deploying MES terminals to capture downtime reasons, changeover delays, and reject counts from active production operators
+    forbid: NEVER design shop-floor MES screens around management blame assumptions or force operators to type complex codes while lines are jamming
+    instead: Auto-classify stops from PLC fault registers, limit operator HMI interaction to one-tap exception confirmation, and surface real-time scheduling and starvation metrics collaboratively to every shift
+    why: Most OEE losses stem from upstream starvation, scheduling, and changeovers rather than operator pace; punitive, high-friction MES forms cause night-shift rejection, dummy reason codes, and shadow paper logs.
+    proof: Walker Reynolds (4.0 Solutions) documented legacy plants discovering true 30-40% OEE and jumping to ~80% within 60-90 days simply by showing real-time scheduling, changeover, and starvation bottlenecks to the shop floor rather than policing operator speed.
+    src: https://www.youtube.com/watch?v=0gd4CcZYo9s
   - id: MFG-003
     subdomain: clinical_it_hl7
     tier: S
@@ -388,6 +465,20 @@ walls:
     why: Fired ceramic is strong in compression but shockingly weak in tension; a glaze that shrinks more than the clay gets stretched tight during cooling until it fractures into a network of crazing cracks, weakening the piece.
     proof: "Dr. Ali Ghafary (\"21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters\") explains that good glaze fit puts the glaze in slight compression, whereas higher glaze shrinkage puts it under tension and causes crazing."
     src: https://www.youtube.com/watch?v=SSZ-swcmSgY
+  - id: MFG-330
+    subdomain: cryogenic_level_instrumentation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Regulating liquid nitrogen inventory inside an indoor immersion or spiral food-processing freezer
+    forbid: NEVER rely on a single unguarded mechanical bubbler tube for cryogenic liquid level control without independent high-level interlocks and automated shutoff valves
+    unless: Maximum supply inventory cannot reduce room oxygen concentration below 19.5% even under total instantaneous release
+    instead: Install redundant, mechanically shielded level sensors wired to an independent safety high-level trip and fail-closed emergency shutoff valve on the liquid nitrogen supply line
+    why: A minor mechanical bend in a bubbler tube falsifies hydrostatic level readings, commanding continuous liquid nitrogen inflow that overflows and flashes roughly 694:1 by volume into a dense oxygen-displacing cloud
+    proof: "Foundation Food Group Plant 4 (Gainesville, GA, Jan 28 2021; CSB Dec 2023 report): a bent bubbler tube caused liquid nitrogen overflow into a sunken freezer room, asphyxiating 6 workers, injuring 10+, and causing $1.95M damage"
+    src: https://www.csb.gov/foundation-food-group-fatal-chemical-release/
   - id: MFG-001
     subdomain: aseptic_vial_fill_finish_inspection
     tier: S
@@ -1576,6 +1667,95 @@ walls:
     why: "If the manufacturer enters bankruptcy or powers down its backend infrastructure, every functional device already in customers' hands is instantly and permanently bricked into e-waste regardless of mechanical or electrical health."
     proof: "When Torquing Group entered UK creditors' voluntary liquidation on Nov 18, 2015 and switched off its servers (Mark Harris Kickstarter investigation, 2016), fielded Zano drones—which checked in online at every power-up to retrieve calibration data and updates—were permanently grounded."
     src: https://medium.com/kickstarter/how-zano-raised-millions-on-kickstarter-and-left-backers-with-nearly-nothing-85c0abe4a6cb
+  - id: MFG-317
+    subdomain: iiot_platform
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Architecting an enterprise IIoT platform across heterogeneous domains such as turbines, healthcare imaging, rail, and discrete factories
+    forbid: DO NOT build a proprietary horizontal cloud PaaS trying to unify wildly unrelated industrial equipment verticals from day one
+    instead: Use commodity cloud/broker infrastructure and solve concrete single-vertical plant bottlenecks with domain-native schemas adopted by plant engineers
+    why: Jet engines, medical scanners, and assembly lines share virtually no physical telemetry semantics; building custom PaaS plumbing across all verticals burns billions before delivering one usable plant-floor workflow.
+    proof: GE poured $4B-$7B into building Predix as a universal industrial OS with custom cloud infrastructure across aviation, healthcare, and energy; poor plant-floor adoption and partner friction forced GE to dismantle and sell off its digital assets.
+    src: https://aiinstitute.hbs.edu/platform-rctom/submission/predix-at-ge-machine-learning-in-industrial-iot/
+  - id: MFG-321
+    subdomain: scada_hmi
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing operator SCADA/DCS screens and alarm hierarchies for continuous process units or high-hazard plant startups
+    forbid: DO NOT allow SCADA/DCS HMIs to blast unprioritized nuisance alarms or display inferred actuator states without physical limit-switch feedback
+    instead: Enforce rationalized alarm shelving/prioritization (ISA-18.2 / EEMUA 191) and display independent physical field-sensor verification rather than commanded valve positions
+    why: During transient upsets, hundreds of cascading alarms induce mechanical acknowledgment fatigue while stale command-echo HMI indicators hide physical containment failures until catastrophic overfill occurs.
+    proof: In the 1994 Texaco Milford Haven explosion (20 tonnes hydrocarbon release, 26 injured, $154M damage) and 2005 BP Texas City blast (15 killed, 180 injured), hundreds of simultaneous nuisance alarms blinded operators while the DCS showed a failed-closed valve as open.
+    src: https://www.icheme.org/media/14216/milford-haven-incident-summary-24-jul-94.pdf
+  - id: MFG-324
+    subdomain: composite_automation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Transitioning aerospace or heavy-machinery composite wing and fuselage joinery to robotic drilling and fastening amid rapid workforce turnover
+    forbid: DO NOT deploy automated structural fastening on large composite assemblies while senior machinist knowledge and tolerance discipline are eroding
+    instead: Pair automated cells with strict statistical tolerance gating, standardized work instructions, and retained master technicians before scaling production rates
+    why: Automated joinery replicates subtle calibration and shim-gap errors at high speed; without experienced technicians auditing tolerances in real time, defects compound inside multi-million-dollar structures and trigger regulatory delivery freezes.
+    proof: "Boeing's automated fastening of 787 barrels and 777X composite wings amid senior skill drain produced micro-defects and out-of-tolerance gaps requiring massive manual rework, contributing to a 7-year 777X delay (2020 to 2027), >$15B in 777X reach-forward losses ($6.5B and $4.9B charges), and >$5B in 787 penalties."
+    src: https://www.enginecowl.com/boeing-777x-delays-2027/
+  - id: MFG-325
+    subdomain: dfm_tooling_bom
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Designing a consumer countertop appliance or electro-mechanical hardware SKU for mass-market retail pricing
+    forbid: NEVER commit to hard injection-mold tooling or CNC-machined housings and hardened custom gears before freezing DFM tolerances and targeting a retail-viable BOM ceiling
+    unless: Low-volume aerospace, defense, or medical-implant hardware where unit prices exceed $5,000 and regulatory material traceability forbids commodity sintered substitutes
+    instead: Complete engineering-validation DFM reviews to finalize molds in 2-3 revisions, substitute sintered metal or stamped steel for CNC parts, and use off-the-shelf power supplies and Hall-effect latches
+    why: Premature hard-tooling lock-in turns late mechanical tweaks into six-figure mold-rework bills, while aerospace-grade CNC machining and custom transmissions inflate unit COGS above any consumer price point before product-market fit is proven
+    proof: Juicero underwent 8 plastic mold revisions (~$1M+ tooling cost vs. 2-3 industry norm), used 8 CNC-machined parts (>50% of BOM), 5+ machined hardened gears, and a custom 330V DC PSU; it launched at $699, cut to $399, lost money per unit, and folded Sept 2017 after ~$120M raised
+    src: https://hackaday.com/2017/04/26/juicero-a-lesson-on-when-to-engineer-less/
+  - id: MFG-327
+    subdomain: quality_rma_yield
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Releasing a sealed, battery-powered consumer wearable or IoT device into mass retail distribution
+    forbid: NEVER ship first-generation consumer wearables or sealed electronics into national retail before accelerated environmental, charging, and waterproof reliability testing clears field-failure thresholds
+    unless: Small-batch (<500 unit) paid developer kits explicitly sold under alpha warranties with modular serviceable enclosures
+    instead: Run HALT/HASS stress testing, multi-week field beta trials on production-tooled DVT units, and controlled regional soft launches before opening broad retail inventory commitments
+    why: In retail hardware, a catastrophic gen-1 defect wave triggers reverse-logistics RMA costs, 12+ month tooling/redesign blackouts, and permanent loss of retail shelf space while competitors capture the category window
+    proof: Jawbone launched the $99 UP fitness band in Nov 2011 and within one month faced widespread bricking and charging failures, forcing no-questions-asked full refunds (even letting buyers keep units) or $150 credits and delaying re-release a full year to late 2012—handing the market to Fitbit and FuelBand
+    src: https://www.cbinsights.com/research/report/hardware-startups-failure-success/
+  - id: MFG-332
+    subdomain: combustible_dust_isolation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or operating interconnected grain, corn, or organic bulk-solid milling, drying, and dust-collection systems
+    forbid: NEVER tie multiple combustible-dust mills or dryers into shared dust-collection ductwork without certified explosion isolation devices and deflagration venting
+    unless: Handled dust is proven non-combustible by standardized explosibility testing or equipment operates under continuous verified inerting
+    instead: Install NFPA 652/664-compliant active or passive explosion isolation (fast-acting valves, tight-clearance rotary airlocks) and properly oriented deflagration vent panels on collectors and process vessels
+    why: Unisolated dust-collection ducts act as flame-accelerating conduits, allowing a primary spark or ember deflagration in one mill or dryer to propagate rapidly across interconnected equipment
+    proof: "Didion Milling Inc. (Cambria, WI, May 31 2017; CSB Dec 2023 report): roller, hammer, and gap mills tied into shared dust collection ducts lacked effective explosion isolation, causing fatal blasts killing 5 and injuring 14"
+    src: https://www.csb.gov/didion-company-explosion-and-fire-/
+  - id: MFG-312
+    subdomain: opc_plc_comms
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Scaling tag collection across thousands of industrial points or connecting dozens of concurrent enterprise consumers to edge controllers
+    forbid: DO NOT allow multiple MES, analytics, or SCADA clients to high-frequency poll PLCs over request-response OPC UA/DA servers
+    unless: Dedicated high-throughput deterministic fieldbus inside a single isolated cell with one local HMI consumer
+    instead: Terminate polling locally at a single lightweight edge gateway and publish changes via Report-by-Exception (RBE) MQTT Sparkplug B pub-sub
+    why: Continuous request-response polling saturates PLC communication backplanes and steals CPU cycles from ladder-logic execution, causing packet drops and dashboard blackouts under minor latency spikes.
+    proof: ACM/SPEC ICPE 2019 performance modeling of OPC UA showed session management and request queuing severely bottleneck PLC CPU utilization beyond 20 concurrent clients or sub-100ms polling intervals, degrading real-time control loops.
+    src: https://research.spec.org/icpe_proceedings/2019/proceedings/p231.pdf
   - id: MFG-114
     subdomain: cross_grain_fastening
     tier: A
@@ -2467,3 +2647,145 @@ walls:
     why: At 5k–10k volume, fixed mold tooling and NRE cannot amortize while 50%-upfront CM terms consume equity each reorder; below a 2.5x BOM-to-MSRP ratio, each unit sold fails to self-fund two replacement units, stranding the company between manufacturing and fundraising hell.
     proof: "Bolt's \"Hardware Startup Valley of Death\" postmortem (Feb 2016) documents 5k–10k first production runs exhausting seed equity under 50%/50% CM payment terms, small-batch component pricing, and unamortized injection-mold NRE unless gross margins maintain at least a 2.5x BOM-to-MSRP ratio."
     src: https://blog.bolt.io/valley-of-death/
+  - id: MFG-310
+    subdomain: kitchen_to_coman_transition
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Transitioning an emerging food brand from home or commercial-kitchen production into contracted industrial co-manufacturing.
+    forbid: NEVER scale kitchen recipes directly to a commercial co-packer run without a 6-month onboarding runway and food-science formulation validation.
+    unless: Unless manufacturing a single-ingredient ambient commodity item using standard off-the-shelf industrial equipment with zero thermal or preservative reformulation.
+    instead: Begin co-man sourcing and vetting at least 6 months before kitchen capacity peaks, hire food scientists to validate thermal/shelf-life tolerances, and budget for tolling and MOQ shifts before locking production.
+    why: Industrial shear, thermal processing, and line yield losses alter kitchen formulations and shelf stability while 6-month co-man onboarding timelines trap brands in costly failed batches and sudden tolling resets.
+    proof: "Startup CPG's \"Scaling Screw-ups: I'm Back-Tracking\" documents 6 months as the baseline time required to source and set up a co-man, with founders forced to backtrack at heavy financial loss after scaling unvalidated formulas and ignoring MOQ/tolling shifts."
+    src: https://startupcpg.com/scaling-screw-ups-im-back-tracking
+  - id: MFG-313
+    subdomain: iiot_security
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Connecting plant-floor PLCs and edge devices to corporate data lakes, cloud MES, or remote multi-site IIoT brokers
+    forbid: NEVER open inbound firewall ports into OT control networks so cloud MES or analytics platforms can pull PLC tags directly
+    unless: Fully air-gapped on-premise plant network with zero external or cloud consumers
+    instead: Use outbound-only edge-initiated TLS connections (such as MQTT Sparkplug B from an edge gateway) that push state changes out to a DMZ or cloud broker
+    why: Inbound polling tunnels expand the OT attack surface, create brittle NAT/VPN dependencies across sites, and let remote software bugs trigger connection storms against safety-critical control loops.
+    proof: Walker Reynolds / 4.0 Solutions architectures eliminate inbound OT firewall exposure by mandating outbound-only RBE connections, cutting multi-plant onboarding from 6-18 months of firewall/OPC-tunnel ticketing to hours while preserving air-gapped control integrity.
+    src: https://www.captiatechnology.com/en/resources/connect/unified-namespace-uns/
+  - id: MFG-315
+    subdomain: erp_rollout
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Approaching a board-committed ERP/MES launch window while integration tests still show unresolved scheduling or master-data bugs
+    forbid: DO NOT override exit gates and force an MES/ERP production go-live with known unresolved core defects to meet an executive calendar date
+    instead: Tie go-live authority strictly to zero-critical-defect UAT exit criteria and abort or defer cutover whenever core plant scheduling tests fail
+    why: Known defects in core order-to-production pathways compound multiplicatively under live concurrency, turning dozens of pre-launch bugs into thousands of corrupted work orders and immediate plant-scheduling paralysis.
+    proof: MillerCoors forced a November 2015 go-live on an HCL-built SAP platform despite over 50 known core defects; thousands of critical production-planning errors hit immediately, forcing MillerCoors to scrap the system within one month and sue HCL in March 2017 for >$1M+ in damages.
+    src: https://www.panorama-consulting.com/top-10-erp-failures/
+  - id: MFG-316
+    subdomain: erp_migration
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Replacing 1980s-era local factory systems across multi-country manufacturing plants with a centralized ERP platform
+    forbid: NEVER migrate dozens of heterogeneous factories onto a unified ERP/MES in a single wave without mapping site-specific legacy workloads
+    unless: All target sites are greenfield clones running identical machinery, SKUs, and regulatory workflows
+    instead: "Audit and map every plant's custom line scheduling, batching, and fulfillment exceptions first, then roll out sequentially plant-by-plant starting with the simplest site"
+    why: Multi-decade local plants accumulate undocumented custom scheduling rules and edge exceptions; a simultaneous multi-plant cutover overwhelms support teams and freezes regional supply simultaneously.
+    proof: Haribo attempted to transition 16 factories across 10 countries from 1980s legacy systems to SAP S/4HANA in late 2018 without smoothly mapping historical workloads, causing severe distribution bottlenecks and up to a 25% drop in flagship Goldbears sales.
+    src: https://tadviser.com/index.php/Project:Haribo_(SAP_S/4HANA)
+  - id: MFG-311
+    subdomain: iiot_architecture
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Integrating multiple plant-floor controllers, SCADA historians, MES, and ERP systems across production lines or sites
+    forbid: NEVER wire PLCs, SCADA, MES, and ERP together via direct point-to-point scripts and custom database connectors across the ISA-95 stack
+    unless: Single-machine standalone OEM test bench with no multi-system integration or plant expansion roadmap
+    instead: Publish contextualized ISA-95 edge data once into an event-driven Unified Namespace (UNS) MQTT Sparkplug B broker so all enterprise apps subscribe without direct coupling
+    why: Point-to-point integrations scale quadratically as N(N-1)/2 custom interfaces; any PLC firmware upgrade, schema change, or new line breaks downstream parsers and forces full re-engineering.
+    proof: Walker Reynolds (4.0 Solutions) and HiveMQ/Ignition benchmarks show point-to-point N(N-1)/2 integration consumes 70-80% of digital budgets on data plumbing, requires 6-18 months to onboard a new line, and drives the 70-80% Industry 4.0 failure rate.
+    src: https://www.industry40.tv/iiot-podcasts/unified-namespace-architecture-a-practical-guide-for-manufacturing-data-integration
+  - id: MFG-314
+    subdomain: mes_erp_rollout
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Merging post-acquisition plants onto a single ERP instance like SAP S/4HANA at high-volume fulfillment facilities
+    forbid: DO NOT cut over a consolidated manufacturing and distribution hub to a new ERP without validated plant-floor inventory and shipping controls
+    instead: Run parallel shadow accounting and full-load plant-floor UAT simulating actual SKU velocity, batch serialization, and carrier handshakes before disconnecting legacy controls
+    why: When plant-floor execution controls are bypassed in ERP integration testing, real-time work-in-process and inventory records diverge from physical pallets, forcing manual workarounds and expensive expedited freight that destroy margins.
+    proof: "Revlon's 2018 SAP S/4HANA rollout at its Oxford, North Carolina hub lacked process-level plant controls, stalling manufacturing ramp-up and order fulfillment, causing $64M in lost net sales, a $70.3M Q4 net loss, a 6.9% stock crash, and investor class-action lawsuits."
+    src: https://www.henricodolfing.ch/en/case-study-6-how-revlon-got-sued-by-its-own-shareholders-because-of-a-failed-sap-implementation/
+  - id: MFG-328
+    subdomain: iot_cloud_dependency
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Architecting firmware and backend services for an AI wearable, social robot, or connected consumer IoT device
+    forbid: DO NOT design connected consumer hardware whose basic functions (calls, messaging, local UI, or companion behavior) depend exclusively on single-vendor proprietary cloud servers with no offline fallback
+    unless: Managed enterprise SaaS hardware leases where devices remain vendor-owned assets under SLA replacement contracts rather than consumer-purchased capital goods
+    instead: Include local on-device fallback modes, user-configurable BYO-API or open-protocol endpoints, and a documented end-of-life firmware unlock plan before shipping v1 hardware
+    why: Acquirers typically buy AI hardware startups strictly for IP and talent while disclaiming ongoing server OpEx, instantly turning un-decoupled consumer hardware into unrecoverable e-waste and destroying brand trust
+    proof: "Humane sold its $699 AI Pin ($499 after Oct 2024 price cut, with a recalled fire-risk charging case) tied to a mandatory $24/month cloud plan; after HP acquired CosmOS/300+ patents for $116M in Feb 2025 (vs. Humane's $750M-$1B ask), servers shut down Feb 28, 2025, bricking all devices and refunding only 90-day buyers"
+    src: https://www.tomshardware.com/peripherals/hp-buys-humane-ai-start-up-for-us-usd116-million-halts-sales-discontinues-ai-pin-support-offers-refunds
+  - id: MFG-329
+    subdomain: prototype_validation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Validating a miniaturized drone, AR wearable, or dense battery-powered product prior to pre-sales
+    forbid: DO NOT launch mass crowdfunding or take thousands of unit orders before proving the single riskiest physical mechanism (hover stability, thermal budget, or battery volume) on representative works-like hardware
+    unless: Software-only upgrades on an already certified, mass-produced reference hardware chassis with proven thermal and mechanical margins
+    instead: Isolate the hardest physics/packaging subsystem in a benchtop works-like rig and verify thermal, flight-stability, and runtime envelopes under real load before freezing industrial design or taking orders
+    why: Looks-like industrial-design shells hide lethal physics constraints—such as micro-drone stabilization or battery volume shortfalls—that force complete board and enclosure redesigns after backer cash is already spent
+    proof: Zano raised £2.3M from 12,000+ Kickstarter backers for a palm-sized camera drone before proving stable hover in a tiny airframe, entering liquidation Nov 2015 after shipping ~600 units against 15,000+ ordered; similarly Skully raised $2.4M on Indiegogo for a $1,499 AR helmet before Aug 2016 Chapter 7 bankruptcy
+    src: https://inventornest.com/why-hardware-startups-fail/
+  - id: MFG-331
+    subdomain: asphyxiation_atmosphere_monitoring
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Operating liquid nitrogen freezers or cryogenic piping inside enclosed, sunken, or poorly ventilated industrial rooms
+    forbid: DO NOT allow personnel entry into enclosed or sunken cryogenic-use rooms without fixed continuous oxygen monitors, external alarms, and mechanical exhaust ventilation
+    unless: Cryogenic equipment sits completely outdoors in unobstructed open air with zero sunken pits or confinement walls
+    instead: Install calibrated low-elevation fixed O2 depletion sensors with audible-visual alarms outside every entrance, continuous floor-level exhaust, and strict no-entry rescue protocols
+    why: Cold nitrogen vapor is odorless, invisible outside condensation fog boundaries, and denser than air, pooling in sunken rooms where workers and rescuers collapse within seconds without warning
+    proof: "Foundation Food Group Plant 4 (Gainesville, GA, Jan 28 2021; CSB Dec 2023 report): no fixed atmospheric oxygen monitors or alarms were installed in the sunken freezer room, resulting in 6 asphyxiation deaths including coworkers and injured first responders"
+    src: https://www.csb.gov/foundation-food-group-fatal-chemical-release/
+  - id: MFG-333
+    subdomain: combustible_dust_housekeeping
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Operating dry bulk milling, grinding, or food-powder processing plants generating combustible organic dust
+    forbid: NEVER allow fugitive combustible dust layers to accumulate on overhead beams, equipment ledges, or floors outside enclosed milling vessels
+    unless: Moisture content or inert diluent permanently suppresses flame propagation across all operating conditions
+    instead: Enforce scheduled industrial-vacuum housekeeping (banning compressed-air blowdown), seal leaking conveyor/mill joints, and audit dust thickness against NFPA 652/664 limits
+    why: A primary deflagration ruptures enclosures and creates a pressure wave that lofts settled fugitive dust into an explosive room-scale cloud, driving far more destructive secondary explosions
+    proof: "Didion Milling Inc. (Cambria, WI, May 31 2017; CSB Dec 2023 report): poor fugitive corn dust management allowed a primary equipment ignition to trigger devastating secondary explosions and structural collapse, killing 5 and injuring 14"
+    src: https://www.csb.gov/didion-company-explosion-and-fire-/
+  - id: MFG-318
+    subdomain: pilot_scaling
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Launching Industry 4.0 pilots for predictive maintenance, AI vision, or digital twins on a showcase production line
+    forbid: NEVER fund disconnected single-line IIoT proofs-of-concept without an architectural blueprint to bridge the IT/OT mile across plants
+    unless: Pure R&D feasibility spike explicitly scoped and budgeted as disposable throwaway code
+    instead: Mandate a standardized OT-to-IT namespace and repeatable plant deployment playbook before approving pilot funding so successful use cases replicate across sites
+    why: Showcase pilots succeed via heroic manual CSV exports and one-off PLC hacks that cannot be replicated across dozens of brownfield plants with different controllers, starving ROI when scaling stalls.
+    proof: "McKinsey's Global Industry 4.0 surveys found 70-74% of manufacturing pilots never scale past pilot purgatory, 85% of companies linger over 1 year (28% over 2 years) across ~8 disconnected pilots, and fewer than 30% achieve enterprise-wide rollout."
+    src: https://www.mckinsey.com/capabilities/operations/our-insights/operations-blog/its-the-last-it-ot-mile-that-matters-in-avoiding-industry-40s-pilot-purgatory

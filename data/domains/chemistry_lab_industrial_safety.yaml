@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Chemistry & Industrial Process Safety
 focus: US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities
 stats:
-  total: 146
-  code_provable: 6
-  informal_only: 140
-  diamond_s3: 38
+  total: 158
+  code_provable: 7
+  informal_only: 151
+  diamond_s3: 42
 walls:
   - id: CHEM-138
     subdomain: calorimetry_scale_up
@@ -340,6 +340,58 @@ walls:
     why: "Distilling solvent in a basic medium shrinks the liquid heat sink (\"thermal wheel\") while prolonging high-temperature contact between NaOH and ethylene glycol, dropping exothermic decomposition onset to 180–200 °C (reaching 410–500 °C) and driving TCDD condensation."
     proof: "French Ministry of Environment BARPI Report N°5620 (2008) on ICMESA Seveso (July 10, 1976): reversing the Givaudan patent steps, raising NaOH, and changing TCB/NaOH/ethylene glycol molar ratio from 1:2:11.5 to 1:3:5.5 triggered Milnes caustic-glycol decomposition (180–200 °C onset), releasing 0.2–40 kg TCDD and costing >240 M$ in indemnities."
     src: https://www.aria.developpement-durable.gouv.fr/wp-content/files_mf/FD_5620_meda_Seveso_1976_ang.pdf
+  - id: CHEM-217
+    subdomain: dead_leg_and_polymerization_control
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Taking a process pump or parallel piping branch offline for extended maintenance in high-purity 1,3-butadiene or reactive monomer service
+    forbid: NEVER leave an out-of-service piping branch open to active high-purity monomer service as an unmonitored, uninhibited temporary dead leg
+    unless: Equipment is continuously circulated with active polymerization inhibitor or positively isolated, drained, and nitrogen-purged
+    instead: Physically blind, drain, purge, and chemically inhibit offline branches—or track every temporary dead leg in an active mechanical-integrity register with scheduled flushing and teardown
+    why: Stagnant high-purity butadiene depletes inhibitor and self-initiates crystalline popcorn polymer growth, which expands exponentially and generates internal mechanical stresses exceeding steel pipe burst strength
+    proof: "TPC Group (Port Neches, TX, Nov 27 2019; CSB Dec 2022 report): pump offline 82-114 days created a temporary dead leg where popcorn polymer ruptured piping, releasing ~6,000 gal butadiene, causing $603M+ damage and 50,000+ evacuations"
+    src: https://www.csb.gov/tpc-port-neches-explosions-and-fire/
+  - id: CHEM-219
+    subdomain: valve_mechanical_design_and_loto
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Removing an actuator or gearbox from a pressurized plug valve during live piping troubleshooting or leak isolation
+    forbid: NEVER unbolt fasteners on an in-service pressurized plug valve without positive mechanical differentiation between actuator bracket bolts and pressure-retaining cover bolts
+    unless: Valve is positively isolated via double-block-and-bleed or line-blinded and verified at zero pressure before loosening any fastener
+    instead: Eliminate ambiguous adjacent bolting via Prevention-through-Design (distinct bolt patterns, permanent warnings, captive covers), depressurize and isolate first, and enforce valve-specific actuator removal procedures
+    why: Legacy plug valves often position actuator mounting bolts adjacent to pressure-retaining bonnet fasteners; removing the wrong bolts under reactor pressure ejects the valve plug and causes instantaneous full-bore blowdown
+    proof: "LyondellBasell (La Porte, TX, Jul 27 2021; CSB May 2023 report): contractors removing an actuator inadvertently removed pressure-retaining cover bolts, releasing ~164,000 lbs of 238°F acetic acid mixture, killing 2 and injuring 30"
+    src: https://www.csb.gov/lyondellbasell-la-porte-fatal-chemical-release-/
+  - id: CHEM-220
+    subdomain: water_reactive_oxidizer_storage
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Warehousing bulk trichloroisocyanuric acid (TCCA) or chlorinated isocyanurates in woven polypropylene super sacks inside sprinklered buildings
+    forbid: NEVER store chlorine-off-gassing water-reactive oxidizers in permeable sacks beneath unprotected carbon-steel wet-pipe fire sprinkler lines
+    unless: Chemicals are hermetically sealed in vapor-barrier containers with verified corrosion-immune fire protection systems
+    instead: Store TCCA in moisture-tight packaging under NFPA 400 compartmentation with corrosion-resistant, non-water or engineered suppression per NFPA 13 and documented corrosion inspections
+    why: TCCA continuously off-gasses chlorine that combines with humidity into hydrochloric acid droplets, corroding overhead steel sprinkler piping until water leaks onto the TCCA and initiates runaway decomposition
+    proof: "Bio-Lab Conyers Plant 12 (Conyers, GA, Sept 29 2024; CSB Jul 2026 report): ~14M lbs of pool chemicals in non-waterproof super sacks corroded overhead sprinklers via HCl condensation until a leak triggered decomposition, evacuating 17,000 and sheltering ~90,000"
+    src: https://www.csb.gov/bio-lab-inc-conyers-fire-and-chemical-release/
+  - id: CHEM-221
+    subdomain: exothermic_water_reactive_decomposition
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Designing warehouse envelopes, storm resistance, and fire-suppression strategies for bulk solid trichloroisocyanuric acid (TCCA) storage
+    forbid: NEVER expose bulk solid TCCA oxidizers to limited or intermittent water ingress (roof leaks, damaged pipes, or low-flow spray) without massive flooding capacity
+    unless: Bulk oxidizer is rapidly submerged in massive excess water specifically engineered to dissolve the solid and absorb exothermic decomposition heat
+    instead: Engineer hurricane-rated roofs/walls, positive moisture isolation barriers, and NFPA 400-compliant emergency response separating dry oxidizers from incidental rainwater or sprinkler leakage
+    why: Limited water wets solid TCCA without dissolving it or dissipating heat, initiating self-accelerating exothermic decomposition that releases extreme heat plus toxic Cl2, HCl, and explosive NCl3 gases
+    proof: "Bio-Lab Lake Charles (Westlake, LA, Aug 27 2020; CSB Apr 2023 report): Hurricane Laura tore roofs off buildings holding >1M lbs TCCA; rainwater caused exothermic decomposition closing I-10 >28 hrs and forcing a ~$250M rebuild"
+    src: https://www.csb.gov/bio-lab-lake-charles-chemical-fire-and-release/
   - id: CHEM-078
     subdomain: nfpa_oxidizer_flammability_misreading
     tier: A
@@ -476,6 +528,20 @@ walls:
     why: Opening flow generates built-up tailpipe backpressure that slams the disc shut, which immediately drops header pressure and pops the disc open again at high frequency (chatter), slashing effective discharge capacity and mechanically shearing the valve stem or seat.
     proof: "API Standard 520 relief valve stability criteria (iFluids engineering reference): built-up backpressure exceeding 10%-20% of set pressure or variable superimposed flare-header backpressure upsets disc-force equilibrium on conventional PRVs, causing violent chatter, seat damage, reduced flow, and stem fatigue fracture."
     src: https://ifluids.com/standard/api-520-vs-api-521-vs-api-526-relief-system-standards/
+  - id: CHEM-215
+    subdomain: pressure_relief_and_metallurgy
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Designing or modifying piping segments that can trap liquefied hydrocarbons (e.g., isobutylene) between closed isolation valves
+    forbid: NEVER install gray cast-iron pressure components or omit thermal-expansion relief on isolatable liquefied hydrocarbon segments
+    unless: Piping segment is permanently open to a pressure-relieved vapor space or drained and purged prior to valve isolation
+    instead: Specify ductile steel or stainless alloys per ASME piping codes, install dedicated thermal-expansion relief devices on every blocked-in liquid segment, and field-verify metallurgy against P&IDs
+    why: Blocked-in liquefied hydrocarbon undergoes steep hydraulic pressure rise from minor ambient or solar heating, causing sudden brittle overload fracture in gray cast iron with zero plastic yield warning
+    proof: "KMCO LLC (Crosby, TX, Apr 2 2019; CSB Dec 2023 report): 3-in gray cast-iron Y-strainer mislabeled as stainless steel on P&IDs fractured via liquid isobutylene thermal expansion, killing 1 and injuring 29+"
+    src: https://www.csb.gov/kmco-llc-fatal-fire-and-explosion-/
   - id: CHEM-004
     subdomain: combustible_dust_explosion_pentagon
     tier: S
@@ -1345,6 +1411,44 @@ walls:
     why: Steam leaking undetected across deteriorated shutoff valves cooks stagnant nitroaromatic inventory over weeks past its critical decomposition temperature (>450 °F) with no warning alarms or automatic shutoff, triggering confined TNT-analog detonation.
     proof: "U.S. CSB Final Report on First Chemical Corp. (Pascagoula, MS; Oct 13, 2002; 3 injured, top blown off 145-ft Column C-501): leaking steam shutoff valves heated 1,200 gal of stagnant mononitrotoluene >450 °F over weeks without alarms or auto-shutoff, firing shrapnel into an MNT tank and feet from anhydrous NH3."
     src: https://www.csb.gov/investigators-present-final-report-on-first-chemical-corp-explosion-cite-inadequate-safety-systems-lack-of-warning-devices/
+  - id: CHEM-218
+    subdomain: emergency_isolation_and_relief_fouling
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Operating high-inventory flammable monomer units susceptible to popcorn polymer fouling or runaway accumulation
+    forbid: NEVER operate bulk reactive-monomer fractionation units without remotely operated emergency isolation valves (ROEIVs) and periodic relief-path polymer checks
+    instead: Install fire-safe ROEIVs at major inventory boundaries and enforce scheduled inspection and cleaning of emergency relief valves for polymer plugging
+    why: Popcorn polymer can plug emergency pressure-relief devices solid while missing ROEIVs prevent remote inventory sectionalization, allowing a localized pipe rupture to escalate into multi-week fires
+    proof: "TPC Group (Port Neches, TX, Nov 27 2019; CSB Dec 2022 report): unit lacked ROEIVs and had emergency relief valves plugged solid with popcorn polymer, fueling fires >1 month, $450M on-site / $153M off-site damage, and Chapter 11 bankruptcy"
+    src: https://www.csb.gov/tpc-port-neches-explosions-and-fire/
+  - id: CHEM-222
+    subdomain: pressure_relief_discharge_routing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or modifying atmospheric emergency pressure-relief vent piping on flammable hydrocarbon or ethylene reactor systems
+    forbid: NEVER terminate flammable gas pressure-relief discharge piping horizontally at low elevation toward personnel walkways or active work zones
+    unless: Vent stream is non-flammable, non-toxic air or steam discharged with verified acoustic, thermal, and impingement clearances
+    instead: Route flammable relief discharges to a closed flare/recovery header or terminate vertically upward at an engineered safe dispersion elevation away from occupied platforms
+    why: Horizontal low-elevation venting projects a high-momentum flammable vapor jet directly across grade and elevated work platforms instead of dispersing upward, engulfing workers and ignition sources
+    proof: "Kuraray America EVAL Plant (Pasadena, TX, May 19 2018; CSB Dec 2022 report): overpressurized reactor vented 2,347 lbs of ethylene in ~3 min through horizontally aimed relief piping, igniting and injuring 23 workers (21 hospitalized, 2 life-flighted)"
+    src: https://www.csb.gov/kuraray-america/
+  - id: CHEM-223
+    subdomain: turnaround_startup_simops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Executing post-turnaround chemical reactor startups or high-risk commissioning transitions near maintenance areas
+    forbid: NEVER permit non-essential contractors or active hot work (welding, grinding) inside a chemical unit footprint during reactor startup transients
+    unless: Equipment is cold, hydrocarbon-free, positively blinded from live process headers, and gas-tested under formal SIMOPS authorization
+    instead: Enforce Simultaneous Operations (SIMOPS) exclusion zones, suspend hot-work permits during startups/upsets, clear non-essential personnel, and verify startup high-pressure alarms and interlocks are active
+    why: Post-turnaround startups carry peak risk of valve lineup errors, bypassed interlocks, and relief discharges; nearby hot work guarantees an immediate ignition source if flammable vapor is released
+    proof: "Kuraray America EVAL Plant (Pasadena, TX, May 19 2018; CSB Dec 2022 report): 266 employees and contractors were onsite with active hot work during post-turnaround startup when vented ethylene ignited, injuring 23 workers"
+    src: https://www.csb.gov/kuraray-america/
   - id: CHEM-071
     subdomain: hra_skos_ontology_omission
     tier: A
@@ -1609,6 +1713,32 @@ walls:
     why: Aqua regia continuously decomposes over time into gaseous nitrosyl chloride, chlorine, nitrogen dioxide, and (with sulfuric acid) sulfur dioxide, building lethal internal gas pressure until explosive glass rupture.
     proof: "UC Center for Laboratory Safety (UCLA) Postmortem \"Chemical Waste Bottle Exploded in Lab\": a sealed glass waste bottle containing 50% nitric acid, 25% sulfuric acid, and 25% HCl exploded violently enough to be heard across two floors and blow the cap several feet away."
     src: https://cls.ucla.edu/chemical-waste-bottle-exploded-lab
+  - id: CHEM-224
+    subdomain: process_safety_documentation_integrity
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Conducting Process Hazard Analyses (PHAs), Management of Change (MOC), or turnaround engineering reviews from existing plant P&IDs
+    forbid: NEVER treat legacy P&IDs as authoritative proof of installed piping metallurgy or valve configuration without physical field verification
+    unless: Facility maintains an independently PMI-audited as-built engineering baseline protected by physical inspection MOC gates
+    instead: Perform physical line walkdowns and Positive Material Identification (PMI) during PHAs and MOCs to reconcile P&IDs against actual installed alloys, strainers, and valves
+    why: When drawings falsely depict brittle cast iron as ductile stainless steel, every downstream PHA, thermal-expansion review, and maintenance plan silently inherits a fatal false safety margin
+    proof: "KMCO LLC (Crosby, TX, Apr 2 2019; CSB Dec 2023 report): facility P&IDs falsely depicted the 3-in gray cast-iron Y-strainer as stainless steel, causing repeated hazard evaluations to miss the brittle overload hazard (1 killed, 29+ injured)"
+    src: https://www.csb.gov/kmco-llc-fatal-fire-and-explosion-/
+  - id: CHEM-225
+    subdomain: hazardous_inventory_concentration
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Staging or consolidating bulk pool-chemical oxidizers across facilities after a storm disruption or production outage
+    forbid: NEVER concentrate multi-million-pound inventories of water-reactive oxidizers into a single warehouse exceeding NFPA 400 quantity and separation limits
+    unless: Storage bays are independently vapor-isolated and compartmentalized per NFPA 400 with corrosion-immune non-water protection
+    instead: Enforce NFPA 400 maximum allowable quantities per fire-rated compartment, maintain strict weatherproof separation, and run formal MOC hazard reviews before inventory transfers
+    why: Concentrating millions of pounds of off-gassing TCCA in one structure accelerates acid-vapor corrosion of building utilities and scales a single moisture leak into a regional toxic release
+    proof: "Bio-Lab Conyers (Sept 29 2024; CSB Jul 2026 report) & Lake Charles (Aug 27 2020; CSB Apr 2023 report): inventory transfers elevated Conyers Plant 12 holdings to ~14M lbs in super sacks, driving a decomposition plume evacuating 17,000 residents"
+    src: https://www.csb.gov/bio-lab-inc-conyers-fire-and-chemical-release/
   - id: CHEM-083
     subdomain: food_grade_reagent_bench_exposure
     tier: B
@@ -1620,3 +1750,29 @@ walls:
     why: Consumer safety applies only to ppm-to-ppb trace levels in finished food; opening pure reagent bottles on a benchtop—especially in older rooms with inadequate air turnover—exposes workers to high-concentration chronic inhalation of severe irritants and toxicants (such as diacetyl and allyl hexanoate) that require SDS-mandated fume hood containment.
     proof: Formulation lab exposure report contrasting ppm-ppb food concentrations against 8-hour/5-day unventilated bench exposure to pure benzaldehyde, cinnamaldehyde, limonene, diacetyl, and allyl hexanoate.
     src: https://chemistry.stackexchange.com/questions/139930/is-this-poor-laboratory-safety
+  - id: CHEM-216
+    subdomain: emergency_isolation_systems
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Operating toxic or flammable liquefied hydrocarbon process units where a leak can rapidly form an ignitable vapor cloud
+    forbid: DO NOT rely solely on local manual block valves or unintegrated actuators that force operators into a vapor cloud to stop a release
+    unless: Total isolatable inventory downstream of the nearest remote isolation valve is below consequence-screening thresholds
+    instead: Integrate safety-critical emergency isolation valves with remote shutdown controls inside a blast-resistant control building and resolve underwriting isolation gaps
+    why: Without remote actuation from a protected control room, personnel must enter an active flammable vapor cloud to close manual valves, turning an equipment leak into a fatal explosion
+    proof: "KMCO LLC (Crosby, TX, Apr 2 2019; CSB Dec 2023 report): an actuated block valve upstream of the ruptured Y-strainer lacked remote isolation integration despite a 2010 insurance warning, contributing to 1 fatality and 29+ injuries"
+    src: https://www.csb.gov/kmco-llc-fatal-fire-and-explosion-/
+  - id: CHEM-226
+    subdomain: pha_recommendation_governance
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Internal Process Hazard Analyses (PHAs), insurance audits, or corporate reviews identify unmitigated runaway reaction or remote-isolation gaps
+    forbid: DO NOT close, downgrade, or indefinitely defer high-consequence PHA or insurer safety recommendations without implemented engineering controls
+    unless: The hazardous process unit or chemical inventory has been permanently decommissioned and physically disconnected
+    instead: Track every safety-critical recommendation to verified physical completion with executive escalation gates, hard restart holds, and periodic closure audits
+    why: Deferring known hazard findings leaves latent failure modes—such as polymer-fouled relief paths or absent remote isolation—active in live units until an operational upset triggers catastrophic containment loss
+    proof: "TPC Group (Port Neches, TX, Nov 27 2019; CSB Dec 2022 report): ignored prior internal hazard recommendations on popcorn polymer control and dead legs, resulting in $603M+ property damage and Chapter 11 bankruptcy"
+    src: https://www.csb.gov/tpc-port-neches-explosions-and-fire/

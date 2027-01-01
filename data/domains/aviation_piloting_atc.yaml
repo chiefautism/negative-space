@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Piloting, IFR/IMC & ATC
 focus: Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion
 stats:
-  total: 265
-  code_provable: 33
-  informal_only: 232
-  diamond_s3: 50
+  total: 283
+  code_provable: 37
+  informal_only: 246
+  diamond_s3: 54
 walls:
   - id: AVIA-300
     subdomain: helicopter_ground_resonance_recovery
@@ -140,6 +140,48 @@ walls:
     why: Ground effect alters wingtip vortex downwash—raising lift at low AoA while lowering actual stall angle of attack and CLmax below free-air values—so stall-warning shakers calibrated to higher free-air AoA remain silent until a wing drops into an uncommanded roll.
     proof: "NTSB AAR-12-02 / DCA11MA076 (2012) & Oct 10, 2012 Board report on Gulfstream G650 N652GD crash (April 2, 2011, Roswell, NM, 4 killed): overestimated in-ground-effect stall AoA kept stick shaker and pitch-limit indicators silent during an OEI V2 stall and fatal right wingtip strike."
     src: https://www.ntsb.gov/investigations/Pages/DCA11MA076.aspx
+  - id: AVIA-399
+    subdomain: air_data_sensor_disagree
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Designing or certifying autothrottle flare-retard logic that consumes a single-channel radio altimeter value (such as -8 ft) without cross-channel voting or barometric sanity gating
+    forbid: NEVER let a single unvoted radio altimeter reading within plausible ground values command autothrottle flare/idle retard in flight
+    unless: Autothrottle idle retard is gated by weight-on-wheels or verified multi-sensor radio altitude below 50 ft AGL
+    instead: Require dual-channel radio altimeter agreement and barometric/glideslope plausibility bounds before permitting RETARD/flare idle thrust, and trigger immediate amber caution on altimeter disagree
+    why: Fault protection that only rejects out-of-range spikes misses small plausible negative offsets like -8 ft, silently triggering normal landing-flare idle behavior thousands of feet prematurely without raising an alarm.
+    proof: "Turkish Airlines Flight 1951 (Schiphol, 25 Feb 2009): Left radio altimeter output false -8 ft at 1,950 ft while logic only rejected large-negative faults; autothrottle retarded to idle, decaying speed from 144 kt until stick shaker at 460 ft, killing 9 of 135 onboard."
+    src: https://aviationrisklab.com/turkish-1951/
+  - id: AVIA-404
+    subdomain: air_data_sensor_disagree
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Testing AoA-dependent flight-envelope protections after fuselage washing/painting where water ingress can freeze multiple redundant AoA vanes at the same angle
+    forbid: NEVER execute low-altitude stall/alpha-protection tests without first verifying live AoA sensor movement, and never trust 2-of-3 majority voting when two sensors can fail frozen identically
+    unless: Sensor health logic explicitly disqualifies zero-variance frozen channels before majority voting
+    instead: Verify independent AoA vane motion against pitch/airspeed during climb before conducting alpha-floor tests, enforce strict waterproof masking during washes, and detect frozen-stuck channels via variance/rate checks rather than pure 2-of-3 value voting
+    why: A common-mode environmental fault (water freezing two vanes at the same angle) fools naive 2-of-3 majority voting into trusting the two identical dead sensors and discarding the single healthy sensor whose reading changes during pitch-up.
+    proof: "XL Airways Germany Flight 888T (Perpignan, 27 Nov 2008): Uncovered wash water froze two of three A320 AoA vanes identically; 2-of-3 voting rejected the sole live vane so alpha-floor failed during a ~3,500 ft test stall, killing all 7 onboard."
+    src: https://aviationrisklab.com/xl-airways-888t/
+  - id: AVIA-405
+    subdomain: flight_control_protection
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Flight-control computers ingest high-rate Angle of Attack packets from an Air Data Inertial Reference Unit (ADIRU) directly into stall-protection pitch-down laws
+    forbid: DO NOT allow single-frame or transient ADIRU AoA data spikes to trigger full-authority nose-down flight-control pitch commands without temporal persistence filtering
+    unless: Spikes are rejected by rate-limiting and multi-ADIRU median persistence filters before reaching elevator actuators
+    instead: Apply multi-cycle temporal persistence, physical rate-of-change bounds, and cross-ADIRU discrepancy latching before activating high-authority pitch-down protection commands
+    why: An uncorrupted protection law executes faithfully on corrupted transient inputs; without physical angular-rate bounds and persistence checks, millisecond electronics spikes translate into violent negative-G elevator deflections at cruise Mach.
+    proof: "Qantas Flight 72 (ATSB, 7 Oct 2008): Faulty #1 ADIRU sent spurious AoA spikes ~70 sec apart at FL370, causing A330-303 FBW computers to command two uncommanded nose-down pitch maneuvers (~8.4 deg down), injuring 110 of 315 onboard (12 seriously)."
+    src: https://aviationrisklab.com/qantas-72/
   - id: AVIA-070
     subdomain: asrs_part107_part61_currency_trap
     tier: S
@@ -503,6 +545,19 @@ walls:
     why: Without an explicit cockpit diagnostic linking autopilot disconnect to computer-detected speed inconsistency, startled crews misread the casualty; meanwhile, uncoupled sidesticks provide no tactile cross-cockpit feedback, preventing the monitoring pilot from feeling sustained nose-up inputs holding the aircraft in a deep stall.
     proof: "BEA Final Report Presentation, Air France Flight AF 447 (June 1, 2009, Airbus A330-203, 228 fatalities; report July 5, 2012): ice-crystal pitot obstruction triggered autopilot disconnection and reconfiguration to alternate law; BEA cited the \"lack of a clear display in the cockpit of the airspeed inconsistencies identified by the computers\" alongside startle-weakened task-sharing and unrecognized stall inputs."
     src: https://bea.aero/fileadmin/uploads/tx_elyextendttnews/presentation.rapport.final.05juillet2012.en_04.pdf
+  - id: AVIA-400
+    subdomain: automation_mode_confusion
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Flight crew encounters repeated non-critical flight-control advisory faults (e.g., rudder travel limiter) or maintenance tracks ECAM/PFR defects solely across individual flight legs
+    forbid: DO NOT reset flight-control computer circuit breakers in flight to clear recurring avionics faults, and never bury repeat maintenance defects outside trend logs
+    unless: Aircraft is on the ground in maintenance configuration or an explicit QRH checklist directs a specific computer reset
+    instead: Follow ECAM/QRH without cycling flight-augmentation circuit breakers in flight, and mandate centralized fleet-wide Post Flight Report (PFR) defect trending to ground recurring solder/hardware faults
+    why: Pulling/resetting Flight Augmentation Computer breakers removes flight-envelope protections and injects transient actuator deflections while transitioning from Normal Law to Alternate Law, turning a minor dispatchable fault into high-altitude loss of control.
+    proof: "Indonesia AirAsia Flight 8501 (KNKT, 28 Dec 2014): A320 rudder travel limiter cracked solder joint faulted 4 times; resetting FAC circuit breakers dropped Normal Law to Alternate Law with a 2 deg rudder deflection and 54 deg bank roll, killing all 162 onboard."
+    src: https://www.jetspec.io/incidents/indonesia-airasia-8501-2014
   - id: AVIA-331
     subdomain: pilot_induced_oscillation
     tier: A
@@ -728,6 +783,20 @@ walls:
     why: The proprotors descend directly into their own turbulent downwash (vortex ring state / power settling); slight lateral asymmetry stalls one proprotor before the other, causing sudden asymmetric lift loss and an uncommanded, unrecoverable roll toward the stalled rotor.
     proof: "CRS Report IB86103 (2002) and USMC JAG Summary (July 27, 2000) on the April 8, 2000 Marana, AZ MV-22 Osprey crash (19 Marines killed): arriving 2,000 ft high at night, the crew slowed under 40 kt and descended >1,000 fpm (over 2,000 fpm vs. 800 fpm limit), entering vortex ring state and fatal roll."
     src: https://www.everycrsreport.com/reports/IB86103.html
+  - id: AVIA-406
+    subdomain: air_data_sensor_disagree
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Designing or operating automated pitch-augmentation software capable of driving full-authority horizontal stabilizer trim repeatedly in flight
+    forbid: NEVER feed a high-authority automated pitch-trim system like MCAS from a single unvalidated AoA sensor or treat the AoA Disagree annunciator as a paid optional feature
+    unless: Dual-sensor voting caps stabilizer trim authority per event and disables augmentation upon any sensor split
+    instead: Require dual-AoA comparison with bounded authority/activation limits, make AoA Disagree alerting standard baseline safety equipment, and verify newly replaced AoA vanes with physical calibration checks before dispatch
+    why: Single-sensor dependency turns a routine line-maintenance rigging offset (~21 deg) into repeated uncommanded nose-down stabilizer inputs while suppressing the cockpit disagree alert that would reveal the faulty vane.
+    proof: "Lion Air Flight 610 (KNKT PK-LQP Final Report, 29 Oct 2018): Replacement left AoA vane misaligned ~21 deg triggered single-sensor MCAS nose-down trim repeatedly while AoA Disagree alert was disabled as an option, killing all 189 onboard."
+    src: https://www.aaiu.ie/sites/default/files/FRA/2018%20-%20035%20-%20PK-LQP%20Final%20Report.pdf
   - id: AVIA-006
     subdomain: aircraft_turnaround_maintenance_isolation
     tier: S
@@ -2653,6 +2722,84 @@ walls:
     why: Explaining away prior liftoff roll events leaves the flawed ground-effect stall model intact; increasingly aggressive rotation rates to achieve artificially low V2 speeds drive the wing deeper past its true ground-effect stall boundary.
     proof: "NTSB DCA11MA076 (2012) and Oct 10, 2012 AOPA Board coverage: Gulfstream experienced uncommanded liftoff rolls on two prior G650 test flights, misattributed them to non-stall causes, and pushed lower V2 targets under certification schedule pressure before the fatal April 2, 2011 crash."
     src: https://www.aopa.org/news-and-media/all-news/2012/october/10/ntsb-faults-gulfstream-for-g650-test-crash
+  - id: AVIA-396
+    subdomain: automation_mode_confusion
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or operating a flight-control unit (FCU) where vertical speed (V/S) and flight path angle (FPA) share the same two-digit entry format
+    forbid: NEVER share one numeric keypad/rotary display between vertical speed and flight path angle without distinct units and salient mode locks
+    unless: Aircraft has independent active vertical-profile FMA annunciations and an operable TAWS/GPWS warning envelope
+    instead: Separate V/S (four-digit fpm) and FPA (decimal degree) readouts with distinct format scaling and mandatory dual-pilot FMA mode callouts plus GPWS terrain alerting
+    why: "Identical two-digit numeric formatting (\"-33\" vs \"-3.3\") makes a 10x descent-rate error visually indistinguishable on the FCU window, driving high-energy terrain impact before high-workload non-precision approach crews notice vertical speed."
+    proof: "Air Inter Flight 148 (BEA, 20 Jan 1992): Airbus A320 crew entered \"-33\" intending -3.3 deg FPA while FCU remained in V/S mode, commanding -3,300 fpm into the Vosges Mountains at 2,600 ft, killing 87 of 96 onboard."
+    src: https://tailstrike.com/database/20-january-1992-air-inter-148/
+  - id: AVIA-397
+    subdomain: automation_mode_confusion
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Flying an autoflight descent/approach where retarding thrust levers or changing pitch mode transitions autothrottle into HOLD mode
+    forbid: NEVER assume autothrottle speed protection remains active after manually retarding thrust levers during a Flight Level Change (FLCH) descent
+    unless: Low-airspeed autothrottle wake-up protection automatically overrides HOLD across all approach flap/gear configurations
+    instead: Enforce continuous PM airspeed and thrust-mode FMA cross-checks, disarming/re-engaging explicit SPD mode or disconnecting A/T before manual power adjustments, plus low-energy wake-up alerts
+    why: In HOLD mode the autothrottle servos decouple and leave thrust levers at idle; crews conditioned to expect automated speed protection fail to scan decaying airspeed until angle-of-attack recovery energy is gone.
+    proof: "Asiana Airlines Flight 214 (NTSB AAR-14/01, 6 Jul 2013): Boeing 777-200ER autothrottle entered HOLD at idle on visual approach to SFO; airspeed bled from 137 kt target to 103 kt before seawall impact, killing 3 of 291 occupants."
+    src: https://www.ntsb.gov/investigations/accidentreports/reports/aar1401.pdf
+  - id: AVIA-398
+    subdomain: automation_mode_confusion
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: TOGA/go-around mode is accidentally triggered on final approach while the autopilot remains coupled or automatic horizontal stabilizer trim is active
+    forbid: DO NOT push the yoke forward to force a landing while Go-Around (TOGA) mode and autopilot remain engaged against manual elevator inputs
+    unless: Yoke force exceeds an automated pitch-disconnect threshold that trips autopilot off before stabilizer trim saturates
+    instead: Disengage autopilot and autothrottle immediately via thumb disconnect switches—or execute the commanded go-around—rather than opposing auto-trim with manual elevator force
+    why: "Manually opposing an engaged autopilot causes the horizontal stabilizer trim to wind nose-up to compensate for the pilot's nose-down elevator, creating an extreme nose-up pitching moment that stalls the wing once control authority saturates."
+    proof: "China Airlines Flight 140 (Nagoya, 26 Apr 1994): Co-pilot inadvertently triggered TOGA on Airbus A300-600R final approach; crew pushed nose-down while auto-trim drove the stabilizer full nose-up, causing an out-of-trim stall that killed 264 people."
+    src: https://www.faa.gov/lessons_learned/transport_airplane/accidents/B1816
+  - id: AVIA-403
+    subdomain: air_data_sensor_disagree
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Ground crews tape over fuselage static ports or pitot probes for cleaning, painting, or structural washing prior to line departure
+    forbid: "NEVER mask static ports during exterior washing/polishing without high-visibility \"Remove Before Flight\" streamers and a mandatory post-wash walkaround sign-off"
+    unless: Aircraft sits inside a long-term preservation hangar under an active red-tag lockout placard preventing flight release
+    instead: Prohibit plain adhesive tape over pneumatic ports; require rigid flagged covers logged on an open maintenance entry and verified clear by both mechanic and pilot walkaround, plus GPS/radio-altimeter cross-check in air data emergencies
+    why: Simultaneous static-port blockage starves all barometric air data computers and standby gauges of ambient pressure, flooding the cockpit with contradictory overspeed and windshear alarms while hiding true altitude over dark water.
+    proof: "AeroPerú Flight 603 (Lima, 2 Oct 1996): Adhesive tape left over static ports without streamers corrupted primary and standby altimeters/ASIs on night overwater takeoff of Boeing 757-23A, causing spatial disorientation and killing all 70 onboard (9 crew, 61 passengers)."
+    src: https://code7700.com/case_study_aeroperu_603.htm
+  - id: AVIA-411
+    subdomain: maintenance_human_factors
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: A technician or supervisor replaces flight-critical pressure-vessel fasteners (such as cockpit windshields) during night line maintenance
+    forbid: DO NOT select replacement structural fasteners by visual comparison or work solo without Approved Maintenance Manual part-number lookup and independent dual inspection
+    unless: Part numbers are verified directly from engineering workcards and inspected independently by a second licensed engineer
+    instead: Verify exact part numbers from the Illustrated Parts Catalog (IPC) under calibrated lighting, enforce strict stores-issue part matching, and mandate independent RII dual sign-off on pressure-boundary repairs
+    why: Visual comparison in dim hangar lighting fails to distinguish hundredths-of-an-inch thread diameter differences (0.026 in), letting undersized bolts torque normally on installation only to pull through under cabin pressurization loads.
+    proof: "British Airways Flight 5390 (AAIB 1/92, 10 Jun 1990): Solo shift manager matched bolts by eye without documentation, fitting 84 of 90 BAC One-Eleven windscreen bolts 0.026 in too small in diameter (and 6 too short), causing explosive decompression at altitude."
+    src: https://www.gov.uk/aaib-reports/1-1992-bac-one-eleven-g-bjrt-10-june-1990
+  - id: AVIA-412
+    subdomain: cockpit_resource_management
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing cockpit auditory alerting or executing checklists after a pressurization leak check where the mode selector was left in MANUAL
+    forbid: NEVER assign the identical auditory warning tone to a ground-only takeoff configuration error and an in-flight cabin-altitude depressurization emergency
+    unless: "Distinct voice callouts (\"CABIN ALTITUDE\" vs \"CONFIG\") and dual-mode master-caution lights unambiguously isolate the subsystem"
+    instead: Use acoustically distinct, voice-annunciated alerts for cabin altitude vs takeoff configuration, enforce physical return-to-AUTO checklist verification with outflow-valve confirmation, and don oxygen masks immediately on any ambiguous horn above 10,000 ft
+    why: Sharing one identical horn across mutually exclusive flight regimes primes crews to dismiss an in-flight hypoxia emergency as a nuisance config switch fault until insidious cognitive impairment eliminates self-rescue.
+    proof: "Helios Airways Flight 522 (14 Aug 2005): Engineer left 737-300 pressurization in MANUAL; crew missed it on 3 checks and mistook the 12,040 ft cabin altitude horn for a ground takeoff-config warning sharing the same tone, leading to hypoxia and 121 deaths."
+    src: https://tailstrike.com/database/14-august-2005-helios-522/
   - id: AVIA-304
     subdomain: helicopter_landing_site_selection
     tier: A
@@ -2923,6 +3070,19 @@ walls:
     why: Experienced operators revert to deeply overlearned scan and motor habits under emergency stress; inconsistent instrument placement or ambiguous multi-needle pointers cause negative transfer errors that additional crew training fails to prevent.
     proof: "Paul Fitts & Richard Jones (1947 study of 460 control errors, Textbook of Usability): confusing three-pointer altimeters and inconsistent instrument/control layouts across aircraft types caused experienced pilots to misread altitudes and actuate wrong levers when transitioning aircraft, driving global FAA/ICAO standardization of the basic \"T\" instrument layout and shape-coded power levers."
     src: https://www.textbookofusability.com/chapter/design-laws-from-aviation-and-engineering.html
+  - id: AVIA-408
+    subdomain: startle_effect_stall_recovery
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Executing a high-thrust night/IMC go-around following an unstabilized or windshear-aborted approach where rapid forward acceleration creates a pitch-up sensation
+    forbid: DO NOT trust vestibular pitch sensations during an IMC go-around acceleration; never hold nose-down trim without cross-checking the attitude indicator and calling out mode targets
+    unless: Visual horizon cues are continuously verified and pitch attitude matches published go-around flight director targets
+    instead: Fly strictly by attitude indicator/FD pitch bars during go-around acceleration, mandate active PM callouts of pitch attitude and vertical speed anomalies, and limit electric trim duration under fatigue
+    why: Somatogravic illusion fools inner-ear otoliths during forward go-around acceleration into feeling an extreme nose-up pitch, causing fatigued pilots in IMC to trim violently nose-down at low altitude while the PM misses silent incapacitation cues.
+    proof: "Flydubai Flight 981 (MAK Final Report, 19 Mar 2016): After >5 hr night duty and a windshear go-around at Rostov-on-Don, somatogravic illusion led PF to apply 12 seconds of nose-down trim, diving the 737-800 into the ground."
+    src: https://mentourpilot.com/the-final-report-of-fly-dubai-fs981-rostov-on-don-disaster/
   - id: AVIA-296
     subdomain: maintenance_parts_authority_bias
     tier: B
@@ -2956,3 +3116,81 @@ walls:
     why: Dynamic rollover catches pilots off guard precisely when they stop expecting a snag (such as after a seemingly solid log landing or on innocent-looking grass or wet pavement that freezes a skid down), leading to an aggressive takeoff input instead of a guarded slow pickup.
     proof: "Pilot Yellow concluding takeaway from his near-rollover accident (\"expect that that skid stuck to the ground even if you're in a nice grassy field area... it's in those instances where you don't expect it that's when dynamic rollover will get you\")."
     src: https://www.youtube.com/watch?v=kVO7AsihmvE
+  - id: AVIA-401
+    subdomain: startle_effect_stall_recovery
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Airspeed indicators diverge or drop out in high-altitude icing/convection, disconnecting autopilot and reverting fly-by-wire control to Alternate Law
+    forbid: NEVER apply sustained nose-up sidestick inputs after unreliable-airspeed autopilot disconnect without first verifying pitch-and-power memory targets
+    unless: Unambiguous stall-recovery pitch-down has been executed and verified against standby attitude and GPS groundspeed
+    instead: Execute immediate unreliable-airspeed memory items (disconnect AP/AT, level wings, set target pitch attitude and thrust from tables) and enforce explicit single-pilot control authority without dual-sidestick inputs
+    why: At high altitude, pitot blockage removes stall-protection envelope limits and startles crews into chasing phantom airspeed/vertical-speed cues; sustained aft sidestick deepens angle of attack past the stall recovery window while dual-stick summing masks control inputs.
+    proof: "Air France Flight 447 (BEA Final Report, 1 Jun 2009): High-altitude pitot icing at 35,000 ft disconnected autopilot; startle and dual-sidestick inputs held the A330-200 in an aerodynamic stall for ~3 min 30 sec (4 min 23 sec total event), killing all 228 onboard."
+    src: https://bea.aero/fileadmin/uploads/tx_elyextendttnews/presentation.rapport.final.05juillet2012.en_04.pdf
+  - id: AVIA-402
+    subdomain: air_data_sensor_disagree
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: An aircraft returns to service after sitting parked outdoors in warm/insect-prone climates and shows zero or lagging airspeed on one side during the takeoff roll
+    forbid: DO NOT dispatch an aircraft after outdoor parking without verifying pitot-cover removal and rejecting takeoff if captain and first-officer airspeed indicators disagree at 80 knots
+    unless: Both primary and standby airspeed indicators correlate smoothly above 80 knots prior to V1
+    instead: Mandate physical pitot-cover installation/removal logging during any layover and execute an immediate rejected takeoff on any airspeed cross-check discrepancy before V1, flying pitch/thrust if airborne
+    why: A blocked pitot tube acts as a sealed barometer whose trapped pressure makes indicated airspeed climb artificially with altitude, triggering false overspeed alarms that fool crews and autopilots tied to that channel into cutting thrust to stall speed.
+    proof: "Birgenair Flight 301 (Puerto Plata, 6 Feb 1996): Mud-dauber wasp nest blocked Captain's uncovered pitot on Boeing 757-225; false >350 kt overspeed warning triggered thrust reduction while FO ASI read normally, stalling into the sea and killing all 189 onboard."
+    src: https://www.faa.gov/sites/faa.gov/files/Birgenair301_Accident_Report.pdf
+  - id: AVIA-407
+    subdomain: startle_effect_stall_recovery
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Operating an approach in icing/IMC where elevated icing-reference stall margins trigger stick shaker or stick pusher activation
+    forbid: NEVER pull aft on the yoke in response to a stick shaker/pusher activation, and never allow non-pertinent conversation below 10,000 feet during instrument approaches
+    unless: Aircraft is cleanly above stick-shaker angle of attack and accelerating positively after verified windshear recovery
+    instead: Enforce strict sterile cockpit discipline below 10,000 ft, monitor airspeed trend vectors continuously while configuring drag, and train startle-resilient stall recovery (push nose down, apply max thrust, level wings)
+    why: High workload and sterile-cockpit violations erode airspeed monitoring until sudden stick-shaker startle triggers an instinctive pull-back reflex that defeats the stick pusher and locks the wing in deep stall.
+    proof: "Colgan Air Flight 3407 (NTSB AAR-10/01, 12 Feb 2009): Sterile-cockpit distractions delayed airspeed scan on Q-400 night ILS approach; startled by stick shaker/pusher, Captain pulled yoke full aft into stall, killing 49 onboard and 1 on ground."
+    src: https://www.ntsb.gov/investigations/accidentreports/reports/aar1001.pdf
+  - id: AVIA-409
+    subdomain: stabilized_approach_crm
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: An aircraft remains above profile/speed past the 1,000 ft IMC / 500 ft VMC stabilization gate or receives a landing-gear warning horn / ATC gear advisory on final
+    forbid: NEVER continue an approach past the stabilized-approach gate when high, fast, unconfigured, or warned by ATC/gear horn, and prohibit personal phones on the flight deck
+    unless: All stabilized-approach gate criteria (speed, sink rate, configuration, checklist) are confirmed met before minimums
+    instead: Execute an immediate mandatory go-around on any failed stabilization gate or gear/configuration alert, ban personal mobile devices in cockpit ops, and enforce independent SMS compliance audits
+    why: Continuation bias and cockpit distractions normalize escalating deviations—skipping gear extension despite ATC and horn alerts—turning a routine missed approach into dual-engine nacelle destruction and post-go-around fuel/oil starvation.
+    proof: "Pakistan International Airlines Flight 8303 (AAIB, 22 May 2020): A320 was unstabilized from >10 nm out with mobile-phone distractions; crew ignored ATC and gear horn, landing gear-up on nacelles at ~180 kt and crashing on go-around, killing 97 of 99 onboard plus 1 on ground."
+    src: https://aviationrisklab.com/pai-8303/
+  - id: AVIA-410
+    subdomain: maintenance_shift_handover
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: A maintenance task involving structural fasteners or flight-surface assemblies spans across a shift change or crew handover
+    forbid: NEVER close a maintenance shift with partially disassembled flight-control or structural panels without a formal signed turnover log and physical inspection barrier
+    unless: Task is fully torqued, inspected, and signed off by the originating technician prior to shift end
+    instead: Require written task-card status handover signed face-to-face by outgoing and incoming leads, attach physical red warning tags to open panels, and mandate independent RII inspection before return to service
+    why: Informal or omitted shift-change handovers cause incoming technicians to assume adjacent assemblies are already torqued and inspected, releasing aircraft with missing primary structural fasteners hidden from walkaround view.
+    proof: "Continental Express Flight 2574 (NTSB, 11 Sep 1991): Overnight shift-change breakdown left all 47 upper screws uninstalled on the EMB-120RT left horizontal stabilizer de-ice boot leading edge, causing in-flight tail separation and 14 deaths."
+    src: https://www.faa.gov/lessons_learned/transport_airplane/accidents/N33701
+  - id: AVIA-413
+    subdomain: cockpit_resource_management
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Holding in terminal airspace to troubleshoot a landing-gear indicator or secondary system anomaly while total fuel burns toward reserve limits
+    forbid: NEVER allow a Captain to fixate on a non-critical mechanical anomaly while ignoring Flight Engineer or First Officer fuel-remaining advisories during holding
+    unless: Explicit bingo-fuel timer and non-flying pilot fuel-management authority immediately terminate troubleshooting for priority landing
+    instead: Designate one pilot to fly/monitor fuel and time-to-empty explicitly (establishing a hard bingo-fuel divert cutoff), and train assertive CRM escalation protocols that require the Captain to acknowledge explicit fuel state calls
+    why: Task fixation collapses peripheral time perception and suppresses hierarchical crew warnings; without hard bingo-fuel gates and structured CRM assertiveness, routine secondary troubleshooting silently exhausts all propulsion.
+    proof: "United Airlines Flight 173 (NTSB AAR-79-07, 28 Dec 1978): Crew orbited Portland ~1 hour troubleshooting a landing gear indicator; Captain failed to act on crew fuel advisories until all 4 DC-8-61 engines flamed out 6 nmi out, killing 10 and seriously injuring 23."
+    src: https://www.ntsb.gov/investigations/Pages/DCA79AA005.aspx

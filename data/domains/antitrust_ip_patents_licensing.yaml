@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Antitrust, Patents & Trademarks
 focus: Pre-filing disclosure destroying patents, genericide, naked licensing & GPL
 stats:
-  total: 136
+  total: 144
   code_provable: 0
-  informal_only: 136
-  diamond_s3: 50
+  informal_only: 144
+  diamond_s3: 54
 walls:
   - id: IP-054
     subdomain: anda_filing_willful_infringement
@@ -514,6 +514,43 @@ walls:
     why: "Courts divide the market between trade professionals and end buyers: even when chemists, druggists, and physicians still recognize the trademark as a single source, failing to educate retail consumers on a generic alternative forfeits retail exclusivity once the underlying patent expires."
     proof: "In Bayer Co. v. United Drug Co., 272 F. 505 (S.D.N.Y. 1921), Judge Learned Hand ruled that \"Aspirin\" (registered May 5, 1899; patent issued Feb. 27, 1900 and expired Feb. 27, 1917) entered the public domain at retail—allowing competitors to sell bottles of 50 or fewer tablets directly to consumers labeled \"Aspirin\" while enjoining B2B sales to chemists and physicians."
     src: https://cyber.harvard.edu/metaschool/fisher/domain/tmcases/bayer.htm
+  - id: IP-199
+    subdomain: copyleft_licensing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Embedding dual-licensed GPLv3 libraries such as Ghostscript inside proprietary commercial desktop or server software
+    forbid: NEVER ship dual-licensed GPLv3 dependencies without releasing source code on the assumption that $0 open-source pricing caps monetary damages at zero
+    unless: Distributing the entire work under compliant GPLv3 terms with complete corresponding source code and installation information
+    instead: Purchase a commercial license prior to distribution or isolate and replace copyleft dependencies via automated CI/CD license gating
+    why: "Federal courts treat GPL violations as breach of contract in addition to copyright infringement, making the vendor's commercial dual-license fee a recoverable measure of monetary damages"
+    proof: "Artifex Software, Inc. v. Hancom, Inc. (N.D. Cal., 2017): court sustained breach-of-contract claim over embedded GPLv3 Ghostscript and allowed lost commercial license fees as damages (settled Dec 2017)"
+    src: https://www.dglaw.com/breach-of-contract-claims-allowed-for-alleged-open-source-license-violations/
+  - id: IP-200
+    subdomain: copyleft_licensing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Distributing consumer hardware, smart appliances, or embedded firmware containing Linux kernel or GPL-licensed binaries
+    forbid: DO NOT withhold complete corresponding source code and build scripts from end customers assuming only upstream copyright holders can sue
+    instead: Publish complete corresponding source code, build scripts, and written offers matching every shipped firmware binary version at product launch
+    why: Because GPL source-disclosure obligations operate as an enforceable contract benefiting downstream recipients, ordinary end-user buyers have standing as third-party beneficiaries to compel source release
+    proof: "Software Freedom Conservancy v. Vizio (Cal. Super. / C.D. Cal.): court allowed SFC to pursue third-party-beneficiary breach-of-contract claims over GPL smart-TV firmware lacking source code"
+    src: https://www.legal500.com/intelligence/united-states/consumer-protection/gpl-open-source-litigation-could-open-the-door-to-other-suits
+  - id: IP-206
+    subdomain: patent_on_sale_bar
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Commercializing goods produced using an undisclosed internal manufacturing or chemical process prior to filing process patent applications
+    forbid: DO NOT sell products manufactured via a secret internal process for more than one year before filing process patent claims assuming secrecy preserves patentability
+    instead: Commit upfront to either perpetual trade-secret retention or patent filing within 12 months of the first commercial sale of the process output
+    why: "The Federal Circuit held that post-AIA 35 U.S.C. § 102 retains pre-AIA on-sale bar doctrine: commercial sales of an unpatented product made by a secret process invalidate subsequent process patents even when the product hides the process"
+    proof: "Celanese Int'l Corp. v. ITC (Fed. Cir. 2024; cert. denied Apr 2025): invalidated later-filed process patents because products made by the secret process were sold >1 year before the critical date"
+    src: https://www.legal500.com/intelligence/united-states/intellectual-property/client-alert-celanese-v-itc-patent-on-sale-bar-remains-unchanged-for-post-aia-process-patents
   - id: IP-118
     subdomain: frand_cross_licensing_comparison
     tier: A
@@ -558,6 +595,19 @@ walls:
     why: Regulators treat a complicit target as a co-perpetrator of a standstill breach, exposing the seller/target directly to gun-jumping sanctions and shattering transaction assumptions that regulatory closing risk rests solely on the buyer.
     proof: "Illumina/GRAIL (July 12, 2023): Alongside Illumina's €432M gun-jumping fine, the European Commission fined target GRAIL a symbolic €1,000—marking the first time in EU merger control history that a target company was directly penalized for gun-jumping."
     src: https://www.davispolk.com/insights/client-update/european-commission-imposes-highest-ever-gun-jumping-fine-may-2026
+  - id: IP-201
+    subdomain: copyleft_licensing
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Forking or redistributing source-available software distributed by its original copyright holder under AGPLv3 combined with a Commons Clause restriction
+    forbid: "NEVER strip a copyright owner's commercial restriction under AGPLv3 Section 7 and market the modified fork using the upstream owner's trademarks"
+    unless: Removing further restrictions added by an intermediate downstream licensee rather than the original copyright holder
+    instead: Obtain written permission from the copyright owner, fork an earlier unmodified OSI-approved release, or rebrand cleanly without altering copyright management notices
+    why: Courts held that AGPLv3 Section 7 does not allow licensees to strip restrictions imposed by the copyright holder itself, exposing fork distributors to DMCA CMI, false advertising, and trademark liability
+    proof: "Neo4j, Inc. v. PureThink, LLC (N.D. Cal., No. 5:18-cv-07182, aff'd 9th Cir.): ruled against PureThink's Commons Clause removal on ONgDB fork, finding DMCA CMI and false-advertising liability"
+    src: https://law.justia.com/cases/federal/district-courts/california/candce/5:2018cv07182/335295/216/
   - id: IP-046
     subdomain: covenant_not_to_sue_fee_survival
     tier: S
@@ -1295,6 +1345,31 @@ walls:
     why: "Prepositional constructions like \"[House Brand] Tablets of [Mark]\" grammatically treat the mark as the generic genus of the goods while demoting the house name to the source identifier, serving as affirmative evidentiary proof against the trademark owner and failing to build secondary meaning before patent expiration."
     proof: "In Bayer Co. v. United Drug Co., 272 F. 505 (S.D.N.Y. 1921), Judge Learned Hand held Bayer's Oct. 1915 shift to labels reading \"Bayer--Tablets of Aspirin\" came too late (17 months before the Feb. 1917 patent expiry) and that the word \"of\" itself proved Bayer presupposed \"Aspirin\" denoted the kind of drug rather than its manufacturer."
     src: https://cyber.harvard.edu/metaschool/fisher/domain/tmcases/bayer.htm
+  - id: IP-204
+    subdomain: clean_room_ip
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Executing a clean-room software reimplementation for hardware lockout, API, or protocol interoperability
+    forbid: NEVER allow clean-room engineers to inspect purloined, leaked, or improperly obtained competitor source code during interoperability reverse engineering
+    instead: "Enforce strict wall separation: a dirty-room team extracts functional specs solely from lawfully obtained object code and an untainted clean team implements from specs alone"
+    why: While disassembling lawfully acquired object code to extract unprotectable functional ideas can qualify as fair use, tainting development with improperly acquired source code destroys the fair-use defense
+    proof: "Atari Games Corp. v. Nintendo of America Inc., 975 F.2d 832 (Fed. Cir. 1992): Atari lost its fair-use reverse-engineering defense for 10NES after obtaining Nintendo's source code from the Copyright Office under false pretenses"
+    src: https://law.justia.com/cases/federal/appellate-courts/F2/975/832/163381/
+  - id: IP-205
+    subdomain: patent_on_sale_bar
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Entering commercial supply, distribution, or licensing-plus-sale contracts for a ready-for-patenting product prior to patent filing
+    forbid: NEVER execute a commercial sale, supply, or distribution agreement—even under strict NDA—more than one year before filing a patent application
+    unless: Purely experimental-use testing lacking commercial sale terms, or filing within the 12-month U.S. grace period (note foreign jurisdictions require absolute novelty)
+    instead: File at least a provisional patent application covering all commercial embodiments before signing any commercial supply or distribution agreement
+    why: Under post-AIA 35 U.S.C. § 102(a)(1), a secret or confidential commercial sale to a third party under NDA still places the invention on sale and triggers the strict 1-year critical-date patent bar
+    proof: "Helsinn Healthcare S.A. v. Teva Pharmaceuticals USA, Inc., 586 U.S. 123 (2019): unanimous Supreme Court invalidated palonosetron patents due to a confidential MGI Pharma supply agreement >1 year before filing"
+    src: https://supreme.justia.com/cases/federal/us/586/17-1229/
   - id: IP-106
     subdomain: patent_troll_docket_intelligence
     tier: A
@@ -1493,6 +1568,18 @@ walls:
     why: If consumers have no convenient alternative generic noun for the product, the coined brand name rapidly becomes the sole vernacular name for the product category itself, resulting in total cancellation of trademark exclusivity across the entire U.S. market.
     proof: "As documented by the Museum of Intellectual Property, federal appellate courts invalidated marks for genericide in DuPont Cellophane Co. v. Waxed Products Co., 85 F.2d 75 (2d Cir. 1936) (\"cellophane\" for cellulose-based film), Donald F. Duncan, Inc. v. Royal Tops Mfg. Co., 343 F.2d 655 (7th Cir. 1965) (\"yo-yo\" for return top), and A.J. Canfield Co. v. Honickman, 808 F.2d 291 (3d Cir. 1986) (\"diet chocolate fudge soda\")."
     src: http://www.museumofintellectualproperty.org/exhibits/genericness.html
+  - id: IP-203
+    subdomain: copyleft_licensing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Enforcing proprietary software license warranties or initiating IP litigation against an enterprise licensee
+    forbid: DO NOT file an enterprise IP enforcement lawsuit or sign clean-IP customer warranties without first running a full transitive SBOM audit of your own binaries
+    instead: Run continuous source and binary dependency scanning across all shipped artifacts and remediate unmanaged GPLv2 libraries before delivery or suit
+    why: "Litigation discovery exposes hidden third-party copyleft dependencies inside plaintiff's own proprietary stack, turning an offensive claim into counterclaims for breached IP warranties and GPL contamination"
+    proof: "Versata v. Ameriprise Financial (2014): discovery in Versata's license suit uncovered an unmanaged GPLv2 XML parser (VTD-XML) inside Versata's DCM product, triggering GPL counterclaims"
+    src: https://opensource.com/law/14/7/versata-software-licensing-lawsuit
   - id: IP-117
     subdomain: antitrust_eee_framing_discipline
     tier: B
@@ -1504,3 +1591,15 @@ walls:
     why: "Dropping the \"extinguish\" element turns an exclusionary-conduct claim into an emotional buzzword; as long as the platform is simply offering a better integrated service without attempting to extinguish competitors, the analogy collapses under scrutiny."
     proof: "HN veteran mdwrigh2 in \"Federal judge tosses Apple patent lawsuit against Motorola\" correcting a comparison of Google's integrated search results (flights, tickets, shopping) to Microsoft's \"embrace, extend, extinguish\" strategy."
     src: https://news.ycombinator.com/item?id=4745544
+  - id: IP-202
+    subdomain: copyleft_licensing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    if: Acquiring a hardware subsidiary or integrating third-party OEM firmware builds containing GCC, glibc, or Linux kernel binaries
+    forbid: NEVER ship OEM or acquired hardware firmware images to retail customers without verifying upstream GPL source-code archive completeness
+    instead: Require pre-release Open Source Compliance Officer sign-off and automated SBOM checks linking every shipped binary to an archived matching source tarball
+    why: Inherited OEM toolchains and embedded router builds routinely bundle GPLv2/v3 binaries without archiving exact matching sources, triggering copyright litigation and mandatory governance oversight
+    proof: "FSF v. Cisco Systems, Inc. (S.D.N.Y., settled May 2009): Linksys shipped FSF-copyrighted GCC/glibc firmware without source code, forcing public source release, monetary contribution, and Compliance Director appointment"
+    src: https://www.fsf.org/news/2009-05-cisco-settlement.html

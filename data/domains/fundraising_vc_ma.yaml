@@ -3,11 +3,64 @@ pillar: 03-business-and-markets
 title: Venture Capital, Boards & M&A
 focus: SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks
 stats:
-  total: 190
-  code_provable: 14
-  informal_only: 176
-  diamond_s3: 48
+  total: 232
+  code_provable: 16
+  informal_only: 216
+  diamond_s3: 62
 walls:
+  - id: VC-237
+    subdomain: post_money_safe_stacking
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 02_seed_safes_dilution
+    stpa: wrong_regime
+    confirmations: 2
+    if: When closing more than one seed or pre-seed SAFE on the post-2018 Y Combinator post-money form before a priced Series A round.
+    forbid: NEVER issue sequential YC post-money SAFEs assuming each new SAFE dilutes earlier SAFE holders proportionally instead of stacking 100% onto founders.
+    unless: Every outstanding post-money SAFE is formally amended in writing to convert on a pre-money basis or includes an explicit anti-stacking side letter pooling dilution across SAFE tranches.
+    instead: "Model cumulative post-money SAFE ownership percentages linearly (summing every tranche's cap fraction) and convert to a single priced seed round once cumulative SAFE dilution approaches 15–20%."
+    why: Each post-money SAFE locks in purchase_amount / valuation_cap of Company Capitalization immediately prior to the priced round, so later SAFEs cannot dilute prior SAFE holders; stacking shifts 100% of incremental SAFE dilution exclusively onto common stockholders.
+    proof: "Gesmer Updegrove (2026) and Carta (May 2025: 224 startups raised SAFEs at 5+ caps, 2 at 20 caps) show three $500K SAFEs at $5M caps leave founders at 70.00% post-money vs 76.92% pre-money. | Also confirmed by: Under Y Combinator's post-money SAFE mechanics introduced in 2018, each SAFE fixes ownership as Investment divided by Post-Money Valuation Cap; cap-table analys"
+    src: https://medium.com/@syed_ali/three-safes-one-seed-round-what-stacked-post-money-safes-do-to-your-cap-table-ebd58ace7f32
+    extra_src:
+      - https://horizoncap.vc/founders-guide-the-post-money-safe-dilution-trap/
+  - id: VC-061
+    subdomain: ma_officer_exculpation_gap
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    confirmations: 2
+    if: "Post-closing Delaware fiduciary litigation challenging a target company's sale process under enhanced scrutiny where both directors and officers are named defendants."
+    forbid: DO NOT assume a corporate charter exculpatory provision protecting directors from duty-of-care damages also shields corporate officers during a contested M&A sale process.
+    unless: The Delaware corporation adopted a charter amendment after August 1, 2022 under amended DGCL § 102(b)(7) expressly exculpating senior officers for direct (non-derivative) duty-of-care claims.
+    instead: Ensure officers document rigorous deal-process oversight, disclose all buyer communications and conflicts to the board, and adopt post-2022 DGCL § 102(b)(7) officer-exculpation charter amendments.
+    why: "Even when directors win summary judgment because the charter's exculpatory provision insulates them absent evidence of improper motive, corporate officers cannot invoke the exculpatory provision and remain exposed for sale-process decisions falling outside the range of reasonableness."
+    proof: "Chen v. Howard-Anderson, 87 A.3d 648 (Del. Ch. 2014) — granted summary judgment to Occam Networks directors on sale-process claims via the charter exculpatory provision, while holding that officer defendants cannot invoke the exculpatory provision. | Also confirmed by: Chen v. Howard-Anderson (Del. Ch., Vice Chancellor Laster): granted summary judgment to Occam Networks directors under the charter Exculpatory Provision on sale"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: VC-295
+    subdomain: preferred_vs_common
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    confirmations: 2
+    if: Executing a venture-backed startup sale where preferred liquidation preferences approach or exceed the deal price and VC-designated directors control the board alongside a management incentive plan (MIP).
+    forbid: NEVER allow VC-preferred directors and management-carveout beneficiaries to steer an exit wiping out common stockholders without an independent committee or standalone common valuation record.
+    unless: Common stock is empirically proven to have zero standalone going-concern value prior to the transaction (as narrowly proved fair price in Trados).
+    instead: "Empower a disinterested committee representing common stockholders, neutralize conflicted MIP exit incentives, and create a contemporaneous going-concern valuation record establishing common stock's standalone economic worth."
+    why: Delaware directors owe fiduciary loyalty to common stockholders rather than preferred contractual waterfalls; dual-fiduciary VC directors and MIP-conflicted executives trigger entire fairness and lose unless common was already economically worthless.
+    proof: "In re Trados Inc. S'holder Litig. (Del. Ch. 2013): In a $60M sale paying $7.8M to a MIP and $52.2M toward $57.9M preferred preferences ($0 to common), Chancery applied entire fairness due to VC/MIP conflicts, finding fair price only because common had $0 pre-deal value. | Also confirmed by: In re Trados Inc. S'holder Litig., 73 A.3d 17 (Del. Ch. 2013): $57.9M preferred liquidation preference plus a $7.8M MIP left $0 for common stockholders in a $60"
+    src: https://corpgov.law.harvard.edu/2013/09/03/delaware-court-of-chancery-upholds-trados-transaction-as-entirely-fair/
+    extra_src:
+      - https://columbialawreview.org/content/addressing-the-harm-to-common-stockholders-in-trados-and-nine-systems/
   - id: VC-168
     subdomain: ratchet_warrant_death_spiral
     tier: S
@@ -19,6 +72,8 @@ walls:
     stpa: wrong_regime
     if: When a sub-$100M market-cap biotech raises emergency PIPE or Registered Direct capital after traditional institutional syndicates walk away.
     forbid: DO NOT issue reset/full-ratchet warrants or variable-rate convertibles paired with S-1 resale registrations and 4.99%/9.99% ownership blockers to bridge a clinical cash gap.
+    unless: The company has a near-term binary catalyst with committed non-toxic insider or strategic capital to retire or force-convert the instrument before any reset date triggers.
+    instead: Raise fixed-price straight equity with non-resetting warrants, cut clinical burn via program prioritization, or execute a structured asset partnership/royalty deal before accepting variable-rate or reset-warrant PIPEs.
     why: The 4.99%/9.99% blocker only caps point-in-time ownership, allowing toxic funds to continuously exercise, short/dump registered shares on the open market, and re-exercise; each price drop triggers downward price resets that exponentially multiply issuable shares, book volatile Level 3 derivative liabilities, and deplete authorized share counts.
     proof: "In June 2023, the SEC charged Sabby Management LLC and Hal Mintz with securities fraud for illegal naked short selling and order mismarking (> $2M profits) to depress share prices ahead of PIPE/warrant resets, following Sabby's 2015 Rule 105 PIPE short-selling settlement."
     src: https://www.sec.gov/newsroom/press-releases/2023-107
@@ -33,37 +88,11 @@ walls:
     stpa: omitted
     if: Holding or exercising common options during an IPO delay at a unicorn burdened by heavy preferred liquidation preferences.
     forbid: DO NOT exercise or encourage employees to exercise stock options at high late-stage 409A valuations without modeling how preferred liquidation preferences crush common payouts in a down-round exit.
+    unless: The option holder models the full preferred liquidation stack, has deep liquidity to absorb a total loss of exercise cash plus tax liability, and expects an exit far above the preference overhang.
+    instead: Extend post-termination exercise windows (PTEW) or wait for a liquidity event/tender offer rather than spending cash and triggering AMT/tax bills on options buried under senior liquidation preferences.
     why: Employees who exercised options or incurred tax liabilities based on elevated 409A valuations owe real cash taxes on phantom gains, while senior preferred preferences absorb compressed M&A proceeds—leaving common holders with pennies on the dollar and net after-tax losses.
     proof: "When BlackBerry acquired Good Technology for $425 million in September 2015 (down from a ~$1.1 billion peak and after turning down an $825 million all-cash CA Technologies offer), preferred liquidation preferences slashed common stock from an internal $4.32 409A valuation to $0.44 per share, leaving taxed employees devastated and triggering fiduciary lawsuits and CEO Christy Wyatt's exit."
     src: https://www.businessinsider.com/employees-upset-at-good-technology-sale-to-blackberry-2015-12
-  - id: VC-227
-    subdomain: safe_and_convertible_stacking
-    tier: S
-    surprisal: 3
-    scope: spec
-    proof_mode: code_provable
-    harness: python_math_sim
-    stage: 02_seed_safes_dilution
-    stpa: overdone
-    if: Raising sequential pre-seed or bridge tranches using post-money SAFEs before a priced equity financing.
-    forbid: NEVER stack multiple Y Combinator post-money SAFEs across bridge rounds while assuming earlier SAFE holders share dilution with later SAFE investors.
-    why: "Unlike pre-money SAFEs, post-money SAFEs lock each investor's exact percentage of the post-money cap at conversion, pushing 100% of the cumulative dilution from stacked notes and MFN clauses solely onto founders' and employees' common stock."
-    proof: "Under Y Combinator's post-money SAFE mechanics introduced in 2018, each SAFE fixes ownership as Investment divided by Post-Money Valuation Cap; cap-table analyses show founders stacking multiple sequential $500k or MFN post-money SAFEs routinely suffer 20% to 30%+ common dilution before Series A because the SAFEs never dilute one another."
-    src: https://horizoncap.vc/founders-guide-the-post-money-safe-dilution-trap/
-  - id: VC-237
-    subdomain: post_money_safe_stacking
-    tier: S
-    surprisal: 3
-    scope: spec
-    proof_mode: code_provable
-    harness: python_math_sim
-    stage: 02_seed_safes_dilution
-    stpa: wrong_regime
-    if: When closing more than one seed or pre-seed SAFE on the post-2018 Y Combinator post-money form before a priced Series A round.
-    forbid: NEVER issue sequential YC post-money SAFEs assuming each new SAFE dilutes earlier SAFE holders proportionally instead of stacking 100% onto founders.
-    why: Each post-money SAFE locks in purchase_amount / valuation_cap of Company Capitalization immediately prior to the priced round, so later SAFEs cannot dilute prior SAFE holders; stacking shifts 100% of incremental SAFE dilution exclusively onto common stockholders.
-    proof: "Gesmer Updegrove (2026) and Carta (May 2025: 224 startups raised SAFEs at 5+ caps, 2 at 20 caps) show three $500K SAFEs at $5M caps leave founders at 70.00% post-money vs 76.92% pre-money."
-    src: https://medium.com/@syed_ali/three-safes-one-seed-round-what-stacked-post-money-safes-do-to-your-cap-table-ebd58ace7f32
   - id: VC-238
     subdomain: mfn_cap_cascade
     tier: S
@@ -75,9 +104,59 @@ walls:
     stpa: bad_timing
     if: When an early investor (such as an accelerator) holds an uncapped Most Favored Nation SAFE and you price a subsequent bridge or angel SAFE.
     forbid: DO NOT issue a low-cap post-batch angel SAFE while an earlier uncapped MFN SAFE remains unconverted on the cap table.
+    unless: "The prior uncapped MFN SAFE holder formally waives the MFN trigger in writing for the bridge tranche, or the new SAFE's valuation cap exceeds the company's target priced-round cap."
+    instead: Terminate or convert existing uncapped MFN SAFEs—or negotiate an explicit MFN carve-out for small angel checks—before issuing any low-cap SAFE that would cascade across the MFN pool.
     why: The MFN clause automatically imports the lowest subsequent valuation cap (or best package) into the prior uncapped SAFE, retroactively multiplying its converted share count without bringing in a dollar of additional capital.
     proof: "Round Funded (2026) YC deal analysis: adding a $300K angel SAFE at a $6M cap resets YC's $375K uncapped MFN SAFE from 2.5% (at a $15M cap) to 6.25%, lifting YC to 13.25% and pre-Series A dilution to 18.25% (~50% post-A)."
     src: https://www.roundfunded.com/en/blogs/yc-safe-post-money-explained-2026
+  - id: VC-258
+    subdomain: profit_concentration_diligence
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Conducting due diligence on a B2B manufacturing, machining, or services business financed with an 80% SBA 7(a) loan
+    forbid: NEVER measure customer concentration solely as a percentage of top-line revenue without computing customer-level gross margin and EBITDA contribution
+    unless: Pricing and gross margins are strictly uniform across all accounts under automated rate cards with zero key-employee relationship ownership.
+    instead: Calculate contribution margin and EBITDA share per customer and per key salesperson/estimator, and require forgivable seller-note holdbacks if any single customer or employee-controlled account exceeds 15% of EBITDA
+    why: In specialty job shops and B2B services, a single legacy account representing 10–15% of revenue can carry dramatically higher margins and zero acquisition cost, generating ~50% of EBITDA; losing that single account leaves 85–90% of revenue intact while immediately destroying SBA debt-service coverage.
+    proof: Scott Duncan acquired F&M Tool and Die for $3.6M (80% SBA 7(a), 10% seller note, 10% equity on $4.2M rev / $1.2M EBITDA); within month one a key employee left and took a customer representing only 10–15% of revenue but ~50% of EBITDA, halving debt-service coverage before COVID, 240% steel inflation, and bookings falling from $500K/mo to $10.7K/mo forced March 2024 closure and personal bankruptcy.
+    src: https://acquiringminds.co/articles/scott-duncan-f-m-tool-and-die
+  - id: VC-279
+    subdomain: cap_table_liquidation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_priced_rounds_governance
+    stpa: overdone
+    if: Raising >$100M in late-stage rescue financing for a hardware company facing margin compression and slowing unit growth
+    forbid: NEVER accept late-stage venture debt or structured credit carrying >=2x liquidation multiples and senior preferences over equity holders to sustain negative-margin hardware operations
+    unless: Short-dated working-capital revolvers strictly secured by confirmed purchase orders and investment-grade retail accounts receivable with <1x principal payoff
+    instead: Restructure burn, divest underperforming SKUs, or pursue a clean M&A exit before enterprise value falls below the senior debt stack rather than layering high-multiple preference debt on top of equity
+    why: A 2x senior preference on $300M debt creates a $600M+ exit waterfall cliff before common or early preferred equity sees $1, paralyzing board incentives for realistic M&A and trapping the company in zombification until liquidation
+    proof: After peaking at $3.22B in 2014 on ~$929.9M total funding, Jawbone took a $300M loan from BlackRock and Rizvi Traverse in Q2 2015 with >=2x liquidation multiple and senior preference; valuation fell below $2B, forcing a $165M downround at $1.2B in Q1 2016 and ending in July 2017 liquidation that wiped out equity holders
+    src: https://www.cbinsights.com/research/jawbone-valuation-history/
+  - id: VC-283
+    subdomain: debt_covenants_bailout_ma
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 06_distressed_lbo_restructuring
+    stpa: bad_timing
+    if: A high-burn fintech depends on a pending public listing (IPO/de-SPAC) to fund operations while simultaneously taking on senior debt and acquiring cash-burning adjacent startups.
+    forbid: NEVER execute cash-or-debt-financed M&A to pad pre-IPO cross-sell metrics or assume pending SPAC proceeds as committed runway before cash actually settles in bank accounts.
+    unless: The de-SPAC/IPO proceeds are backed by an irrevocable, non-redeemable PIPE or binding minimum-cash backstop already funded in escrow, or the M&A closing is strictly contingent on listing cash settlement.
+    instead: Model runway strictly on unrestricted cash-in-hand minus contractual debt service, require standalone positive unit economics from any acquisition target, and prohibit M&A closings while carrying >12 months of negative cash flow.
+    why: When a macro rate hike kills the SPAC, the company is trapped with zero equity cushion, rising floating interest payments, and unintegrated acquired burn—accelerating vendor defaults into Chapter 11.
+    proof: Valued at $940M after raising $220M+, Plastiq saw its $300M+ de-SPAC collapse, spent ~$60M acquiring SMB neobank Nearside in late 2022 with poor tech integration, missed interest payments on $43M in debt, and filed Chapter 11 in May 2023 before selling assets to Priority Technology Holdings.
+    src: https://flagshipadvisorypartners.com/insights/b2b-payments-in-focus-plastiqs-bankruptcy-and-opportunities-for-psps/
   - id: VC-017
     subdomain: divestiture_foreign_currency_translation
     tier: S
@@ -127,21 +206,10 @@ walls:
     stpa: wrong_regime
     if: Preferred stockholders or acquirers evaluating a Delaware triangular cash-out merger where target preferred shares are converted into cash subject to appraisal rights.
     forbid: DO NOT rely on charter redemption terms to block or reprice a cash-out of preferred stock structured as a Delaware reverse subsidiary merger.
+    unless: The corporate charter explicitly triggers redemption, liquidation-preference, or class-veto rights upon a merger, consolidation, or reverse triangular cash-out, not merely upon liquidation or redemption.
+    instead: Draft charter protective provisions and liquidation-preference triggers to explicitly cover mergers, consolidations, and reverse triangular cash-outs—or obtain a preferred-class vote veto over any merger.
     why: "Under Delaware's doctrine of independent legal significance, a merger effected under statutory merger provisions is legally independent of charter redemption mechanics, barring class-action challenges to the merger's propriety for failure to state a claim."
     proof: "Rauch v. RCA Corp., 861 F.2d 29 (2d Cir. 1988) — affirmed dismissal for failure to state a claim of $3.50 cumulative first preferred stockholder's class action challenging GE/Gesub cash-out merger of RCA."
-    src: https://huggingface.co/datasets/harvard-lil/cold-cases
-  - id: VC-061
-    subdomain: ma_officer_exculpation_gap
-    tier: S
-    surprisal: 3
-    scope: spec
-    proof_mode: informal_only
-    stage: 05_ma_diligence_structuring
-    stpa: wrong_regime
-    if: "Post-closing Delaware fiduciary litigation challenging a target company's sale process under enhanced scrutiny where both directors and officers are named defendants."
-    forbid: DO NOT assume a corporate charter exculpatory provision protecting directors from duty-of-care damages also shields corporate officers during a contested M&A sale process.
-    why: "Even when directors win summary judgment because the charter's exculpatory provision insulates them absent evidence of improper motive, corporate officers cannot invoke the exculpatory provision and remain exposed for sale-process decisions falling outside the range of reasonableness."
-    proof: Chen v. Howard-Anderson, 87 A.3d 648 (Del. Ch. 2014) — granted summary judgment to Occam Networks directors on sale-process claims via the charter exculpatory provision, while holding that officer defendants cannot invoke the exculpatory provision.
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
   - id: VC-081
     subdomain: freezeout_collateral_estoppel_pleading
@@ -153,6 +221,8 @@ walls:
     stpa: wrong_regime
     if: When a minority shareholder cashed out in a two-step tender-offer freeze-out merger brings federal § 14(e) claims following an adverse state regulatory fairness decision.
     forbid: DO NOT attempt to relitigate the fairness of a freeze-out merger price in federal § 14(e) litigation once a state corporations commissioner has already ruled the price fair.
+    unless: The state administrative fairness hearing denied a full and fair opportunity to litigate, was procured by fraud or material nondisclosure, or the federal § 14(e) claim challenges disclosure omissions rather than share-price fairness.
+    instead: Focus federal § 14(e) pleadings on specific material proxy or tender-offer misrepresentations and non-price causation injuries rather than re-arguing valuation fairness decided by the state commissioner.
     why: Collateral estoppel binds the plaintiff in federal court on the fairness finding itself, so direct attacks on merger-price fairness fail as precluded; viable recovery under § 14(e) must instead establish actual damages exceeding a fair merger price.
     proof: "Plaine v. McCabe (9th Cir.) (affirming collateral estoppel as to the California Corporations Commissioner's fairness finding while remanding on § 14(e) damages beyond fair price)"
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -166,6 +236,8 @@ walls:
     stpa: wrong_regime
     if: When a vertical SaaS company scales gross-recognized payment processing past 50% of GAAP revenue ahead of late-stage fundraising, IPO, or M&A.
     forbid: DO NOT project vertical SaaS exit valuations using pure-software EV/Revenue multiples once embedded payments are booked gross and exceed half of GAAP revenue.
+    unless: Embedded payment flows are recognized on a net take-rate basis under ASC 606 principal-versus-agent rules, or buyers explicitly underwrite blended gross-profit/net-revenue multiples.
+    instead: Split core SaaS ARR from gross payment processing volume in financial reporting and underwrite exit valuations on net revenue and gross-profit multiples rather than blended GAAP revenue.
     why: Booking total merchant discount fees as revenue with interchange pass-throughs in COGS inflates top-line revenue severalfold over actual net take rate, diluting blended GAAP gross margin from ~80% down to ~40-60% and triggering a public-market de-rating to EV/Gross-Profit or 2x-3x EV/Revenue multiples.
     proof: "Windsor Drake's Aug 2026 cohort shows payments-weighted BILL (2.4x EV/revenue), Toast (2.6x, excluded from Q3 cohort for gross payments reporting), and Blackbaud (2.9x) trade far below systems of record Samsara (12.8x), Guidewire (10.9x), and Veeva (10.1x), as payments yield 40-60% gross margin vs. 75-85% for SaaS."
     src: https://windsordrake.com/vertical-saas-valuation-report/
@@ -179,6 +251,8 @@ walls:
     stpa: omitted
     if: When a micro-cap biotech executes a 1-for-10 to 1-for-50 reverse stock split to cure a sub-$1.00 Nasdaq listing deficiency while warrant inducement deals remain outstanding.
     forbid: DO NOT treat a Nasdaq minimum-bid reverse stock split as a reset of legacy warrant dilution overhangs without retiring or capping anti-dilution reset clauses.
+    unless: All outstanding warrants and convertibles have fixed-share conversion ratios without price-reset triggers, or holders formally waive or exchange anti-dilution resets prior to the split.
+    instead: Negotiate a warrant-exchange tender offer or cashless warrant retirement/cap amendment prior to executing a reverse stock split so the post-split price does not trigger multiplicative share resets.
     why: While the nominal share price jumps above $1.00, proportional adjustment and warrant-inducement clauses preserve or re-lower effective exercise prices relative to post-split shares, creating fresh headroom under $1.00 for funds to resume exercising and dumping shares until authorized shares are exhausted and Chapter 11 wipes out common equity.
     proof: "SEC Form S-1/424B resale prospectuses and 10-K Level 3 warrant liability footnotes across distressed biotechs (such as Athersys' repeated warrant inducement offers prior to its Jan 2024 Chapter 11 filing and Sorrento Therapeutics' Feb 2023 Chapter 11) document how reverse splits and warrant inducements precede equity wipeouts."
     src: https://www.sec.gov/Archives/edgar/data/894158/000110465925118116/tm2532622-1_424b5.htm
@@ -192,6 +266,8 @@ walls:
     stpa: wrong_regime
     if: When financing a small-business search acquisition ($5M debt cap per 3-digit NAICS code family) using an SBA 7(a) loan.
     forbid: NEVER structure a self-funded search acquisition with SBA 7(a) debt while modeling equity-like downside protection, or allow passive outside investors to cross the 20% ownership threshold unaware.
+    unless: Every passive outside investor remains strictly below the 20% equity/voting threshold and guarantors explicitly underwrite the full joint-and-several personal guarantee required of >=20% owners.
+    instead: Cap every passive search investor below 20% equity (or model full joint-and-several personal guarantees), stress-test fixed-charge coverage for 25–35% revenue drops, or use non-SBA conventional/seller financing.
     why: "Unlike non-recourse PE buyouts where equity acts as a call option floored at zero, SBA 7(a) rules impose an unlimited personal guarantee on every >=20% equity owner; a debt default pierces the corporate veil and exposes the searcher's and major investors' personal net worth to recovery."
     proof: "Yale School of Management case note (Feb 2025): SBA 7(a) loans cap at $5M per 3-digit NAICS family, allow 10% equity injection, and mandate unlimited joint-and-several personal guarantees from all >=20% equity holders—eliminating the option-like limited-liability payoff of conventional ETA debt."
     src: https://som.yale.edu/sites/default/files/2025-04/Exploring%20and%20Understanding%20the%20U.S.%20Small%20Business%20Administration%207%28a%29%20Loan%20Program.pdf
@@ -205,6 +281,8 @@ walls:
     stpa: wrong_regime
     if: When acquiring a founder-dependent SMB with SBA 7(a) financing where post-close customer retention is uncertain and seller price expectations exceed bank debt limits.
     forbid: DO NOT commit to an SBA 7(a) acquisition letter of intent expecting to bridge seller valuation gaps or customer-transition risk with a performance-contingent earn-out.
+    unless: The buyer replaces SBA 7(a) financing with conventional bank debt or private equity/seller financing, or structures a strictly compliant fixed-rate seller note on full standby without performance contingencies.
+    instead: Lower the upfront purchase price via a documented QoE adjustment or use non-SBA conventional/seller financing rather than relying on an SBA-prohibited performance-contingent earnout.
     why: SBA 7(a) program rules ban earn-outs and most mezzanine layers, forcing buyers to bridge valuation gaps upfront via fixed bank debt, non-contingent seller notes, or over-equitized cap tables—locking in full purchase price liability even if seller-tied revenue churns post-close.
     proof: "Yale School of Management SBA 7(a) Case (Feb 2025): documents that SBA 7(a) prohibits earn-outs and most supplemental mezzanine debt while capping loans at $5M, forcing a $2M EBITDA deal (6x-7x, $12M-$14M EV) to rely on $7M-$9M of equity or rigid fixed seller notes."
     src: https://som.yale.edu/sites/default/files/2025-04/Exploring%20and%20Understanding%20the%20U.S.%20Small%20Business%20Administration%207%28a%29%20Loan%20Program.pdf
@@ -218,6 +296,8 @@ walls:
     stpa: bad_timing
     if: When granting vesting carried interest (Applicable Partnership Interests) or exiting PE/VC deals before year 3.
     forbid: NEVER assume an IRC Section 83(b) election starts the 3-year long-term capital gains clock for carried interest
+    unless: "The partner's interest qualifies as a bona fide capital interest under Treas. Reg. § 1.1061-3(c), is held through a C-corporation, or the gain arises from § 1231/§ 1256 assets excluded from IRC § 1061."
+    instead: File a timely § 83(b) election for ordinary-income/vesting protection while independently tracking the 3-year asset-holding period required by IRC § 1061 before realizing carry gains.
     why: "Under IRC § 1061, the >3-year clock tracks the fund's holding period in the underlying portfolio asset rather than the GP's § 83(b) vesting election date, converting sub-3-year exit carry into ordinary-rate short-term gain up to 37%."
     proof: IRC § 1061 regulations explicitly do not start the >3-year API holding period upon a § 83(b) election, reclassifying carried interest on assets held ≤3 years from 20% LTCG to short-term rates up to 37%.
     src: https://bluecloudcpa.com/guides/small-business-tax-planning-private-equity-fund-managers-carried-interest-irc-1061
@@ -231,6 +311,8 @@ walls:
     stpa: omitted
     if: When a hedge fund or non-VCOC private fund admits corporate pensions, 401(k)s, IRAs, or BPI-tainted feeders.
     forbid: "DO NOT test ERISA's 25% Benefit Plan Investor ceiling only at closing or only on an aggregate fund-wide basis"
+    unless: The fund qualifies and continuously operates as a Venture Capital Operating Company (VCOC) or Real Estate Operating Company (REOC) from its first long-term investment onward.
+    instead: Run the 25% ERISA Benefit Plan Investor test class-by-class upon every subscription, redemption, and transfer—excluding GP/affiliate interests from the denominator—or maintain strict VCOC management-rights compliance.
     why: "Any redemption, transfer, or new share class shifts the denominator; crossing 25% in even a single share class converts all fund assets into ERISA \"plan assets,\" exposing the GP to prohibited-transaction bans on affiliate and co-investment deals."
     proof: DOL Plan Asset Regulation (29 C.F.R. § 2510.3-101) tests the <25% BPI limit independently for every equity class on each subscription, redemption, or LP transfer, and hedge funds cannot qualify for the VCOC exemption.
     src: https://www.kirkland.com/siteFiles/kirkexp/publications/2284/Document1/PEN_ERISA.pdf
@@ -244,6 +326,8 @@ walls:
     stpa: overdone
     if: When managing a venture capital fund or crypto-VC vehicle as an Exempt Reporting Adviser under Rule 203(l)-1.
     forbid: NEVER allocate >20% of committed capital to secondaries, crypto tokens, or LP fund stakes in an Exempt VC fund
+    unless: The manager registers as a full Registered Investment Adviser (RIA) with the SEC or applicable state regulator rather than relying on the Rule 203(l)-1 Venture Capital Adviser Exemption.
+    instead: Enforce a hard <20% committed-capital cap on secondaries, crypto tokens, public securities, and fund-of-funds stakes at every close and capital call, or complete full RIA registration before crossing the threshold.
     why: Qualifying investments require direct primary equity issuances from private operating companies; buying secondary shares, DEX tokens, or underlying fund stakes consumes the hard 20% basket and forces full SEC RIA registration.
     proof: SEC Rule 203(l)-1(a)(2) caps non-qualifying investments (secondaries, fund-of-funds LP stakes, secondary tokens) at 20% of aggregate capital contributions and uncalled commitments; exceeding it forfeits Exempt Reporting Adviser status.
     src: https://www.sec.gov/files/rules/final/2011/ia-3222.pdf
@@ -257,6 +341,8 @@ walls:
     stpa: omitted
     if: When managing or soliciting capital commitments from U.S. state, county, or municipal pension plans.
     forbid: NEVER hire a covered associate or allow political donations above $350/$150 without pre-screening public pension ties
+    unless: "The political contribution strictly satisfies Rule 206(4)-5's $350/$150 de minimis cap, qualifies for the <=$350 four-month discovery / 60-day return cure, or receives an SEC exemptive order."
+    instead: Mandate pre-clearance for all political donations by covered associates (including two-year lookback screening on new hires) before soliciting or accepting commitments from any public pension plan.
     why: "Rule 206(4)-5 enforces strict liability without requiring quid pro quo intent: a single $151 out-of-district donation—even made before an employee joined—bans the adviser from collecting fees from that pension for two years."
     proof: SEC Rule 206(4)-5 imposes strict-liability two-year fee bans on donations >$350 (if entitled to vote) or >$150 (if not), including a look-back to pre-employment donations of newly hired covered associates.
     src: https://cogentlaw.com/blog/pay-to-play-rule
@@ -270,6 +356,8 @@ walls:
     stpa: bad_timing
     if: When a C-corporation conducts founder liquidity buybacks, tender offers, or share repurchases within 1–2 years of issuing new equity or option exercises.
     forbid: DO NOT execute stock redemptions or secondary buybacks exceeding both $10,000 and 2% (summed across multiple purchases) within 2 years before/after an issuance to that holder or related persons, or exceeding 5% of total stock within 1 year before/after an issuance to anyone.
+    unless: The redemption falls within Treas. Reg. § 1.1202-2(d) disregarded categories (employee termination of services, death, disability/incompetency, or divorce) or remains under the de minimis $10,000/2% thresholds.
+    instead: Structure founder or early-holder liquidity as direct third-party secondary share purchases (rather than company-funded redemptions/tender offers) outside the 1-year/2-year § 1202(c)(3) lookback windows.
     why: Crossing the de minimis and 2%/5% thresholds disqualifies the entire block of newly issued stock (not just a proportional slice) from IRC § 1202 QSBS tax exclusion, and small buybacks are aggregated across the window using value at each separate repurchase date.
     proof: "26 CFR § 1.1202-2(a)-(b) & IRC § 1202(c)(3): 4-year window (-2/+2 years) for taxpayer/§ 267(b)/§ 707(b) related persons (>$10,000 and >2% sum of per-purchase value percentages) and 2-year window (-1/+1 year) for any shareholder (>$10,000, >2% outstanding, and >5% aggregate value at start of 2-year period)."
     src: https://www.law.cornell.edu/cfr/text/26/1.1202-2
@@ -283,6 +371,8 @@ walls:
     stpa: wrong_regime
     if: When buying back equity from departing advisors/consultants or imposing investor-demanded vesting and repurchase rights on previously issued founder shares.
     forbid: DO NOT assume repurchasing shares from an independent contractor or advisor is disregarded under the 26 CFR § 1.1202-2(d) termination-of-services safe harbor, nor layer retroactive vesting buybacks onto founder stock without a bona fide separation from service.
+    unless: The repurchased shares were held by a bona fide W-2 employee (not an independent contractor) and bought back strictly incident to termination of employment.
+    instead: Require third-party buyers to purchase departing advisor shares directly rather than using corporate cash, and avoid imposing new vesting/repurchase conditions on already-vested stock that risk a tax-law re-issuance.
     why: "Because independent contractors are marked \"[Reserved]\" in Treas. Reg. § 1.1202-2(d)(1)(ii), contractor buybacks count directly toward the 2% and 5% QSBS disqualifying-redemption caps, and repurchasing post-grant-vested founder shares while the founder remains at the company risks failing the bona fide termination exception."
     proof: "26 CFR § 1.1202-2(d)(1)(i)-(ii) (disregards purchases incident to retirement or bona fide termination for employees and directors only, explicitly stating \"(ii) Independent contractors. [Reserved]\") and Galek Tax QSBS analysis on post-grant founder vesting buybacks."
     src: https://www.law.cornell.edu/cfr/text/26/1.1202-2
@@ -296,6 +386,8 @@ walls:
     stpa: wrong_regime
     if: Underwriting hostile tender-offer completion odds based on target shareholder appetite for an immediate cash premium.
     forbid: DO NOT assume a majority of stockholders favoring an all-cash, all-shares tender offer forces a Delaware board to redeem its poison pill.
+    unless: The hostile bidder wins sufficient proxy contests (across staggered cycles if classified) to replace a board majority, or proves the board breached Unocal by keeping the pill indefinitely without a legitimate threat.
+    instead: Pair any hostile all-cash tender offer with a multi-cycle proxy solicitation (or negotiated bump) to replace a majority of the board rather than betting on judicial pill redemption.
     why: Under Unocal enhanced scrutiny, a board acting in good faith after reasonable investigation can keep a 15% poison pill active to block an all-cash tender offer it deems inadequate, overriding immediate majority stockholder preference.
     proof: "Air Products and Chemicals, Inc. v. Airgas, Inc. (Del. Ch. 2011): Chancellor Chandler upheld Airgas's 15% poison pill under Unocal even though a stockholder majority wanted the immediate premium."
     src: https://www.arnoldporter.com/en/perspectives/advisories/2011/02/delaware-chancery-court-upholds-airgas-pill
@@ -309,6 +401,8 @@ walls:
     stpa: omitted
     if: Drafting buyer-breach damages and enforcement remedies under New York-law or Delaware-influenced merger agreements.
     forbid: "NEVER omit an explicit \"Con Ed\" third-party-beneficiary or lost-premium damages provision from a sell-side M&A merger agreement."
+    unless: The target negotiates an ironclad specific-performance remedy backed by committed equity/debt financing and a high reverse termination fee that fully covers lost deal premium.
+    instead: Draft explicit DGCL § 261(a) lost-premium damages language (or appoint the target as stockholder agent to recover lost merger premium) alongside specific performance and reverse termination fee remedies.
     why: "If target stockholders lack explicit third-party-beneficiary status or defined lost-premium damages standing, a target company suing a wrongfully walking buyer cannot recover the lost merger premium on its shareholders' behalf."
     proof: "Consolidated Edison, Inc. v. Northeast Utilities (2d Cir. 2004): Second Circuit ruled the target could not recover lost shareholder premium damages from a breaching buyer absent explicit third-party-beneficiary rights."
     src: https://www.ecgi.global/sites/default/files/2026-11/law-874-2025_merger_remedies_unbound.pdf
@@ -348,6 +442,8 @@ walls:
     stpa: wrong_regime
     if: When a foreign acquirer buys a US chemical, pharma, or consumer manufacturer facing contested hazard classifications before closing
     forbid: NEVER assume federal agency product approval preempts state-court jury mass-tort successor liability when international scientific bodies already flagged carcinogenicity
+    unless: The acquisition is structured via a Section 363 bankruptcy sale free and clear of successor claims (within constitutional due-process limits) or ring-fenced with full escrowed insurance/indemnity backing.
+    instead: Price independent scientific/toxicology hazard assessments directly into valuation and isolate legacy tort risk via ring-fenced acquisition structures, tail insurance, or price walkaway.
     why: Under US corporate successor liability, the buyer inherits uncapped state failure-to-warn jury exposure regardless of federal agency clearance until appellate preemption is litigated years later, wiping out market capitalization faster than reserves can be provisioned.
     proof: "Bayer-Monsanto (2016–2026): Despite WHO's IARC classifying glyphosate as 'probably carcinogenic' in 2015, Bayer signed a $63B deal in 2016 and closed June 2018 relying on EPA clearance; two months post-close a San Francisco jury awarded $250M punitive damages, mushrooming into ~200,000 claims, a $2.1B Georgia verdict, and a $7.25B 21-year settlement approved Nov 2026."
     src: https://www.pbs.org/newshour/nation/court-approves-7-25-billion-bayer-settlement-over-claims-roundup-weed-killer-caused-cancer
@@ -374,6 +470,8 @@ walls:
     stpa: wrong_regime
     if: Facing a 50/50 stockholder deadlock or pending DGCL § 226 custodianship suit where one faction holds a board majority.
     forbid: DO NOT issue new corporate stock to an insider or aligned director to dilute a deadlocked 50% co-owner below majority-blocking control.
+    unless: The capital raise is conducted at an independently verified fair valuation with full pre-emptive pro-rata participation offered to the co-owner, approved for a legitimate corporate liquidity need rather than entrenchment.
+    instead: Resolve 50/50 deadlocks through a contractual buy-sell/shotgun buyout, neutral mediation, or court-appointed custodian under DGCL § 226 rather than issuing dilutive insider shares.
     why: "Even if the board proves 'entire fairness' on share price and process, Delaware courts apply enhanced Blasius/Schnell scrutiny to any issuance intended to interfere with the stockholder franchise, invalidating the dilution unless directors prove a 'compelling justification' or stripping it if inequitably motivated."
     proof: "In Coster v. UIP Companies, Inc. (Del. Sup. Ct. / Del. Ch.), when 50% co-owner Marion Coster sued for a custodian, the board issued a 33% stock block to a long-time employee-director to drop Coster below 50% and moot her petition; the Delaware Supreme Court held that even an 'entirely fair' stock sale is voidable if inequitably motivated to thwart voting rights."
     src: https://www.mcdermottlaw.com/insights/board-motives-matter-delaware-supreme-court-remands-dilutive-stock-sale-case/
@@ -387,6 +485,8 @@ walls:
     stpa: wrong_regime
     if: Negotiating Investor Rights Agreements or side letters with corporate venture arms or strategic industry investors.
     forbid: DO NOT grant a strategic corporate VC (CVC) a Right of First Refusal (ROFR) or matching right over whole-company M&A, mergers, or asset sales.
+    unless: The strategic investor pays a binding control-level strategic premium upfront, or the right is strictly limited to a brief non-binding notice period with zero matching or exclusivity rights.
+    instead: Limit corporate VC rights strictly to a short-window Right of First Notice (ROFN) to submit an initial bid alongside other suitors, explicitly banning M&A ROFRs and matching rights.
     why: "An acquisition-level ROFR forces the startup to disclose competing acquirers' confidential deal terms to a direct industry rival and turns external bidders into unpaid M&A scouts, causing serious third-party acquirers to walk away before submitting a bid."
     proof: Venture M&A postmortems documented by CRV show that unlike standard NVCA ROFRs (which apply only to secondary sales of individual shares), granting a CVC a primary acquisition ROFR chills competing buyers who refuse to fund months of diligence only to have the strategic match or hijack the deal.
     src: https://www.crv.com/content/right-of-first-refusal
@@ -400,6 +500,8 @@ walls:
     stpa: omitted
     if: Drafting protective provisions for a preferred financing round where one fund holds concentrated consent power or bridge leverage.
     forbid: NEVER grant a single preferred investor unilateral blocking or veto rights over outside equity and debt financings without conflict-recusal or fiduciary guardrails.
+    unless: The blocking right is held collectively by a disinterested majority/supermajority of preferred stockholders acting without self-dealing or inside-financing conflicts.
+    instead: Require preferred-class supermajority thresholds across multiple independent funds for financing vetoes and mandate fiduciary recusal whenever a blocking investor participates as an inside lender or acquirer.
     why: "An investor holding negative control over external capital can legally choke off alternative term sheets to manufacture cash distress and seize control via predatory self-dealing loans, killing the operating business years before Delaware Chancery's 'entire fairness' damages judgment arrives."
     proof: In Basho Technologies Holdco B, LLC v. Georgetown Basho Investors, LLC (Del. Ch. July 6, 2018), minority preferred holder Georgetown used contractual blocking rights to veto competing financing offers, drive Basho toward insolvency, and force an onerous Series G cramdown; Basho liquidated in 2016 before the Chancery Court held Georgetown jointly and severally liable for over $20.3 million.
     src: https://www.willkie.com/-/media/files/publications/2018/08/delaware_chancery_court_holds_minority_shareholder_liable_as_controlling_shareholder_for_abusing_contractual_consent_rights.pdf
@@ -413,6 +515,8 @@ walls:
     stpa: wrong_regime
     if: Modeling late-stage preferred preference stacks or contesting a VC-backed M&A exit that wipes out common equity.
     forbid: NEVER rely on Delaware fiduciary-duty suits to rescue common stock in a mid-range sale where preferred liquidation preferences and executive carve-outs absorb 100% of proceeds.
+    unless: Discovery shows the board acted in bad faith or manipulated the sale process when common stock held plausible standalone option value above the preference stack, exposing fiduciaries to entire-fairness damages or fee-shifting.
+    instead: Negotiate common-stock minimum-floor protections, management-carveout caps, or disinterested-stockholder voting thresholds upfront in charter documents rather than counting on post-exit fiduciary litigation.
     why: Under Trados, VC-aligned directors can buy management support with a Management Incentive Plan and sell the company for zero return to common stockholders; even when a plaintiff wins on unfair process under entire fairness review, the court awards $0 if the preference stack already rendered common equity economically worthless.
     proof: In In re Trados Inc. Shareholder Litigation (Del. Ch. 2013), Trados sold for $60 million against a $57.9 million preferred liquidation preference and a $7.8 million Management Incentive Plan, paying common stockholders $0; despite finding a flawed process and conflicted board under entire fairness review, Vice Chancellor Laster upheld the deal because common stock had zero pre-merger economic value.
     src: https://corpgov.law.harvard.edu/2013/09/03/delaware-court-of-chancery-upholds-trados-transaction-as-entirely-fair/
@@ -426,6 +530,8 @@ walls:
     stpa: wrong_regime
     if: When an executive or founder owning roughly 20%-30% equity exercises dominant influence over the company, management, and board during an insider transaction.
     forbid: NEVER assume a founder or CEO holding under 50% equity avoids Delaware controlling-stockholder status and entire-fairness review on conflicted awards.
+    unless: The transaction is conditioned ab initio under the MFW framework on both a wholly independent, empowered special committee and an informed majority-of-the-minority stockholder vote.
+    instead: Treat any 20%+ founder/executive with board or operational sway as a de facto controller and apply full MFW dual protections (independent committee + majority-of-minority vote) from the outset.
     why: Delaware courts evaluate actual managerial and boardroom dominance rather than a bright-line 50% ownership test; controller status triggers entire-fairness review requiring proof of both fair process and fair price, risking full equitable rescission.
     proof: In Tornetta v. Musk, 310 A.3d 430 (Del. Ch. 2024), Chancellor McCormick ruled Elon Musk was a controlling stockholder despite owning ~21.9% of Tesla, applying entire fairness and ordering complete rescission of his up-to-$55.8B 2018 compensation plan.
     src: https://www.dentons.com/en/insights/alerts/2024/february/21/delaware-court-of-chancery-strikes-down-elon-musks
@@ -439,6 +545,8 @@ walls:
     stpa: wrong_regime
     if: When a venture-backed company exits at or below its preferred liquidation preference waterfall, leaving common stockholders with $0 proceeds.
     forbid: NEVER allow VC-designated preferred directors to approve a zero-to-common liquidation-preference exit assuming preferred contractual rights control fiduciary duty.
+    unless: The transaction is approved by a fully empowered committee of genuinely independent, disinterested directors with independent advisors, or by an informed majority of unconflicted common stockholders.
+    instead: Delegate exit negotiation and standalone-continuation evaluation to an independent special committee free of preferred-fund ties and sale-contingent bonus payouts, documenting fair market testing.
     why: Delaware directors owe fiduciary duties to common stockholders as residual claimants rather than to preferred contractual preferences; preferred-affiliated board dominance creates dual-fiduciary conflicts that trigger entire-fairness review.
     proof: In In re Trados Inc. Shareholder Litigation, 73 A.3d 17 (Del. Ch. 2013), preferred stockholders and management took 100% of a $60M merger while common received $0; Chancery held the preferred-dominated board faced entire-fairness review, avoiding damages only because common had $0 pre-merger value.
     src: https://www.cscglobal.com/cscglobal/pdfs/2014-June13-CLE/19.Trados.pdf
@@ -452,9 +560,101 @@ walls:
     stpa: bad_timing
     if: When a target facing post-signing cash or regulatory stress halts compliance spending, IT remediation, or scheduled audits during the executory period.
     forbid: "DO NOT curtail quality-control, IT data-integrity, or compliance audits between M&A signing and closing without the buyer's written consent."
+    unless: The merger agreement contains explicit emergency carve-outs permitting specific cost-containment or regulatory actions without consent, or the buyer signs a written waiver.
+    instead: Maintain all scheduled compliance audits, IT data-integrity controls, and quality programs through closing, and seek written buyer consent before altering any material ordinary-course practice.
     why: "Delaware courts test \"in all material respects\" ordinary-course covenants under a disclosure-like \"total mix of information\" standard rather than a steep MAE threshold, giving the buyer an independent, fee-free termination trigger."
     proof: "In Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018), the court held Akorn independently breached its ordinary-course covenant by directing IT not to spend resources on data-integrity projects, canceling regular compliance audits, and submitting falsified FDA data, defeating Akorn's specific performance claim."
     src: https://www.cozen.com/news-resources/publications/2018/a-delaware-first-chancery-court-upholds-termination-of-merger-based-on-mae
+  - id: VC-259
+    subdomain: operational_fraud_diligence
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Running pre-close financial and legal diligence on a multi-location SMB ($400k+ diligence budget) relying only on executive interviews and data-room uploads
+    forbid: DO NOT close a regulated or multi-site acquisition without direct, unchaperoned pre-close interviews with frontline billing staff and direct payer/regulator portal checks
+    unless: The seller has fewer than 3 employees where the owner performs all billing personally, in which case direct bank-to-EOB/clearinghouse API reconciliation replaces staff interviews
+    instead: Conduct confidential, seller-absent interviews with frontline billing/AP/AR clerks and verify active payer or state audit statuses directly with Medicaid/insurer portals before closing
+    why: Sellers sanitize data rooms and stage executive Q&A, whereas $17/hr frontline billing clerks casually know about active audits, denied claims, and off-book compliance disputes that $400k of external legal and accounting advisors can miss completely
+    proof: Despite spending roughly $400,000 on professional due diligence for Unified Dental Care ($1.5M expected SDE, ~90 employees), Jason Jackson only uncovered the ongoing Medicaid audit weeks after closing from an offhand remark by a $17/hour employee.
+    src: https://acquiringminds.co/articles/jason-jackson-futaleufu-partners
+  - id: VC-267
+    subdomain: earnout_efforts_covenants
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: Acquiring an asset with milestone earnouts governed by an objective/outward-facing CRE clause benchmarked to peer industry standards.
+    forbid: "DO NOT shelve or deprioritize an acquired product under an outward-facing 'commercially reasonable efforts' (CRE) earnout covenant expecting multi-year deadlines to shield early inaction."
+    unless: The merger agreement expressly disclaims any fiduciary or objective peer standard and grants the buyer absolute sole discretion to terminate development at any time.
+    instead: Either negotiate a purely inward-facing sole-discretion efforts standard (with explicit right to shelve for portfolio priorities) or fund milestone budgets to peer norms.
+    why: "Under Delaware law, an outward-facing CRE covenant measures conduct against what similarly situated peers would do continuously—not just at the end of a 7-year window—exposing buyers to nine-figure expected-value damages even if 100% milestone certainty isn't proven."
+    proof: In SRS v. Alexion (Syntimmune $400M upfront + $800M earnout), Delaware Chancery ruled Alexion breached outward-facing CRE by deprioritizing ALXN1830 and awarded $180,944,915.32 in probability-weighted expectation damages (Del. Ch. 2024/2025).
+    src: https://courts.delaware.gov/Opinions/Download.aspx?id=380920
+  - id: VC-268
+    subdomain: earnout_contract_drafting
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Drafting regulatory or commercialization earnout milestones in M&A agreements where FDA clearance pathways, payer coding, or platform rules could tighten.
+    forbid: NEVER rely on the implied covenant of good faith and fair dealing to rescue earnout milestones when a foreseeable regulatory or commercial pathway shifts post-close.
+    unless: "The buyer commits actionable fraud or breaches an express contractual 'commercially reasonable efforts' or specific-action covenant spelled out in the merger agreement."
+    instead: Expressly enumerate alternative regulatory pathways (e.g., De Novo vs. 510(k)), budget floors, and substitute milestone triggers inside the earnout schedule.
+    why: Delaware courts treat the implied covenant as a narrow gap-filler for truly unforeseeable events; if parties could have anticipated an agency shifting clearance standards and stayed silent, courts refuse to imply missing obligations post-hoc.
+    proof: In Fortis Advisors v. Johnson & Johnson (Auris Health $3.4B upfront + $2.35B earnouts), the Delaware Supreme Court partially reversed a >$1B Chancery award, holding the implied covenant cannot rewrite contracts to cover foreseeable FDA pathway shifts.
+    src: https://law.justia.com/cases/delaware/supreme-court/2026/490-2024.html
+  - id: VC-278
+    subdomain: working_capital_collateral
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_distressed_lbo_restructuring
+    stpa: bad_timing
+    if: Managing cash balances that include unearned consumer pre-order proceeds while seeking bridge debt to fund tooling or inventory
+    forbid: NEVER pledge customer pre-order cash or unearned deposits as collateral for working-capital loans or operational burn before production units are ready to ship
+    unless: Escrow-released milestone drawdowns explicitly consented to by buyers in regulated commercial construction or B2B aerospace contracts
+    instead: Segregate pre-order liabilities from operating cash in restricted accounts and finance tooling/NRE strictly with equity or non-recourse asset-backed facilities tied to finished-goods receivables
+    why: Encumbering unearned customer deposits with bank liens creates a direct conflict between secured creditors and statutory consumer refund claims, triggering asset-freeze injunctions that instantly sever operating liquidity
+    proof: Lily Robotics used proceeds from $34M in pre-orders (60,000 drones) to secure a $4M bank loan while failing to ship; on Jan 12, 2017 the San Francisco DA obtained a court injunction freezing pre-order funds exclusively for customer refunds, forcing Lily into shutdown and Chapter 11 with a $3M Spark Capital DIP loan
+    src: https://www.sfgate.com/business/article/Drone-maker-Lily-Robotics-sued-by-San-Francisco-DA-10854413.php
+  - id: VC-289
+    subdomain: ma_covenants
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: "Managing a target company between signing and closing of an acquisition during a macro crisis under a \"consistent with past practice\" ordinary course covenant."
+    forbid: NEVER assume an MAE carve-out for pandemics or calamities permits the target to close facilities, slash headcount, or alter operations without buyer consent under an unqualified ordinary course covenant.
+    unless: The ordinary course covenant expressly cross-references MAE carve-outs or permits commercially reasonable responses to extraordinary emergencies without buyer consent.
+    instead: Draft explicit crisis/law-compliance exceptions inside the interim operating covenant and obtain documented buyer consent before executing emergency shutdowns or layoffs.
+    why: Delaware courts enforce ordinary course covenants independently of MAE risk allocation; even commercially reasonable, industry-standard emergency closures breach a strict past-practice covenant when done unilaterally.
+    proof: "AB Stable VIII LLC v. MAPS Hotels (Del. Ch. 2020, aff'd Del. 2021): In a $5.8B hotel sale, COVID-19 fell inside an MAE calamity carve-out, yet unconsented hotel closures breached the ordinary course covenant, forcing return of Mirae's $581.7M deposit."
+    src: https://www.akingump.com/en/insights/alerts/delaware-supreme-court-affirms-court-of-chancery-decision-regarding-impact-of-actions-taken-by-seller-in-response-to-covid-19-on-manda-transaction
+  - id: VC-298
+    subdomain: controller_freezeout
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Structuring any conflicted controlling-stockholder transaction (buyout, reorganization, or spin-off conferring non-ratable benefits) using MFW to secure business judgment review.
+    forbid: NEVER assume a non-freezeout conflicted controller deal escapes MFW cleansing rules or seat even one director with controller ties on the special committee.
+    unless: The transaction delivers strictly pro-rata consideration identically to the controller and minority stockholders with zero non-ratable side benefits.
+    instead: Condition every conflicted controller transaction ab initio on both an uncoerced majority-of-the-minority stockholder vote and a special committee where 100% of members are strictly independent of the controller.
+    why: "The Delaware Supreme Court held that all non-ratable controller transactions trigger entire fairness unless all six MFW conditions are satisfied, and compromising even a single special-committee member's independence destroys MFW cleansing."
+    proof: "In re Match Group, Inc. Derivative Litig. (Del. 2024): Delaware Supreme Court held MFW applies to all non-ratable controller transactions and requires 100% special-committee independence, forfeiting business judgment review where one member lacked independence."
+    src: https://www.dechert.com/knowledge/onpoint/2024/4/in-long-awaited-match-decision--delaware-supreme-court-expands-m.html
   - id: VC-097
     subdomain: capital_budgeting_real_options
     tier: A
@@ -480,6 +680,8 @@ walls:
     stpa: omitted
     if: When stacking post-money SAFEs ahead of a priced equity round where the lead investor requires a new or expanded pre-money employee option pool.
     forbid: NEVER exclude a priced-round option pool top-up from your pre-Series A SAFE dilution model assuming SAFE holders share pool dilution.
+    unless: The Series A term sheet explicitly specifies that the option pool increase occurs post-SAFE conversion (diluting SAFE holders alongside founders) rather than pre-money.
+    instead: Include the full Series A target unallocated option pool top-up inside your pre-round dilution model before signing post-money SAFEs so founders do not absorb 100% of both the SAFEs and the pool expansion.
     why: "Y Combinator's post-money SAFE defines Company Capitalization to exclude option-pool increases made in connection with the Equity Financing, while the Series A pre-money valuation absorbs the pool, forcing 100% of both the SAFE stack and the pool increase onto founders."
     proof: "Syed Ali / YC SAFE User Guide (2026) worked cap table: three SAFEs ($1.75M total) take founders to 79.58%, and a 10% Series Seed pool drops founders from 68.21% to 60.26% (-7.95 pts) while SAFE holders absorb zero pool dilution."
     src: https://medium.com/@syed_ali/three-safes-one-seed-round-what-stacked-post-money-safes-do-to-your-cap-table-ebd58ace7f32
@@ -506,6 +708,8 @@ walls:
     stpa: omitted
     if: Underwriting synergy assumptions to justify paying a control or strategic acquisition premium over standalone target value.
     forbid: NEVER build an acquisition valuation that relies on higher margins or lower costs without accounting for a ~50% probability of zero synergy and ~33% risk of reverse synergy.
+    unless: The cost synergies are already contractually locked in (such as duplicated public-company compliance or overlapping facility leases with scheduled exits) prior to closing.
+    instead: Discount projected revenue synergies heavily, apply probability-weighted downside cases for dis-synergies (customer/talent churn), and cap the acquisition bid so standalone cash flows cover most of the price.
     why: Empirical post-merger audits show higher margins or lower costs materialize in only ~16% of mergers, half of all deals produce zero margin or growth improvement, and roughly one-third actively degrade performance via reverse synergy.
     proof: "Aswath Damodaran in \"Session 25: Acquisition Valuation\" cites the KPMG late-1990s merger study finding higher margins or lower costs in only ~16% of mergers, zero margin or growth effect in 50%, and reverse synergy in roughly one-third."
     src: https://www.youtube.com/watch?v=ovCrsa7SFK8
@@ -545,6 +749,8 @@ walls:
     stpa: overdone
     if: When an early-stage startup sits around 100 users and founders are tempted to seek premature mass-scale channels.
     forbid: DO NOT abandon manual, one-by-one user acquisition just because adding 10 users a week looks tiny in absolute terms.
+    unless: Weekly percentage growth stalls or early cohorts churn out without organic retention, proving the core product lacks product-market fit rather than merely starting from a small base.
+    instead: Track weekly percentage growth rate (targeting 5–10%+ WoW) and cohort retention on manually onboarded users, keeping manual outreach running until retention and word-of-mouth stabilize.
     why: "Focusing on small absolute counts instead of weekly compound growth rate hides exponential math: growing 10% weekly from 100 users yields 14,000 users in 1 year and 2 million in 2 years, long after manual recruiting has served as the crank-start."
     proof: "Paul Graham in \"Do Things that Don't Scale\" showing YC's weekly growth rate math where adding 10 users to 100 (10% weekly growth) compounds to 14,000 users in 1 year and 2 million users in 2 years."
     src: https://paulgraham.com/ds.html
@@ -558,6 +764,8 @@ walls:
     stpa: omitted
     if: Structuring purchase price adjustments and closing balance sheet definitions in an M&A transaction where customers prepay deposits or retainers.
     forbid: DO NOT exclude debt-like liabilities—especially unearned revenue collected pre-close for undelivered goods or services—from the purchase price deduction.
+    unless: The deferred revenue is already fully absorbed into the normalized Net Working Capital peg target with zero post-close fulfillment cost, or the buyer separately adjusts NWC dollar-for-dollar.
+    instead: Classify unearned customer prepayments and deposits—net of any marginal fulfillment cost or double-counting in the NWC peg—as explicit debt-like purchase price deductions in the SPA.
     why: The seller pockets the customer cash before closing while you inherit the binding operational obligation and fulfillment cost post-closing, effectively forcing you to pay twice unless compensated dollar-for-dollar.
     proof: Chris Barrett, CPA (Midwest CPA) highlights unearned revenue as the most frequent hidden debt-like item where the seller took the cash pre-close and the buyer must fulfill the product or service afterward.
     src: https://www.youtube.com/watch?v=4M7DHFNu70k
@@ -571,6 +779,8 @@ walls:
     stpa: wrong_regime
     if: Normalizing earnings and reviewing broker/seller add-back schedules for capital-intensive businesses like commercial printing or manufacturing.
     forbid: NEVER add back depreciation to EBITDA when valuing equipment-heavy businesses that must replace core production machinery on a fixed multi-year cycle (such as every 5 years).
+    unless: The equipment is genuinely non-core or one-time and will not require replacement to sustain the underwritten revenue and margin profile.
+    instead: Underwrite capital-intensive businesses on Free Cash Flow (EBITDA minus normalized annual maintenance and replacement CapEx) rather than unadjusted EBITDA.
     why: Treating mandatory equipment depreciation as a non-cash add-back artificially inflates sustainable cash flow, masking recurring heavy capital expenditures that will consume real operating cash to keep the business running.
     proof: Anish (Business with Anesh) cites a commercial t-shirt printing acquisition target that heavily added back equipment depreciation even though machines had to be replaced every 5 years, making depreciation a real ongoing cost.
     src: https://www.youtube.com/watch?v=Qs6noc8dp7I
@@ -584,6 +794,8 @@ walls:
     stpa: omitted
     if: When advising or serving on a conflicted VC-backed board executing a merger or dilutive recapitalization where common stock appears underwater.
     forbid: "DO NOT skip fair-dealing protections (independent committee, common-stock negotiation, or unconflicted financial advice) on the assumption that proving common equity is worth $0 (\"fair price\") immunizes the board from liability."
+    unless: An informed majority of disinterested common stockholders approves the transaction after full disclosure, or a truly independent special committee without preferred or carve-out conflicts runs a genuine market check.
+    instead: Form an unconflicted special committee with independent financial and legal counsel to evaluate standalone continuation versus sale alternatives and negotiate directly on behalf of common equity.
     why: "Even if defendants prevail on the fair-price prong and avoid compensatory damages because the common stock was worth zero standalone, an adjudicated failure of fair dealing constitutes a breach of the duty of loyalty that exposes defendants to fee-shifting for plaintiffs' attorneys' fees."
     proof: "In re Trados, 73 A.3d at 66 (fair dealing \"decidedly favored the plaintiff\"; court ordered attorneys' fees briefing despite $0 common value) and In re Nine Sys. Corp. S'holders Litig., 2014 WL 4383127, at *47 (Del. Ch. Sept. 4, 2014) (finding breach of duty of loyalty for \"grossly inadequate process\" and shifting attorneys' fees despite fair price)."
     src: https://www.rlf.com/in-re-trados-shareholders-litigation-court-of-chancery-finds-decision-to-approve-merger-entirely-fair/
@@ -597,6 +809,8 @@ walls:
     stpa: omitted
     if: When selecting between assets-over, assets-up, or interests-over (Rev. Rul. 84-111) structures to convert an operating LLC with profits interests into a C-corp.
     forbid: "DO NOT default blindly to an \"assets-over\" LLC-to-C-corp conversion (including via Form 8832 check-the-box) without modeling Rev. Rul. 85-164 split holding periods, Rev. Rul. 84-111 liability treatment, and immediate compensation income on restricted profits interests."
+    unless: The LLC has minimal built-in gain at conversion and all members agree to identical tax treatment, making the simpler assets-over/Form 8832 path economically equivalent.
+    instead: Model assets-over, assets-up, and interests-over (Rev. Rul. 84-111) conversions with tax counsel before converting an appreciating LLC so § 1202 basis, split holding periods, and § 751 hot-asset taxes are optimized.
     why: An assets-over conversion under § 351 fragments each QSBS share into fractional holding periods under Rev. Rul. 85-164, different conversion forms alter whether partnership liabilities distort the § 1202(d)(2)(B) gross-assets test, and converting restricted profits interests into unrestricted C-corp stock triggers immediate ordinary compensation income.
     proof: FBT Gibbons LLC-to-C-Corp Conversion Guide citing Rev. Rul. 85-164 (split-basis fractional shares under § 1223 for mixed holding-period/non-capital assets in § 351 assets-over transfers), Rev. Rul. 84-111 (interests-over equity valuation vs. gross-asset liabilities), and § 83(b) compensation-income risk when converting restricted profits interests into unrestricted common stock.
     src: https://fbtgibbons.com/guide-to-converting-partnerships-llcs-lps-into-c-corporation-issuers-of-qsbs-part-2/
@@ -610,6 +824,8 @@ walls:
     stpa: omitted
     if: When limited partners or lenders underwrite a long-dated, multi-sponsor leveraged buyout with permitted fee and recapitalization baskets.
     forbid: DO NOT evaluate LBO sponsor alignment using blended deal IRR/MOIC models that omit GP-level management fees and mid-hold dividend recaps.
+    unless: The LP holds zero-fee, zero-carry co-investment rights alongside the sponsor with strict caps on transaction/monitoring fees and recapitalization distributions.
+    instead: Rebuild LBO underwriting net of all management, monitoring, and transaction fees—and model GP waterfall cash extraction from mid-hold dividend recaps—before committing LP or debt capital.
     why: "Management fees and debt-funded dividend recaps accrue directly to the sponsor's management company regardless of terminal equity value, creating an asymmetric payoff where sponsors bank hundreds of millions even on a complete LP equity wipeout."
     proof: "Toys \"R\" Us LBO (2005–2018): Sponsors KKR, Bain Capital, and Vornado extracted an estimated ~$470M across management fees and dividend recapitalizations during the 12-year hold, while fund LPs who wrote the $1.3B equity check realized a 0.0x MOIC ($0 total proceeds) upon the June 2018 liquidation."
     src: https://privateequitymodels.com/blog/toys-r-us-lbo-failure
@@ -623,6 +839,8 @@ walls:
     stpa: wrong_regime
     if: Drafting Stockholder Voting Agreements that allocate special founder or investor board-seat designation rights.
     forbid: DO NOT sign investor voting agreements containing broad mandatory arbitration clauses if you expect public Delaware Chancery injunctive relief during a board control fight.
+    unless: The arbitration clause expressly carves out provisional equitable and injunctive relief in Delaware Chancery Court and the parties deliberately trade speed/precedent for confidentiality.
+    instead: Select exclusive Delaware Chancery Court jurisdiction (or pair arbitration with an explicit Chancery injunctive-relief carve-out) in stockholder voting agreements to preserve rapid board-control enforcement.
     why: A boilerplate arbitration clause inside a Voting Agreement lets a contested founder or investor force emergency governance and fraud claims out of expedited public Chancery proceedings into private arbitration, delaying board reconstitution for months.
     proof: "In Benchmark Capital Partners VII, L.P. v. Travis Kalanick (C.A. No. 2017-0575-SG, Del. Ch. 2017), Benchmark sued in Delaware Chancery alleging fraud to strip ousted CEO Travis Kalanick of three board seats granted under Uber's Voting Agreement; Vice Chancellor Sam Glasscock enforced the Voting Agreement's arbitration clause and sent the dispute out of public court."
     src: https://techcrunch.com/2017/08/28/travis-kalanick-says-benchmarks-claims-are-fabricated-allegations/
@@ -636,9 +854,99 @@ walls:
     stpa: wrong_regime
     if: "Executing a Stockholders' Agreement as a minority common or early preferred holder in a venture-backed or PE-controlled company."
     forbid: "NEVER sign a drag-along Stockholders' Agreement containing an advance waiver of statutory appraisal rights assuming courts will void ex-ante waivers as unfair."
+    unless: The stockholder is a passive institutional investor explicitly pricing the waiver into lower entry valuation while receiving commensurate tag-along, price-floor, and equal-treatment protections.
+    instead: Strike advance statutory appraisal waivers from drag-along agreements—or condition any drag-along obligation on disinterested majority approval, pro-rata equal consideration, and an independent fairness floor.
     why: When a controlling syndicate later forces a low-value drag-along exit, minority stockholders who signed an ex-ante waiver lose their statutory DGCL § 262 backstop to have a court determine fair value, locking in whatever residual payout the drag-along allocates.
     proof: In Manti Holdings, LLC v. Authentix Acquisition Co., Inc. (Del. Sup. Ct. 2021), dissenting common stockholders sought judicial appraisal after a forced drag-along sale; the Delaware Supreme Court ruled 4-1 that informed, represented stockholders who contractually waived DGCL § 262 appraisal rights ex ante are legally barred from seeking fair-value appraisal.
     src: https://www.skadden.com/-/media/files/publications/2021/12/insights-the-delaware-edition/waiver_of_appraisal_rights_upheld_by_split_delaware_supreme_court.pdf
+  - id: VC-262
+    subdomain: reimbursement_regulatory_risk
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: Underwriting a healthcare, compounding pharmacy, or insurer-reimbursed acquisition carrying heavy leverage (6.5x EBITDA / $200k+ monthly debt service)
+    forbid: NEVER assume a drug, CPT code, or payer pricing benchmark (AWP) is stable merely because patient-level revenue looks broadly diversified
+    unless: The business is strictly cash-pay consumer healthcare with zero third-party PBM, Medicare, Medicaid, or AWP pricing dependencies
+    instead: Map EBITDA contribution by individual drug, CPT code, and payer fee schedule and stress-test debt service against an abrupt 50%-90% statutory or PBM reimbursement cut
+    why: Thousands of individual patients mask catastrophic single-code margin concentration; when one cardiology formulation is one-third of revenue yet ~50% of EBITDA, a single 90% AWP benchmark cut wipes out half of cash flow overnight and breaks debt service
+    proof: Joe Odell and Jess Patterson acquired Pharmacy Specialists ($20M revenue, $4M+ EBITDA, ~$26M EV / 6.5x with $16M debt and $200,000/month debt service); in early 2024 a 90% Average Wholesale Price (AWP) cut on their main cardiology drug (~1/3 of revenue, ~50% of EBITDA) eliminated $2M EBITDA overnight and forced wind-down.
+    src: https://acquiringminds.co/articles/joe-odell-pharmacy-specialists
+  - id: VC-264
+    subdomain: seller_behavior_red_flags
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Negotiating or transitioning an SMB acquisition where the seller cites sudden personal illness or family emergencies to excuse missing records or stall audits
+    forbid: "NEVER relax forensic financial verification, delay accountability deadlines, or waive primary-source reconciliations out of sympathy for a seller's claimed medical or family crisis"
+    instead: Freeze closing timelines and escrow releases immediately until IRS tax transcripts, bank statements, and direct customer/vendor confirmations reconcile 100% without seller storytelling
+    why: Dishonest sellers weaponize fabricated personal tragedies—including faking terminal illness—to exploit buyer empathy, delay post-close accountability, and keep falsified financial statements unexamined until funds are gone
+    proof: During a manufacturing acquisition detour while building Miller Companies, Chandra Rao encountered a seller who falsified company financials to inflate performance and faked having cancer to emotionally manipulate the buyers and stall accountability as the deal unraveled.
+    src: https://acquiringminds.co/articles/chandra-rao-miller-companies
+  - id: VC-269
+    subdomain: nwc_true_up_disputes
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: "Discovering post-close that a target's historical balance-sheet estimates or accounting policies differed from GAAP outside the signing-to-closing delta."
+    forbid: DO NOT use a post-closing net working capital (NWC) true-up arbitrator to relitigate historical GAAP accounting compliance or pre-signing balance-sheet errors.
+    unless: The purchase agreement explicitly defines the closing NWC schedule as overriding consistency with historical accounting principles in favor of de novo GAAP audit.
+    instead: Route historical financial-statement and GAAP breaches through express indemnification reps/warranties (or R&W insurance), keeping NWC true-ups strictly limited to consistent signing-to-closing deltas.
+    why: "Delaware courts enforce consistency over correctness in purchase price adjustment clauses: NWC true-ups exist solely to measure cash-flow/working-capital drift between signing and closing, not to bypass indemnification caps or liability bars."
+    proof: In Chicago Bridge & Iron v. Westinghouse ($0 price, $1.174B NWC target for Stone & Webster), the Delaware Supreme Court barred Westinghouse from using the narrow NWC true-up mechanism to challenge historical GAAP compliance for massive price reductions.
+    src: https://courts.delaware.gov/Opinions/Download.aspx?id=258840
+  - id: VC-292
+    subdomain: ma_remedies
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: "Drafting an M&A merger agreement that disclaims stockholder third-party beneficiary rights while intending for the target to recover stockholders' lost deal premium on buyer breach."
+    forbid: NEVER rely on boilerplate Con Ed lost-premium damages clauses alongside blanket no-third-party-beneficiary disclaimers without expressly invoking statutory authority under DGCL § 261.
+    unless: Specific performance remains available and enforceable against a solvent buyer to compel closing rather than seeking post-termination expectation damages.
+    instead: "Expressly appoint the target corporation as stockholders' statutory agent/enforcer to pursue lost-premium damages under DGCL § 261(a)(1) or include an enforceable liquidated reverse termination fee."
+    why: Because a target corporation itself does not receive merger consideration and standard agreements disclaim stockholder third-party rights, Chancery reasoned lost-premium claims risk unenforceability as a penalty absent DGCL § 261 authorization.
+    proof: "Crispo v. Musk (Del. Ch. 2023): Chancery held Twitter stockholders lacked third-party beneficiary standing in the $44B buyout and questioned target recovery of lost-premium damages, prompting enactment of DGCL § 261 in Aug. 2024."
+    src: https://www.whitecase.com/insight-alert/analysis-lost-premium-damages-provisions-following-adoption-dgcl-section-261
+  - id: VC-276
+    subdomain: asset_bundling_mismatch
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: Attempting to sell a multi-division digital agency or hybrid services-plus-software company where buyers discount or walk away over non-core divisions
+    forbid: DO NOT force distinct service/product revenue lines into a single blended M&A listing after a whole-company sale fails diligence.
+    unless: Divisions share an inseparable multi-tenant codebase or cross-subsidized enterprise contracts that cannot be assigned independently.
+    instead: Separate financial P&Ls, client contracts, and teams by unit and run parallel targeted sales processes to strategic buyers who value each standalone line.
+    why: "Buyers heavily discount bundled non-core capabilities they lack infrastructure to run; splitting disparate units eliminates the \"conglomerate discount\" and expands the qualified bidder pool for each asset."
+    proof: Digital Natives Group ($1M–$2M annual revenue, 4 founders, 25–35 clients) saw its 2020 whole-company sale collapse during lockdown diligence; cleaving the agency into two separate units sold to Counterintuity and Accelerate360 in 2021 yielded 15% higher total proceeds (80% cash upfront).
+    src: https://theygotacquired.com/agency/digital-natives-group-acquired-by-counterintuity-and-accelerate360/
+  - id: VC-062
+    subdomain: ma_proxy_disclosure_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    confirmations: 2
+    if: Stockholder litigation seeking summary judgment dismissal of proxy disclosure claims arising from a merger vote under Delaware law.
+    forbid: NEVER rely on a charter exculpatory provision to obtain summary judgment against M&A proxy disclosure claims when the record supports an inference of material omissions or misleading statements.
+    why: "When the Rule 56 record supports an inference that a merger proxy statement contained materially misleading disclosures or material omissions, invoking the certificate of incorporation's exculpatory provision will not prevent denial of the directors' summary judgment motion."
+    proof: "Chen v. Howard-Anderson, 87 A.3d 648 (Del. Ch. 2014) — denied summary judgment on proxy disclosure claims in Calix's acquisition of Occam Networks even after director defendants invoked the Exculpatory Provision. | Also confirmed by: Chen v. Howard-Anderson (Del. Ch., Vice Chancellor Laster): denied summary judgment on Occam Networks Proxy Statement disclosure claims despite directors invoki"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
   - id: VC-103
     subdomain: liquidation_preference_waterfall
     tier: S
@@ -811,19 +1119,6 @@ walls:
     why: "Absent controlling-stockholder status creating fiduciary duties to other shareholders, a blockholder's equity purchase maintaining its stake while diluting minority voting power cannot sustain a fiduciary breach claim and fails on a Rule 12(b)(6) motion to dismiss."
     proof: "Corwin as Trustee for Beatrice Corwin Living Irrevocable Trust v. British American Tobacco PLC (N.C. Dec. 7, 2018) — reversed Court of Appeals and upheld Rule 12(b)(6) dismissal of minority dilution fiduciary claims against 42% stockholder BAT in Reynolds' purchase of Lorillard."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
-  - id: VC-062
-    subdomain: ma_proxy_disclosure_liability
-    tier: S
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    stage: 05_ma_diligence_structuring
-    stpa: wrong_regime
-    if: Stockholder litigation seeking summary judgment dismissal of proxy disclosure claims arising from a merger vote under Delaware law.
-    forbid: NEVER rely on a charter exculpatory provision to obtain summary judgment against M&A proxy disclosure claims when the record supports an inference of material omissions or misleading statements.
-    why: "When the Rule 56 record supports an inference that a merger proxy statement contained materially misleading disclosures or material omissions, invoking the certificate of incorporation's exculpatory provision will not prevent denial of the directors' summary judgment motion."
-    proof: "Chen v. Howard-Anderson, 87 A.3d 648 (Del. Ch. 2014) — denied summary judgment on proxy disclosure claims in Calix's acquisition of Occam Networks even after director defendants invoked the Exculpatory Provision."
-    src: https://huggingface.co/datasets/harvard-lil/cold-cases
   - id: VC-063
     subdomain: ma_derivative_standing_loss
     tier: S
@@ -876,19 +1171,6 @@ walls:
     why: Appellate courts will reverse trial-court dismissals if the alleged dilution transactions fall outside the contractual scope of the Delaware forum-selection clause, leaving VC funds exposed to out-of-state litigation (particularly where earlier holders signed only prior agreements).
     proof: "Sheldon v. Pinto Technology Ventures, L.P. (Tex. App. Sept. 10, 2015) — reversed dismissal of common stockholders' (~5% and ~2.4% essentially eliminated) dilution suit against VC funds under amended IDev Technologies shareholders agreements' Delaware forum-selection clause."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
-  - id: VC-067
-    subdomain: ma_officer_exculpation
-    tier: S
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    stage: 05_ma_diligence_structuring
-    stpa: wrong_regime
-    if: When corporate officers participate in negotiating or executing a merger sale process challenged under enhanced scrutiny in Delaware.
-    forbid: DO NOT assume a corporate charter exculpatory provision shields corporate officers from enhanced-scrutiny liability in an M&A sale process.
-    why: Even when a certificate-of-incorporation exculpatory provision insulates directors from monetary liability on enhanced-scrutiny sale-process claims lacking improper motive, officers cannot invoke the charter exculpatory provision and remain exposed past summary judgment.
-    proof: "Chen v. Howard-Anderson (Del. Ch., Vice Chancellor Laster): granted summary judgment to Occam Networks directors under the charter Exculpatory Provision on sale-process claims, but held \"The remaining defendants were officers who cannot invoke the Exculpatory Provision.\""
-    src: https://huggingface.co/datasets/harvard-lil/cold-cases
   - id: VC-068
     subdomain: revlon_motive_proof
     tier: S
@@ -901,19 +1183,6 @@ walls:
     forbid: NEVER rely solely on proving sale-process decisions fell outside the range of reasonableness to hold exculpated directors personally liable.
     why: "Under Rule 56, even if the discovery record supports an inference that board decisions during the sale process fell outside the range of reasonableness, failure to develop evidence supporting an inference of improper motive leaves at most a duty-of-care breach insulated by the charter's exculpatory provision."
     proof: "Chen v. Howard-Anderson (Del. Ch., Vice Chancellor Laster): despite finding the record supported an inference that Occam Networks' sale-process decisions fell outside the range of reasonableness under enhanced scrutiny, granted summary judgment to director defendants because plaintiffs failed to show improper motive."
-    src: https://huggingface.co/datasets/harvard-lil/cold-cases
-  - id: VC-069
-    subdomain: proxy_disclosure_exculpation
-    tier: S
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    stage: 05_ma_diligence_structuring
-    stpa: wrong_regime
-    if: When issuing a merger proxy statement for a stockholder vote where the discovery record supports an inference of materially misleading disclosures or omissions known to defendants.
-    forbid: DO NOT treat a charter exculpatory provision as summary-judgment immunity against merger proxy claims alleging known misleading disclosures or omissions.
-    why: Invoking an exculpatory provision in the certificate of incorporation fails to win summary judgment on proxy disclosure claims when the Rule 56 record supports an inference of materially misleading disclosures and material omissions that the defendants knew about.
-    proof: "Chen v. Howard-Anderson (Del. Ch., Vice Chancellor Laster): denied summary judgment on Occam Networks Proxy Statement disclosure claims despite directors invoking the Exculpatory Provision because the record supported an inference of material misstatements/omissions and defendants' knowledge."
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
   - id: VC-070
     subdomain: close_corp_pro_rata_appraisal
@@ -1055,6 +1324,8 @@ walls:
     stpa: wrong_regime
     if: When defending a two-step tender-offer and freeze-out merger under Exchange Act § 14(e) (15 U.S.C. § 78n(e)) after a state regulator such as the California Corporations Commissioner has adjudicated the merger price fair.
     forbid: "NEVER rely on a state securities regulator's merger-price fairness determination to obtain summary judgment dismissing a frozen-out shareholder's federal § 14(e) claim for lack of injury."
+    unless: "The frozen-out shareholder's entire federal § 14(e) liability and damages theory rests solely on price unfairness with no unresolved material disclosure omissions or causation issues."
+    instead: Address every alleged tender-offer disclosure omission and statutory causation element directly on summary judgment rather than relying exclusively on issue preclusion from a state fairness ruling.
     why: "While collateral estoppel prevents the frozen-out shareholder from challenging the regulator's fairness finding itself, a fair-price ruling does not foreclose the plaintiff from proving actual damages going beyond a fair merger price under § 14(e), requiring reversal of summary judgment on injury."
     proof: Plaine v. McCabe (9th Cir.) (reversing in part summary judgment for Natomas Company and Magma Power Company after $42/share tender offer yielding 83% and freeze-out merger)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -1305,19 +1576,6 @@ walls:
     why: A termination call option creates a structural poison pill that traps shareholders with an underperforming manager, deters third-party acquirers from bidding full market value, and transfers exit surplus from asset owners to the adviser.
     proof: "Hipgnosis Songs Fund Recommended Cash Offer RNS (April 18, 2024): Hipgnosis Song Management's Investment Advisory Agreement included a portfolio Call Option on termination that chilled rival bids until Concord structured a $25M Contingent Consideration carve-out explicitly conditioned on an IAA Termination Agreement."
     src: https://www.londonstockexchange.com/en/news/article/recommended-cash-offer-for-hipgnosis/16428681
-  - id: VC-187
-    subdomain: vc_preferred_common_conflicts
-    tier: S
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    stage: 03_priced_rounds_governance
-    stpa: wrong_regime
-    if: When a venture-backed Delaware corporation considers a sale near or below its aggregate preferred liquidation preference stack.
-    forbid: NEVER approve a down-round or soft-landing M&A exit where preferred liquidation preferences consume 100% of proceeds using only VC-designated directors and a sale-contingent Management Incentive Plan (MIP) without an independent special committee and common-stock valuation record.
-    why: "Delaware directors owe fiduciary duties to common stockholders as residual claimants rather than to preferred holders' contractual preferences; VC fund designees seeking liquidity and executives carved out via an MIP are both conflicted, stripping Business Judgment Rule deference and shifting the burden to defendants under Entire Fairness."
-    proof: "In re Trados Inc. S'holder Litig., 73 A.3d 17 (Del. Ch. 2013): $57.9M preferred liquidation preference plus a $7.8M MIP left $0 for common stockholders in a $60M sale to SDL plc; 6 of 7 directors (3 VC designees, 2 MIP management directors, and 1 VC-tied outside director) were conflicted, triggering entire fairness review."
-    src: https://columbialawreview.org/content/addressing-the-harm-to-common-stockholders-in-trados-and-nine-systems/
   - id: VC-190
     subdomain: ma_earnout_drafting
     tier: S
@@ -1354,6 +1612,8 @@ walls:
     stpa: wrong_regime
     if: Evaluating whether an acquirer can invoke a general MAE/MAC walkaway clause under Delaware M&A law.
     forbid: NEVER treat a short-term earnings slump or cyclical downturn between signing and closing as a valid Material Adverse Effect exit trigger.
+    unless: The target suffers a durationally significant, multi-year or irreversible earnings collapse driven by company-specific operational or regulatory breakdowns rather than temporary macro or industry cyclicality.
+    instead: Negotiate explicit quantitative EBITDA/revenue walkaway thresholds or regulatory bring-down conditions in the merger agreement rather than relying on a general MAE clause.
     why: "Delaware imposes a heavy burden requiring an adverse change to be durationally significant—impairing earning power over years rather than months from a long-term strategic acquirer's perspective—otherwise specific performance forces closing."
     proof: "In re IBP, Inc. Shareholders Litigation (Del. Ch. 2001): Vice Chancellor Strine held Tyson failed to prove an MAE despite cyclical earnings drops and accounting irregularities, ordering specific performance."
     src: https://www.legal500.com/intelligence/united-states/corporate-commercial-law/delaware-court-of-chancery-finds-a-material-adverse-event-and-excuses-buyer-from-obligation-to-close-in-akorn-v-fresenius-kabi-ag
@@ -1588,6 +1848,8 @@ walls:
     stpa: wrong_regime
     if: When post-signing operating income plunges sharply relative to prior years and projections due to target-specific breakdowns rather than industry-wide headwinds.
     forbid: "NEVER assume Delaware's historically high Material Adverse Effect bar blocks termination when a target suffers a sudden, company-specific earnings collapse."
+    unless: The downturn is short-term, reflects broader industry or macroeconomic headwinds covered by explicit MAE carve-outs, or fails to materially impair long-term earnings power over years rather than quarters.
+    instead: Draft explicit quantitative financial-performance MAC triggers and clear industry/macro carve-outs at signing so termination rights do not hinge on post-hoc Delaware MAE litigation.
     why: "Under IBP, Huntsman, and Akorn, a durationally significant, company-specific financial collapse satisfies the general MAE closing condition, defeating the target's suit for specific performance and allowing the buyer to exit."
     proof: "In Akorn, Inc. v. Fresenius Kabi AG, 2018 WL 4719347 (Del. Ch. Oct. 1, 2018), Akorn's ~86% operating income decline from prior years and projections established a durationally significant general MAE, the first upheld buyer MAE termination in Delaware history on a $4.75B deal."
     src: https://www.stblaw.com/delaware-chancery-court-finds-a-material-adverse-effect-for-the-first-time/
@@ -1692,6 +1954,8 @@ walls:
     stpa: wrong_regime
     if: Evaluating or negotiating an acquisition LOI for a bootstrapped SaaS business.
     forbid: NEVER treat a headline acquisition valuation as realized cash when the bulk of payout is locked inside aggressive multi-year revenue earnouts.
+    unless: The earnout is backed by an objective, auditable top-line metric with contractual minimum operating covenants, buyer-change-of-control acceleration, and audit rights—and the seller discounts it heavily for execution risk.
+    instead: Value the deal strictly on guaranteed cash at closing plus fixed-schedule seller notes, treating any performance earnout as pure upside rather than part of the core purchase price.
     why: Heavy earnout structures shift post-exit execution risk onto the founders while stripping operational autonomy, turning a supposed exit into years of high-stress quota grinding for contingent payout.
     proof: "Tibo and Tom Jacquesson's ~$10M headline exit of Tweet Hunter and Taplio to lempire paid only $2M upfront with $8M structured as an earnout tied to aggressive multi-year revenue growth, causing intense operational and psychological strain."
     src: https://nocodeexits.substack.com/p/the-10-million-exit-that-became-a
@@ -1734,6 +1998,140 @@ walls:
     why: "Inconsistent accounting methods and discrepancies between internal P&Ls, bank statements, and filed tax returns cause sophisticated buyers to halt deals immediately—the #1 diligence killer."
     proof: "Thomas Smale (FE International, $1.1B+ in M&A sales) identifies messy books—mixing cash and accrual reporting or missing clean month-end closes—as the #1 reason online business acquisitions collapse in due diligence."
     src: https://my-cpe.com/insights/news-and-insights/business/the-hidden-red-flags-that-are-killing-m-a-deals
+  - id: VC-260
+    subdomain: qoe_sde_addbacks
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Underwriting a closely held family-run B2B service or accounting firm where marketed SDE relies on family-member add-backs and aggregated client reporting
+    forbid: NEVER accept grouped parent-entity client summaries and unverified family-payroll add-backs as standalone EBITDA without client-by-client and role-by-role verification
+    unless: All family members on payroll are proven via timecards, emails, and client surveys to have zero operational or client-facing responsibilities
+    instead: Disaggregate revenue down to individual decision-makers/buying entities to expose camouflaged concentration and audit whether removed family members actually perform billable or retention work
+    why: "Family-run sellers routinely strip out relatives' salaries as add-backs while concealing that those relatives deliver billable work or retain clients, and bundle related accounts to mask concentration—cutting true post-close EBITDA in half"
+    proof: Dave Gilbert bought fractional CFO firm Proven CFO for $2.8M via SBA debt on marketed $750,000 SDE; post-closing he found baseline EBITDA was roughly half (~$375,000) due to questionable family-compensation add-backs and structural shifts, while camouflaged customer concentration caused a 23% revenue drop.
+    src: https://acquiringminds.co/articles/dave-gilbert-proven
+  - id: VC-263
+    subdomain: add_on_mna_integration
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: bad_timing
+    if: Executing a rapid self-funded search roll-up by acquiring a second operating business within weeks of closing the initial platform
+    forbid: NEVER close a second leveraged acquisition weeks after your first deal without an independent working-capital cushion and primary-source verification of seller representations
+    unless: The buyer holds dedicated non-operational liquidity covering 6+ months of combined payroll and debt service alongside a dedicated integration team
+    instead: Operate the first acquisition through at least one full seasonal cash cycle and run bank-verified proof of cash plus direct customer-retention checks on every subsequent target before adding debt
+    why: Back-to-back deal velocity compounds working capital deficits while leaving zero bandwidth to catch staged financials, aggressive add-backs, or departing customer relationships—seller misrepresentations present in ~65% of failed deals
+    proof: Jed Morris bought a $1.2M revenue landscaping firm for $400,000, closed a second firm weeks later to reach $2.5M revenue and 35 staff, and missed payroll to shut down June 3, 2024 ($750,000 cash loss, >$1M personally guaranteed debt, forced sale of family home); his study of 24+ (and 60+ total) acquisition nightmares found ~65% involved seller fraud or misrepresentation.
+    src: https://acquiringminds.co/articles/jed-morris-buyer-beware
+  - id: VC-270
+    subdomain: buyer_financing_verification
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Evaluating an unsolicited or marketplace SaaS acquisition LOI where the buyer claims committed capital but delays introducing legal counsel or misses closing milestones
+    forbid: "NEVER grant multi-month exclusivity or incur heavy legal diligence fees without proof of committed cash funds and direct access to the buyer's deal counsel."
+    unless: Buyer is an established strategic or funded PE sponsor signing an explicit non-contingent equity commitment at LOI execution.
+    instead: Require bank/escrow proof of funds (or signed equity commitment letters) pre-LOI, cap exclusivity at 30–45 days with diligence milestones, and mandate direct buyer-counsel contact from week one.
+    why: Unfunded searchers and independent sponsors use exclusivity as a free call option while fundraising; if their equity raise fails late in diligence, the seller absorbs sunk legal costs and months of lost operating momentum.
+    proof: Baremetrics (Josh Pigford) accepted a $4.95M LOI (~3.75x revenue) in 2019, spent 6 months and nearly $20,000 in legal fees on diligence, and was ghosted days before closing when the buyer failed to raise investor funds—later selling to Xenon Partners for $4.0M (2.65x ARR) with $800K seed VCs writing off their stakes.
+    src: https://baremetrics.com/blog/i-almost-sold-baremetrics-for-5m
+  - id: VC-280
+    subdomain: runway_funding_cliff
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_priced_rounds_governance
+    stpa: wrong_regime
+    if: Operating a hardware-plus-AI company with >$50M annual revenue whose R&D and retail channel costs exceed hardware gross profit
+    forbid: DO NOT build a high-burn consumer robotics cost structure priced at mass-market toy margins that requires continuous late-stage equity rounds to cover operating deficits
+    unless: Capital-backed hardware subsidiaries inside profitable parent balance sheets with binding multi-year corporate funding guarantees
+    instead: Maintain at least 12-18 months of independent cash runway at all times and price or monetize recurring software/enterprise licenses so unit sales fund R&D without a follow-on round close
+    why: Unlike SaaS startups that can cut sales spend and survive on gross margin, hardware firms carry fixed factory commitments and seasonal retail inventory cycles; a missed financing close causes immediate insolvency within weeks
+    proof: Anki raised ~$200M (peaking at $1B+ valuation in 2017), sold 1.5M+ Cozmo/Vector/Overdrive robots, and reached ~$100M in 2017 revenue, yet thin toy-retail margins and robotics R&D burn left zero buffer—forcing an abrupt shutdown and 200+ layoffs on April 29, 2019 when a single late-stage funding round collapsed
+    src: https://ideaproof.io/failure/anki
+  - id: VC-286
+    subdomain: overfunded_burn_rate
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_priced_rounds_governance
+    stpa: overdone
+    if: Raising >$100M in fintech or checkout infrastructure before establishing broad merchant adoption and recurring transaction revenue
+    forbid: NEVER deploy massive marketing, brand, and headcount burn to project inevitability while organic merchant revenue remains minimal
+    unless: Capital is legally ring-fenced for regulatory reserve ratios rather than operating expenses
+    instead: Keep monthly operating burn bounded by verified net revenue and merchant retention so survival never depends on continuous mega-rounds
+    why: "Astronomical burn paired with tiny revenue makes a startup permanently 'default dead' and uninvestable when capital markets tighten, foreclosing down-rounds or gradual pivots before cash runs out"
+    proof: Fast (Domm Holland) raised ~$102M from Stripe (~$124-$125M total), burned cash rapidly on marketing and expansion while generating minimal revenue, and abruptly shut down in April 2022
+    src: https://techcrunch.com/2022/04/05/fast-shuts-doors-after-slow-growth-high-burn-precluded-fundraising-options/
+  - id: VC-288
+    subdomain: stockholder_agreements
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_priced_rounds_governance
+    stpa: omitted
+    if: Granting a founder or lead investor sweeping pre-approval vetoes over corporate actions and committee composition in a pre-IPO or private stockholder agreement.
+    forbid: NEVER hardcode pervasive board-displacing governance vetoes solely in an external stockholder agreement without charter backing or explicit DGCL § 122(18) statutory compliance.
+    unless: The agreement falls squarely under DGCL § 122(18) (effective Aug. 1, 2024) or survives as voidable rather than void when time-barred by laches.
+    instead: Place fundamental governance constraints in the certificate of incorporation (or dual-class charter provisions) or structure bilateral governance contracts expressly within DGCL § 122(18) boundaries.
+    why: Under DGCL § 141(a), external contracts that strip a board of core managerial authority face invalidation as overreaching governance constraints, even though the Delaware Supreme Court later treated such defects as voidable and laches-barred after a nine-year delay.
+    proof: "West Palm Beach Firefighters' Pension Fund v. Moelis & Co. (Del. Ch. Feb. 2024; rev'd on laches Del. Jan. 2026): Chancery struck down 18 founder veto categories under DGCL § 141(a), prompting DGCL § 122(18) enactment in Aug. 2024."
+    src: https://www.jonesday.com/en/insights/2026/02/delaware-supreme-court-reverses-imoelisi
+  - id: VC-290
+    subdomain: material_adverse_effect
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Suffering severe company-specific earnings deterioration alongside systemic regulatory compliance and data-integrity breakdowns during an M&A executory period.
+    forbid: NEVER conceal post-signing regulatory data-integrity failures, suppress compliance audits, or assume Delaware courts will never uphold an MAE termination.
+    unless: The performance dip is short-lived (months rather than years) or stems solely from general industry downturns excluded from the MAE definition without disproportionate target impact.
+    instead: Remediate compliance gaps before signing, maintain transparent post-signing regulatory reporting to the buyer, and avoid pausing FDA/compliance investigations to protect deal closing.
+    why: "A durationally significant, company-specific collapse combining steep multi-quarter earnings losses with systemic regulatory fabrication crosses Delaware's MAE threshold and independently breaches compliance covenants."
+    proof: "Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. 2018): First Delaware Chancery ruling upholding buyer MAE termination after Akorn suffered a 55% EBITDA decline and pervasive FDA data-integrity breaches, denying specific performance."
+    src: https://www.rlf.com/akorn-inc-v-fresenius-kabi-ag-delaware-court-of-chancery-finds-material-adverse-effect-allowing-buyer-to-terminate-merger-agreement/
+  - id: VC-291
+    subdomain: ma_remedies
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: Signing a public M&A merger agreement containing both a reverse termination fee (RTF) and a specific performance remedy favoring the target company.
+    forbid: NEVER treat a reverse termination fee as an automatic walk-away option price when the merger agreement grants the seller specific performance on committed financing.
+    unless: Specific performance is contractually conditioned on third-party debt financing availability or expressly excluded as a seller remedy.
+    instead: Eliminate specific performance via an explicit sole-and-exclusive-remedy cap if an option-style walkaway is intended, or complete exhaustive metric/bot diligence before waiving diligence conditions.
+    why: When specific performance is available for buyer breach, an RTF applies only to specified financing or regulatory failures; pretextual MAE or fraud claims cannot cap liability at the fee and expose the buyer to compelled closing.
+    proof: "Twitter, Inc. v. Musk (Del. Ch. 2022): Musk signed a $44B ($54.20/share) acquisition with a $1B RTF; facing an expedited specific-performance trial over alleged bot-metric claims, Musk closed at the full $44B price in Oct. 2022."
+    src: https://www.apslaw.com/its-your-business/2022/08/01/twitter-fingers-and-delawares-court-of-chancery/
+  - id: VC-303
+    subdomain: tax_83b_compliance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_cofounder_incorporation
+    stpa: omitted
+    if: Founders use self-serve incorporation tools (like Clerky or Cooley GO) to issue vested restricted stock and one co-founder misses the non-extendable 30-day 83(b) mailing deadline.
+    forbid: "NEVER mark a founder's restricted stock issuance as diligence-ready without verifying physical IRS 83(b) filing proof, and NEVER attempt retroactive backdating after day 30."
+    instead: Require every restricted stockholder to upload USPS Certified Mail receipts or IRS-stamped 83(b) copies within 30 days (or use managed filing tracking like Clerky Managed 83(b) Elections); if missed in the same calendar year, evaluate immediate counsel-led rescission/re-grant before valuation rises.
+    why: Without a timely 83(b) election (for which IRC Section 9100 late relief is unavailable), every vesting tranche creates compensatory ordinary income requiring corporate payroll/FICA tax withholding—turning an individual slip-up into unrecorded corporate IRS liability.
+    proof: "Legal500's corporate M&A tax analysis documents that missed founder 83(b) elections expose the issuing startup itself to IRS employer payroll-withholding penalties and interest, forcing acquirers during due diligence (e.g., on $20M-$40M exits) to impose multi-million-dollar indemnity escrows or price cuts."
+    src: https://www.legal500.com/intelligence/united-states/tax/the-missed-83(b)-election-is-your-companys-problem-too
   - id: VC-096
     subdomain: corporate_finance_real_options
     tier: A
@@ -1826,6 +2224,8 @@ walls:
     stpa: bad_timing
     if: Pre-launch founders deciding whether to pitch investors on a deck before building an MVP and testing customer demand.
     forbid: Do NOT fundraise pre-product or pre-metrics in hopes of avoiding investor judgment on weak revenue or launch traction.
+    unless: The venture is deep-tech, biotech, aerospace, or capital-intensive hardware requiring heavy R&D capital before any functional MVP can exist, and the founders have deep domain credentials.
+    instead: Ship a narrow, working MVP to real design-partner users and collect concrete usage, LOI, or revenue signals before opening a priced or SAFE fundraising process.
     why: Pre-metric fundraising is usually fear-based avoidance of discovering nobody wants the product; in ~97% of cases, launching an MVP with real customers and a growing metric provides vastly higher investor leverage and closes rounds dramatically faster.
     proof: "Michael Seibel and YC co-host, 'YC Founders Made These Fundraising Mistakes (Part 1)'—cites a founder who pitched 140 investors for 2 angel checks without growth versus raising a seed round in 1 week with growing metrics, noting an MVP with customers gives higher leverage ~97% of the time."
     src: https://www.youtube.com/watch?v=6606a2ka-jQ
@@ -1839,6 +2239,8 @@ walls:
     stpa: overdone
     if: A startup has accumulated modest initial usage (a few users) after substantial founder effort, yet growth and retention remain weak.
     forbid: "Do NOT let \"a little bit of traction\" and sunk-cost loss aversion keep you grinding on an idea that lacks real product-market fit."
+    unless: Initial users exhibit deep retention, genuine organic pull, and steady percentage compounding (5–10%+ WoW) that simply starts from a small absolute denominator.
+    instead: Set an explicit, time-boxed retention and growth milestone (e.g., 8–12 weeks); if active cohorts fail to stick or refer organically by the deadline, execute a decisive pivot.
     why: "While an outright total failure lets founders declare idea bankruptcy immediately with zero regret, a trickle of traction feeds loss aversion and traps founders in the \"uncanny valley of product-market fit\" for long periods."
     proof: "Dalton Caldwell (Y Combinator partner), \"All About Pivoting\", noting from YC batches that immediate total-failure ideas give founders an advantage over \"uncanny valley of product-market fit\" startups with a few users that trap talented teams for years."
     src: https://www.youtube.com/watch?v=8pNxKX1SUGE
@@ -1852,6 +2254,8 @@ walls:
     stpa: bad_timing
     if: Weighing whether to persist with a struggling startup based on motivational stories of eventual long-term breakthroughs.
     forbid: "Do NOT use inspirational \"never give up, succeeded after 5 years\" founder anecdotes to justify delaying a pivot."
+    unless: Retention metrics, unit economics, and user pull are measurably improving each quarter toward a clear inflection point rather than stagnating on unchanging assumptions.
+    instead: Base persist-or-pivot decisions on falsifiable cohort retention curves and customer-willingness-to-pay tests rather than survivor-biased founder anecdotes.
     why: Survivorship-bias anecdotes mask base-rate probabilities just like lottery-winner stories; treating outliers as an operating strategy displaces statistical decision-making and accountability.
     proof: "Dalton Caldwell (Y Combinator partner), \"All About Pivoting\", likening 5-year persistence anecdotes to someone winning the lottery after playing daily for 5 years—true stories that are statistically non-actionable."
     src: https://www.youtube.com/watch?v=8pNxKX1SUGE
@@ -2047,6 +2451,8 @@ walls:
     stpa: bad_timing
     if: Preparing to start a company or pitching early-stage investors before you have built a product and validated real user demand.
     forbid: DO NOT spend pre-product time mastering intricate startup legal and financing mechanics like convertible notes, employee agreements, or class FF stock.
+    unless: Executing essential day-one incorporation hygiene—forming a Delaware C-Corp, putting 4-year co-founder vesting with 1-year cliffs in place, filing IRS 83(b) elections within 30 days, and signing IP assignment.
+    instead: Use standard unmodified templates (such as YC post-money SAFEs and Clerky/Cooley GO formation docs) for basic day-one corporate hygiene and spend all remaining cycles building and talking to users.
     why: Over-indexing on legal and cap-table minutiae distracts from making something people want and signals to seasoned investors that the founder is imitating superficial startup mechanics rather than solving a real user problem.
     proof: "Paul Graham ('Before the Startup') states that meeting an undergrad who knows all about convertible notes, employee agreements, and class FF stock sets off alarms for Y Combinator partners rather than impressing them."
     src: https://paulgraham.com/before.html
@@ -2060,6 +2466,8 @@ walls:
     stpa: bad_timing
     if: Immediately after executing a Letter of Intent (LOI) on a small-to-lower-middle-market business acquisition.
     forbid: DO NOT delay launching Quality of Earnings (QofE) financial diligence behind legal drafting or other workstreams after signing an LOI.
+    unless: A pre-LOI financial review already surfaced a known deal-breaker regulatory or title defect that must be cleared first before spending QoE fees.
+    instead: Engage the QoE accountant on day one post-LOI—before paying legal counsel to draft the definitive APA/SPA—so verified EBITDA and NWC pegs drive the contract terms.
     why: The Quality of Earnings review is the workstream most likely to uncover deal-killing misstatements; running it late means you burn substantial legal and advisory fees and weeks of time before discovering the deal is unviable.
     proof: "Chris Barrett, CPA (Midwest CPA) in \"How Can Financial Due Diligence Help YOU as a Business Buyer?\" explains kicking off QofE right after LOI so fatal deals die early before racking up other fees."
     src: https://www.youtube.com/watch?v=4M7DHFNu70k
@@ -2177,6 +2585,8 @@ walls:
     stpa: bad_timing
     if: When progressing an acquisition target from initial outreach toward a Letter of Intent / Heads of Terms.
     forbid: DO NOT commission full post-Heads-of-Terms professional due diligence before collecting and screening high-level financial data pre-Heads-of-Terms.
+    unless: A seller refuses any pre-LOI financial disclosure in a competitive auction, in which case keep the LOI brief, non-binding, and expressly conditioned on satisfactory QoE verification.
+    instead: Run a lightweight pre-LOI screen using 3 years of tax returns, monthly P&Ls, and customer concentration tables before committing funds to third-party QoE and legal counsel.
     why: Engaging third-party financial and legal DD teams before verifying baseline financials burns tens of thousands in sunk advisory fees, creates deal fatigue, and damages seller relationships when fundamental deal-breakers emerge late.
     proof: "Paul Seabridge ('Due Diligence Doesn't Kill Deals — Bad Deals Do'): describes using staged due diligence prior to any financial offer or Heads of Terms so the buyer does not spend £50k on advisors to discover a £5M deal does not work."
     src: https://www.youtube.com/watch?v=zuR5e4oE1I4
@@ -2203,6 +2613,8 @@ walls:
     stpa: wrong_regime
     if: When translating financial and legal due diligence findings into the Share Purchase Agreement (SPA) and purchase price mechanism.
     forbid: DO NOT pay a flat fixed cash price when diligence uncovers high customer concentration, specific legal liabilities, or working-capital volatility instead of structuring earn-outs, specific SPA indemnities, or completion-accounts adjustments.
+    unless: The acquisition uses SBA 7(a) debt (which prohibits earnouts) or integrates the target into a HoldCo platform where cross-sold revenues cannot be cleanly separated, in which case use price reductions, escrows, or forgivable seller notes.
+    instead: Replace flat cash at closing with an indemnity escrow, a forgivable seller note tied to verified customer retention, or a clearly defined gross-profit earnout.
     why: Failing to tie discovered risks to specific contractual protections leaves the buyer absorbing 100% of post-close customer attrition, pre-close legal claims, or seasonal working-capital shortfalls out of pocket after losing all negotiation leverage.
     proof: "Paul Seabridge ('Due Diligence Doesn't Kill Deals — Bad Deals Do'): details mapping DD findings directly into deal structure—tying high customer concentration to earn-outs, identified legal risks to specific SPA indemnities, and working-capital volatility to completion accounts."
     src: https://www.youtube.com/watch?v=zuR5e4oE1I4
@@ -2294,6 +2706,8 @@ walls:
     stpa: omitted
     if: When preferred holders push through an M&A exit where common receives zero, relying on an eventual fair-price defense to avoid damages.
     forbid: DO NOT skip an independent common-focused sale process in an underwater exit merely because pre-deal math suggests common stock is worth zero.
+    unless: Independent valuation and an unconflicted special committee confirm zero going-concern or option value for common equity after testing bona fide standalone and strategic alternatives.
+    instead: Commission an independent valuation analysis and run a clean special-committee sale process before closing any zero-to-common exit so the board satisfies fair dealing as well as fair price.
     why: Failing the fair-dealing prong denies dismissal under Business Judgment Rule and forces directors through full entire-fairness trial litigation—winning zero damages only after proving $0 standalone common value in court.
     proof: In In re Trados Inc. Shareholder Litigation, 73 A.3d 17 (Del. Ch. 2013), Vice Chancellor Laster ruled the $60M merger process was unfair to common stockholders under entire fairness, sparing defendants monetary damages only after full trial proved common stock had zero pre-merger economic value.
     src: https://corpgov.law.harvard.edu/2023/02/01/conflicting-fiduciary-duties-and-fire-sales-of-vc-backed-start-ups/
@@ -2362,6 +2776,181 @@ walls:
     why: Fast-moving Series A/growth rounds and ROFR windows close before deal-by-deal LPs wire commitments, locking syndicate leads out of their highest-upside winners.
     proof: "Alex Pattis (Riverside Ventures / Last Money In, Starter Story) identified this \"allocation paradox\": even with strong founder relationships in breakout portfolio companies, syndicates miss follow-on rounds when ROFRs and slow LP commitment speeds clash with fast institutional closes."
     src: https://www.youtube.com/watch?v=p3xa6mpxvOY
+  - id: VC-261
+    subdomain: customer_concentration
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: Acquiring or scaling a vertical SaaS or B2B vendor where more than 30% of ARR or revenue sits under a single corporate/franchise umbrella
+    forbid: DO NOT underwrite a private equity exit multiple or leveraged buyout assuming a dominant anchor customer (>=50% of revenue) will remain a passive buyer rather than build in-house
+    unless: "The anchor customer holds a locked-in long-term sole-source contract with punitive termination fees exceeding the deal's remaining debt balance"
+    instead: Secure multi-year minimum volume/exclusivity covenants or price the deal for standalone cash-flow payback and aggressive customer diversification before relying on an exit
+    why: An anchor customer controlling 60% of revenue holds existential leverage and compelling build-vs-buy economics; launching an internal replacement weeks before closing kills institutional buyer appetite instantly and triggers IP disputes
+    proof: Raj Mahajan scaled SuperSalon from $4M ARR ($7M revenue) at his 2015 search-fund buyout to $11M ARR, but ~60% of revenue sat with Regis/Supercuts; weeks before a lucrative late-2019 PE exit, Regis announced a competing in-house product, killing the exit and sparking IP/whistleblower litigation.
+    src: https://acquiringminds.co/articles/raj-mahajan-supersalon
+  - id: VC-265
+    subdomain: holdco_incentive_alignment
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: Structuring an acquisition of a founder-led business that will be integrated or cross-sold inside a serial acquirer or HoldCo group.
+    forbid: NEVER bridge lower-middle-market valuation gaps with multi-year single-entity EBITDA earnouts when integrating founders into a HoldCo platform.
+    unless: The acquired entity operates 100% standalone with ring-fenced P&L, zero shared services, and zero cross-entity pricing or staffing transfers.
+    instead: Roll 15%-30% of seller proceeds into HoldCo/group-level equity alongside clean upfront cash or capped seller notes tied strictly to transition milestones.
+    why: "Standalone earnouts turn every corporate decision—shared IT, cross-selling, pricing changes, or overhead allocation—into a zero-sum battle over the seller's payout, causing founders to game short-term margin or check out early."
+    proof: On Buyers & Builders, Tim Ringel (Meet The People, 10 acquisitions) reported avoiding earnouts entirely in favor of group equity because standalone earnouts create post-close overhead/pricing disputes and founder disengagement.
+    src: https://www.youtube.com/watch?v=VF92QOcbKKE
+  - id: VC-266
+    subdomain: holdco_capital_pacing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: bad_timing
+    if: Operating a permanent-capital HoldCo acquiring sub-scale SMBs or internet businesses with key-person risk and cyclical margins.
+    forbid: NEVER underwrite micro-cap or SMB HoldCo acquisitions on aggressive senior bank debt and rapid roll-up cadence without digestion periods.
+    unless: Acquired assets are mission-critical enterprise Vertical Market Software with <5% gross churn and contractual multi-year inflation escalators.
+    instead: "Enforce a 'Go Fast, Go Slow' digestion cadence funded by internal cash flow and seller-financed notes with low senior leverage."
+    why: Small-business and internet HoldCos inherit fragile operator bandwidth and moat compression; high-fixed-charge bank debt removes the cash buffer needed when an acquired founder departs or platform economics shift.
+    proof: "Chenmark's operating manual avoids institutional debt traps via internal cash generation and seller notes, contrasting with micro-cap HoldCos like Tiny Ltd. that suffered steep drawdowns after piling corporate leverage onto volatile internet/Shopify assets."
+    src: https://www.colinkeeley.com/blog/chenmark-holding-company-operating-manual-boat-tours-to-dough-manufacturing
+  - id: VC-271
+    subdomain: sba_acquisition_financing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Accepting an SBA-financed LOI on a growing online business where lender underwriting can stretch past 60–90 days
+    forbid: DO NOT lock an e-commerce or SaaS deal into open-ended SBA 7(a) exclusivity without strict financing milestones and a pre-agreed growth-adjustment or drop-dead clause.
+    unless: The business has flat/declining earnings and no competing cash buyers in the pipeline.
+    instead: Set hard 30/60-day SBA commitment milestones with automatic exclusivity termination on buyer application errors, and specify whether trailing-twelve-month earnings reset at close.
+    why: Paperwork errors restart SBA underwriting clocks for months; if the target grows rapidly during the freeze, the locked LOI price diverges sharply from market value, creating acute seller remorse and deal-breaking re-trades.
+    proof: "On Quiet Light Podcast, buyer Karl Selle's SBA loan application error stalled underwriting for 7.5 months and collapsed the original deal structure; during the delay seller Kevin's business grew by ~$400,000 in value, forcing a $160,000 upward price adjustment to salvage closing."
+    src: https://quietlight.com/what-not-to-do/
+  - id: VC-272
+    subdomain: sba_acquisition_financing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Selling an asset-light SaaS, content, or e-commerce brand to a buyer financing the acquisition with an SBA 7(a) loan
+    forbid: NEVER rely on an SBA-backed buyer whose lender lacks documented closed-deal volume in asset-light digital, SaaS, or e-commerce acquisitions.
+    unless: Buyer provides 100% non-SBA cash or committed private credit funding with zero bank collateral underwriting.
+    instead: Require pre-qualification from a specialist digital-M&A SBA lender (experienced in intangible goodwill collateral and online P&Ls) before granting exclusivity.
+    why: Generalist brick-and-mortar SBA loan officers balk at intangible assets, remote contractors, and zero hard collateral late in underwriting, triggering sudden credit rejections or fearful buyer walkaways.
+    proof: "On Quiet Light Podcast (\"Bootstrap to Exit — Rich Ruddie Does It Right\"), Rich Ruddie's earlier sale collapsed in financing diligence because the buyer worked with a traditional SBA banker unfamiliar with asset-light digital businesses, spooking the buyer into walking away."
+    src: https://quietlight.com/podcast/bootstrap-to-exit-rich-ruddie-does-it-right/
+  - id: VC-273
+    subdomain: deal_governance_stakeholders
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Advancing an LOI to definitive purchase agreement on a sub-$5M online business exit with family-owned sellers or small family-office buyers
+    forbid: "DO NOT enter exclusive APA drafting without confirming every silent decision-maker (co-founders, spouses, family counsel) and verifying the backing fund's current liquid capital."
+    unless: All equity holders have executed a binding drag-along consent and buyer deposits a non-refundable earnest-money escrow at APA signing.
+    instead: "Surface all family/board/attorney veto holders during the initial LOI call and obtain current liquid-fund confirmation from the buyer's managing partner before halting other buyer outreach."
+    why: Unvetted personal advisors and family counsel inject late-stage adversarial redlines without deal-market context, while thin family-office funds face sudden capital calls that evaporate liquidity weeks before wire day.
+    proof: "On Quiet Light Podcast, Ramon Van Meer detailed an earlier $750,000 deal under contract killed at the 11th hour when his attorney parents and wife intervened on legal terms, and a later LOI collapsing two weeks before close when the buyer's family fund lost liquidity."
+    src: https://quietlight.com/podcast/ramon-van-meer/
+  - id: VC-282
+    subdomain: spac_valuation_leverage
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_distressed_lbo_restructuring
+    stpa: overdone
+    if: A cash-burning growth startup uses a SPAC merger to go public on aggressive multi-year revenue projections and replaces redeemed trust cash with high-interest debt.
+    forbid: DO NOT close a de-SPAC listing with high cash redemptions by backfilling the balance sheet with expensive senior debt predicated on hockey-stick forward projections.
+    instead: Establish a hard minimum-cash closing condition that survives 80%+ SPAC redemptions, raise committed non-redeemable PIPE equity first, and cut fixed burn to match post-close cash before listing.
+    why: High SPAC redemptions starve the combined company of projected cash while public-market disclosure and delisting mechanics prevent quiet recapitalizations, leaving senior lenders to wipe out equity and force fire-sale administration.
+    proof: Babylon Health raised $1.2B+ and went public via SPAC at ~$4.2B in Oct 2021, suffered stock collapse and NYSE delisting as losses mounted, filed U.S. Chapter 7 in August 2023, and saw UK operations sold in administration for ~$620,000, wiping out equity holders.
+    src: https://www.forbes.com/sites/katiejennings/2023/09/19/bankrupt-digital-health-company-babylon-sells-uk-assets-for-just-620000/
+  - id: VC-284
+    subdomain: overvaluation_feature_moat
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_priced_rounds_governance
+    stpa: overdone
+    if: A point-solution checkout or payments startup raises nearly $1B at decacorn multiples against sub-$30M revenue while incumbents bundle the same feature natively.
+    forbid: NEVER benchmark private valuation at >100x ARR for a standalone checkout feature or commit to >$1B acquisitions before proving organic merchant retention against platform incumbents.
+    instead: Anchor late-stage fundraising strictly to net dollar retention and gross-profit multiples comparable to public payment processors, and validate standalone distribution before committing capital to non-core M&A.
+    why: Raising at an $11B valuation on <$30M revenue creates an insurmountable valuation overhang that blocks future down-round bridges, invites governance battles, and forces catastrophic layoffs when merchant acquisition subsidies end.
+    proof: Under Ryan Breslow, Bolt Financial raised nearly $1B at an $11B valuation despite annual revenue reportedly under $30M, announced an aborted $1.5B acquisition of crypto firm Wyre, and subsequently suffered severe valuation markdowns, leadership exits, and repeated layoffs.
+    src: https://ideaproof.io/failures/fintech
+  - id: VC-296
+    subdomain: advisor_liability
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Retaining an investment bank to run an M&A sale process where the bank holds or solicits buy-side financing mandates from prospective acquirers.
+    forbid: NEVER let a sell-side financial advisor pitch buy-side staple financing or manipulate valuation ranges downward to win buyer-side fees without independent board oversight and second-advisor checks.
+    instead: Ban sell-side advisors from pitching staple financing during the sale process, mandate early written conflict disclosures, and retain an unconflicted second advisor to run independent valuation and negotiation work.
+    why: Charter exculpation under DGCL § 102(b)(7) shields directors for duty-of-care breaches but does not protect a conflicted financial advisor that knowingly exploits an informational vacuum to skew a sale for buy-side fees.
+    proof: "In re Rural/Metro Corp. Stockholders Litig. (Del. Ch. 2014; aff'd Del. 2015): Although directors were exculpated under § 102(b)(7), sell-side advisor RBC Capital Markets was held liable for $75.8M (83% of deal damages) for skewing valuations while chasing Warburg Pincus buy-side financing."
+    src: https://www.mcguirewoods.com/client-resources/alerts/2014/10/ruralmetro-financial-advisor-hit-with-damages/
+  - id: VC-297
+    subdomain: revlon_sale_process
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Running a public company sale process led by a founder-CEO who has undisclosed personal liquidity needs or back-channel ties to a private equity bidder.
+    forbid: NEVER allow a conflicted CEO seeking personal liquidity to tilt a sale process toward a preferred PE buyer or withhold material buyer communications from the board and proxy statement.
+    unless: Buyer liability for aiding and abetting fails unless plaintiffs prove the acquirer actively and knowingly participated in the fiduciary/disclosure breach (a bar tightened in Mindbody and Columbia Pipeline).
+    instead: Require immediate disclosure of all executive liquidity motives and buyer contacts to an independent transaction committee, bar CEO-only back-channel pricing talks, and include full process disclosures in proxy materials.
+    why: When an officer secretly favors one bidder for personal liquidity and omits material process facts from the proxy, the fiduciary suffers personal Revlon and disclosure liability even when the acquirer avoids aiding-and-abetting damages.
+    proof: "In re Mindbody, Inc. S'holder Litig. (Del. Ch. 2023; Del. Dec. 2024): In Vista Equity's $1.9B ($36.50/share) buyout, the Delaware Supreme Court affirmed CEO Richard Stollmeyer's Revlon/disclosure breach liability while reversing buyer aiding-and-abetting liability absent knowing participation."
+    src: https://www.potteranderson.com/insights/cases/in-re-mindbody-inc-sholder-litig-no-484-2023-del-dec-2-2024-valihura-j
+  - id: VC-300
+    subdomain: cofounder_equity_protection
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_cofounder_incorporation
+    stpa: omitted
+    if: Co-founders start in an informal LLC or unstandardized entity and later convert into a Delaware C-Corp to raise venture capital.
+    forbid: NEVER hold founder equity in an ad-hoc LLC without explicit anti-dilution, pro-rata conversion, and protective voting provisions prior to a Delaware C-Corp reorganization.
+    instead: Incorporate directly as a Delaware C-Corp using standardized formation documents (e.g., Clerky or Cooley GO) or mandate unanimous/supermajority consent for entity conversions and share issuances that alter founder ownership ratios.
+    why: Without contractual protection across an entity conversion, controlling insiders can issue new C-Corp shares solely to themselves and dilute an estranged co-founder to near zero, triggering multi-year litigation and massive retroactive settlements.
+    proof: "Eduardo Saverin provided $19,000 in early Facebook capital for roughly 30% of the initial Florida LLC; during the 2004 Delaware C-Corp reorganization, Saverin's stake was selectively diluted below 0.05%, sparking a 2005 lawsuit settled in 2009 for shares worth billions at IPO."
+    src: https://www.equitymethods.com/articles/dilution-what-to-know-today-about-what-could-happen-tomorrow/
+  - id: VC-302
+    subdomain: vesting_acceleration
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_cofounder_incorporation
+    stpa: bad_timing
+    if: Founders draft Restricted Stock Purchase Agreements or executive option grants and decide how unvested shares behave upon a company acquisition.
+    forbid: DO NOT put single-trigger vesting acceleration (100% acceleration solely upon acquisition closing) into founder or early-team equity agreements.
+    instead: Use standard double-trigger acceleration (the Clerky and Cooley GO default), requiring both a change of control AND termination without cause or resignation for good reason within 9-18 months post-closing.
+    why: Single-trigger acceleration removes all financial retention hooks on day one of an acquisition, causing acquirers to walk away, slash the purchase price, or force messy retention-escrow re-vesting holdbacks during M&A closing.
+    proof: "Both Clerky's standard post-incorporation setup and Cooley GO warn that institutional VCs and acquirers treat single-trigger acceleration as an M&A deal killer, making double-trigger acceleration (requiring both acquisition and qualifying termination) the venture market standard."
+    src: https://www.cooleygo.com/what-are-single-and-double-trigger-acceleration-and-how-do-they-work/
   - id: VC-054
     subdomain: cofounder_governance
     tier: B
@@ -2492,3 +3081,150 @@ walls:
     why: Sellers view unsupported price cuts as bad-faith bargaining and walk away, whereas objective third-party findings on EBITDA shortfalls or NWC variances shift negotiating leverage and substantially raise retrade success.
     proof: Chris Barrett, CPA (Midwest CPA) notes that retrading a deal after uncovering lower EBITDA or different NWC requirements is far more likely to succeed when backed by a detailed third-party QofE analysis.
     src: https://www.youtube.com/watch?v=4M7DHFNu70k
+  - id: VC-287
+    subdomain: cofounder_vesting_and_dead_equity
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_cofounder_incorporation
+    stpa: omitted
+    confirmations: 2
+    if: Splitting equity among startup co-founders at company formation before multi-year commitment and roles are battle-tested
+    forbid: NEVER issue unrestricted co-founder shares on day one without a 4-year vesting schedule, 1-year cliff, and written buyback rights
+    unless: A founder is purchasing preferred shares solely for independently valued cash or hard IP assets with zero ongoing labor expectation
+    instead: Execute Restricted Stock Purchase Agreements with 4-year reverse vesting, a 1-year cliff (0% before month 12), and at-cost repurchase rights upon departure
+    why: Unvested founder equity creates toxic dead equity if a partner quits early, paralyzing future VC rounds and inviting multi-million-dollar fiduciary-duty lawsuits if remaining founders try to dilute or expel the departing partner
+    proof: "Snapchat's lack of formal vesting and protective documentation for early co-founder Reggie Brown resulted in a wrongful-ouster lawsuit and a $157.5M cash settlement; Eduardo Saverin's ~30% unvested Facebook stake led to litigation settled for ~4-5% equity | Also confirmed by: Carta cohort data shows ~23% of co-founders depart within 3 years (30%-35%+ by years 5-7), and EquityMatrix's postmortem study found that without vesting, depar"
+    src: https://equitymatrix.io/blog/cofounder-departure-outcomes-study
+  - id: VC-275
+    subdomain: customer_concentration_risk
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: bad_timing
+    if: Preparing an e-commerce or wholesale-hybrid brand for a 3x–5x EBITDA exit where a single account dominates revenue and the founder holds the pricing/vendor relationships
+    forbid: DO NOT launch an e-commerce exit process when >25–30% of revenue sits with one uncontracted wholesale client personally managed by the founder.
+    unless: The seller is willing to lock 40–50% of purchase price into a multi-year retention earnout or accept a distressed ~1.5x–2x multiple.
+    instead: Lock the top account into a multi-year assignable contract, shift account ownership to a non-founder team with documented SOPs, and grow diversified DTC/mid-tier accounts below 20% concentration prior to listing.
+    why: If a single uncontracted customer represents 40% of revenue and answers only to the departing founder, losing that account post-close wipes out nearly 100% of net profit, forcing buyers to walk away or impose massive earnout/price haircuts.
+    proof: An $8M-revenue e-commerce business with 40% of revenue from one uncontracted wholesale client personally managed by the founder (plus unnormalized EBITDA and no working capital model) faced walkaways/retrades until an 18-month diversification and SOP remediation added $1.2M to its final exit price.
+    src: https://frakfinance.com/case-studies/ecommerce-exit-planning-valuation
+  - id: VC-277
+    subdomain: customer_data_verification
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Acquiring a consumer fintech or SaaS platform valued primarily on active user count or top-of-funnel subscriber scale
+    forbid: DO NOT accept anonymized or third-party-exported customer user counts in confirmatory M&A diligence without verifying raw production database hashes and engagement cohorts.
+    unless: Valuation is anchored solely on audited net cash flow rather than user-base multiples and independent payment-processor receipts confirm active paying users.
+    instead: Require direct read-only inspection of production database tables, email/SMS delivery logs, and third-party analytics inside a neutral escrow/clean-room prior to definitive signing.
+    why: Offline CSV user exports sent through an external vendor can be synthetically padded at trivial cost; without production DB and delivery-log verification, acquirers overpay for phantom users that produce zero post-close retention.
+    proof: "During due diligence for JPMorgan Chase's $175M acquisition of Frank, founders Charlie Javice and Olivier Amar paid a professor to generate synthetic user records masking <300,000 real users behind a claimed 4.25M student base, resulting in SEC securities fraud charges."
+    src: https://www.sec.gov/newsroom/press-releases/2023-74
+  - id: VC-285
+    subdomain: pre_launch_capital_allocation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_priced_rounds_governance
+    stpa: bad_timing
+    if: A consumer media or app venture raises over $1B upfront from blue-chip backers to pre-fund expensive content and lock in a narrow single-context thesis before public testing.
+    forbid: NEVER commit >$1B in upfront production and licensing spend to a consumer subscription product without first validating organic retention and paid conversion against free incumbents in a small market beta.
+    instead: Launch an inexpensive regional MVP with limited content to measure Day-30 paid retention and shareability before unlocking multi-hundred-million-dollar content commitments.
+    why: Massive pre-launch capital eliminates the feedback loop of lean iteration and traps the product in rigid assumptions—so a single behavioral shift or free substitute (like TikTok or YouTube) instantly invalidates the entire thesis.
+    proof: Founded by Jeffrey Katzenberg and Meg Whitman, Quibi raised ~$1.75B-$1.8B for mobile-only sub-10-minute subscription shows, launched in 2020 into COVID-19 lockdowns that eliminated commuting, and shut down in October 2020 after ~6 months, returning ~$350M to investors.
+    src: https://ideaproof.io/startup-failure-database/cause/no-market-need
+  - id: VC-293
+    subdomain: revlon_sale_process
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    if: "Conducting a corporate sale or change-of-control auction after a company's breakup or acquisition becomes inevitable amid competing bids."
+    forbid: NEVER grant a favored white-knight bidder crown-jewel asset lock-ups or bidding-chilling fees to protect non-stockholder constituencies once a sale or breakup is inevitable.
+    unless: The board is legitimately executing a standalone long-term business strategy and has not initiated a sale or breakup triggering Revlon enhanced scrutiny.
+    instead: Act as a neutral auctioneer solely maximizing immediate stockholder value, maintaining equal access across competing bidders and reserving deal protections only to elicit materially higher bids without foreclosing superior offers.
+    why: Once breakup or sale is inevitable, board duties shift from corporate defense to maximizing short-term stockholder price; favoring a white knight with an underpriced crown-jewel option to appease noteholders fails Revlon scrutiny.
+    proof: "Revlon, Inc. v. MacAndrews & Forbes (Del. 1986): Revlon gave Forstmann Little an asset lock-up and $25M fee at $57.25/share to block Pantry Pride's $58/share hostile bid; the Delaware Supreme Court invalidated the lock-up as a Revlon breach."
+    src: https://law.justia.com/cases/delaware/court-of-chancery/1985/501-a-2d-1239-4.html
+  - id: VC-294
+    subdomain: board_process
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Evaluating a transformative M&A buyout initiated unilaterally by the CEO at a proposed per-share price without prior market testing.
+    forbid: "NEVER approve a merger agreement in a single rushed board meeting without reading the contract text, obtaining independent valuation analysis, or testing the CEO's buyout price."
+    instead: Circulate deal agreements ahead of time, commission an independent valuation opinion, hold multi-session deliberations documenting intrinsic value and market-check logic, and include a DGCL § 102(b)(7) charter exculpation clause.
+    why: Business judgment deference protects informed decision-making only; rubber-stamping an unvetted CEO-sourced deal in two hours without reading the agreement or assessing intrinsic value constitutes gross negligence breaching the duty of care.
+    proof: "Smith v. Van Gorkom, 488 A.2d 858 (Del. 1985): Trans Union directors approved a $55/share ($690M) sale in a 2-hour meeting without reading the merger agreement or getting a valuation, leading to a ~$23.5M liability settlement and DGCL § 102(b)(7)."
+    src: https://www.rlf.com/wp-content/uploads/2020/05/5494_Insights-0412_Reprint-2.pdf
+  - id: VC-274
+    subdomain: sba_acquisition_financing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    if: Selling a search-driven content site ($20K–$50K+/mo) where the lead buyer requires multi-month SBA underwriting
+    forbid: NEVER pause traffic diversification or take an exclusive single-buyer bet on an SBA-contingent content site exit without keeping backup cash bidders warm.
+    unless: Lead buyer waives financing contingencies with an all-cash proof of funds and a 14-day close.
+    instead: Maintain competitive backup offers in reserve and keep publishing/diversifying traffic throughout diligence so neither a financing denial nor a mid-diligence traffic wobble strands the seller at zero.
+    why: "Lengthy SBA underwriting exposes single-channel SEO assets to mid-deal algorithm fluctuations; if the sole buyer's loan fails simultaneously, the seller must relist into a stale market with visibly damaged TTM metrics."
+    proof: "On Quiet Light Podcast (\"Incredible Exits: From Zero to a High Six-Figure Exit in Just 3 Years\"), Michael Donovan's $40,000/month content site saw its first deal die during SBA lender approval alongside a traffic dip, forcing a full relaunch and relisting before closing on the second attempt."
+    src: https://quietlight.com/podcast/incredible-exits-from-zero-to-a-high-six-figure-exit-in-just-3-years/
+  - id: VC-281
+    subdomain: hardware_capital_funnel
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_seed_safes_dilution
+    stpa: wrong_regime
+    if: Planning initial capitalization and go-to-market runway for a venture-scale consumer hardware startup
+    forbid: NEVER treat a sub-$500K crowdfunding campaign as sufficient capital validation for a consumer hardware business that still requires tooling, FCC/CE certification, and Series A follow-on funding
+    unless: High-margin niche B2B instruments or hobbyist kits bootstrapped profitably from small-batch direct orders without institutional venture expectations
+    instead: Budget full end-to-end capitalization from EVT/DVT tooling and FCC/CE lab re-tests through first profitable production run and inventory working capital before committing to hardware launch
+    why: "Small crowdfunding raises demonstrate early-adopter curiosity while leaving founders stranded in the 'hardware valley of death'—post-campaign with public delivery liabilities, uncertified radios, unfunded tooling, and a 76% probability of failing to raise Series A/B follow-on capital"
+    proof: "CB Insights' consumer hardware cohort analysis showed a median crowdfunding raise of only $210,000 (insufficient for tooling and production), only 24% of startups raising a second round versus 46% for tech generally, and 97% of tracked consumer hardware companies either dying or becoming non-exitable zombie companies"
+    src: https://www.cbinsights.com/research/report/hardware-startups-failure-success/
+  - id: VC-299
+    subdomain: cofounder_equity_split
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_cofounder_incorporation
+    stpa: omitted
+    if: Two co-founders are splitting initial equity at formation before validating long-term operational commitment, role authority, and fundraising dilution paths.
+    forbid: DO NOT default to an unvested 50/50 equity split merely to avoid difficult conversations about CEO authority or asymmetric contributions.
+    instead: Weight equity by concrete role responsibility and capital/risk contribution (such as the 55%/45% median unequal two-founder split in Carta data) and pair every share with 4-year reverse vesting and clear decision tie-breakers.
+    why: A reluctant 50/50 split turns operational disagreements into mutual vetoes and locks unearned equity with a departing founder, creating cap-table gridlock that forces ousters and deters institutional investors.
+    proof: "Zipcar co-founders Robin Chase and Antje Danielson opted for a quick unvested 50/50 split in 2000, leading to management deadlock and Danielson's ouster; Carta data confirms unequal splits remain the majority (~54%+) among two-founder teams, clustering around a 55%/45% median split."
+    src: https://mucker.com/blog/compensation-benchmarks-early-stage-startups-from-carta/
+  - id: VC-304
+    subdomain: advisor_equity_sizing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_cofounder_incorporation
+    stpa: overdone
+    if: Early-stage founders negotiate advisory agreements with angel connectors, industry names, or prospective mentors before raising a priced round.
+    forbid: "NEVER grant casual advisors 1%+ of company equity or write floating percentage promises (e.g., \"0.5% of the company\") into advisor agreements instead of fixed share counts."
+    instead: Benchmark advisor grants against Carta/FAST norms (median 0.25% total, 0.1%-0.25% light, 0.25%-0.5% strategic, up to 1.0% only at the 90th percentile), convert to a fixed option share count at grant date, and vest monthly over 12-24 months without a 1-year cliff.
+    why: Floating percentages create dilution math disputes across option pool expansions, while bloated 1%+ advisor stakes and 4-year/1-year-cliff employee templates misalign front-loaded advisory work and signal cap-table naivety to Series A investors.
+    proof: Carta compensation benchmarks show the median pre-seed/early startup advisor grant is 0.25% (with 1% at the 90th percentile), while Cooley GO and FAST guidelines warn against floating percentage language and 4-year/1-year-cliff employee schedules for 12-24 month advisor engagements.
+    src: https://www.cooleygo.com/advice-advisor-option-grants/

@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Restaurants, Retail & Franchising
 focus: Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion
 stats:
-  total: 122
+  total: 125
   code_provable: 1
-  informal_only: 121
-  diamond_s3: 14
+  informal_only: 124
+  diamond_s3: 16
 walls:
   - id: RETAIL-030
     subdomain: bankruptcy_executory_noncompete_rejection
@@ -118,6 +118,32 @@ walls:
     why: "Unlike US antitrust focused on consumer welfare, competitor-protection statutes ban below-cost pricing by any firm with 'superior market power' relative to SMEs without requiring noticeable market impact or causal link—making even passive shelf-price holds during rival-induced supplier cost hikes illegal."
     proof: "WilmerHale International Competition Law Update (Dec 2002) on Bundeskartellamt & German Federal Supreme Court (BGH) vs. Wal-Mart: BGH reversed the Düsseldorf Court of Appeals and upheld the FCO ban under Section 20(IV)(2) GWB on selling sugar and milk below purchase cost even where wholesale costs jumped via Aldi/Lidl supplier pressure, stripping Wal-Mart's core EDLP weapon ahead of its ~$1B 2006 exit."
     src: https://www.wilmerhale.com/-/media/069fe75c775e4484af2fd44531ff365d.pdf
+  - id: RETAIL-187
+    subdomain: slotting_and_free_fills
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Entering regional or national grocery chains that demand upfront slotting allowances and opening free-fill inventory per store per SKU.
+    forbid: NEVER sign an unnegotiated 1-case-per-store free fill or $50/store/SKU slotting contract without capping free-fill billbacks at net wholesale cost rather than list price.
+    unless: Unless the retailer waives upfront cash slotting in exchange for a self-liquidating TPR scan promo funded strictly from realized unit pull.
+    instead: Negotiate slotting down toward $30/store/SKU, cut free fills to 1/2 case per item or 2 of 3 SKUs, and contractually anchor free-fill deductions to net wholesale cost.
+    why: Distributors frequently process free-fill chargebacks at full list price while retailers demand 1 full case per SKU upfront, draining working capital before repeat velocity is proven.
+    proof: "Startup CPG's retail slotting guide documents chains requesting up to $50/store/SKU and 1 full case/store/SKU free fill, with brands bleeding cash when free-fill chargebacks bill at list price instead of wholesale."
+    src: https://startupcpg.com/ready-for-retail-slotting-watchouts-and-what-to-do-about-them/
+  - id: RETAIL-188
+    subdomain: wholesale_vs_dtc_margin_inversion
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Pivoting a venture-backed DTC brand into traditional grocery, natural, or alcohol wholesale to escape rising digital acquisition costs.
+    forbid: NEVER enter traditional three-tier brokered wholesale distribution if raw ex-factory gross margin sits below 40%-45% (or <20% without a 12-month scale bridge).
+    unless: Unless selling exclusively direct-to-retail on full pallets with zero distributor markup, zero broker commission, and zero slotting allowances.
+    instead: Re-engineer COGS, packaging format, or MSRP to reach 50%+ raw gross margin first, or remain self-distributed until contracted volume bridges unit economics within 12 months.
+    why: Pivoting from high-CAC DTC into three-tier wholesale stacks 15%-25% distributor margins, 30%-50% retail margins, and trade spend, inverting sub-45% raw margin brands into cash burn per case.
+    proof: Startup CPG benchmarks cite 40%-45% median and 50%+ target gross margins (flagging <20% as uninvestable) to survive 15%-25% distributor + 30%-40% retail cuts; Haus ($17M+ raised) folded in Aug 2022 after DTC CAC spiked and wholesale margin/Constellation deal collapsed.
+    src: https://www.forbes.com/sites/ericaduecy/2023/05/02/after-the-fall-of-vc-backed-aperitif-brand-haus-co-founder-woody-hambrecht-returns-with-new-drinks-ventures/
   - id: RETAIL-050
     subdomain: perishable_markdown_cadence
     tier: A
@@ -1307,6 +1333,19 @@ walls:
     why: Without physical foot traffic as free marketing, brands must continuously buy in-app ad placement and promo discounts that acquire transient deal-seekers rather than repeat customers, exploding CAC relative to LTV.
     proof: "New Market Pitch ghost-kitchen postmortem: storefront-free virtual brands must pay aggregator slotting fees and \"$5 off\" promos, causing volume to crater once discounts pause."
     src: https://newmarketpitch.com/pages/ghost-kitchen
+  - id: RETAIL-189
+    subdomain: bulky_dtc_wholesale_compression
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Transitioning a bulky physical consumer product from pure-play DTC e-commerce into mass brick-and-mortar retail chains like Target or Costco.
+    forbid: DO NOT assume shifting a bulky, high-freight-cost DTC SKU into big-box retail wholesale fixes profitability without re-engineering unit COGS for a 40%-50% retail margin cut.
+    unless: Unless the retail partner co-develops an exclusive stripped-down wholesale SKU priced and cost-engineered independently of the flagship DTC BOM.
+    instead: Re-design product BOM, packaging density, and tiering specifically for wholesale landed COGS before accepting 40%-50% retail margin cuts and massive MOQ inventory commitments.
+    why: Replacing high DTC parcel/return costs with 40%-50% big-box wholesale discounts and massive upfront production MOQs merely trades variable ad/freight burn for compressed margin and working-capital lock-in.
+    proof: "Casper expanded out of bulky-freight DTC into wholesale partners (Target, Costco, Macy's), absorbing 40%-50% retail wholesale margins and large production MOQs while struggling for profitability until being taken private."
+    src: https://modern-mba.com/case/casper
   - id: RETAIL-086
     subdomain: monthly_staff_meeting_compensation
     tier: B

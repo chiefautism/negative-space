@@ -3,19 +3,57 @@ pillar: 03-business-and-markets
 title: Hiring, Management & Org Design
 focus: Broken incentives, interview traps, retention killers & org pathologies
 stats:
-  total: 149
-  code_provable: 4
-  informal_only: 145
-  diamond_s3: 26
+  total: 182
+  code_provable: 5
+  informal_only: 177
+  diamond_s3: 36
 walls:
+  - id: ORG-201
+    subdomain: stack_ranking_pips
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
+    confirmations: 2
+    if: When designing performance calibration rules for specialized 8-to-12-person engineering teams
+    forbid: NEVER apply fixed team-level forced-distribution curves (e.g., 20/70/10 or 15/70/15) across small or high-density engineering squads
+    unless: performance calibration is run at an executive-wide division level (>100-200 employees) strictly as a soft diagnostic signal to audit manager leniency without mandatory per-team failure quotas
+    instead: Evaluate engineers against calibrated, role-level competency rubrics across a sufficiently large organization-wide cohort and decouple performance ratings from fixed team-level bottom-tier termination quotas.
+    why: Team-level quotas falsely assume every small team mirrors a macro bell curve, forcing high-performing squads to label strong engineers as failing; rational engineers respond by abandoning elite teams for weaker ones where standing out is safer, destroying cross-team collaboration and knowledge sharing.
+    proof: "Microsoft's stack ranking (documented in Kurt Eichenwald's 2012 Vanity Fair 'lost decade' expose and abolished Nov 2013) forced every 10-person team into 2 great, 7 mediocre, and 1 terrible rating; Lattice (2023) and Abloomify (2026) document A-players fleeing strong teams, credit hoarding, goal sandbagging, and 90-200% total turnover costs. | Also confirmed by: Microsoft stack ranking (2000–2013): forcing managers to label 10% of every team as bottom performers fueled peer sabotage and talent hoarding across its \"Lost"
+    src: https://www.abloomify.com/blog/stack-ranking
+    extra_src:
+      - https://www.businessinsider.com/microsoft-just-killed-its-controversial-stack-ranking-employee-review-system-2013-11
+  - id: ORG-238
+    subdomain: payroll_runway_management
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
+    if: Projecting cash runway for a ~400-person W-2 workforce (~$400K/mo burn) while depending on an unclosed $3M bridge round
+    forbid: NEVER convert hundreds of contractors to W-2 payroll or model annual cash runway on 24 semi-monthly cycles instead of 26 biweekly pay dates
+    unless: Cash in bank exceeds 12 months of full W-2 payroll plus statutory severance without relying on pending bridge funds
+    instead: Model exact calendar pay-date cash outflows including 3-paycheck months and full W-2 overhead, and close financing before expanding payroll obligations
+    why: A 26-period biweekly payroll calendar produces two extra paydays per year relative to a naive 24-period monthly model; combined with spiked W-2 benefits overhead, those unmodeled pay dates trigger immediate insolvency if a bridge stalls
+    proof: Zirtual (Maren Kate Donovan, ~$5-$5.5M raised) transitioned contractors to ~400 W-2 staff hitting ~$400K/mo burn, missed two extra calendar-year payroll cycles, and laid off ~400 staff overnight in Aug 2015 when a $3M bridge failed
+    src: https://www.businessinsider.com/zirtual-ceo-maren-kate-donovan-explains-what-happened-2015-8
   - id: ORG-185
     subdomain: aca_variable_hour_aggregation_cliff
     tier: S
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
     if: Operating an Applicable Large Employer (50+ FTE) staffing agency placing variable-hour W-2 temps across rotating client assignments.
     forbid: DO NOT treat short-term temp assignments across separate client sites as independent part-time jobs under ACA measurement periods.
+    unless: the worker experienced a qualifying break in service of at least 13 consecutive weeks with zero credited hours of service (or satisfies the IRS rule of parity under 26 C.F.R. § 54.4980H-3)
+    instead: "Aggregate all hours across every client assignment under the staffing agency's single common-law EIN in your timekeeping system, enforce automated weekly hour caps below 30 hours per worker, or price ACA health coverage into the bill rate."
     why: "Under IRC § 4980H Look-Back Measurement rules (3-to-12-month measurement windows), hours worked by one W-2 worker across multiple unrelated client engagements must be aggregated under the agency's EIN; failing to aggregate hours or mishandling break-in-service rules drops coverage below the 95% MEC offer threshold and triggers retroactive IRS penalties across the workforce."
     proof: ACA staffing compliance analyses under IRC § 4980H confirm Applicable Large Employer (ALE) staffing firms must aggregate the 30-hour/week (130-hour/month) variable-hour threshold across all separate client assignments for the same W-2 employee or face § 4980H(a)/(b) penalties.
     src: https://www.northgatebenefitgroup.com/aca-look-back-measurement-variable-hour.html
@@ -25,8 +63,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
     if: Structuring counselor pay, overtime classifications, and off-season monetization for day or overnight camps
     forbid: NEVER add off-season weekend retreats, after-school programs, or year-round facility rentals to a summer camp legal establishment without testing 29 U.S.C. § 213(a)(3) thresholds
+    unless: the off-season activities operate as a genuinely separate legal establishment (distinct physical site or separate entity/books) or total operations still satisfy the 29 U.S.C. § 213(a)(3) seven-month operating window or 33⅓% off-season receipts test
+    instead: House off-season retreats, rentals, and after-school programs inside a separate legal entity with distinct payroll and accounting records, or transition camp staff to compliant FLSA minimum-wage and overtime pay.
     why: Extending a physical camp establishment past 7 operating months in a calendar year or allowing off-season 6-month average receipts to exceed 33 1/3% of peak 6-month receipts retroactively destroys the FLSA § 213(a)(3) exemption, converting salaried/stipend camp staff into non-exempt workers owed overtime back pay and 100% liquidated damages.
     proof: 29 U.S.C. § 213(a)(3) (FLSA Section 13(a)(3)) exempts organized camps from minimum wage and overtime only per physical establishment meeting either the <= 7-month operation cap or the <= 33 1/3% off-season six-month receipts test; failing either triggers retroactive overtime back pay plus FLSA liquidated damages and attorney fees.
     src: https://www.acacamps.org/article/campline/flsa-overtime-camps-finding-path-compliance
@@ -36,8 +78,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
     if: When modeling direct-labor payroll tax burden (67%-75% of bill rate) for multi-year commercial cleaning or manned guarding bids.
     forbid: NEVER price janitorial or security labor burden using steady-state single-employee annual SUTA caps when frontline turnover exceeds 100%.
+    unless: annual frontline seat turnover stays below 15% or the client contract explicitly passes through actual statutory payroll-tax variances on an open-book basis
+    instead: Model effective SUTA burden per billable seat by multiplying the statutory SUTA rate and taxable wage base by expected annual headcount churn per seat (e.g., 2x-3x base resets at 100%-200% turnover) before locking multi-year fixed rates.
     why: SUTA taxes apply up to a per-employee annual taxable wage base, and frontline turnover in janitorial and security runs 100% to 300% annually. Every replacement worker hired to fill the same billed post resets the taxable wage base clock from zero while spiking your experience-rated SUTA tax rate via unemployment claims, multiplying tax and onboarding burn across 3-4 hires per billed FTE.
     proof: "IFPO unit-economics breakdown: direct labor is 67%-75% of client bill rate, annual turnover reaches 100%-300%, and FICA/FUTA/workers' comp add 7.65%-15% before SUTA taxable-wage-base resets across multiple replacement hires per billed post."
     src: https://ifpo.org/wp-content/uploads/2020/04/PBR_TFV_eBook.pdf
@@ -47,8 +93,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When pricing takeover bids for commercial buildings or public contracts in California, New York City, or similar municipal retention jurisdictions.
     forbid: NEVER underbid a commercial building takeover assuming you can replace incumbent union or high-seniority cleaners and guards with cheaper new hires on day one.
+    unless: the target site falls outside covered municipal or state displaced-worker retention ordinances or below statutory building square-footage and contractor headcount thresholds
+    instead: Price takeover bids using the incumbent union or statutory wage-and-benefit schedule plus mandatory 60-to-90-day retention-period labor costs rather than entry-level replacement wage assumptions.
     why: "Displaced building-service worker statutes legally force the successor contractor to retain the predecessor's cleaning or security staff for a 60-to-90-day transition window (terminable only for cause) and execute any staffing reductions strictly by seniority. You inherit the incumbent's tenure and wage floor while locked into a lower takeover bid price."
     proof: California Displaced Janitor Opportunity Act (Cal. Lab. Code § 1060 et seq., 60-day mandatory retention for 25+ employee contractors) and NYC Displaced Building Service Workers Protection Act (NYC Admin. Code § 22-505, 90-day mandatory retention covering guards, janitors, and porters).
     src: https://www.nyc.gov/assets/dca/downloads/pdf/about/Displaced-Building-Service-Workers-Act.pdf
@@ -58,8 +108,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: When terminating or losing single-site janitorial or security contracts employing 50+ workers where immediate local redeployment is unavailable.
     forbid: "NEVER assume a client's 30-day termination-for-convenience clause shields you from 60-day WARN Act mass-layoff liability when losing a major facility account."
+    unless: the site layoff falls below federal/state WARN headcount thresholds (fewer than 50 full-time workers at a single employment site, or under 33% of site staff when below 500 affected) or qualifies as a documented unforeseeable business circumstance with notice issued as soon as practicable
+    instead: Reserve 60 days of WARN-period severance and payroll exposure in account pricing and issue conditional WARN notices immediately upon receiving a 30-day client termination-for-convenience notice while executing cross-site redeployment.
     why: Commercial property managers routinely negotiate 30-day termination clauses, whereas federal (and stricter state) WARN Acts require 60 days advance written notice for qualifying site layoffs. If the outgoing contractor cannot redeploy displaced staff and the incoming vendor does not hire them, the outgoing firm owes up to 60 days of unbilled back pay and benefits.
     proof: "Federal WARN Act (Cornell LII / Klehr Harrison analysis): 60-day advance written notice requirement exposes outgoing service contractors losing major single-site accounts (50+ workers) to back-pay and healthcare-benefit liability when client notice windows are shorter than 60 days."
     src: https://www.law.cornell.edu/wex/worker_adjustment_and_retraining_notification_act_%28warn_act%29
@@ -69,8 +123,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
     if: When deploying attendance or shift-fill incentives to curb night-shift no-shows among non-exempt hourly guards and janitors working >40 hours.
     forbid: NEVER pay flat attendance, night-shift, or post-completion bonuses to hourly cleaners or guards without retro-adjusting their FLSA overtime regular rate.
+    unless: the bonus qualifies as genuinely discretionary under 29 U.S.C. § 207(e)(3) with no prior promise, announcement, or formula, or the employee worked zero overtime hours during the bonus period
+    instead: Configure payroll to automatically recompute the FLSA regular rate across each bonus-earning workweek and pay the true-up overtime delta, or structure incentives as a percentage of total straight-time plus overtime earnings.
     why: Operators routinely treat flat attendance or shift-completion bonuses as fixed add-ons while paying overtime at 1.5x the base hourly rate. Under FLSA rules, non-discretionary bonuses must be folded into the regular rate of pay, silently underpaying overtime every >40-hour week and creating collective-action back-pay liability.
     proof: "U.S. DOL FLSA Wage and Hour Division regular-rate guidance for non-exempt security and janitorial employees: non-discretionary attendance, shift-completion, and performance bonuses must be included in regular-rate overtime calculations."
     src: https://www.dol.gov/agencies/whd/fact-sheets/4-flsa-security-guards
@@ -80,8 +138,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
     if: When executive leadership debates an RTO mandate to restore collaboration or trim headcount across an engineering org
     forbid: NEVER mandate a uniform company-wide Return-to-Office policy expecting broad compliance without modeling seniority-skewed attrition
+    unless: the organization operates physical hardware/lab infrastructure requiring co-location or is executing an intentional attrition reduction with pre-budgeted backfill capacity for senior departures
+    instead: Model attrition elasticity by engineering level and local market alternatives first, then coordinate team-level anchor days around genuine co-located dependencies while preserving remote exceptions for critical senior talent.
     why: "Senior and long-tenured engineers possess the highest market liquidity and outside-offer options, so uniform mandates trigger uneven adverse selection: principal builders exit directly to large competitors at equivalent titles while taking institutional architecture knowledge with them."
     proof: Van Dijcke, Gunsilius & Wright (Dec 2025, 260M resumes) found RTO cut tenure by 2 months in the top 2 deciles at Microsoft (p=0.03), shifted 6% of mass into 0-3 year tenure (p=0.06), shifted <4% of titles leftward at Apple (1-day RTO) and up to 15% at SpaceX (5-day RTO), while increasing departures to large (>=50 emp) competitors by ~5% (p=0.03).
     src: https://www.aeaweb.org/conference/2026/program/paper/6tSeyA6E
@@ -91,30 +153,27 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: bad_timing
     if: When HR pairs an abrupt RTO effective date with career-progression penalties for remote employees
     forbid: DO NOT enforce strict RTO mandates with less than two months notice or expect promotion threats to retain terminal-level senior engineers
+    unless: the organization is consolidating a closed facility with statutory WARN-compliant notice and pre-funded severance packages for non-relocating staff
+    instead: Provide at least 3-6 months of transition notice with relocation support for movable roles, and retain terminal-level remote senior engineers via explicit geographic exemptions rather than promotion-gate threats.
     why: Terminal-level senior engineers already find the stress-to-pay ratio of Staff or management promotions unattractive compared to remote autonomy or external job-hopping, so promotion bans fail as a compliance lever and selectively drive away autonomous builders while leaving behind only visa-bound or politically climbing staff.
     proof: "In 2024, nearly half of Dell's US workforce rejected RTO despite losing promotion eligibility; in 2022, Microsoft (Feb->Apr) and Apple (Mar->Apr) gave <2 months notice and SpaceX gave immediate notice against a 4.5-month BLS average job search, triggering immediate 1-quarter senior outflows."
     src: https://news.ycombinator.com/item?id=42598722
-  - id: ORG-201
-    subdomain: stack_ranking_pips
-    tier: S
-    surprisal: 3
-    scope: spec
-    proof_mode: informal_only
-    if: When designing performance calibration rules for specialized 8-to-12-person engineering teams
-    forbid: NEVER apply fixed team-level forced-distribution curves (e.g., 20/70/10 or 15/70/15) across small or high-density engineering squads
-    why: Team-level quotas falsely assume every small team mirrors a macro bell curve, forcing high-performing squads to label strong engineers as failing; rational engineers respond by abandoning elite teams for weaker ones where standing out is safer, destroying cross-team collaboration and knowledge sharing.
-    proof: "Microsoft's stack ranking (documented in Kurt Eichenwald's 2012 Vanity Fair 'lost decade' expose and abolished Nov 2013) forced every 10-person team into 2 great, 7 mediocre, and 1 terrible rating; Lattice (2023) and Abloomify (2026) document A-players fleeing strong teams, credit hoarding, goal sandbagging, and 90-200% total turnover costs."
-    src: https://www.abloomify.com/blog/stack-ranking
   - id: ORG-203
     subdomain: ai_layoffs_rehiring_tax
     tier: S
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: When leadership proposes headcount cuts based on AI pilot demos showing 90%+ routine task automation
     forbid: "NEVER justify engineering or QA layoffs using an AI system's routine task-completion rate without measuring its consequential-failure catch rate"
+    unless: the AI workflow has already run in shadow or production for at least two quarters with verified incident-catch parity and bounded rollback blast radius
+    instead: Audit AI systems against a held-out benchmark of rare, high-severity production failures and human-review throughput before reducing engineering or QA headcount.
     why: Completion rates in pilots diverge violently from production risk at scale because high-consequence failures are precisely the edge cases absent from training data; firing the human reviewers who catch that 6% tail incurs a brutal rehiring tax (20-35% wage premiums plus unrecoverable loss of institutional context).
     proof: In 2023-2026 reversals, Ford rehired/promoted 350 experienced engineers after automated QC missed novel defects (then topped JD Power 2026 Initial Quality); Klarna resumed human hiring in 2025 after cutting 700 roles in 2024; Atlassian cut 1,600 (10%) then opened ~800 AI/MLOps/safety roles; returning workers command 20-35% premiums and 1/3 of reversing firms spent more than saved (55% regret in Forrester 2026 & Orgvue; 96% devs distrust unreviewed AI code per SonarSource 2026).
     src: https://hooman.com/blogs/why-companies-rehire-engineers-after-ai-layoffs
@@ -124,8 +183,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
     if: Launching a venture inside a corporate studio or incubator where a parent conglomerate holds control over governance and internal pricing.
     forbid: "NEVER structure founding builders' upside inside a corporate incubator solely as discretionary subsidiary options whose strike or exit valuations are controlled by the parent company."
+    unless: the corporate parent guarantees independent third-party 409A/fair-market valuation mechanics, transparent liquidation preferences, and contractually locked spin-out vesting acceleration
+    instead: Negotiate either direct common-equity spinout caps with fixed repurchase/drag-along floors, cash milestone/exit-multiple bonuses tied to third-party revenue, or an independent external lead investor to price the cap table.
     why: When the parent controls both employment termination and internal valuation events, it can oust founders or time corporate restructurings to suppress option payouts, turning paper equity into protracted nine-figure valuation-manipulation disputes.
     proof: Tinder founders Sean Rad, Justin Mateen, and Jonathan Badeen built the app inside Hatch Labs (IAC/Xtreme Labs) with parent-governed subsidiary options; after executives were pushed out and accused IAC/Match Group of manipulating valuations to minimize option payouts, litigation culminated in a $441 million settlement in late 2021.
     src: https://bluethrone.io/blog/did-tinder-founder-get-rich-sean-rad
@@ -135,8 +198,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
     if: "Floor managers announce a \"most closes by Friday wins $250-$300\" race and watch participation stall by Tuesday afternoon"
     forbid: DO NOT run closed-ended winner-take-all leaderboard contests across a multi-tier sales floor to boost weekly output
+    unless: every rep competes on an identical lead pool and tenure tier or the contest rewards a controllable activity/conversion lift normalized to individual baseline quotas
+    instead: Structure spiffs around tiered individual quota-attainment thresholds, paired/random team brackets, or lottery tickets earned per qualified close so lower-tier reps stay mathematically in contention all week.
     why: Top closers coast once their lead feels safe while the middle 60% of core performers disengage as soon as the top slots look unreachable, wasting the cash pool on warm closes that would have landed anyway while depressing dial velocity across 80% of the room
     proof: "Casas-Arce & Martinez-Jerez (Management Science) proved leaders reduce effort as their lead widens while trailers quit when gaps look insurmountable; Steenburgh & Ahearne (HBR) found laggards lose ~10% revenue on annual-only bonuses, and IRF's 45-study meta-analysis ranked fixed-winner tournaments least effective vs +22% avg / +44% team-incentive lift"
     src: https://getdialboard.com/blog/spiff-program-ideas-sales-floor
@@ -146,8 +213,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When screening applicants with incentivized behavioral or integrity questionnaires asking whether breaking rules is ever necessary
     forbid: "NEVER score pre-hire self-reports claiming \"rules should never be broken\" as lower misconduct risk than nuanced rule-flexibility answers"
+    unless: the screening instrument explicitly controls for faking-good social desirability using validated forced-choice pairings or objective work-sample integrity checks
+    instead: Replace transparent yes/no integrity questionnaires with structured behavioral work-samples, reference verification, and forced-choice situational judgment tests calibrated against actual post-hire misconduct.
     why: Under high-stakes hiring incentives, rigid self-proclamations of rule-following select for Machiavellian impression-managers rather than conscientious workers, yielding ~25% higher actual termination hazard for rule-breaking and lower output quality.
     proof: "Housman & Minor (2015), HBS Working Paper 16-057 (N = 246,599 worker-period observations): candidates who state sometimes breaking rules is necessary have significantly lower toxic termination hazard (-0.2272***, z = -3.53; ~25% lower than rule-absolutists) and higher work quality (0.0143*, Table 7)."
     src: https://www.hbs.edu/ris/Publication%20Files/16-057_d45c0b4f-fa19-49de-8f1b-4b12fe054fea.pdf
@@ -157,8 +228,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: bad_timing
     if: When reforming a Peter-Principle promotion pipeline by shifting management selection away from solo output onto coaching and coordination signals
     forbid: NEVER decouple top individual performance from management promotions without first installing steep variable pay-for-performance on the IC track
+    unless: the organization operates a pure research/mission culture with flat salary bands where top individual contributors demonstrably value autonomy over marginal cash upside
+    instead: Build a parallel Principal/Staff IC career ladder with compensation ceilings and variable performance upside matching or exceeding engineering management roles before separating IC output from management promotion criteria.
     why: Promotions double as tournament incentives for frontline contributors; stripping output-based promotion upside without replacing it with dual-track variable cash compensation undermines frontline motivation even as managerial match quality improves.
     proof: "Benson, Li, & Shue (2019), QJE 134(4) (Section VII.B, Table VII, N = 154,338–205,838 worker-months): firms with higher variable pay shares successfully cut the promotion weight on solo sales (Log(sales) × share variable pay = -0.368**), whereas removing promotion tournaments without IC cash upside risks collapsing frontline effort."
     src: http://danielle.li/assets/docs/PromotionsAndThePeterPrinciple.pdf
@@ -168,8 +243,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When recruiting an elite producer or executive out of a tightly coupled team without hiring or reconstructing their supporting cast
     forbid: DO NOT poach a star knowledge worker solo without their complementary working unit even when moving between peer-tier firms
+    unless: "the role's output depends purely on portable individual skill and external client relationships rather than specialized internal team routines, tooling, or co-workers"
+    instead: "Lift out the star's core complementary working unit (key deputies, domain analysts, or trusted collaborators) together under clear non-solicitation compliance, or explicitly budget 12-18 months for them to rebuild team chemistry."
     why: Tacit team-specific coordination routines and complementary specialist handoffs drive a substantial fraction of elite knowledge-worker output, so severing the figurehead from their unit degrades performance even at an equally resourced competitor.
     proof: "Groysberg, Lee, & Nanda (2008, Management Science / HBS item 30726; 1988–1996 analyst panel): stars making lateral moves between comparably resourced firms suffer a 2-year performance drop when moving solo, whereas stars moving with integrated team members avoid the decline."
     src: https://www.hbs.edu/faculty/Pages/item.aspx?num=30726
@@ -179,8 +258,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: overdone
     if: Operating a solo or tiny-team high-ticket creative/engineering subscription service facing sudden demand spikes
     forbid: NEVER allow discovery calls, status meetings, or uncapped concurrent client queues in a solo productized service business
+    unless: the business transitions from a flat-rate solo productized model to custom high-ticket enterprise engagements staffed with dedicated account managers and bespoke scoping
+    instead: Enforce a strict active-client WIP cap with a paid waitlist, route all intake through self-serve async forms/Loom briefs, and deliver asynchronous status updates on a fixed cadence.
     why: Synchronous meetings fragment deep production blocks and create unbounded scope expectations, while uncapped client intake turns viral demand into an unserviceable backlog that destroys delivery speed and forces burnout.
     proof: "When a viral X thread doubled DesignJoy's revenue overnight from $80K to $160K/mo with a 100+ waitlist, Starter Story founder Brett Williams suffered severe burnout under solo delivery until enforcing zero meetings, async Trello queues (1 active request at a time), and a hard cap of ~15-25 active clients."
     src: https://www.youtube.com/watch?v=vedkm3ZmHIE
@@ -190,11 +273,105 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: Operating a flat-rate subscription service solo without account managers or project coordinators
     forbid: NEVER offer live discovery calls, recurring status meetings, or real-time Slack channels inside a solo productized service
+    unless: the engagement is a high-touch fractional executive or six-figure enterprise retainer explicitly priced to include synchronous advisory time
+    instead: Replace live sales and status calls with recorded video walkthroughs, structured async request boards (e.g., Trello/Linear), and a 24-48 hour SLA without real-time chat channels.
     why: Synchronous calls and real-time Slack threads fragment deep creative blocks, create constant unread-message stress, and cap client throughput at traditional agency levels; forcing strictly asynchronous Trello boards preserves 100% of hours for deliverable execution.
     proof: Brett Williams scaled DesignJoy to $1.3M+/year solo while keeping a 9-to-5 early on by banning all discovery calls, status meetings, and client Slack channels—routing every client request strictly asynchronously through a single Trello board.
     src: https://www.youtube.com/watch?v=dXKzST0FE-A
+  - id: ORG-227
+    subdomain: post_close_workforce_transition
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: bad_timing
+    if: "You acquire a legacy manufacturing or craft service SMB where institutional product knowledge (patterns, custom tooling specs, or undocumented workflows) resides in one veteran operator's head rather than digital CAD/SOP files."
+    forbid: DO NOT terminate or force out a difficult, irreplaceable veteran technician over attendance or behavioral friction before you have captured and digitized their proprietary production knowledge.
+    unless: The employee is actively committing theft, fraud, or physical safety hazards on the floor, or the business already has documented digital SOPs and cross-trained backups.
+    instead: Retain the bottleneck specialist temporarily while running a dedicated pattern-digitization or SOP-extraction sprint (e.g., converting physical patterns into CAD files for CNC cutting), and replace easily trainable roles first.
+    why: Firing the sole holder of undocumented tribal IP halts fulfillment immediately and strands your working capital in unconvertible raw materials; once patterns and processes are digitized, the human single point of failure becomes redundant and can be safely exited.
+    proof: At Newark Auto (~$1M purchase, ~$1.25M revenue, ~$300K SDE), Lucas Philips lost 4 of 6 manufacturing workers within weeks of enforcing 40-hour on-time attendance, but deliberately retained his lead cutter of 20+ years—despite severe daytime alcoholism and on-site seizures—until thousands of paper carpet patterns on a 15x15-ft conveyor were digitized into CAD/CNC files, enabling carpet sales to double from ~$750K to $1.5M.
+    src: https://acquiringminds.co/articles/lucas-philips-newark-auto
+  - id: ORG-231
+    subdomain: post_close_comp_and_systems
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: overdone
+    if: You acquire a relationship-driven B2B/residential service business run on manual folders where a few salespeople and designers drive the majority of top-line pipeline.
+    forbid: DO NOT simultaneously impose mandatory CRM software, install an external CEO over existing staff, fire the in-house bookkeeper, and cut key producers from hourly/OT to lower base-plus-commission pay in the first months.
+    unless: Existing compensation plans are mathematically bankrupting the company (e.g., paying negative-margin commissions on uncollected receivables), and even then changes require staged individual negotiation with retention floor guarantees.
+    instead: "Keep existing compensation structures intact for at least 6 months, involve senior staff in interviewing new leadership hires, and verify every employee's unpaid commission balances against seller books before altering incentives."
+    why: "Compressing key producers' take-home pay at the exact moment you disrupt their daily habits and drop in an outside boss alienates the exact people who control incoming leads, turning passive resentment into coordinated defection and lead theft."
+    proof: At Complete Exterior Solutions in Dallas ($6M revenue, $950K SDE), Edgar Galindo and partner rolled out HubSpot, shifted their $130K–$140K+ ($60/hr + OT) designer to base+commission, fired the $80K bookkeeper, and hired an outside CEO without team input; the designer, bookkeeper, and top rep (60–70% of revenue) colluded to screenshot leads to a competing firm with the seller, collapsing Dallas and shutting down Austin ($4.8M revenue).
+    src: https://acquiringminds.co/articles/edgar-galindo-structure-landscapes
+  - id: ORG-232
+    subdomain: seller_interference_triage
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
+    if: Shortly after closing, a former owner pressures you to fire a specific accounting, estimating, or operations employee—claiming they promised other staff to let that person go before the sale.
+    forbid: DO NOT execute a seller-requested termination of an administrative or accounting employee during the post-close honeymoon without independently auditing what that employee knows about pre-close books.
+    unless: "You personally observe verifiable misconduct, embezzlement, or incompetence from that employee independent of the seller's narrative."
+    instead: "Refuse the demand calmly, immediately audit the employee's work product and historical job-costing/WIP files in private, and protect them as a primary witness if financial irregularities surface."
+    why: Sellers who abruptly demand the removal of a specific bookkeeper or accounting clerk post-close are frequently attempting to silence the one insider who witnessed pre-close WIP manipulation, off-book payouts, or revenue padding.
+    proof: "One month into Justin Willess's $8.5M Northern Virginia construction acquisition, the sellers demanded he fire a specific accounting employee and copy them on all emails; Justin refused, and that employee later revealed she had been instructed pre-sale to strip losing jobs from the WIP report—confirming gross margins were 30% vs. 39% pro forma (~$1M lost profit)—while becoming one of his best workers."
+    src: https://acquiringminds.co/articles/justin-willess-construction-business
+  - id: ORG-241
+    subdomain: non_compete_covenants
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
+    if: Hiring employees into California or maintaining legacy employment templates signed out-of-state containing non-compete clauses
+    forbid: NEVER retain void non-compete clauses in California offer letters or attempt to enforce an out-of-state non-compete against a California-based employee
+    unless: Statutory sale-of-business, partnership dissolution, or LLC dissolution exceptions under Cal. Bus. & Prof. Code §§ 16601-16602.5
+    instead: Purge non-compete clauses from employment templates and deliver individualized written voiding notices to covered current and former California employees
+    why: "Under SB 699 (§ 16600.5) and AB 1076 (§ 16600.1), non-competes are void regardless of where or when signed, and merely keeping or attempting to enforce them grants employees a right to sue for injunctive relief, damages, and attorney's fees"
+    proof: "Cal. SB 699 & AB 1076 (effective Jan 1, 2024; notice deadline Feb 14, 2024): voided out-of-state non-competes in CA with private right of action for damages and attorney's fees"
+    src: https://www.paulweiss.com/insights/client-memos/california-non-compete-laws-take-effect
+  - id: ORG-247
+    subdomain: sales_compensation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: bad_timing
+    if: Structuring enterprise sales compensation plans where mega-deals can exceed annual target OTE by multiples.
+    forbid: "DO NOT market 'uncapped commissions' in recruiting and plan letters while retaining arbitrary post-close discretionary caps or selectively enforcing caps."
+    unless: Written plan explicitly and uniformly caps single-deal commission eligibility prior to deal registration with zero discretionary override.
+    instead: Define transparent, objective decelerator tiers or windfall rules in binding written commission agreements applied uniformly across all reps before deals enter pipeline.
+    why: "Arbitrary post-hoc caps under 'non-binding' Incentive Plan Letters provoke multi-million-dollar fraud, breach, and discrimination/retaliation verdicts while driving top enterprise sellers to exit."
+    proof: "In Kingston v. IBM, a Seattle federal jury awarded $11.1M ($5.1M economic, $6M non-economic, plus ~$3M fees) upheld on appeal after a manager was fired for reporting discriminatory capping of a subordinate's commissions; Swafford v. IBM settled confidentially over alleged IPL bait-and-switch caps on ~$1M in earned commissions."
+    src: https://www.prnewswire.com/news-releases/appeals-court-affirms-that-ibm-fired-manager-for-reporting-racial-discrimination-and-upholds-multi-million-dollar-award-301599702.html
+  - id: ORG-249
+    subdomain: brilliant_jerk_retention
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: overdone
+    if: A high-performing IC or executive consistently engages in bullying, harassment, rule-breaking, or public belittling of peers
+    forbid: "NEVER retain a \"brilliant jerk\" or toxic high-output performer to protect short-term individual output metrics"
+    unless: a single isolated interpersonal friction incident is immediately remediable through documented executive coaching with explicit behavioral red lines and a 30-to-60-day probation window
+    instead: "Measure net team output including collateral attrition and exit toxic performers immediately—especially at the executive (\"big dog\") level where tolerance signals cultural permission"
+    why: Toxic performers impose asymmetric negative externalities—driving quiet quitting and high-performer departures across neighboring teammates—that outweigh their solo output by more than 2-to-1 before legal or PR liabilities even hit
+    proof: "Housman & Minor (HBS, 2015) studied 50,000–60,000 workers across 11 firms: avoiding/removing 1 toxic worker saves $12,489 vs. $5,303 gained from hiring a top-1% superstar (>2.3x asymmetry, excluding lawsuits)"
+    src: https://news.harvard.edu/gazette/story/2015/11/those-toxic-co-workers/
   - id: ORG-075
     subdomain: hiring_fairness_metrics
     tier: A
@@ -202,8 +379,12 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: ml_eval_repro
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When evaluating counterfactual demographic fairness in LLM or algorithmic resume scoring pipelines that feed ranked candidate shortlists
     forbid: DO NOT certify an automated resume ranking system as unbiased using only mean score parity across demographic groups
+    unless: decisions are purely binary pass/fail on a calibrated threshold with zero downstream rank ordering or top-k shortlist truncation
+    instead: Audit counterfactual demographic fairness at the actual top-k shortlist and selection-rate cutoff thresholds using rank-aware metrics (e.g., NDCG parity or selection-ratio bounds at k), not whole-pool mean scores.
     why: Mean outcome parity (Level bias) misses Spread bias (variance differences across groups) and rank-threshold distortions captured only by Rank After Scoring (RAS), Rank-based Impact Ratio, Permutation Tests, and Fixed Effects models.
     proof: "JobFair: A Framework for Benchmarking Gender Hiring Bias in Large Language Models (Level vs Spread bias, RAS)"
     src: http://arxiv.org/abs/2406.15484v2
@@ -213,8 +394,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: "When a current or former contractor claiming employee status submits a written demand for copies of the company's ERISA employee benefit plan documents."
     forbid: NEVER ignore or refuse a written request for employee benefit plan documents solely because the requester was classified as an independent contractor.
+    unless: legal counsel confirms the requester has no colorable claim to participant status under ERISA § 502(c)(1) (e.g., clearly outside any covered entity or statute of limitations) and provides a documented timely written response
+    instead: Respond to every written benefit-plan document request within 30 days with the current Summary Plan Description and plan documents while preserving your worker-classification defense separately.
     why: If the worker establishes participant or employee eligibility, failing to furnish requested benefit plan copies exposes the employer to standalone statutory penalties under ERISA § 1132(c) on top of underlying unpaid-benefit claims.
     proof: Bolduc v. National Semiconductor Corp., 35 F. Supp. 2d 106 (D. Me. 1998) (Count III sought statutory penalties under ERISA 29 U.S.C. § 1132(c) after National Semiconductor failed to provide benefit-plan copies upon written request from a five-year contractor claiming employee status).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -224,8 +409,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: wrong_regime
     if: When monitoring engineering teams experiencing frequent requirement shifts, priority thrash, or unstable task scopes for early burnout signs
     forbid: NEVER use self-reported or perceived professional efficacy drops as a diagnostic proxy for task-instability burnout in software teams
+    unless: combined with direct behavioral telemetry tracking scope churn, rework rates, and emotional exhaustion indicators
+    instead: Measure requirement volatility directly via sprint scope-churn rates, mid-sprint ticket cancellations, and wasted-PR ratios alongside qualitative exhaustion check-ins rather than waiting for efficacy scores to drop.
     why: Across 411 software engineers, task instability was the most perceived instability and significantly correlated with exhaustion and cynicism, yet showed zero correlation with perceived efficacy, causing efficacy-based monitoring to miss active burnout.
     proof: Understanding the relationships between the perceptions of burnout and instability in Software Engineering (N = 411 CFA survey)
     src: http://arxiv.org/abs/2502.10249v1
@@ -235,8 +424,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: overdone
     if: Setting expectations, coaching engineering managers, or evaluating EM leadership candidates across an engineering org.
     forbid: DO NOT allow engineering managers to optimize simultaneously for multiple objectives instead of optimizing solely for growing their reports to replace them subject to delivery constraints.
+    unless: the organization is an early-stage startup (<15 engineers) where an EM must act primarily as a player-coach shipping code directly while no successor pool exists
+    instead: Make developing autonomous, successor-ready engineers and tech leads—subject to team delivery constraints—the primary scorecard objective on EM performance reviews and promotion packets.
     why: Because a manager can optimize only one objective at a time, splitting optimization across competing goals prevents them from systematically developing a successor on their team over a couple of years—blocking both team advancement and their own move into larger scope.
     proof: Dave Renson (SVP of Engineering at Pendo, ex-Director at Google and Amazon) on Aced/Exponent states that you can only ever optimize for one thing at a time subject to constraints, and he explicitly instructs his managers to optimize for working themselves out of a job subject to keeping delivery promises.
     src: https://www.youtube.com/watch?v=Yk5XC6ZMsf8
@@ -246,8 +439,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
     if: When derisking a new platform or infrastructure architecture after drafting and shopping the initial design doc.
     forbid: NEVER pilot a cross-team technical migration with the easiest teams first; embed directly with the one or two hardest edge-case teams instead.
+    unless: the migration is a strictly trivial syntactic upgrade with zero behavioral differences or edge-case architectural constraints across teams
+    instead: Run the initial pilot embedded inside the 1-2 highest-complexity edge-case teams so the target architecture and migration tooling absorb real constraints before fleet-wide rollout.
     why: Starting with simple teams creates a false sense of security that hides fatal design flaws until broad rollout, forcing teams to revert or abandon half-finished migrations and destroying organizational trust for future migrations.
     proof: "Will Larson in \"Migrations: the sole scalable fix to tech debt\", drawing on Uber's Puppet-to-self-service migration to warn that leaving one migration partially finished makes teams \"exceedingly suspicious\" of the next."
     src: https://lethain.com/migrations/
@@ -257,8 +454,12 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When executives eliminate junior engineering requisitions to capture immediate AI-driven labor savings
     forbid: DO NOT freeze entry-level engineering hiring for multiple cycles on the assumption that AI coding assistants replace junior pipelines
+    unless: the company has a short-term (<12 month) survival cash crunch where immediate burn reduction takes precedence over multi-year senior talent pipelines
+    instead: Maintain a disciplined junior engineering intake paired with AI-assisted code review, automated test gates, and structured senior mentorship so your mid-level pipeline never hollows out.
     why: Eliminating entry-level cohorts severs the internal apprenticeship funnel that builds domain-literate senior engineers and architectural reviewers, leaving the organization unable to staff edge-case judgment roles once senior attrition occurs 2-4 years later.
     proof: "After IBM's HR bot cleared 94% of routine requests but stalled on the 6% requiring ethical judgment, CHRO Nickle LaMoreaux warned that skipping entry-level hiring dries up the talent pipeline and IBM tripled US entry-level hiring for 2026; Gartner projects 50% of AI-cut companies will rehire similar functions by 2027."
     src: https://hooman.com/blogs/why-companies-rehire-engineers-after-ai-layoffs
@@ -268,19 +469,72 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
     if: When scaling a tech-enabled tax, legal, or compliance subscription service past $50K MRR toward $1M ARR
     forbid: NEVER keep engineering focused on web-app features once manual regulatory paperwork and client onboarding calls bottleneck growth
+    unless: the company is still pre-product-market fit (<$20K MRR) where manual concierge execution is intentionally being used to discover regulatory edge cases before automating
+    instead: Reallocate core engineering sprints directly to automating intake forms, regulatory filing pipelines, and self-serve onboarding until manual ops hours per customer drop linearly.
     why: Manual document preparation and onboarding calls scale linearly with headcount, causing support queues and filing SLAs to collapse even when paid acquisition works.
     proof: Bohdan Drozdov (SavvyNomad, $1.7M/yr) halted web-product feature builds to lock engineering onto internal document/ops automation, hired full-time ops/support staff, and handed Google Ads to a specialist agency.
     src: https://www.youtube.com/watch?v=BHhg-l9AZpM
+  - id: ORG-228
+    subdomain: day_one_restructuring
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: bad_timing
+    if: Due diligence already proved that specific roles (such as non-working seller family members or duplicated admin positions) must be eliminated post-close to hit debt-service EBITDA.
+    forbid: "DO NOT tell the assembled staff on Day 1 that 'no one is losing their job' and then quietly fire redundant personnel two to three months later."
+    unless: You have not yet audited who actually performs critical hidden workflows (such as an unheralded spouse running billing or scheduling), in which case defer cuts until a 30-to-60-day role audit completes.
+    instead: Execute pre-identified structural layoffs transparently on Closing Day with generous severance, paid offboarding handoff time, interview flexibility, and active reference support while reassuring remaining core operators directly.
+    why: Promising blanket job security on Day 1 and reversing it 90 days later destroys management credibility across the entire remaining workforce, signaling to every survivor that the new owner lies and triggering defensive attrition among top talent.
+    proof: "In Deal #4 (Ohio phone systems acquisition, ~$2.5M price, ~$900K earnings, 10 employees), Tyler Hoffman let go several redundant family members within hours of closing with severance and reference support—explicitly avoiding the multi-year staff mistrust he suffered in his 2021 Metro Wireless deal ($4.5M)—resulting in integration running ahead of forecast toward $1M+ earnings."
+    src: https://acquiringminds.co/articles/tyler-hoffman-metro-wireless
+  - id: ORG-255
+    subdomain: ura_pip_quotas
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: overdone
+    if: People ops or executive leadership sets an annual target percentage of employees managers must place into Focus/PIP or exit involuntarily
+    forbid: NEVER enforce fixed unregretted attrition (URA) or PIP-entry quotas on managers as a recurring operational KPI
+    unless: the organization is executing a transparent, one-time workforce reduction or performance-bar reset governed by central calibration rather than recurring annual manager quotas
+    instead: "Track manager calibration quality and time-to-address documented misses rather than numerical exit quotas, avoiding artificial \"hire-to-fire\" buffer hiring"
+    why: "Mandatory attrition percentages convert hiring into defensive buffering: managers intentionally hire weaker candidates as sacrificial quota-fillers and avoid high-variance bets that risk landing on a Focus/Pivot list"
+    proof: "Amazon Focus/Pivot & URA: leaked corporate targets of ~6% Unregretted Attrition coupled with Pivot PIP-or-Tier-1-severance ultimatums created documented \"hire-to-fire\" distortions where managers hired expendable staff to shield core teams"
+    src: https://fortune.com/2024/03/20/amazon-layoffs-performance-review-tech-human-resources-andy-jassy/
+  - id: ORG-260
+    subdomain: manager_burnout_lagging_attrition
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: wrong_regime
+    if: Voluntary attrition dips while employee sentiment, eNPS, or manager span-of-control metrics worsen during efficiency or post-layoff periods
+    forbid: DO NOT assume low voluntary turnover during a tight hiring market reflects healthy retention or ignore middle-manager burnout
+    unless: external labor market demand is expanding rapidly with rising voluntary exit rates already serving as a timely leading signal
+    instead: Track leading indicators—manager engagement, eNPS, and leadership confidence—and rebalance manager spans before the external job market reopens
+    why: "Macro hiring slowdowns artificially suppress quit rates (\"staying while looking\"), masking a 51% passive-exit pipeline and collapsing manager engagement that triggers sudden wave departures the moment hiring rebounds"
+    proof: "Gallup's Global Workplace report found global engagement at 20%, manager engagement down to 22%, and 51% of \"secure\" workers actively job-hunting; Lattice tracked eNPS plunging 33.3 to 24.8 and leadership confidence dropping 9.4 points"
+    src: https://www.gallup.com/workplace/349484/state-of-the-global-workplace.aspx
   - id: ORG-147
     subdomain: hiring_bar_calibration
     tier: B
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When an interviewer feels a candidate is weak for their own team but suggests placing them on another team.
     forbid: "NEVER submit a \"Hire, but not for my team\" verdict on an interview debrief; convert it directly into No Hire."
+    unless: the mismatch is strictly a narrow domain-specialization gap rather than a general engineering bar issue, and the candidate completes a targeted domain loop for the sister team
+    instead: "Enforce a strict binary Hire / No Hire decision against a unified company-wide engineering bar so weak candidates cannot get passed laterally into another manager's queue."
     why: Passing a sub-bar candidate to a sibling team insults both the candidate and the other team, trading short-term discomfort in saying no for long-term organizational drag, bugs, and painful performance termination.
     proof: "Joel Spolsky in \"The Guerrilla Guide to Interviewing (version 3.0)\", explaining that \"Hire, but not for my team\" implies the other team are \"losers\" and trades short-term pain for long-term pain."
     src: https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/
@@ -290,17 +544,41 @@ walls:
     surprisal: 3
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: bad_timing
     if: When structuring performance incentives, recognition, and project milestones for multi-team technical migrations.
     forbid: NEVER grant promotion credit or organizational recognition for initiating a migration before it reaches 100% completion and legacy deprecation.
+    unless: a multi-year platform migration is decomposed into independently valuable, production-verified milestones that permanently retire distinct legacy subsystems at each stage
+    instead: Gate promotion credit, bonuses, and public recognition on verified 100% legacy cutover and deletion of the deprecated system rather than launch announcements.
     why: Rewarding launches rather than deprecation creates a perverse incentive to spin up shiny new platforms and abandon them at 80%, saddling the company with two parallel systems and permanent technical debt.
     proof: "Will Larson in \"Migrations: the sole scalable fix to tech debt\", warning that starting without finishing incurs significant tech debt and \"recognition should be reserved for its successful completion.\""
     src: https://lethain.com/migrations/
+  - id: ORG-099
+    subdomain: estimation_deadlock_triage
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
+    confirmations: 2
+    if: During Scrum backlog estimation or planning poker when developers deadlock with wide spread over whether historical technical complications apply, unless the work is critical and must start immediately.
+    forbid: NEVER force a story-point consensus vote or pick a compromise number when team estimates diverge by an order of magnitude (e.g., 2 vs 20 points).
+    unless: the estimate variance is minor (e.g., adjacent Fibonacci steps like 3 vs 5) where quick clarification resolves scope without hiding risk
+    instead: Run a structured outlier-defense round where high and low estimators explain technical risks, then decompose the story or schedule a time-boxed spike rather than voting or averaging.
+    why: An order-of-magnitude spread proves the story is not ready for estimation because the team lacks a shared definition of required tasks and unquantified risks such as technical debt; forcing a point number masks hidden work until mid-sprint. Pausing for backlog refinement or a timeboxed Spike forces a concrete task list and risk quantification before re-estimating.
+    proof: "Project Management StackExchange Q28228 (+33 answer): team deadlocked between 2-point and 20-point estimates over disputed technical complications resolved only by stopping estimation for backlog refinement or a timeboxed Spike to enumerate steps to done and quantify technical debt. | Also confirmed by: Scrum estimation scenario with an unresolved 2-point vs 20-point split caused by senior/dissenting members foreseeing hidden technical complications"
+    src: https://pm.stackexchange.com/questions/28228/how-should-a-scrum-master-handle-disagreements-about-story-point-estimates-in-sc
+    extra_src:
+      - https://pm.stackexchange.com/questions/8410/how-should-a-team-handle-disagreements-about-story-point-estimates-in-scrum
   - id: ORG-056
     subdomain: ma_franchise_ic_misclassification
     tier: S
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When operating a service business (such as commercial janitorial cleaning) in Massachusetts using franchise agreements that route customer billing through the franchisor and deduct fees before paying workers.
     forbid: NEVER classify service workers in Massachusetts as independent contractors under a franchise agreement when the company bills clients and remits net payouts.
     why: Under Mass. Gen. Laws ch. 149, § 148B (the Massachusetts Independent Contractor Statute), courts disregard the franchise label and hold the franchisees misclassified as employees, exposing the company to exemplar trials, class-action claims, and statutory employee damages.
@@ -312,6 +590,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
     if: "When classifying workers as independent contractors outside a company's 401(k) or ERISA benefit plans and relying on general corporate casualty coverage for employment disputes."
     forbid: NEVER assume general casualty or liability insurance will defend the company, CEO, or 401(k) plan against ERISA claims tied to contractor misclassification.
     why: Misclassified former workers can bring ERISA benefit-violation suits naming the employer, executive officers (such as the CEO), and the 401(k) plan, and casualty insurers may refuse to defend or indemnify—winning summary judgment on coverage denial and leaving the company and fiduciaries unshielded.
@@ -323,6 +603,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When an operating corporate enterprise uses a nominally separate partnership as its sales predecessor or affiliate to engage workers without paying FLSA or state overtime.
     forbid: NEVER route sales or labor through a separate general partnership that produces nothing itself to avoid FLSA enterprise coverage or treat workers as independent contractors.
     why: Courts pierce the artificial separation by treating the non-producing partnership as merely a predecessor or affiliate of the FLSA-covered corporate enterprise and the worker as an employee of all entities, granting summary judgment for unpaid overtime.
@@ -334,6 +616,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: omitted
     if: When structuring a general partnership alongside operating businesses to handle sales or labor where workers claim unpaid FLSA or state overtime.
     forbid: DO NOT list non-operating family members or passive affiliates as general partners in a sales or staffing partnership that engages workers without overtime pay.
     why: General partnership status exposes every named partner—even family members who do not run the underlying production—to joint and several personal liability for unpaid FLSA and state minimum-wage/overtime judgments alongside the corporate entities.
@@ -345,6 +629,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
     if: When operating nightclubs or hospitality venues through one or more LLCs where performers (such as exotic dancers) work without an hourly wage meeting FLSA and local minimum-wage rates.
     forbid: NEVER classify recurring venue performers as independent contractors without paying at least the federal and local hourly minimum wage.
     why: Paying zero hourly base wage under an independent-contractor label violates both FLSA and municipal wage statutes (such as the D.C. Minimum Wage Act Revision Act), enabling workers to obtain conditional certification of a collective action and court-facilitated notice to all similarly situated performers.
@@ -356,6 +642,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When operating a distributed workforce (e.g., thousands of home agents) performing uniform tasks through a company portal under independent-contractor agreements.
     forbid: DO NOT classify a large uniform remote workforce as independent contractors while requiring centralized portal logins for work routing without minimum-wage or overtime pay.
     why: Uniform contractor classification coupled with standardized portal-login call routing renders workers similarly situated under the FLSA, enabling a single plaintiff with evidence that others wish to opt in to secure conditional collective-action certification and court-facilitated notice across tens of thousands of workers.
@@ -367,6 +655,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: When evaluating individual or pro se employee proofs of claim for severance pay and damages under 29 U.S.C. §§ 2101-2109 during Chapter 11 bankruptcy.
     forbid: DO NOT treat WARN Act severance and statutory damages claims in Chapter 11 restructuring as valid liabilities unless the claimant fits a WARN-protected class.
     why: WARN Act remedies are strictly gated by statutory protected-class definitions; claimants who fall outside those protected classes fail to state a claim under Fed.R.Civ.P. 12(b) (made applicable by Fed.R.Bankr.P. 7012), resulting in complaint dismissal and expungement of the bankruptcy proof of claim.
@@ -378,6 +668,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: overdone
     if: When former engineers or researchers form a competing startup in a specialized manufacturing market where the prior employer holds market power.
     forbid: "NEVER impose restrictive IP licensing agreements on departing technical employees' spinouts to block them from practicing industry manufacturing processes."
     why: "Coercive licensing agreements used to restrain former employees' competing ventures can violate Sherman Act § 1 (unreasonable restraint of trade) and § 2 (attempted monopolization), triggering dismissal of employer counterclaims, declaratory relief, treble damages, and mandatory attorneys' fees."
@@ -389,6 +681,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: wrong_regime
     if: When suing a departing employee and their new employer for both covenant-not-to-compete breach and statutory trade-secret or fiduciary-duty claims.
     forbid: DO NOT assume winning a preliminary injunction on a post-employment non-compete establishes statutory trade-secret or fiduciary-duty liability.
     why: Courts evaluate contractual non-compete enforcement separately from statutory trade-secret and fiduciary-duty claims; a trial court can grant a non-compete preliminary injunction while simultaneously denying relief under the Illinois Trade Secrets Act (765 ILCS 1065/1 et seq.) and fiduciary-duty counts.
@@ -400,6 +694,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
     if: When founders who themselves only signed NDAs leave an employer to form a rival company and seek to hire additional staff from the same employer.
     forbid: NEVER allow former employees launching a competing startup to recruit an ex-colleague who signed a post-employment non-competition agreement.
     why: Even if the founders lack non-competes, inducing a colleague bound by a non-competition agreement to leave the prior employer exposes both the founders and the new entity to surviving intentional-interference-with-contractual-and-advantageous-relations claims.
@@ -411,6 +707,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: When an employer litigates against a departing employee who left to join a startup founded by former colleagues.
     forbid: DO NOT assume filing an enforcement suit against a poached ex-employee shields the former employer from counterclaims for interfering with their new career.
     why: "Aggressive litigation or interference around a departing hire's transition can give rise to a viable employee counterclaim for intentional interference with advantageous relations that survives a Rule 12 motion to dismiss."
@@ -422,6 +720,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: wrong_regime
     if: When a previously employed worker returns for a second employment term governed by confidentiality warnings and a post-employment covenant not to compete.
     forbid: DO NOT expect summary judgment enforcing a non-compete against a departing re-hire merely because their second employment term had a signed agreement.
     why: Even with an undisputed second-term employment agreement, summary judgment fails if material factual disputes remain over whether the non-compete is enforceable, whether taken data qualifies as a trade secret, and whether the employer suffered provable harm.
@@ -433,6 +733,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: "When pursuing misappropriation litigation against a competitor or former executive's company alongside bankruptcy proceedings."
     forbid: "NEVER assume a trade-secret suit against a former executive's rival venture keeps your own trade secrets shielded from the rival's senior employees."
     why: "To defend itself against a trade-secret misappropriation claim, a competing corporate defendant can obtain court-approved disclosure of the plaintiff's protected trade-secret information to its own high-level employees."
@@ -444,8 +746,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
     if: Operating a high-density boutique studio ($4M/studio scale) where client retention and 75%-85% peak utilization hinge on specific star instructors.
     forbid: DO NOT staff marquee boutique fitness classes with uncontracted 1099 contractors free to teach identical local classes at rival studios.
+    unless: "applicable state worker-classification law (such as California's ABC test) prohibits classifying core studio instructors as 1099 contractors, requiring W-2 conversion before restricting outside teaching"
+    instead: Hire marquee studio instructors as W-2 employees with clear non-solicitation/exclusivity terms and retention equity or profit-share rather than relying on uncontracted 1099 talent.
     why: In boutique fitness, customers bond with individual instructors rather than the brand; 1099 contractors who simultaneously teach at competing local studios siphon high-LTV riders across street corners and collapse studio contribution margins.
     proof: "SoulCycle's 2015 Form S-1 disclosed that it diverged from standard gym contractor staffing by making instructors full-time employees with benefits barred from teaching cycling elsewhere, supporting ~$4M average studio revenue and 53% studio contribution margins."
     src: https://www.sec.gov/Archives/edgar/data/1644874/000119312515270469/d844646ds1.htm
@@ -455,6 +761,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
     if: When onboarding high-turnover frontline guards or cleaners earning near statutory minimum wage and issuing mandatory uniforms or equipment.
     forbid: NEVER deduct uniform deposits, security gear, firearms, or specialized laundering fees from near-minimum-wage guards or janitors in their first workweeks.
     why: "Under the FLSA \"free and clear\" rule (29 CFR § 531.35), minimum-wage compliance is evaluated strictly workweek-by-workweek rather than amortized across tenure. Any deduction for employer-benefiting uniforms, belts, boots, or firearms that drops pay below statutory minimum wage in week one is an immediate FLSA kickback violation."
@@ -466,6 +774,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: overdone
     if: When scheduling part-time janitorial or security employees during seasonal surges or short-staffed coverage crunches under the ACA ALE mandate.
     forbid: NEVER allow variable-hour part-time cleaners or guards at an ALE to average >=30 hours/week (130 hours/month) over the ACA measurement period without pricing full-year health benefits.
     why: "Under the ACA Look-Back Measurement Method, any variable-hour guard or cleaner averaging 30+ hours/week across the 3-to-12-month measurement period locks into \"full-time\" status for the entire matching Stability Period—even after hours drop back to part-time—forcing unbudgeted health coverage or IRS penalties on low-margin posts."
@@ -477,8 +787,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: overdone
     if: When executing performance-based workforce reductions as an alternative to formal mass layoffs
     forbid: NEVER pair forced performance-cut ultimatums with internal-transfer bans and multi-year rehire blacklists
+    unless: an employee was terminated specifically for documented gross misconduct, fraud, or policy violations rather than relative calibration ranking
+    instead: Allow mismatched performers to transfer internally to better-fit roles when skill mismatch (not conduct) is the root cause, or execute transparent severance-backed layoffs without rehire blacklists.
     why: Blocking internal transfers traps engineers who merely suffer from localized manager or domain mismatch inside failing loops, while multi-year rehire bans convert salvageable domain experts into permanent institutional losses just to keep layoff optics categorized as performance hygiene.
     proof: "In May 2025, Microsoft CPO Amy Coleman gave low-rated employees (following Jan 2025 cuts of <1% of 228,000 staff) 5 days to choose 16 weeks severance or a PIP, barred low scorers from internal transfers, and imposed a 2-year rehire ban; in Jan 2025 Meta cut >3,000 staff (5%) labeled 'non-regrettable attrition'."
     src: https://leaddev.com/leadership/big-tech-cracks-down-low-performers-drive-efficiency
@@ -488,8 +802,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
     if: When revamping engineering performance reviews and manager-IC cadence across a scaling organization
     forbid: DO NOT conflate zero-sum compensation budgets with zero-sum performance ratings or substitute annual ratings for weekly coaching
+    unless: compensation pools are strictly decoupled from relative ranking tiers via transparent market-benchmark bands and continuous biweekly feedback loops
+    instead: Calibrate performance ratings against absolute role-level expectations independently of fixed bonus-pool slicing, and anchor development on weekly 1-on-1 coaching.
     why: Forced ratings waste millions of hours measuring rater idiosyncrasies (62% variance) instead of developer skill, while pretending performance is zero-sum breeds resentment; decoupling budget allocation from qualitative coaching and enforcing weekly check-ins eliminates artificial scarcity without sacrificing accountability.
     proof: At Deloitte (75,000 staff), Ashley Goodall and Marcus Buckingham found annual ratings consumed ~2 million hours/year while 62% of rating variance reflected rater bias rather than ratee output; at Cisco, separating dollar pay budgets from ratings and running weekly coaching check-ins boosted engagement +13-16% while monthly check-ins hurt engagement.
     src: https://theworkforward.substack.com/p/stop-ranking-start-lifting
@@ -499,6 +817,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: "When reorganizing a scaling engineering org around agile 'squads and tribes' or noticing two teams building competing internal systems"
     forbid: "NEVER rotate engineers across 'squads and tribes' quarterly on complex coupled systems or leave duplicative services split under separate teams"
     why: "Frequent squad shuffling destroys deep domain context on complex architectures, while Conway's Law guarantees that split sub-teams ship fractured, duplicative systems and confused UX; merging ownership under one team rapidly collapses duplication without heavy top-down coordination."
@@ -510,6 +830,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: overdone
     if: Managing recurring schedule slips on developmental human-rated vehicles under external launch-window pressure
     forbid: DO NOT hold a developmental vehicle within six months of its published launch date across years of rolling slips while forcing safety teams to prove it unsafe.
     why: Perpetual proximity to an artificial launch date exhausts teams, sidelines hardware fixes that cannot fit the window, and flips safety governance into demanding proof of hazard from skeptics.
@@ -521,6 +843,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: bad_timing
     if: Exercising startup ISOs or early-exercising restricted options during high private 409A valuations before any secondary liquidity.
     forbid: DO NOT exercise Incentive Stock Options (ISOs) or file Section 83(b) early-exercise elections with illiquid private shares across year-end without cash reserved for unrecoverable phantom tax.
     why: The IRS taxes the exercise spread under AMT or upfront 83(b) income rules but provides zero tax refund if the company later goes bankrupt; victims remain personally liable for the tax bill while deducting worthless stock losses at just $3,000 of ordinary income per year.
@@ -532,6 +856,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: omitted
     if: Designing capped-profit or mission-locked corporate structures that pair a non-profit board with billion-dollar strategic capital and mobile AI talent.
     forbid: NEVER vest unilateral CEO-ouster authority in an insulated non-profit parent board governing a hyper-capitalized commercial subsidiary without coalition or transition alignment.
     why: "Legal supremacy on paper collapses when exercised in a vacuum against concentrated capital and talent leverage: an uncoordinated ambush triggers an immediate employee and partner walkout that threatens total enterprise destruction unless the governing board capitulates."
@@ -543,6 +869,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When candidates over-claim technical proficiency on pre-hire self-assessments or exhibit self-regarding orientation during screening
     forbid: DO NOT equate pre-hire self-reported mastery and high self-confidence with higher job quality or lower compliance risk
     why: Overconfident hires work faster per unit, creating an illusion of high productivity on throughput dashboards while systematically degrading work quality and driving elevated termination risk for misconduct and peer harm.
@@ -554,6 +882,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When job descriptions or resume screens reject applicants for having fewer years in-role rather than testing actual job knowledge or structured competencies
     forbid: NEVER use years of prior job experience as a primary screening gate or ranking proxy for future job performance
     why: Years of prior experience at point of hire explain under 0.5% of job performance variance and cross zero across contexts while introducing large subgroup disparity, filtering out high-skill candidates in favor of mere tenure.
@@ -565,6 +895,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When building hiring funnels around general intelligence tests or generic personality inventories rather than job-contextualized multi-predictor batteries
     forbid: DO NOT rely on generic cognitive ability or decontextualized Big Five personality scores expecting legacy 0.50+ predictive validity
     why: Legacy meta-analyses systematically overcorrected for range restriction on concurrent and assumed data; generic cognitive and Big Five screens have far weaker operational validity and sharper adverse-impact tradeoffs than job-contextualized assessments and structured interviews.
@@ -576,8 +908,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When a startup or lower-capability firm recruits a renowned VP, researcher, or rainmaker from an industry giant to replicate their prior playbook
     forbid: NEVER hire a marquee star performer solo from a tier-1 incumbent expecting their elite output to transfer to a smaller platform
+    unless: the startup has already built equivalent operational infrastructure, budget, and supporting team systems—or the star brings a proven track record of building from zero-to-one in resource-constrained environments
+    instead: Recruit builders who thrived at your target company stage (e.g., 0-to-1 or Series A/B) rather than marquee tier-1 executives dependent on big-company brand and support staff.
     why: "A major share of apparent individual stardom is actually firm-specific infrastructure—proprietary tooling, brand distribution, and deep specialist support—which fails to port, creating a multi-year performance collapse and a winner's-curse overpayment."
     proof: "Groysberg & Nanda (2004, Econometric Society) / Groysberg, Lee, & Nanda (2008, Management Science; panel of Wall Street analysts 1988–1996): star performers who switch employers experience an immediate decline in performance persisting for at least 5 years, steepest when moving downward to lower-capability firms."
     src: https://ideas.repec.org/p/ecm/nawm04/465.html
@@ -587,11 +923,132 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: overdone
     if: When annual merit raises differ by ~1% across performance tiers while a binary incident count forfeits the whole bonus or raise
     forbid: DO NOT flatten merit-raise differentials between average and top performers while attaching harsh forfeiture cliffs to attendance or binary rules
     why: Minimal marginal upside eliminates effort incentives while steep binary cliffs induce gaming of the cliff threshold—specifically extending single absence durations to prevent a second or third counted incident from triggering forfeiture.
     proof: "Steven Kerr (1975), AMJ 18(4): 778–779 (eastern insurance firm): offering 5% ('outstanding') vs. 4% ('above average') raises while forfeiting the entire raise for 3+ absence incidents in 6 months made workers indifferent to performance and caused workers with 2 absences to stay out longer on sick benefits (90% tax-free after 20 years) until the first incident aged out."
     src: https://web.mit.edu/curhan/www/docs/Articles/15341_Readings/Motivation/Kerr_Folly_of_rewarding_A_while_hoping_for_B.pdf
+  - id: ORG-230
+    subdomain: blue_collar_change_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
+    if: You acquire a paper-based blue-collar field service business whose technicians have never worked under corporate tech workflows and view the new outsider owner with suspicion.
+    forbid: DO NOT announce new tracking software (such as mobile time-clock apps) or infrastructure switches (such as VoIP over rural satellite) in a group standup without 1-on-1 buy-in and connectivity testing.
+    unless: The business is in acute cash-burn bankruptcy distress where immediate time-tracking is required within 90 days to stop bleeding cash on unbilled technician hours.
+    instead: Field-test connectivity across actual rural job sites first, introduce workflow software through private 1-on-1 conversations with influential crew leads framing how it helps them, and wait until after baseline rapport is established.
+    why: Field technicians interpret sudden top-down surveillance or workflow apps announced from a standup as an outsider disrupting their daily routine solely to line his own pockets—and if rural cell dead zones or satellite latency break phones, operations halt while technicians walk off the job.
+    proof: At Parker Mechanical ($2.1M HVAC acquisition in rural Colorado), Dan Burnside replaced paper timecards (which took 4 hours/week to total) with a phone app in a standup and switched to Starlink VoIP; Starlink latency broke phone audio for days, rural routes lacked cell service, and technicians threw gear on the ground and threatened to walk out.
+    src: https://acquiringminds.co/articles/dan-burnside-parker-mechanical
+  - id: ORG-234
+    subdomain: key_employee_retention_risk
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
+    if: "A seller assures you during diligence that a tenured #2 general manager is 'rock solid' and will run daily operations while you learn the trade—especially if the GM has not been told about the sale or had informal buyout expectations."
+    forbid: "DO NOT assume a seller-vouched #2 general manager will stay or fund their licensing classes post-close without binding retention incentives, non-solicitation covenants, and direct pre-close alignment on prior buyout expectations."
+    unless: "The #2 operator is actively co-investing in the buyout or explicitly declined a written purchase option prior to LOI."
+    instead: Interview the GM directly during late-stage diligence to surface prior seller promises, tie a meaningful retention bonus or equity vest (plus training clawback agreements) to 12–24 months of post-close tenure, and obtain your own qualifying license backup immediately.
+    why: "A #2 operator who informally believed the seller would eventually sell to them feels personally betrayed by an outside sale; instead of stabilizing your transition, they quiet-quit, drain your training budget, form a competing LLC within days, and exit right when seasonality hits."
+    proof: "At Chris Jones's $6M foundation repair firm, the seller-vouched GM formed a competing LLC 8 days after closing, took 2-hour boozy lunches, let Chris pay for his GC license prep classes, and handed over a couple hundred dollars plus a resignation letter the day after passing his state exam—triggering an October 2022 sales cliff while his wife still had permit-system access."
+    src: https://acquiringminds.co/articles/chris-jones-foundation-repair
+  - id: ORG-235
+    subdomain: key_person_seller_diligence
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
+    if: "A seller claims they 'barely work' (e.g., playing golf daily) while refusing buyer interviews with top sales reps, foremen, or office staff out of fear of 'spooking the team' before closing."
+    forbid: "DO NOT waive pre-close employee interviews or accept a seller's claim of absentee semi-retirement at face value without testing how often customers and crews rely on the seller's personal expertise."
+    unless: The business is a pure automated e-commerce or zero-touch SaaS asset with zero relationship-sold B2B accounts or skilled field staff.
+    instead: "Require structured interviews with key revenue-generating reps and lead technicians prior to closing (under confidentiality once financing is firm) to verify unpaid commissions and tribal dependencies, and observe how many times the seller's phone rings during unscripted lunches."
+    why: "Financial statements only record historical transactions; employee interviews expose forward-looking bombs—unpaid commissions, imminent competing startups, and whether clients actually buy from the owner's personal technical brain rather than company systems."
+    proof: "Edgar Galindo accepted the Dallas seller's refusal of pre-close employee access and immediately discovered an undisclosed $100K commission owed to the rep driving 60–70% of revenue ($350K implied overpayment at 3.5x); similarly, Scott Duncan's 'golfing' seller fielded continuous technical calls at lunch, proving F&M Tool was relationship-dependent before its March 2024 bankruptcy."
+    src: https://acquiringminds.co/articles/edgar-galindo-structure-landscapes
+  - id: ORG-237
+    subdomain: premature_exec_hiring
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
+    if: Building a tech-enabled services startup whose software has not yet beaten traditional human-service delivery efficiency
+    forbid: NEVER hire a 100+ person organization of executives, sales reps, and in-house practitioners before software proves unit-labor leverage
+    unless: Regulatory rules strictly mandate credentialed in-house staff from day one and software already delivers verified margin leverage
+    instead: Keep a lean founder-led team using lightweight tooling until per-case human hours drop well below incumbent firm baselines
+    why: Software margins do not survive contact with billable hours; layering executive, sales, and operations overhead onto unproven service workflows locks in crushing fixed burn and makes a late pivot to pure SaaS chaotic and fatal
+    proof: Atrium (Justin Kan) raised $75.5M ($65M Series B led by a16z, ~$300M peak valuation), scaled past 100 staff including lawyers and sales, failed a sudden SaaS pivot, and shut down in March 2020
+    src: https://techcrunch.com/2020/03/03/atrium-shuts-down/
+  - id: ORG-243
+    subdomain: labor_antitrust
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: overdone
+    if: Staffing firms, contractors, or competing employers bidding on or fulfilling overlapping labor contracts
+    forbid: DO NOT discuss, coordinate, or agree on hourly pay caps, raise ceilings, or worker allocation with competing staffing vendors or employers
+    instead: Set compensation rates and recruiting bids strictly unilaterally and mandate Sherman Act antitrust training for HR and staffing leadership
+    why: Horizontal wage-fixing and employee allocation agreements between competing employers are prosecuted by the DOJ Antitrust Division as per se criminal felonies under Section 1 of the Sherman Act
+    proof: "U.S. v. VDA OC LLC (D. Nev., Oct 2022): staffing firm pleaded guilty to criminal Sherman Act wage-fixing and no-poach conspiracy suppressing Clark County school nurse wages"
+    src: https://www.justice.gov/archives/opa/pr/health-care-company-pleads-guilty-and-sentenced-conspiring-suppress-wages-school-nurses
+  - id: ORG-244
+    subdomain: worker_classification
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
+    if: "Engaging gig, delivery, or platform workers in California or other ABC-test jurisdictions to perform the business's primary service"
+    forbid: "NEVER classify workers performing the company's core revenue-generating service as independent contractors under a California ABC-test regime"
+    unless: Workers covered by an explicit statutory carve-out such as California Proposition 22 for qualifying app-based drivers under its statutory conditions
+    instead: Classify core-service workers as W-2 employees or ensure strict satisfaction of all three ABC prongs (especially Prong B outside the usual course of business) or an explicit statutory exemption
+    why: "Under Dynamex (4 Cal. 5th 903) and AB 5, failing any single prong of the ABC test—most commonly Prong B when workers deliver the company's core product—renders workers statutory employees retroactively"
+    proof: "City of San Diego v. Instacart / Maplebear Inc. (Oct 2022): $46.5M settlement resolving Dynamex/AB5 misclassification claims for >300,000 California shoppers from 2015 to 2020"
+    src: https://www.grocerydive.com/news/instacart-agrees-to-465m-settlement-over-worker-classification/633898/
+  - id: ORG-246
+    subdomain: sales_compensation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: bad_timing
+    if: Administering variable sales compensation plans when Finance seeks to curb payouts after closed bookings or early customer churn.
+    forbid: "NEVER retroactively alter sales quotas, commission formulas, or 're-plan' payout rates after deals have closed, nor claw back earned wages absent signed written terms."
+    unless: Adjustment is strictly prospective for future unclosed periods and executed via bilaterally signed plan addenda compliant with state wage law.
+    instead: Execute signed written commission plans upfront specifying exact earning triggers, prohibit retroactive rate/quota changes on closed deals, and align retention via forward-looking split payouts rather than wage deductions.
+    why: Retroactive quota/rate changes and post-payout payroll clawbacks trigger strict statutory wage-theft liability (e.g., CA Labor Code 221/223/2751), destroy AE trust, and incentivize reps to hide churn signals until clawback windows lapse.
+    proof: "In Johnson v. Oracle America, Inc. (N.D. Cal., 2017), sales reps filed a $150M class action alleging retroactive 're-planning' and commission clawbacks violated California Labor Code Secs. 221, 223, and 2751; companion PAGA suit Abrishamcar v. Oracle covering 5,000+ California reps settled for $15.5M."
+    src: https://www.hrdive.com/news/oracle-settles-california-paga-pay-dispute/745197/
+  - id: ORG-256
+    subdomain: executive_hire_mismatch
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
+    if: "A newly hired C-suite executive from a different industry or prestige brand proposes reversing the company's primary customer-acquisition or pricing model"
+    forbid: DO NOT let an outside star executive abolish core business mechanics nationwide without running small, falsifiable market experiments first
+    unless: Unless the company faces imminent insolvency where incremental testing is impossible and existing unit economics are already fatal
+    instead: Gate sweeping strategic overhauls behind localized 10%–15% pilot markets with explicit customer-retention stop-losses before chain-wide rollout
+    why: Executive pattern-matching from an iconic prior employer (Apple luxury retail to discount department stores) fails when customer psychology differs; unpiloted chain-wide rollouts destroy the core cash engine before feedback arrives
+    proof: "Ron Johnson at JCPenney (2011–2013): ex-Apple Retail chief eliminated coupons/sales chain-wide without testing; in 17 months he wiped $4.3B–$4.9B in value, lost ~11M customers, cut revenue ~25% (~$1B loss), and triggered a ~20% 1-day stock crash before being fired"
+    src: https://repub.eur.nl/pub/77956/
   - id: ORG-072
     subdomain: llm_resume_screening
     tier: A
@@ -599,6 +1056,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: ml_eval_repro
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When using state-of-the-art LLMs to score or rank candidate resumes across industries without counterfactual gender auditing
     forbid: NEVER deploy debiased LLMs as autonomous resume scorers assuming bias only penalizes historically underrepresented groups
     why: Overdebiasing induces statistically significant reverse gender hiring bias; in JobFair benchmarks, 7 out of 10 SOTA LLMs exhibited significant bias against male applicants in at least one industry.
@@ -611,6 +1070,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: ml_eval_repro
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When rolling out an automated LLM resume scoring pipeline across multiple industry verticals using a single aggregate bias pass
     forbid: "DO NOT extrapolate an LLM resume scorer's fairness audit from one sector to healthcare or other vertical-skewed roles"
     why: Hiring bias varies sharply by domain; industry-effect regression in JobFair found the healthcare industry exhibits the strongest LLM scoring bias against male candidates.
@@ -623,6 +1084,8 @@ walls:
     scope: spec
     proof_mode: code_provable
     harness: ml_eval_repro
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When auditing or prompting LLM resume evaluators under the assumption that observed demographic skew is purely statistical bias
     forbid: NEVER assume stronger candidate qualifications or different resume quality distributions will eliminate LLM gender scoring bias
     why: In 8 out of 10 SOTA LLMs tested, gender hiring bias is taste-based rather than statistical, remaining invariant to non-demographic resume content and persisting across datasets of varying quality.
@@ -634,6 +1097,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: omitted
     if: During deep strategic or product disagreements between co-founders, especially when user growth flatlines and one founder pushes a major pivot.
     forbid: Do NOT treat co-founder harmony as surface concordance—never suppress product disagreements or capitulate on core pivots simply because you hold the CTO title or a minority equity split (e.g., 40/60).
     why: "Substituting compliance for real alignment amounts to self-abandonment: strategic conflict goes unresolved while resentment and stress accumulate internally until the working relationship breaks down."
@@ -645,6 +1110,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: Building an early-stage startup where co-founders must jointly make hundreds of high-stakes decisions per week (tens of thousands per year).
     forbid: "Do not dismiss co-founder interpersonal dynamics and conflict resolution as irrelevant \"emotional\" distractions in order to focus solely on writing code."
     why: Startup trajectories are the compounded output of co-founder decisions in a room; unresolved people problems and fighting unfairly corrupt those decisions at the source, becoming the primary bottleneck holding the company back.
@@ -656,6 +1123,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
     if: A pivoted startup needing engineering capacity merges with a prospective founder working on a superficially adjacent idea (both targeting eBay) after brief social chemistry.
     forbid: "Do not enter a \"shotgun marriage\" co-founder merger after a single pleasant weekend just because you need another programmer and share a broad target market."
     why: Getting along socially for a weekend masks shallow conviction in the combined product and mismatched role fit, causing morale to erode within a year when growth or fundraising stalls.
@@ -667,6 +1136,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: Raising small personal/family seed capital (e.g., $25k) while unemployed and assembling a team from jobless friends for sales and software development.
     forbid: Do not co-found or hire unemployed friends into an early venture funded by a small family seed round simply because everyone is out of work and covers business/software roles.
     why: Friends motivated primarily by temporary unemployment lose interest within months and quit the moment the $25k runway runs out, leaving the capital-accountable founder grinding alone for a year just to break even and repay family debt.
@@ -678,6 +1149,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: Forming an initial startup founding team before encountering acute financial, product, or interpersonal stress.
     forbid: Do not partner with a co-founder with whom you have no pre-existing relationship context (such as prior friendship, co-working, or a shared school project).
     why: Without prior shared history under real tasks or social friction, you lack empirical evidence on how a co-founder behaves under crisis, elevating the odds of a catastrophic team split when startup stress hits.
@@ -689,6 +1162,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
     if: When you discover a competent or senior colleague is paid below competitor starting pay (e.g., posted junior ranges exceeding their salary) and they have not raised the discrepancy with management.
     forbid: "DO NOT lobby a manager on an underpaid coworker's behalf instead of informing the coworker directly about market salary benchmarks."
     why: "Compensation operates on supply-and-demand leverage: managers seek to pay as little as possible up to replacement cost. Unless the underpaid employee personally expresses dissatisfaction and signals credible external market alternatives, the employer has zero economic incentive to proactively grant a raise."
@@ -700,6 +1175,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: When delegating implementation work to junior hires (<1 year experience) in software engineering teams.
     forbid: NEVER assign a junior engineer a novel task that no senior engineer has attempted or can cover and assist on.
     why: Tasks with unknown technical paths require senior domain pattern-recognition and fallback assistance; assigning unmapped work to juniors removes senior safety nets, guaranteeing prolonged stalls and compounding implementation errors.
@@ -711,6 +1188,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: overdone
     if: Running an enterprise startup where functional executives (finance, ops, product) make quarterly strategic decisions without direct customer contact.
     forbid: Do not isolate non-sales executives (such as the CFO) from customer sales calls, and do not place the entire executive team on the same call or allow observing execs to speak over it.
     why: Keeping executives off sales calls creates severe blind spots in how leadership thinks customers perceive the product (as demonstrated by a CFO admitting he had no idea what customers thought of the company); conversely, crowding all execs onto one call or letting observers talk distorts the sales conversation.
@@ -722,6 +1201,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: Maritime or remote crew operations accessed onboard vessels in transit where inclement weather or network interference causes extended connectivity loss.
     forbid: DO NOT run real-time operational algorithms on remote vessels or field crews without protocols for prolonged outages and stale-data reconciliation.
     why: Without outage-handling protocols and stale-data reconciliation, prolonged connectivity dropouts leave real-time operational algorithms running on outdated state, compromising crew and vessel coordination.
@@ -733,6 +1214,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: bad_timing
     if: "Management eliminates your position and sets an end date earlier than the project's realistic completion window."
     forbid: DO NOT sacrifice interview time or work crunch hours to finish a complex project after management gives you a fixed termination date prior to feasible completion.
     why: By cutting you off before completion, management has created the deadline shortfall and eliminated your future stake in the project; working unpaid or extra hours burns the finite time you need to interview elsewhere while yielding zero job security.
@@ -744,6 +1227,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: wrong_regime
     if: An employer with a track record of unfulfilled promises (such as months of stalled full-time conversion) pressures you after issuing a termination date or offers to keep you until delivery.
     forbid: DO NOT negotiate a temporary extension contingent on completing a project with an employer that has already broken prior commitments.
     why: An actor who has already demonstrated bad faith faces no penalty for accepting your crunch output and having security escort you out 30 seconds after verifying the deliverable is complete.
@@ -755,6 +1240,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: Employed on a commercial engineering team working with legacy code where management is pushing forward on feature delivery.
     forbid: DO NOT spend development time refactoring legacy code or removing technical debt without first pitching management and securing explicit approval.
     why: Because management evaluates progress against requested deliverables rather than unrequested code cleanliness, unauthorized refactoring registers externally as stalled output and triggers formal performance warnings and termination.
@@ -766,6 +1253,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: An impaired superior verbally fires you without formal HR/access revocation and is immediately placed on medical leave under a replacement manager.
     forbid: DO NOT conceal an erratic or invalid verbal firing by an intoxicated manager when that manager is placed on leave and a new manager takes over.
     why: "Hiding the episode creates an undisclosed vulnerability (\"skeleton in the closet\") that damages your trustworthiness if discovered later, whereas immediately disclosing it provides the new manager actionable evidence of the outgoing manager's misconduct while protecting your standing."
@@ -777,6 +1266,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: Merging founders by assigning a prospective high-agency founder to act as technical second/CTO for an already-pivoted startup.
     forbid: "Do not slot an outlier founder/CEO archetype into a subordinate CTO or \"extra programmer\" role simply to fill an immediate coding gap."
     why: "Forcing an extreme-outlier CEO-caliber founder into a narrow technical-execution seat on someone else's pivot misallocates leadership leverage and undermines shared ownership."
@@ -788,6 +1279,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: Hiring for an entry-level technical role when interviewing candidates who qualify for senior roles or previously earned substantially higher pay.
     forbid: "DO NOT hire an overqualified applicant for an entry-level role solely on the assumption of getting \"biggest bang for its buck\" without probing their exact motive for applying."
     why: "Overqualified applicants who apply out of short-term desperation or merely to get a \"foot in the door\" treat the junior role as a temporary bridge and quit as soon as an offer matching their market level arrives, destroying onboarding ROI; only candidates intentionally seeking reduced responsibility stay."
@@ -799,6 +1292,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: A former manager under whom your prior team suffered a mass exodus is being seriously considered by your current hiring director for a leadership vacancy on your team.
     forbid: "DO NOT withhold objective track-record warnings when a toxic former manager from another company interviews to become your current team's leader."
     why: "Staying silent lets an incompetent manager repeat the same stakeholder overpromising and team attrition at your current organization, and revealing \"I knew this was coming\" only after the team collapses triggers severe blame from leadership."
@@ -810,6 +1305,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
     if: Applying to software or corporate roles where initial recruiter outreach happens via email and HR staff lack experience with deaf communication practices.
     forbid: DO NOT conceal a communication-affecting disability such as profound deafness until a live phone screen or video interview begins.
     why: "Springing VRS or captioning needs unannounced during a live call creates friction and acts as an unexpected \"warning sign\" for unprepared recruiters, blocks supportive firms from routing you to sign-language-capable recruiters or captioning tools, and delays filtering out illegally discriminatory employers."
@@ -821,6 +1318,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: An experienced individual contributor is offered or pursues a management, director, or leadership title in a technology organization.
     forbid: Do not accept an engineering management or director role for title prestige unless your core strength and willingness is absorbing organizational friction to unblock people who build or sell.
     why: "Businesses separate essential value creation (building and selling) from expendable cost centers; managers driven by title vanity rather than removing bullshit from builders' paths end up shuffling JIRA tickets as replaceable overhead and regretting the lost technical leverage."
@@ -832,6 +1331,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: overdone
     if: "When recruiting supply-side candidates on an \"internships instead of interviews\" marketplace aimed at non-traditional applicants who currently hold full-time bill-paying jobs."
     forbid: DO NOT require multi-day unpaid take-home assignments—or conceal assessment structure, task ownership, and scoring rubrics on your site—when acquiring working career-switchers.
     why: Working career-switchers cannot sacrifice bill-paying hours for unbounded unpaid projects; combining multi-day unpaid homework with opaque assessment rules and unknown rubrics raises perceived waste risk, filtering out the exact underserved talent pool the positioning promises to reach.
@@ -843,6 +1344,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: overdone
     if: When pitching career-pivoting opportunities to employed quantitative or technical workers who already earn a living wage and have alternative internal mobility paths.
     forbid: "DO NOT package career-transition recruiting offers as multi-year steep pay-cuts (e.g., 60% below market for 2 years) framed as \"work/training.\""
     why: Employed candidates evaluate the pay cut against their current living expenses and opportunity cost, perceiving steep multi-year discounts as exploitative; rather than converting into captive trainees, they reject the offer or weaponize it as bargaining leverage with their current employer.
@@ -854,6 +1357,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: bad_timing
     if: "During the first ~12 months of a junior software engineer's tenure on teams lacking a formal onboarding process or project documentation."
     forbid: NEVER expect a junior engineer to reach autonomous productivity within their first 8 months or place them on a PIP for slow ramp-up when onboarding and documentation are missing.
     why: Junior engineers typically require about one year to become independently productive. Without onboarding or documentation, juniors stall on basic task initiation and require constant senior input—turning normal organizational ramp-up costs into an artificial failure loop driven by management incompetence rather than hire quality.
@@ -865,6 +1370,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: omitted
     if: Operating on small engineering teams with lax policy, no mandatory branch-merge documentation checks, and no peer review.
     forbid: DO NOT rely on voluntary individual documentation or store docs separately from the codebase in a team lacking peer review and merge-gated documentation rules.
     why: Without merge-gated enforcement and peer review, both junior and senior developers skip doc updates under delivery pressure and separate documentation drifts or gets lost, leaving single-point-of-failure knowledge unrecoverable if the lead is incapacitated.
@@ -876,6 +1383,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: bad_timing
     if: Departing a critical role where management turned hostile after you rejected counter-offers and tries to pressure you with noncompete threats.
     forbid: "DO NOT disclose your new employer's name (or even industry contrast), sign post-resignation paperwork, or update LinkedIn during probation when leaving a hostile employer."
     why: "Sharing any clue—even \"not the same industry\"—gives a hostile ex-employer leverage to harass you or pressure your next workplace before your probation clears; withholding all target details, signing nothing further, blocking ex-colleagues on social media, and delaying LinkedIn updates for 3 months or probation removes their pre-tenure leverage."
@@ -887,6 +1396,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
     if: When an employee proactively initiates a raise or promotion request outside passive review cycles, driven by fast career ambition, new personal financial obligations (house payments, children), unrewarded extra effort, or accumulated burnout from perceived exploitation.
     forbid: NEVER deny a proactive raise or promotion request expecting the employee to stay simply because they accept the refusal quietly in the meeting.
     why: Content employees do not proactively ask for raises or promotions; an active request signals an unmet structural need or breaking point. Refusing tells growth seekers they are capped, financially pressured staff you cannot support them, high performers their extra effort is unappreciated (breeding animosity), and overworked staff that their exploitation is deliberate—triggering an immediate external job search where the ~2-month lag before quitting is merely hiring-cycle latency.
@@ -898,6 +1409,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: Running a curated recruiting business (Starfighter) where founders build close personal relationships with early candidates while submitting them into standard big-tech hiring pipelines.
     forbid: Do not pair high-touch personal candidate relationship building with an impersonal, transactional enterprise contingency recruiting funnel.
     why: Clients feel no personal connection to submitted candidates and reject them routinely, creating a severe emotional impedance mismatch in which founders experience every standard client rejection as a demoralizing personal failure.
@@ -909,6 +1422,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
     if: When converting an on-site IT or operations lead subject to round-the-clock on-call duties from exempt salary classification to non-exempt status.
     forbid: NEVER reclassify a 24/7 on-call technical role from FLSA-exempt to non-exempt without immediately enabling standby and overtime pay tracking in payroll.
     why: Leaving standby and overtime compensation unpaid even for a short transition window (such as four weeks) after formally marking the role non-exempt compounds historical misclassification claims with post-reclassification FLSA, state-wage, and breach-of-contract claims.
@@ -920,6 +1435,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: omitted
     if: When a general contractor delegates construction or trade work (such as residential framing) to an LLC independent contractor that in turn engages sub-subcontractors and hourly crews.
     forbid: DO NOT assume hiring a specialty subcontractor as an independent contractor who further subcontracts labor shields the general contractor from FLSA and state wage-and-hour suits.
     why: If a lower-tier subcontractor fails to pay agreed hourly wages, minimum wage, overtime, or final termination wages, the crew can sue every entity up the contracting chain—including the top-level general contractor—under the FLSA and state wage-and-hour laws.
@@ -931,8 +1448,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When renewing sequential short-term independent-contractor contracts for core operational roles (such as Facilities Engineer/Project Manager) continuously across years.
     forbid: DO NOT retain a worker continuously for multiple years in an ongoing engineering or management role using a series of back-to-back short-term independent-contractor agreements.
+    unless: the engagement is a genuinely bounded project contract (<=12 months) with independent multi-client business control and no indefinite back-to-back renewals
+    instead: Convert multi-year core operational or engineering roles onto W-2 employment (or an Employer of Record / staffing agency) rather than renewing sequential short-term IC contracts.
     why: Continuous multi-year service under rolling short-term contracts undermines temporary-vendor independence and triggers multi-statute misclassification lawsuits seeking 1.5x FLSA/state overtime plus retroactive inclusion in ERISA employee benefit plans.
     proof: Bolduc v. National Semiconductor Corp., 35 F. Supp. 2d 106 (D. Me. 1998) (worker engaged continuously from March 1991 to June 1996 under rolling short-term independent-contractor agreements as Facilities Engineer/Project Manager sued under FLSA, Maine overtime law 26 M.R.S.A. § 664, and ERISA).
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -942,6 +1463,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When substituting synchronous text-chat AI interviewers for human interviewers and evaluating performance via total word count or question count
     forbid: NEVER treat higher question volume or longer total transcript length from an AI chat interviewer as proof of fuller candidate elicitation
     why: In a randomized comparison (N = 41), AI interviewers asked over 2x as many questions and elicited roughly 65% more total text in similar duration, yet only AI-condition respondents skipped questions and raw per-question responses were shorter than with human interviewers.
@@ -953,6 +1476,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When deploying automated text-chat interviewing systems under GDPR or strict enterprise data-security and reproducibility requirements
     forbid: NEVER route regulated candidate or respondent chat interviews through external third-party LLM APIs by assuming only frontier cloud models work
     why: External hosted APIs create avoidable GDPR compliance, data-security, and reproducibility exposure when a locally hosted 7B open-weight model already matches non-expert human chat interviewers on duration and topical relevance.
@@ -964,6 +1489,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When auditing universities, R&D labs, or large multi-unit organizations in environments susceptible to local hiring cronyism or favoritism
     forbid: NEVER rely solely on aggregate institutional output assessments to evaluate hiring quality or deter organizational favoritism
     why: Aggregate output metrics conflate legacy research stock with hiring quality; Italian university data (2008-2012) shows explicit recruitment and turnover effectiveness metrics are needed alongside overall assessments to expose and deter favoritism.
@@ -975,6 +1502,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
     if: When managing large multi-team software delivery organizations (such as n = 3281 enterprise engineering cohorts) facing burnout-driven attrition
     forbid: DO NOT attempt to curb developer burnout solely with workload tweaks while maintaining a culture that penalizes sharing bad news
     why: Structural equation modeling at Globant (n = 3281) shows reduced burnout operates via work satisfaction driven by inclusiveness, belonging, learning climate, and a generative culture where bad news can be shared without fear; suppressing bad news erodes satisfaction and sustains burnout.
@@ -986,6 +1515,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
     if: Scheduling tasks where neither the manager nor assigned staff have prior execution experience
     forbid: DO NOT anchor project schedules on a first-pass formulaic estimate for unfamiliar work or let excess slack linger when early trials disprove it
     why: Time-estimation errors follow a lognormal distribution with a heavy right tail, so initial formulaic point guesses are systematically wrong until 3–4 empirical revisions; unadjusted conservative slack also corrupts downstream task completion while delayed adjustments hide overruns from stakeholders
@@ -997,8 +1528,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
     if: Operating two-level planning across Product Backlog Refinement and Sprint task decomposition with engineers of differing speeds
     forbid: DO NOT use Story Points to schedule or track individual developer task assignments, nor use raw hours for multi-sprint Product Backlog forecasting
+    unless: "a single-developer maintenance queue uses purely flow-based cycle-time/throughput forecasting (Little's Law) without Story Point estimation at all"
+    instead: Use Story Points strictly for team-level multi-sprint velocity forecasting and decompose sprint work into hours/subtasks only for short-term sprint execution.
     why: Story Points measure relative team-level output and break down at the individual level where 1 SP can take 1 hour for one engineer and 2 hours for another; conversely, absolute-hour backlogs force constant manual re-estimation whenever team-wide tooling like CI changes throughput
     proof: Practitioner breakdown showing one developer implements 1 SP in 1 hour while another takes 2 hours, whereas CI productivity gains shift total SP velocity without re-estimating backlog hours
     src: https://pm.stackexchange.com/questions/15516/why-use-both-story-points-and-hours
@@ -1008,6 +1543,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: Predicting milestone delivery dates on projects with unpointed prerequisite chores, infrastructure work, or ongoing bug triage
     forbid: NEVER rely on feature-only velocity tracking to forecast milestone dates when bugs or technical chores block prerequisite feature work
     why: Assuming non-feature work is an evenly amortized constant drag hides actual capacity consumed by blocking chores and bugs, causing milestone projections on management dashboards to systematically miss when prerequisite chores must finish before features start
@@ -1019,6 +1556,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
     if: Running short Scrum sprints with external stakeholder design approvals where development depends on completed UI/UX specs
     forbid: DO NOT track UX design work as separate point-estimated user stories inside the same sprint backlog as their dependent engineering stories
     why: Design yields zero standalone shippable value while development cannot start without signed-off designs, so splitting them into concurrent sprint stories creates blocking intra-sprint dependencies and distorts velocity; design sign-off must be enforced upstream as a Definition of Ready gate
@@ -1030,6 +1569,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
     if: Scheduling technical investigations or architecture spikes to resolve implementation unknowns before committing to feature delivery
     forbid: NEVER assign Story Points to exploratory research Spikes instead of strict hour-based time-boxes with explicit acceptance outputs
     why: Story points measure relative business-value throughput for known implementation classes, whereas Spikes have unknown effort and ship zero working software; pointing Spikes corrupts velocity calibration instead of capping exploration risk via a fixed time-box
@@ -1041,6 +1582,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
     if: Using historical actual-vs-estimate ratios and Monte Carlo simulation to project multi-month, multi-developer schedules
     forbid: DO NOT run Evidence-Based Scheduling or Monte Carlo forecasting across mismatched task granularities or dump unplanned bug-fixing into zero-estimate catch-all tasks
     why: Monte Carlo calibration breaks unless historical records and future estimates share uniform ~8-hour task granularity, and dumping production bug-fixing into zero-estimate catch-all tasks corrupts individual estimator distributions while forcing heavy upfront WBS design that breaks under shifting agile priorities
@@ -1052,28 +1595,21 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
     if: Planning a new Sprint containing partially completed user stories rolled over from an expired iteration
     forbid: NEVER burn down the full original Story Point estimate in a later sprint or carry historical progress balances on rolled-over incomplete stories
     why: Velocity is a forward-looking capacity proxy rather than historical time accounting; burning down full original points or preserving prior estimates distorts current sprint capacity, hides mid-sprint scope shifts, and misstates how much new effort the team can actually absorb today
     proof: Scrum carryover accounting analysis showing a 10-point story 80% done must not carry historical time-accounting into next-sprint velocity
     src: https://pm.stackexchange.com/questions/15707/in-scrum-should-incomplete-stories-be-re-estimated-or-does-the-original-estimate
-  - id: ORG-099
-    subdomain: estimation_deadlock_triage
-    tier: A
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    if: During Scrum backlog estimation or planning poker when developers deadlock with wide spread over whether historical technical complications apply, unless the work is critical and must start immediately.
-    forbid: NEVER force a story-point consensus vote or pick a compromise number when team estimates diverge by an order of magnitude (e.g., 2 vs 20 points).
-    why: An order-of-magnitude spread proves the story is not ready for estimation because the team lacks a shared definition of required tasks and unquantified risks such as technical debt; forcing a point number masks hidden work until mid-sprint. Pausing for backlog refinement or a timeboxed Spike forces a concrete task list and risk quantification before re-estimating.
-    proof: "Project Management StackExchange Q28228 (+33 answer): team deadlocked between 2-point and 20-point estimates over disputed technical complications resolved only by stopping estimation for backlog refinement or a timeboxed Spike to enumerate steps to done and quantify technical debt."
-    src: https://pm.stackexchange.com/questions/28228/how-should-a-scrum-master-handle-disagreements-about-story-point-estimates-in-sc
   - id: ORG-100
     subdomain: cross_functional_story_points
     tier: A
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: When transitioning from separate discipline duration tracking to Scrum story-point estimation across programmers, manual testers, and test automation engineers.
     forbid: "NEVER track development and QA/testing story-point estimates separately or allow programmer implementation effort alone to anchor a story's size."
     why: "Complexity, effort, and doubt diverge sharply between writing code and building test fixtures or automated checks (e.g., adding a database column is 2 dev points while gathering dangerous fixture data is 13 QA points). Separate tallies violate Scrum's single Definition of Done and conceal total cross-functional delivery risk."
@@ -1085,6 +1621,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
     if: During joint cross-functional story estimation when one role estimates low implementation effort and another estimates high verification effort.
     forbid: DO NOT resolve divergent developer and tester estimates by mechanically taking the largest, smallest, or additive sum of siloed discipline guesses.
     why: Mechanical min/max/sum rules skip the cross-team discussion that exposes compound operational prerequisites needed to reach the Definition of Done—such as discovering that a 2-point code change plus 13-point testing actually becomes 21 points once an emergency standby team is factored in.
@@ -1096,6 +1634,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: "Answering behavioral interview prompts such as 'tell me about a time you helped an engineer grow in their career' in senior EM loops."
     forbid: DO NOT tell an engineer promotion story in a people management interview where the report was already a motivated self-learner without isolating your causal delta.
     why: "Interviewers apply a counterfactual test—asking whether the engineer would have been promoted just as quickly without you—so claiming credit for a self-starter's natural trajectory makes your managerial contribution look negligible and fails to prove leverage."
@@ -1107,6 +1647,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: Presenting your engineering leadership impact during Meta or Amazon style people-manager interviews.
     forbid: "DO NOT frame your management track record around your organization's steady-state output instead of the measurable performance delta you created."
     why: Presenting static team output fails to separate inherited momentum or strong individual contributors from your own interventions; interviewers specifically evaluate the derivative—a positive, sustainable change in organizational performance caused by you.
@@ -1118,6 +1660,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: Calibrating external EM interview rubrics or deciding which existing engineering managers warrant high-leverage investment.
     forbid: "DO NOT hire or invest in an engineering manager as 'great' solely because their team ships on time and avoids attrition."
     why: Hitting delivery commitments and retaining staff only meets the baseline for an acceptable manager; hiring or promoting managers who do not actively build their own replacements starves the organization of leadership succession and stalls upward mobility.
@@ -1129,6 +1673,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: Preparing for engineering manager interviews whether transitioning from senior IC or interviewing as an experienced EM.
     forbid: DO NOT rely on showcasing your technical engineering skills to carry an engineering manager interview.
     why: Because technical competence is assumed as baseline table stakes in EM loops, leaning on technical depth leaves candidates unprepared for deep probing on conflict resolution, coaching, and people leadership—resulting in failed loops even for seasoned managers.
@@ -1140,6 +1686,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: When engaging external software consultants to deliver features or systems that internal full-time developers will later maintain.
     forbid: DO NOT hire external software consultants on pure spec-completion contracts expecting maintainable production code without staff oversight.
     why: "Because software is never 'done,' payment tied strictly to spec completion forces consultants to stop at the contract boundary rather than work indefinitely, leaving messes for staff engineers."
@@ -1151,8 +1699,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
     if: When expanding headcount rapidly during a traffic or growth surge before long-term role demand and organizational structure are proven.
     forbid: DO NOT lock in permanent full-time hires for uncertain growth workloads when 6-to-12-month contractor trials can validate demand first.
+    unless: the role performs core ongoing revenue-generating work under company operational control in an ABC-test jurisdiction (where fixed-term W-2 or agency-payroll contracts are required instead of 1099), or demand is already proven over >12 months
+    instead: Use bounded 6-to-12-month contractor or temp-to-hire engagements for unvalidated demand spikes, then convert proven permanent roles cleanly onto W-2 payroll.
     why: Committing immediately to permanent full-time payroll during peak hype locks in excess headcount and organizational bloat instead of allowing leadership to reassess fit after 6 to 12 months.
     proof: "HN veteran mgkimsal analyzing Kevin Rose's admission that Digg hired too many people, stating some roles should have been contractors revisited after 6 or 12 months."
     src: https://news.ycombinator.com/item?id=3323363
@@ -1162,6 +1714,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: overdone
     if: When launching an early-stage product with technical builders and deciding whether to hire a full-time designer before product-market fit.
     forbid: DO NOT hire a full-time visual designer for an early launch when targeted UX wireframes for your n most common workflows suffice.
     why: Over-hiring full-time visual design early burns runway and irritates engineers who want to roll their own UI, whereas targeted UX wireframes yield concrete research data for investors and unblocked builds.
@@ -1173,6 +1727,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: overdone
     if: When budgeting initial brand collateral for a seed or pre-launch startup that needs a presentable style guide deck on limited capital.
     forbid: DO NOT pay a brand studio for multi-hour manual style-guide deck assembly at launch when automated tools reach 85% studio quality.
     why: Commissioning full manual studio decks spends substantial cash and weeks of billable hours on commodity layout assembly that automated style-guide generators replicate at roughly 85% quality.
@@ -1184,6 +1740,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
     if: When launching without a designer by pairing an off-the-shelf frontend template with external or automated brand guidelines.
     forbid: DO NOT select and build on a rigid frontend UI template like Bootstrap before defining your brand aesthetic and typography guidelines.
     why: Locking into a UI template first forces painful manual reconciliation with mismatched brand guidelines later, whereas finalizing aesthetic guidelines first lets you pick a matching template and simply override colors and fonts.
@@ -1195,8 +1753,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When designing the on-site or final interview loop for a software engineering candidate.
     forbid: NEVER allow a single manager or fewer than six interviewers (including at least five engineering peers) to approve a programmer hire.
+    unless: the entire engineering team has fewer than five peers (early-stage startup), in which case every available engineer interviews and hiring is paired with a paid work-sample trial
+    instead: Require a structured loop of 5-6 interviewers (majority engineering peers) assessing distinct signal areas before extending a full-time engineering offer.
     why: One interviewer—especially a non-programmer manager—is far too easy for a candidate to charm or bluff through, causing companies relying on single-manager decisions to accumulate weak engineers who pass superficial checks.
     proof: "Joel Spolsky in \"The Guerrilla Guide to Interviewing (version 3.0)\", warning against companies where \"some salty old manager\" makes the sole hiring decision and prescribing at least six interviewers with five peers."
     src: https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/
@@ -1206,6 +1768,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When collecting interview feedback across a six-person engineering interview loop.
     forbid: DO NOT hire a candidate if two or more of the six interviewers vote No Hire, and do not force remaining rounds once two rejections land.
     why: "Once two interviewers conclude a candidate is not worth hiring, continuing the loop wastes four engineers' time on a doomed hire, whereas overriding those rejections lets a weak hire slip through who costs months to fire and demoralizes the team."
@@ -1217,8 +1781,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When an interviewer finishes a technical session feeling uncertain or on the fence about a candidate.
     forbid: "DO NOT hire \"maybe\" candidates or record hedged verdicts like \"I can't tell\" or \"Hire, with concerns\"—mechanically translate all waffling to No Hire."
+    unless: "the candidate passed every technical bar dimension and the interviewer's sole concern is a verifiable, non-core skill trainable within onboarding"
+    instead: "Enforce binary Hire / No Hire calibration rules in debriefs and automatically resolve ambiguous 'maybe' or 'hire with concerns' votes as No Hire."
     why: "A bad hire drains engineering salaries, consumes peers' time fixing bugs, demoralizes strong performers, and takes months or litigation risk to fire—especially when the person is likable—far outweighing the cost of a false-negative rejection."
     proof: "Joel Spolsky in \"The Guerrilla Guide to Interviewing (version 3.0)\", arguing that rejecting a good candidate merely sends them to other offers, whereas hiring a \"maybe\" creates nightmarishly difficult firing scenarios."
     src: https://www.joelonsoftware.com/2006/10/25/the-guerrilla-guide-to-interviewing-version-30/
@@ -1228,8 +1796,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
     if: When entering the Enable phase of a company-wide infrastructure or codebase migration after initial derisking.
     forbid: DO NOT kick off a broad engineering migration by generating manual tracking tickets for product teams before building tooling to programmatically migrate the easy 90%.
+    unless: the migration is still in its initial 1-2 team derisking pilot with edge-case teams, where bespoke manual work discovers unknown constraints before building automation
+    instead: Build automated codemods, bulk PR generators, and dual-write adapters to migrate the straightforward 90% programmatically before issuing manual tickets to product teams.
     why: Dumping raw tracking tickets onto every team balloons the organization-wide engineering cost of the migration, causing product teams to deprioritize or stall the effort and killing migration throughput.
     proof: "Will Larson in \"Migrations: the sole scalable fix to tech debt\", noting that slowing down to programmatically migrate the \"easy ninety-percent\" radically lowers org cost and boosts completion rates."
     src: https://lethain.com/migrations/
@@ -1239,6 +1811,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: When building self-service migration scripts, workflows, and documentation for the remaining 10% of teams.
     forbid: NEVER ship non-incremental or irreversible migration tooling, and do not publish self-service migration docs without watching real teams follow them live.
     why: If teams cannot incrementally test and immediately roll back on failure, or hit undocumented snags in instructions, they stall indefinitely; skipping two days of live user observation wastes engineering years across a large org.
@@ -1250,8 +1824,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
     if: When transitioning from enabling self-service adoption into the Finish phase of deprecating a legacy system.
     forbid: DO NOT start pushing tracking tickets for final legacy deprecation without first installing linter ratchets or guardrails that stop new code from using the old pattern.
+    unless: the legacy pattern has zero active call-site growth because the build/runtime environment already blocks new usage at compile or deploy time
+    instead: Install CI linter ratchets, import bans, or pre-commit blocks that freeze legacy call-site counts before pushing final cleanup and deprecation tickets.
     why: Without a ratchet blocking newly written legacy code, product teams continuously create fresh migration debt faster than your finish push can retire it, forcing the migration team to run to stand still.
     proof: "Will Larson in \"Migrations: the sole scalable fix to tech debt\", emphasizing \"stopping the bleeding\" with linter ratchets first so time works for you by default instead of falling further behind."
     src: https://lethain.com/migrations/
@@ -1261,8 +1839,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When designing engineering team boundaries, hiring plans, or reorganizations for front-line engineering managers.
     forbid: NEVER leave an engineering manager supporting fewer than four engineers or more than eight to nine engineers as a steady-state team configuration.
+    unless: the manager is temporarily supervising a newly budded 3-person seed team with active backfills or covering a sibling squad as an interim manager during a reorg
+    instead: Keep front-line engineering manager span of control between 4 and 8-9 direct reports by merging under-sized pods or budding over-sized teams.
     why: Managers with under four reports slip into Tech Lead Manager (TLM) work that starves both management growth and staff-level technical depth, while managers above eight or nine become pure reactive coaches unable to invest proactively in strategy or their domain.
     proof: "Will Larson in \"Sizing engineering teams\", setting steady-state front-line manager span at 6-8 engineers and diagnosing <4 as career-limiting TLMs and >8-9 as overloaded safety-net coaches."
     src: https://lethain.com/sizing-engineering-teams/
@@ -1272,8 +1854,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When sizing teams that hold their own production pagers and operational responsibilities.
     forbid: DO NOT require an engineering team with fewer than eight engineers to staff an independent two-tier 24/7 production on-call rotation.
+    unless: multiple small squads share a single pooled cross-team on-call rotation or the service runs on best-effort business-hours support without 24/7 two-tier paging
+    instead: Pool on-call rotations across adjacent teams that share domain context until a single team reaches 8+ engineers able to sustain a healthy 24/7 primary/secondary cadence.
     why: Two-tier 24/7 production support requires at least eight engineers to stay sustainable; under-sized teams holding their own pagers face excessive rotation frequency, operational overload, and staffing fragility.
     proof: "Will Larson in \"Sizing engineering teams\", stating as a hard sizing constraint that \"two-tier 24/7 support requires eight folks\" when teams hold their own pagers."
     src: https://lethain.com/sizing-engineering-teams/
@@ -1283,8 +1869,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When forming, staffing, or reorganizing an engineering team that owns product delivery and oncall.
     forbid: NEVER size an engineering team below 4 engineers; keep steady-state teams at 6 to 8 engineers.
+    unless: the squad is a newly budded 4-to-5-person team temporarily scaling post-split (under budding rules) or an exploratory R&D tiger team without production on-call ownership
+    instead: Staff product-and-oncall teams to a steady-state target of 6-8 engineers (never below 4) and share on-call pools if temporary sizing dips below 8.
     why: "Teams with fewer than four engineers are a leaky abstraction that behaves indistinguishably from individuals: leadership must track every oncall shift, vacation, and interruption to forecast delivery, and a single departure easily knocks the team out of innovation work and back into maintaining technical debt."
     proof: "Will Larson in 'Sizing engineering teams [part 2]' warns that sub-4-person teams fail as an abstraction, require tracking individual vacations and oncall shifts, and collapse back into tech-debt toil after one departure."
     src: https://lethain.com/sizing-engineering-teams/
@@ -1294,8 +1884,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
     if: When organizational growth requires spinning up a new engineering team to take on additional scope.
     forbid: DO NOT bud a new engineering team until an existing team has grown to 8 to 10 engineers, then split into two teams of 4 or 5.
+    unless: two teams must remain merged to sustain an independent 24/7 on-call rotation without pooling, or the domain splits cleanly into two autonomous charters with immediate backfill
+    instead: Grow an existing team to 8-10 engineers first—letting sub-domains organically separate—before budding into two balanced teams of 4-5 engineers.
     why: Splitting a team prematurely before it hits 8 to 10 people leaves at least one resulting team below the 4-person floor, creating fragile delivery, high interruption sensitivity, and immediate regression into maintenance toil if anyone leaves.
     proof: "Will Larson's sizing playbook in 'Sizing engineering teams [part 2]' prescribes growing to 8–10 and budding into teams of 4–5 rather than creating small splinter teams early."
     src: https://lethain.com/sizing-engineering-teams/
@@ -1305,6 +1899,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
     if: When planning new engineering org charts, charters, or headcount allocations ahead of hiring.
     forbid: NEVER create empty engineering teams as organizational placeholders before staffing them via team budding.
     why: Empty teams lack an established working abstraction and bypass the steady-state 6–8 / bud-at-8–10 growth model; Will Larson explicitly notes he has regretted creating empty teams every single time because the long-term operational cost outweighs perceived short-term clarity.
@@ -1316,6 +1912,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When launching new strategic initiatives or greenfield projects inside an organization with legacy maintenance load.
     forbid: DO NOT spin up a separate greenfield team to innovate while leaving existing teams bogged down in maintenance.
     why: "Isolating innovation in a newly created team establishes a two-tiered class system of 'innovators' and 'maintainers', which degrades morale across existing teams and prevents building a shared culture of learning compared to innovating inside existing teams."
@@ -1327,8 +1925,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
     if: When planning multi-year career development or staffing frontline engineering managers in technical organizations.
     forbid: NEVER trap engineers or managers in a single permanent career lane, and DO NOT keep frontline engineering managers more than 2 to 3 years away from full-time hands-on work.
+    unless: the manager has transitioned permanently into a multi-team manager-of-managers or VP track where organizational scope supersedes direct codebase fluency
+    instead: Design a permeable engineering ladder with scheduled 2-3 year sabbaticals or rotations back into hands-on Staff/Principal IC roles to keep frontline managers technically sharp.
     why: Frontline managers removed more than 2–3 years from hands-on trench work suffer decaying technical skills and context-sharpness, while career ICs who never do time in management remain leaf nodes reverse-engineering company and people dynamics with minimal information.
     proof: "Charity Majors in 'The Engineer/Manager Pendulum' documents swinging serially between early infra IC work and management, noting the best frontline managers are within 2–3 years of full-time trench work."
     src: https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/
@@ -1338,8 +1940,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: overdone
     if: When promoting the engineer who built a system to manage the team, or staffing combined tech-lead and people-manager ownership.
     forbid: NEVER attempt to run a hybrid manager-plus-tech-lead role permanently or try to improve at hands-on engineering and people management simultaneously.
+    unless: the team is a small early-stage startup squad (<5 engineers) or executing a time-boxed (<6 month) interim transition while hiring a dedicated EM or tech lead
+    instead: Split people-management ownership (EM) from technical-architecture ownership (TL) as separate dedicated roles once a team reaches steady-state size.
     why: Management is highly interruptive because you must stay available to your team, whereas deep engineering requires blocking out interruptions for sustained focus; doing both at once is unstable, decays engineering context-sharpness, and prevents growing in either craft.
     proof: "Charity Majors and Sarah Mei in 'The Engineer/Manager Pendulum' warn that hybrid manager+tech lead is only temporary and unstable because code and people require opposing interruption profiles."
     src: https://charity.wtf/2017/05/11/the-engineer-manager-pendulum/
@@ -1349,6 +1955,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: wrong_regime
     if: When your employer was caught off guard by your resignation and offers extra pay to retain you before a succession or backup plan exists.
     forbid: NEVER accept a reactive counteroffer believing your employer will remain loyal to you long-term after you threatened to resign.
     why: Your resignation alerts leadership that they lacked a contingency plan; they use the counteroffer to buy time to transfer your knowledge and recruit your replacement, while tagging you as dissatisfied and higher-cost—making you a prime target during the next layoff or downturn.
@@ -1360,6 +1968,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When a recruiting team invites you to a final on-site interview round alongside two other finalists.
     forbid: DO NOT assume advancing to a three-person final on-site interview gives you an equal one-in-three chance of winning the role.
     why: "Hiring panels routinely require three finalists to get multiple perspectives and a comparison baseline, meaning a hirable 'third-place candidate' is often moved forward solely as a benchmark while the team already intends to hire candidate A or backup B."
@@ -1371,6 +1981,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
     if: When a recruiter or application form asks for your compensation expectations early in the hiring process before a formal offer is drafted.
     forbid: NEVER state a conservative or lowballed salary expectation out of fear of pricing yourself out of consideration.
     why: Rather than correcting upward to fair market value or even the midpoint of their own compensation band, employers routinely take your understated number literally and lock in a significantly lower offer.
@@ -1382,6 +1994,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When submitting resumes through online job portals and waiting for recruiter outreach without direct referral or pipeline visibility.
     forbid: DO NOT stake your job search on cold online applications or interpret application silence as proof you lack the qualifications for the role.
     why: Applicant tracking systems filter out resumes with low keyword/match scores before a human ever reads them, late applicants arrive after finalists are already chosen, and recruiters misassess transferable fit—producing silent rejections unrelated to actual capability.
@@ -1393,6 +2007,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: bad_timing
     if: When a consultancy faces a sales pipeline slowdown while carrying layered account managers and technical leads above billable staff.
     forbid: DO NOT judge firm health by active-project gross margins or lay off junior billable producers before non-billable management overhead during slowdowns.
     why: Utilization drops lag pipeline slowdowns by 60-90 days; strong project-level margins hide the bleeding bench, and cutting billable engineers while keeping sticky middle-management overhead shrinks revenue-per-employee and worsens net burn.
@@ -1404,6 +2020,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: bad_timing
     if: Running a contingency direct-hire desk (15%–25%+ first-year salary fees) with 30-to-180-day client replacement or refund guarantees.
     forbid: DO NOT disburse 100% of internal recruiter commissions or grant flat 100% cash-refund guarantees on direct-hire placements upon Day-1 invoicing.
     why: Because recruiter commissions (20%–30% of fee) and fixed desk overhead are paid out immediately upon placement while the guarantee overhang remains open for 90–180 days, a cluster of early candidate departures triggers simultaneous lump-sum cash clawbacks or uncompensated replacement searches that wipe out the profit of dozens of successful placements.
@@ -1415,6 +2033,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
     if: When scaling a multi-tenant SOC or MDR service beyond initial pilot customers.
     forbid: NEVER price MSSP contracts per endpoint or log volume without automated pre-human false-positive suppression decoupling alerts from analyst hours.
     why: False positives consume 40%–60% of SOC alert volume; billing on endpoints while staffing manually creates a linear COGS trap where ~$130K analysts burn 60% of shifts on noise, triggering 20%–40%+ annual turnover that pulls senior analysts off billable work to mentor replacements and causes cross-tenant SLA breaches.
@@ -1426,6 +2046,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: overdone
     if: Designing veterinary associate compensation plans during clinic integration or recruiting in tight DVM labor markets
     forbid: NEVER include negative-accrual carryforwards in associate veterinarian ProSal compensation contracts without capping deficit clawbacks
     why: Negative accrual shifts seasonal volume drops and PTO onto the clinician as carried-forward debt against future production bonuses. Once an associate sees months of work wiped out by prior deficits, morale collapses and they quit for a competitor offering clean ProSal or straight salary, leaving the clinic short-staffed or forced onto costly locum DVMs.
@@ -1437,6 +2059,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
     if: When pricing 24/7 manned guarding or multi-site janitorial routes with fixed hourly bill rates and strict post-coverage SLAs.
     forbid: NEVER omit non-billable overtime leakage from shift-coverage pricing when single-guard posts cannot absorb call-offs at straight-time bill rates.
     why: When a night-shift guard calls off or crosses 40-hour weekly (or 8-hour daily) overtime thresholds across sites, the employer owes 1.5x statutory overtime while client contracts cap billing at straight-time rates. On 2%-8% net margins, unbilled 0.5x overtime premiums wipe out site-level net profit.
@@ -1448,8 +2072,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When a post-Series B engineering org outgrows internal IC-to-manager promotions and recruits external engineering managers
     forbid: "NEVER hire outside 'professional managers' using Fortune-500 management tenure as a proxy during technical scale-up below 200-500 staff"
+    unless: the organization has scaled past 200-500 employees or requires specialized enterprise regulatory/compliance leadership that internal builder-managers lack
+    instead: Promote high-ownership internal builder-leads or hire battle-tested startup-scale engineering managers who have directly shipped inside 20-150 person technical orgs.
     why: "Managers who lack hands-on technical judgment cannot referee architecture debates, so they default to Jira activity metrics and meeting layers while insecurely hiring compliant subordinates (the 'bozo explosion'), causing top ICs to bypass management or quit and compounding mediocrity across hierarchy layers."
     proof: "Steve Jobs' postmortem on Apple's early scaling failure documented that hiring generalist career managers ('Bozos') who couldn't evaluate technical trade-offs triggered consensus-dependence, process bloat, and defensive hiring of weaker subordinates until technical ICs stopped escalating real risks to management."
     src: https://tianpan.co/notes/160-bozo-explosion
@@ -1459,8 +2087,12 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: bad_timing
     if: When an engineering team scales past ~25-35 engineers and decisions begin queuing behind the CTO or a single hero architect
     forbid: NEVER continue high-volume IC hiring through the unstable coordination gap between 10-engineer founder-led teams and 50-engineer multi-team plateaus without pausing to build ownership structure
+    unless: an experienced second-tier engineering management layer and clear architectural ownership boundaries are already operating ahead of the hiring wave
+    instead: Temporarily throttle IC hiring between 15 and 50 engineers to establish team boundaries, appoint dedicated tech-lead/EM pairs, and decentralize decisions out of the CTO bottleneck.
     why: Adding more width (another backend engineer) before adding organizational structure (first engineering managers, staff engineers, named service ownership, and settled on-call rotations) accelerates coordination collapse; teams must consolidate on a plateau and hire next-level roles before the next spurt.
     proof: "Reintech's scaling analysis (2026) documents that 10 engineers under a founder and 50 engineers in 6 managed teams are stable states, whereas 30 engineers under one overloaded CTO is an unstable crisis zone where skipping a consolidation plateau leaves ownership maps, on-call rotas, and handoffs unformed."
     src: https://reintech.io/hiring/hypergrowth
@@ -1470,6 +2102,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: Restructuring an informal startup partnership or LLC into a Delaware corporation during strained co-founder dynamics.
     forbid: DO NOT accept co-founder common equity in an LLC-to-Delaware-C-Corp conversion without explicit authorization and proportional share-issuance protections.
     why: A co-founder controlling corporate restructuring and board approvals can authorize and issue large share blocks to themselves and incoming investors without issuing proportional shares to an estranged co-founder, selectively wiping out their percentage stake.
@@ -1481,6 +2115,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
     if: Planning a board-level CEO removal when the targeted executive is also a director or holds majority/block stockholder appointment rights.
     forbid: DO NOT ambush a block-holder founder-director in an unannounced board meeting without agenda notice to simultaneously fire them as CEO and strip their board-appointment rights.
     why: Concealing an ouster agenda to prevent a block-holder director from exercising defensive stockholder consents violates equitable notice norms in Delaware, inviting judicial invalidation under DGCL § 225 and prolonged governance paralysis.
@@ -1492,17 +2128,125 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: bad_timing
     if: Reps push unretainable out-of-ICP or cash-constrained buyers across the finish line, triggering 90-to-180-day cancellations and Sales-vs-CS disputes
     forbid: DO NOT pay 100% of AE commission on signature—nor rely on reactive post-churn clawbacks alone to prevent bad-fit closes
+    unless: every closed contract has non-cancellable upfront annual payment and verified ICP qualification gates prior to payout
+    instead: Split AE commissions between booking, cash collection, and 90-to-180-day retention/onboarding gates while enforcing automated deal-desk ICP qualification checks.
     why: Full upfront payouts reward closing regardless of customer survival, while punitive clawbacks fail as deterrents because reps hyperbolically discount future clawback risk at quarter-end, state wage laws restrict reclaiming earned commissions, and reversals trigger morale collapse—unlike milestone-staged payouts
     proof: "RatioTech (2025) reports 53% of SaaS companies rely on clawbacks despite California and New York earned-wage restrictions, recommending 30% close / 50% month-3 / 20% month-6 staged payouts; DemandFarm (2024) cites HubSpot's 4-month clawback window alongside HBR findings of up to 15% churn reduction when pay aligns with retention"
     src: https://www.ratiotech.com/blog/clawback-commissions-guide-for-b2b-saas-sales-leaders
+  - id: ORG-229
+    subdomain: ownership_announcement_governance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
+    if: "A retiring or departing seller asks you to conceal the sale from employees and customers on Day 1 and introduce yourself merely as a hired 'COO' or operations manager."
+    forbid: "DO NOT accept a seller's request to disguise your legal ownership under a non-owner title such as 'COO' during post-close onboarding."
+    unless: Pre-close confidentiality is required before closing funds wire to prevent deal leakage; once closing completes, immediate transparency is mandatory.
+    instead: Insist in the transition plan on an unambiguous Day 1 ownership announcement led jointly by the seller and buyer, establishing clear reporting lines directly to you as the new owner-operator.
+    why: Within weeks or months, staff observe who actually makes spending and operational decisions; discovering they were misled about who owns the company breeds deep suspicion toward the new buyer and fractures trust with future internal leaders.
+    proof: "After buying Metro Wireless ($4.5M at 3.7x earnings, $1.2M earnings, 11 employees) in late 2021, Tyler Hoffman agreed to the 40-year-old seller's request to be introduced only as COO; within months staff deduced Tyler was running the company, creating years of lingering mistrust with the very operator he later promoted to company President."
+    src: https://acquiringminds.co/articles/tyler-hoffman-metro-wireless
+  - id: ORG-236
+    subdomain: integration_change_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
+    if: Replacing legacy ordering, quoting, or CRM tools with a standardized corporate ERP across newly acquired field teams or independent reps.
+    forbid: NEVER roll out a back-office-designed ERP order-management interface to commission-driven sales reps or field technicians without field usability sign-off.
+    unless: The workforce consists of salaried captive employees whose order-entry tool is strictly mandatory and has zero external switching alternative.
+    instead: Keep a lightweight front-end UX/API wrapper tailored to field workflows while syncing cleanly to the central ERP, and gate rollout on pilot rep retention metrics.
+    why: In direct-sales, brokerage, and skilled-trade rollups, frontline producers own the customer relationship and have low switching costs; imposing high-friction ERP screens destroys producer productivity and triggers immediate revenue-bearing attrition.
+    proof: "In 2013, Avon halted its global SAP Service Model Transformation rollout and took a $100M-$125M pre-tax write-off after the Canadian pilot's clunky ordering UX caused thousands of independent sales reps to quit."
+    src: https://www.informationweek.com/it-leadership/avon-pulls-plug-on-125-million-sap-project
+  - id: ORG-239
+    subdomain: organizational_design
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
+    if: Running a well-funded early-stage B2B startup before product-market fit with shared executive authority
+    forbid: NEVER split engineering and product into separate silos, chase PR hype before PMF, or operate without a single final decision-maker
+    unless: Core product-market fit is locked in and scaling requires specialized functional VPs reporting clearly to a single CEO
+    instead: "Maintain one accountable 'buck stops here' CEO and tightly couple engineering with customer discovery while deferring PR until retention is proven"
+    why: Early overfunding and press attention insulate teams from brutal customer truth, while divided leadership and separated tech-versus-product organizations paralyze the rapid iteration needed to find product-market fit
+    proof: "Monitor110 (Roger Ehrenberg & Jeff Stewart) raised $17M+ for Wall Street intelligence before closing in July 2008; Ehrenberg's 'Seven Deadly Sins' cited overfunding complacency, premature PR, split tech/product orgs, and lacking one leader"
+    src: https://feld.com/archives/2008/07/excellent-story-on-the-failure-of-monitor110/
+  - id: ORG-240
+    subdomain: non_compete_covenants
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: wrong_regime
+    if: Drafting employment agreements with post-termination non-compete covenants for distributed US tech workers
+    forbid: DO NOT deploy uniform nationwide employee non-competes on the assumption that Ryan LLC v. FTC restored universal enforceability
+    unless: Bona fide sale-of-business non-competes expressly permitted under applicable state statutory exceptions
+    instead: "Replace blanket non-competes with jurisdiction-audited trade-secret NDAs and narrowly tailored covenants compliant with each worker's state of employment"
+    why: Federal vacatur of the FTC rule only removed the federal administrative ban; state prohibitions, salary thresholds, and private-right-of-action statutes still void agreements and trigger fee-shifting suits
+    proof: "Ryan, LLC v. FTC (N.D. Tex., Aug 2024): Judge Ada Brown struck down the FTC's April 2024 nationwide non-compete ban under the APA, leaving enforcement to strict state-level statutory regimes"
+    src: https://www.paulhastings.com/thought-leadership/federal-court-strikes-down-ftcs-non-compete-ban
+  - id: ORG-251
+    subdomain: executive_toxicity
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: bad_timing
+    if: An executive repeatedly intimidates peers in staff meetings, causing other executives to stop raising disagreements or bypass them
+    forbid: DO NOT leave an abrasive or communication-destroying executive in place hoping peer VPs will adapt around them
+    instead: "Require direct peer-feedback calibration within 30 days and terminate the executive decisively if behavioral correction fails, following Ben Horowitz's \"big dog\" rule"
+    why: "At the executive tier, abrasive \"bites\" carry organizational authority; peers stop surfacing bad news or cross-functional dependencies to avoid conflict, silently fracturing execution across entire departments"
+    proof: "Ben Horowitz (Opsware/a16z) documented how a single \"big dog\" executive jerk paralyzed cross-exec communication across the leadership staff, forcing Opsware through multiple VP replacements before stabilizing with Mark Cranney"
+    src: https://a16z.com/when-smart-people-are-bad-employees/
+  - id: ORG-259
+    subdomain: scaling_attrition_cliff
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: wrong_regime
+    if: A startup scales past Series B/C (>200 employees) and budgets recruiting capacity using early-stage retention and informal referral hiring
+    forbid: NEVER extrapolate Seed-stage attrition (~11%) or early-stage tribal hiring norms into Series C/D headcount and recruiting plans
+    instead: Model stage-adjusted backfill attrition (~24%–26% at Series C/D) and codify explicit Mission-Outcomes-Competencies (MOC) scorecards, anti-title-inflation rules, and mis-hire postmortems before scaling
+    why: As headcount crosses ~200, implicit context collapses and specialization rises, causing voluntary and involuntary churn to double; under-budgeting backfill and inflating early titles forces painful structural resets later
+    proof: Carta data (>1M startup employees) shows median annual attrition of 17.5% more than doubles from 11.1% (Seed) to 24%–26% (Series C/D); Stripe COO Claire Hughes Johnson scaled from <200 to >7,000 by replacing tribal hiring with MOC specs and rapid mis-hire postmortems
+    src: https://carta.com/learn/startups/compensation/employee-attrition/
+  - id: ORG-261
+    subdomain: exec_first_90_days_trap
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
+    if: A newly hired VP/CTO enters a conflicted organization where the CEO blames underperformance and the team blames shifting priorities
+    forbid: "NEVER let a newly hired executive spend their first 90 days executing the CEO's narrative while dismissing engineering and peer narratives"
+    instead: Treat CEO, peer, and team narratives as incomplete slices of one puzzle during the first 60–90 days, diagnosing the alignment gap and running a structured mis-hire postmortem if fit fails fast
+    why: "Anchoring exclusively on the CEO's diagnosis turns the new executive into an adversarial enforcer against their own team, triggering passive resistance, key-engineer flight, and executive termination within months"
+    proof: "Will Larson (Stripe/Carta/Calm CTO) documented how new execs crash in months 1–6 by anchoring solely on the CEO's view; Stripe COO Claire Hughes Johnson (<200 to >7,000 scale) mandated fast separation plus MOC postmortems without adding heavy defensive bureaucracy"
+    src: https://lethain.com/balancing-ceo-peers-engineering/
   - id: ORG-052
     subdomain: hiring
     tier: B
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: overdone
     if: Providing adverse backchannel feedback to a hiring director about a former manager you personally disliked.
     forbid: "DO NOT attach personal ultimatums (such as \"I'd quit if you hire him\") or personal pay grievances when warning a hiring director against a managerial candidate."
     why: Personal grievances and ultimatums frame your warning as an interpersonal vendetta rather than organizational risk, causing decision-makers to discount even hard empirical evidence like an entire previous team resigning.
@@ -1514,6 +2258,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: A male manager arranges an informal off-site 1-on-1 meeting with a female intern or junior subordinate to deliver sensitive career advice.
     forbid: DO NOT invite a junior employee of the opposite sex to a 1-on-1 off-site coffee meeting without explicitly stating it is a non-romantic career discussion.
     why: An unframed off-site coffee invitation across a power differential can be perceived as romantic interest, intimidating the junior employee and derailing candid career communication.
@@ -1525,6 +2271,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: overdone
     if: You are the sole manager handling a job offer at a small, HR-less, dysfunctional company on a trajectory toward failure.
     forbid: DO NOT explicitly tell a candidate to reject an offer or disparage your employer on the record when tasked with extending an offer at a failing company.
     why: Direct disparagement or explicit advice to decline creates firing-level liability for disloyalty, whereas hiding dysfunction completely causes high performers to quit soon after joining anyway; indirect 1-on-1 cues (noting impending changes, differing future management styles, and offering external references) let an astute candidate self-select out safely.
@@ -1536,6 +2284,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
     if: Engineering or product organizations suffering recurring complaints and repeat design mistakes despite maintaining documentation and design reviews.
     forbid: "Do not capture organizational lessons as passive reference notes instead of binding 'when X happens, our team will act Y' working agreements and built-in structural mechanisms."
     why: "Passive lessons float unread without altering daily execution; unless translated into explicit behavioral governance ('when this happens, our team acts this way') or baked directly into team mechanisms, teams repeatedly complain about and re-commit the same errors."
@@ -1547,28 +2297,21 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
     if: Running Agile estimation sessions with teams containing both junior and senior engineers and 3-week sprint boundaries
     forbid: DO NOT average Planning Poker estimates across mixed-seniority teams in fractional hours and enforce the mean as a uniform individual commitment
     why: Using spurious hour precision (e.g., 3.75 hours) and averaging across unequal skill levels makes managers treat approximations as hard deadlines, forcing juniors to match senior pace and converting sprint boundaries into high-stress morale-destroying mandates
     proof: Team postmortem where 3.75-hour task estimates and averaged Planning Poker hours were enforced as 1-day sprint deadlines across varying skill levels
     src: https://pm.stackexchange.com/questions/28192/is-planning-poker-bad-for-software-development-teams
-  - id: ORG-091
-    subdomain: dissent_and_risk_surfacing
-    tier: B
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    if: Running backlog estimation where experienced dissenters flag major technical risk (e.g., 20 points) against optimistic peers (e.g., 2 points)
-    forbid: NEVER force premature consensus or silently average massive estimation splits in Planning Poker without structured outlier-defense rounds
-    why: Averaging or overriding outliers buries critical technical risk signals that the Product Owner needs to see, inflating the cone of uncertainty; teams must time-box outlier explanations and re-vote until convergence or explicitly trim outliers per pre-agreed rules
-    proof: Scrum estimation scenario with an unresolved 2-point vs 20-point split caused by senior/dissenting members foreseeing hidden technical complications
-    src: https://pm.stackexchange.com/questions/8410/how-should-a-team-handle-disagreements-about-story-point-estimates-in-scrum
   - id: ORG-138
     subdomain: brand_brief_sequencing
     tier: B
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
     if: When kicking off a brand-identity engagement with a freelance strategist, studio, or automated branding workflow before launch.
     forbid: DO NOT start a branding or design-contractor brief by picking colors and symbols before locking down company adjectives and attributes.
     why: Jumping straight to visual tokens like logos and palettes produces arbitrary aesthetics untethered from what the company wants to stand for, forcing costly creative restarts later.
@@ -1580,6 +2323,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
     if: When calibrating veto power across mixed-seniority engineering interviewers on a hiring panel.
     forbid: DO NOT reject an engineering candidate solely because a single junior interviewer disliked them without a second or senior vote.
     why: "Granting unilateral single-person veto power to junior interviewers makes the funnel overly aggressive and discards strong candidates due to a single uncalibrated evaluator's personal friction or misjudgment."
@@ -1591,6 +2336,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When structuring middle-management layers or transitioning engineering managers into supporting other managers.
     forbid: DO NOT assign a manager-of-managers fewer than four or more than six reporting managers in steady state.
     why: Supporting fewer than four managers in steady state leaves leaders underutilized and tempted to meddle in daily operations or invent unnecessary work, whereas exceeding six managers strips away time to coach, align stakeholders, and invest in the org.
@@ -1602,6 +2349,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
     if: When designing engineering career ladders or advising senior engineers seeking growth beyond solving repeated technical problems.
     forbid: DO NOT structure or message the move from senior individual contributor to engineering manager as a promotion.
     why: Treating management as a promotion—rather than a lateral move onto a parallel track where you start back at junior level—pushes people who hate managing into leadership for progression or ego, leaving reports managed by someone miserable and starving the senior IC pool of elder mentors.
@@ -1613,6 +2362,8 @@ walls:
     surprisal: 2
     scope: spec
     proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: wrong_regime
     if: When you previously got passed over for advancement because you were too useful in your current seat and now receive a sudden promotional counteroffer.
     forbid: DO NOT stay on a counteroffer for a promised promotion or expanded scope while continuing to report to the manager you threatened to leave.
     why: Working alongside a boss you effectively threatened to quit on permanently alters trust; senior leaders view you as less dedicated to company goals, pass on you for future promotions, and often treat the promised role merely as a temporary pacifier.
@@ -1624,6 +2375,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: overdone
     if: When you previously lowballed your salary expectation or agreed to a lower figure earlier in the interview loop and now ask to revise your target upward.
     forbid: NEVER soften a salary renegotiation request with apologetic hedging or immediate fallback concessions such as saying lower pay is also okay.
     why: Negotiating against yourself signals low confidence in your market value and hands the hiring manager an immediate, frictionless excuse to decline your increase and hold you to the lower anchor.
@@ -1635,6 +2388,8 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
     if: "When you are simultaneously advancing into late-stage interviews or holding a written offer while still active in another employer's hiring process."
     forbid: DO NOT hide or delay disclosing competing offers or late-stage interviews from other companies currently interviewing you.
     why: Withholding competing interest removes urgency and competitive FOMO; revealing active demand or an offer early forces the employer to compete and gives them a concrete reason to raise their compensation package.
@@ -1646,8 +2401,142 @@ walls:
     surprisal: 2
     scope: craft
     proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
     if: When you need to adjust your compensation target upward mid-process without making the employer feel yanked around or arbitrary.
     forbid: DO NOT justify raising a previously stated salary number with personal financial reasons or verbose emotional explanations.
     why: Personal or wordy justifications trigger suspicion that you are moving goalposts arbitrarily; grounding the revision in objective market salary data and demand observed in parallel interviews preserves high-value credibility.
     proof: Madeline Mann (Self Made Millennial) cites an example of a candidate who successfully renegotiated upward and still got hired by framing the change strictly around market rates observed while interviewing elsewhere.
     src: https://www.youtube.com/watch?v=JtlcMy3PnbU
+  - id: ORG-248
+    subdomain: cofounder_retention
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
+    if: A founding team of 2-4 people omits explicit post-departure buyback mechanics or relies on verbal trust because they have worked together previously.
+    forbid: NEVER omit formal repurchase-at-cost and voluntary-exit buyback mechanics on founder stock based on prior friendship or personal trust.
+    instead: Pair 4-year / 1-year-cliff reverse vesting with explicit Restricted Stock Purchase Agreement repurchase mechanics tracked on Carta from Day 1, and document clear role and title ownership upfront.
+    why: Even among VC-backed startups that survive early screening, co-founder attrition accelerates sharply between years 1 and 7, leaving untracked cap tables exposed to dead-weight equity precisely during Series A/B dilution.
+    proof: "Carta's longitudinal dataset tracking VC-backed startups shows 23%-25% experience a co-founder departure by year 3-4 and 30%-35%+ by years 5-7, while median founding team ownership dilutes to 56% at Seed and 36% by Series A, leaving zero margin for dead equity."
+    src: https://community.carta.com/c/blogs-thought-leadership/will-your-cofounder-leave
+  - id: ORG-257
+    subdomain: org_restructuring_shock
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: omitted
+    if: Leadership considers replacing traditional reporting lines with flat self-organization or Holacracy across an operating company >100 people
+    forbid: "NEVER abolish all management hierarchy via an \"accept or leave\" ultimatum without preserving clear decision-escalation and coordination ownership"
+    unless: Unless the firm is a small (<30-person) single-product studio where all dependencies fit in one room
+    instead: Keep explicit single-threaded owners and managerial escalation paths for cross-team conflicts, reserving flat circles only for bounded, autonomous pods
+    why: Removing managerial hierarchy does not remove coordination overhead; it pushes dispute resolution and resource allocation into opaque informal politics and drives experienced operators to take the buyout
+    proof: "Zappos Holacracy (2013–2016): eliminating bosses with an \"Accept or Leave\" buyout (3 months' pay or 1 month/year) drove 18% attrition (~260+ employees) and coordination gridlock, leading Zappos to roll back strict Holacracy post-2020"
+    src: https://www.si-labs.com/en/articles/why-holacracy-fails/
+  - id: ORG-258
+    subdomain: keeper_test_anxiety
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
+    if: "Managers adopt Netflix-style \"would I fight to keep this person?\" retention reviews across the organization"
+    forbid: "DO NOT deploy a subjective \"Keeper Test\" firing philosophy without real-time continuous feedback, transparent criteria, and generous severance"
+    unless: Only viable when paired with Netflix-grade top-of-market cash compensation, rapid unbureaucratic severance, and strictly enforced no-surprise continuous feedback
+    instead: Mandate documented quarterly calibration feedback with zero-surprise warnings and high severance payouts—and audit managers for bias or personal favoritism
+    why: Without continuous transparent feedback and generous severance cushions, a purely subjective retention test convinces employees they are one bad week from termination, suppressing long-term risk-taking
+    proof: "Netflix Keeper Test: applied even to 18-year veteran CPO Neil Hunt, the subjective \"fight to keep\" standard drives chronic anxiety and self-protective conformity whenever continuous radical candor breaks down"
+    src: https://www.businessinsider.com/netflix-ceo-reed-hastings-used-keeper-test-to-fire-product-chief-2018-10
+  - id: ORG-242
+    subdomain: labor_antitrust
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
+    if: "Coordinating recruiting boundaries, cold-calling limits, or gentleman's agreements with peer tech firms competing for engineering talent"
+    forbid: "NEVER enter into bilateral 'do not cold call' or 'no-poach' agreements with competing employers, even informally among executives"
+    unless: Narrowly tailored, time-limited non-solicitation covenants reasonably ancillary to a legitimate M&A transaction or bona fide collaboration
+    instead: Maintain strictly independent recruiting policies and route any legitimate M&A or joint-venture non-solicit through antitrust counsel for ancillary-restraint scoping
+    why: Naked agreements among competing employers not to cold-call or poach staff constitute per se horizontal market allocation under Sherman Act Section 1, suppressing wages and creating treble-damage class liability
+    proof: "In re High-Tech Employee Antitrust Litigation (N.D. Cal., 2015): Apple, Google, Intel, Adobe, Pixar, Lucasfilm, and Intuit settled for $415M ($435M total; earlier $324.5M offer rejected)"
+    src: https://www.saverilawfirm.com/our-cases/high-tech-employees-antitrust-litigation/
+  - id: ORG-245
+    subdomain: worker_classification
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: wrong_regime
+    if: Structuring a nationwide contractor fleet or field-operations workforce across multiple US states
+    forbid: "DO NOT rely on 'independent contractor' contract labels while dictating driver schedules, uniforms, vehicle specs, or mandatory delivery routes"
+    unless: the counterparty is an independent multi-worker vendor or carrier business that controls its own schedules, uniforms, equipment, and route assignments
+    instead: Eliminate operational right-of-control over hours, routes, and appearance for genuine contractors or convert controlled fleet workers to W-2 employment
+    why: Courts disregard boilerplate contractor labels whenever the hiring entity retains pervasive behavioral and operational control over how, when, and in what attire work is performed
+    proof: "FedEx Ground Driver Misclassification Settlements: $228M California settlement for ~2,300 drivers (June 2015) followed by $240M settlement across 20 states (June 2016)"
+    src: https://www.forbes.com/sites/robertwood/2015/06/16/fedex-settles-driver-mislabeling-case-for-228-million/
+  - id: ORG-250
+    subdomain: conduct_immunity
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_retention_burnout_attrition
+    stpa: omitted
+    if: An engineering, sales, or product leader receives repeated HR or behavioral complaints while delivering strong top-line metrics
+    forbid: "DO NOT grant HR or conduct immunity to revenue-generating or \"high-performer\" employees during misconduct reviews"
+    instead: "Route misconduct investigations to an independent HR/ethics committee insulated from the accused's reporting line and tie executive bonuses to conduct and retention gates"
+    why: Granting behavioral immunity to top producers signals that formal policies are fake, accelerating silent attrition of ethical talent until complaints explode publicly as an existential brand and leadership crisis
+    proof: "Uber (2017): shielding \"high performers\" from sexual harassment reports triggered Susan Fowler's public exposé, the #DeleteUber consumer boycott, and CEO Travis Kalanick's forced resignation in June 2017"
+    src: https://www.gsb.stanford.edu/insights/learning-ubers-mistakes
+  - id: ORG-253
+    subdomain: quota_goodhart_fraud
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
+    if: Sales or frontline staff face escalating daily/weekly unit quotas where missing target triggers immediate disciplinary action or firing
+    forbid: DO NOT tie frontline compensation and termination directly to raw volume quotas without independent quality, fraud, and customer-consent gates
+    unless: Unless every counted unit requires verified external customer action (e.g., funded deposit or signed cryptographic consent) impossible for employees to fabricate
+    instead: Pair volume incentives with third-party verification, customer-activation/retention checks, and whistleblower channels audited independently of sales leadership
+    why: "Under Goodhart's Law, linking survival-level penalties to an unverified proxy metric guarantees employees will manufacture the metric rather than real value once quotas exceed natural customer demand"
+    proof: "Wells Fargo (\"Gr-Eight\" cross-selling program): unachievable daily account quotas led frontline bankers to open >3 million unauthorized fake accounts using forged signatures, resulting in 5,300+ employee firings and senior executive ousters"
+    src: https://corpgov.law.harvard.edu/2019/02/06/the-wells-fargo-cross-selling-scandal-2/
+  - id: ORG-252
+    subdomain: layoff_execution
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: omitted
+    if: An organization must execute a double-digit percentage workforce reduction across distributed or remote teams
+    forbid: NEVER deliver mass layoffs via an unannounced one-way group video call without individualized transition support and manager prep
+    instead: Conduct small-group or 1-on-1 terminations led by trained direct managers with written severance terms, pre-briefed IT offboarding, and clear rationales delivered respectfully
+    why: Humiliating mass-call terminations destroy trust among surviving high performers, provoke immediate leaks and customer/investor backlash, and frequently force board-level removal of the offending executive
+    proof: "Better.com (Dec 2021): CEO Vishal Garg fired ~900 employees (9%–15% of staff) on a single brief Zoom webinar weeks before Christmas and accused them of \"stealing\" hours, triggering executive leave, SPAC turmoil, and his eventual board ouster"
+    src: https://edition.cnn.com/2021/12/05/business/better-ceo-fires-employees
+  - id: ORG-233
+    subdomain: day_one_transition_sequencing
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
+    if: You acquire a multi-crew blue-collar service business under an asset purchase agreement requiring a brand-new LLC/EIN, bank lines, fuel cards, and utility transfers.
+    forbid: DO NOT wait until after the Day 1 ownership announcement to begin transferring fuel cards, telecom lines, insurance, and vendor credit accounts, trapping yourself inside an office for your first two weeks.
+    unless: Closing occurs under an emergency distressed timeline where pre-closing vendor setup is legally blocked until title transfers—in which case split days explicitly between off-hours admin and morning job-site ride-alongs.
+    instead: Front-load entity formation, vendor credit applications, fuel card setups, and utility transfers before the Day 1 announcement (or delegate admin cutover to an outsourced back-office team), and spend Days 1–14 riding with field crews on job sites.
+    why: "Following an unexpected sale announcement with two weeks of invisible absence behind a closed office door reinforces every technician's fear that an aloof outsider took over, forfeiting the critical window to build crew trust before office politics or key-manager exits hit."
+    proof: "In Chris Jones's $6M, 35-employee Charlotte foundation repair acquisition, sellers announced the sale abruptly after denying it a month prior; Chris then spent his first two weeks locked in the office transferring fuel cards, alarms, and vendor credit for his new EIN—missing early rapport building before his GM resigned in October 2022 and sales collapsed."
+    src: https://acquiringminds.co/articles/chris-jones-foundation-repair

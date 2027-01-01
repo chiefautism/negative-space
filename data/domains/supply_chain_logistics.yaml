@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Supply Chain & Logistics Operations
 focus: Cascading failures, JIT fragility, human factors, CRM & single points of failure
 stats:
-  total: 161
+  total: 173
   code_provable: 19
-  informal_only: 142
-  diamond_s3: 38
+  informal_only: 154
+  diamond_s3: 45
 walls:
   - id: OPS-005
     subdomain: aviation_accidents
@@ -232,6 +232,58 @@ walls:
     why: "Trade-finance desks and banks routinely check only the narrative commodity line while ignoring customs tariff digits, allowing shippers to clear low-value stainless steel or scrap through load-port customs under alloy HS codes while borrowing against \"Nickel\" BLs."
     proof: "In [2026] EWHC 159 (Comm) ([138]–[139]), UIL's Bills of Lading described LME Grade Nickel on their face while systematically listing HS Code 75089090 (\"other articles of nickel and nickel alloy\" rather than refined nickel), a mismatch unchallenged by both Trafigura's buy-back operations team and Citibank's $850M repo financing facility."
     src: https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/
+  - id: OPS-209
+    subdomain: distributor_dispute_windows
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Shipping wholesale purchase orders into KeHE distribution centers while operating with a lean accounting or operations team.
+    forbid: NEVER defer KeHE remittance reconciliation to quarterly closes or ignore Unloading Discrepancy Reports (UDRs) upon warehouse delivery.
+    unless: Unless shipping exclusively direct-to-retail with zero distributor warehouse intermediaries, EDI deductions, or promotional billbacks.
+    instead: Audit KeHE K-Solve remittances weekly, contest UDRs within 48 hours of DC receiving, and file all shortage/MCB dispute packets well before the 180-day cutoff.
+    why: KeHE enforces an unyielding 180-day K-Solve dispute limit and 48-hour UDR response windows, permanently converting unchallenged receiving errors and duplicate chargebacks into non-recoverable cash write-offs.
+    proof: "OverDeduct and TrewUp deduction audits show brands permanently forfeiting invalid short-pays and MCBs once KeHE's strict 180-day K-Solve window or 48-hour UDR turnaround expires, vs. UNFI's 12-month dispute window."
+    src: https://www.overdeduct.com/blog/kehe-unfi-deductions-side-by-side-codes-clocks-and-disputes
+  - id: OPS-210
+    subdomain: unfi_ssa_double_dipping
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Shipping natural/organic SKUs through UNFI under the Simplified Supplier Approach (SSA) consolidated monthly remittance program.
+    forbid: "NEVER assume enrolling in UNFI's 2.5% Simplified Supplier Approach (SSA) flat-fee program stops separate DCE, setup, or slotting line-item deductions."
+    unless: Unless UNFI executes a written contract addendum explicitly disabling legacy DCE and slotting EDI billing codes for your vendor account.
+    instead: Reconcile monthly East/West SSA remits against net purchases excluding returns and cancelled POs, and dispute any supposedly waived DCE or slotting codes billed on top of the 2.5% fee.
+    why: "UNFI's automated EDI billing frequently leaves legacy DCE and slotting deduction codes active alongside the 2.5% SSA fee and inflates the trailing-purchase denominator with cancelled POs and returns."
+    proof: "Glimpse's UNFI deduction guide documents brands paying the 2.5% trailing-4-quarter SSA fee while automated billing simultaneously deducts supposedly waived DCE/slotting fees and includes returns or cancelled POs in the baseline."
+    src: https://www.tryglimpse.com/blog/cpg-guide-to-unfi-deductions-and-disputes-september-2026
+  - id: OPS-211
+    subdomain: uncapped_distributor_chargebacks
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Supplying food or CPG inventory to national grocery distributors under standard vendor compliance and quality-rejection terms.
+    forbid: "NEVER sign distributor vendor agreements permitting unilateral \"unacceptable product\" chargebacks priced at downstream wholesale value without physical return or disposal proof."
+    unless: Unless operating under explicit scan-based-trading or third-party recall insurance where shrinkage ownership is contractually priced into gross margin.
+    instead: Cap contractual chargebacks at vendor invoiced FOB cost and mandate signed physical inspection, return authorization, or certified disposal documentation prior to remittance deduction.
+    why: Vague rejection clauses let distributors deduct downstream wholesale markup rather than supplier invoice price and withhold proof of disposal, turning partial store rejections into >100% revenue forfeiture.
+    proof: In Jan 2024, Omaha Industries sued UNFI after UNFI withheld $268,816.94 on ~$326,780 of Giant Food pet-food shipments (~82% of value) and assessed extra wholesale-cost chargebacks exceeding total invoiced value without returning or properly disposing of goods.
+    src: https://www.grocerydive.com/news/supplier-sues-unfi-in-chargeback-spat/704771/
+  - id: OPS-213
+    subdomain: bridge_buying_promo_arbitrage
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Running temporary promotional price reductions with national distributors such as UNFI or KeHE via Off-Invoice allowances.
+    forbid: NEVER offer Off-Invoice (OI) distributor discounts above 15% without hard PO volume caps tied to historical store pull-through velocity.
+    unless: Unless the distributor signs a strict forward-buy cap limiting discounted promo POs to 4 weeks of historical store velocity.
+    instead: Cap OI discounts at 10%-15% or shift deeper promotional funding to performance-based scan-backs/MCBs verified against actual POS retail scan data.
+    why: Off-Invoice discounts above 15% incentivize distributors to forward-buy months of inventory at the promo price and resell it post-promo at full wholesale margin, inflating trade spend with zero incremental consumer lift.
+    proof: "Startup CPG's Managing Distributors playbook establishes 10%-15% as the ceiling for Off-Invoice discounts specifically to prevent UNFI/KeHE distributors from \"bridge buying\" excess stock at promo prices."
+    src: https://startupcpg.com/managing-distributors
   - id: OPS-072
     subdomain: bullwhip_network_topology
     tier: A
@@ -423,6 +475,45 @@ walls:
     why: Running honest trades with identical operational red flags conditions operations desks and financing banks to treat missing CoAs, absent inspections, and absurd transit times as benign routine, leaving zero behavioral tripwire when real metal is replaced by worthless material.
     proof: "In [2026] EWHC 159 (Comm) ([71]–[72]), UIL conducted 27 honest nickel buy-back trades (~8,345 MT, ~$100M) from Oct 2018 to Sept 2019 with no inspections, Malaysia–Shanghai voyages up to 80 days, and >1-year buy-backs; from Oct 2019 onward, Prateek Gupta replicated those identical outward operational characteristics while swapping nickel for scrap and carbon steel across ~$3.3B of trades."
     src: https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/
+  - id: OPS-214
+    subdomain: promo_double_dipping
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Executing trade promotions across ERP invoicing systems and UNFI/KeHE distributor portals during overlapping calendar windows.
+    forbid: NEVER invoice distributors at a pre-discounted Off-Invoice promo unit price while leaving backend Manufacturer Chargeback (MCB) authorizations open for the same SKU window.
+    unless: Unless written trade agreements explicitly split a base OI discount from a separate verified retailer scan-back tier with distinct promo codes and non-overlapping dates.
+    instead: Enforce single-mechanism promo coding (either OI or MCB per event, never concurrent) and audit every MCB deduction line against the original ERP invoice unit price and signed deal sheet.
+    why: When ERP invoices already reflect an Off-Invoice discount, distributor portals routinely deduct backend MCBs off gross list price or duplicate credits across periods, charging the brand twice for one promotion.
+    proof: "TrewUp and OverDeduct deduction audits document widespread \"double dipping\" where ERP-discounted OI invoices are simultaneously hit with backend KeHE/UNFI MCB deductions plus MCB processing fees across accounting periods."
+    src: https://www.trewup.com/resources/kehe-deductions-types-codes-and-how-to-dispute
+  - id: OPS-215
+    subdomain: shelf_life_mrsl_rejections
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Distributing chilled, dairy, or 21-to-90-day clean-label food SKUs through national grocery warehouses and regional DCs.
+    forbid: NEVER ship short-coded or perishable pallets to grocery distribution centers with less than 75% Minimum Remaining Shelf Life (MRSL) upon dock arrival.
+    unless: Unless the retail buyer issues a written shelf-life waiver for an explicit high-turn promotional closeout or guaranteed 2-week sell-through window.
+    instead: Align batch sizes with FEFO inventory turns, monitor DC weeks-of-supply dashboards weekly, and divert approaching-MRSL lots early into secondary liquidation or foodservice channels.
+    why: Retail DCs enforce hard 75% MRSL receiving gates; factory holds or transit delays silently breach code life before unloading, triggering full-load dock rejections, reverse freight, and spoilage chargebacks.
+    proof: Perishable grocery supply-chain analyses (Vyan) document national grocers systematically rejecting incoming pallets below 75% MRSL at the dock or levying punitive markdown allowances, OTIF fines, and spoilage write-offs.
+    src: https://vyan.ai/solutions/food-beverage-perishable-fefo-bogo-promo-epm
+  - id: OPS-219
+    subdomain: cold_chain_consumables
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Building a razor-and-blade connected hardware business with consumable refills or perishable goods
+    forbid: DO NOT embed mandatory Wi-Fi, optical DRM scanners, and proprietary perishable cold-chain logistics solely to enforce supplier-side pack lock-in without standalone user value
+    unless: Regulated clinical diagnostics or pharmaceutical cold-chain dispensers where lot-level expiry lockout prevents patient harm and reimbursement covers logistics overhead
+    instead: Validate unit economics using shelf-stable third-party distribution or existing retail cold chains first, and justify every connectivity sensor strictly by measurable buyer utility
+    why: Tying a hardware product to bespoke refrigerated fulfillment compounds fixed distribution burn with spoilage losses, while supplier-serving DRM adds BOM failure modes that alienate buyers
+    proof: Juicero added Wi-Fi and an optical QR-code camera to block expired or third-party pouches while operating a bespoke cold-chain produce delivery network; it burned ~$4M/month on ~$120M raised and suspended operations Sept 1, 2017 after >1M packs, admitting standalone fresh logistics could not scale
+    src: https://iotportal.co.uk/news/what-happened-to/juicero-connected-juicer/
   - id: OPS-045
     subdomain: aviation_human_factors
     tier: B
@@ -1098,6 +1189,44 @@ walls:
     why: A shipper can procure or forge duplicate BL sets to sell the exact same container twice over to rival buyers; because the carrier delivers exclusively to the holder of the carrier-verified genuine original BL, the second buyer receives zero cargo and total loss.
     proof: "In [2026] EWHC 159 (Comm) ([5], [353]–[357]), UIL Malaysia Ltd (D3) delivered duplicate OOCL Bills of Lading to both Trafigura ($6,639,926.82 paid) and third-party Hyphen Trading Ltd; OOCL confirmed Trafigura's BLs were invalid and delivered only to Hyphen, alongside 3 Maersk Trades refused for competing BLs and 1 Evergreen Trade (BL EGLV003200283851) seized and auctioned by Shanghai customs."
     src: https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/
+  - id: OPS-217
+    subdomain: erp_customization
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Migrating decades-old proprietary retail, inventory, or shop-floor pricing/scheduling rules onto packaged enterprise software like SAP
+    forbid: NEVER heavily customize standard ERP/MES core code to replicate idiosyncratic legacy operational workflows verbatim
+    unless: The bespoke logic is strictly isolated behind clean APIs/events without modifying core ERP database tables or upgrade paths
+    instead: Conform standard business processes to out-of-the-box ERP modules or isolate genuinely differentiating logic in decoupled microservices outside the ERP core
+    why: Deep core customization creates exponential regression debt, breaks vendor upgrade paths, and traps engineering teams in endless debugging cycles when data models clash with native package assumptions.
+    proof: Lidl spent 7 years and nearly €500M building a heavily customized SAP system (GARIS) to mimic its legacy inventory logic before scrapping the entire project in 2018 and reverting to its old system.
+    src: https://onfinity.io/blog/sap-implementations/haribos-sap-transition-challenges-reflect-broader-industry-struggles/
+  - id: OPS-218
+    subdomain: demand_planning
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Linking predictive SCM/MES optimization tools across multiple regional order-entry databases and inconsistent SKU/BOM definitions
+    forbid: NEVER deploy advanced predictive demand-planning or AI scheduling engines directly atop fragmented, unharmonized legacy order systems
+    instead: Establish strict Master Data Management (MDM) and canonical item/demand schemas before feeding historical signals into automated planning engines
+    why: Predictive algorithms amplify hidden master-data drift and duplicate order signals across legacy silos, automatically translating bad SKU mappings into multi-million-dollar factory overproduction and stockouts.
+    proof: Nike linked i2 Technologies demand-planning software across 27 disparate legacy order systems in 2000-2001 without clean data alignment, resulting in severely distorted forecasts that overproduced slow-moving shoes and underproduced Air Jordans, costing $100M in lost sales, a 20% stock drop, and ~$400M total program cost.
+    src: https://www.cio.com/article/264637/enterprise-resource-planning-nike-rebounds-how-nike-recovered-from-its-supply-chain-disaster.html
+  - id: OPS-220
+    subdomain: vertical_integration
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Attempting to vertically integrate design, component fabrication, logistics, and on-site assembly in construction or heavy physical industries
+    forbid: NEVER deploy >$100M into multi-factory vertical integration and serial supply-chain acquisitions before proving positive project-level unit margins end-to-end on at least 1-5 completed physical builds
+    unless: Post-PMF industrial incumbents expanding an already profitable single-site factory playbook into adjacent standardized geographies
+    instead: Prove positive unit economics on one building typology in one geography using leased or single-line capacity before acquiring architecture firms, material suppliers, or multi-continent factories
+    why: Scaling unvalidated vertical integration multiplies coordination handoff losses across heterogeneous physical job sites while locking billions into illiquid factory CapEx that sells for cents on the dollar in Chapter 11
+    proof: "Katerra raised $2B-$3B+ (including SoftBank Vision Fund's $865M Series D and $700M follow-on, peaking at $4B valuation), built/bought CLT and prefabrication factories (Spokane, India, Saudi Arabia) and architecture firms, reaching 8,000 staff and ~$1.5B revenue with mounting losses because standardized factory parts failed site-specific soil, code, and climate constraints, filing Chapter 11 June 2021"
+    src: https://www.planmysaas.com/startup-failures/katerra
   - id: OPS-068
     subdomain: multi_tier_material_consolidation
     tier: A
@@ -1765,6 +1894,19 @@ walls:
     why: Trivial-cost fasteners cannot be substituted without airworthiness certification; when poorly forecasted or margin-squeezed, fastener makers deprioritize orders, stranding multi-million-dollar airframes on the final assembly line over pennies of hardware.
     proof: "Boeing 787 Fastener Shortage Postmortem (Whitehorn Capital / EXSYN): Boeing's inability to forecast cyclical aerospace fastener demand caused an industry shortage projected from 2007 to 2012, directly triggering a 3-month delay (Sept 2007) and a 6-month delay (Nov 2008) over missing/misinstalled fasteners."
     src: https://www.whitehorncapital.com/whitehorn-blog/outsourcing-the-dreamliner
+  - id: OPS-212
+    subdomain: broker_deduction_blindspot
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Scaling national wholesale distribution through UNFI and KeHE portals with a sub-5-person internal finance and operations team.
+    forbid: "DO NOT rely on external sales brokers to audit, validate, or recover cryptic UNFI and KeHE portal deductions on your brand's behalf."
+    unless: Unless your broker contract explicitly includes dedicated back-office deduction recovery with SLA-backed portal dispute filing and POD tracking.
+    instead: Assign internal finance ownership or automated deduction-recovery software paired with signed Bills of Lading (BOL/POD) for every shipment to systematically contest invalid short-pays.
+    why: Sales brokers are compensated on top-line PO volume rather than net collected cash, leaving 2%-10% of gross wholesale revenue to bleed out silently through uncontested shortage and compliance codes.
+    proof: Two-person Reno brand Good Day Chocolate saw UNFI/KeHE deductions erode cash flow while lacking bandwidth to contest cryptic portal codes until deploying Roma, recovering $38,000 initially and over $60,000 in invalid deductions.
+    src: https://www.runroma.com
   - id: OPS-044
     subdomain: aviation_human_factors
     tier: B
@@ -1798,3 +1940,15 @@ walls:
     why: Large private fleets trade competitive pay and 5-on/2-off predictability for tight operational control—including tracking tablets across 9,000 trucks, dash cams, and close pre-trip monitoring—causing rapid burnout and friction for drivers expecting hands-off independence.
     proof: "Wendover Productions (\"How the Trucking Industry Got So Terrible\"): documents Walmart installing tracking tablets in 9,000 trucks in 2022 alongside dash cams and suspected pre-trip monitoring, creating privacy and micromanagement tension despite six-figure earning potential."
     src: https://www.youtube.com/watch?v=yIZRffLA294
+  - id: OPS-216
+    subdomain: erp_cutover
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    if: Deploying a new ERP/WMS/MES stack across live manufacturing and fulfillment centers with compressed testing timelines
+    forbid: NEVER execute a big-bang ERP, CRM, and warehouse automation cutover immediately before peak seasonal shipping volume
+    instead: Schedule go-live during seasonal trough periods and enforce phased, site-by-site cutovers gated by full-volume simulation exit criteria
+    why: Every major cutover suffers a temporary post-launch productivity dip; triggering that dip at maximum throughput capacity turns transient order-routing glitches into unrecoverable shipment backlogs and lost retail shelf space.
+    proof: Hershey compressed a 48-month SAP R/3, CRM, and supply-chain rollout into ~30 months and went live right before Halloween 1999, locking candy inside automated warehouses, causing >$100M in unfulfilled orders, a 19% Q3 profit drop, and an 8% single-day stock crash.
+    src: https://intent-solutions.ai/hershey-erp-failure/

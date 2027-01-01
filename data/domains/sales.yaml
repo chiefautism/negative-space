@@ -3,11 +3,46 @@ pillar: 03-business-and-markets
 title: Sales, Pricing & Negotiations
 focus: Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA
 stats:
-  total: 258
-  code_provable: 13
-  informal_only: 245
-  diamond_s3: 42
+  total: 320
+  code_provable: 19
+  informal_only: 301
+  diamond_s3: 60
 walls:
+  - id: SALES-379
+    subdomain: nrr_retention
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    confirmations: 2
+    if: Operating a B2B SaaS go-to-market across both SMB/downmarket (<100 employees) and enterprise segments while reporting blended Net Revenue Retention.
+    forbid: NEVER rely on consolidated company-wide NRR above 100% when upmarket enterprise expansion masks severe downmarket cohort churn and delinquencies.
+    unless: Single-segment SaaS serving a homogeneous ICP with uniform ACV and contract structure.
+    instead: "Disaggregate NRR, GRR, write-offs, and CAC payback by customer-size segment and enforce explicit 'Do Not Sell' ICP exclusions or non-seat pricing where downmarket NRR collapses."
+    why: Large enterprise upsells mathematically camouflage a rotting downmarket cohort whose 50%-60% NRR burns CS capacity, creates bad-debt write-offs, and drags consolidated NRR below 100% once enterprise expansion slows.
+    proof: "ZoomInfo's blended NRR fell to 88%-90%, but S&P Global Ratings revealed downmarket (<100 employees) NRR collapsed to 50%-60% with 10%-14% YoY ACV declines and elevated delinquencies/write-offs versus ~100% upmarket NRR, forcing a pivot to 75%-80% upmarket ACV and up to 50% non-seat ACV. | Also confirmed by: Sprout Social's SEC 10-K filings show blended NRR compressing from ~107% (2023) to 104% (2024) and 100% (2025), whereas excluding SMBs preserved higher NRR at 1"
+    src: https://www.spglobal.com/ratings/en/regulatory/article/-/view/type/HTML/id/3583205
+    extra_src:
+      - https://www.sec.gov/Archives/edgar/data/1517375/000151737526000015/spt-20251231.htm
+  - id: SALES-385
+    subdomain: nrr_retention
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    confirmations: 2
+    if: Experiencing hyper-growth (>100% YoY ARR) driven by an exogenous shock (pandemic, regulatory deadline, one-off migration) without measuring post-event recurring usage.
+    forbid: NEVER extrapolate crisis-induced or temporary single-use-case ARR spikes into permanent multi-year NRR and headcount commitments.
+    unless: Usage telemetry confirms the product has embedded into permanent daily workflows independent of the initial catalyst.
+    instead: Audit cohort retention and multi-use-case adoption once initial critical events pass, and gate fixed GTM cost expansion on proven Year-2 renewal rates rather than Year-1 bookings.
+    why: When the external critical event vanishes without durable secondary impact, Year-1 bookings become a demand cliff where non-renewals collapse enterprise value faster than sales can backfill logos.
+    proof: "Virtual events SaaS Hopin scaled to ~$100M ARR and a $7.75B Series D valuation in Aug 2021, then suffered severe enterprise churn and seat contraction as lockdowns ended, cutting >50% of staff and selling its core events assets to RingCentral in Aug 2023 for $15M upfront cash ($50M max with earnouts). | Also confirmed by: Hopin raised >$1B reaching a $7.75B valuation in August 2021 under Johnny Boufarhat, saw virtual-event demand drop 80-90% post-COVID, and sold its flagship even"
+    src: https://www.crn.com/news/networking/ringcentral-to-pay-50m-for-startup-hopin-s-events-management-assets
   - id: SALES-094
     subdomain: counterfactual_policy_evaluation
     tier: S
@@ -19,9 +54,27 @@ walls:
     stpa: wrong_regime
     if: When using a model estimated from historical data to evaluate counterfactual lift of a learned targeting, matching, or pricing policy against a baseline.
     forbid: NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
+    unless: Evaluation relies on a known randomized logging policy with verified positivity/overlap and doubly robust off-policy estimators rather than unverified outcome models.
+    instead: Run randomized online A/B holdouts or switchback experiments on live traffic to certify learned targeting and pricing policies rather than relying on offline model-based simulators.
     why: "Optimizing over an estimated outcome model triggers the winner's curse regardless of model calibration, well-specification, random historical treatment assignment, or sample splitting—producing ~60% spurious gains even when no policy can beat random assignment."
     proof: "Winner's Curse Drives False Promises in Data-Driven Decisions (53 of 55 Management Science papers relied on this flawed method; a zero-effect calibrated matching simulation reported ~60% phantom gains)."
     src: http://arxiv.org/abs/2602.08892v2
+  - id: SALES-374
+    subdomain: revenue_architecture
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    if: Scaling a recurring-revenue B2B SaaS engine (e.g., $100M toward $200M ARR) when post-sale retention and expansion conversion rates are below target.
+    forbid: DO NOT increase top-of-funnel marketing or SDR acquisition spend to hit ARR growth targets while right-side Bowtie onboarding (CR5), retention (CR6), or expansion (CR7) rates are leaking.
+    unless: New logos carry near-zero CAC, instant self-serve time-to-value, and >95% annual gross revenue retention.
+    instead: Diagnose and repair the Bowtie right-side conversion rates (CR5 onboarding-to-impact, CR6 gross retention, CR7 expansion) and stage velocity (Delta-t in days) before scaling top-of-funnel acquisition volume.
+    why: Recurring revenue compounds across retention and expansion cohorts; pouring expensive acquisition volume into a leaky right side amplifies churn-and-burn CAC losses so net ARR asymptotes below target regardless of lead volume.
+    proof: "Jacco van der Kooij / Winning by Design Bowtie simulations scaling $100M to $200M ARR show top-of-funnel 'do more' spend yields a mathematically proven 0% chance of hitting targets when right-side retention/expansion leaks, compounded by Benchmarkit 2025 median CAC rising to $2.00 S&M per $1.00 new ARR."
+    src: https://www.youtube.com/watch?v=Dpneh9Ges0o
   - id: SALES-106
     subdomain: brokerage_fee_pass_through
     tier: S
@@ -32,6 +85,7 @@ walls:
     stpa: wrong_regime
     if: When acting as a seller, purchasing intermediary, or broker in interstate commodity transactions governed by Section 2(c) of the Robinson-Patman Act (15 U.S.C. § 13(c)).
     forbid: "NEVER pay, accept, or pass through seller-paid brokerage fees or allowances in lieu of brokerage for a buyer's benefit."
+    instead: Price interstate commodity deals transparently at net invoice price or pay fees strictly to independent third-party brokers who render verifiable services wholly separate from the buyer.
     why: Section 2(c) of the Robinson-Patman Act bars sellers from paying and intermediaries from receiving or passing over brokerage fees—or any allowance in lieu thereof—intended for the use and benefit of purchasers, triggering FTC cease-and-desist orders.
     proof: Biddle Purchasing Co. v. Federal Trade Commission, 96 F.2d 687 (2d Cir. 1938)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -45,6 +99,8 @@ walls:
     stpa: wrong_regime
     if: When a manufacturer and wholesale distributor sell pharmaceuticals of like grade and quality to a hospital on more favorable price and credit terms than to nearby retail pharmacies.
     forbid: NEVER grant discounted institutional pricing on like-grade goods to a hospital that resells them into local retail competition.
+    unless: "The discounted goods are retained exclusively for the nonprofit hospital's own inpatient or outpatient institutional care under the Nonprofit Institutions Act with zero retail or third-party resale."
+    instead: Require written contractual own-use certifications, separate inventory SKU tracking, and periodic resale audits before extending discounted institutional pricing to hospitals.
     why: When the favored hospital resells those discounted products through a retail-facing professional pharmacy in competition with independent pharmacies, the manufacturer, wholesaler, and hospital all face joint treble-damage and injunctive litigation under Robinson-Patman § 2 and Sherman §§ 1 and 2.
     proof: Rudner, dba Allan Drugs v. Abbott Laboratories, McKesson Corp., and Timken Mercy Medical Center, 664 F. Supp. 1100 (N.D. Ohio 1987)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -58,6 +114,8 @@ walls:
     stpa: wrong_regime
     if: When a large buyer or food-service management company induces a supplier to grant lower product prices than those charged to competing broad-line distributors.
     forbid: DO NOT assume Robinson-Patman Act exposure falls only on the discounting seller when negotiating preferential institutional prices.
+    unless: The buyer confirms the preferential price reflects documented seller cost-justification savings or a good-faith meeting-competition defense against an equally low rival bid.
+    instead: Document verifiable supplier cost-to-serve savings (such as bulk pallet drops or private-label specs) or written competing bids before requesting preferential institutional pricing.
     why: "Section 2(f) of the Robinson-Patman Act exposes the favored buyer directly to price-discrimination liability for inducing lower prices alongside the supplier's Section 2(a) claim, keeping both buyer and supplier joined as defendants through summary-judgment reversal and remand."
     proof: Feesers, Inc. v. Michael Foods, Inc. and Sodexho, Inc., 632 F.Supp.2d 414 (M.D. Pa. 2009)
     src: https://huggingface.co/datasets/harvard-lil/cold-cases
@@ -84,6 +142,8 @@ walls:
     stpa: wrong_regime
     if: Closing front-end course buyers into $5,000-$50,000 backend coaching or transferring calls to a closer
     forbid: DO NOT rely on the Telemarketing Sales Rule inbound-call exemption when closers upsell a higher-tier mastermind or coaching package on the same phone call.
+    unless: The higher-tier offer is sold through a completely separate non-telemarketing checkout after full written disclosures or qualifies under an explicit B2B TSR exemption.
+    instead: Collect separate express informed consent, deliver all mandatory TSR material disclosures and refund terms pre-payment, and comply with telemarketing registration and cooling-off rules on any phone upsell.
     why: Under 16 CFR § 310.2(jj) and § 310.6(b)(4)-(5), an upsell during a customer-initiated call is a separate telemarketing transaction that strips the inbound exemption, triggering mandatory upfront oral disclosures and 5-year call/script recordkeeping under § 310.5.
     proof: 16 CFR § 310.6(b)(4)-(5), § 310.2(jj), and § 310.5 (5-year recordkeeping); FTC judgments against Lurn/Anik Singal ($14.08M) and Online Trading Academy ($362M) combined TSR counts with FTC Act claims.
     src: https://www.rosenberger.law/blog/tsr-upselling-inbound-calls/
@@ -97,6 +157,8 @@ walls:
     stpa: bad_timing
     if: Attempting to re-engage an unresponsive enterprise prospect or defend list pricing after discovery failed to quantify pain.
     forbid: DO NOT drop a vendor-built ROI calculator or formal financial model late in the cycle to rescue a stalled deal.
+    unless: "The buyer's CFO explicitly requests a jointly populated financial model built directly from discovery metrics the prospect already verified earlier in the cycle."
+    instead: "Re-open executive discovery to quantify the operational cost of the status quo in the buyer's own metrics before co-building a mutually validated business case."
     why: Introducing generic ROI math unprompted shifts the burden of proof onto an unconvinced buyer and sparks adversarial skepticism over spreadsheet assumptions; instead of creating urgency, it flags seller desperation and distracts from strategic executive priorities.
     proof: "Gong Labs' conversation intelligence analysis of B2B sales cycles found that presenting formal ROI calculations correlates with a 27% drop in close rates because reps typically deploy ROI models as a late-stage \"Hail Mary\" when genuine strategic value was never established in discovery."
     src: https://www.gong.io/blog/sales-roi
@@ -110,6 +172,8 @@ walls:
     stpa: overdone
     if: AEs request 15%-20% price cuts on stalled late-quarter deals claiming price is the final barrier to signature
     forbid: NEVER authorize discretionary late-stage price discounts believing they accelerate deal velocity or rescue quota attainment
+    unless: The discount is traded for a binding, verifiable commercial give-get such as multi-year upfront prepayment, expanded committed volume, or public reference rights.
+    instead: Diagnose and resolve the missing value driver, procurement blocker, or champion alignment, and require a documented commercial give-get (such as upfront annual pay or case-study rights) for any concession.
     why: Predictable discounting trains buyers to delay signing to wait for steeper concessions, lengthening sales cycles and CAC payback while forcing reps to close more deals for the same ARR and attracting bargain-hunting cohorts who demand repeat cuts at renewal
     proof: Capchase (2025) analyzed 40,000+ B2B SaaS deals across ~400 companies and found a 0.04 correlation between discounting and quota attainment, while an average 17% annual discount elongated sales cycles and CAC payback rather than pulling closes forward
     src: https://www.capchase.com/blog/why-discounting-doesnt-help-your-sales-team-achieve-quota
@@ -123,6 +187,8 @@ walls:
     stpa: wrong_regime
     if: A VC-backed vendor scales ACV from $15k toward $200k while celebrating low logo churn alongside shrinking seat counts or downgrades
     forbid: DO NOT assume moving upmarket below $250k ACV cuts churn—or ignore low-logo-churn cohorts suffering high dollar contraction
+    unless: Cohorts above $250k ACV show sustained >110% net dollar retention driven by multi-year committed usage rather than shrinking seat counts or hidden downgrades.
+    instead: Track Gross Dollar Retention (GRR) and net seat/usage expansion separately from logo churn across each ACV tier before shifting GTM spend upmarket.
     why: Growth-at-all-costs capital pulls marginal buyers into the base (depressing retention below bootstrapped peers), gross churn stays stubbornly at 9%-10% across every tier under $250k ACV, and low logo churn with high revenue contraction signals pervasive value decay that halves exit multiples
     proof: "SaaS Capital's 2025 Retention Benchmarks (>1,000 B2B SaaS firms >$1M ARR, via Livmo 2026) found median GRR flat at 90%-91% from <$12k to $250k ACV before jumping to 95% >$250k, and equity-backed firms trailing bootstrapped peers (90%/101% vs 92%/104% GRR/NRR); Livmo documents 9x vs 4.5x ARR exits on 2% vs 8% churn at 25% growth"
     src: https://livmo.com/blog/saas-churn-benchmarks-valuation/
@@ -136,6 +202,8 @@ walls:
     stpa: wrong_regime
     if: Pricing lightweight creator or productivity micro-tools with narrow single workflows
     forbid: NEVER force single-purpose micro-SaaS utilities onto low $5/month subscriptions when one-time fees fit the value
+    unless: The micro-tool incurs ongoing vendor-paid LLM/API inference costs, continuous third-party host maintenance, or daily multi-workflow reliance (see SALES-332).
+    instead: Charge a single upfront license or lifetime tier anchored at 3x–5x a monthly price (e.g., $29–$79 one-time) with optional paid major-version upgrades.
     why: Consumer subscription fatigue crushes checkout conversion at $5/month and compounds ~10% monthly micro-SaaS churn, whereas higher one-time lifetime payments capture far more cash upfront.
     proof: Marc Lou observed ~10% monthly churn across micro-SaaS tools and found that switching products like IndiePage, MakeLanding, and HabitsGarden from low $5/month subscriptions to $47-$100+ one-time lifetime deals dramatically increased conversion rates.
     src: https://www.youtube.com/watch?v=D4fkiQfzw_I
@@ -149,6 +217,8 @@ walls:
     stpa: overdone
     if: Designing an info-product or digital framework funnel across newsletters, courses, and paid communities
     forbid: NEVER give away substantive course or community modules for free expecting users to upgrade into paid upsells
+    unless: The free asset is a stripped-down checklist or sample template whose completion proves the problem while reserving full frameworks and implementation support behind the paywall.
+    instead: Design free lead magnets as diagnostic checks or single-step quick wins that expose the exact operational gap only your paid course, tool, or community solves.
     why: "Giving away core curriculum for free anchors perceived product value at $0 and satisfies the user's immediate curiosity, collapsing paid conversion nearly to zero because buyers see no reason to pay for the rest."
     proof: "Tim Stoddart tested launching \"The Machine Method\" with a free course/community lead magnet and watched sales drop virtually to zero—calling it a \"huge failure\" because people don't value free products—forcing him to kill the free community and re-bundle everything behind a paywall."
     src: https://www.youtube.com/watch?v=zTKYJWAEl78
@@ -162,6 +232,8 @@ walls:
     stpa: wrong_regime
     if: Launching a niche training or performance utility where an institutional intermediary sits above a motivated end user
     forbid: DO NOT sell a niche sports or self-improvement app through coaches or club gatekeepers when the end athlete bears the immediate penalty.
+    unless: Institutional coaches or clubs hold centralized purchasing mandates, manage team-wide compliance/rosters, or bundle the tool into mandatory league dues.
+    instead: Market and sell directly to the end athlete or parent via D2C app stores and performance communities, letting bottom-up user demand pull clubs in later.
     why: Coaches and clubs resist changing team workflows or adopting new admin tools, blocking distribution entirely, while the individual athlete facing an acute personal loss (missing competition weight) happily pays directly.
     proof: Ethan Cajigas initially built CutCoach as a coach-led platform where wrestling coaches distributed plans to athletes, and even his own wrestling club refused to adopt it; pivoting to a direct-to-athlete ~$30 model drove 39,000+ downloads, $60,000+ revenue, and $20,000/month within 6 months.
     src: https://www.youtube.com/watch?v=PIXXEAfo6MY
@@ -175,6 +247,8 @@ walls:
     stpa: wrong_regime
     if: When scaling prosumer or SMB SaaS products on paid traffic where rising CPAs compress first-month payback.
     forbid: NEVER try to scale a $50/month standalone SaaS plan purely on cold paid ads without a high-ticket ($300–$400/mo) creator webinar bridge.
+    unless: Organic word-of-mouth or built-in product virality keeps blended CAC payback under 3 months without relying on cold paid ads.
+    instead: Pair cold paid acquisition with an automated high-ticket offer ($300–$400/mo coaching, done-with-you setup, or annual bundle) via a webinar or sales call to fund front-end CPA.
     why: Low monthly ARPU leaves insufficient gross margin against paid-ad CAC to recoup spend before early churn, trapping growth campaigns in negative cash payback.
     proof: Loïc Berthelot (Infuspy, Minea, Drop Magic; $35K–$750K+ MRR) found scaling $50/mo SaaS on paid ads unviable on unit economics, fixing margins by partnering with niche creators (driving 60%+ of sales via YouTube) and selling $300–$400/mo bundled offers via creator-led webinars.
     src: https://www.youtube.com/watch?v=-OPKa8DIzKU
@@ -188,6 +262,8 @@ walls:
     stpa: wrong_regime
     if: When monetizing a high-traffic episodic utility like a resume builder where users leave after achieving their goal.
     forbid: NEVER stay trapped on pure one-time purchases for an episodic utility product out of fear of natural user churn.
+    unless: Buyers are B2B project/event operators who reject recurring billing (SALES-334) or low-intent niche traffic yields chargeback rates exceeding short-cycle subscription gains.
+    instead: Offer a low-friction 7-to-14-day paid trial or short-cycle recurring pass (e.g., biweekly or monthly with instant self-serve cancel) alongside an annual anchor.
     why: One-time pricing resets monthly revenue to zero every 30 days and locks you into feast-or-famine acquisition, whereas recurring subscriptions build a more predictable revenue baseline even with high category churn.
     proof: "Fernando Pessagno initially ran ResumeMaker.Online on one-time purchases before warning that \"you go back to zero\" every month; pivoting to a SaaS subscription—despite acknowledging high job-seeker churn—helped scale his two apps past $15,000/month MRR."
     src: https://www.youtube.com/watch?v=G4nsGvL4Fo0
@@ -201,6 +277,8 @@ walls:
     stpa: wrong_regime
     if: When setting annual and monthly subscription prices for a niche youth-sports or teen-focused consumer mobile app.
     forbid: NEVER apply standard $60-$100/year adult SaaS pricing benchmarks to mobile apps targeting teenage or student athletes.
+    unless: The app is billed directly to adult parents or club budgets for high-stakes recruiting or tournament outcomes with adult willingness to pay.
+    instead: Test teen-accessible pricing ($19–$39/year or low weekly passes) or route checkout directly to a parent-approval payment link.
     why: Teens and college athletes lack adult productivity budgets and mentally anchor digital purchases against $10-$20 gaming currencies like V-Bucks or Robux; exceeding that threshold triggers steep paywall abandonment.
     proof: Christian Rac and Braylin Byrd (3AK Track & Field, $20K/mo MRR, ~40,000 users) ignored $60-$70+ SaaS pricing norms and priced at ~$30/year ($10/month) to match teen V-Bucks/Robux spending habits, hitting $10K in month one.
     src: https://www.youtube.com/watch?v=DiRxTfnHTaY
@@ -214,6 +292,8 @@ walls:
     stpa: wrong_regime
     if: When monetizing live-event, broadcast, or project tools that buyers actively need for intermittent single engagements.
     forbid: NEVER lock episodic or live-event B2B customers into recurring monthly SaaS subscriptions as your only payment model.
+    unless: Customers run continuous weekly productions year-round where predictable annual billing lowers their effective per-event cost.
+    instead: Offer single-event passes, weekend project licenses, or non-expiring credit packs alongside an optional annual plan for high-frequency production studios.
     why: Customers needing a tool for one show resent recurring charges, driving immediate post-event cancellations, double-digit monthly churn, refund support load, and resistance to recommending the product.
     proof: Lukas Hermann (Stagetimer, $25K+ MRR, ~85% margin) initially offered only monthly SaaS subscriptions and suffered ~12% monthly churn from one-off event users canceling immediately; adding one-time event licenses cut churn under 3%.
     src: https://www.youtube.com/watch?v=HBCwzfFbopE
@@ -227,6 +307,8 @@ walls:
     stpa: wrong_regime
     if: When pricing developer education, coding-practice, or interview-prep platforms with large free user bases.
     forbid: DO NOT rely on monthly recurring subscriptions as the primary monetization model for skill-building or daily-challenge platforms that users graduate from.
+    unless: Your platform serves employed engineers for continuous year-round team workflows rather than finite job-hunt or exam sprints.
+    instead: Monetize skill-prep platforms with front-loaded annual plans, 3-to-6-month interview-sprint bundles, or lifetime passes priced above expected short-term churn LTV.
     why: Because learners naturally outgrow practice challenges once they build competence or land a job, recurring MRR hits a low ceiling regardless of total signups, whereas upfront one-time passes capture willingness to pay before natural graduation.
     proof: Florin Pop (47QXbPGyzBI) grew iCodeThis to tens of thousands of members and ~$67K lifetime revenue, yet recurring subscriptions stalled around ~$300 MRR—with most revenue coming from one-time payments—before founder burnout led to a $50K sale to Boot.dev.
     src: https://indiemakerlist.com/exits/icodethis-acquired-by-boot-dev/
@@ -240,6 +322,8 @@ walls:
     stpa: wrong_regime
     if: When pricing a developer data-extraction API characterized by bursty batch jobs and extreme power-law usage across customers.
     forbid: NEVER force spiky B2B scraping-API customers into rigid expiring monthly subscriptions instead of non-expiring pay-as-you-go credit packs
+    unless: Enterprise accounts maintain steady daily baseline crawl volume and explicitly require committed annual spend floors for budget predictability.
+    instead: Sell non-expiring pay-as-you-go credit packs with volume tier discounts and auto-top-up thresholds so bursty batch API buyers never forfeit unused quota.
     why: Occasional batch buyers cancel recurring subscriptions immediately after finishing one job, while flat monthly tiers severely under-monetize the tiny cohort of high-volume power users responsible for the majority of compute and revenue.
     proof: Adrian Horning (Scrape Creators, $20K/mo) avoided rigid monthly subscriptions in favor of non-expiring credit packs ($47 for 25K credits to $497 for 500K credits, plus zero-credit cache hits via cache_max_age), where ~12 power users out of ~600 paying customers drive most revenue while servers cost ~$400/mo.
     src: https://www.youtube.com/watch?v=4BsxnGRbF4k
@@ -253,6 +337,8 @@ walls:
     stpa: wrong_regime
     if: When pricing a peer-network community where ongoing operational capacity is tightly capped and member value is episodic or front-loaded.
     forbid: NEVER default to recurring annual or monthly subscriptions for a niche professional community run by a 1-to-2 person team.
+    unless: Onboarding, matching, and content curation are automated or staffed by paid moderators so retention does not scale linearly with founder hours.
+    instead: Sell fixed-duration cohort passes, high-ticket multi-year memberships, or capped-seat masterminds priced to protect 1-to-2-person founder bandwidth.
     why: Chasing annual renewals locks a tiny team into an endless churn-prevention and re-selling treadmill that consumes operational bandwidth and drives founder burnout; switching to lifetime pricing removes renewal churn management altogether.
     proof: Milly Tamati (Generalist World, $30K/month from a remote Scottish island with ~1 full-time employee) tested pricing from $150 up to $8,500 over 3 years before eliminating recurring revenue entirely in favor of a sliding-scale lifetime membership ($250, $500, or $950) to stop chasing annual renewals.
     src: https://www.youtube.com/watch?v=ICTRNFIdZvc
@@ -266,6 +352,8 @@ walls:
     stpa: wrong_regime
     if: Launching a first-version AI productivity or canvas wrapper from an unknown solo brand with zero existing trust
     forbid: NEVER launch an unproven solo-founder AI utility app behind a recurring monthly subscription instead of one-time BYOK pricing
+    unless: You operate proprietary hosted pipelines buyers cannot self-key or already hold trusted brand distribution that overcomes recurring subscription skepticism.
+    instead: Sell a one-time Bring-Your-Own-Key (BYOK) desktop or web license so buyers cover their own API inference costs while your solo brand earns initial trust.
     why: Strangers balk at committing to yet another recurring monthly subscription for an untested solo-built AI UI, stalling sales near zero; shifting LLM token costs to users via Bring-Your-Own-Key (BYOK) removes variable API liability so one-time lifetime access converts buyers immediately.
     proof: Praneeth Pike quit his $250K/yr job and spent 3 months building RabbitHoles AI (now Slashspace) on a monthly subscription model, seeing virtually no traction; pivoting to one-time/lifetime pricing ($189-$249 lifetime, $89/yr option) with BYOK generated $80K in the next 6 months and $130K+ total.
     src: https://www.youtube.com/watch?v=hYW9YDwHE20
@@ -279,9 +367,146 @@ walls:
     stpa: bad_timing
     if: When converting a pre-launch audience warmed via founder content and live webinars into initial paying SaaS subscribers
     forbid: DO NOT open unrestricted public self-serve checkout on day one when launching a creator-led SaaS with an active waitlist
+    unless: You lack an actively warmed waitlist or launch event and acquire buyers via cold SEO/PLG traffic where gated checkout causes immediate bounce.
+    instead: Run timed founding-member cohorts or live demo launch windows with capped seat pricing and real expiration deadlines to convert warmed waitlist subscribers.
     why: Always-open checkout removes buying urgency and diffuses launch momentum, whereas turning off direct checkout and gating finite seat batches compresses waitlist demand into immediate conversion spikes and supports rapid price step-ups.
     proof: Lara Acosta and Jake Ward turned off direct landing-page checkout for Kleo 2.0, warmed an email waitlist with webinars, and capped Batch 1 at 500 seats ($59/mo, selling out in 4 days for $30K) and Batch 2 at 500 seats ($79/mo) before $99/mo, scaling from $0 to $60K MRR in under 2 months.
     src: https://www.youtube.com/watch?v=XifgHi9R5Rc
+  - id: SALES-351
+    subdomain: involuntary_churn_and_grace_periods
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    if: Monetizing recurring subscriptions on Google Play alongside iOS App Store
+    forbid: NEVER ship Android Google Play subscriptions without enabling billing grace periods and dunning recovery
+    unless: The Android app sells only non-renewing consumables or one-time lifetime unlocks with zero recurring subscription SKUs.
+    instead: Enable maximum Google Play grace periods and trigger in-app/out-of-app dunning on BILLING_ISSUE webhooks to recover failed renewals
+    why: "Google Play experiences over twice Apple's rate of card expirations, exhausted prepaid balances, and bank declines; without grace periods, recoverable subscribers churn permanently before automated payment retries succeed."
+    proof: "RevenueCat State of Subscription Apps 2026 & Google Play billing leak analysis: 32.3% (32.2%-32.3%) of Google Play cancellations are involuntary billing errors vs 15.2% on Apple App Store, and grace periods yield a 57% higher recovery rate."
+    src: https://www.revenuecat.com/blog/growth/google-plays-billion-dollar-billing-leak/
+  - id: SALES-352
+    subdomain: weekly_vs_monthly_retention_decay
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: Evaluating a weekly subscription tier whose early week-two retention outperforms monthly plans
+    forbid: NEVER project Year-1 LTV from Week-2 retention on weekly subscription plans
+    unless: Episodic single-event apps (like travel utilities) intentionally monetize brief multi-week usage bursts rather than 12-month retention.
+    instead: Benchmark weekly cohorts across at least 6 to 12 months and pair weekly entry offers with annual upsells or monthly anchors before scaling ad spend on early-week retention
+    why: Fifty-two billing cycles per year multiply voluntary cancellation triggers and card-decline opportunities, turning deceptive Week-2 stickiness into near-total cohort collapse before Month 12.
+    proof: "RevenueCat State of Subscription Apps & Sub Club cadence data: weekly plans show ~73% retention at Week 2 (above monthly's ~64%) but collapse to ~3% by Year 1 (median 12-month retention <6.5%) vs ~11% for monthly plans."
+    src: https://subclub.com/episode/hows-your-app-really-doing-the-state-of-subscription-apps-2023
+  - id: SALES-373
+    subdomain: wizard_of_oz_ai_cogs
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: Selling an AI-automated B2B SaaS platform (bookkeeping, compliance, underwriting) backed by human operators behind the scenes
+    forbid: NEVER sell automated SaaS pricing or raise $100M+ growth rounds when fulfillment relies on manual back-office labor—or try to rescue margins via sudden 3x price hikes
+    unless: Unless manual operations are strictly a time-boxed 30-day training scaffold with a verified engineering milestone eliminating human touches
+    instead: Disclose human-in-the-loop scope transparently, price from day one for true manual COGS, and gate expansion sales on verified automation rates per account
+    why: Disguising manual labor as autonomous AI adds hidden linear fulfillment cost and quality errors with every new account; abrupt 3x price hikes to fix margins trigger mass Churn Desk cancellations while exposing illusory software multiples
+    proof: ScaleFactor raised $100M+ at a $360M valuation under Kurt Rathmann on ~$7M ARR (<1,000 customers), relied on manual accountants causing ~$600k ARR Churn Desk cancellations during $500-to-$1,700/mo price hikes, and collapsed in mid-2020
+    src: https://www.forbes.com/sites/davidjeans/2020/07/20/scalefactor-raised-100-million-in-a-year-then-blamed-covid-19-for-its-demise-employees-say-it-had-much-bigger-problems/
+  - id: SALES-381
+    subdomain: pricing_packaging
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: omitted
+    if: Pricing cloud infrastructure, observability, or CPaaS products on pure metered consumption where customers can throttle usage overnight.
+    forbid: NEVER transition to pure uncapped usage/consumption pricing without committed base minimums or multi-product expansion levers to buffer spend optimization.
+    unless: Customer usage is legally mandated and non-throttlable (e.g., statutory transaction filings) with zero optimization elasticity.
+    instead: Combine committed annual minimum spends or platform base fees with multi-product value expansion so customer efficiency tuning does not immediately erase contracted ARR.
+    why: Unlike seat contracts with annual lock-in, metered consumption allows finance and engineering teams to cut inefficient queries, logs, or messages instantaneously, causing invisible NRR contraction even with zero logo churn.
+    proof: "Pure consumption exposure drove sharp NRR drops during customer cloud optimization without logo churn: Snowflake compressed from ~178% to 125%-129%, Twilio's DBNER fell from 130%+ in 2021 to 104% in 2024 (108% in 2025), and New Relic's NRR fell to ~99% over 12 months after shifting to consumption pricing prior to its late-2023 take-private."
+    src: https://investors.twilio.com/news-releases/news-release-details/twilio-announces-fourth-quarter-and-full-year-2025-results
+  - id: SALES-389
+    subdomain: cold-calling
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: overdone
+    if: Initiating an unsolicited permission-based cold call or soft outbound ask where psychological reactance is high.
+    forbid: "NEVER use high-pressure urgency or push past an unready prospect's resistance instead of explicitly granting them an out to say no."
+    unless: "B2B buyer decision is deferred rather than immediate, where BYAF's reactance-reduction effect weakens significantly."
+    instead: "Use a But-You-Are-Free (BYAF) autonomy opener ('I know this is a cold call; feel free to tell me to hang up, or give me 30 seconds') before asking a neutral gap question."
+    why: "Unsolicited persuasion triggers immediate psychological reactance; explicitly restoring the prospect's freedom to refuse lowers their defensive wall and increases immediate listening compliance."
+    proof: "Christopher J. Carpenter's 2013 meta-analysis of 42 Nicolas Guéguen field studies on 'But You Are Free' established an average phi = .13 effect (~7 to 10 percentage points higher absolute compliance, e.g., ~20% to ~30%), underpinning Josh Braun's permission-based outbound script."
+    src: https://www.semanticscholar.org/paper/A-Meta-Analysis-of-the-Effectiveness-of-the-%E2%80%9CBut-Carpenter/5ad367ae86a6266e13e1f484d11ecf37cde82384
+  - id: SALES-401
+    subdomain: procurement-and-pricing
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: bad_timing
+    if: Advancing an enterprise opportunity toward a target quarterly or annual close date.
+    forbid: NEVER withhold pricing until late-stage procurement or defer SOC 2/DPA/MSA legal packets until the final two weeks of the quarter.
+    unless: Blurting out exact line-item quotes on the first call before establishing baseline business value or problem scope.
+    instead: Discuss budget and pricing ranges on the first call after establishing baseline value, engage decision-makers early, submit security/legal packets 4-6 weeks pre-close, and trade discounts strictly for multi-year or early-signature terms.
+    why: Hiding pricing and security docs until late stage blindsides legal, InfoSec, and procurement teams under time pressure, forcing arbitrary 11th-hour discounting and slipped quarters.
+    proof: "Gong Labs data shows enterprise deals missing decision-makers/procurement early are 233% less likely to close while first-call pricing discussions lift win rates by 10%; Trent Dressel's enterprise AE playbooks mandate 4-6 weeks lead time (2-3w legal/security, 1-2w procurement, 1w exec sign-off)."
+    src: https://www.gong.io/blog/data-reveals-the-best-time-to-talk-price-and-budget
+  - id: SALES-404
+    subdomain: multi_threading
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: bad_timing
+    if: Opening a new enterprise pursuit where you want early executive air cover and multi-threaded committee visibility.
+    forbid: NEVER start cold with an executive or drag a multi-department group into the first meeting before activating an internal champion.
+    unless: Inbound SMB deals where the C-level or founder initiates the first call directly as sole evaluator.
+    instead: "Stay intentionally single-threaded for the first 1-2 calls to win conviction with a champion (\"Same Side of the Table\"), then co-author a problem-alignment brief and bring executives in around touchpoint 3."
+    why: Without an already-convinced champion who knows your narrative and co-sells internally, an 8-person or cold executive meeting forces you to fend off cross-functional objections solo while your un-activated contact evaluates you critically alongside colleagues.
+    proof: "Gong Labs' analysis of 1M+ executive sales cycles with 30 Minutes to President's Club found win rates drop ~6% when evaluations start with an executive vs. a +5% lift when executives join around the third touchpoint; Caliber's Chris Orlob warns early group demos force uncommitted champions into critical evaluation mode alongside peers."
+    src: https://www.gong.io/blog/when-and-how-to-multi-thread-when-selling-to-executives
+  - id: SALES-406
+    subdomain: economic_buyer_qualification
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    if: Closing or expanding an enterprise product-led or self-serve contract where Procurement executed the initial order form without executive sponsorship.
+    forbid: NEVER log Procurement or a product-led sign-up admin as the economic buyer on high-spend or expanding accounts.
+    unless: Total contract ACV falls below self-serve departmental spending limits where the signing team lead holds standalone discretionary budget authority.
+    instead: Identify the single executive who holds ultimate authority to release or kill budget, co-author their business case, and multi-thread 3+ champions around the funded initiative before renewal or usage expansion.
+    why: Procurement optimizes for vendor competition and unit cost reduction rather than business outcomes, so without an executive owner defending your strategic value, any material spend expansion triggers a competitive RFP that strips away incumbency.
+    proof: "In Caliber's Economic Buyer Playbook, a rep at a leading AI company closed a $5M deal via a sign-up link at a major tech firm and listed \"Procurement\" as the EB; when organic usage grew spend to $10M, Procurement put the contract out to bid and the incumbent churned all $10M to a competitor with EB access and three champions."
+    src: https://cdn.prod.website-files.com/63b8a183ca2e4e7ea96dbc97/6b0cb7482e9a945b14bfc9df_Caliber-Economic-Buyer-Playbook%20(1).pdf
+  - id: SALES-417
+    subdomain: discovery
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    if: Speaking with a functional manager or VP (e.g., Marketing or Enablement) pitching a small point-solution budget ($15K-$30K).
+    forbid: "NEVER accept a mid-level contact's tactical problem framing at face value without peeling upward to the executive business driver."
+    unless: Strictly single-department tools with capped enterprise pricing and zero cross-functional expansion path.
+    instead: "Ask \"What's going on in the business that's driving this to be a priority?\" to link tactical pain to board- or CEO-level metrics and expand scope and access to power."
+    why: Economic buyers physically cannot attend meetings for tactical workflow problems delegated to managers; leaving the problem framed tactically traps both deal value and stakeholder access below the power line.
+    proof: "In Caliber's Playbook, Numerator AE Brian Robak started with a $20K VP of Marketing inquiry; by asking what drove a CEO's \"become data-driven\" memo, he uncovered an 18-month market-share decline and closed a $433K CEO-sponsored deal in 90 days (21.6x expansion, largest mid-market deal in company history)."
+    src: https://cdn.prod.website-files.com/63b8a183ca2e4e7ea96dbc97/6b0cb7482e9a945b14bfc9df_Caliber-Economic-Buyer-Playbook%20(1).pdf
   - id: SALES-101
     subdomain: llm_upgrade_budgeting
     tier: A
@@ -321,6 +546,8 @@ walls:
     stpa: omitted
     if: Reading split-test revenue dashboards (e.g., VWO) computed over small counts of discrete, skewed plan prices ($99, $299, $499).
     forbid: "DO NOT blindly trust an A/B testing tool's dashboard confidence percentage on aggregate revenue-per-visitor without verifying its statistical assumptions."
+    unless: Each plan variant has accumulated hundreds of conversions and the test analyzer explicitly models discrete skewed plan-price distributions without normality assumptions.
+    instead: Run non-parametric bootstrap confidence intervals or hierarchical conversion-plus-ARPU models over mature cohort revenue rather than trusting built-in normal-approximation RPV dashboards.
     why: Off-the-shelf A/B dashboards compute confidence intervals for aggregate averages using distributional assumptions that break on sparse, discrete SaaS plan conversions (18-23 cards), giving unwarranted certainty unless backed by domain knowledge of account behavior.
     proof: "Patrick McKenzie (patio11) questioning VWO's reported 93% confidence interval ($0.19 +/- $0.08 vs $0.41 +/- $0.16) on Server Density's discrete plan conversion data."
     src: https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/
@@ -334,6 +561,8 @@ walls:
     stpa: overdone
     if: When a B2B agency transitions from serving SMBs to mid-size clients while experiencing high close rates (60–70%) and low annual churn (10–20%).
     forbid: Do not keep SMB-tier agency retainer pricing when your customer base has moved up-market to mid-size companies, and do not assume raising prices will hurt conversion.
+    unless: Close rates fall below 25% due to verified budget-ceiling rejections during price testing with qualified mid-market buyers.
+    instead: Raise new-client agency retainers aggressively (1.5x–3x) toward mid-market value-anchored tiers while grandfathering or selectively migrating legacy SMB accounts.
     why: Mid-market buyers use price as a credibility signal; being too cheap makes legitimate mid-market companies doubt the agency is legit, causing you to lose high-caliber prospects while undercharging the clients who sign without resistance.
     proof: "Alex Hormozi ('What Agencies Get Wrong About Pricing'): A $2M/yr performance-marketing agency with 40 mostly mid-size clients on $3,500–$10,000/mo retainers had a 60–70% close rate and 10–20% annual churn, and closed a $15K/mo deal without the client batting an eye—demonstrating undercharging and lost legitimacy among mid-market buyers."
     src: https://www.youtube.com/watch?v=KyKUym0Ezhw
@@ -347,6 +576,8 @@ walls:
     stpa: wrong_regime
     if: Selling workflow or operational software to non-tech enterprises where adopting a tool requires internal staff training, workflow changes, and handing over business data.
     forbid: DO NOT offer a free plan for operational B2B software targeting traditional, non-technical businesses expecting zero-price to accelerate adoption.
+    unless: The product drives external viral adoption across third-party counterparties (e.g., public portals or embeds per SALES-328) with zero internal rollout training.
+    instead: Gate operational B2B software behind paid pilots or paid implementation deposits paired with structured staff onboarding.
     why: "Decision-makers perceive free B2B software as an unsupported toy from a fragile '2-person ramen' shop that may vanish with their data while still burning real payroll time to implement; charging substantial license fees buys perceived vendor longevity and support accountability."
     proof: "HN 'SaaS Pricing: Our Big Free Plan Mistake' thread: arihant reported that management at a <50-person film-industry company rejected free tools as risky toys and paid heavily for Ooyala licenses just to upload videos to YouTube because high price implied guaranteed support."
     src: https://news.ycombinator.com/item?id=9798726
@@ -360,6 +591,8 @@ walls:
     stpa: wrong_regime
     if: Selling an innovative product to early-stage customers whose primary goal is beating their competition and gaining a performance edge.
     forbid: Do NOT underprice a superior new product when selling to early adopters.
+    unless: An unvalidated prototype is co-built with a formal design partner committing structured feedback and reference rights in exchange for a time-boxed founding discount.
+    instead: Price against the competitive edge delivered to early adopters—high enough to filter for urgent pain—and raise prices until close rates settle around 20%–40%.
     why: "Early adopters are not price-sensitive; an unexpectedly low price signals hidden defects or reputation risk ('why is it too good to be true? what is the catch?'), which lengthens sales cycles and delays traction rather than accelerating it."
     proof: "Kevin Hale, 'Startup Pricing 101 (Part 3)'—warns that early adopters seek competitive edge rather than discounts, so undercharging triggers 'what is the catch?' skepticism and slows sales velocity."
     src: https://www.youtube.com/watch?v=jwXlo9gy_k4
@@ -373,6 +606,8 @@ walls:
     stpa: omitted
     if: Selling drop-in KYC, fraud, or identity-verification APIs into high-touch enterprise or VIP service verticals (e.g., luxury travel).
     forbid: "DO NOT ship a strict binary pass/fail B2B identity or compliance API without an authorized human-override (\"escape hatch\") mechanism for senior-approved exceptions."
+    unless: Strict statutory mandates (such as OFAC sanctions blocks) legally prohibit any human exception or manual override path.
+    instead: Ship a role-gated manual override API and audit-logged supervisor approval workflow so enterprise ops teams can unblock VIP false-positives in real time.
     why: "Unoverridable automated gating prevents the customer's senior leadership from fulfilling legitimate high-trust edge cases when a VIP refuses standard verification, causing deal-blocking operational stalls or abandonment of the API integration."
     proof: "Launch HN: Didit (YC W26) thread (`btown`), detailing travel-industry cases with luxury/celebrity clients where senior parties agreed on a high-trust one-off exception, yet simple API integrations blocked fulfillment due to no override escape hatch."
     src: https://news.ycombinator.com/item?id=47324296
@@ -386,6 +621,8 @@ walls:
     stpa: overdone
     if: When designing volume-discounted percentage-of-ad-spend agency pricing tiers across spend watermarks (e.g., $20K, $100K, $200K/month).
     forbid: Do not apply decreasing percentage-of-ad-spend fee tiers retroactively across earlier spend brackets.
+    unless: The contract explicitly sets a single flat blended enterprise rate tied to a binding annual minimum spend commitment.
+    instead: Structure percentage-of-ad-spend agency tiers as marginal brackets (like income tax brackets) so each lower rate applies only to incremental spend above that watermark.
     why: "Making a lower top-tier percentage retroactive cannibalizes revenue earned on lower brackets whenever a client crosses a watermark; keeping each lower percentage strictly marginal preserves high-margin incremental revenue (\"just clicking buttons\") while exploiting survivorship bias so prospects focus on the tiny top-tier rate."
     proof: "Alex Hormozi ('What Agencies Get Wrong About Pricing'): Hormozi structures ad-spend scaling with marginal brackets (e.g., $6,000 base up to $20K spend, +5% on $20K–$100K, +2.5% on $100K–$200K) where the 2.5% rate only applies to incremental spend above $100K and adds on top rather than reducing fees on prior tiers."
     src: https://www.youtube.com/watch?v=KyKUym0Ezhw
@@ -399,6 +636,8 @@ walls:
     stpa: wrong_regime
     if: Pricing infrastructure or operations SaaS where core commercial accounts run ~7+ units protecting high-revenue systems.
     forbid: NEVER price mission-critical B2B SaaS strictly linearly per unit (e.g., $11/server stepping down to $7) when customer value scales exponentially.
+    unless: Marginal cloud/hardware costs scale linearly with identical per-unit business value across every customer size (such as pure commodity storage reselling).
+    instead: Package commercial accounts into value-anchored platform tiers with high base minimums and compliance/SLA features rather than flat $11-per-unit seat or server pricing.
     why: "Linear per-unit pricing severely undercharges serious buyers (charging Server Density's 7-server sweet spot just $79/month to page a $10,000/month on-call sysadmin preventing thousands of dollars/minute in losses) while leaving 50x+ value uncaptured."
     proof: "Patrick McKenzie (patio11) in \"Doubling SaaS Revenue By Changing The Pricing Model\" analyzing Server Density's shift away from $11/$8/$7-per-server + $2/website pricing."
     src: https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/
@@ -412,6 +651,8 @@ walls:
     stpa: wrong_regime
     if: Setting the minimum price floor for a B2B SaaS product accessible to hobbyists or single-unit low-cost VPS users.
     forbid: NEVER offer an ultra-cheap $9-$13/month B2B SaaS entry plan out of fear of competing with free alternatives.
+    unless: A bottom-up PLG product has zero-touch onboarding, automated self-serve support, and proven viral upgrade conversion into $100+/mo team plans.
+    instead: Set the commercial B2B entry floor at $49–$99+/month (or annual-only starter plans) to filter out high-support hobbyists and fund customer development.
     why: Sub-$15/month tiers disproportionately attract pathological customers whose tool fee rivals their cheap VPS; they contribute negligible revenue while flooding support with hostile demands, refusing discovery calls, and complaining about price.
     proof: "Patrick McKenzie (patio11) citing Server Density's $13/month accounts (\"worst possible pathological customers\") and his own Appointment Reminder $9 plan mistake that hurt him for a year."
     src: https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/
@@ -425,6 +666,8 @@ walls:
     stpa: overdone
     if: When launching or pricing an early-stage SaaS product against established, higher-priced competitors to win initial customers.
     forbid: NEVER underprice an early-stage SaaS product drastically below incumbents to buy market share; stay within 70-80% of competitor pricing.
+    unless: A 10x structural cost advantage (such as automated AI replacing manual service) is used deliberately to unlock a previously non-consuming market segment.
+    instead: Anchor within 70%–80% of incumbent pricing while differentiating on faster onboarding, modern UX, or vertical fit to preserve perceived enterprise quality.
     why: Struggling buyers equate low price with low value and ignore steeply discounted products as budget toys, while depressed MRR/ARR starves sales-funded growth and forces outside investor dependency.
     proof: "Matt Wolach citing Patrick Campbell (ProfitWell) in \"SaaS Pricing Mistakes\", explaining startups must price at 70-80% of competitor cost to avoid budget-tier perception and ARR cash starvation."
     src: https://www.youtube.com/watch?v=NR0A2Fg9S9Y
@@ -438,6 +681,8 @@ walls:
     stpa: wrong_regime
     if: Observability and analytics platforms pivoting from storage/ingest metering to compute or data-scanned credit models.
     forbid: "NEVER market '$0 ingest' while metering on data scanned per query when customer monitoring dashboards auto-refresh continuously."
+    unless: Pricing enforces hard per-query scan caps, materialized rollups, or predictable flat-tier query budgets with real-time cost throttling.
+    instead: Separate predictable base platform/retention commitments from capped or pre-aggregated query tiers so auto-refreshing operational dashboards never trigger surprise overage bills.
     why: Users ingest verbose logs assuming collection is free, only for scheduled dashboard refreshes and ad-hoc queries to re-scan raw datasets continuously—multiplying credit burn exponentially and forcing customers onto fixed-cost open-source alternatives.
     proof: "Sumo Logic's 'Flex Pricing' ($0 ingest, charging on data scanned by queries and dashboards) produced widespread bill shock when auto-refreshing dashboards multiplied scan credit burn, driving migrations to OpenSearch and Grafana Loki."
     src: https://betterstack.com/community/comparisons/new-relic-vs-sumo-logic/
@@ -451,6 +696,8 @@ walls:
     stpa: wrong_regime
     if: Workflow B2B SaaS (helpdesk, CRM, back-office) embedding autonomous AI agents that perform tasks previously done by licensed human employees.
     forbid: DO NOT keep per-seat licensing as the sole primary revenue meter when shipping AI agents that automate away customer headcount.
+    unless: AI features strictly augment existing staff productivity without reducing customer headcount and total licensed seats continue expanding.
+    instead: Layer a hybrid outcome, resolved-ticket, or automated-workflow usage meter onto a platform base fee so revenue scales with automated work rather than shrinking seat counts.
     why: "Pure per-seat pricing creates direct negative alignment: the better the AI performs, the fewer human seats the customer needs at renewal, shrinking vendor ARR even as the software handles vastly higher operational volume."
     proof: Enterprise case studies cited by The SaaS CFO show buyers cutting human seats by 70%–80% post-AI adoption, leading Intercom to price Fin at $0.99/resolution and Salesforce to roll out $2/conversation and Flex Credits for Agentforce.
     src: https://www.thesaascfo.com/saas-per-seat-pricing/
@@ -464,6 +711,8 @@ walls:
     stpa: wrong_regime
     if: When a dev shop or agency integrates AI coding or asset-generation workflows into engagements billed strictly per labor hour.
     forbid: NEVER deploy AI coding or creative acceleration tools while retaining pure Time-and-Materials hourly billing as your primary pricing model.
+    unless: The client retains full delivery risk under a pure staff-augmentation contract with capped weekly hours and explicit AI-productivity rate premiums.
+    instead: Transition AI-accelerated agency delivery to fixed-scope milestone pricing, value-based deliverables, or output-indexed retainers that capture execution-speed upside.
     why: Hourly T&M contracts monetize vendor time inputs rather than business outcomes; compressing delivery time with AI directly cannibalizes billable hours and top-line revenue while fixed engineer salaries and tool costs stay flat or rise.
     proof: Dev shop postmortems document 30% AI velocity gains directly cutting T&M invoice volume by 30% under fixed payroll; S4 Capital simultaneously cut headcount from ~7,000 to ~6,200 as clients shifted tech budgets and AI compressed staffing demand.
     src: https://runwaybench.com/briefs/dev-shop-utilization-margin-2026
@@ -477,6 +726,8 @@ walls:
     stpa: wrong_regime
     if: Selling complex B2B software to organizations where 5 to 16 stakeholders across IT, finance, and operations conduct independent online and AI-assisted research.
     forbid: "NEVER assume buyer-led self-service research produces internal alignment across the customer's buying committee."
+    unless: A single authorized buyer purchases a sub-$5k departmental tool on a discretionary card with zero IT, security, or finance sign-off.
+    instead: Equip your internal champion with role-specific executive summaries, security packets, and a mutual action plan to align IT, finance, and operations stakeholders.
     why: "While buyers spend most of their journey away from reps, independent research across fragmented sources breeds contradictory assumptions—Forrester terms this \"confident misunderstanding\"—causing internal committee warfare that stalls 86% of deals unless the seller actively reconciles divergent stakeholder narratives."
     proof: Gartner B2B buying research documents buying groups of 5 to 16 people across up to 4 functions where 74% of teams suffer unhealthy internal conflict from misaligned independent research (spending ~17% of time with reps); Forrester surveys show 13 internal + 9 external stakeholders, 94% using AI, and 86% of deals stalling from consensus breakdown.
     src: https://enaibld.com/resources/buyer-behavior-and-the-modern-sales-cycle/gartner-forrester-research-confident-misunderstanding-b2b-buying/
@@ -490,6 +741,8 @@ walls:
     stpa: bad_timing
     if: A sales-led SaaS firm accelerates rep hiring and sees monthly operating losses widen sharply right as bookings accelerate
     forbid: DO NOT scale upfront CAC spend before proving <12-month payback expecting lower churn to rescue near-term cash—nor panic-cut S&M when growth widens burn
+    unless: Mature cohorts already prove <12-month gross-margin CAC payback and dedicated capital reserves are ring-fenced to fund the resulting growth trough.
+    instead: Verify <12-month gross-margin CAC payback on mature cohorts before scaling rep hiring, and budget the multi-quarter cash-burn trough separately from P&L margins.
     why: Because CAC is paid upfront while revenue trickles in monthly, faster bookings deepen the J-curve trough even under perfect execution; conversely, halving churn cannot rescue near-term liquidity because retention savings accrue late in customer life unless annual prepay is collected upfront
     proof: "David Skok's SaaS Economics Part 2 (and SaaS Metrics 2.0 with NetSuite CFO Ron Gill) shows hiring 2 reps/month ($6k CAC vs $500/mo revenue) creates a $2.6M cash trough peaking at month 21 (32-mo payback), where halving churn doubles cumulative profit yet barely shrinks the early trough unlike 1-year advance payments"
     src: https://www.forentrepreneurs.com/saas-economics-2/
@@ -516,9 +769,101 @@ walls:
     stpa: wrong_regime
     if: Testing product-market fit and gathering roadmap feedback in the first 6-12 months of a bootstrapped B2B SaaS.
     forbid: DO NOT offer permanent free accounts or zero-commitment free trials as your primary validation mechanism in a bootstrapped micro-SaaS.
+    unless: You are building a VC-backed multi-sided network marketplace where free supply liquidity is a prerequisite for paid demand.
+    instead: Charge early adopters from day one via paid beta commitments, discounted annual founding plans, or card-upfront trials to test true willingness to pay.
     why: Non-paying users flood roadmaps with low-intent feature noise while masking true willingness to pay, delaying revenue and stranding founders in the early cash-flow survival valley.
     proof: Mike Hill (Curator.io, Frill.co, $200K combined MRR) bans free accounts at launch and instead sells $59-$100 private Lifetime Deals in niche Facebook groups/communities so early feedback comes exclusively from paying customers.
     src: https://www.youtube.com/watch?v=67zh8_yiPh4
+  - id: SALES-362
+    subdomain: annual_billing_cashflow
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    if: "A B2B SaaS already has active, retained monthly subscribers (e.g., 60-90+ days active) who haven't switched to annual billing."
+    forbid: NEVER leave annual upgrades buried passively on the pricing page instead of pitching seasoned monthly subscribers via automated lifecycle emails.
+    unless: The founder intends to sell the SaaS within the next few months and must avoid distorting trailing cash-flow timing.
+    instead: Send automated lifecycle upgrade emails to retained monthly customers offering 1-2 months free (or an end-of-year business tax write-off) in exchange for annual pre-pay.
+    why: New signups rarely trust a brand enough on day one to prepay a full year, whereas existing active customers who already rely on the tool gladly trade annual commitment for 1-2 free months—delivering immediate working capital and locking out monthly churn.
+    proof: "Patrick McKenzie's Appointment Reminder automated annual pre-pay emails (offering 1 month free, e.g., saving $79/year, plus year-end tax write-off framing) generated hundreds of thousands in upfront cash and cut churn, while his WP Engine lifecycle sequences generated ~$200 per email recipient."
+    src: https://training.kalzumeus.com/p/lifecycle-emails
+  - id: SALES-369
+    subdomain: pricing_segment_fit
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: Serving aspiring or early-stage creators whose entry tier exhibits double-digit monthly churn due to premature affordability mismatch
+    forbid: DO NOT enforce a $29/month hard paywall on early pre-revenue creators when subscriber-growth viral loops depend on wide top-of-funnel adoption
+    unless: Product targets established B2B teams with existing budget and no built-in public viral embed loop (where Baremetrics-style freemium fails).
+    instead: "Introduce a strategically bounded freemium tier paired with viral \"Powered by\" branding and creator-network referrals so users graduate into paid subscriber tiers"
+    why: Charging beginners before they earn revenue causes 12% monthly churn; when free users embed viral attribution and monetize over time, usage-linked pricing captures far higher lifetime value.
+    proof: ConvertKit/Kit (Nathan Barry) saw ~12% monthly churn on its $29/mo entry tier because early creators found it too expensive; introducing a freemium tier plus Creator Network loops helped scale past $43M+ ARR.
+    src: https://saasmarketer.io/convertkit-nathan-barrys-bumpy-road/
+  - id: SALES-390
+    subdomain: cold-calling
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: wrong_regime
+    if: Opening a cold call to a B2B prospect right after stating your full name and company.
+    forbid: "NEVER default to stiff 'How are you today?' telemarketer pleasantries when a pattern-interrupt familiarity opener is appropriate."
+    unless: Prospect works in high-skepticism security or procurement roles where feigned familiarity backfires if not paired immediately with transparent cold-call context.
+    instead: "Deliver 'How have you been?' calmly as a pattern interrupt followed immediately by the business context for your call."
+    why: "Prospects screen out standard 'How are you doing today?' greetings on autopilot, whereas 'How have you been?' breaks the telemarketer script pattern long enough for the rep to earn the next 15 seconds."
+    proof: "Gong Labs' study of 90,000+ cold calls found that opening with 'How have you been?' achieved a 10.01% meeting-booked rate, 6.6x higher than the 1.5% baseline."
+    src: https://www.gong.io/blog/how-to-cold-call
+  - id: SALES-407
+    subdomain: economic_buyer_qualification
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: wrong_regime
+    if: Stepping into a first alignment call with a C-level economic buyer sponsored by your internal champion.
+    forbid: NEVER open an executive buyer meeting with standard open-ended discovery questions you already asked your champion.
+    unless: Cold outbound executive calls where no prior champion discovery has occurred.
+    instead: "Spend the first 40% of the meeting presenting a concise two-slide synthesis (\"What We've Heard\" quantified to executive metrics and \"Root Causes We've Uncovered\") and ask the EB where they agree or disagree."
+    why: Executives expect sellers to have done homework via their team; repetitive bottom-up discovery signals zero preparation, wastes scarce calendar capital, and destroys executive credibility within minutes.
+    proof: "Caliber's Playbook cites research that 93% of C-suite executives view vendor interactions as a waste of time and only 7% of sellers succeed once in the room; Chris Orlob lost a COO meeting after four generic discovery questions when the COO snapped \"Just stop\" and exited early despite training his own reps on those same questions."
+    src: https://cdn.prod.website-files.com/63b8a183ca2e4e7ea96dbc97/6b0cb7482e9a945b14bfc9df_Caliber-Economic-Buyer-Playbook%20(1).pdf
+  - id: SALES-412
+    subdomain: sales_to_cs_handoff
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: omitted
+    if: Selling and handing off consumption- or outcome-priced B2B/AI SaaS contracts where revenue depends on ongoing workflow usage rather than static seat licenses.
+    forbid: NEVER treat contract signature as the end of the sale or omit unit-consumption math from the Sales-to-CS handoff in usage-priced SaaS.
+    unless: Pure fixed-fee flat-seat contracts with zero variable usage or expansion tiers.
+    instead: Model expected unit usage (credits, tokens, outcomes) with the buyer within the first 5 calls and transfer that exact workflow usage model to CS to drive post-sale activation and expansion.
+    why: If Sales sells abstract credits without mapping them to real weekly workflows or handing that model to CS, customers either fear surprise bills and block adoption or under-consume, collapsing expansion and NRR.
+    proof: "Gong Labs Trends (Nov 2026) found consumption-pricing mentions jumped 27% YoY (rising from 6.8% to 12.4% of AI-native deals), and AI deals discussing usage pricing in the first 5 calls won at 42.7% vs. 34.0% baseline (+26% relative lift); meanwhile Ebsta x Pavilion's 2025 benchmark shows expansion drives 52% of new revenue as new-logo win rates fell from 29% to 19%."
+    src: https://www.gong.io/trends
+  - id: SALES-413
+    subdomain: discovery
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: bad_timing
+    if: Running an initial discovery call with a B2B prospect to diagnose pain and earn a follow-up evaluation meeting.
+    forbid: NEVER present a slide deck during a first-call discovery meeting.
+    unless: "Executive alignment meetings (EB call #1) where a 2-slide synthesis of prior champion discovery is required instead of repeating discovery questions."
+    instead: Keep screensharing off during first-call discovery, ask open-ended diagnostic questions to uncover business pain, and reserve slide decks strictly for mid- and late-stage alignment meetings.
+    why: "Sharing slides shifts the call from two-way diagnostic information exchange to one-way presentation (\"Show and Tell Syndrome\"), cutting off buyer storytelling before you know which problem actually hurts."
+    proof: "Gong Labs' analysis of 803,402 recorded sales meetings found using slides on discovery calls negatively correlates with earning a follow-up call: reps ask 21% fewer questions, deliver 25% longer monologues, and talk 15% more (even though slides help win rates in mid- and late-stage calls)."
+    src: https://www.gong.io/blog/this-sales-best-practice-is-actually-terrible-for-your-discovery-calls-and-its-not-what-you-think
   - id: SALES-080
     subdomain: closing_commitments
     tier: B
@@ -529,6 +874,8 @@ walls:
     stpa: wrong_regime
     if: Requesting an immediate, time-sensitive commitment or payment across time zones before inventory expires or a deadline closes.
     forbid: "Do not phrase an urgent, deadline-bound commitment or payment request as a \"yes\" question when you can flip it into a no-oriented question (\"Are you against...\")."
+    unless: The buyer has already explicitly agreed to all commercial terms and only needs a calendar invite or signature link.
+    instead: "Use a calm, no-oriented framing question (e.g., 'Are you against locking this in before Friday's cutoff?') that lowers reactance while forcing a clear commitment."
     why: "A \"yes\"-framed ask triggers commitment hesitation and slow deliberation, risking missed deadlines, whereas flipping to \"Are you against...\" lowers psychological friction and prompts fast, decisive action."
     proof: "Chris Voss in \"The 6 Deadly Negotiation Mistakes You’re Probably Making (Former FBI Expert Explains) Ft. Chris Voss (Part 2)\": recounts emailing Robert Herjavec \"Are you against committing for three tickets now? Are you against paying for those tickets before the start of business tomorrow\" ahead of a 3-hour time-zone deadline, receiving an affirmative commitment in under 30 minutes and payment within the hour after 5:00 PM in Los Angeles."
     src: https://www.youtube.com/watch?v=zDyTHye3Y0c
@@ -542,6 +889,8 @@ walls:
     stpa: wrong_regime
     if: When building and selling B2B SaaS tools that output willingness-to-pay data or monetization recommendations to founders and operators.
     forbid: DO NOT launch a pure self-serve algorithmic pricing software product without attaching human advisory support to close the buyer trust gap.
+    unless: The software executes automated e-commerce SKU repricing with instant algorithmic A/B feedback loops rather than high-stakes SaaS packaging bets.
+    instead: Bundle dedicated pricing-strategist advisory or managed implementation alongside algorithmic willingness-to-pay software to close the executive trust gap.
     why: Pricing decisions carry an intense confidence and trust gap where buyers refuse to rely on software algorithms alone and demand experienced humans, stalling pure self-serve adoption until packaged as a tech-enabled service.
     proof: Patrick Campbell (Wynter interview) explaining why ProfitWell/Price Intelligently had to evolve from pure algorithmic SaaS launched in 2013 into a tech-enabled service where customers cannot buy the software without human support.
     src: https://www.youtube.com/watch?v=iiN2cMHYxo4
@@ -555,9 +904,78 @@ walls:
     stpa: wrong_regime
     if: Proposing enterprise software that automates away or replaces established departments, job functions, or organizational workflows.
     forbid: NEVER try to sell an enterprise transformation that obsoletes existing internal functions through bottom-up ground champions instead of securing C-level clout.
+    unless: "The software augments rather than eliminates the ground champion's team (preserving headcount and authority), or you lack C-suite access and must build proof in an adjacent non-threatened unit (see SALES-042)."
+    instead: Sell directly to the CEO, COO, or CFO with a P&L transformation business case and executive sponsorship before involving threatened middle management.
     why: On-the-ground technical champions only suffice for opaque technical changes; proposals that threaten existing internal functions trigger organizational resistance unless backed by C-level authority.
     proof: "HN veteran KuhlMensch in \"My Losing Battle with Enterprise Sales\", distinguishing opaque technical changes needing ground champions from function-obsoleting transformations requiring C-level clout."
     src: https://news.ycombinator.com/item?id=19007221
+  - id: SALES-245
+    subdomain: cold_call_opening_hooks
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: wrong_regime
+    confirmations: 2
+    if: Opening an unscheduled outbound cold call to a busy B2B buyer.
+    forbid: "NEVER open a cold call with 'Did I catch you at a bad time?' when interrupting a prospect's workday."
+    instead: State your name, company, and concrete reason for calling tied to a peer or business trigger immediately within the first 15-30 seconds.
+    why: "An unscheduled cold call is inherently a bad time; asking forces low-EQ friction where prospects either brush you off with 'No, how can I help you?' or say 'Yes, it is a bad time' and never answer your future calls."
+    proof: "30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk and Nick Cegelski banning 'Did I catch you at a bad time?' as a low-EQ canned opener. | Also confirmed by: Gong Labs analysis of 90,000+ cold calls showed opening with 'Did I catch you at a bad time?' makes reps 40% less likely to book a meeting, while stating the re"
+    src: https://www.youtube.com/watch?v=gtKZ7fP1HZM
+    extra_src:
+      - https://www.gong.io/cold-calling
+  - id: SALES-335
+    subdomain: mobile_app_monetization
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    confirmations: 2
+    if: When monetizing iOS health, habit, or utility apps where users spend under a minute per session logging actions.
+    forbid: NEVER rely on in-app display ads or soft skippable paywalls to monetize short-session mobile utility or habit-tracking apps.
+    why: Brief utility sessions generate negligible ad impressions per active user, and optional paywalls let users extract value for free—crushing ARPU and making scalable acquisition impossible.
+    proof: "Steven Cravotta (Puff Count, $40K+/mo MRR before acquisition) rejected in-app ads for short-session utility apps and enforced a non-skippable hard paywall requiring a free trial right after onboarding, lifting trial conversion to 20%-25%. | Also confirmed by: Steven Cravotta (creator of Wordle! and Puff Count) noted display/interstitial ad waterfalls only work for high-DAU games with long sessions like Wordle, wherea"
+    src: https://www.youtube.com/watch?v=loXc0Tyi4R4
+    extra_src:
+      - https://www.youtube.com/watch?v=hKqLceTPLWM
+  - id: SALES-397
+    subdomain: discovery-calls
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: overdone
+    confirmations: 2
+    if: Running a standard B2B discovery call after converting an outbound cold call or email reply.
+    forbid: NEVER front-load rapid-fire discovery checklists in a row or exceed 14 questions while monologuing over 50% of the call.
+    unless: First meetings with C-suite executives, where Gong Labs data shows successful calls average ~4 high-level questions due to time constraints.
+    instead: Space 11-14 business-impact questions naturally across the conversation while maintaining a ~43:57 to 46:54 talk-to-listen ratio.
+    why: Rapid-fire sequential interrogation makes buyers feel audited rather than understood, shutting down candid pain sharing while rep monologues crowd out buyer ownership.
+    proof: "Gong Labs' analysis of 519,000+ sales calls found top reps ask 11-14 targeted questions spread evenly (43%-46% talk ratio), whereas firing questions in a row triggers interrogation defensiveness and asking <4 questions drops conversion by up to 35%. | Also confirmed by: Gong Labs' machine-learning analysis of 519,000 recorded discovery calls found winning calls focus deeply on 3-4 customer problems and ask 11-14 questions inter"
+    src: https://www.gong.io/blog/nailing-your-sales-discovery-calls
+    extra_src:
+      - https://www.gong.io/blog/deal-closing-discovery-call
+  - id: SALES-217
+    subdomain: saas_growth_lever_allocation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    confirmations: 2
+    if: When scaling a revenue-stage SaaS company (>$500k ARR), especially when VC funding tightens and capital efficiency matters.
+    forbid: DO NOT rely on customer acquisition as your primary SaaS growth lever at the expense of monetization optimization and unit economics.
+    why: Over-indexing on acquisition drives severe growth inefficiency across the organization and leaves substantial convertible customers and revenue uncaptured on the table compared to balanced monetization.
+    proof: "Patrick Campbell (Traction keynote, drawing on ProfitWell/Price Intelligently data across ~1,000 SaaS companies, ~20% of >$500k ARR SaaS firms) warning against acquisition-first growth over monetization. | Also confirmed by: Kevin Hale, 'Startup Pricing 101 (Part 1)'—cites a survey of 500+ SaaS companies showing 1% extra effort yields ~3.32% return on acquisition and ~6.7% on retent"
+    src: https://www.youtube.com/watch?v=ysQSYBJgx78
+    extra_src:
+      - https://www.youtube.com/watch?v=jwXlo9gy_k4
   - id: SALES-097
     subdomain: post_selection_ab_inference
     tier: S
@@ -625,6 +1043,8 @@ walls:
     stpa: overdone
     if: Running a Lifetime Deal campaign on RocketHub or AppSumo for an AI wrapper or LLM-powered SaaS tool
     forbid: NEVER sell uncapped or unlimited AI generation credits inside a one-time Lifetime Deal (LTD) on an LLM-backed SaaS.
+    unless: Users supply their own API keys (BYOK) at zero inference cost to you or hard monthly credit caps keep lifetime COGS strictly below net LTD revenue.
+    instead: Enforce strict monthly non-rollover AI credit caps or BYOK architecture inside any promotional lifetime tier while avoiding AppSumo-style high-support AI launches (SALES-339).
     why: Every AI post or workflow incurs recurring per-token API costs; uncapped one-time LTD buyers invert unit economics negative over time while generating disproportionate support tickets and refund friction.
     proof: Deven Bhooshan generated $65,000 in 3 days launching Supergrow on RocketHub (which took ~40% for ads and emails), then had to strictly cap LTD AI usage credits, absorb heavy LTD support and refund overhead, and transition to $39/month+ subscriptions to hit $19,000+/month MRR ($230K+ ARR).
     src: https://www.youtube.com/watch?v=BNr1JOQdSN0
@@ -1184,6 +1604,8 @@ walls:
     stpa: wrong_regime
     if: Monetizing a job board or short-duration outcome utility with natural high churn
     forbid: NEVER offer a free plan on a finite-use job-search tool where users leave as soon as they get hired
+    unless: The free tier functions purely as a read-only search index funded by employer-paid job postings via two-sided marketplace fees.
+    instead: Gate job-seeker access behind upfront weekly/monthly passes, paid career-sprint bundles, or employer-sponsored access.
     why: A free tier lets users finish their immediate job hunt without ever upgrading, while structural success guarantees ~30%+ monthly churn—meaning you must capture revenue upfront via weekly/monthly hard paywalls.
     proof: Roman Lakhnyuk (Career Hound) enforces a hard paywall with zero free plan ($7/week, $20/month, or $50/year) and scales to ~$25K-$28K/month despite ~31% monthly churn, recognizing users naturally cancel once they land a job.
     src: https://www.youtube.com/watch?v=xEoLsAQFnOY
@@ -1223,6 +1645,8 @@ walls:
     stpa: wrong_regime
     if: Monetizing browser extensions, deal aggregators, or low-compute consumer utilities sold to price-sensitive savings optimizers
     forbid: DO NOT force recurring monthly subscriptions onto hyper-frugal deal-hunting consumers when your unit marginal compute cost is near zero
+    unless: The tool delivers recurring commercial revenue gains to business buyers or incurs material per-user backend compute and data-refresh COGS.
+    instead: Monetize zero-compute frugal-buyer utilities through one-time lifetime unlocks, affiliate commissions, or upfront App Store purchases.
     why: Users whose entire mindset is avoiding recurring fees and maximizing net savings resist another monthly bill, stalling conversion despite clear ROI; one-time lifetime access matches their mental accounting when server costs are minimal.
     proof: Avneesh Kohli (Savewise) met strong user pushback when pricing Savewise Pro as a recurring subscription to cash-back and travel-hacking shoppers; pivoting to a lifetime Pro membership alongside affiliate portal revenue removed buyer resistance and generated ~97% of Pro revenue on the way to $25K/mo.
     src: https://www.youtube.com/watch?v=3X4VneEHvig
@@ -1262,6 +1686,8 @@ walls:
     stpa: overdone
     if: Pricing embeddable web tools (forms, calculators, widgets) competing against usage-metered incumbents like Typeform
     forbid: NEVER meter free embeddable SaaS widgets by submission or response volume when public embeds drive viral acquisition
+    unless: "Free public submissions trigger material variable COGS (e.g., paid LLM, SMS, or third-party API calls) or embeds lack a visible 'Powered by' viral signup link."
+    instead: "Keep core submission limits generous on free public embeds to fuel 'Powered by' viral signups, and monetize white-label branding removal and team integrations."
     why: Response-based billing punishes customers when a form goes viral with unpredictable overage bills and throttles free public embeds that otherwise compound organic signups and SEO backlinks.
     proof: "Julien Nahum (NoteForms, Starter Story, $37K/mo) avoided Typeform-style response caps, offering unlimited free forms/submissions stamped with a \"Powered by NoteForms\" backlink badge while monetizing flat-rate Pro ($15/mo) and Team ($39/mo) tiers via >5MB uploads and team collaboration."
     src: https://www.youtube.com/watch?v=WuzxmeUP6ro
@@ -1301,22 +1727,11 @@ walls:
     stpa: wrong_regime
     if: When monetizing a workflow automation plugin (like an Adobe Photoshop extension) used daily by print-on-demand and Etsy sellers.
     forbid: NEVER sell an active desktop plugin on a $47 one-time lifetime license when commercial users rely on continuous host-app updates and support.
+    unless: The tool is a standalone OS utility with zero cloud costs, minimal host-API breakage, and no ongoing ticket support (see SALES-316).
+    instead: Price active host-dependent plugins as annual or monthly commercial subscriptions with clear SLA coverage for host-app updates and priority support.
     why: One-time $47 fees permanently cap customer lifetime value while saddling a solo developer with perpetual support tickets and Creative Cloud compatibility breakages, choking recurring revenue until converted to monthly/yearly subscriptions.
     proof: Vikash Prajapati (BulkMockup) initially sold his Photoshop mockup automation script for a $47 one-time lifetime fee for roughly two years before migrating to recurring monthly/annual subscriptions to scale to $12K–$13K MRR.
     src: https://www.youtube.com/watch?v=W48emwbUlUE
-  - id: SALES-335
-    subdomain: mobile_app_monetization
-    tier: S
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    stage: 05_pricing_packaging
-    stpa: wrong_regime
-    if: When monetizing iOS health, habit, or utility apps where users spend under a minute per session logging actions.
-    forbid: NEVER rely on in-app display ads or soft skippable paywalls to monetize short-session mobile utility or habit-tracking apps.
-    why: Brief utility sessions generate negligible ad impressions per active user, and optional paywalls let users extract value for free—crushing ARPU and making scalable acquisition impossible.
-    proof: Steven Cravotta (Puff Count, $40K+/mo MRR before acquisition) rejected in-app ads for short-session utility apps and enforced a non-skippable hard paywall requiring a free trial right after onboarding, lifting trial conversion to 20%-25%.
-    src: https://www.youtube.com/watch?v=loXc0Tyi4R4
   - id: SALES-336
     subdomain: monetization_pricing
     tier: S
@@ -1353,6 +1768,8 @@ walls:
     stpa: wrong_regime
     if: When choosing launch pricing and distribution channels for a bootstrapped AI SaaS with ongoing LLM API costs and solo support bandwidth.
     forbid: NEVER launch a B2C or AI-inference micro-SaaS on AppSumo or Lifetime Deal (LTD) marketplaces to chase upfront cash.
+    unless: The product is a zero-marginal-cost, self-contained local tool with minimal support burden and a clear post-launch recurring upgrade path.
+    instead: Launch directly to your niche ICP with paid monthly/annual subscriptions or prepaid credit packs so every customer funds ongoing inference and support.
     why: LTD buyers generate disproportionate support overhead while contributing zero recurring revenue to cover ongoing LLM inference and maintenance, eroding solo-founder motivation and creating a permanent liability overhang that depresses exit valuation.
     proof: Ramsri Goutham Golla (Questgen.ai / Supermeme.ai, CoqAxV6b6j4) explicitly warns against Lifetime Deals on B2C micro-SaaS because LTD buyers generate high support overhead, zero recurring incentive for maintenance, and a heavy liability when selling, keeping Questgen at 70-80% margins via low-cost recurring plans.
     src: https://blog.startupstash.com/top-3-essential-tips-for-a-successful-b2c-saas-launch-b9b71608b1ec
@@ -1366,6 +1783,8 @@ walls:
     stpa: wrong_regime
     if: When building B2B reporting or analytics integrations on top of e-commerce marketing stacks like Klaviyo or Shopify
     forbid: NEVER sell e-commerce analytics SaaS 1-to-1 to individual brands when agencies manage multi-brand portfolios
+    unless: Your product targets large enterprise D2C brands with dedicated in-house growth analytics teams that do not outsource stack decisions to agencies.
+    instead: Build multi-tenant agency workspaces with consolidated client billing and white-label reporting so each agency partner onboards 10–50+ brands at once.
     why: Selling 1-to-1 to individual e-commerce brands caps expansion at one store and suffers high SMB churn, whereas each agency sale instantly onboards 10-30+ underlying brands and embeds into client reporting workflows.
     proof: Zach Cherin (Hiro Analytics, formerly Hero Analytics) avoided crowded direct-to-brand sales after running Sidekick agency for 6 years; selling reporting across Klaviyo, Shopify, Postscript, Attentive, and Omnisend to agencies scaled Hiro Analytics from $0 to $1M+ ARR in 19 months with ~3.8% churn.
     src: https://www.youtube.com/watch?v=NPpky92ZfjA
@@ -1379,6 +1798,8 @@ walls:
     stpa: wrong_regime
     if: When pricing a B2B lead-generation or verified contact-database platform where users want immediate list exports.
     forbid: DO NOT offer free trials on a B2B lead-list or verified contact-data SaaS product instead of requiring upfront payment.
+    unless: The trial restricts access to non-exportable, masked sample records solely to verify schema fit and match rates (per SALES-030).
+    instead: Require upfront payment for credit packs or paid subscriptions, offering a live UI lookup preview showing match counts without downloadable contact details.
     why: Free trials attract low-intent opportunists who abuse trial limits to extract verified leads and churn without paying, corrupting demand validation while burning list-verification costs.
     proof: Starter Story founder Andre Haykal Jr. explicitly avoided free trials for ListKit—starting as a Yep.so productized service where B2B buyers paid upfront for 24-hour manually verified lists—filtering out low-intent freebie seekers and scaling to $1M+ ARR in 87 days.
     src: https://www.youtube.com/watch?v=WctFUP4w0sc
@@ -1395,6 +1816,198 @@ walls:
     why: High-ticket sales choreography introduces severe time-to-price friction for a $50 purchase, causing warm prospects to abandon mid-presentation instead of completing a direct checkout.
     proof: Justin Welsh spent roughly 3 months writing scripts, building slides, and assembling a 45-minute webinar funnel to sell his $50 LinkedIn Playbook, getting mediocre conversions from viewer drop-off until he deleted the webinar for direct landing pages and newsletter links.
     src: https://www.youtube.com/watch?v=v6IF-lVuvbs
+  - id: SALES-356
+    subdomain: pricing_packaging
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: bad_timing
+    if: Facing stagnant subscription revenue on a paywall whose price points and plan combinations were set at launch by guesswork and untouched for 12+ months
+    forbid: NEVER burn experimentation cycles polishing paywall button colors, headlines, or CTAs before testing pricing, plan structure, and trial tiers.
+    unless: Unless pricing, trial structure, and plan mix have already been benchmarked and validated across cohorts within the past 12 months.
+    instead: Sequence structural tests first—price elasticity, weekly/annual plan anchoring, and trial structure—before running visual or copy refinements.
+    why: Visual and copy tweaks typically yield only 5–10% lifts and frequently fail when anchored to a mispriced SKU; moreover, a winning layout found at an underpriced tier often stops winning once you change price points and attract a different buyer cohort.
+    proof: "A productivity app on Adapty ran visual/headline/CTA tweaks thinking pricing was \"within 5–10% of optimal\" while revenue stayed flat; adding a weekly anchor, raising the annual price, and adding a 3-day annual trial grew revenue +50% in 8 weeks (+13% ARPPU). Adapty data shows visual/copy tests win LTV only 34.6% of the time vs 57–60% for plan/trial tests, while BuyBye (+50% yearly price -> -19% CVR, +25% PPU) and Planner 5D (+83% ARPU) proved severe launch underpricing."
+    src: https://adapty.io/case-studies/productivity-app-and-autopilot/
+  - id: SALES-360
+    subdomain: market_positioning
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_icp_positioning
+    stpa: wrong_regime
+    if: A horizontal B2B utility sees high churn among solo/local micro-businesses alongside heavy usage from larger commercial accounts.
+    forbid: NEVER keep targeting low-pain micro-SMB buyers at ~$30/month once usage data reveals trades or enterprise accounts extracting 10x-100x more value.
+    unless: "Regulatory or compliance barriers in the high-value vertical exceed the team's engineering capacity."
+    instead: Reposition messaging, features, and custom pricing tiers toward high-ticket verticals (e.g., HVAC, medical, B2B teams) where a single failure costs thousands.
+    why: Low-ticket local operators feel minimal dollar pain per workflow failure and churn quickly, whereas commercial verticals suffer acute financial loss from missed workflows and willingly pay $1,000-$75,000/year for the exact same underlying software.
+    proof: Patrick McKenzie (patio11) launched Appointment Reminder at ~$30/month for hair salons and massage therapists (high churn, low no-show pain), then pivoted toward HVAC contractors and medical practices, closing deals up to a $75,000 enterprise contract.
+    src: https://www.kalzumeus.com/2014/12/22/kalzumeus-software-year-in-review-2014/
+  - id: SALES-363
+    subdomain: outbound_economics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: wrong_regime
+    if: Transitioning a B2B SaaS with low monthly or annual contract values (sub-4-figure ACV) into customer acquisition
+    forbid: NEVER scale cold email outbound as your primary acquisition channel for a low-ticket B2B SaaS product
+    unless: ACV is at least 4 to 5 figures per customer so sales labor and deliverability overhead clear CAC payback.
+    instead: Shift distribution to high-leverage inbound content, targeted YouTube tutorials, and SEO tailored to high-intent workflows
+    why: Cold outbound carries high domain, tooling, and founder/SDR time costs per closed deal; low-ticket subscription revenue cannot amortize the customer acquisition cost of manual outbound outreach.
+    proof: Scalelist (Youssef El Kaddioui & Arnaud Renoux, Profitable Founder) pivoted from an $800K/yr agency to low-ticket SaaS and got only 1 sale from cold outbound before pivoting to YouTube tutorials to reach $22.5K+ MRR.
+    src: https://www.profitablefounder.xyz/blog/how-to-turn-an-agency-into-a-b2b-saas
+  - id: SALES-365
+    subdomain: pricing_tiers
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: Operating a B2B CRM or sales tool experiencing stagnant MRR due to high monthly customer churn on sub-$30 tiers
+    forbid: NEVER price a B2B workflow SaaS at $15-$29/month targeting solo bargain buyers when monthly churn exceeds single digits
+    unless: Product has built-in viral loops or massive creator volume where low-ARPU cohorts feed paid expansion.
+    instead: Raise pricing tiers and reposition around team-based business accounts that have dedicated budgets and multi-user lock-in
+    why: Ultra-low B2B entry pricing selects for cash-strapped solo hobbyists who lack consistent workflows, generate disproportionate support tickets, and cancel immediately during any slow month.
+    proof: Breakcold (Arnaud Belinga, Profitable Founder) stalled around $2K MRR for nearly 10 months with 40% monthly churn on $15-$29/month plans before raising prices and targeting team users stabilized retention.
+    src: https://www.profitablefounder.xyz/blog/how-arnaud-built-breakcold
+  - id: SALES-366
+    subdomain: freemium_trap
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: Running a profitable B2B analytics or workflow SaaS (> $30K MRR) and considering adding a freemium plan to boost top-of-funnel signups
+    forbid: NEVER bolt a free tier onto an established paid B2B SaaS that lacks built-in viral loops or network effects
+    unless: Free users create public viral artifacts (embeds, watermarks, shared links) that directly acquire paid customers at near-zero marginal COGS.
+    instead: Keep strict paid-only tiers (with a money-back guarantee or time-boxed trial) so support and infra stay reserved for paying buyers
+    why: Free B2B users rarely share the same willingness-to-pay profile as paid accounts; they overwhelm small support teams and infrastructure while cheapening perceived product value.
+    proof: "Baremetrics (Josh Pigford, \"How Freemium Nearly Caused Our Business to Implode\") added a Free plan past $30K MRR; within 3 months support queues flooded, servers strained, and free users failed to convert, forcing an emergency rollback."
+    src: https://baremetrics.com/blog/freemium-saas-implode
+  - id: SALES-376
+    subdomain: impact_alignment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: omitted
+    if: Qualifying and closing B2B SaaS opportunities under quota pressure without a shared pre- and post-sale customer-impact language.
+    forbid: DO NOT allow Account Executives to close deals before aligning and documenting verifiable buyer impact criteria shared across Sales and Customer Success.
+    unless: Deals are low-ACV transactional purchases with standardized out-of-the-box utility and no custom ROI criteria.
+    instead: Mandate a unified SPICED (Situation, Pain, Impact, Critical Event, Decision) record gating Closed-Won commit so Customer Success inherits measurable impact baselines rather than seller-centric closing notes.
+    why: Without quantified buyer impact criteria captured prior to commit, CS cannot prove realized ROI before the Critical Event passes, turning renewal conversations into price-haggling and silent logo churn.
+    proof: "OwnBackup unified Sales and CS on Winning by Design's SPICED impact methodology, increasing average deal sizes and customer retention while lowering churn and sales cycle lengths (WbD deployments show up to 50% shorter cycles and 2.3x-3x close-rate/ARR lifts); Canva standardized 4,000+ employees on SPICED."
+    src: https://winningbydesign.com/customers/
+  - id: SALES-384
+    subdomain: gtm_compliance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: omitted
+    if: Scaling a regulated B2B SaaS or SaaS-enabled brokerage motion (HR/benefits, fintech, healthcare) under aggressive ARR targets.
+    forbid: DO NOT allow growth hacking or sales automation scripts to bypass regulatory licensing or compliance prerequisites to accelerate top-of-funnel conversions.
+    unless: Product operates purely as unregulated horizontal software with zero brokerage, fiduciary, or statutory licensing obligations.
+    instead: Enforce hard technical and CRM compliance gates verifying active licenses and regulatory approvals before reps can quote, bind, or earn commission on regulated transactions.
+    why: Compliance shortcuts create existential trust breaches; when exposed, enterprise buyers suspend accounts immediately for legal liability, collapsing NRR and enterprise valuation simultaneously.
+    proof: "Zenefits used a custom 'Macro' script to bypass mandatory insurance pre-licensing training hours; in Oct 2017 the SEC fined Zenefits $450,000 and CEO Parker Conrad $533,692 (on top of a $7M CA Dept. of Insurance penalty), triggering account churn/suspensions and halving its valuation from $4.5B to $2B."
+    src: https://www.sec.gov/files/litigation/admin/2017/33-10429-s.pdf
+  - id: SALES-391
+    subdomain: cold-calling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: overdone
+    if: Running high-volume B2B outbound calling campaigns across SDR and AE teams.
+    forbid: NEVER build outbound call cadences primarily around unverified office switchboards or burn >5 dial attempts on non-answering leads.
+    instead: Prioritize verified mobile direct-dial numbers and cap initial connection effort around 3-5 attempts before rotating or shifting channels.
+    why: Dialing unverified HQ lines wastes rep capacity on IVR trees and gatekeepers, while hammering unresponsive numbers past the 3rd-5th attempt yields diminishing returns (<7% incremental pickups).
+    proof: "Cognism's State of Cold Calling benchmarks (55,701 dials in 2024 and 204,000+ dials in 2025) report generic office lines average 5-8% connect rates vs. 18-25% on verified mobile direct dials, with 93% of eventual pickups occurring by the 3rd attempt (1.55 avg dials) and top teams hitting 11.3%+ conversion vs. the 2.3%-2.7% average."
+    src: https://martal.ca/cold-call-statistics-lb/
+  - id: SALES-405
+    subdomain: economic_buyer_qualification
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: bad_timing
+    if: "Running an enterprise sales cycle where a mid-level champion reassures you that \"my boss just needs to approve it at the end.\""
+    forbid: DO NOT defer economic buyer engagement to the end of the sales cycle as a rubber-stamp approval step.
+    unless: "Deal sizes under the organization's discretionary manager sign-off threshold where no CXO or finance approval is required."
+    instead: Use an evaluation framework slide and Double Upfront Agreement to align with the economic buyer in the first half of the cycle on problem, root cause, success criteria, and commercials before running a POC.
+    why: When the budget holder hears about you for the first time at contract stage, they refuse to rubber-stamp an unvetted business case and force a second sales cycle from scratch, slipping or killing the deal.
+    proof: "Caliber's Economic Buyer Playbook documents a $200K Gong deal committed for December that slipped a full quarter to March after a mid-cycle leadership hire heard about Gong for the first time at signature; Caliber notes 90% of champions mistakenly assume the EB's role is end-of-cycle approval, while Gong data shows +130% higher win rates on $50K+ deals with EB access and 79% of B2B purchases requiring CXO sign-off."
+    src: https://cdn.prod.website-files.com/63b8a183ca2e4e7ea96dbc97/6b0cb7482e9a945b14bfc9df_Caliber-Economic-Buyer-Playbook%20(1).pdf
+  - id: SALES-408
+    subdomain: poc_execution
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_demo_poc_product_fit
+    stpa: omitted
+    if: Scoping a resource-intensive enterprise POC or technical pilot during budget-constrained or scrutinized buying cycles.
+    forbid: DO NOT enter a multi-week or 90-day enterprise Proof of Concept without aligning with the economic buyer on ballpark pricing and funding mechanisms first.
+    unless: PlG self-serve trials with public, standardized list pricing under $5K ACV.
+    instead: Walk through Steps -> People -> Criteria -> Money with the EB before starting the POC, sharing a ballpark investment range and asking explicitly how they would fund it if criteria are met.
+    why: Running a lengthy POC without commercial anchoring transfers all negotiation leverage to the buyer at quarter-end, leaving you trapped between writing off sunk engineering/SE costs or capitulating to an arbitrary budget ceiling.
+    proof: During mid-2020 budget freezes, Gong aligned with an SVP of Sales on a 90-day POC without discussing commercials; when Gong sent a $350,000 proposal ($300,000 floor) at quarter-end, the buyer capped spend at $199,000, forcing Gong to accept a near-zero-margin deal after burning three months of effort.
+    src: https://cdn.prod.website-files.com/63b8a183ca2e4e7ea96dbc97/6b0cb7482e9a945b14bfc9df_Caliber-Economic-Buyer-Playbook%20(1).pdf
+  - id: SALES-411
+    subdomain: sales_to_cs_handoff
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: omitted
+    if: Transitioning a newly signed B2B SaaS customer from the closing Account Executive to onboarding and Customer Success teams.
+    forbid: NEVER execute a Sales-to-CS handoff via scattered emails, calendar invites, and internal-only specialist notes.
+    instead: Launch a unified, customer-facing onboarding portal at the point of sale consolidating milestones, required documents, booked specialist sessions, and running call context so neither CSM nor buyer starts blind.
+    why: When deal context stays trapped in AE emails and internal tools, buyers lose visibility into what they owe, repeat their pain points to CS, and stall mid-onboarding—creating immediate post-signature churn risk.
+    proof: Mindbody (1,001-5,000 employees) found customers who failed to complete fragmented email/calendar-based onboarding churned at 1.5x the rate of completers; deploying a unified Flowla room at point of sale cut median time-to-go-live by 34%, lifted onboarding completion by 66%, and more than doubled first-week go-lives.
+    src: https://www.flowla.com/success-story/mindbody-reduced-customer-onboarding-time-by-34-with-flowla
+  - id: SALES-418
+    subdomain: contract_governance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    if: Signing or enforcing a multi-year enterprise SaaS subscription where initial implementation or testing phases may expose critical performance failures.
+    forbid: NEVER execute a multi-year SaaS Cloud Service Agreement or SOW without explicit implementation-failure exit rights and formal legal cure governance.
+    unless: Month-to-month or termination-for-convenience SaaS contracts with zero multi-year minimum commitment.
+    instead: Negotiate objective testing/acceptance milestones and termination-for-failure exit ramps upfront, and escalate any implementation performance dispute immediately to legal counsel to follow contractual material-breach notice and cure procedures.
+    why: Standard vendor form contracts bar termination absent formal material-breach notice and opportunity-to-cure procedures, turning informal IT cancellation emails over failed testing into strict breach-of-contract liability.
+    proof: "In Caradigm vs. PruittHealth (U.S. District Court, N.D. Ga., July 27, 2018), PruittHealth signed Caradigm's 5-year form SaaS agreement with only one confidentiality edit; when IT/supply-chain leaders tried to terminate over early testing failure rates without formal breach/cure notices, a jury awarded Caradigm $11.1M ($5.1M breach, $3.7M interest, $2.3M attorney fees)."
+    src: https://www.phrd.com/news/client-alert-jury-verdict-for-software-vendor-demonstrates-importance-of-negotiating-saas-agreements
+  - id: SALES-419
+    subdomain: economic_buyer_qualification
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    if: "Completing an initial executive meeting where the economic buyer expresses verbal enthusiasm (\"This is awesome!\") and you forecast the deal as committed."
+    forbid: "NEVER treat a friendly economic buyer call as \"aligned\" without locking down root-cause agreement, commercial expectations, and a social contract."
+    instead: "Explicitly test root-cause agreement, share ballpark commercials (10% higher win rate when pricing surfaces on call 1; minutes 38-46 on demos), and set a mutual no-ghosting social contract plus \"no action required\" EB updates."
+    why: "Executive politeness (\"looks great\") masks unspoken disagreement on root cause or sticker shock; without surfacing pricing and root-cause alignment early, deals rot silently for months in forecast before dying at signature."
+    proof: "Caliber's Playbook documents a 6-month \"committed\" deal that collapsed four months after an enthusiastic 19-minute EB phone call as \"Way too expensive,\" plus a CRO deal lost because he believed the root cause was hiring rather than training; Gong Labs separately found win rates are 10% higher when pricing is discussed on the first call."
+    src: https://www.gong.io/blog/data-reveals-the-best-time-to-talk-price-and-budget
   - id: SALES-095
     subdomain: competitive_discount_pricing
     tier: A
@@ -1437,6 +2050,38 @@ walls:
     why: Without structured memory, LLM negotiators fail to converge regardless of whether reasoning mode is enabled or disabled, causing 314 of 315 simulated bargaining sessions to stall until external authority intervention.
     proof: "Diversity Without Fidelity: A Solver-Sampler Mismatch in Multi-Agent LLM Negotiation Simulation (314 of 315 five-agent, 15-turn negotiation runs without structured memory failed to reach agreement)."
     src: http://arxiv.org/abs/2604.11840v3
+  - id: SALES-380
+    subdomain: nrr_retention
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 08_retention_expansion_scale
+    stpa: wrong_regime
+    if: Monetizing B2B collaboration or workflow SaaS purely on named user seats while forecasting future ARR growth from historical peak NRR.
+    forbid: DO NOT assume historical 115%-120%+ seat-based NRR will sustain expansion once customer headcount saturates or macro layoffs compress licenses.
+    unless: Seat count grows linearly with non-human automated endpoints or external customer volume rather than internal employee headcount.
+    instead: Stress-test expansion models against seat-saturation ceilings and pair seat licenses with workflow-value, automation, or non-seat tier upgrades tied to verified operational impact.
+    why: Seat-based NRR has a hard upper bound at total addressable employee seats per customer; when customers freeze hiring or cut staff, renewals mechanically turn into seat-contraction events pushing NRR below 100%.
+    proof: "Seat-based platforms suffered multi-year NRR compression as seat expansion stalled: Asana's dollar-based net retention rate dropped from >115%-120% down to 95%-96% (stabilizing near 97%), while PagerDuty's DBNRR compressed from 120%+ in FY22 to 107% (FY24), 106% (FY25), and 98% (FY26)."
+    src: https://www.pagerduty.com/newsroom/pagerduty-announces-fourth-quarter-full-year-fiscal-2026-financial-results/
+  - id: SALES-386
+    subdomain: nrr_retention
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    if: Monitoring B2B SaaS retention metrics where modest upsells keep NRR barely above 100% despite steady gross logo and MRR attrition.
+    forbid: DO NOT treat 101%-102% median NRR as healthy while ignoring an 84%-91% GRR leak and 20%-40% involuntary dunning churn.
+    unless: All billing is annual enterprise invoicing via ACH/wire with zero credit-card auto-renewal failures.
+    instead: Separate Gross Revenue Retention from expansion in Bowtie reporting (CR6 vs CR7) and automate payment-failure dunning recovery before chasing new expansion campaigns.
+    why: A 10%-15% annual GRR leak forces expansion to run on a treadmill just to hold 101% NRR; fixing involuntary dunning (20%-40% of churn) recovers pure recurring margin at near-zero CAC.
+    proof: ChartMogul and Benchmarkit 2024-2025 reports show private B2B SaaS median NRR at 101%-102% alongside 84%-91% median GRR (10%-15% annual gross revenue leakage), with involuntary churn from failed payments accounting for 20%-40% of total churn.
+    src: https://chartmogul.com/reports/saas-retention-the-new-normal/
   - id: SALES-010
     subdomain: agency_unit_economics_pricing
     tier: A
@@ -1564,6 +2209,8 @@ walls:
     stpa: wrong_regime
     if: Selling API-driven B2B infrastructure where technical buyers must test integration compatibility before committing budget.
     forbid: DO NOT eliminate self-serve evaluation access for developer-facing APIs, nor offer uncapped production capacity when a strictly capped evaluation tier suffices.
+    unless: The API exposes exhaustible bulk datasets (like verified contact lists per SALES-344) that users can extract once during a free trial and churn.
+    instead: Provision an instant self-serve sandbox key with strict rate limits, capped test credits, and synthetic or watermarked outputs before requiring payment.
     why: "Blocking evaluation behind sales friction eliminates you from the buyer's shortlist immediately, whereas capping output duration or volume lets engineers validate integration fit as a sandbox without cannibalizing paid production revenue."
     proof: "HN 'SaaS Pricing: Our Big Free Plan Mistake' thread: RangerScience skipped competitors that could not be easily evaluated and selected Zencoder because its ~5-second capped free encoding tier let them verify API ergonomics without enabling free production use."
     src: https://news.ycombinator.com/item?id=9798726
@@ -1655,6 +2302,8 @@ walls:
     stpa: wrong_regime
     if: Operating an enterprise B2B go-to-market where sales depend on an intermediary channel or reseller rather than purely direct end-user adoption.
     forbid: Do not prioritize end-user feature requests over the operational and selling needs of your distribution channel partner when selling through a channel.
+    unless: You are intentionally migrating off channel intermediaries toward direct D2C/PLG because resellers block customer data or under-invest in activation.
+    instead: Build partner enablement, co-branded deal registration, margin incentives, and streamlined provisioning workflows into your product roadmap alongside end-user features.
     why: "In a channel-led architecture, the channel partner—not the end user—is your actual customer and gatekeeper; if the channel's structural needs go unmet, the channel will not sell the product regardless of how many end-user features you build."
     proof: "Comment by [gumby] in HN thread 'Ask HN: Important nonobvious startup/business lessons you've learned?'."
     src: https://news.ycombinator.com/item?id=31312820
@@ -1668,6 +2317,8 @@ walls:
     stpa: wrong_regime
     if: When cold-calling large enterprise accounts for multi-million-dollar software deals rather than small tech startups.
     forbid: Do not attempt or expect to reach the CEO or ultimate department decision maker directly on your first cold call in multi-million-dollar enterprise deals.
+    unless: The solution eliminates an entire internal department whose middle managers will actively block it (SALES-225), or you have a warm board-level executive referral.
+    instead: Start with VPs, directors, or functional managers who feel the operational pain daily to build an internal business case and champion-backed executive intro.
     why: Large enterprises insulate final department buyers behind layers of gatekeepers, and you often cannot even identify the exact decision maker until you first navigate and persuade several gatekeepers.
     proof: "\"29 Minutes of Expert Cold Calling Secrets (B2B & Software Sales) (Part 2)\" explains that unlike small tech firms where a co-founder is reachable, enterprise deals shield the ultimate buyer behind multiple gatekeepers you must persuade first."
     src: https://www.youtube.com/watch?v=5BeZ_bUcsmQ
@@ -1707,6 +2358,8 @@ walls:
     stpa: omitted
     if: Technical founders skipping external customer discovery because they built the product for themselves first.
     forbid: "DO NOT treat \"solving your own problem\" as proof of B2B willingness to pay when your target buyers share your engineering skills or belong to a wholly different profession."
+    unless: At least 5 non-peer commercial buyers outside your personal network have already committed budget or signed paid design-partner agreements.
+    instead: Run 15–20 structured customer discovery interviews with non-technical target buyers and validate willingness to pay via pre-orders before writing scale code.
     why: If you had the in-house skills to build the fix yourself, peer prospects can build it in-house too rather than buying; if prospects belong to a different domain, using yourself as a proxy deceives you about their actual workflows and perceived needs.
     proof: "HN user gumby in \"Tips for Founders Doing Sales\", warning against programmers assuming peer devs will buy what they built or assuming doctors think like programmers."
     src: https://news.ycombinator.com/item?id=25210644
@@ -1814,19 +2467,6 @@ walls:
     why: In high-accuracy finance workflows, if analysts must manually verify every cell and fix table formatting to trust the output, the audit overhead wipes out the promised time savings and blocks procurement alongside security concerns.
     proof: "Launch HN: Midship (YC S24) thread, where misstercool highlighted finance-sector barriers around strict privacy/security requirements and buyers' unwillingness to manually audit extracted tables for accuracy and exact formatting."
     src: https://news.ycombinator.com/item?id=42066500
-  - id: SALES-067
-    subdomain: SaaS growth levers & monetization
-    tier: A
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    stage: 08_retention_expansion_scale
-    stpa: overdone
-    if: Scaling a SaaS startup and choosing where to invest marginal engineering, product, and go-to-market resources among acquisition, retention, and monetization.
-    forbid: "Do NOT allocate almost all growth effort to customer acquisition ('more logos') while avoiding pricing optimization out of fear of losing existing customers."
-    why: Pricing has roughly double the leverage of retention and far higher leverage than acquisition per unit of effort; starving pricing leaves the highest-return growth multiplier untouched and forces overspending on acquisition with unoptimized unit economics.
-    proof: "Kevin Hale, 'Startup Pricing 101 (Part 1)'—cites a survey of 500+ SaaS companies showing 1% extra effort yields ~3.32% return on acquisition and ~6.7% on retention, while pricing optimization produces the largest return."
-    src: https://www.youtube.com/watch?v=jwXlo9gy_k4
   - id: SALES-068
     subdomain: SaaS Packaging & Competitive Positioning
     tier: A
@@ -2347,19 +2987,6 @@ walls:
     why: Launching a second brand alongside the original name (such as running ProfitWell alongside Price Intelligently) creates persistent market confusion over what the company is and forces constant re-explanation.
     proof: "Patrick Campbell in Wynter (\"How Patrick Campbell plans to take Profitwell to $100 million+\"): \"never change your name that's my most prescient advice I can give you\" after running both Price Intelligently and ProfitWell."
     src: https://www.youtube.com/watch?v=iiN2cMHYxo4
-  - id: SALES-217
-    subdomain: saas_growth_lever_allocation
-    tier: A
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    stage: 08_retention_expansion_scale
-    stpa: wrong_regime
-    if: When scaling a revenue-stage SaaS company (>$500k ARR), especially when VC funding tightens and capital efficiency matters.
-    forbid: DO NOT rely on customer acquisition as your primary SaaS growth lever at the expense of monetization optimization and unit economics.
-    why: Over-indexing on acquisition drives severe growth inefficiency across the organization and leaves substantial convertible customers and revenue uncaptured on the table compared to balanced monetization.
-    proof: Patrick Campbell (Traction keynote, drawing on ProfitWell/Price Intelligently data across ~1,000 SaaS companies, ~20% of >$500k ARR SaaS firms) warning against acquisition-first growth over monetization.
-    src: https://www.youtube.com/watch?v=ysQSYBJgx78
   - id: SALES-219
     subdomain: enterprise_cashflow_accounts_receivable
     tier: A
@@ -2721,22 +3348,11 @@ walls:
     stpa: wrong_regime
     if: When pricing a vertical AI or data-aggregation SaaS tool sold to active sellers or commercial operators.
     forbid: NEVER launch a specialized B2B workflow SaaS that replaces 20-30 hours of manual operator work per cycle with a perpetual free tier.
+    unless: "A strictly capped free preview outputs non-actionable diagnostic insights without automating the operator's core 20-hour workflow."
+    instead: Offer a time-boxed, card-gated trial or paid concierge onboarding tied directly to the 20–30 hours of operator labor saved per cycle.
     why: A free tier floods manual early-stage backend workflows with non-serious tire-kickers and destroys cashflow needed to automate operations, whereas paid-only tiers filter immediately for commercial urgency.
     proof: Hassam Bhatti (Launch Fast, $25K MRR in 90 days) launched with zero free tier—pricing at $49/$89/$199 per month publicly and $50/month for Legacy X members—to replace 20-30 hours of manual Amazon FBA spreadsheet research per product launch.
     src: https://www.youtube.com/watch?v=FCGpgPZqmkY
-  - id: SALES-311
-    subdomain: mobile_monetization_models
-    tier: A
-    surprisal: 2
-    scope: spec
-    proof_mode: informal_only
-    stage: 05_pricing_packaging
-    stpa: wrong_regime
-    if: Choosing between in-app display ads and subscriptions for a mobile utility app
-    forbid: DO NOT monetize short-session mobile utility apps with banner or interstitial ad waterfalls
-    why: Utility apps where users only spend a few seconds per session lack the daily active dwell time and impression volume required for ad waterfalls to work, starving revenue compared to subscriptions.
-    proof: Steven Cravotta (creator of Wordle! and Puff Count) noted display/interstitial ad waterfalls only work for high-DAU games with long sessions like Wordle, whereas seconds-per-session utilities like Puff Count require Superwall/RevenueCat subscriptions to scale to $40K+ MRR.
-    src: https://www.youtube.com/watch?v=hKqLceTPLWM
   - id: SALES-313
     subdomain: monetization_models
     tier: A
@@ -2747,6 +3363,8 @@ walls:
     stpa: wrong_regime
     if: Setting up billing and trial architecture for a B2B/prosumer AI generation app used across ongoing client projects
     forbid: NEVER monetize a repeat-use vertical AI rendering tool with sporadic one-time payments instead of tiered recurring subscriptions
+    unless: The product is an unproven solo-founder wrapper running on user-supplied BYOK keys at zero vendor COGS for one-off tasks (see SALES-346).
+    instead: Package repeat-use vertical AI tools into tiered monthly subscriptions bundled with usage credit allowances and overage packs aligned to client project volume.
     why: One-time payments prevent compounding MRR and force constant customer replacement, keeping monthly revenue flatlined even when repeat users extract ongoing value; switching to tiered recurring plans ($35/mo and $80/mo) with targeted free trials unlocks compounding growth.
     proof: Piotr Obidowski kept Visualizee trapped at $100–$150/month for 2 years while relying on sporadic one-time payments; transitioning to tiered monthly subscriptions ($35/mo and $80/mo) alongside the UX pivot drove growth to ~$10K/month.
     src: https://www.youtube.com/watch?v=TUN8Y8__QGU
@@ -2760,6 +3378,8 @@ walls:
     stpa: wrong_regime
     if: Monetizing narrow, single-function macOS desktop productivity utilities for power users
     forbid: DO NOT price single-purpose desktop macOS utility apps as recurring monthly subscriptions when a permanent license fits the workflow.
+    unless: The desktop tool depends on continuous cloud sync, vendor-paid inference APIs, or frequent third-party host-app API patches (see SALES-332).
+    instead: Ship a permanent single-version macOS license (e.g., $19–$49 one-time) with paid major-version upgrades every 12–24 months.
     why: Desktop utility buyers strongly resist recurring fees for small OS enhancements, creating steep conversion friction and relentless monthly churn compared to one-time permanent licenses with optional paid update extensions.
     proof: Asaf Mazuz (Appit Studio) rejected recurring subscriptions across his 5 macOS micro-apps (DockFlow, ExtraDock, ExtraBar, CoolDock, Shiori) in favor of one-time pay-and-forget lifetime licenses, scaling to $8,000-$12,000+/month while eliminating subscription churn.
     src: https://www.youtube.com/watch?v=GLy02ZFyDKU
@@ -2825,6 +3445,8 @@ walls:
     stpa: overdone
     if: When monetizing a B2B productivity add-on distributed through an app marketplace like Google Workspace
     forbid: DO NOT offer an unlimited free tier on a Google Workspace Marketplace sync add-on to chase install counts
+    unless: The free tier is capped at a tiny non-commercial record quota that forces every active business team to upgrade within their first sync cycle.
+    instead: Replace unlimited free syncs with a 14-day full-feature trial or a strictly row-capped starter tier transitioning into per-workspace paid plans.
     why: Unrestricted free tiers attract non-converting hobbyists who generate sync load and support requests while distorting feedback away from paying business workflows.
     proof: Leandro Zubrezki found while scaling Sync2Sheets to $9K MRR that charging early filtered out users who only wanted a free toy and isolated businesses willing to pay to fix real spreadsheet-sync bottlenecks.
     src: https://www.youtube.com/watch?v=npcL7oRZQlI
@@ -2841,6 +3463,301 @@ walls:
     why: Field tradespeople rarely sit at computers evaluating SaaS landing pages or cold emails, and broad multi-vertical copy hides the urgent after-hours missed-call pain point that closes immediately in a live iPad demo.
     proof: After generic pitching across music studios and varied local shops created weak conversion, Tom Holliday focused Avenue on tradespeople and walked into local businesses door-to-door with an iPad showing live missed-call booking demos, scaling Avenue to $50K-$55K/month.
     src: https://www.youtube.com/watch?v=mr4YV-9MY0Q
+  - id: SALES-350
+    subdomain: plan_anchoring_and_price_framing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: omitted
+    if: Offering both monthly and annual plans to new mobile subscribers on an onboarding paywall
+    forbid: NEVER display monthly and annual subscription tiers with equal visual weight on the primary onboarding paywall
+    unless: Short-utility apps targeting one-off episodic trips (such as Flighty serving infrequent travelers with weekly tiers) benefit from surfacing short-duration plans.
+    instead: Default the primary paywall to the annual plan framed in per-month cost (while stating annual billing) and tuck monthly alternatives behind a secondary View All Plans link
+    why: Equal-weight monthly options let price-sensitive users pick a low-cash-commitment plan with higher monthly churn, whereas defaulting annual with per-month framing anchors low monthly perception alongside upfront annual cash payback.
+    proof: "Mojo (RevenueCat case study): defaulting to annual-only with monthly behind View All Plans and per-month price framing lifted 7-day ARPU (ARPU7D) by 60% in 5 months and new revenue per impression by 45% in Brazil."
+    src: https://www.revenuecat.com/blog/growth/mojo-case-study/
+  - id: SALES-353
+    subdomain: trial_duration_vs_time_to_value
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_demo_poc_product_fit
+    stpa: wrong_regime
+    if: Monetizing multi-week habit, fitness, learning, or budgeting apps whose value takes weeks to materialize
+    forbid: NEVER default to a 3-day or 4-day trial for habit-forming apps simply to speed up paid-ad payback loops
+    unless: High-variable-cost AI apps or instant-utility tools with sub-session value cannot safely subsidize 17+ days of unpaid server usage.
+    instead: Test extended 14-day to 17+ day trials against <=4-day baselines while tracking both conversion rate and net cohort LTV
+    why: "Cutting trial length below the product's natural habit cycle forces users to decide before experiencing recurring value, depressing trial-to-paid conversion by roughly 40% relative to longer trials."
+    proof: "RevenueCat study of 17,000+ apps (How long should your free trial be?): while 46.5% of trials are <=4 days, 17+ day trials achieve a 42.5% median trial-to-paid conversion rate vs 25.5% for <=4-day trials (~67% higher relative conversion)."
+    src: https://revenuecat.com/blog/growth/how-long-should-your-free-trial-be/
+  - id: SALES-354
+    subdomain: channel_pricing_transition
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: omitted
+    if: You acquire a B2B-distributed manufacturer or wholesaler and plan to modernize sales post-close by launching a direct-to-consumer e-commerce storefront.
+    forbid: "DO NOT launch D2C online pricing below your dealers' retail prices or replace wholesale pricing without formal MSRP price-protection rules for legacy channel partners."
+    unless: Your product is a sole-source monopoly with zero dealer value-add (such as bundled parts or local installation) and you intentionally plan to exit the wholesale channel entirely.
+    instead: Establish a value-based MSRP schedule across all SKUs, commit strictly to never selling below MSRP on your D2C site, and grant dealers a fixed wholesale discount off MSRP with explicit permission to undercut your website price.
+    why: Underpricing your existing B2B dealers on Google and Shopify immediately cannibalizes your core revenue base and triggers channel-partner boycotts before D2C acquisition volume can cover fixed factory overhead and SBA debt service.
+    proof: "When Lucas Philips built Newark Auto's Shopify D2C store atop its ~$1.25M B2B vintage-car dealer base, he instituted value-based MSRP pricing where Newark Auto never undercut dealers while letting dealers discount below MSRP—growing both dealer sales and website sales (now exceeding dealer volume) and doubling in-house carpet revenue from $750K to $1.5M."
+    src: https://acquiringminds.co/articles/lucas-philips-newark-auto
+  - id: SALES-355
+    subdomain: contract_pricing_and_escalation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: omitted
+    if: You operate a manufacturing, fabrication, or construction-service SMB quoting multi-quarter fixed-price projects while carrying fixed SBA debt service.
+    forbid: DO NOT issue unhedged 6-to-18-month fixed-price project quotes without material-cost escalation clauses, deposit milestones, or binding credit/lien payment terms.
+    unless: You lock back-to-back binding fixed-price material supply contracts and 50%+ upfront deposits on Day 1 of quote acceptance.
+    instead: Embed automatic raw-material price-pass-through and validity-expiration clauses (e.g., 30-day quote expiry + index escalation) in every multi-month quote, shift toward recurring maintenance retainers, and enforce 2-page lawyer-drafted T&Cs with building-lien rights on slow payers.
+    why: A single commodity spike or customer payment stall turns pre-quoted backlog deeply cash-negative—and because switching costs or customer procurement rules block 40% mid-stream price hikes, completing fixed-price backlog actively drains the working capital needed to pay SBA debt.
+    proof: At F&M Tool and Die ($3.6M SBA buyout), steel prices surged 240% over 12 months in 2021–2022 while 18-month mold builds quoted in 2020 were delivered underwater in 2022, crippling cash flow ahead of its 2024 collapse ($500K/mo peak bookings falling to $10,700 in Feb 2024). By contrast, Ben Rizzo stabilized Hadfield Elevator in 1 quarter using 2-page T&Cs, lien enforcement on slow-paying real estate clients, and cutting unprofitable bids.
+    src: https://acquiringminds.co/articles/scott-duncan-f-m-tool-and-die
+  - id: SALES-358
+    subdomain: pricing_strategy
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: An established self-serve B2B tool is priced in the $9-$19/month range and attracting low-intent, high-churn buyers.
+    forbid: NEVER hold entry SaaS pricing below $20/month out of fear that doubling or quadrupling prices will halve conversion rates.
+    unless: Pure commodity consumer utilities where identical free substitutes exist with zero switching friction.
+    instead: Test raising base and upper tiers into the $19-$99+/month range while anchoring tiers to higher-value business outcomes.
+    why: B2B buyers treat price as a proxy for reliability and seriousness; higher pricing filters out low-intent bargain hunters and raises average revenue per account without proportional drops in trial-to-paid conversion.
+    proof: "Ruben Gamez raised Bidsketch's pricing from $9-$19/month to $19-$99/month without crashing conversion rates, generating one of the largest revenue and growth spikes in the company's history on its path to 1,500+ paying customers."
+    src: https://conversion.com/blog/ruben-gamez-pricing-strategy-customer-interviews-churn/
+  - id: SALES-359
+    subdomain: pricing_strategy
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: Taking over or operating a stagnant bootstrapped SaaS with steady organic traffic but flat revenue under $15/month per user.
+    forbid: NEVER retain legacy $9.95/month hobbyist pricing after acquiring or stabilizing a proven bootstrapped B2B software product.
+    unless: Contractually locked multi-year agreements that legally prohibit rate revisions until renewal.
+    instead: Grandfather or migrate existing accounts thoughtfully and immediately raise new-customer pricing alongside onboarding funnel optimization.
+    why: Early indie founders chronically underprice products when first validating; once search ranking and utility are proven, low legacy pricing leaves 2x-10x margin trapped on the table that could otherwise fund growth and product polish.
+    proof: "After acquiring HitTail when its entry tier sat at $9.95/month, Rob Walling raised prices and tightened onboarding to 10x HitTail's revenue in 15 months."
+    src: https://www.startupsfortherestofus.com/episodes/episode-96-cold-calling-with-robert-graham
+  - id: SALES-361
+    subdomain: freemium_acquisition
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: Choosing an acquisition and pricing entry model for a resource-constrained bootstrapped SaaS without viral network distribution.
+    forbid: NEVER adopt a perpetual freemium tier as a pricing model for an early-stage bootstrapped B2B SaaS.
+    unless: Products with inherent viral signature/watermark loops (like e-signature recipients) operating at large scale with automated zero-touch support.
+    instead: Use time-boxed free trials or paid entry tiers, reserving freemium strictly as a deliberate high-volume marketing channel once unit economics and support scale are proven.
+    why: Free users consume disproportionate support bandwidth and flood feature backlogs with requests irrelevant to paying B2B buyers, starving a small bootstrapped team of the engineering and support focus needed to serve revenue-generating customers.
+    proof: Ruben Gamez (Bidsketch, SignWell) warned in Startups for the Rest of Us Episode 231 and MicroConf talks that freemium is a marketing strategy rather than a pricing strategy, as free plans attract non-converting users who inflate support costs and distort product feedback.
+    src: https://www.startupsfortherestofus.com/episodes/episode-231-breaking-through-saas-plateaus-with-ruben-gamez/
+  - id: SALES-364
+    subdomain: channel_transitions
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: bad_timing
+    if: Scaling a bootstrapped B2B SaaS past its initial $0-$6K MRR outbound validation phase toward $50K+ MRR
+    forbid: DO NOT rely on a single cold outbound playbook past early $5K-$10K MRR traction without building compounding channels
+    unless: Total addressable outbound list is large enough with high ACV and dedicated SDR capacity to sustain linear volume.
+    instead: Layer in stage-appropriate organic channels—Reddit communities, content, creator partnerships, and affiliates—at each revenue tier
+    why: Outbound saturates narrow ICP lists and triggers spam-filter decay, causing marginal CAC to spike right when the founder assumes the early-stage channel can simply be dialed up 10x.
+    proof: Gojiberry (Roman Czerny, Profitable Founder) relied on outbound from $0 to $6K MRR, then hit an outbound ceiling and pivoted through Reddit, content, partnerships, and creators to reach $50K MRR in 6 months and $300K MRR.
+    src: https://www.profitablefounder.xyz/blog/linkedin-ai-agent
+  - id: SALES-368
+    subdomain: tier_pruning
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    if: Scaling a technical B2B API or developer tool with a lean team while low-tier subscribers consume disproportionate support bandwidth
+    forbid: DO NOT keep a $29/month entry pricing tier alive once its support ticket load starves product execution for higher-LTV customers
+    unless: Entry tier is fully self-serve with automated docs/community support and serves as an upgrade pipeline into $200+/mo usage tiers.
+    instead: Prune the lowest pricing tier, iterate packaging around usage volume, and reinvest saved support hours into SEO and enterprise tiers
+    why: Low-ticket subscribers often ask the highest volume of basic integration questions; pruning that tier reclaims engineering time and concentrates support on accounts with strong expansion potential.
+    proof: ScrapingBee iterated pricing 6 times over 2 years and dropped its entry-level $29/mo plan because supporting low-tier users stretched a tiny team too thin, scaling $0 to $5M+ ARR with $0 in paid ads.
+    src: https://www.readfounded.com/p/scrapingbee
+  - id: SALES-378
+    subdomain: customer_success
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    if: Managing post-sale customer cohorts between onboarding completion and annual renewal without automated usage or risk telemetry.
+    forbid: DO NOT wait until renewal date or manual QBRs to detect adoption drop-off and non-impact across live customer cohorts.
+    unless: Contracts are multi-year non-cancellable enterprise agreements where usage telemetry is contractually prohibited (air-gapped on-prem).
+    instead: Trigger automated health-score alerts and proactive outreach workflows at least 60 days pre-renewal whenever product adoption, usage frequency, or stakeholder engagement dips.
+    why: By the time a customer requests cancellation at renewal, switching decisions and competitor evaluations are already finalized 30+ days earlier, leaving CS zero time to restore recurring impact.
+    proof: B2B SaaS benchmarks show 70%-80% of churning customers display measurable warning signs 30+ days before canceling; Once For All cut annual churn from 15% to 13% via 60-day pre-renewal outreach in ChurnZero, while FiscalNote lifted adoption 70%, halved onboarding time, and cut QoQ churn 60%.
+    src: https://churnzero.com/case-studies/once-for-all/
+  - id: SALES-387
+    subdomain: nrr_retention
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    if: Operating a metered infrastructure or edge SaaS business where top accounts can shift commodity traffic or workloads to competitors.
+    forbid: NEVER leave high-volume usage/traffic NRR exposed to single-product customer concentration without cross-selling sticky security or workflow modules.
+    unless: Core product enjoys a regulated monopoly or prohibitive technical switching cost with zero multi-vendor routing capability.
+    instead: Pair core metered adoption with multi-product security, governance, or embedded workflow upsells (Bowtie CR7) to anchor renewals when base usage fluctuates.
+    why: Single-product commodity infrastructure faces instant multi-CDN or multi-vendor traffic diversion; multi-product embedding raises switching friction and restores CR7 expansion even during traffic lulls.
+    proof: "Fastly's LTM NRR sank to a 100% trough in Q1 2025 under customer concentration and traffic contractions before multi-product security and edge computing upsells drove recovery to 110% by Q4 2025; similarly, GoCanvas lifted gross retention >20% by re-architecting onboarding."
+    src: https://investors.fastly.com/node/6591/pdf
+  - id: SALES-392
+    subdomain: cold-calling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: bad_timing
+    if: A live prospect picks up an outbound cold call and transitions past the 15-second opener.
+    forbid: NEVER attempt to pitch the full product or force a hard demo close during an initial 90-second cold call.
+    instead: Use the brief live window to surface one relevant peer problem and earn a micro-commitment to a short exploratory meeting rather than demoing features on the phone.
+    why: Live cold-call attention spans average under 95 seconds; dumping product capabilities triggers premature price/feature objections instead of curiosity for a dedicated discovery call.
+    proof: "Cognism and We Have A Meeting (WHAM)'s 2025 report across 204,000+ dials (27,513 conversations, 617 meetings) found 65.6% of connects convert into live conversations averaging 82-93 seconds, leaving only ~2.2%-2.3% overall conversion when reps fail to convert that short window into a next step."
+    src: https://www.cognism.com/cold-calling-report-2025
+  - id: SALES-393
+    subdomain: cold-calling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: omitted
+    if: "A prospect responds to an outbound cold-call hook with the brush-off 'Just send me an email'."
+    forbid: "NEVER capitulate immediately to 'Just send me an email' on a cold call with 'Sure, what's your address?' without pressure-testing interest."
+    instead: "Agree to send it and immediately ask Trent Dressel's diagnostic pivot: 'Just so I don't send useless fluff, what specifically caught your attention or is top priority right now?'"
+    why: "Prospects use 'send me an email' as a reflexive hang-up; agreeing without a clarifying question surrenders call control and leaves the AE guessing what value angle to write."
+    proof: "Former Qualtrics and Deel enterprise AE Trent Dressel's cold-call teardowns document that passive email-send compliance turns into unread inbox spam, whereas forcing a single specificity question separates real pain from polite brush-offs."
+    src: https://www.holka.ai/minds/trent-dressel
+  - id: SALES-395
+    subdomain: outbound-cadence
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: overdone
+    if: Building multi-step B2B cold-email cadence sequences for unresponsive prospects.
+    forbid: NEVER stop outbound email outreach after a single touch or push automated email-only follow-ups past 5 steps.
+    instead: Design a 3-to-5-step sequence with distinct angles—prioritizing a sharp Step 3—and pivot to phone/social after Step 5 rather than adding more emails.
+    why: Stopping after Step 1 forfeits over half of achievable pipeline, while blasting Step 6+ emails yields sub-0.3% replies while driving recipient irritation and domain-burning spam reports.
+    proof: "Belkins' multi-million-email follow-up study found follow-ups generate 58.6% of all replies—with Step 3 alone producing >53% of email-sourced meetings alongside later steps—while pushing to Step 6+ drops reply rates to <=0.28% and spikes spam complaints."
+    src: https://belkins.io/blog/sales-follow-up-statistics
+  - id: SALES-396
+    subdomain: cold-email-copywriting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: overdone
+    if: Drafting first-touch B2B cold emails read primarily on mobile screens by busy executives.
+    forbid: "NEVER send >200-word corporate-jargon cold emails stuffed with 'I hope this finds you well' pleasantries."
+    unless: Late-stage technical or procurement recap emails requested explicitly by an already-engaged buying committee.
+    instead: Write 25-50 words at a 3rd-to-5th-grade reading level using short sentences, minimal commas, and a single problem-oriented question.
+    why: Dense multi-clause corporate prose fails the 5-second mobile skim test and signals an automated marketing blast, triggering instant mental spam filtering and deletion.
+    proof: "Lavender's cold email benchmark studies show emails written at a 3rd-to-5th-grade reading level receive 36% to nearly 70% more replies than college-level drafts, with the highest-converting first emails sitting between 25 and 50 words."
+    src: https://lavender.ai/blog/stop-using-commas-in-emails
+  - id: SALES-398
+    subdomain: discovery-calls
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: bad_timing
+    if: A prospect engages past your permission opener in an outbound cold call or cold email thread.
+    forbid: NEVER launch into product features or ROI claims immediately after a prospect grants permission to speak on a cold call or email.
+    unless: Inbound demo requests where the buyer already identified the specific capability gap and explicitly asked for a walkthrough.
+    instead: "Ask Josh Braun's neutral 'Poke the Bear' question highlighting a hidden operational friction in their current workflow to test whether active pain exists."
+    why: Unqualified feature pitching treats every prospect as actively in-market, triggering defensiveness and filling the pipeline with polite non-buyers who stall post-demo.
+    proof: "Josh Braun's 'Poke the Bear' outbound breakdowns show that pitching features prematurely books low-intent courtesy calls that ghost later, whereas exposing status-quo friction (e.g., multi-day manual reconciliation) qualifies genuine pain or disqualifies fast."
+    src: https://joshbraun.com/poke-the-bear-cold-call-script/
+  - id: SALES-403
+    subdomain: multi_threading
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    if: Expanding a B2B opportunity from one champion to a second contact and marking the deal as multi-threaded in pipeline review.
+    forbid: DO NOT treat adding a second buyer contact as sufficient multi-threading coverage for an enterprise pipeline deal.
+    instead: Require active engagement across at least 3 to 4 distinct stakeholders spanning business, operational, and executive layers before forecasting a deal.
+    why: Two contacts from the same sub-team share the same blind spots and reporting chain, so neither protects the deal against cross-functional vetoes, procurement blocks, or leadership turnover.
+    proof: "Chris Orlob's Caliber benchmark analysis showed win rates jump from 42% to 68% only once a deal is multi-threaded across 3 or more contacts, whereas moving from 1 to 2 people produces negligible win-rate lift; Gong AE Sarah Brazier similarly reported a 58% close rate once 4+ contacts are involved."
+    src: https://www.caliber.io/blog/multi-threading-sales-plays
+  - id: SALES-409
+    subdomain: poc_execution
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_demo_poc_product_fit
+    stpa: omitted
+    if: Responding to a prospect request for a free trial or sandbox evaluation before committing to a paid enterprise contract.
+    forbid: "NEVER hand buyers an open-ended \"go play around with it\" trial without mutually agreed exit criteria and a scheduled recap."
+    unless: Bottom-up developer or PLG sandboxes explicitly designed for zero-touch self-serve conversion.
+    instead: Enforce a tight, time-boxed Mutual Evaluation Plan with objective success metrics, named evaluators, and a pre-booked Executive Recap to convert pass criteria directly into a purchase decision.
+    why: Unstructured trials lack urgency, owner accountability, and measurable business outcomes, so prospects log in sporadically, hit minor setup friction, and ghost the evaluation with no decision forced.
+    proof: "Chris Orlob's Caliber Playbook reports that unstructured \"go play around with it\" trials suffer exceptionally low win rates, whereas tight, well-scoped proofs of concept with pre-aligned evaluation criteria convert at 70% or higher."
+    src: https://cdn.prod.website-files.com/63b8a183ca2e4e7ea96dbc97/6b0cb7482e9a945b14bfc9df_Caliber-Economic-Buyer-Playbook%20(1).pdf
+  - id: SALES-410
+    subdomain: poc_execution
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_demo_poc_product_fit
+    stpa: omitted
+    if: Evaluating or selling enterprise AI or workflow software via a technical pilot running on clean, static, or isolated staging data.
+    forbid: NEVER declare an enterprise POC successful based solely on curated sandbox tests without validating production data scale, cost, and security/compliance controls.
+    unless: Pure UI/UX prototypes explicitly scoped only to validate user interface ergonomics prior to an architectural phase.
+    instead: Shift architecture, security/privacy, and full-volume production cost modeling left into the POC exit criteria so production constraints are cleared before commercial commitment.
+    why: Clean sandboxes mask real-world data fragmentation, API/token cost explosions, and enterprise security gaps (SSO/SCIM, tenant isolation, residency) that cause IT or finance to veto production rollout after the POC ends.
+    proof: "S&P Global Market Intelligence's 2025 survey of 1,000+ enterprises (reported by WorkOS) found organizations scrapped 46% of AI POCs before production and 42% abandoned most AI initiatives (up from 17% in 2024) due to pilot paralysis, cost overruns, data privacy, and security blockers, while RAND found >80% of AI projects fail."
+    src: https://workos.com/blog/why-most-enterprise-ai-projects-fail-patterns-that-work
+  - id: SALES-415
+    subdomain: pipeline_velocity
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_demo_poc_product_fit
+    stpa: omitted
+    if: Wrapping up initial discovery or running product demos across business units to maintain pipeline velocity.
+    forbid: "NEVER end a first sales call by rushing or \"penciling in\" a vague next step, nor try to drive next steps off feature tours alone."
+    instead: Reserve ample time at the end of the first meeting to lock concrete, mutually committed next steps anchored in value-based business impact rather than feature walkthroughs.
+    why: "Buyers do not view themselves as in an active sales cycle during call one, and feature demos force buyers to connect product capabilities to ROI themselves—causing silent stalls (\"revisit in Q4\") when momentum seems high."
+    proof: "Gong Labs' analysis of 28,833 closed deals showed the top 20% fastest-closing deals spent 53% more time discussing next steps on the first meeting (later calls showed no duration effect), while a Gong Labs study of 8,382 deals showed feature-focused calls sharply reduced follow-up booking rates (e.g., Devin Reed's $83K deal flatlined after 5 months of feature demos)."
+    src: https://www.gong.io/blog/short-sales-cycle
   - id: SALES-103
     subdomain: negotiation_simulator_validation
     tier: B
@@ -3232,19 +4149,6 @@ walls:
     why: The prospect has zero context from your terse exchange with their assistant and still perceives an unfamiliar voice as an unvetted interruption, causing an immediate hang-up if you omit the opener.
     proof: "30 Minutes to President's Club ('How to Get Past The Gatekeeper'), warning at the end of the Aubrey Graham assistant roleplay that you must still run a full cold call opener upon transfer."
     src: https://www.youtube.com/watch?v=ThE3yXiNX4o
-  - id: SALES-245
-    subdomain: cold_call_opening_hooks
-    tier: B
-    surprisal: 2
-    scope: craft
-    proof_mode: informal_only
-    stage: 02_outbound_pipeline
-    stpa: wrong_regime
-    if: Opening an unscheduled outbound cold call to a busy B2B buyer.
-    forbid: "NEVER open a cold call with 'Did I catch you at a bad time?' when interrupting a prospect's workday."
-    why: "An unscheduled cold call is inherently a bad time; asking forces low-EQ friction where prospects either brush you off with 'No, how can I help you?' or say 'Yes, it is a bad time' and never answer your future calls."
-    proof: "30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk and Nick Cegelski banning 'Did I catch you at a bad time?' as a low-EQ canned opener."
-    src: https://www.youtube.com/watch?v=gtKZ7fP1HZM
   - id: SALES-247
     subdomain: cold_call_tonality_delivery
     tier: B
@@ -3375,3 +4279,158 @@ walls:
     why: "A plain 'why now?' prompts rationalized excuses to wait, whereas contrasting them with peers who procrastinate and fail (e.g., executives who keep delaying and never get promoted) triggers identity distancing that drives immediate action."
     proof: "Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): Miner asks 'Why not push it down the road like a lot of executives do who end up never fixing their health and never get promoted?' calling it an 'identity frame' that forces the prospect to distance themselves from failing peers."
     src: https://www.youtube.com/watch?v=mDWUpuumAuo
+  - id: SALES-394
+    subdomain: cold-calling
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_outbound_pipeline
+    stpa: omitted
+    if: Executing multi-touch B2B outbound dialing sequences where prospects frequently miss the initial call.
+    forbid: NEVER hang up silently on cold-call voicemails or dial from unrouted outbound caller IDs that cannot receive return calls.
+    instead: Leave concise contextual voicemails on unanswered dials and ensure every outbound caller ID routes directly back to the owning rep.
+    why: Skipping voicemails forfeits a 25.8% lift on follow-up dials, and unrouted or spam-flagged caller IDs drop warm callbacks during the critical 105-minute post-dial window.
+    proof: "Orum's State of Cold Calling study across 1 billion+ outbound dials found leaving a voicemail lifts subsequent pickup rates by 25.8%, and 75% of prospect callbacks occur within 1.75 hours of the initial missed call."
+    src: https://www.orum.com/blog/cold-calling-2025
+  - id: SALES-416
+    subdomain: discovery
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: overdone
+    if: Hearing price, timing, or capability pushback from a prospect during a live discovery call or screen-share demo.
+    forbid: DO NOT respond to a buyer objection with an immediate, uninterrupted 20+ second rebuttal monologue.
+    unless: Cold-call openers where a ~37-second uninterrupted value pitch outperforms fragmented dialogue solely to earn the initial meeting.
+    instead: Pause longer than normal to slow the cadence, ask clarifying questions to isolate the true underlying concern, respond concisely, and confirm alignment before moving on.
+    why: Rapid defensive rebuttals signal insecurity and usually answer a misdiagnosed surface objection, eroding buyer trust and collapsing conversational back-and-forth.
+    proof: "Gong Labs' analysis of 67,149 screen-share demos found average/below-quota reps cut their pause time (\"Patience Score\") and launch into 21.45-second \"knee-jerk\" monologues that frequently address the wrong objection, whereas top reps pause longer, probe to clarify, and maintain normal speaker-switch cadence."
+    src: https://www.gong.io/blog/handling-sales-objections
+  - id: SALES-357
+    subdomain: support_economics
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 05_pricing_packaging
+    stpa: wrong_regime
+    confirmations: 2
+    if: Setting initial pricing tiers for a bootstrapped B2B SaaS with human-handled support and non-viral acquisition channels.
+    forbid: NEVER price a bootstrapped self-serve B2B SaaS at $5-$15/month hoping to make up unit economics on customer volume.
+    unless: Zero-touch viral or PLG consumer-scale utilities with automated self-serve onboarding and negligible marginal support burden.
+    instead: Price core B2B tiers at $50-$67/month ($600-$800/year) or higher so 150 customers generate $10,000/month ($120k ARR) with sustainable support margins.
+    why: Low-ACV tiers ($5-$15/month) require an order of magnitude more accounts to hit baseline founder sustainability, multiplying support tickets and marketing overhead linearly while attracting price-sensitive buyers who expect enterprise-level support.
+    proof: "Jason Cohen's MicroConf 2013 talk ('Designing the Ideal Bootstrapped Business') showed hitting $10,000/month requires 1,000-2,000 customers at $5-$10/month versus only 150 customers at $67/month (~$800/year), while low-tier buyers demand heavy support and churn rapidly. | Also confirmed by: Bannerbear (Jon Yongfook, \"Don't Charge $9 a Month for Your SaaS\") calculated $10K MRR at $9/mo demands 1,111-2,000+ customers; after stalling at $400-$488 MRR"
+    src: https://www.youtube.com/watch?v=otbnC2zE2rw
+    extra_src:
+      - https://www.bannerbear.com/blog/don-t-charge-a-month-for-your-product/
+  - id: SALES-402
+    subdomain: multi_threading
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: bad_timing
+    confirmations: 2
+    if: Running a mid-market or enterprise B2B sales cycle ($50K+ ACV) where deal momentum depends on one enthusiastic contact.
+    forbid: NEVER advance a mid-market or enterprise deal past discovery while single-threaded with a single internal champion.
+    unless: Low-ACV transactional deals where a single buyer holds full budget authority and signs in one to two calls.
+    instead: Build active meeting and email relationships with at least 3+ buyer contacts early (doubling by call 2) across champions, functional peers, and power holders.
+    why: When a sole champion departs, goes on leave, or loses internal political capital, you have zero backchannel to re-anchor value or access the buying committee, turning a committed deal into an instant no-decision loss.
+    proof: "Gong Labs analysis of 1.8M deals (2024) found multi-threading boosts win rates by 130% on $50K+ deals and closed-won deals have 2x more contacts (strategic wins average 17); an earlier Gong Labs study of 10M calls and 500K emails showed won deals average 8 email contacts vs. 3 in lost deals (243% gap), and Devin Reed lost a ready-to-sign Gong deal when his sole champion left the company. | Also confirmed by: Gong Labs' analysis of 1.8 million opportunities found multi-threading lifts win rates by 130% on deals over $50K, with won deals engaging roughly 2x as many co"
+    src: https://www.gong.io/blog/data-shows-top-reps-dont-just-sell-they-orchestrate-with-ai
+    extra_src:
+      - https://salesmotion.io/blog/multi-threading-sales-strategy
+  - id: SALES-371
+    subdomain: premature_scaling_burn_multiple
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 08_retention_expansion_scale
+    stpa: bad_timing
+    if: Launching a B2B/checkout SaaS startup after raising a large venture round backed by strategic investors
+    forbid: NEVER scale headcount to hundreds of employees or buy marquee brand sponsorships before recurring merchant revenue proves repeatable product-market fit
+    instead: Keep headcount lean (<30) until net-new ARR growth covers incremental payroll and enterprise checkout adoption proves organic retention without subsidies
+    why: Expanding G&A, motorsports brand spend, and 400-person payroll ahead of merchant activation creates a 100x+ burn multiple that collapses instantly once follow-on venture capital tightens
+    proof: Fast raised ~$120M-$125M under Domm Holland, scaled to ~400 employees burning $4M-$7M/month while generating only ~$600k ARR, and abruptly shut down in April 2022
+    src: https://www.forbes.com/sites/lisakim/2022/04/05/fast-burn-rate-short-lived-fast-shuts-down-after-raising-125-million/
+  - id: SALES-370
+    subdomain: involuntary_churn_dunning
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 08_retention_expansion_scale
+    stpa: omitted
+    if: Diagnosing MRR leakage in a self-serve subscription SaaS before cutting prices or pouring budget into new customer acquisition
+    forbid: DO NOT treat all monthly churn as voluntary product failure while ignoring failed-card involuntary churn and payment recovery
+    unless: Gross churn is already confirmed 100% voluntary via cancellation surveys and payment failure logs show near-zero failed renewals.
+    instead: Separate voluntary cancellations from failed-payment involuntary churn and deploy automated dunning, smart retries, and card-update workflows first
+    why: Expired cards and silent bank declines account for a large share of perceived SaaS churn; fixing payment recovery retains already-acquired customers immediately at near-zero CAC compared to replacing them via marketing.
+    proof: "Testimonial.to (Damon Chen) doubled early MRR from $4K to $8K without extra acquisition spend by plugging involuntary failed-card churn and tuning tiers, mirroring Baremetrics' finding that involuntary payment failures silently drain MRR until automated recovery is deployed."
+    src: https://www.reddit.com/r/SaaS/comments/1lfgtww/must_read_increase_mrr_with_zero_new_customers/
+  - id: SALES-375
+    subdomain: sales_cs_handoff
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: omitted
+    if: Transitioning a newly signed B2B SaaS customer from Sales (AE) to Implementation or Customer Success (CSM) at contract commit.
+    forbid: "NEVER treat 'Closed-Won' as a finish line where Account Executives dump barebones CRM fields into Customer Success and force buyers to repeat discovery on kickoff."
+    unless: Product is single-user self-serve PLG requiring zero human implementation or multi-stakeholder setup.
+    instead: Enforce a structured Sales-to-CS handoff within 5 business days of signature that transfers documented pain, impact metrics, stakeholder maps, and explicit commitments into a shared onboarding workspace.
+    why: "Losing discovery context at the Bowtie 'knot' forces repeat discovery, erodes executive trust on day one, delays time-to-first-value past buyer patience thresholds, and triggers early-lifecycle churn."
+    proof: Order.co cut implementation churn by 45%, shortened average onboarding from 100+ days to 60 days (-40%), and reduced time-to-first-value by 66% after structuring its sales-to-onboarding handoff in GUIDEcx; Rocketlane benchmarks handoffs within 5 business days.
+    src: https://www.guidecx.com/resource-center/case-studies/order-co-cuts-churn-during-implementation-by-45-with-guidecx/
+  - id: SALES-383
+    subdomain: sales_compensation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_negotiation_closing
+    stpa: bad_timing
+    if: Designing B2B SaaS AE compensation where bad-fit logos can be closed on promise and churn within 90-180 days.
+    forbid: NEVER pay 100% of AE commissions upfront on raw signature while relying on blunt 100% cliff clawbacks for early churn.
+    unless: Contracts are multi-year non-refundable prepayments paid 100% in cash upfront with verified customer deployment.
+    instead: Replace blunt cliff clawbacks with split payouts (e.g., 70% at signature/collection, 30% at 45-day customer activation/impact) and pro-rata clawbacks restricted to non-payment or misrepresentation, paired with ICP underwriting.
+    why: 100% upfront bookings pay rewards closing bad-fit accounts, while reactive cliff clawbacks punish AEs for CS/product failures and incentivize reps to conceal deal risks past the 90-180 day window.
+    proof: Roughly 53% of B2B SaaS comp plans include 90-180 day clawback clauses (with full cliff clawbacks reclaiming 100% vs. pro-rata 8/12ths or ~67% on month-4 churn); Jason Lemkin (SaaStr) notes clawbacks only shift aggregate comp ~5%, proving split activation gates beat punitive clawbacks.
+    src: https://blog.salescookie.com/2026/05/05/complete-guide-sales-commission-clawbacks/
+  - id: SALES-400
+    subdomain: procurement-and-pricing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_discovery_qualification
+    stpa: omitted
+    if: Wrapping up an initial discovery/exploratory call or managing an active opportunity approaching forecast close.
+    forbid: NEVER end a first sales call without locking concrete calendar next steps or allow late-stage emails to devolve into scheduling ping-pong.
+    instead: Reserve the final 5 minutes of the first call to lock specific mutual next steps, dates, and attendees on the calendar before hanging up.
+    why: "Leaving a call with 'I'll follow up next week' hands momentum back to competing internal priorities, turning active evaluations into unforecastable scheduling loops."
+    proof: Gong Labs deal analytics show close rates drop by 71% when next steps are omitted on the first sales call, and win rates drop by 50% when over half of late-stage emails focus purely on scheduling times.
+    src: https://www.gong.io/win-rates
+  - id: SALES-377
+    subdomain: customer_onboarding
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 07_handoff_onboarding_impact
+    stpa: omitted
+    if: Onboarding mid-market or enterprise customers requiring technical integrations, security reviews, or multi-team workflows post-signature.
+    forbid: NEVER leave post-signature kickoff scheduling and integration milestones unowned or open-ended across multi-month onboarding cycles.
+    unless: Customer deployment consists solely of single-click OAuth activation completed in minutes during trial.
+    instead: Instrument time-to-kickoff and time-to-first-value (Delta-t in days) as primary Bowtie CR5 gates with automated post-signature handoff playbooks and customer-facing milestone timelines.
+    why: Each week of post-signature stall decays champion urgency and executive sponsorship acquired during the sales cycle, causing integration projects to stall indefinitely and churn before first impact.
+    proof: "GoCardless achieved 59% faster time-to-value and Actabl achieved 88% faster time-to-kickoff using Rocketlane's 5-business-day handoff workflow; Kount reduced 90-120 day onboarding/integration timelines by over 43% using GUIDEcx."
+    src: https://www.rocketlane.com/blogs/sales-to-customer-success-handoff
