@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: E-Commerce & Marketplaces
 focus: Disintermediation, cold-start failure, chargeback/return fraud & commingling
 stats:
-  total: 201
+  total: 215
   code_provable: 29
-  informal_only: 172
-  diamond_s3: 52
+  informal_only: 186
+  diamond_s3: 54
 walls:
   - id: MKTPL-177
     subdomain: checkout_payments
@@ -543,6 +543,21 @@ walls:
     why: Platform ROAS ignores fulfillment, returns, and inventory lag; when CCC is positive 60-90+ days, faster ad-driven top-line growth consumes working capital exponentially faster than customer cash settles.
     proof: Operators Podcast / Finance Operators benchmarks cite DTC DIO at 60-120+ days and positive CCC at 60-90+ days; post-iOS Meta ROAS is 20%-40% over-attributed, starving cash at 3.5x ROAS if CM3 sits near 2%.
     src: https://www.youtube.com/@OperatorsPodcast
+  - id: MKTPL-260
+    subdomain: inventory_moq
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: "A supplier's tiered pricing sheet tempts you to double or 5x your first order size to unlock a lower per-unit cost."
+    forbid: DO NOT pick a 2,000-unit order at $4/unit over a 200-unit test batch at $8/unit just to look profitable on paper.
+    unless: You already have 6+ months of proven historical sell-through velocity for that exact SKU.
+    instead: Pay the higher per-unit price on the smallest batch that tests demand, sizing your first order to worst-case demand rather than bulk unit discounts.
+    why: "A \"cheap\" unit cost on 1,800 unsold units is a 100% cash loss, while breaking even on a small expensive test batch teaches you what buyers actually want without killing the business."
+    proof: Founders on r/smallbusiness and Starter Story warn that chasing low unit cost on large initial MOQs traps cash in dead stock for years, whereas Junk In Your Trunks paid ~$18.57/unit for 35 test trunks before bulk.
+    src: https://www.reddit.com/r/smallbusiness/comments/1thbsru/first_order_moq_and_inventory_managing/
   - id: MKTPL-079
     subdomain: cold_start_ad_simulation
     tier: A
@@ -676,6 +691,21 @@ walls:
     why: Existing high-margin DTC repeat buyers migrate to convenient Target shelves or Costco multi-packs, inflating top-line wholesale volume while compressing blended margin and cutting off first-party customer retention data.
     proof: Limited Supply & Operators Podcast note $30 DTC buyers switch to cheaper Target/Costco packs at lower net margin, while Jason Panzer (HexClad) built Costco roadshows separately before pivoting to DTC after losing 90% of offline sales in COVID.
     src: https://podcasts.apple.com/us/podcast/operators/id1717876804
+  - id: MKTPL-264
+    subdomain: landed_cost_pricing
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Your product lands at your warehouse for $10 and you plan to retail it at $20-$25 using marketplace fulfillment or paid ads.
+    forbid: NEVER launch a physical product on Amazon FBA or paid-ad DTC with a retail price under 4x to 6x your landed cost.
+    unless: You have high organic repeat-purchase subscriptions with near-zero customer acquisition cost and zero marketplace fulfillment fees.
+    instead: Walk away, cut landed cost, bundle items to raise average order value, or re-engineer the product until retail hits 4x-6x landed cost (and >=40% gross margin floor).
+    why: "Referral fees (15%), pick-and-pack fulfillment, storage surcharges, and launch PPC easily consume 50-70% of gross revenue, turning a \"2x markup\" into a guaranteed loss."
+    proof: Steve Chou (MyWifeQuitHerJob) warns rising FBA fees, tariffs, and PPC mean products often need ~6x landed cost (40%+ gross margin floor) to survive, echoing r/smallbusiness FBA sellers who lost $15k on thin-margin launches.
+    src: https://mywifequitherjob.com/product-idea-scorecard/
   - id: MKTPL-185
     subdomain: cod_rto_verification
     tier: S
@@ -1408,6 +1438,21 @@ walls:
     why: Every added colorway multiplies factory MOQs, safety stock, and 3PL storage fees; slow-moving tail inventory traps up to 80% of working capital in dead stock while starving winning SKUs of cash.
     proof: "Operators (\"How to Launch More Products\", \"When to Kill a Product: 5 Signals\") & Limited Supply warn tail SKUs bleed working capital and advise cutting the bottom 20%-30% of catalogs via small-batch runs and strict discontinuation rules."
     src: https://operatorscontent.com/p/how-to-launch-more-products
+  - id: MKTPL-253
+    subdomain: landed_cost_pricing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You receive a $3 to $10 per-unit manufacturing quote and want to see if the product will actually make money.
+    forbid: NEVER calculate product margins or set retail prices from the factory unit quote (FOB) alone.
+    unless: Your supplier is shipping DDP (Delivered Duty Paid) locally in-country and you have verified exact courier and platform fees in writing.
+    instead: Build a landed-cost sheet adding freight, customs duties/tariffs, insurance, packaging, inspection, 3PL receiving, payment/platform fees, and estimated returns before ordering.
+    why: Ignoring shipping, tariffs, packaging, and warehouse receiving quietly turns a product that looked profitable on paper into a cash loss on every sale.
+    proof: Operator breakdowns show a $10 factory FOB item routinely reaches $16+ landed once freight, drayage, tariffs, and warehouse receiving are included, wiping out naive margins on marketplaces.
+    src: https://mywifequitherjob.com/importing-wholesale-products-from-china/
   - id: MKTPL-075
     subdomain: two_sided_marketplace_promotions
     tier: A
@@ -2211,6 +2256,81 @@ walls:
     why: Batch sync latency sells phantom inventory and triggers oversells, while naive geographic proximity routing ignores carrier zone geometry and node stockouts—splitting multi-line orders across two warehouses and doubling pick-and-pack and parcel base charges.
     proof: "nVentory's multi-warehouse engineering analysis shows a properly routed 2-node network drops average parcel zone from 5.2 to 3.1 ($1.80-$2.60/shipment saved), whereas batch-file syncs cause phantom inventory oversells and proximity routing ignores actual carrier zone boundaries."
     src: https://nventory.io/blog/multi-warehouse-fulfillment-strategy
+  - id: MKTPL-257
+    subdomain: quality_control
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Your manufacturer emails photos saying bulk production is finished and asks for the remaining 70% payment so they can ship.
+    forbid: NEVER release the final 70% factory balance before an independent pre-shipment inspection checks the finished batch.
+    unless: The entire order value is under $1,000 where a $300 inspection exceeds the risk, and you are paying via a dispute-protected platform.
+    instead: Hire a third-party inspection service (such as QIMA or V-Trust) to check random cartons on the factory floor against your approved sample before wiring the balance.
+    why: Factories routinely suffer quality fade after sending a great sample; once defective goods clear customs into your warehouse, refunds or remakes are practically impossible.
+    proof: Shed Defender suffered 5,000 unsellable defective units from a rushed manufacturer run, and r/smallbusiness sourcing postmortems warn factory quality routinely drops between the golden sample and bulk shipment without AQL checks.
+    src: https://www.reddit.com/r/smallbusiness/comments/1wn0xwt/what_are_the_biggest_mistakes_to_avoid_when/
+  - id: MKTPL-259
+    subdomain: inventory_moq
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: A factory quotes a 500-to-1,000-unit minimum order quantity that stretches your budget past what you can afford to lose.
+    forbid: "NEVER accept a supplier's first quoted MOQ as non-negotiable on your test order."
+    unless: The product requires dedicated custom injection molds or raw-material dye lots where the factory physically cannot run smaller batches.
+    instead: "Negotiate the MOQ down by 20-40%, offer a slightly higher unit price for a trial run, ask to piggyback on another buyer's run, or find a smaller factory."
+    why: First-time founders routinely over-borrow or drain savings to hit an arbitrary opening quote that the supplier was willing to cut for a small markup.
+    proof: Steve Chou documents routinely negotiating Alibaba MOQs down 20-40%, and r/FulfillmentByAmazon sellers report cutting 500-unit minimums to 200 units by offering higher unit pricing or piggybacking on active runs.
+    src: https://www.reddit.com/r/FulfillmentByAmazon/comments/gbb9u4/getting_started_with_fba_moq/
+  - id: MKTPL-261
+    subdomain: landed_cost_pricing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are projecting net profit per unit for physical goods sold online through marketplaces or direct-to-consumer shipping.
+    forbid: NEVER budget 1-2% for returns and damaged stock when calculating real unit profitability.
+    unless: You sell non-returnable consumables or custom B2B goods under strict no-return wholesale terms.
+    instead: Bake realistic category return, transit-damage, and unsellable-unpacking write-offs (often 10-15% for hard goods, 20-30% for apparel) directly into your unit economics.
+    why: Returns cost you outbound shipping, return shipping, warehouse inspection labor, and often a scrapped unit whose packaging was torn open.
+    proof: Operator postmortems on r/smallbusiness (including a $15k FBA private-label loss) and SBO Financial show hard-goods returns run 10-15% and apparel 20-30%, with reverse shipping and damaged packaging turning returns into full write-offs.
+    src: https://www.reddit.com/r/smallbusiness/comments/ajrnrp/how_i_lost_15k_on_amazon_fba_private_label_while/
+  - id: MKTPL-262
+    subdomain: supplier_vetting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are sourcing products on B2B directories like Alibaba or through local importers and see attractive catalog listings.
+    forbid: NEVER buy wholesale or private-label inventory without verifying whether your supplier is the actual factory or a trading-company middleman.
+    unless: You are intentionally paying a small-batch consolidation trading company because your order is far below direct-factory minimums.
+    instead: Verify factory business licenses, audit video walkthroughs, and request quotes from 5+ manufacturers directly to strip out middleman markups and hidden subcontractors.
+    why: Trading companies add heavy markups, block direct spec fixes, and sometimes quietly swap your product between completely different factories from batch to batch.
+    proof: Suffolk Latch Company founder Carl Benson discovered the coat hooks he bought for £1.00 from a middleman actually came straight from a manufacturer in India at £0.18 per hook—a 5.5x markup.
+    src: https://www.starterstory.com/start-small-online-retail-business
+  - id: MKTPL-263
+    subdomain: inventory_lead_time
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Your first small test batch starts selling fast and you plan to scale Meta, TikTok, or Amazon ad spend.
+    forbid: NEVER ramp up paid ads or seasonal launches without confirming reorder lead times and factory shutdown calendars first.
+    unless: Your product is locally made with guaranteed under-7-day replenishment capacity.
+    instead: Lock in door-to-door reorder lead times (production + freight + customs + Lunar New Year shutdowns) and trigger reorders automatically at a set stock threshold, not when shelves look empty.
+    why: Going out of stock right after paid ads start working wastes customer-acquisition momentum, kills marketplace keyword rank, and invites knockoffs to steal your buyers.
+    proof: Suffolk Latch Company founder Carl Benson notes selling out triggers up to a 9-month restock wait, and Starter Story / r/smallbusiness founders lose ad and SEO momentum when 2-month factory delays hit after scaling ads.
+    src: https://www.reddit.com/r/smallbusiness/comments/156beya/inventory_issue_for_small_business/
   - id: MKTPL-098
     subdomain: meta_ads_creator_negotiation
     tier: B
@@ -2367,6 +2487,81 @@ walls:
     why: Disconnected dashboards let media buyers scale spend on out-of-stock or low-margin SKUs while unsold inventory quietly traps millions in working capital before finance flags the cash bleed.
     proof: "Sean Frank (Ridge) in \"Sean Frank's Interactive Dashboard\" built a unified brand scorecard in <1 hour tracking cash in unsold inventory, most profitable SKUs, and channel margins to cure finance-marketing misalignment."
     src: https://operatorscontent.com/p/sean-franks-interactive-dashboard
+  - id: MKTPL-251
+    subdomain: inventory_moq
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are launching a physical product for the first time and a supplier quotes a big minimum order quantity (500 to 5,000 units).
+    forbid: NEVER sink your startup bankroll into a large first inventory order before proving strangers will pay for a small test batch.
+    unless: You already have signed wholesale purchase orders with non-refundable deposits covering the batch cost.
+    instead: Order or make a tiny batch of 35 to 200 units (or take pre-orders) to prove real customers buy before putting bulk cash at risk.
+    why: Unproven inventory ties up all your working capital in boxes that sit in your garage or warehouse for years, leaving zero cash for marketing or product fixes.
+    proof: Bro Glo founders started with a 200-unit batch ($974 total startup cost) that sold out in 2 weeks on TikTok before ordering bulk; Junk In Your Trunks tested 35 trunks ($650) first.
+    src: https://www.starterstory.com/stories/bro-glo
+  - id: MKTPL-252
+    subdomain: supplier_vetting
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You found a supplier online whose photos, mockups, and unit quotes look great and you are ready to place a production order.
+    forbid: NEVER wire money for a bulk production run without holding and stress-testing physical pre-production samples in your own hands.
+    unless: You are reselling sealed, identical brand-name goods from an authorized domestic distributor with a return policy.
+    instead: Pay $50-$200 for express physical samples from 2-3 competing suppliers, measure them against your specs, abuse-test them, and keep the approved sample as your QC reference.
+    why: Factory photos hide cheap materials, sloppy stitching, wrong tolerances, and terrible packaging that guarantee 1-star reviews and unsellable stock.
+    proof: First-time FBA sellers on r/AmazonFBATips report losing $1,600+ on initial batches when bulk units arrive with wrong dimensions or weak materials after skipping samples; Steve Chou mandates samples as the QC baseline.
+    src: https://mywifequitherjob.com/how-to-buy-from-alibaba/
+  - id: MKTPL-254
+    subdomain: supplier_redundancy
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: One manufacturer or wholesale vendor supplies 100% of your flagship product or a critical component.
+    forbid: NEVER rely on a single supplier or factory with zero qualified backup for your core product.
+    unless: You have a short-term custom launch batch under 200 units where dual tooling is financially impossible and you accept a temporary stockout risk.
+    instead: Source and sample at least one backup supplier (even at a slightly higher cost) before scaling so you can switch immediately if the primary fails.
+    why: If your sole factory shuts down, hikes prices, or ships a defective batch, your store goes out of stock, ad spend wastes away, and marketplace rankings collapse.
+    proof: Shed Defender received 5,000 unsellable defective units from a single new manufacturer that almost sunk the company; r/smallbusiness postmortems show single-supplier delays stall ads and kill momentum.
+    src: https://www.starterstory.com/stories/the-shed-defender-70k-per-month-selling-onesies-for-dogs
+  - id: MKTPL-255
+    subdomain: platform_dependency
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: All of your sales or traffic come through one marketplace storefront or one social/ad account you do not control.
+    forbid: NEVER build your entire revenue and customer acquisition on one third-party platform (Amazon, Etsy, Instagram, or TikTok) with no owned backup.
+    unless: You are strictly running a 30-day demand validation test under $1,000 before committing to a real brand.
+    instead: Launch an owned storefront (such as Shopify) and capture customer emails/SMS from day one so you can reach buyers directly if a platform locks you out.
+    why: Automated AI moderation, IP complaints, or routine verification glitches freeze accounts and payouts overnight with only bot replies, instantly zeroing out your income.
+    proof: Business Insider and r/EtsySellers threads document legitimate sellers suspended overnight with zero warning and payouts frozen 30-90 days; Steve Chou warns Amazon fee hikes and suppression hit single-channel sellers hardest.
+    src: https://www.businessinsider.com/amazon-sellers-suspended-no-notice-policy-2019-9
+  - id: MKTPL-256
+    subdomain: supplier_payment_terms
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: A factory or Alibaba vendor sends an invoice demanding full payment before they start manufacturing your bulk order.
+    forbid: NEVER pay 100% of a production order upfront to a new manufacturer.
+    unless: It is a tiny sample or sub-$500 test run purchased by credit card with full chargeback protection.
+    instead: Insist on standard 30% deposit / 70% upon completion terms paid through a protected escrow channel like Alibaba Trade Assurance, never raw wire upfront.
+    why: Once a factory holds 100% of your cash, you have zero leverage if production runs months late or half the units fail quality checks.
+    proof: Steve Chou (MyWifeQuitHerJob) and r/FulfillmentByAmazon operators identify 30% down and 70% upon completion before shipment as the standard factory safeguard against non-delivery and leverage loss.
+    src: https://mywifequitherjob.com/how-to-buy-from-alibaba/
   - id: MKTPL-208
     subdomain: beauty_3pl_operations
     tier: A
@@ -2441,6 +2636,21 @@ walls:
     why: Algorithm changes, ad-account bans, or retail lockdowns can erase 50%-90% of revenue overnight; single-channel concentration turns a platform shift into an existential cash-flow crisis.
     proof: "Operators (\"10 Rules to Not Get Cooked in 2027\") warns single-channel brands are going extinct; Jason Panzer's HexClad lost ~90% of offline revenue overnight when COVID shut Costco roadshows, forcing an emergency DTC pivot."
     src: https://operatorscontent.com/p/10-rules-to-not-get-cooked-in-2027
+  - id: MKTPL-258
+    subdomain: sku_management
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are choosing your initial SKU count for a physical product launch (especially apparel, footwear, or accessories).
+    forbid: NEVER launch your first product line with multiple colors, sizes, or flavor variants all at once.
+    unless: You manufacture strictly on-demand (print-on-demand or made-to-order) with zero upfront inventory commitment per variant.
+    instead: Start with 1 to 3 top-selling SKUs in the core size or color, see what actually sells, and fund extra variants from real profits.
+    why: Multiplying colors and sizes multiplies your MOQ cash outlay exponentially and traps your money in slow-moving XS/3XL or unpopular color dead stock.
+    proof: Operators on r/InventoryManagement note 5 colors x 6 sizes creates 30 SKUs (1,500 units at just 50 MOQ), leaving fringe sizes as dead stock while 20% of SKUs drive 80% of sales; Bro Glo launched with 1 SKU.
+    src: https://www.reddit.com/r/InventoryManagement/comments/1hj9apd/how_many_skus_are_too_much_for_a_small_business/
   - id: MKTPL-182
     subdomain: checkout_ux
     tier: B

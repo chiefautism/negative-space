@@ -3,9 +3,9 @@ pillar: 03-business-and-markets
 title: Restaurants, Retail & Franchising
 focus: Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion
 stats:
-  total: 210
+  total: 215
   code_provable: 3
-  informal_only: 207
+  informal_only: 212
   diamond_s3: 44
 walls:
   - id: RETAIL-030
@@ -1261,6 +1261,21 @@ walls:
     why: Actual COGS alone cannot separate an innocent guest shift toward higher-food-cost steaks (higher theoretical) from line cooks double-portioning proteins or stealing (higher variance). Without both numbers, operators blame vendors or cut quality instead of fixing portioning and shrink.
     proof: "meez & RestaurantOwner.com Ideal Cost benchmarks: top kitchens hold Actual-vs-Theoretical variance under 1%-2%; gaps >3%-5% expose over-portioning, unrecorded waste, or theft."
     src: https://www.getmeez.com/blog/actual-vs-theoretical-food-costs
+  - id: RETAIL-278
+    subdomain: commercial_leasing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: You are comparing commercial lease quotes for a restaurant or retail storefront.
+    forbid: NEVER budget based on advertised base rent per square foot alone without adding Triple Net (NNN) and CAM charges.
+    unless: Unless the lease is a true Gross Lease explicitly capping or excluding property tax, insurance, and capital pass-throughs in writing.
+    instead: Model total monthly occupancy (Base Rent + taxes + insurance + CAM), keep base rent under 6% and total occupancy under 10% of realistic sales, and demand a 5% annual CAM cap plus audit rights.
+    why: Uncapped CAM pools let landlords pass management fees, roof replacements, and tax jumps straight onto your monthly check, quietly wiping out thin operating margins.
+    proof: TowerCorp and Krieg DeVault lease analyses show NNN/CAM fees inflate occupancy costs by 20%-40% and can spike monthly bills 15%-30% overnight, while Ryan Gromfin (The Restaurant Boss) benchmarks base rent under 6% and total occupancy under 10% of sales.
+    src: https://towercorp.com/hidden-costs-of-commercial-real-estate-leases-every-business-owner-should-know/
   - id: RETAIL-043
     subdomain: restaurant_survival_modeling
     tier: A
@@ -2253,6 +2268,36 @@ walls:
     why: Dry oven heat dehydrates and rigidifies the outer dough skin within minutes of loading, locking the crust before internal CO2 expansion and water vaporization peak, choking oven spring and yielding a thick, dull, torn crust.
     proof: "ChainBaker's 'Steaming Methods for Breadmaking Compared' demonstrates that early-bake steam keeps the dough exterior moist to delay crust solidification, maximizing CO2-driven oven spring, starch gelatinization shine, and thin crispness after venting."
     src: https://www.chainbaker.com/steaming/
+  - id: RETAIL-276
+    subdomain: owned_audience_capture
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Customers order from your restaurant, cafe, or local shop via DoorDash, UberEats, or lead aggregators
+    forbid: NEVER rely on third-party delivery apps or lead marketplaces as your only relationship with repeat customers.
+    unless: Platform terms strictly prohibit specific promotional inserts inside marketplace bags—use compliant branded packaging, receipt QR codes, or in-store Wi-Fi portals for pickup/dine-in guests.
+    instead: Include a bag insert, QR loyalty card, or guest Wi-Fi capture offer (like a free side or VIP perk) that moves diners onto your own email and SMS list.
+    why: Renting your customers from an algorithm or aggregator means you pay a toll on every repeat order and lose your regulars overnight if fees spike or rankings shift.
+    proof: Ryan Gromfin (The Restaurant Boss) warns that delivery apps gatekeep guest contact data and crush margins; shops capturing direct emails/phones via Wi-Fi and QR promos can fill slow nights like Tuesdays at near-zero ad cost.
+    src: https://therestaurantboss.com/start-here-header/
+  - id: RETAIL-279
+    subdomain: restaurant_infrastructure
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: You are leasing a restaurant, bakery, or cafe space—especially on the ground floor of a mixed-use building.
+    forbid: NEVER sign a food-service lease without verifying grease trap sizing, Type I/II exhaust hood condition, and odor scrubber rules.
+    unless: Unless your operation serves strictly pre-packaged cold items with zero cooking, dishwashing grease load, or exhaust requirements confirmed by the health department.
+    instead: Audit grease interceptor capacity and shared-line liability, verify exhaust makeup-air compliance, and confirm in writing who pays for mixed-use odor scrubbers or stack upgrades.
+    why: Retrofitting a commercial kitchen exhaust shaft, makeup air unit, or grease interceptor in a leased shell can blow an entire restaurant build-out budget before opening day.
+    proof: SVN Bluestone, NatLawReview, and LeaseLens analyses document mixed-use landlords forcing tenants to fund costly odor scrubbers and multi-tenant grease-line clogs creating sudden thousand-dollar bills.
+    src: https://www.svnbluestone.com/restaurant-tenants-grease-traps/
   - id: RETAIL-086
     subdomain: monthly_staff_meeting_compensation
     tier: B
@@ -2545,6 +2590,21 @@ walls:
     why: Waiting 30 days for a full shelf-to-sheet count guarantees you catch bartender give-aways or steak walk-outs weeks too late to identify the shift or employee responsible. Daily 80/20 counts create immediate psychological deterrence and catch variance in 24 hours.
     proof: "The Restaurant Boss (Ryan Gromfin): tracking top 20% key items takes 5-10 minutes per shift/day without software and immediately exposes bar/kitchen over-pouring, un-rung orders, and theft."
     src: https://therestaurantboss.com/key-item-inventory-to-lower-restaurant-food-cost-percentage/
+  - id: RETAIL-277
+    subdomain: equipment_capex
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are outfitting your first commercial kitchen or food operation with heavy appliances.
+    forbid: NEVER drain your startup cash reserves buying brand-new ovens, fryers, and walk-ins on Day 1.
+    unless: Unless a critical high-wear item carries a steep warranty advantage or cannot be sourced used in compliance with local health codes.
+    instead: Source certified used equipment from restaurant liquidations and auctions after inspecting compressors and code compliance, keeping cash in reserve for payroll and rent.
+    why: Spending your cash buffer on shiny new kitchen iron leaves zero runway to survive slow opening months, staffing surprises, or food cost spikes.
+    proof: UpFlip operator breakdowns and The Restaurant Boss warnings document first-time restaurant owners wiping out working capital on brand-new walk-ins and combi ovens, while surviving founders slash startup capex using liquidation auctions and verified used gear.
+    src: https://www.youtube.com/watch?v=Uc2_Ot3g9Iw
   - id: RETAIL-205
     subdomain: str_dynamic_pricing
     tier: A
@@ -2618,6 +2678,21 @@ walls:
     why: Every fork puncture breaches pressurized muscle fiber bundles and creates direct escape channels for internal moisture; meanwhile, muscle tissue conducts heat poorly at ambient air temperature, so counter tempering barely shifts core temperature while wasting prep time.
     proof: "J. Kenji López-Alt's 'The Food Lab: Steak Lies' (Serious Eats) measured internal steak temperatures during 1-2 hour counter tempering, proving the core stays nearly cold while repeated flipping cooks more evenly and avoiding fork punctures prevents pressurized myowater loss."
     src: https://www.youtube.com/watch?v=hbt0V726RyI
+  - id: RETAIL-275
+    subdomain: storefront_operations
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Your storefront, service van, restaurant dining room, or fulfillment process is cluttered, dirty, or inconsistent
+    forbid: NEVER spend money on ads or promotions while your shop, counter, kitchen, or service workflow is messy and chaotic.
+    unless: You are running a pre-launch waitlist before opening day while finishing build-out—still ensure opening week passes clean-shop standards.
+    instead: Clean the physical space, standardize daily opening/closing checklists, and fix delivery quality before buying a single ad.
+    why: Paying to bring new customers into a dirty shop or disorganized crew guarantees they never return and warn others away with public reviews.
+    proof: Both Tommy Mello (A1 Garage Door Service) and Ryan Gromfin (The Restaurant Boss) stress across operator trainings that marketing cannot fix a broken or messy operation—ads only multiply bad first impressions and burn cash faster.
+    src: https://www.contractorgrowthnetwork.com/podcast/scaling-your-contracting-business-w-tommy-mellow/
   - id: RETAIL-274
     subdomain: bread_fermentation_physics
     tier: B

@@ -510,7 +510,7 @@ def main() -> None:
     idx_lines = [
         "# negative-space — Compact Always-On Domain Index (<170 lines)",
         "# Pure YAML data repo: grep data/domains/<domain>.yaml or trees/<domain>.yaml directly (zero CLI, zero install).",
-        "version: 5.6.0",
+        "version: 5.7.0",
         "stats:",
         f"  total_walls: {total}",
         f"  code_provable: {cp_count}",
@@ -769,7 +769,7 @@ def main() -> None:
         "",
         "# 2. Grep any domain YAML directly (or filter by profession via role: or market/region via geo:)",
         "rg -i -C 5 \"fiat-shamir|frozen heart|nonce\" data/domains/cryptography_math_protocols.yaml",
-        "rg -i -C 5 \"role: (electrician|plumber|cnc_machinist|chef|er_nurse|trucker|trial_lawyer|sre)\" data/domains/ | head -n 90",
+        "rg -i -C 5 \"role: (first_time_founder|electrician|plumber|agency_owner|er_nurse|trucker|trial_lawyer|sre)\" data/domains/ | head -n 90",
         "rg -i -C 5 \"geo: (CN|JP|KR|DE|EU|BR|IN|SEA|UAE|KSA)\" data/domains/ | head -n 90",
         "rg -i -C 5 \"waitlist|subscription|churn\" data/domains/sales.yaml | head -n 80",
         "head -n 90 data/domains/defi_web3_smart_contracts.yaml",

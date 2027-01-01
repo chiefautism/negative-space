@@ -3,16 +3,16 @@ title: Corporate Law, Contracts, Equity, IP & Liability
 regime: Regime A — Informal-Only Precedent & Statute (Delaware Chancery, Federal Courts, IRS, FTC)
 backbone: Entity & Equity -> IP & Employment -> Commercial Contracts -> Liability & Indemnity -> Regulatory & Tax Traps -> Litigation & Veil Piercing
 stats:
-  total: 457
-  diamond_s3: 159
+  total: 470
+  diamond_s3: 161
   code_provable: 5
-  informal_only: 452
-  stpa: {omitted: 165, wrong_regime: 188, bad_timing: 41, overdone: 63}
+  informal_only: 465
+  stpa: {omitted: 170, wrong_regime: 192, bad_timing: 44, overdone: 64}
 stages:
   - stage: 01_entity_equity_83b
     title: 1. Incorporation, 83(b), Cap Tables, Vesting & Governance
     criterion: Zero Unvested Dead Equity, Clean Tax Elections
-    count: 30
+    count: 39
     diamond_s3: 16
     walls:
       - id: LAW-373
@@ -323,6 +323,53 @@ stages:
         why: "Non-employees are legally ineligible for ISOs under the tax code, and issuing discounted (\"cheap stock\") options below 409A FMV triggers immediate income recognition plus a punitive 20% federal IRC Section 409A penalty tax and interest."
         proof: "Cooley GO's Section 409A and advisor option guidance establishes that advisors can only receive NSOs (not ISOs) and that granting below-FMV options without a valid 409A safe-harbor valuation triggers immediate taxation, a 20% federal penalty tax, and IRS interest penalties."
         src: https://www.cooleygo.com/glossary/409a/
+      - id: LAW-522
+        subdomain: equity_for_ideas
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: An acquaintance, mentor, or friend offers to connect you with a big buyer, supplier, or investor in exchange for a slice of ownership.
+        forbid: NEVER give away 10% to 30% permanent equity just for introducing a contact or opening one door.
+        unless: Unless they sign an Advisor Agreement with milestone-based vesting tied to ongoing multi-year revenue targets.
+        instead: "Pay a written one-time cash finder's fee or commission strictly on closed revenue from that introduction, or cap ongoing advisory help at 0.5% to 2% vesting equity."
+        why: A warm intro takes five minutes, whereas permanent equity costs you a chunk of your company forever. Once the papers are signed, a connector who has no daily skin in the game usually stops helping.
+        proof: "Operators on r/Entrepreneur and r/startups ('My co-founder committed 1% shares to someone...') report bitter regret after handing 20% to 30% equity to 'connectors' who vanish right after making one phone call."
+        src: https://www.reddit.com/r/startups/comments/1pooz6q/my_co_founder_committed_1_shares_to_someone_no/
+      - id: LAW-523
+        subdomain: buyout_exit_terms
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: You and a cofounder are setting up your entity and feel tempted to skip exit clauses because you cannot imagine splitting up.
+        forbid: NEVER form a partnership without a written buyout formula and shotgun clause that sets the exit price in advance.
+        instead: Write a buy-sell clause on day one fixing valuation to a simple formula (like 2x–3x trailing SDE or independent appraisal) paid in multi-year installments.
+        why: Everyone gets along until someone wants out. Without an agreed valuation formula and installment schedule, an angry or checked-out partner can hold the company hostage for an absurd cash price.
+        proof: "Buyout nightmares on r/smallbusiness ('Buying 50/50 partner out fiasco') show departing partners demanding inflated 'potential' valuations and huge lump-sum cash payouts that starve operating capital when no formula exists."
+        src: https://www.reddit.com/r/smallbusiness/comments/1ounxyn/buying_5050_partner_out_fiasco/
+      - id: LAW-527
+        subdomain: partnership_agreements
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: A friend or prospective partner asks you to start building the product or landing clients first while promising to formalize your ownership split later.
+        forbid: "NEVER write code, build inventory, or hand over deliverables on a promise to 'sort out the equity paperwork after we launch.'"
+        unless: Unless you retain 100% ownership of all code, tools, and client contracts under your own name until the equity agreement is countersigned.
+        instead: "Sign a written Founders' Agreement locking equity percentages, vesting, and company IP ownership before building the product or onboarding the first customer."
+        why: Your leverage is highest before you build anything and drops to near zero once you hand over the work. Anyone who dodges or gets offended when asked to put ownership in writing before launch is showing you a red flag.
+        proof: "Postmortems on r/Entrepreneur and r/startups ('I built the tech for free for a partnership then...') show builders routinely getting ghosted or squeezed from a promised 50% down to 5% or 0% right after handing over repositories or client assets."
+        src: https://www.reddit.com/r/smallbusiness/comments/1adpbhy/you_shouldnt_go_into_business_with_family_or/
       - id: LAW-375
         subdomain: statutory_carveout_litigation
         tier: A
@@ -405,6 +452,37 @@ stages:
         why: Sequential 15- and 10-day calendar/business-day exercise windows delay liquidity over six weeks even when insiders pass, partial exercises leave residual blocks too small for outside buyers, and missing a closing window forces a full restart of the ROFR clock.
         proof: "CRV ('Right of First Refusal: How It Works in Startup Deals') documents that NVCA defaults create a 45-day notice cycle (15 days company + 10 days investors + 10 days oversubscription) that resets if closing misses the deadline, and urges a 1-year sunset on any corporate M&A ROFR."
         src: https://www.crv.com/content/right-of-first-refusal
+      - id: LAW-524
+        subdomain: cofounder_equity
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: One co-owner is grinding 50+ hours a week running jobs and clients while the other keeps a day job or barely contributes.
+        forbid: NEVER tie 100% of partner pay to ownership percentage alone when one partner works full-time and the other works part-time.
+        unless: Unless both partners work identical verified full-time schedules and draw identical base pay.
+        instead: Pay active working owners a market payroll salary for their hours off the top, and only split leftover net profit according to equity ownership.
+        why: Confusing labor pay with ownership profit guarantees burnout. The working founder ends up making below minimum wage per hour while subsidizing a partner who treats the business like passive income.
+        proof: "Owners on r/smallbusiness ('50% ownership of a business, other business partner...') repeatedly report breakdowns when an active partner does 90% to 95% of daily operations while an absentee 50% owner demands half of every dollar drawn."
+        src: https://www.reddit.com/r/smallbusiness/comments/1odsxoy/50_ownership_of_a_business_other_business_partner/
+      - id: LAW-526
+        subdomain: spouse_family_partnerships
+        tier: B
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: You co-own a small business with siblings, parents, in-laws, or married partners.
+        forbid: NEVER leave your family or sibling operating agreement silent on divorce, bankruptcy, or personal family estrangement.
+        instead: Add a Right of First Refusal and forced-buyout trigger for divorce, personal bankruptcy, or family disputes so an ex-spouse or estranged relative cannot inherit or freeze half the company.
+        why: "Family businesses fail from personal life shocks—divorces, in-law fights, and personal falling-outs—just as often as bad sales. Without share-transfer restrictions, you can wake up co-owning your shop with your partner's ex-spouse."
+        proof: "Family-business breakups on r/smallbusiness ('After coming out, my family business partners want...') show personal moral or family disputes turning into forced buyouts where factions try to treat an ongoing business as a zero-value dissolution."
+        src: https://www.reddit.com/r/smallbusiness/comments/1gp6hc1/after_coming_out_my_family_business_partners_want/
       - id: LAW-434
         subdomain: cofounder_incorporation
         tier: S
@@ -418,6 +496,69 @@ stages:
         why: Unpapered early collaborators retain credible claims of oral partnership, implied equity, or IP co-authorship that gain massive settlement leverage right before an IPO or M&A diligence event.
         proof: "Frank \"Reggie\" Brown helped create Snapchat's predecessor Picaboo with Evan Spiegel and Bobby Murphy without a formalized equity or release agreement; his 2013 lawsuit ended in a September 2014 settlement disclosed in Snap Inc.'s 2017 IPO filing to cost $157.5 million in cash."
         src: https://techcrunch.com/2017/02/02/snapchat-reggie-brown/
+      - id: LAW-518
+        subdomain: cofounder_equity
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: You and a friend, sibling, or cofounder want to split a new small business equally to keep things fair on day one.
+        forbid: NEVER agree to a flat 50/50 ownership split with no tie-breaking vote or deadlock buyout clause.
+        unless: Unless your signed operating agreement includes an explicit tie-breaker (independent advisor vote, rotating casting vote, or a binding shotgun buyout clause).
+        instead: Structure equity at 51/49, or split profits 50/50 while assigning one person final casting-vote authority on deadlocked decisions.
+        why: Equal 50/50 control assumes two people will forever agree on workload, risk, and spending. When a big disagreement hits, neither partner can outvote the other, paralyzing daily operations until the business bleeds out.
+        proof: "Practitioner postmortems across r/smallbusiness ('Advise for a 50/50 nightmare') and Andrew Mayers' partnership breakdowns show 50/50 splits consistently freeze hiring, pricing, and exits the moment two equal owners disagree."
+        src: https://www.reddit.com/r/smallbusiness/comments/17uo09q/advise_for_a_5050_nightmare/
+      - id: LAW-519
+        subdomain: partnership_agreements
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: You and a trusted friend or relative are eager to start taking jobs or selling products together right away.
+        forbid: NEVER launch, collect customer money, or open a joint bank account on a verbal handshake without a signed Operating Agreement.
+        instead: Write and sign a plain-English Operating Agreement covering equity, cash put in, weekly duties, and buyout terms before taking your first customer dollar.
+        why: Verbal promises are impossible to enforce once money and stress arrive. Without written terms, a lazy or absentee partner still legally owns half the company while default local partnership rules dictate how you must split or dissolve.
+        proof: "Small-business owners on r/smallbusiness ('How to handle a 50% business partner who has not...') and fynk partnership postmortems report that skipping a written agreement leaves state default laws in charge when a partner stops showing up."
+        src: https://www.reddit.com/r/smallbusiness/comments/18cfh31/how_to_handle_a_50_business_partner_who_has_not/
+      - id: LAW-520
+        subdomain: cofounder_equity
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: You are splitting ownership with a partner who promises to build, sell, or manage alongside you for the next several years.
+        forbid: "NEVER grant 100% of a cofounder's 20% to 50% equity upfront on day one with zero vesting schedule."
+        unless: Unless the partner contributed 100% of their agreed cash capital upfront as a purely passive investor and their equity reflects cash only, not future labor.
+        instead: "Put every founder's equity on a 3-to-4-year vesting schedule with a 1-year cliff so anyone who quits in the first 12 months leaves with 0%."
+        why: If a friend walks away four months in because starting a business is harder than expected, unvested equity lets them keep half of everything you build over the next five years for free.
+        proof: "Founder postmortems on r/startups ('We agreed on 50/50, one year later I regret it') show partners regularly burning out or quitting within 3 to 12 months while legally keeping 50% of the company forever."
+        src: https://www.reddit.com/r/startups/comments/1v1aszy/we_agreed_on_5050_one_year_later_i_regret_it_i/
+      - id: LAW-521
+        subdomain: equity_for_ideas
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: A friend or acquaintance pitches you a concept and asks you to build the product or run daily operations while they stay on as a major owner.
+        forbid: NEVER give someone 20% to 50% permanent equity just for coming up with the business idea while you do the work.
+        unless: Unless the idea person brings signed customer Letters of Intent, proprietary contracts, upfront capital, or commits full-time to closing sales.
+        instead: Price raw ideas at $0 and split ownership strictly by who puts in full-time execution, cash risk, or signed paying customers.
+        why: An idea without execution pays zero bills. Giving huge permanent equity to someone who will not grind through operations, sales, or delivery breeds immediate resentment once you are working 60-hour weeks alone.
+        proof: "Practitioners across r/startups and r/Entrepreneur ('I built the tech for free for a partnership then...') document builders spending months executing for 'idea guys' who demand 50% to 80% equity while contributing zero sales or labor."
+        src: https://www.reddit.com/r/startups/comments/1yua4dv/i_built_the_tech_for_free_for_a_partnership_then/
       - id: LAW-494
         subdomain: drag_along_governance
         tier: A
@@ -1082,7 +1223,7 @@ stages:
   - stage: 03_commercial_contracts_clauses
     title: 3. Commercial Agreements, Renewals, Ambiguity & Oral Deals
     criterion: Enforceable Terms, Zero Unintended Commitment
-    count: 121
+    count: 123
     diamond_s3: 43
     walls:
       - id: LAW-214
@@ -2553,6 +2694,21 @@ stages:
         why: "An uncapped MFN acts as a one-way ratchet across every subsequent close: a single fee discount given to land a critical anchor becomes electable by every other MFN holder, destroying the management company's revenue base."
         proof: Archstone side-letter templates and institutional LP norms document how uncapped MFN clauses let smaller LPs ($250K-$500K) retroactively elect anchor-tier fee/carry reductions (e.g., 1.5%/15%), collapsing fund economics across the entire close.
         src: https://www.archstone.app/templates/side-letter
+      - id: LAW-516
+        subdomain: written_quotes
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: Drafting a written quote or Statement of Work for a customer job
+        forbid: DO NOT write a quote that only lists what is included without explicitly listing what is excluded.
+        instead: "Add a 4-bullet 'Not Included' section (permits, haul-away, hidden damage, extra revision rounds) and quote a change-order price the instant an exclusion is requested."
+        why: "Beginners assume 'paint the bedroom' obviously excludes drywall repair or furniture moving; clients assume everything touched in the room is included unless explicitly ruled out."
+        proof: r/smallbusiness and r/Entrepreneur scope-creep threads report that listing exclusions upfront prevents assumed freebies and that attaching a change-order price kills most unnecessary client add-on requests on the spot.
+        src: https://www.reddit.com/r/smallbusiness/comments/1j1a7fm/how_do_you_handle_scope_creep_with_clients/
       - id: LAW-348
         subdomain: tortious_interference_deals
         tier: B
@@ -2597,6 +2753,22 @@ stages:
         why: Ambiguous deliverables leave junior account managers unable to distinguish included work from extras, so unbilled micro-requests silently bleed 5-figure annual revenue and depress Effective Hourly Rate.
         proof: "AMI (Drew McLellan) citing Ignition's 2025 Agency Pricing & Cash Flow Report (270+ U.S. agency leaders): ~80% rarely or only sometimes charge for out-of-scope work; >50% lose $1,000-$5,000/month ($12K-$60K/yr) and 30% lose >$5,000/month ($60K+/yr)."
         src: https://agencymanagementinstitute.com/heres-why-most-agencies-are-leaking-revenue-and-how-to-fix-it/
+      - id: LAW-515
+        subdomain: written_quotes
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: "A client asks you to do work or texts/calls during a job asking to 'just add one quick thing'"
+        forbid: DO NOT start any job or perform any mid-project add-on based on a verbal handshake, phone call, or casual hallway promise.
+        unless: A tiny goodwill fix taking under 10 minutes where you explicitly state in writing that it is a one-time free courtesy.
+        instead: "Send a 3-line written quote, email, or text confirming exact deliverables, exact price, and timeline, and wait for a written 'Approved' reply before lifting a tool."
+        why: Clients genuinely forget verbal details or treat casual requests as included in the base price, destroying your margin and leaving you with zero proof in a payment dispute.
+        proof: "Essential Craftsman (Scott Wadsworth) and r/smallbusiness operators report that undocumented verbal promises decay into 'he said, she said' disputes where founders quietly absorb unpaid hours."
+        src: https://www.reddit.com/r/smallbusiness/comments/1yc7s6h/handling_scope_creep_when_clients_text_small/
       - id: LAW-472
         subdomain: milestone_and_mfn_traps
         tier: A
@@ -2884,8 +3056,8 @@ stages:
   - stage: 05_fiduciary_veil_piercing
     title: 5. Fiduciary Duties, Personal Guarantees & Veil Piercing
     criterion: Zero Personal Asset Exposure
-    count: 32
-    diamond_s3: 9
+    count: 33
+    diamond_s3: 10
     walls:
       - id: LAW-491
         subdomain: fiduciary_duty_entire_fairness
@@ -3010,6 +3182,22 @@ stages:
         why: Delaware Chancery explicitly extended the fiduciary duty of oversight to corporate officers within their areas of authority, exposing executives who ignore or participate in workplace/compliance red flags to personal Caremark claims.
         proof: "In re McDonald's Corp. S'holder Derivative Litig. (Del. Ch. 2023): Chancery held corporate officers owe a Caremark oversight duty (denying dismissal as to former CPO David Fairhurst) while dismissing claims against directors who actively remediated."
         src: https://www.sullcrom.com/SullivanCromwell/_Assets/PDFs/General/sc-publication-delaware-court-holds-corporate-officers-owe-oversight-duty.pdf
+      - id: LAW-525
+        subdomain: buyout_exit_terms
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: Your 50/50 partner stops working for months and you feel tempted to change the bank passwords and keep all profits yourself.
+        forbid: NEVER unilaterally lock out a co-owner, cut off their distributions, or empty the bank account when a partnership sours.
+        unless: Unless an emergency court injunction or bank fraud report is filed to freeze funds against active embezzlement.
+        instead: Log all missed duties in writing, hire a business attorney to issue a formal buyout demand, or legally dissolve and restart clean under your own solo entity if legal fees exceed company value.
+        why: Two wrongs turn a deadbeat partner into a winning plaintiff. Cutting off a legal co-owner without following formal buyout or dissolution procedures exposes you to personal damages that wipe out the business.
+        proof: "Operators on r/smallbusiness ('Partner has abandoned the business') warn that unilateral lockouts trigger shareholder oppression and fiduciary-breach lawsuits, and often note starting a clean solo LLC costs less than fighting in court."
+        src: https://www.reddit.com/r/smallbusiness/comments/1r0bovc/partner_has_abandoned_the_business/
       - id: LAW-376
         subdomain: caremark_mission_critical_oversight
         tier: S
@@ -3298,8 +3486,8 @@ stages:
   - stage: 06_regulatory_disputes_evidence
     title: 6. Regulatory Enforcement, Discovery, Privilege & Settlements
     criterion: Preserved Privilege, Zero Statutory Strict Liability
-    count: 202
-    diamond_s3: 72
+    count: 203
+    diamond_s3: 73
     walls:
       - id: LAW-146
         subdomain: rosca_state_arl_enforcement_continuity
@@ -4139,6 +4327,22 @@ stages:
         why: "Exhausted trial lawyers regularly skip either the pre-verdict 50(a) motion or the post-verdict 50(b) renewal to 'save it for appeal,' which under Unitherm permanently forfeits sufficiency review even for plain error"
         proof: In Unitherm Food Systems, Inc. v. Swift-Eckrich, Inc., 546 U.S. 394 (2006), the U.S. Supreme Court held that failing to file a post-verdict Rule 50(b) motion completely deprives appellate courts of power to review evidence sufficiency—even if Rule 50(a) was properly argued
         src: https://supreme.justia.com/cases/federal/us/546/394/
+      - id: LAW-517
+        subdomain: deposits_upfront
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: US
+        role: first_time_founder
+        if: Quoting a residential remodeling or home-improvement contract in a regulated US state
+        forbid: "NEVER blindly demand a 50% upfront deposit on US residential home-improvement jobs without verifying your state's statutory deposit cap."
+        unless: Commercial B2B work or a state with no statutory residential deposit cap.
+        instead: Check your state contractor board limit first (e.g., California caps deposits at $1,000 or 10%, whichever is less; Maryland caps at 1/3) and structure progress payments immediately after material delivery or day-one mobilization.
+        why: What protects you on commercial or freelance work can backfire legally on residential home-improvement jobs—an unlawful deposit can leave you unable to enforce payment in court.
+        proof: "AurenWell's state contractor guide notes California's $1,000/10% cap and Maryland's 1/3 cap, warning that collecting an illegal deposit can void your contract and strip mechanics' lien rights in some states."
+        src: https://www.aurenwell.com/blog/how-much-deposit-should-contractors-ask-for
       - id: LAW-413
         subdomain: post_close_litigation_roi
         tier: A

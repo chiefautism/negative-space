@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Hiring, Management & Org Design
 focus: Broken incentives, interview traps, retention killers & org pathologies
 stats:
-  total: 271
+  total: 289
   code_provable: 6
-  informal_only: 265
-  diamond_s3: 61
+  informal_only: 283
+  diamond_s3: 64
 walls:
   - id: ORG-201
     subdomain: stack_ranking_pips
@@ -946,6 +946,40 @@ walls:
     why: Hero management masks missing SOPs at one or two stores because the founder silently patches scheduling gaps, vendor disputes, and training failures by working 70-120 hours a week. The moment unit count outstrips founder hours, undocumented processes collapse simultaneously across stores.
     proof: "Making Dough Show / Mattenga's Pizzeria (Matt & Hengam Stanfield, PMQ): \"You don't know you're an integral part of scheduling or sales until store 5 or 6, when everything breaks and you have to rebuild.\""
     src: https://www.pmq.com/all-systems-go/
+  - id: ORG-368
+    subdomain: attitude_vs_experience
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Choosing between an expensive industry veteran and an inexperienced, sharp, eager applicant for a systemized role
+    forbid: NEVER prioritize corporate pedigree or 20 years of industry experience over coachability and attitude for a first hire.
+    unless: The role legally requires a master trade license, heavy machinery certification, or specialized technical mastery you cannot teach in-house.
+    instead: Screen for clear communication, positive attitude, and logical problem-solving with mock scenarios—and hire trainable beginners if your SOPs teach the technical steps.
+    why: Big-company veterans often expect assistants and rigid silos, while long-time trade veterans bring entrenched bad habits and resist your SOPs; sharp beginners cost less and learn your exact system.
+    proof: Nick Huber (Ep. 50, Sweat Startup Hiring Series) contrasts eager $45k beginners who follow SOPs cleanly against $100k 20-year veterans who refuse new methods, while r/smallbusiness threads warn big-corp hires often flop in scrappy shops.
+    src: https://www.nickhuber.com/content/the-hiring-series-part-3-what-to-look-for-in-your-employees-and-why-experience-isnt-that-important-ep-50
+  - id: ORG-369
+    subdomain: working_trials
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: overdone
+    geo: global
+    role: first_time_founder
+    if: Completing a short paid working trial where the candidate looked energetic and capable
+    forbid: NEVER treat a smooth 1-to-3-day paid trial as final proof of reliability and stop checking work afterward.
+    unless: The role is strictly a one-off, bounded freelance deliverable that ends when the trial project ships.
+    instead: Use the paid trial to screen immediate red flags, then lock in mandatory Day 7, Day 30, and Day 90 reviews tied to 3-5 measurable KPIs before granting full autonomy.
+    why: Anyone can fake hustle and enthusiasm for 48 hours; true reliability, honesty under stress, and consistency only show up across weeks 2 through 4 once the novelty wears off.
+    proof: "Practitioners on r/smallbusiness (\"working interviews\" and \"paid trials\" threads) warn that bad hires frequently mask poor work ethic during a 2-3 day \"best behavior\" window before tardiness or shortcuts surface around week 4."
+    src: https://www.reddit.com/r/smallbusiness/comments/1okldrv/small_business_owners_do_you_use_paid_trials/
   - id: ORG-147
     subdomain: hiring_bar_calibration
     tier: B
@@ -976,6 +1010,23 @@ walls:
     why: Rewarding launches rather than deprecation creates a perverse incentive to spin up shiny new platforms and abandon them at 80%, saddling the company with two parallel systems and permanent technical debt.
     proof: "Will Larson in \"Migrations: the sole scalable fix to tech debt\", warning that starting without finishing incurs significant tech debt and \"recognition should be reserved for its successful completion.\""
     src: https://lethain.com/migrations/
+  - id: ORG-370
+    subdomain: expectations_alignment
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Delegating core operations to your first 1-5 hourly or salaried employees
+    forbid: "NEVER expect Employee #1 to care about your business like a founder or work unpaid hero hours out of passion."
+    unless: They hold meaningful vested equity as a true co-founder rather than standard employee compensation.
+    instead: Design clear schedules, fair on-time pay, 3-5 measurable daily KPIs, and mistake-proof checklists so a reliable 9-to-5 worker succeeds without needing owner obsession.
+    why: Demanding owner-level sacrifice from hourly staff breeds resentment and high turnover, whereas clear expectations and solid systems turn normal, steady workers into profitable teammates.
+    proof: "Small-business veterans on r/sweatystartup (\"I completely underestimated the employee...\") and r/smallbusiness note that realizing employees view your dream as a paycheck—not their life's work—is a major first-year shock."
+    src: https://www.reddit.com/r/sweatystartup/comments/hkpv3p/i_completely_underestimated_the_employee/
   - id: ORG-099
     subdomain: estimation_deadlock_triage
     tier: A
@@ -1791,6 +1842,23 @@ walls:
     why: Adding support reps treats product defects with linear human payroll, permanently compressing SaaS gross margins and training engineering teams to ignore broken user flows.
     proof: "SaaStr benchmark analysis (Jason Lemkin): Scaling support linearly destroys 80-90% software gross margins and traps startups as human agencies; SaaStr data shows customer support hiring fell 65% in 2 years as elite teams shifted resolutions upstream and achieved 48% median (~70% best) automated deflection across 13 vendors."
     src: https://www.saastr.com/customer-support-hiring-has-fallen-65-in-just-2-years-its-the-one-category-ai-has-almost-destroyed-but-its-not-the-last/
+  - id: ORG-364
+    subdomain: termination_discipline
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_firing_pip_layoffs
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    if: Seeing repeated checklist failures, dishonesty, no-shows, or toxic attitude after clear feedback in month one
+    forbid: NEVER keep a bad hire on payroll for 3 to 6 months hoping they magically change while they damage clients and morale.
+    unless: The stumble is an honest first-time mistake on an undocumented task where you never provided an SOP or clear coaching.
+    instead: Give direct documented feedback tied to the checklist once or twice, and if there is no immediate improvement—or any lying or no-show—separate cleanly within 30 days.
+    why: In a 2-5 person shop, one toxic or incompetent employee consumes your time, causes lost clients and rework, and drives your best workers to quit.
+    proof: "Founders on r/Entrepreneurs (\"Our first bad hire cost us $180k and nearly killed...\") and r/smallbusiness cite keeping bad hires 3-6 months as their costliest regret, with DOL/SHRM placing bad-hire costs at 30% to 50-200% of salary."
+    src: https://www.reddit.com/r/Entrepreneurs/comments/1p495fn/our_first_bad_hire_cost_us_180k_and_nearly_killed/
   - id: ORG-072
     subdomain: llm_resume_screening
     tier: A
@@ -3317,6 +3385,74 @@ walls:
     why: Refusing to wind down or radically pivot a broken marketplace loop wastes remaining investor capital and burns years of founder stamina on top-of-funnel vanity metrics that cannot retain users.
     proof: "Mixergy interview (Andrew Warner & Nikki Durkin, 99dresses): When all 3 co-founders quit mid-raise during visa travel, a $1.2M seed collapsed to $595k; Durkin pushed solo across 4 years (2010-2014) despite degrading item quality and engagement \"falling off a cliff\" until total burnout forced shutdown."
     src: https://mixergy.com/interviews/nikki-durkin-99dresses-interview/
+  - id: ORG-355
+    subdomain: spouse_family_partnerships
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: You and your husband, wife, or romantic partner decide to launch and run a small business side by side.
+    forbid: NEVER run a business with your spouse as equal co-managers on overlapping daily tasks with no off-the-clock boundaries.
+    unless: Unless one spouse acts strictly as a minority/silent support or works in a completely isolated department with zero daily cross-reporting.
+    instead: Divide duties into completely separate silos (one owns field operations, the other owns books and sales), designate one final decision-maker, and set a daily curfew after which work talk is banned.
+    why: When both spouses try to boss the same crew or manage the same tasks, you never clock out. Stress from tight cash flow or a bad customer bleeds directly into your marriage and destabilizes your staff.
+    proof: "Married operators on r/smallbusiness ('Owning and running a business with your spouse') and r/Entrepreneur warn that overlapping authority turns business disputes into bedroom arguments and puts employees in the middle of domestic fights."
+    src: https://www.reddit.com/r/smallbusiness/comments/tv8htp/owning_and_running_a_business_with_your_spouse/
+  - id: ORG-365
+    subdomain: wage_economics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Trying to stretch thin early cash flow by recruiting low-wage or bargain-rate helpers
+    forbid: NEVER hire the cheapest warm body or underpay staff just to save a few dollars an hour on payroll.
+    unless: You are hiring an entry-level trainee for a tightly scripted, zero-customer-risk task with dedicated daily supervision and a clear 90-day raise path.
+    instead: Wait until weekly job volume supports a fair local wage—starting part-time 2-3 days a week if needed—and hire for reliability rather than lowest hourly cost.
+    why: Bargain labor creates high error rates, customer refunds, and constant turnover, trapping you in an expensive loop of hiring, fixing their mistakes, and taking the work back yourself.
+    proof: "Small-business owners on r/smallbusiness (\"hire help, lose money, take it back\" and employee-mistake threads) report low-wage helpers cost 2x in rework, refunds, wasted materials, and owner babysitting before quitting or ghosting within weeks."
+    src: https://www.reddit.com/r/smallbusiness/comments/1tmhkoq/does_anyone_else_feel_stuck_in_the_hire_help_lose/
+  - id: ORG-366
+    subdomain: quality_inspection
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: Creating SOPs, Loom screen recordings, or photo checklists to delegate operations to your first 1-5 hires
+    forbid: NEVER write an SOP or record a Loom video once and assume employees will follow it without inspection.
+    unless: Automated system logs or customer photo sign-offs already verify every step of the SOP on every completed job.
+    instead: Walk through the SOP together, watch them perform it once, spot-check completed jobs weekly against the checklist, and update stale Looms immediately when workflows change.
+    why: Video and doc SOPs rot silently when tools or client specs change, and uninspected steps get skipped under daily rush until quality collapses.
+    proof: "Tommy Mello (who scaled A1 Garage to 700+ employees and $200M+ revenue) states: \"It's not enough to write the SOP. You need to inspect it. Test people on it,\" echoed by r/smallbusiness founders noting standalone Looms go stale fast."
+    src: https://servicemvp.com/blogs/Building-a-Business-Where-Everyone-Wins-Tommy-Mellos-Secrets-to-Scaling-Home-Services
+  - id: ORG-367
+    subdomain: hiring_cadence
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    if: Finding yourself buried in 70-hour weeks and missed customer calls and wanting instant relief
+    forbid: NEVER hire the first available applicant in peak-season panic when you have zero time to train them.
+    unless: You can hand off a single isolated, fully documented task that requires under two hours of orientation.
+    instead: Start recruiting before hitting 100% capacity, decline low-margin overflow temporarily, and bring on a part-time helper (2-3 days/week) when you can actually block training time.
+    why: Panic hires skip vetting and week-one coaching, multiplying errors right during peak demand and forcing you to fire and restart after burning cash and client trust.
+    proof: "Yardova's first-hire postmortems and r/smallbusiness discussions flag hiring in a rush during your busiest week with no time to train as the #1 root cause of early turnover, recommending part-time ramps instead."
+    src: https://www.getyardova.com/blog/hiring-your-first-employee-service-business
   - id: ORG-052
     subdomain: hiring
     tier: B
@@ -3722,6 +3858,74 @@ walls:
     why: Payroll obligations carry statutory severance and notice lags, so delaying cuts until bridge rounds fail guarantees an immediate disorderly shutdown with zero time to pivot or sell.
     proof: "Fast postmortem (Business Insider / Domm Holland on 20VC): After raising $120M+ including a Stripe-led round, Fast burned cash on rapid hiring and sports sponsorships; Holland later admitted ballooning payroll drove cash depletion and wished he cut headcount months earlier before Fast abruptly shut down in April 2022."
     src: https://www.businessinsider.com/fast-ceo-big-reason-fintech-failed-was-hiring-too-many-2022-4
+  - id: ORG-354
+    subdomain: friends_and_family_hiring
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: You need early staff and consider hiring a best friend, cousin, or sibling because you trust them or want to give them a break.
+    forbid: NEVER hire a close friend or relative if you are emotionally unwilling to correct them and fire them when they slack off.
+    unless: Unless you have a proven history of giving blunt feedback to that person and both of you explicitly agree that work discipline overrides personal feelings.
+    instead: Hire outside applicants you can manage strictly on performance—or tell a friend upfront before hiring that missing standards ends the job, not as a favor.
+    why: "When you pay a friend's rent, standard managerial feedback feels like a personal attack to them and a betrayal to you. You delay firing them for months, draining cash and ruining workplace morale before losing the relationship anyway."
+    proof: "Small-business postmortems on r/Entrepreneurs ('I hired my friend and it destroyed the friendship') and r/smallbusiness show owners tolerating months of poor work to avoid awkwardness, losing both payroll cash and the friendship when finally forced to fire them."
+    src: https://www.reddit.com/r/Entrepreneurs/comments/1w0whv8/i_hired_my_friend_and_it_destroyed_the_friendship/
+  - id: ORG-357
+    subdomain: working_trials
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: Making your first 1-5 hires after reviewing resumes or chatting with applicants
+    forbid: NEVER hire a candidate solely from a friendly interview or resume without running a paid hands-on working trial.
+    unless: The role is legally restricted or an immediate-start licensed specialist whose previous work you have directly inspected on-site.
+    instead: Bring your top 1-2 candidates in for a paid half-day or full-day working trial alongside you, paying at least minimum wage for every hour worked.
+    why: Resumes and 45-minute interviews only measure how well someone talks, whereas a paid shift tests punctuality, care around property, coachability, and real execution while keeping you compliant with wage laws.
+    proof: "Yardova's service-business hiring playbook and r/smallbusiness operator threads recommend pairing a 15-20 minute screen with a paid 4-8 hour trial shift (or 5-10 hour backlog task) to catch smooth talkers before making an offer."
+    src: https://www.getyardova.com/blog/hiring-your-first-employee-service-business
+  - id: ORG-358
+    subdomain: sop_documentation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: Handing off recurring field, shop, or admin tasks to your first employee
+    forbid: "NEVER expect Employee #1 to guess your standards or rely on memory without a written step-by-step checklist."
+    unless: The task is a one-off custom emergency you are completing personally alongside the helper.
+    instead: Write a 5-10 bullet job checklist with clear done-state photos or examples for your top 3 recurring tasks before their first shift.
+    why: Standards that live only in your head force new hires to interrupt you all day or improvise badly, turning a hire meant to buy back your time into nonstop babysitting and rework.
+    proof: "Yardova's first-employee guide and r/smallbusiness SOP threads show phone-accessible checklists (e.g., mow, trim, edge, blow, latch gates, take an after-photo) stop daily owner interruptions and customer callbacks."
+    src: https://www.getyardova.com/blog/hiring-your-first-employee-service-business
+  - id: ORG-359
+    subdomain: friend_hiring
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Considering hiring a friend or family member as one of your first 1-5 employees
+    forbid: NEVER hire a close friend or relative on casual handshake terms or shield them from normal job standards.
+    unless: You are genuinely willing to fire them like any stranger and accept losing the personal relationship if performance slips.
+    instead: Put pay, schedule, duties, and a 30-day review in writing before day one and hold them to the exact same checklist as a stranger—or hire outside your social circle.
+    why: Friendship assumes equality while employment requires clear hierarchy; owners avoid tough week-one corrections to keep the peace, creating resentment and double standards that poison the whole business.
+    proof: "Founders on r/Entrepreneurs (\"I hired my friend and it destroyed the friendship\") and r/startups warn that owners sugarcoat feedback to protect friendships, letting week-two issues fester for months until both business and friendship blow up."
+    src: https://www.reddit.com/r/Entrepreneurs/comments/1w0whv8/i_hired_my_friend_and_it_destroyed_the_friendship/
   - id: ORG-252
     subdomain: layoff_execution
     tier: A
@@ -3886,6 +4090,90 @@ walls:
     why: "Single-candidate coronations skip comparative calibration and C-suite peer scrutiny, leaving blind spots that drive a ~33% 3-year departure rate and reflect poorly on your firm's advisory rigor."
     proof: "Claudio Fernández-Aráoz (Egon Zehnder), Boris Groysberg, and Nitin Nohria (Harvard Business Review, \"The Definitive Guide to Recruiting in Good Times and Bad\") report ~23% of executive hires were the only candidate considered, only 50% were interviewed by C-suite peers, and ~33% leave within 3 years."
     src: https://www.hbs.edu/faculty/Pages/item.aspx?num=36014
+  - id: ORG-353
+    subdomain: cofounder_equity
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_org_design_conway_scale
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: You want to start a business with a coworker or buddy who shares your exact background—such as two tradespeople, two developers, or two marketers.
+    forbid: NEVER partner with someone who has the exact same skillset as you without assigning separate operational lanes.
+    unless: Unless one partner formally commits in writing to step away from their old craft and own sales, customer acquisition, or back-office finance full-time.
+    instead: Partner with someone whose strengths cover your blind spots (builder + seller, field crew + office/books), or lock in writing who owns sales vs. fulfillment before day one.
+    why: Two technicians or two creatives rarely want to make cold calls, chase invoices, or manage cash flow. Overlapping skills create turf wars over the fun work while essential business functions starve.
+    proof: "Threads on r/Entrepreneur ('Working on a startup with some friends, but we all...') show same-skillset teams duplicating work, fighting over who does unglamorous sales/admin chores, and leaving critical functions unmanned."
+    src: https://www.reddit.com/r/Entrepreneur/comments/194fd93/working_on_a_startup_with_some_friends_but_we_all/
+  - id: ORG-356
+    subdomain: friends_and_family_hiring
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: You bring a sibling, parent, or relative onto the payroll to help manage a crew, front desk, or shop floor.
+    forbid: NEVER give a hired family member a vague job title with softer accountability than you enforce on outside employees.
+    instead: Write a 1-page job scorecard with 3 concrete weekly metrics and hold family hires to higher standards than non-relatives so staff never see favoritism.
+    why: Your best outside employees watch how you treat your relatives. The moment a lazy cousin or sibling gets a pass on missed shifts or sloppy work, good employees check out or quit.
+    proof: "Experienced owners on r/smallbusiness ('Hiring family members') emphasize that setting stricter performance rules for relatives is the only way to stop resentment, gossip, and turnover among non-family workers."
+    src: https://www.reddit.com/r/smallbusiness/comments/1jycyxu/hiring_family_members/
+  - id: ORG-360
+    subdomain: onboarding_training
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    if: Onboarding a new employee onto active client jobs or customer accounts in their first week
+    forbid: NEVER send a brand-new hire onto solo jobs or leave them unsupervised with customers during week one.
+    unless: They are working strictly on internal back-of-house prep with zero customer or high-risk equipment exposure after demonstrating competence.
+    instead: "Run a Day 1-5 training plan side-by-side: ride along on Day 1, work together on Day 2, introduce checklists on Day 3, and let them lead parts of a job on Day 4 while you inspect."
+    why: Dumping a new hire alone on day one leads to damaged customer property, lost accounts, and early quits because the worker feels abandoned without real training.
+    proof: "Yardova's first-week plan and Nick Huber's operational hiring series both stress working directly alongside first hires during week one so equipment, safety, and customer mistakes are caught before hitting the client."
+    src: https://www.getyardova.com/blog/hiring-your-first-employee-service-business
+  - id: ORG-362
+    subdomain: role_scoping
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_hiring_interviews_selection
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    if: Writing your first job listing because you feel buried in daily work
+    forbid: "NEVER post a vague \"wear many hats\" job ad before pinpointing the exact bottleneck task you need solved."
+    unless: You are hiring a dedicated full-time operations manager specifically to build systems across multiple functions.
+    instead: Log your hours for one week, pick the single repetitive bottleneck stealing your selling or production time, and write a plain 10-line post with exact hours, pay range, and duties.
+    why: Vague postings attract unfocused applicants who cannot clear your actual revenue bottleneck, leaving you paying payroll while still drowning in the same operational fire.
+    proof: "SignalRoster's small-business hiring checklist cites a $1.8M e-commerce founder who nearly hired a marketing generalist while order fulfillment was the real bottleneck, and an Austin bakery owner whose 12-minute vague hire quit in 3 weeks."
+    src: https://www.signalroster.com/blog/small-business-hiring-checklist
+  - id: ORG-363
+    subdomain: customer_boundaries
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_management_feedback_trust
+    stpa: overdone
+    geo: global
+    role: first_time_founder
+    if: Putting your first 1-5 employees in direct contact with paying customers on-site or by phone
+    forbid: NEVER let field helpers or junior hires quote prices, promise schedules, or give personal numbers to customers.
+    unless: The employee is a trained, commissioned salesperson or estimator explicitly authorized with a written pricing sheet.
+    instead: "Hide job totals with role-based logins, script helpers to say \"I'll have the owner reach out to you,\" and put customer-communication rules in writing."
+    why: Helpers see a $500 job ticket without seeing fuel, insurance, and equipment overhead, leading to unauthorized discounts, broken schedule promises, or staff poaching your clients on the side.
+    proof: "Yardova's crew-management guidelines emphasize keeping invoice amounts private from helpers and enforcing written rules prohibiting crew from quoting add-ons, promising arrival windows, or taking side work from clients."
+    src: https://www.getyardova.com/blog/hiring-your-first-employee-service-business
   - id: ORG-233
     subdomain: day_one_transition_sequencing
     tier: B
@@ -4033,3 +4321,20 @@ walls:
     why: Recycled active applicants are what contingency agencies sell; charging a 30%-33% retainer for inbound job seekers destroys client differentiation and produces weak finalist slates that fail to close.
     proof: Hager Executive Search benchmarks show passive candidates—actively employed and not job hunting—are 4 to 5 times more likely to be hired in executive searches than inbound applicants, with disciplined retained searches completing in ~90 days.
     src: https://hagerexecutivesearch.com/executive-search-firm-faq/
+  - id: ORG-361
+    subdomain: time_tracking
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_incentives_comp_metrics
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: Paying hourly helpers or field crew starting from your very first hire
+    forbid: "NEVER track employee hours on scraps of paper, memory, or casual \"I started around 8\" texts."
+    unless: The role is a legitimately exempt salaried position with no hourly or overtime tracking required under local law.
+    instead: Set up a phone-based time clock app on day one, test it during week one, and audit logged hours every week before running payroll.
+    why: Nothing erodes worker trust faster than a short or late paycheck, and missing hour logs leave you defenseless in wage, overtime, or break disputes.
+    proof: "Yardova's first-employee operations guide notes that paper scraps and guessed start times routinely cause short-pay disputes and break/overtime compliance gaps, whereas weekly phone time-clock audits protect both sides."
+    src: https://www.getyardova.com/blog/hiring-your-first-employee-service-business

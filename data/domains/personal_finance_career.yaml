@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Personal Finance, Scams & Freelancing
 focus: Predatory debt, scams, scope creep, non-payment & sequence-of-returns
 stats:
-  total: 160
+  total: 182
   code_provable: 9
-  informal_only: 151
-  diamond_s3: 38
+  informal_only: 173
+  diamond_s3: 41
 walls:
   - id: PERS-160
     subdomain: options_pin_risk
@@ -509,6 +509,51 @@ walls:
     why: A high nominal rate card creates false confidence while unbilled rework, extra partner calls, and write-downs silently cut realized hourly yield and erase 3–8 points of firm EBITDA.
     proof: "Laya / Parakeeto's Effective Bill Rate benchmarks warn that scope creep, rework, and eaten hours routinely collapse realized EBR far below quoted rates (Chief Outsiders cites $400–$1,500/hr equivalent benchmarks), and Northstar Financial Advisors shows a 5-point swing in realization, rate, or utilization shifts EBITDA margin by 3–8 percentage points."
     src: https://withlaya.com/resources/agency-effective-bill-rate-formula
+  - id: PERS-229
+    subdomain: healthcare_benefits_gap
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: Estimating monthly founder living runway solely from your previous salaried take-home paycheck amount
+    forbid: NEVER budget your post-quit personal burn rate using your old W-2 take-home pay without adding health insurance and self-employment taxes
+    unless: "You are already covered under a spouse's employer health plan and expect zero net taxable profit in Year 1"
+    instead: Add full ACA/private health premiums, deductibles, and 25-30% quarterly self-employment and income taxes to your burn sheet before resigning
+    why: Losing employer health subsidies and automatic payroll withholding adds $800-$2,500+/month in hidden personal cash drain that blindsides new founders
+    proof: First-time founders on r/smallbusiness and r/personalfinance document massive Year-1 cash shocks from unbudgeted medical premiums and surprise April quarterly tax bills
+    src: https://www.reddit.com/r/smallbusiness/comments/1agmzvi/quitting_my_day_job/
+  - id: PERS-232
+    subdomain: side_hustle_validation
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Hitting under 3 months of personal runway with flat revenue and rising debt on a struggling first venture
+    forbid: NEVER drain your last dollar or borrow from family out of pride instead of taking a steady salaried job to stop the cash bleed
+    unless: Signed customer deposits already cleared in the bank strictly exceed your monthly personal and business burn
+    instead: Pause full-time execution, take a salaried job immediately to rebuild your cash cushion, and keep testing leanly on nights and weekends
+    why: Returning to employment is a tactical reset, not defeat—it stops financial freefall and restores the capital and clarity you need to win on your next attempt
+    proof: Founders on r/Entrepreneur who swallowed their pride and returned to a regular job rebuilt their savings and mental health and later launched stronger businesses without bankruptcy
+    src: https://www.reddit.com/r/Entrepreneur/comments/1gq0d7k/closed_my_business_and_returned_to_a_job_heres/
+  - id: PERS-243
+    subdomain: cashflow_hygiene
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Structuring payment timing and choosing a bank account for jobs that require upfront cash for materials or labor
+    forbid: "NEVER offer 30-day trade credit ('Net 30') to homeowners or rely on a big national bank without checking check-hold and daily transfer caps."
+    unless: You are billing an established B2B enterprise accounts-payable team and hold enough cash reserve to float 60 days of operating costs.
+    instead: Use deposit + staged milestone payments due on completion for retail jobs, and verify deposit hold times (avoiding 7-day holds and $3,000 caps) with a local credit union or business-friendly bank before starting.
+    why: Even when a homeowner pays a deposit by check, a 7-day bank hold or Net-30 terms forces you to fund materials out of pocket right when your cash cushion is thinnest.
+    proof: Renno.pro shows Net-30 was built for corporate AP departments—not a solo builder fronting £4,000 on a £20,000 job—while r/smallbusiness owners warn national banks routinely impose 7-day check holds and $3,000 daily caps that freeze material buys.
+    src: https://www.renno.pro/blog/staged-payments-for-contractors
   - id: PERS-001
     subdomain: credit-card
     tier: S
@@ -1073,6 +1118,21 @@ walls:
     why: Sub-70% delivery margin leaves no buffer for PTO, bench time, utilization dips, and administrative overhead—meaning every new hire and client retainer amplifies cash burn instead of profit.
     proof: Marcel Petitpas (Parakeeto) establishes that agencies earning <20% EBITDA after a market-rate owner salary almost always suffer sub-70% Delivery Margin; SPI Research (2026, n=509 firms) reports industry-average firms stuck at 37.7% project margin and 9.9% EBITDA while top-quartile firms clear 50%+ project margin and 15–20%+ EBITDA.
     src: https://www.parakeeto.com/blog/profitability-drivers/
+  - id: PERS-239
+    subdomain: milestone_stop_work
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: A project is finished and ready for final handoff, launch, or physical key turnover
+    forbid: NEVER hand over final source files, admin credentials, keys, or push live deployments before the final balance clears.
+    unless: Payment is held in verified escrow or a commercial contract locks a small 10% punch-list retention with 90% already paid.
+    instead: "Send watermarked previews or staging demos and state politely: 'Final files/launch go live as soon as the closing invoice clears.'"
+    why: Once the client has the finished asset or keys, all leverage reverses—you bear 100% of the collection risk over tiny nitpicks.
+    proof: r/freelance ($12k stalled deployment case) and Renno.pro show that once keys or live code are handed over, client urgency vanishes and minor snagging tweaks become excuses to withhold 100% of the final check.
+    src: https://www.reddit.com/r/freelance/comments/tzgkv5/what_would_you_do_if_you_had_a_client_that_is_12k/
   - id: PERS-170
     subdomain: retirement_drawdown
     tier: A
@@ -1663,6 +1723,94 @@ walls:
     why: Because RevOps touches every GTM system, un-gated retainers mutate into an unlimited IT helpdesk where hidden client data debt turns profitable retainers into unbilled engineering sinks.
     proof: RevOps HQ and Scalerr document that when hidden CRM data debt forces a full re-architecture under a flat retainer, engineers burn out in an unbounded Slack ticket queue—losing margin unless net-new builds are gated behind project SOWs and formal change control.
     src: https://scalerr.com/fractional-revops
+  - id: PERS-224
+    subdomain: budget_forecasting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Budgeting exact startup equipment costs and assuming Month-1 revenue will cover operating bills
+    forbid: NEVER launch on a best-case budget that assumes Month-1 sales arrive on schedule to pay your bills
+    unless: You run a zero-overhead service with prepaid client retainers already cleared in your bank account
+    instead: Double your estimated launch cash budget and double your projected months to break even before signing any lease or quitting work
+    why: Permits, ad trial-and-error, equipment failures, and slow buyer trust consistently burn twice the cash over twice the timeline beginners put in initial spreadsheets
+    proof: "UpFlip, Sweaty Startup, and Starter Story operators converge on the 'twice as long, twice as much' rule; JPMorgan Chase Institute data shows median small firms hold only 27 cash buffer days"
+    src: https://www.jpmorganchase.com/institute/news-events/financial-health-of-usa-small-businesses-new-data
+  - id: PERS-228
+    subdomain: retirement_raid
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: Draining an old employer 401(k) early to cover living bills or keep a struggling first business alive
+    forbid: NEVER cash out your 401(k) early to fund startup expenses or plug personal living runway gaps
+    unless: You use an attorney-structured ROBS plan specifically to acquire an established, cash-flowing business rather than testing an unproven idea
+    instead: Roll the old 401(k) into an IRA or Solo 401(k) to avoid taxes and penalties, and fund your launch strictly with non-retirement cash
+    why: Raiding retirement triggers immediate tax-and-penalty haircuts and leaves you both broke and unretired if the first business fails
+    proof: Small business owners and planners on r/personalfinance and r/smallbusiness warn early withdrawals incur income tax plus a 10% penalty under age 59½, destroying 30-45% instantly
+    src: https://www.reddit.com/r/personalfinance/comments/1m8crns/quitting_day_job_advice_on_401k_major_medical/
+  - id: PERS-231
+    subdomain: cash_cushion_reserves
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Operating a storefront, restaurant, or inventory business with less than 3 to 6 months of fixed expenses in liquid cash
+    forbid: "DO NOT run a fixed-overhead business month-to-month assuming steady daily sales will always cover next week's rent and payroll"
+    unless: You operate a zero-fixed-cost solo service from home with negligible monthly recurring bills
+    instead: Build and lock 3 to 6 months of fixed operating expenses (rent, payroll, utilities, insurance) in a liquid business reserve separate from personal savings
+    why: One seasonal slump, supplier delay, or broken freezer wipes out thin buffers in days and forces panic borrowing at predatory rates
+    proof: JPMorgan Chase Institute analysis of hundreds of thousands of small businesses found a 27-day median cash buffer (and just 16 days for restaurants), leaving most firms one slow month from closure
+    src: https://aofund.org/resource/what-is-cash-flow-management/
+  - id: PERS-240
+    subdomain: deposits_upfront
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: "A friendly acquaintance or long-time repeat client asks to skip the deposit or 'just send a bill whenever'"
+    forbid: "NEVER waive your deposit or written quote rule for friends, referrals, or 'pleasant' repeat clients who habitually stretch Net-30 to Net-60."
+    unless: The client already has a valid card or ACH auto-pay mandate on file with a pre-authorized billing schedule.
+    instead: Keep the exact same deposit/written-quote policy for everyone—or require a signed credit card/ACH authorization on file that auto-charges on milestone completion.
+    why: Friendly clients rarely intend to stiff you, but their internal cash crunch or disorganization hits you first if you removed your own structural protections.
+    proof: "r/smallbusiness operators in 'waive deposits for longtime clients' and late-paying nice-client threads confirm that waiving rules trains good clients to put your invoice last behind louder vendors."
+    src: https://www.reddit.com/r/smallbusiness/comments/1vgf3ka/do_you_still_waive_deposits_for_longtime/
+  - id: PERS-241
+    subdomain: milestone_stop_work
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Delivering staged B2B or creative milestones where a client project manager must review the work before billing
+    forbid: "NEVER tie milestone invoicing to an open-ended client 'looks good' sign-off with no review deadline."
+    instead: Include a 5-to-7-day deemed-acceptance clause in the quote, and if the day-to-day contact stalls, send a neutral fulfillment summary straight to Finance/AP or the CEO.
+    why: An open-ended approval gate lets a busy or indecisive middle manager freeze your cash flow indefinitely without ever formally rejecting your work.
+    proof: B2B agency owners on r/smallbusiness report PMs stalling milestone payouts near payroll by simply going silent—solved by a 5-7 day auto-acceptance window and escalating directly to finance leads.
+    src: https://www.reddit.com/r/smallbusiness/comments/1y40uda/how_do_you_handle_b2b_clients_who_delay_milestone/
+  - id: PERS-242
+    subdomain: invoice_collections
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: An overdue invoice hits Day 7 with zero payment and zero reply to your initial nudge
+    forbid: DO NOT keep sending passive emails alone after a client ignores your Day-1 reminder past Day 7 overdue.
+    instead: "Pick up the phone on Day 7 with a calm open question ('Just checking everything is alright with invoice 1043?'), agree on a date or split plan, and email a 2-line confirmation that same day."
+    why: Silence over email hides whether the customer is angry about a defect or short on cash—and letting six weeks pass without talking kills recovery odds.
+    proof: "TradePlanr's collection ladder shows emails are easily left unread, while a Day-7 phone call immediately distinguishes an unvoiced quality complaint from a cash squeeze needing a written payment plan."
+    src: https://tradeplanr.com/blog/how-to-chase-a-late-invoice-politely
   - id: PERS-053
     subdomain: interview_to_offer_leverage
     tier: B
@@ -1876,6 +2024,110 @@ walls:
     why: Because non-billable overhead (25% of AGI) and bench/PTO utilization gaps consume roughly 30-35 points of margin, pricing below a 50% delivery margin leaves mathematically zero room for 15-20% net profit.
     proof: Tony Wilson (Accquip) benchmarks 50-55% gross delivery margin as baseline decent and >60% as great for dev shops; Marcel Petitpas (Parakeeto) similarly sets >=50% P&L Delivery Margin as the non-negotiable threshold required to cover 20-30% overhead and preserve 20%+ net profit.
     src: https://www.parakeeto.com/blog/digital-marketing-agency-profit-margin/
+  - id: PERS-222
+    subdomain: job_exit_timing
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Leaving a steady salaried job on Day 1 to build an unproven business full-time
+    forbid: NEVER quit your salaried job before your side business proves paying demand or covers basic living bills
+    unless: You already hold 12+ months of personal cash in reserve AND signed customer contracts covering baseline living expenses
+    instead: Keep your day job and test the offer nights and weekends until 3 consecutive months of net profit match your rent and core bills
+    why: Needing a new business to pay your rent in Month 1 forces desperate pricing and panic pivots that kill young ventures before traction has time to arrive
+    proof: Steve Chou built Bumblebee Linens on the side to $100k+ first-year sales before his wife quit her $100k+ job; r/startups and r/smallbusiness founders repeatedly flag premature quitting as fatal
+    src: https://www.reddit.com/r/startups/comments/1h6bnj8/dont_quit_your_job_even_if_you_have_savings/
+  - id: PERS-223
+    subdomain: runway_planning
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Saving only 3 to 6 months of personal expenses before going full-time on a new business
+    forbid: DO NOT rely on a 3-to-6-month personal emergency fund as your full-time founder runway
+    unless: "A spouse or partner's steady income already covers 100% of your household fixed bills indefinitely"
+    instead: Stack 12 months of bare-bones personal living cash in a separate savings account before handing in your resignation notice
+    why: Watching savings drain with zero matching revenue triggers severe anxiety by Month 3 and forces you to abandon promising work or take bad deals right before traction hits
+    proof: Experienced bootstrappers on r/Entrepreneur and Indie Hackers (e.g. Jon Yongfook spending year 1 with near-zero revenue building Bannerbear) warn 3-6 months is an employee buffer while 12-18 months is founder survival runway
+    src: https://www.reddit.com/r/Entrepreneur/comments/1eyos2w/how_many_years_of_personal_finance_runway_is/
+  - id: PERS-225
+    subdomain: account_separation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Running early business receipts, customer payments, and personal groceries through one personal bank account
+    forbid: DO NOT commingle personal and business money in the same checking account or debit card, even on Day 1
+    instead: Open a dedicated business checking account today and transfer clean owner draws whenever moving money to your personal account
+    why: Mixing funds hides whether your shop is actually losing money, turns tax season into an expensive mess, and lets courts pierce your business liability shield
+    proof: "CPAs, bookkeepers, and shop owners on r/smallbusiness and r/tax cite commingling as the #1 Day-1 mistake that breaks entity liability shields and creates expensive tax-audit cleanup fees"
+    src: https://www.reddit.com/r/tax/comments/1ky1k73/mixing_business_and_personal_accounts/
+  - id: PERS-233
+    subdomain: deposits_upfront
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Taking on a multi-day service, trade, or creative project for a new client
+    forbid: NEVER roll a truck, block off multi-day calendar slots, or begin project work without collecting an upfront 30% to 50% deposit (or the state-allowed maximum plus first milestone).
+    unless: A quick single-visit service call or 1-hour repair where the total invoice equals a trip fee and no materials are bought.
+    instead: Write the deposit policy into every estimate and send an instant online pay link the moment the client says yes—wait until funds clear before locking dates.
+    why: Zero skin in the game invites last-minute cancellations, ghosting, and client foot-dragging, forcing you to float the job on your own cash or credit card.
+    proof: "AurenWell's contractor pricing guide and r/smallbusinessoperator discussions document that 25-50% upfront filters non-serious buyers; an Opinium/Direct Line survey also found 81% of UK tradespeople are owed late invoices averaging £6,210."
+    src: https://www.aurenwell.com/blog/how-much-deposit-should-contractors-ask-for
+  - id: PERS-234
+    subdomain: deposits_upfront
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: A job requires special-order doors, countertops, fabricated parts, or bulk job-specific supplies
+    forbid: NEVER order custom, made-to-order, or non-returnable materials on your own credit card or savings before the client pays for them in full.
+    unless: Standard commodity consumables you already keep on your truck and can return unopened for a 100% cash refund.
+    instead: Collect 100% of custom/special-order material costs upfront via a separate materials deposit invoice before placing the supplier order.
+    why: Suppliers do not accept returns on custom orders, so fronting materials turns a client cancellation or slow pay into an instant out-of-pocket cash loss.
+    proof: "AurenWell's deposit breakdown and Renno.pro's renovation cash-flow guide warn that custom items cannot be restocked, leaving solo tradespeople fronting £4,000+ of materials on £20,000 jobs on personal overdrafts if buyers stall."
+    src: https://www.aurenwell.com/blog/how-much-deposit-should-contractors-ask-for
+  - id: PERS-235
+    subdomain: milestone_stop_work
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: A scheduled progress payment or milestone invoice goes past its due date while work is ongoing
+    forbid: NEVER keep working on the next phase of a project when the client has not paid the previous milestone invoice on time.
+    unless: The client has an already-cleared retainer or funded escrow milestone covering the active phase.
+    instead: "Write a stop-work clause into your quote upfront and pause work politely the day a milestone is overdue: 'Work resumes as soon as Milestone 2 clears.'"
+    why: Giving free labor to someone already behind on bills signals that your payment terms are optional and digs a deeper financial hole right before final delivery.
+    proof: Operators on r/smallbusiness and r/freelance (including a $12k overdue server-migration case) report that continuing labor after a missed milestone erases your leverage and compounds uncollectible debt.
+    src: https://www.reddit.com/r/smallbusiness/comments/1yohzdr/at_what_point_do_you_pause_work_for_a_client_who/
+  - id: PERS-236
+    subdomain: invoice_collections
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: An invoice due date passes without payment appearing in your bank account
+    forbid: DO NOT wait a week or stay silent out of embarrassment when an invoice hits Day 1 overdue.
+    unless: Your accounting software already fired an automated Day-1 email/SMS reminder with a working payment link and you verified it did not bounce.
+    instead: "Send a warm, pre-written Day-1 'assumption-of-innocence' nudge with a 1-click card/ACH pay link ('Might have crossed in the mail—here is the link if easier')."
+    why: "Most Day-1 late payments are simple oversights or buried emails; waiting 2-3 weeks to avoid feeling awkward drops you to the bottom of the client's bill stack."
+    proof: "Intuit QuickBooks Small Business Insights and TradePlanr's trade collection ladder note 43-59% of small-business invoices run late, while Chaser's report shows firms chasing 90%+ of invoices promptly cut DSO sharply."
+    src: https://tradeplanr.com/blog/how-to-chase-a-late-invoice-politely
   - id: PERS-204
     subdomain: collections_stop_work
     tier: A
@@ -1906,6 +2158,35 @@ walls:
     why: Because fractional engagements carry 30–50% natural annual turnover, reactive churn management leaves zero runway to backfill lost retainers or prevent sudden utilization craters.
     proof: "Greg Alexander (Collective 54) treats key-client churn as a \"silent killer\" that cascades into utilization and morale damage, prescribing a proactive Red/Yellow/Green Stoplight Report to salvage yellow accounts early—crucial when Column Content benchmarks show 30–50% annual churn across fractional portfolios."
     src: https://www.collective54.com/blogs/safeguarding-your-boutique-professional-service-firm-identifying-and-mitigating-key-client-churn-risks
+  - id: PERS-237
+    subdomain: invoice_collections
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You complete a job or reach a billable milestone for a customer
+    forbid: NEVER send an invoice without a specific calendar due date, or wait days after finishing a job to send the bill.
+    unless: A commercial account with a mandatory corporate billing portal cycle already anchored to fixed calendar dates.
+    instead: "Send the invoice the exact day work finishes with an explicit calendar due date (e.g., 'Due by 12 September') and a direct card/bank payment link."
+    why: "Writing '30 days' without a calendar date invites arguments about when the clock started, and delaying invoicing signals to clients that getting paid is not urgent to you."
+    proof: Setstone and TradePlanr contractor guides explain that leaving due dates off homeowner invoices removes any legal clock for when payment is late, while every day of billing delay directly extends payout wait time.
+    src: https://setstonepay.com/blog/what-payment-terms-should-a-tradesperson-use/
+  - id: PERS-238
+    subdomain: cashflow_hygiene
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You receive your first customer payments or deposits as a new business owner
+    forbid: NEVER mix personal and business bank accounts or spend gross customer deposits before setting aside taxes and job costs.
+    instead: Open a dedicated business checking account plus a separate tax-reserve sub-account on Day 1 and transfer your estimated tax percentage out of every incoming payment immediately.
+    why: "Looking at one combined checking balance makes you feel richer than you are, causing you to spend tax money and next month's material budget on personal expenses."
+    proof: r/smallbusiness Year-1 postmortems repeatedly cite commingled personal/business accounts and unreserved tax cash as top beginner traps that wreck bookkeeping, pierce LLC liability protection, and trigger surprise tax crunches.
+    src: https://www.reddit.com/r/smallbusiness/comments/1xnlgmp/whats_the_biggest_bookkeeping_mistake_youve_seen/
   - id: PERS-181
     subdomain: scope_and_change_orders
     tier: B
@@ -1934,3 +2215,48 @@ walls:
     why: Enterprise procurement routinely slips 30-90 days or dies after verbal approval; pre-hiring full-time salaries converts hypothetical pipeline into guaranteed bi-weekly payroll burn that forces desperate, margin-destroying deal-taking
     proof: Dev shop postmortems and agency capacity benchmarks show payroll consumes 55-75% of revenue; carrying 3-5 unallocated salaried developers on the bench during a 60-day deal slip drains 3-month cash reserves in 60-90 days
     src: https://www.projectworks.com/blog/client-concentration-risk
+  - id: PERS-226
+    subdomain: premature_overhead
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Paying a designer or agency $2,000-$5,000 for a logo, custom website, and merch before landing paying customers
+    forbid: DO NOT spend thousands of dollars on logos, branding packages, or custom websites before your first 10 paying sales
+    unless: You are entering a regulated enterprise or luxury consumer category where brand polish is an explicit buyer gate
+    instead: Use a plain text wordmark, a free Google Business Profile, and a simple one-page site so you can sell customers this week
+    why: Customers pay to solve their immediate problem, not to admire your typography; premature branding burns survival cash on vanity work that proves zero demand
+    proof: Service operators on r/smallbusiness and r/sweatystartup routinely start with $0-$50 Canva or Fiverr logos and close $10k+ in early jobs via phone calls and local listings alone
+    src: https://www.reddit.com/r/smallbusiness/comments/vhzfv6/how_much_would_you_pay_for_a_good_logo_for_your/
+  - id: PERS-227
+    subdomain: equipment_capex
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Financing brand-new trucks, kitchen gear, or heavy machinery on Day 1 before your customer pipeline is full
+    forbid: DO NOT lock yourself into brand-new equipment financing on Day 1 when reliable used gear or rentals can do the job
+    unless: Equipment breakdown triggers steep contract penalties or used models lack mandatory safety warranties
+    instead: Buy inspected, reputable-brand used equipment in cash—or rent per job—until recurring revenue proves the asset pays for itself
+    why: New equipment depreciates 20-30% off the lot and locks you into fixed monthly debt payments that crush cash flow during slow early months
+    proof: Sweaty Startup and r/sweatystartup operators warn sinking $50k-$100k into new trucks or machinery chokes early cash flow, recommending reliable pre-owned brands instead
+    src: https://www.insta.page/the-sweaty-startup-summary
+  - id: PERS-230
+    subdomain: receivables_cash_flow
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Delivering work or inventory on Net 30/60 invoice terms without deposits when your business holds under 60 days of cash
+    forbid: NEVER act as a free bank for clients via Net 30/60 terms without deposits when your cash cushion is thin
+    unless: You have verified enterprise purchase orders and enough liquid working capital to absorb 90-day payment delays safely
+    instead: Require 50% upfront deposits, milestone billing, or card-on-file autopay before starting any project or shipping orders
+    why: Paper invoices look great while rent and payroll come due every two weeks; late-paying customers routinely push undercapitalized startups into insolvency
+    proof: U.S. Bank/SCORE cites poor cash flow in 82% of small business failures, and r/smallbusiness owners report profitable-on-paper shops failing under Net 30/60 payment delays
+    src: https://www.reddit.com/r/smallbusiness/comments/1gyu8dr/net_3060_is_killing_my_small_business_cash_flow/

@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Business & Chapter 11 Bankruptcies
 focus: SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths
 stats:
-  total: 472
+  total: 509
   code_provable: 38
-  informal_only: 434
-  diamond_s3: 143
+  informal_only: 471
+  diamond_s3: 152
 walls:
   - id: BIZ-496
     subdomain: unit_economics
@@ -1887,6 +1887,108 @@ walls:
     why: Subsidizing negative unit economics creates adverse selection where the heaviest users flock to the platform and turn every viral signup into accelerated cash burn.
     proof: "APM Spectacular Failures S1E2 (Lauren Ober, \"MoviePass begins with plenty of drama\"): MoviePass charged $9.95/mo unlimited while paying theaters ~$12+ per ticket (~$40+/user/mo cost); scaling to 3M users burned $20M-$40M+/mo and drove >$219M single-quarter net losses at HMNY before bankruptcy."
     src: https://www.spectacularfailures.org/episode/2019/06/21/moviepass-begins-with-plenty-of-drama
+  - id: BIZ-571
+    subdomain: cash_flow_survival
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: first_time_founder
+    if: You are about to commit personal savings to leases, custom LLC setups, software subscriptions, or branding before consistent sales
+    forbid: NEVER assume running out of cash is bad luck—it is usually the delayed bill for spending personal savings on Day-1 overhead before proving demand.
+    unless: A signed customer contract or pre-paid deposit already covers 100% of the fixed commitment you are about to sign.
+    instead: Guard your personal savings fiercely by keeping fixed monthly overhead near zero until customer revenue pays for every new expense.
+    why: "Cash exhaustion is the final symptom, not the root disease. When 77% of founders fund Day 1 from personal savings, every dollar spent \"playing house\" shortens the runway you need to survive until real sales catch up."
+    proof: BLS/SBA and Federal Reserve data (compiled by Agiled) show 77% of small businesses start on personal savings, ~20% fail in Year 1 (~50% by Year 5), and CB Insights finds 70% of shutdowns die running out of cash—driven 43% by poor market fit.
+    src: https://www.cbinsights.com/research/report/startup-failure-reasons-top/
+  - id: BIZ-575
+    subdomain: lease_personal_guarantee
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: wrong_regime
+    geo: US
+    role: first_time_founder
+    if: Signing commercial leases, SBA loans, or vendor credit lines under an LLC believing personal assets are shielded
+    forbid: DO NOT assume your LLC protects your personal savings or home after you sign a Personal Guarantee (PG)
+    unless: Your company has multi-year audited financials strong enough for the landlord or lender to waive the PG in writing
+    instead: Negotiate a larger refundable security deposit, a capped/rolling burn-off guarantee, or shorter lease terms instead of an uncapped multi-year PG
+    why: A Personal Guarantee bypasses the LLC corporate veil completely—when the business folds, landlords and lenders come straight after your personal bank accounts and assets
+    proof: r/smallbusiness threads on SBA 7(a) defaults and commercial leases document founders facing personal lawsuits and liens years after their LLC liquidated with zero assets
+    src: https://www.reddit.com/r/smallbusiness/comments/1e2d2r6/sba_7a_personal_guarantee_help/
+  - id: BIZ-579
+    subdomain: growth_cash_trap
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: Experiencing rapid sales growth, winning huge contracts, or doubling customer orders in one quarter
+    forbid: NEVER double order volume or payroll aggressively without modeling the cash lag between upfront costs and customer payouts.
+    unless: Unless customers prepay 100% upfront before you purchase inventory or schedule extra labor
+    instead: Stress-test working capital before accepting large volume spikes, demand deposits or shorter payment terms, and keep a liquid cash buffer for payroll timing gaps.
+    why: Counter-intuitively, rapid growth kills profitable startups because upfront inventory and weekly payroll double immediately while customer invoice cash lags 30 to 60 days behind.
+    proof: "Founders on r/smallbusiness (\"growing too fast and drowning in cash flow issues\") and One Park Financial note doubling a client base in one quarter often leaves less usable cash than before."
+    src: https://www.reddit.com/r/smallbusiness/comments/1r5ibeh/growing_too_fast_and_drowning_in_cash_flow_issues/
+  - id: BIZ-585
+    subdomain: silent_partners_debt
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Your partner has weak personal credit, so a landlord, lender, or equipment supplier asks only you to personally guarantee the debt.
+    forbid: NEVER sign a personal guarantee alone for 100% of a partnership lease, loan, or credit card while your partner signs nothing.
+    unless: "Unless you own 100% of the business or hold collateralized security over the partner's assets equal to their share of the liability."
+    instead: Require every equity owner to co-sign personal guarantees proportionally—or require non-signing partners to sign a binding personal indemnification backing their share of the debt.
+    why: Lenders do not care about your 50/50 split—they sue whoever signed the personal guarantee. If the partnership blows up, your partner can abandon the business unscathed while creditors garnish your personal wages and wreck your credit.
+    proof: "Partnership collapse threads on r/smallbusiness ('Business partnership gone bad, looking for advice') show sole personal guarantors stuck holding 100% of defaulted lease and credit-card debt after an uninsured partner walks away."
+    src: https://www.reddit.com/r/smallbusiness/comments/5227hq/business_partnership_gone_bad_looking_for_advice/
+  - id: BIZ-602
+    subdomain: pricing_and_unit_economics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Prospects accept almost every estimate immediately without pushing back or asking for cheaper options
+    forbid: DO NOT celebrate winning 80% to 100% of your price quotes—treat an effortless yes-rate as an urgent underpricing alarm
+    unless: Capacity-capped specialty work already clearing 50%+ net margins where you intentionally prefer zero price friction.
+    instead: Raise your rates 20%-30% on the next five quotes (using Good/Better/Best tiers) until roughly 30%-50% of bids walk away on price.
+    why: Contrary to beginner instinct, winning every bid proves you omitted overhead, insurance, and downtime—attracting worst-case buyers while starving margins.
+    proof: Essential Craftsman (Scott Wadsworth) teaches losing 30%-50% of bids is the survival benchmark; CB Insights links 19% of failures to broken unit economics.
+    src: https://www.youtube.com/watch?v=lV-fPCWdSEk
+  - id: BIZ-603
+    subdomain: focus_and_offer_discipline
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Your current offer hits its first slow month or uncomfortable rejection streak and a brand-new business idea suddenly looks way more exciting
+    forbid: DO NOT mistake sudden Year 1 urges to pivot or start a fresh venture for strategic insight—treat them as sales-avoidance traps
+    unless: After 50+ real sales conversations, data proves the core unit economics are physically impossible or the market problem does not exist.
+    instead: Ban yourself from starting anything new for 12 months, put the distraction in a notebook, and make 20 direct sales calls or follow-ups today.
+    why: Shiny-object syndrome feels like fresh strategy, but it is usually your brain dodging the discomfort of daily selling and resetting compounding progress.
+    proof: r/Entrepreneur shiny-object threads and Nick Huber note pivoting is subconscious sales avoidance; CB Insights/BLS show persistence past Year 1 beats resets.
+    src: https://www.reddit.com/r/Entrepreneur/comments/113e3l6/shiny_object_syndrome_in_business_and_acquiring/
   - id: BIZ-140
     subdomain: startup_cash_flow_contingency
     tier: A
@@ -2233,6 +2335,56 @@ walls:
     why: Thin-margin physical businesses lack absorption room for input inflation, so a single commodity shock flips gross margin negative overnight and turns working capital into personal debt.
     proof: "Mixergy interview (Andrew Warner & Gary Nealon): Before building RTA Cabinets, Nealon raised ~$250k for a dollar-store venture where an oil spike drove plastic COGS up 50-60% in the first two months, collapsing margins and leaving him with ~$1.5M in personal debt and bankruptcy by age 30."
     src: https://mixergy.com/interviews/how-did-gary-nealon-go-from-bankruptcy-to-building-a-company-that-will-make-a-projected-40m-this-year/
+  - id: BIZ-569
+    subdomain: day0_validation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: "You have limited savings, no steady business income yet, and are tempted to launch a novel \"cool\" concept nobody sells locally"
+    forbid: "DO NOT spend your savings as a first-time founder on a \"fun\" unproven idea that requires investors or inventing a new market."
+    unless: You already have 12+ months of personal living runway and can afford to lose 100% of your capital testing a moonshot.
+    instead: Start a proven, unsexy business where customers already pay competitors today, and beat them by answering fast and showing up on time.
+    why: Inventing buyer demand from scratch is brutal even for funded teams. Entering a proven market where people already pay means you only have to execute basic service better than sloppy incumbents.
+    proof: "Nick Huber (Sweaty Startup, who scaled 3 companies to 50–180+ employees) warns that beginners not already making $20k/month gamble away their scarcest resource—time—on unproven \"fun\" models instead of proven cash-flow businesses."
+    src: https://www.sweatystartup.com/blog/are-you-chasing-status-or-cashflow-why-fun-ideas-arent-profitable-businesses
+  - id: BIZ-584
+    subdomain: silent_partners_debt
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: You and a partner share customer payments through a business bank account, Stripe, Square, or invoicing software.
+    forbid: NEVER leave one business partner with unchecked control over bank transfers, merchant payout routing, and bookkeeping.
+    instead: Require two-person approval on bank transfers above a low threshold, keep independent read-only bank and processor logins with instant alerts, and reconcile statements weekly.
+    why: Trust is not an accounting control. By the time a trusting founder realizes customer payouts were diverted to a separate account or drained, the cash is already gone and legal recovery costs more than the balance.
+    proof: "Small-business disaster posts on r/smallbusiness ('How screwed am I? Business partner routing...') document rogue partners opening secret secondary bank accounts, rerouting customer payouts, and locking co-owners out of the books."
+    src: https://www.reddit.com/r/smallbusiness/comments/1n4n5gx/how_screwed_am_i_business_partner_routing/
+  - id: BIZ-591
+    subdomain: client_concentration
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: "You serve 3 different brands/teams owned by one corporation, or run traffic across Instagram, Facebook, and Meta Ads Manager as your \"three channels.\""
+    forbid: "NEVER count separate departments of one parent company—or multiple accounts on one parent ad platform—as \"diversified\" revenue."
+    unless: Each subsidiary holds legally independent budgets and contracts that cannot be frozen by a single parent-company directive.
+    instead: Roll up concentration by ultimate parent entity and parent platform so no single parent company exceeds 20% of revenue and no single ad/marketplace parent owns your survival.
+    why: "One corporate budget freeze or one parent-level Business Manager ban wipes out all those \"separate\" streams in a single afternoon."
+    proof: Turnpoint Strategies warns billing multiple departments under one corporate parent is still a single point of failure that buyers discount 20-40% at exit; Meta Business Manager bans disable Instagram and Facebook ads simultaneously.
+    src: https://turnpointstrategies.com/insights/concentration-risk-small-business/
   - id: BIZ-156
     subdomain: trademark_dispute_insolvency_leverage
     tier: B
@@ -4829,6 +4981,191 @@ walls:
     why: Exogenous demand spikes pull forward future cohorts rather than permanently lifting baseline adoption, leaving owned factories and fixed logistics capacity stranded with massive depreciation and carrying costs once orders mean-revert.
     proof: "Peloton postmortem: After surging to a $50B market peak in Jan 2021, Peloton committed to its Peloton Output Park Ohio plant and expanded warehousing; when demand normalized, unsold inventory gluts forced 2,800 job cuts (Feb 2022), $800M annual cost cuts, and a 94% valuation crash to ~$3B."
     src: https://www.whatjobs.com/news/the-business-mistake-that-cost-peloton/
+  - id: BIZ-564
+    subdomain: day0_validation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    if: You plan to spend months quietly building a product, app, or automated back-office before talking to buyers
+    forbid: DO NOT build software, bulk inventory, or automated workflows in secret for 3–6 months before selling a manual version.
+    unless: Regulatory safety or medical hardware certification physically prohibits delivering a manual prototype first.
+    instead: Sell the promised outcome today via cold calls, Craigslist, or Facebook Groups and fulfill the first 5 orders completely by hand.
+    why: Building in secret locks in your wrong guesses about pricing, features, and customer objections. Selling manually first forces contact with reality on Week 1 and reveals what buyers actually pay for.
+    proof: Starter Story case studies document founders like Mike Hillel (SunHaven) starting with direct cold calls and zero ad spend, and retail/service founders validating demand on Craigslist and Facebook Groups before building websites or automation.
+    src: https://www.starterstory.com/blog/how-to-cold-call-a-guide-for-founders
+  - id: BIZ-573
+    subdomain: predatory_lending_mca
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: wrong_regime
+    geo: US
+    role: first_time_founder
+    if: Facing a sudden cash crunch and being offered fast 48-hour funding from a Merchant Cash Advance lender
+    forbid: NEVER take a Merchant Cash Advance (MCA) with daily or weekly bank withdrawals to plug a cash-flow hole
+    instead: Cut overhead immediately, negotiate vendor payment plans, or visit a local bank/credit union rather than signing daily ACH debits
+    why: Factor rates like 1.3x hide 60-100%+ effective APRs, daily ACH pulls drain cash on slow days, and Confession of Judgment clauses let lenders freeze your accounts
+    proof: Small business owners on r/smallbusiness report losing 20-30% of daily gross revenue to stacked MCAs, forcing profitable-on-paper shops into Subchapter V or Chapter 7 bankruptcy
+    src: https://www.reddit.com/r/smallbusiness/comments/17xkapc/merchant_cash_advances_nearly_sank_our_small/
+  - id: BIZ-574
+    subdomain: personal_collateral_heloc
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: wrong_regime
+    geo: US
+    role: first_time_founder
+    if: Opening a Home Equity Line of Credit (HELOC) or collateralizing your primary residence to launch or rescue a business
+    forbid: NEVER pledge your family home or tap a HELOC to fund an unproven business or bail out a losing shop
+    unless: You are acquiring stabilized real estate or a proven multi-year cash-flowing business with hard asset liquidation value exceeding the loan
+    instead: Ring-fence your home equity permanently and shut down or downsize the business before risking the roof over your family
+    why: "Lower mortgage-backed rates mask catastrophic downside: when the business fails, commercial losses convert straight into foreclosure risk on your home"
+    proof: Founders on r/smallbusiness and r/Bankruptcy describe losing $100k-$300k in HELOC equity pumped into failing restaurants and franchises, trapping families in distressed home sales
+    src: https://www.reddit.com/r/smallbusiness/comments/16ddv15/the_downfall_of_my_business_why_i_regret_taking/
+  - id: BIZ-576
+    subdomain: sunk_cost_exit
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_insolvency_restructuring_ch11
+    stpa: overdone
+    geo: global
+    role: first_time_founder
+    if: Running a business for 6+ months where per-unit gross margins cannot cover rent and labor even with higher volume
+    forbid: NEVER keep injecting personal savings or new debt into a losing business just to avoid admitting a sunk cost
+    unless: A verifiable one-time permitting or buildout delay caused the red ink while unit-level gross margins are already strongly positive
+    instead: Set a hard cash-loss stop-loss limit today—if unit economics stay negative by that date, close or pivot before debt compounds
+    why: "Most bankrupt small-business owners say their biggest regret wasn't trying—it was throwing good personal equity after a broken model until nothing was left"
+    proof: CB Insights post-mortems show running out of cash drives 38%+ of shutdowns, and r/Bankruptcy founders regret waiting 12-24 months too long, turning $15k losses into $200k+ bankruptcies
+    src: https://www.cbinsights.com/research/report/startup-failure-reasons-top/
+  - id: BIZ-578
+    subdomain: profit_vs_cashflow
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Checking your monthly Profit & Loss report and seeing strong net income while bills loom
+    forbid: NEVER mistake a profitable Profit & Loss (P&L) statement for spendable cash in your bank account.
+    unless: Unless 100% of your sales settle instantly in cash with zero accounts receivable or inventory lag
+    instead: Toggle your P&L to cash basis when evaluating liquidity, and inspect your unpaid A/R Aging report right next to your live bank balance before spending.
+    why: "Under accrual reporting, sending a $15,000 invoice books $15,000 of paper profit immediately—even when the client pays 45 days late and you cannot cover Friday's payroll."
+    proof: "U.S. Bank and SCORE report 82% of small business failures stem from cash flow failure, and the Fed's 2026 Employer Firms report found 56% of loan applicants needed cash just for operating expenses."
+    src: https://www.oneparkfinancial.com/blog/why-82-percent-of-small-businesses-fail-because-of-cash-flow
+  - id: BIZ-586
+    subdomain: personal_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: overdone
+    geo: US
+    role: first_time_founder
+    if: A commercial landlord demands a personal guarantee (PG) on a 3-to-5-year lease for a new LLC or corp.
+    forbid: NEVER sign an unlimited multi-year personal guarantee on a commercial lease that puts your house and personal savings on the line.
+    unless: Unless you have no other location options and the lease term is short enough that your worst-case remaining rent exposure is fully covered by cash you can afford to lose.
+    instead: Negotiate a Good Guy Guarantee (ending liability when you vacate with notice), a 2-to-3-year burn-off clause, or 3-6 months extra security deposit instead of an unlimited PG.
+    why: Your LLC shields you from business debts except when you sign a personal guarantee, which pierces that protection and turns a failed shop into personal ruin.
+    proof: Commercial real estate operators on r/CommercialRealEstate and r/smallbusiness warn that full PGs expose personal homes, cars, and savings if the business fails, recommending Good Guy Guarantees or rolling burn-off caps instead.
+    src: https://www.reddit.com/r/CommercialRealEstate/comments/1fcke5a/what_is_a_reasonable_personal_guarantee_for/
+  - id: BIZ-588
+    subdomain: payroll_economics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: "Calculating whether your business has enough cash flow and job margin to afford Employee #1"
+    forbid: NEVER budget your first hire using only their hourly wage without adding employer burden and supervision drag.
+    unless: You hold at least 3-6 months of full burdened payroll reserves in the business bank account to absorb slow weeks.
+    instead: "Add ~25-35% on top of base wages for payroll taxes, workers' comp, insurance, gear, and software, and confirm added weekly revenue beats total cost before hiring."
+    why: "Unbudgeted workers' comp bills, employer payroll taxes, and week-one ramp drag quickly drain thin cash reserves and can bankrupt a micro-business that only works when every day is booked."
+    proof: "Yardova's worked cost breakdown shows an $18/hr helper actually costs $23/hr (+28% burden, or $690/week for 30 hrs plus $250 extra supplies), requiring ~$1,400/week in extra jobs just to net $460 before your supervision time."
+    src: https://www.getyardova.com/blog/hiring-your-first-employee-service-business
+  - id: BIZ-589
+    subdomain: worker_classification
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: US
+    role: first_time_founder
+    if: Bringing on your first worker in a US service, trade, or local business and wanting to avoid payroll paperwork
+    forbid: NEVER classify a helper you schedule, train, and equip as a 1099 contractor or pay them cash under the table.
+    unless: The worker is a genuinely independent licensed business with their own insurance, tools, multiple clients, and control over how and when work is done.
+    instead: "Speak with an accountant and insurance agent before day one, set up formal W-2 payroll (e.g., Gusto) and workers' compensation coverage, and pay legally from hour one."
+    why: "If you set the hours, provide the truck or tools, and direct how work is done, calling them a 1099 won't protect you from back taxes, labor fines, or a business-ending injury lawsuit."
+    proof: "Operators on r/sweatystartup (\"Dont make these common mistakes when starting\") and Yardova's guide warn that misclassifying controlled helpers as 1099s triggers IRS/state back taxes, penalties, and uninsured injury liability."
+    src: https://www.reddit.com/r/sweatystartup/comments/hjnzdc/dont_make_these_common_mistakes_when_starting/
+  - id: BIZ-598
+    subdomain: focus_and_offer_discipline
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    if: You are under $10,000/month in revenue during Year 1-2 and feel tempted to add a second service line or side hustle
+    forbid: NEVER chase 2 or 3 different side businesses or offers at once before pushing one offer past $10,000/month
+    unless: Expand to a second offer only after your first offer runs profitably on documented systems without daily founder firefighting.
+    instead: "Dump every new idea into a 'parking lot' note, pick one offer for one specific buyer, and execute only that offer until it clears $10k/month reliably."
+    why: Splitting finite Year 1 hours, money, and local SEO authority across three half-baked offers guarantees all three stay broke and burn you out.
+    proof: r/sweatystartup & r/Entrepreneur postmortems show multi-category Year 1 startups confuse Google and buyers; BLS/SBA data shows 20.4% fail in Year 1.
+    src: https://www.reddit.com/r/sweatystartup/comments/1hmpooi/starting_a_multicategory_small_biz_any_advice/
+  - id: BIZ-599
+    subdomain: customer_feedback_loops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: Customers complain about delivery, ask the same confused question, or walk away without buying after hearing your pitch
+    forbid: NEVER brush off customer complaints or sales objections without writing them down and fixing the root cause
+    unless: After logging delivery proof to fight chargebacks, ignore obvious bad-faith scammers trying to extort free work.
+    instead: "Log every complaint and 'no' word-for-word in a single running sheet and fix the #1 recurring friction point every Friday afternoon."
+    why: Every unrecorded complaint quietly kills future referrals and conversions, whereas early customer friction is free consulting on how to keep buyers.
+    proof: Starter Story founder Nathan Barry grew ConvertKit by mining Mailchimp user complaints; CB Insights cites 35%-42% of failures stem from no market need.
+    src: https://www.starterstory.com/stories/content-creator
+  - id: BIZ-600
+    subdomain: cash_flow_hygiene
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: US
+    role: first_time_founder
+    if: Your first few busy months bring in strong gross revenue and you feel tempted to hire fast or upgrade your lifestyle
+    forbid: DO NOT celebrate top-line revenue while flying blind without weekly cash-flow tracking and an emergency reserve
+    instead: Track cash-in, cash-out, gross margin, and equipment/tax reserves every single week in a 10-line sheet and bank 6-12 months of lean runway first.
+    why: Growing top-line sales with unbudgeted repairs, slow-paying clients, and tax bills creates a busy-but-broke cash crunch that forces shutdown.
+    proof: SBA/Fed studies link 82% of failures to cash-flow mismanagement; SevenRooms/Restaurant Boss and UpFlip warn early revenue euphoria sinks new shops.
+    src: https://sevenrooms.com/blog/6-common-mistakes-made-by-first-time-restaurant-owners-how-to-avoid-them/
   - id: BIZ-056
     subdomain: capex_working_capital_death_spiral
     tier: A
@@ -6144,6 +6481,57 @@ walls:
     why: If a buyer finds one trusted provider and books direct forever, marketplace LTV dies after transaction one; if supply consists of a few large incumbents, suppliers dictate terms and compress platform take rates to near zero.
     proof: "NFX Network Effects Bible & First Round Review (Casey Winters): Expedia earns most profit on fragmented hotels rather than concentrated airlines; hair-salon marketplaces fail from low frequency + 1-salon loyalty driving off-platform disintermediation, while Zillow bridged 1-2x/lifetime purchases via Zestimate retention."
     src: https://www.nfx.com/post/network-effects-bible
+  - id: BIZ-583
+    subdomain: pricing_floor
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: You have kept your customer prices frozen for two or more years because nobody has complained.
+    forbid: NEVER leave your rates frozen for multiple years while your materials, labor, insurance, and software costs quietly climb.
+    unless: You are locked into a signed multi-year fixed-price contract that already includes an explicit cost-escalation clause or upfront margin buffer.
+    instead: Schedule an automatic 5% to 10% annual price review every January (or at contract renewal) and notify recurring clients 30 days ahead.
+    why: Even 4% to 6% annual inflation compounds silently; if you never adjust prices, you are giving yourself an automatic pay cut every 12 months until a busy month yields zero net profit.
+    proof: r/smallbusiness owners who waited 3+ years to raise prices found their effective margin had shrunk so badly from rising labor and software costs that only a 30-40% catch-up hike saved profitability.
+    src: https://www.reddit.com/r/smallbusiness/comments/1x40gbo/i_finally_raised_my_prices_after_3_years_and_half/
+  - id: BIZ-587
+    subdomain: equipment_financing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: omitted
+    geo: US
+    role: first_time_founder
+    if: You are financing restaurant/shop equipment through a lease or buying used gear in place inside a second-generation space.
+    forbid: "NEVER sign a \"hell or high water\" equipment lease or pay an outgoing tenant for kitchen gear without checking who owns it."
+    unless: Unless you obtain a written bill of sale signed off by the landlord releasing any security interest and confirming zero liens.
+    instead: "Verify landlord equipment ownership and UCC liens before buying in-place assets, and refuse non-cancellable \"hell or high water\" equipment leases."
+    why: "Buying gear the seller doesn't legally own leads to instant disputes with the landlord, and \"hell or high water\" leases legally force full payments even on broken machines."
+    proof: We Sell Restaurants and Neufeld Legal report outgoing tenants selling kitchen gear that defaulted back to the landlord, while Restaurant Dive and The Restaurant Boss warn against rigid POS/equipment financing contracts that keep billing even if equipment fails or the shop closes.
+    src: https://blog.wesellrestaurants.com/selling-a-restaurant-7-deadly-mistakes-you-dont-want-to-make-on-your-equipment-list
+  - id: BIZ-601
+    subdomain: founder_burnout_and_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: global
+    role: first_time_founder
+    if: You hit Months 6 to 12 working 70-80 hours weekly as sole technician, dispatcher, salesperson, and bookkeeper
+    forbid: NEVER treat 80-hour weeks doing $15/hour admin and cleanup chores as a badge of honor until you burn out
+    unless: Short 1-to-2-week seasonal peaks with a pre-scheduled recovery break afterward.
+    instead: Record 3-minute screen or phone videos of your three most repetitive weekly admin chores today and hand off or automate the lowest-value task first.
+    why: First-year founders rarely quit because customers vanished; they quit because unsystematized busywork turned ownership into a 24/7 minimum-wage prison.
+    proof: Tommy Mello (A1 Garage, $200M+) warns being the best tech/dispatcher caps growth; r/Entrepreneur Year-1 threads show Month-6/12 burnout triggers quitting.
+    src: https://www.reddit.com/r/Entrepreneur/comments/1rnrizp/1_year_into_my_business_and_my_brain_keeps_saying/
   - id: BIZ-091
     subdomain: customer_discovery
     tier: B
@@ -6300,6 +6688,126 @@ walls:
     why: "Courts interpret \"transfer\" in non-recourse carve-outs broadly enough to capture termination of ancillary agreements tied to the mortgaged property, converting routine operational contract changes into full personal recourse."
     proof: "In J.E. Robert Co. v. Signature Properties, LLC, 2010 WL 796774, at *13 (Conn. Super. Ct. Feb. 3, 2010), the borrower terminated a parking agreement it had been required to execute at origination; the Connecticut Superior Court broadly construed \"transfer of any part of the property\" to include terminating the ancillary parking agreement without lender consent, triggering personal recourse."
     src: https://www.diamondmccarthy.com/wp-content/uploads/2020/12/nonrecourse_carve_outs_badboy_guaranties_and_personal_liability_webinar.pdf
+  - id: BIZ-562
+    subdomain: vanity_overhead
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    confirmations: 2
+    if: "You are launching a brand-new small business and haven't landed your first 5 paying customers yet"
+    forbid: DO NOT spend weeks or $1,000+ designing logos, color palettes, and brand guidelines before 5 strangers have paid you.
+    unless: You are opening a regulated storefront or franchise that legally requires approved signage before opening doors.
+    instead: Pick a clear descriptive name, make a free text-only header or spend under $50, and go pitch real buyers today.
+    why: Customers on Day 1 do not buy your logo; they buy a solution to an urgent problem from someone who answers and shows up. Every week spent tweaking fonts is a week without cash or buyer feedback.
+    proof: Practitioners on r/sweatystartup warn that obsessing over logos and palettes before the first 5 sales generates $0 revenue while burning startup savings; Nick Huber recommends keeping early logos cheap ($299 max) and focusing on sales first.
+    src: https://www.reddit.com/r/sweatystartup/comments/1yvlk3h/how_did_you_get_your_first_paying_customers_for_a/
+    extra_src:
+      - https://www.reddit.com/r/smallbusiness/comments/1m6714z/after_building_websites_for_20_startups_here_are/
+  - id: BIZ-565
+    subdomain: cash_flow_survival
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    confirmations: 2
+    if: "A new customer verbally approves your quote and asks you to start right away while \"accounting processes the check\""
+    forbid: DO NOT start work, schedule labor, or buy materials for a client before their upfront deposit has actually cleared.
+    unless: You are billing an established enterprise vendor account under an audited net-30 purchase order and have 6+ months of cash reserve.
+    instead: Collect a 30%–50% deposit via card or cleared transfer upfront and tie your official start date strictly to cleared funds.
+    why: Clients who delay a small deposit are the exact clients who stall or vanish on the final invoice. Starting on good faith turns you into an interest-free bank for the customer and drains your working capital.
+    proof: "Veteran operators on r/smallbusiness enforce \"no deposit, no work,\" while QuickBooks/Fed data (via Agiled) shows 56% of small businesses carry unpaid invoices averaging $17,500 and 82% of small-business failures cite cash flow problems."
+    src: https://www.reddit.com/r/smallbusiness/comments/1x8hm35/do_you_start_work_before_the_deposit_hits_be/
+    extra_src:
+      - https://www.reddit.com/r/smallbusiness/comments/17aq64m/advise_regarding_deposits/
+  - id: BIZ-566
+    subdomain: cash_flow_survival
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: US
+    role: first_time_founder
+    confirmations: 2
+    if: You begin collecting revenue or paying expenses for your business and already have a personal checking account
+    forbid: NEVER mix personal and business money in the same bank account or pay personal living bills directly from business funds.
+    unless: You are only testing a $0 prototype with zero external revenue and zero third-party transactions yet.
+    instead: "Open a dedicated business checking account before taking customer money, and move personal funds into it strictly as logged Owner's Contributions."
+    why: Mixing accounts hides whether your business is actually profitable or surviving off your day-job paycheck, creates brutal tax-season audits, and voids the legal separation protecting your personal house and savings.
+    proof: "Small-business owners and attorneys on r/smallbusiness and Disruptive Strategy warn that commingling funds destroys bookkeeping clarity at tax time and lets plaintiffs' lawyers pierce the LLC liability veil in a lawsuit."
+    src: https://www.reddit.com/r/smallbusiness/comments/1jnhyct/mingling_accounts_bad_idea/
+    extra_src:
+      - https://www.reddit.com/r/Banking/comments/1cz5yzv/got_yelled_at_by_a_customer_because_he_tried/
+  - id: BIZ-568
+    subdomain: partnership_risk
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    confirmations: 2
+    if: You and a friend or co-founder decide to team up and split ownership equally on Day 1
+    forbid: NEVER go 50/50 into business with a friend on a handshake without a written agreement defining roles, vesting, and buyouts.
+    unless: You remain a solo owner and pay your friend as an hourly contractor or commission-only salesperson on clear invoices.
+    instead: Set a 51/49 tie-breaker or written deadlock, vesting, and buyout clause on paper before spending a dollar or taking a client.
+    why: Friendships survive good times and die in 50/50 deadlocks when money gets tight or effort becomes lopsided. Without a written exit and tie-breaker, neither partner can fire the other or steer the company.
+    proof: r/smallbusiness partnership postmortems and business counsel (Disruptive Strategy) show unwritten 50/50 splits deadlock completely when one partner pulls 80% of the weight or disagrees on cash, forcing costly legal breakups or shutdowns.
+    src: https://www.reddit.com/r/smallbusiness/comments/1ghznb6/should_you_have_5050_partnership_in_business/
+    extra_src:
+      - https://www.reddit.com/r/smallbusiness/comments/1wdo5s6/5050_business_partner_has_done_essentially_zero/
+  - id: BIZ-570
+    subdomain: cash_flow_survival
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    confirmations: 2
+    if: A client wants you to begin a custom job, freelance project, or recurring service after a quick phone call or coffee chat
+    forbid: DO NOT start client work on verbal promises without a written scope, fixed price, and payment schedule signed or confirmed.
+    unless: It is a small standardized retail or walk-in transaction paid 100% upfront at the register or online checkout.
+    instead: Send a plain 1-page scope listing exact deliverables, exclusions, price, and due dates and require written approval before starting.
+    why: "Memories diverge the moment a job gets bumpy. Without a written scope, every extra request becomes \"part of what we talked about,\" destroying your hourly margin and risking non-payment."
+    proof: Practitioners across r/freelance and r/smallbusiness report that skipping written agreements routinely turns flat-fee jobs into endless unpaid revisions and disputed final invoices that cost more to collect than the job paid.
+    src: https://www.reddit.com/r/freelance/comments/1jaqal3/should_i_move_forward_without_a_contract_or/
+    extra_src:
+      - https://www.reddit.com/r/smallbusiness/comments/17crpsg/someone_is_trying_to_pay_me_in_a_way_i_havent/
+  - id: BIZ-597
+    subdomain: capex_and_runway
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    confirmations: 2
+    if: You are outfitting a new service, trade, or shop business in Year 1 with tight startup capital
+    forbid: NEVER finance a brand-new truck or buy $20,000+ of top-shelf equipment before proving steady customer demand
+    unless: Buying new with a warranty makes sense only if downtime costs exceed the loan payment and you hold 6+ months of operating cash reserves.
+    instead: Buy a 3-to-10-year-old used vehicle with maintenance records, start with mid-tier or used tools, and rent specialty gear per job until cash flow pays for upgrades.
+    why: Heavy monthly equipment payments crush cash flow during slow weeks, and beginners inevitably drop, scratch, or outgrow early gear anyway.
+    proof: r/sweatystartup operators warn $20k-$50k upfront gear debt sinks Year 1 shops; The Restaurant Boss notes unbudgeted equipment upkeep drains early cash.
+    src: https://www.reddit.com/r/sweatystartup/comments/17sulll/advice_for_those_starting_now/
+    extra_src:
+      - https://www.getjobber.com/academy/lawn-care/the-lawn-squad/
   - id: BIZ-378
     subdomain: churn_retention
     tier: S
@@ -6610,6 +7118,140 @@ walls:
     why: Customer-hostile penalty fees disguise churn fragility as profit until a frictionless competitor triggers rapid defection across thousands of fixed-lease stores.
     proof: "Blockbuster strategy autopsy (Stratrix): Peak footprint of 9,094 stores and 84,300 staff plus $800M in annual late-fee revenue (2000) led leadership to reject a $50M Netflix buyout; late fees plunged to $134M by 2010 and Blockbuster filed Chapter 11 with $1.46B in debt."
     src: https://www.stratrix.com/the-fall/why-blockbuster-collapsed-a-strategy-autopsy
+  - id: BIZ-563
+    subdomain: vanity_overhead
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    if: You are about to hire a web designer or spend a month building a full multi-page site for an unvalidated business
+    forbid: DO NOT build or pay $3,000–$15,000 for a custom multi-page website before you have closed real paying strangers manually.
+    unless: Your core product is self-serve e-commerce or SaaS where checkout itself is the only delivery channel—in which case use a basic $29 template.
+    instead: Launch a single one-page site or Google Business Profile with what you do, who it helps, and one giant Call Now or Request Quote button.
+    why: "A 10-page website feels productive while hiding whether anyone actually wants your offer. Until you prove strangers will pay, extra pages just slow down the one action you need: a call, quote, or checkout."
+    proof: Experienced owners on r/sweatystartup and r/smallbusiness emphasize the 3-second rule on a one-page site or Google profile first, noting founders routinely spend thousands on polished sites that finish the month with zero sales.
+    src: https://www.reddit.com/r/smallbusiness/comments/1uun2ba/i_spent_1000_on_google_ads_with_zero_sales_then_i/
+  - id: BIZ-572
+    subdomain: credit_card_debt
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: bad_timing
+    geo: global
+    role: first_time_founder
+    if: Putting inventory, ads, or payroll on personal credit cards before proving profitable unit economics
+    forbid: NEVER max out personal credit cards or stack balance transfers to fund an unproven first business idea
+    unless: You use a 0% promo card strictly for short-term inventory backed by a confirmed purchase order you can pay off in cash anytime
+    instead: Cap early experiments to spare cash you can lose completely, and require real customer sales to pay for the next inventory batch
+    why: Card APRs of 20-30% compound faster than first-year margins and saddle you with crushing personal debt long after the shop closes
+    proof: Failed owners on r/Bankruptcy and r/smallbusiness report ending up with $50,000 to $100,000+ in personal credit card debt after floating losing payroll and inventory across 10-15 cards
+    src: https://www.reddit.com/r/Bankruptcy/comments/wamtr6/how_to_keep_my_business_with_10m_in_revenue_but/
+  - id: BIZ-577
+    subdomain: spending_controls
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: global
+    role: first_time_founder
+    if: Seeing a healthy cash balance in your business checking account and eyeing a new purchase
+    forbid: "NEVER approve equipment, inventory, or hiring spend based solely on today's checking account balance."
+    unless: Unless the purchase is already budgeted inside a separate Operating Expenses account with taxes and payroll segregated
+    instead: Subtract upcoming payroll, tax reserves, rent, and due vendor bills from your checking balance—and check a simple 13-week forecast—before committing any cash.
+    why: "Today's bank balance shows yesterday's cleared deposits, not next Friday's payroll or tax obligations; spending from raw balance triggers overdrafts and emergency debt."
+    proof: "Intuit's State of Small Business Cash Flow study found 32% of small businesses could not pay vendors, loans, or employees due to cash shortfalls, and 69% lose sleep over cash."
+    src: https://investors.intuit.com/news-events/press-releases/detail/282/quickbooks-study-cash-flow-woes-mean-a-third-of-small-businesses-cant-make-payroll-pay-bills
+  - id: BIZ-580
+    subdomain: cost_accounting
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: You are building your price list by looking at what two or three competitors charge online or over the phone.
+    forbid: "NEVER copy a competitor's price list without first calculating your own hourly, material, and overhead costs."
+    unless: You use competitor quotes strictly as a market ceiling check after confirming your own cost floor already clears a healthy profit margin.
+    instead: List every material, drive-time minute, software fee, insurance bill, and your own target hourly wage to find your true break-even floor before looking at competitor rates.
+    why: "Your competitor may have paid-off equipment, a spouse's health insurance, cheap bulk suppliers, or—most commonly—they are blindly guessing too and quietly losing money on every job."
+    proof: r/smallbusiness and Essential Craftsman contractor breakdowns warn that copying competitors is often the blind leading the blind, trapping new founders in unprofitable work when their real overhead differs.
+    src: https://www.reddit.com/r/smallbusiness/comments/1tjw0sq/when_did_you_realize_your_pricing_was_wrong_and/
+  - id: BIZ-581
+    subdomain: owner_compensation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: You are pricing jobs when you work alone and plan to just keep whatever cash is left over at the end of the month.
+    forbid: DO NOT leave your own salary out of your job pricing or treat leftover bank balance as profit.
+    instead: Assign yourself a real market hourly or manager wage (such as $30-$60/hour depending on your trade) and add it as a non-negotiable labor cost on every single quote.
+    why: If you exclude your wage, you cannot ever afford to hire a helper to replace yourself on the tools, and you end up working 60-hour weeks in a stressful job paying less than minimum wage.
+    proof: Start Small Think Big and r/smallbusiness postmortems report solo founders working 50-60 hours/week for roughly $14/hour effective take-home before fixing their pricing to include owner labor.
+    src: https://www.reddit.com/r/smallbusiness/comments/1931wzx/pay_yourself_or_lessen_overhead/
+  - id: BIZ-582
+    subdomain: cost_accounting
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: US
+    role: first_time_founder
+    if: You are quoting a job by adding up supplies and the hours you spend physically doing the work in front of the customer.
+    forbid: NEVER quote a job based only on direct materials and on-site labor without baking in non-billable time and overhead.
+    instead: Add a fixed overhead percentage or hourly burden to every quote covering drive time, quoting unpaid leads, card processing fees (2.9%), insurance, tools, gas, and admin hours.
+    why: A 3-hour on-site job actually consumes 5 to 6 hours once you count driving, prepping, invoicing, and fixing callbacks; ignoring overhead quietly drains every dollar of apparent profit.
+    proof: Mobilization Funding and Start Small Think Big contractor cost audits show unbilled travel, insurance, tool replacement, merchant fees, and admin hours routinely wipe out 20-35% of assumed job profit.
+    src: https://mobilizationfunding.com/the-top-bidding-mistakes-contractors-make-and-how-to-fix-them/
+  - id: BIZ-590
+    subdomain: client_concentration
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: overdone
+    geo: global
+    role: first_time_founder
+    if: One whale customer, wholesale buyer, or retainer account grows past 25% of your monthly income.
+    forbid: NEVER let a single client exceed 25% to 40% of your total revenue without aggressively building replacements.
+    unless: You are intentionally operating as a solo contractor on a short-term fixed-date project with zero fixed overhead or payroll commitments.
+    instead: Cap any single client near 15-20% of revenue by keeping weekly outbound sales running and raising rates or tightening terms on oversized legacy accounts.
+    why: When one buyer pays 40% of your bills, they dictate lower prices and slow payments, and a 30-to-60-day cancellation leaves your fixed rent and payroll intact while income vanishes.
+    proof: Turnpoint Strategies documented an agency owner whose 38%-revenue client gave 60 days notice, leaving him unable to make payroll; losing a 30% client flips a 15% net-margin business into a net loss in one month.
+    src: https://turnpointstrategies.com/insights/concentration-risk-small-business/
+  - id: BIZ-592
+    subdomain: direct_sales_and_leads
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: omitted
+    geo: global
+    role: first_time_founder
+    if: A prospective customer calls your business number or submits a quote request during working hours
+    forbid: NEVER let inbound sales calls go to generic voicemail for hours or route Year 1 leads to a clunky bot
+    unless: Use a vetted live human receptionist only while physically on a roof, under a sink, or operating machinery.
+    instead: Answer the phone live whenever safe, or call and text every missed lead back within 5 to 10 minutes before they dial a competitor.
+    why: Local and service buyers call down the list until a real person picks up, so an unanswered ring wastes every dollar spent earning that lead.
+    proof: r/smallbusiness service operators warn clunky automated bots kill trust while live answers or under-10-minute callbacks win the booking.
+    src: https://www.reddit.com/r/smallbusiness/comments/1lvmec8/ai_answering_service_is_it_worth_it/
   - id: BIZ-368
     subdomain: shoulder_season_capex_squeeze
     tier: A

@@ -3,16 +3,16 @@ title: Marketing, Distribution, Brand & Growth Loops
 regime: Regime A — Metric Exists (CAC, Payback, Incrementality, Organic Share, Conversion)
 backbone: Positioning & Category -> Channel Selection -> Paid Acquisition & Creative -> Organic/SEO/UGC/Creator -> Conversion & Funnel -> Attribution & Brand Equity
 stats:
-  total: 306
-  diamond_s3: 69
+  total: 318
+  diamond_s3: 73
   code_provable: 6
-  informal_only: 300
-  stpa: {omitted: 91, wrong_regime: 127, bad_timing: 41, overdone: 47}
+  informal_only: 312
+  stpa: {omitted: 92, wrong_regime: 131, bad_timing: 48, overdone: 47}
 stages:
   - stage: 01_positioning_category_brand
     title: 1. Positioning, Brand Architecture & Rebrands
     criterion: Distinctiveness, Recall, Zero Brand Dilution
-    count: 44
+    count: 47
     diamond_s3: 5
     walls:
       - id: MKT-202
@@ -490,6 +490,22 @@ stages:
         why: Mirroring retail store floor plans inside product engineering severs feedback loops with niche practitioners, leaving everyday workhorse categories exposed to hyper-focused vertical challengers.
         proof: "Acquired Podcast (\"Nike\", July 2023): As Nike ($51B revenue, 60% wholesale / 40% direct, 44% gross margin vs Adidas 46%) reorganized from sport-specific units into men's/women's/kids' under outsider CEO John Donahoe, focused running insurgents Brooks, On, and Hoka each scaled past $1B annual revenue run-rates."
         src: https://www.acquired.fm/episodes/nike
+      - id: MKT-388
+        subdomain: vanity_overhead
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: first_time_founder
+        if: You are starting a local trades, cleaning, landscaping, or delivery service and want your vehicle to look established
+        forbid: NEVER drop $3,000–$5,000+ on a full custom truck or van wrap before your service business has steady weekly cash flow.
+        unless: You already have recurring monthly routes and spare profit sitting in the bank after paying yourself and core bills.
+        instead: Put $100–$300 removable magnetic signs or plain cut-vinyl lettering with your name, service, and phone number on the doors instead.
+        why: A wrap looks great in your driveway, but it does not make the phone ring on Day 1. Spending $4,000 on vinyl before locking down customers steals cash you need for fuel, materials, and surviving slow weeks.
+        proof: Commercial wrap pricing (Katazoom) runs $3,000–$5,000+ for a full wrap ($1,200+ partial), and r/PoolPros and r/smallbusiness operators warn that wraps drain startup cash while rarely generating immediate inbound jobs on their own.
+        src: https://katazoom.com/blog/are-vehicle-wraps-worth-it-for-small-businesses/
       - id: MKT-093
         subdomain: behavioral_economics_problem_solving
         tier: B
@@ -564,6 +580,22 @@ stages:
         why: "Prospects neither care about nor retain multi-sentence mission statements; without a 1–2 word label (e.g., \"the real estate guy\" or \"digital business builder\"), the market cannot repeat your identity back and word-of-mouth reinforcement collapses."
         proof: "Alex Hormozi (\"Why direct response marketers get rich...not wealthy\") on compressing brand recall to one or two words like \"digital business builder\" rather than a declarative mission statement."
         src: https://www.youtube.com/watch?v=Ec41cSp_tWc
+      - id: MKT-394
+        subdomain: brand_overbuilding
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: Setting up a new local service or B2B offer before you have signed a single paying client.
+        forbid: DO NOT spend thousands of dollars or weeks building a custom website and bespoke logo before making your first sale.
+        unless: Your product is regulated enterprise work where formal procurement requires full brand and compliance collateral up front.
+        instead: Put up a clean one-page site or Google Business Profile with an inexpensive logo, what you do, your service area, and your phone number in one weekend, then start selling Monday.
+        why: New founders use logo and website perfectionism to hide from rejection, draining startup cash on branding nobody sees while zero revenue comes in.
+        proof: "Nick Huber's Sweaty Startup painting startup guide and r/smallbusiness first-year mistake threads emphasize using a cheap logo and basic one-page site so founders launch fast instead of burning weeks and cash on custom branding."
+        src: https://www.sweatystartup.com/blog/home-painting-startup-guide
       - id: MKT-293
         subdomain: localization_social_proof
         tier: B
@@ -579,11 +611,27 @@ stages:
         why: Mittelstand buyers optimize for long-term vendor stability and risk minimization; US-only references and English-only support prove you lack commitment to their operational reality.
         proof: Wouter van de Velde (SellSuccessfully DACH playbook, €120K+ deals) and ChangeMy.AI market-entry analysis emphasize that German buyers evaluate 30+ criteria, discount US startup logos, and treat native German support during CET hours plus EU hosting as baseline requirements.
         src: https://sellsuccessfully.io/blog/european-b2b-saas-sales-playbook/
+      - id: MKT-389
+        subdomain: vanity_overhead
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: You are preparing to meet early prospects or hand out contact details in your first month of business
+        forbid: DO NOT order 1,000+ business cards, custom stationery, or branded shirts before you have closed paying customers.
+        unless: You are exhibiting at a paid trade show or local event where handing out a physical leave-behind is mandatory.
+        instead: "Save your number directly into the prospect's phone via text on the spot, or print 50 cheap cards only after your first paid job."
+        why: Most early founders pivot their positioning or pricing within 30 days of real selling. Buying boxes of branded print early wastes money and creates a false feeling of having done marketing.
+        proof: "Experienced founders on r/smallbusiness flag bulk business cards and branded stationery as classic \"playing house\" procrastination—cards end up trashed when your offer, name, or phone setup changes after early sales calls."
+        src: https://www.reddit.com/r/smallbusiness/comments/4itsel/starting_my_own_nonmedical_homecare_business_need/
   - stage: 02_channel_market_fit
     title: 2. Channel-Product Fit, Platform Risk & Distribution
     criterion: Marginal CAC, Channel Concentration Risk
-    count: 24
-    diamond_s3: 2
+    count: 26
+    diamond_s3: 3
     walls:
       - id: MKT-228
         subdomain: icp_channel_mismatch
@@ -615,6 +663,22 @@ stages:
         why: Once a whale account dominates revenue or infrastructure, purchasing managers and compliance lawyers dictate your roadmap over end users, turning focused software into bloated checkbox soup and leaving cash flow hostage to one renewal.
         proof: "37signals REWORK Podcast (\"The Biggest Customer Conundrum\", Dec 2024): DHH & Jason Fried saw a single Campfire customer (Twitter, 5,000 seats consuming 50% of servers on a $100/mo plan, immediately agreeing to $5,000/mo) pull them into concierge bondage; Slack's settings showed 100+ checkboxes traced to individual enterprise deals."
         src: https://37signals.com/podcast/biggest-customer-conundrum/
+      - id: MKT-397
+        subdomain: partner_referrals
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: Entering a local market with zero brand awareness and needing steady referrals without spending on ads.
+        forbid: NEVER rely solely on cold knocking individual consumers when nearby non-competing businesses already talk to your exact buyers daily.
+        unless: Your business sells anonymous online impulse goods with no local or B2B partner ecosystem.
+        instead: Visit 10 complementary local businesses this week (such as dog groomers for pet-waste removal or property managers for cleaning) and set up a simple referral swap.
+        why: One aligned local partner sends pre-trusted buyers repeatedly at zero acquisition cost, beating hundreds of cold knocks to skeptical homeowners.
+        proof: "Nick Huber's Sweaty Startup and UpFlip networking guides highlight partnering with adjacent local businesses (dog groomers, daycares, property managers, fence installers) to generate Day-1 warm referrals with zero ad spend."
+        src: https://www.upflip.com/blog/business-networking-groups
       - id: MKT-084
         subdomain: franchise_rule_extraterritorial_limit
         tier: S
@@ -741,6 +805,22 @@ stages:
         why: Loyal followers and beginner developers boost launch posts and claim free utilities out of curiosity or goodwill, masking a fatal persona mismatch where the audience does not yet suffer the monetizable problem—collapsing paid checkout conversion to near zero.
         proof: "Florin Pop (47QXbPGyzBI) got viral X hype on BClips.ai (built in 7 days) yet made only $18 from 2 sales (\"the launch worked, but the validation didn't\"), and saw hundreds of free SocialRevenue.io signups fail to convert because his audience was beginner devs, not experienced creators."
         src: https://newsletter.florin-pop.com/p/our-first-saas-launch-of-2026
+      - id: MKT-398
+        subdomain: channel_consistency
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: You launch a practical acquisition channel like cold calling, local SEO, or email outreach and see slow traction in the first 14 days
+        forbid: DO NOT abandon a boring direct-response channel after two weeks just because it failed to go viral or feel exciting
+        unless: Adjust the offer or audience earlier only if 100+ real target buyers explicitly tell you they do not have the problem you solve.
+        instead: Commit to 90 days of scheduled, batched daily outreach reps on that single channel and track replies and booked calls weekly before judging it.
+        why: Marketing has no angry client waiting at the door, so beginners mistake normal 14-day silence for failure and keep resetting back to day one.
+        proof: r/AskMarketing and r/smallbusiness founders show beginners quit channels at week 2 due to delayed payoff while boring 90-day reps build steady pipeline.
+        src: https://www.reddit.com/r/AskMarketing/comments/1q05j2i/why_do_many_beginners_quit_digital_marketing_early/
       - id: MKT-103
         subdomain: b2b_channel_scaling
         tier: A
@@ -915,8 +995,8 @@ stages:
   - stage: 03_paid_ads_creative_unit_econ
     title: 3. Paid Acquisition, Ad Fraud, Creative & ROAS
     criterion: Incremental ROAS, 30-Day Payback, Ad-Fraud Loss %
-    count: 71
-    diamond_s3: 24
+    count: 74
+    diamond_s3: 25
     walls:
       - id: MKT-195
         subdomain: ad_fraud_incentives
@@ -1277,6 +1357,22 @@ stages:
         why: CPA and ROAS are lagging downstream outcomes. Rotating out healthy ads during a checkout bug, variant stockout, or unannounced client homepage redesign destroys working top-of-funnel assets and leaves the real conversion leak unfixed.
         proof: "Barry Hott (Foxwell Digital NYC, citing Nuts.com and Tushy) showed minor homepage changes, stockouts, and SEO shifts swing ROAS/CPA overnight while creative stays healthy; GetHookd's fatigue protocol confirms rising CPA with steady CTR indicates a landing page or offer failure, not ad fatigue"
         src: https://www.foxwelldigital.com/blog/insights-on-creative-testing-structure-and-q4-optimization
+      - id: MKT-393
+        subdomain: database_reactivation
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: Your appointment calendar or shop revenue dips unexpectedly next week or next season
+        forbid: DO NOT panic-buy cold ads or discount coupons during a slow week before messaging your past customers.
+        unless: You opened last week and genuinely have fewer than 20 past customers or quotes in your database—then focus on outbound local outreach and Google Maps reviews.
+        instead: Send a helpful check-in or seasonal maintenance text/email blast to past customers and unconverted quotes in your CRM before spending a cent on cold ads.
+        why: Cold buyers take days or weeks to trust you and compare quotes, whereas past happy buyers already know your quality and book within hours of a friendly reminder.
+        proof: UpFlip operator playbooks and r/sweatystartup founders stress that acquiring new customers costs 5x more than retaining existing ones, and SMS/email reactivation blasts to past clients reliably fill slow schedule gaps.
+        src: https://www.upflip.com/blog/client-management-software
       - id: MKT-147
         subdomain: audience_qualification_copy
         tier: A
@@ -1292,6 +1388,25 @@ stages:
         src: https://www.youtube.com/watch?v=JDR-R--4HhM
         extra_src:
           - https://www.youtube.com/watch?v=kGfzLjPNsBU
+      - id: MKT-390
+        subdomain: paid_acquisition
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        confirmations: 2
+        if: You have zero organic sales yet and think buying $500–$1,000 in paid ads will jump-start customers overnight
+        forbid: DO NOT pay for Google or Meta ads before validating your pitch face-to-face and proving your landing page converts in 3 seconds.
+        unless: You are running a tightly capped $100–$500 local demand test with direct call tracking after confirming your exact offer converts manually.
+        instead: Spend $0 on ads until 5 strangers have bought from manual outreach, then use their exact words as your headline and clear Call Now CTA.
+        why: Paid traffic only multiplies what already works; sending clicks to an untested offer multiplies zero by a thousand dollars. Manual outreach teaches you the exact objection and buying trigger for free.
+        proof: r/smallbusiness postmortems document beginners burning $1,000+ on Google Ads for zero sales because visitors hit unclear offers, stock-photo trust gaps, and weak mobile CTAs that were never tested on real buyers first.
+        src: https://www.reddit.com/r/smallbusiness/comments/1uun2ba/i_spent_1000_on_google_ads_with_zero_sales_then_i/
+        extra_src:
+          - https://www.upflip.com/niche-finder/laundromat
       - id: MKT-062
         subdomain: ftc_ad_agency_joint_liability
         tier: S
@@ -1436,6 +1551,22 @@ stages:
         why: The ad auction exhausts cheap converters first; a polite blended ROAS conceals that every incremental rupee is buying negative-margin cold clicks, while impatient edits trap ad sets in perpetual Learning Limited noise.
         proof: "GoHND's Ankit Prajapati demonstrates scaling spend from ₹30k at 3.0x ROAS to ₹60k at 2.4x blended ROAS yields only ₹54k extra revenue (1.8x marginal ROAS), while 3-day stacked edits trigger Meta learning resets and Day-2 panic cuts lock in false negatives under COD/RTO lag."
         src: https://www.gohnd.com/blog/meta-ads-break-when-you-scale/
+      - id: MKT-399
+        subdomain: direct_response_over_brand
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: You run a 1-person or micro Year 1 shop deciding how to spend your first $1,000-$5,000 in overhead and marketing
+        forbid: NEVER copy $100M corporations by buying brand-awareness ads, billboards, PR, or fancy offices when you need cash sales
+        unless: Lease prime retail space or buy broad awareness media only after direct demand exceeds capacity and you hold 6+ months of cash runway.
+        instead: Work from home or a cheap bay and put every marketing dollar and hour into direct outreach, Google Business Profile, and trackable cash-closing offers.
+        why: "Big-company brand awareness burns cash with zero immediate return; in Year 1, unmeasured impressions do not pay next Friday's bills."
+        proof: UpFlip case studies and SBA/Fed data show 82% of SMB failures involve cash-flow exhaustion; Nick Huber stresses direct cash sales over vanity branding.
+        src: https://www.nickhuber.com/content/businesses-i-hate
       - id: MKT-042
         subdomain: unit economics & retention-adjusted CAC
         tier: A
@@ -1927,8 +2058,8 @@ stages:
   - stage: 04_organic_seo_content_ugc
     title: 4. Organic, SEO, Influencers, UGC & Build-in-Public
     criterion: Qualified Intent %, Viral K-Factor, Cohort Retention
-    count: 58
-    diamond_s3: 16
+    count: 61
+    diamond_s3: 18
     walls:
       - id: MKT-291
         subdomain: naver_ecosystem_seo
@@ -2160,6 +2291,38 @@ stages:
         why: Generic editorial posts get outranked by high-DR incumbents and paid ads stop working the moment spend pauses, whereas interactive micro-tools capture high-intent searchers directly.
         proof: Bhanu Teja (SiteGPT) spent $0 on ads and built 50+ micro free tools targeting Ahrefs keywords with KD < 10 and >1,000 monthly searches (under 5 min each in Cursor), driving 90% of Google traffic and $500K+ total revenue.
         src: https://www.youtube.com/watch?v=Adl5_lJfkEE
+      - id: MKT-392
+        subdomain: review_conversion_psychology
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: first_time_founder
+        if: You or a technician wrap up a great job while standing face-to-face with a pleased customer
+        forbid: "DO NOT send generic 'please review our company' emails weeks later when you can ask in person for the technician or owner."
+        unless: The customer prefers privacy or declines a photo—respect that immediately and still send the direct review link with your name.
+        instead: "Ask if they'd leave a Google review mentioning you or the technician by name, snap a quick photo together by the finished work or truck, and text them the direct link on the spot."
+        why: Generic post-job corporate emails get ignored at tiny response rates, whereas a warm human ask plus a photo makes customers eager to help the person who solved their problem.
+        proof: Tommy Mello (A1 Garage Door Service) scaled $1M+ in 10 months using a review system where technicians ask on-site with a personal photo, noting customers leave reviews for people they liked—not faceless logos—and photos make reviews stick.
+        src: https://www.sterlingsky.ca/grow-a-home-services-business-an-interview-with-tommy-mello/
+      - id: MKT-400
+        subdomain: channel_consistency
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: You are spending 10+ hours a week filming short-form trend videos hoping one viral clip will rescue flat Year 1 sales
+        forbid: NEVER chase viral views on TikTok or Reels as a substitute for targeted buyer outreach and conversion fixes
+        unless: Consumer impulse products under $40 whose exact target demographic actively buys straight from in-app short-form video shops.
+        instead: Cut broad trend posting and spend that exact time talking to 10 target buyers daily, fixing checkout friction, and serving boring high-intent niches.
+        why: Viral views overwhelmingly pull global non-buyers and wrong age groups, exhausting you on vanity metrics while zero qualified leads enter your pipeline.
+        proof: r/SocialMediaMarketing founders report hitting millions of Reel/TikTok views with near-zero sales while boring utility niches on Starter Story hit $100k+.
+        src: https://www.reddit.com/r/SocialMediaMarketing/comments/1ia11xo/stop_creating_content_nobody_watched_heres_what/
       - id: MKT-177
         subdomain: site_reputation_abuse
         tier: S
@@ -2668,6 +2831,22 @@ stages:
         why: Static insights screenshots are trivially photoshopped and engagement pods fool surface engagement-rate math; when a sponsored post generates zero site traffic or sales, the brand fires the agency rather than the creator
         proof: CHEQ and University of Baltimore (Prof. Roberto Cavazos) estimated influencer fraud costs brands $1.3 billion annually (~15% of global spend); HypeAuditor and Modash benchmarks show static media kits routinely hide loop-giveaway spikes, bot comments, and engagement-pod inflation
         src: https://www.cbsnews.com/news/influencer-marketing-fraud-costs-companies-1-3-billion/
+      - id: MKT-391
+        subdomain: google_reviews
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: A customer smiles, praises your work, or completes payment for a finished service or in-store purchase
+        forbid: NEVER let a happy customer leave or finish paying without directly asking them for a Google review.
+        unless: The customer is visibly dissatisfied or has an unresolved issue—fix the problem completely before ever asking for a review.
+        instead: Ask them right then for a quick Google review and immediately text them your direct one-tap Google Business Profile review link.
+        why: Unhappy customers post angry reviews unprompted while happy customers stay silent; without systematic asking, your Google Maps score gets dragged down by outliers.
+        proof: r/sweatystartup founders and Tommy Mello emphasize that satisfied customers simply forget to leave reviews unless prompted immediately via a direct link right after job completion.
+        src: https://www.reddit.com/r/sweatystartup/comments/16ckzhi/collecting_reviews/
       - id: MKT-336
         subdomain: account_management
         tier: A
@@ -3679,7 +3858,7 @@ stages:
   - stage: 06_attribution_measurement_pr
     title: 6. Attribution, Incrementality & Reputation/PR Backfire
     criterion: True Lift vs Last-Click, Streisand/Osborne Risk
-    count: 40
+    count: 41
     diamond_s3: 11
     walls:
       - id: MKT-187
@@ -4216,6 +4395,22 @@ stages:
         why: Client-side purchase tags miss 15%-25% of completed orders when users close tabs during 3DS/PayPal redirects or block scripts, corrupting ROAS bidding and causing agencies to pause profitable ad campaigns while scaling losing ones
         proof: Choozr analytics audits show browser-only GA4 vs. Shopify revenue gaps routinely hit 15%-25% (vs. 2%-5% acceptable variance) due to PayPal/3DS redirect drop-offs, closed tabs, and ad blockers; Ansh Agrawal (Datalyze, 150+ startup audits) confirmed browser tags also miss server-side subscription renewals and delayed bank debits
         src: https://choozr.co/insights/why-your-ga4-and-shopify-revenue-dont-match-and-how-to-fix-it
+      - id: MKT-395
+        subdomain: vanity_metrics
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: Posting Reels, TikToks, or Instagram grids to promote your new business and getting likes or views.
+        forbid: DO NOT treat social media likes, views, followers, or friend compliments as proof that strangers will pay you money.
+        unless: You are monetizing an entertainment or media audience directly through sponsorships where views are the product.
+        instead: Measure validation strictly by paid orders or deposits, and ask prospects what they last paid to fix this problem rather than asking if they like your idea.
+        why: Likes and polite compliments are free and trending content pushes your posts to entertainment scrollers rather than buyers facing an urgent, paid problem.
+        proof: An r/smallbusiness founder reported getting 170+ Instagram visitors from posts with 0 sales, while r/StartBusiness discussions highlight that polite praise costs nothing and masks zero buyer intent.
+        src: https://www.reddit.com/r/smallbusiness/comments/1t4qgqs/got_170_visitors_from_instagram_and_still_made_0/
       - id: MKT-300
         subdomain: d2c_platform_roas_vs_cm3
         tier: A

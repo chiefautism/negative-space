@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Real Estate & Construction
 focus: Structural collapses, defective materials, liens, zoning & leveraged busts
 stats:
-  total: 396
+  total: 407
   code_provable: 46
-  informal_only: 350
-  diamond_s3: 84
+  informal_only: 361
+  diamond_s3: 87
 walls:
   - id: REAL-009
     subdomain: electrical_diagnostics
@@ -1097,6 +1097,51 @@ walls:
     why: Mixing capital leasing outlays above the line corrupts cap-rate NOI valuation, while omitting future renewal TI/LCs under current construction inflation severely overstates distributable cash flow.
     proof: Adventures in CRE (A.CRE) CapEx and Net Effective Rent guides demonstrate that placing TI/LCs below the line and modeling multi-generation lease renewals with Boolean logic prevents distorted cap-rate valuations and overstated cash flows.
     src: https://www.adventuresincre.com/capital-expenditures-cre-underwriting/
+  - id: REAL-607
+    subdomain: site_selection
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are choosing a walk-in retail, coffee, or restaurant storefront and comparing rent across opposite sides of the same street.
+    forbid: DO NOT pick a cheaper storefront across the street without counting foot traffic on both sidewalks at your actual operating hours.
+    unless: Unless your business is strictly appointment-only or delivery-driven with zero reliance on walk-in impulse traffic.
+    instead: Stand outside and count pedestrian passersby on both sides during morning, lunch, and evening windows—picking the side anchored by sun/shade patterns, transit stops, and easy parking.
+    why: Saving 15% on rent by taking the dead side of the street destroys top-line walk-in volume far faster than the rent discount ever saves.
+    proof: Urban retail lease data cited by LeaseLens shows micro-geography—morning/evening sun exposure, transit stops, and curb cuts—frequently drives up to 80% of foot traffic onto one side of a street while leaving the opposite side dead.
+    src: https://leaselens.org/blog/restaurant-lease-red-flags
+  - id: REAL-608
+    subdomain: equipment_capex
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: You run a daily-route trades, hauling, or mobile service business where one vehicle is your entire revenue engine.
+    forbid: "DO NOT buy a beat-up $5,000 marketplace clunker work truck if a single breakdown cancels your week's billed jobs."
+    unless: Unless you are mechanically skilled enough to do same-night repairs yourself and keep a cheap backup vehicle ready.
+    instead: Skip both $80k brand-new trucks and worn-out clunkers; target clean, pre-electronic or fleet-liquidated used trucks (such as Penske or Enterprise liquidations) or lightly used warranted models, and inspect them with a mechanic.
+    why: "On a one-truck operation, the true cost of a cheap breakdown isn't the mechanic's invoice—it is cancelled jobs, refund demands, and permanently burned local reputation."
+    proof: "Experienced owners on r/smallbusiness and r/sweatystartup warn that cheap marketplace clunkers trigger a \"cascade of repair costs\" and lost client trust from missed jobs, recommending clean Penske/Enterprise fleet liquidations or slightly used warranty-backed trucks instead."
+    src: https://www.reddit.com/r/Entrepreneur/comments/p1hcfr/work_truck_buy_lease_or_finance/
+  - id: REAL-609
+    subdomain: commercial_leasing
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: You are signing a commercial sublease or taking over a previously built-out retail or restaurant unit.
+    forbid: DO NOT assume a second-generation space or sublease protects you from surprise code upgrades, demolition bills, or sudden lockouts.
+    unless: "Unless you negotiate an explicit Non-Disturbance Agreement (NDA) with the landlord, cap code-compliance work on the landlord, and confirm surrender in \"broom-clean\" current condition."
+    instead: "Strike \"compliance with laws\" and \"return to original condition\" demolition clauses, verify master-tenant rent payment status, and obtain direct written landlord consent before moving in."
+    why: Generic boilerplate can legally stick you with bringing an old building up to modern ADA/fire codes at move-in and paying to gut the space back to bare walls when you leave.
+    proof: Commercial tenant guides from TheSpacePlace, Krieg DeVault, and Retail Specialists document tenants forced to pay for ADA restroom/sprinkler upgrades, costly exit tear-outs, and sudden lockouts when master tenants default on subleases.
+    src: https://thespaceplace.net/are-you-losing-money-10-common-pitfalls-for-commercial-tenants-to-avoid/
   - id: REAL-480
     subdomain: valve_winterization
     tier: B
@@ -4189,6 +4234,36 @@ walls:
     why: Piles transfer stress bulbs downward below their tips; even if sand at the pile toe resists bearing failure, increased vertical stress plus dewatering pore-pressure drop squeezes water slowly out of deeper soft clay, causing multi-year differential settlement and structural tilt.
     proof: "Practical Engineering (Grady Hillhouse, 'What Really Happened at the Millennium Tower?'): 950 friction piles stopped at 80 ft in Colma Sand above Old Bay Clay; accelerated consolidation from dewatering sank SF's 58-story Millennium Tower >16 in and tilted it >12 in (vs. 4-6 in predicted)."
     src: https://practical.engineering/blog/2021/11/10/what-really-happened-at-the-millennium-tower
+  - id: REAL-605
+    subdomain: commercial_leasing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: Your draft commercial lease assigns HVAC maintenance to the tenant.
+    forbid: "NEVER sign lease wording that says \"tenant shall maintain the HVAC system in good working order\" without a dollar cap."
+    unless: Unless the HVAC unit was installed brand new at lease commencement and its warranty covers parts and compressor replacement for the full lease term.
+    instead: Cap tenant HVAC responsibility to routine servicing and repairs up to a set limit (such as $500 per incident), and assign full unit replacement to the landlord.
+    why: "To a tenant \"maintain\" sounds like changing filters, but legally it can force you to buy a brand-new $20,000 rooftop unit for a building you do not own."
+    proof: "The Leasing Lawyers and r/Entrepreneur HVAC threads note that landlords and courts treat broad \"maintain\" clauses as \"repair and replace,\" sticking new tenants with $10,000-$30,000+ rooftop unit replacements on aging equipment."
+    src: https://theleasinglawyers.com/post/commercial-lease-repairs-responsibility
+  - id: REAL-606
+    subdomain: buildout_permitting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: You are leasing a space that requires a build-out, change of use, or municipal permits before opening.
+    forbid: NEVER let the rent clock start before municipal building permits and health approvals are actually issued.
+    unless: Unless the unit is already permitted for your exact occupancy class and requires zero structural, plumbing, hood, or electrical work.
+    instead: Insert a written zoning/permit contingency allowing penalty-free exit if permits fail, and tie rent commencement to permit issuance plus an explicit build-out free-rent period.
+    why: City permit queues move at government speed, not startup speed, and paying full rent on a locked construction site drains opening working capital fast.
+    proof: Small-business owners on r/smallbusiness report expecting city permits in 4-6 weeks only to wait 4-12 months while bleeding thousands in monthly rent before serving a single customer.
+    src: https://www.reddit.com/r/smallbusiness/comments/1rsnx79/commercial_leasing_red_flags/
   - id: REAL-263
     subdomain: sponsor_underwriting_audit
     tier: B
@@ -4745,6 +4820,81 @@ walls:
     why: Bank balances look artificially inflated right after client deposits or construction loan draws; by the time an untracked framing or MEP overrun drains the account, the margin is already gone.
     proof: "Journal of Light Construction (JLC) 'Cost to Complete: An Essential Monthly Metric' & 'Job Costing for Survival': builders managing off checking balances miss estimating slippage until project cash runs dry mid-build."
     src: https://www.jlconline.com/management/financial-management/cost-to-complete-an-essential-monthly-metric_o
+  - id: REAL-599
+    subdomain: bootstrapping_validation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are launching your first food, retail, or local storefront business with zero prior sales history.
+    forbid: NEVER sign a 3-to-5-year commercial storefront or restaurant lease before proving customers will pay for your product.
+    unless: "Unless you already operate profitable pop-ups or wholesale accounts whose verified weekly volume exceeds the lease's break-even sales."
+    instead: Validate demand first via a weekend pop-up, farmers market booth, commissary/ghost kitchen, or short sublease until weekly demand outgrows it.
+    why: Long-term rent is an unyielding fixed cost; if your menu, pricing, or concept misses local demand, a primary lease locks you into years of rent bleed after cash runs out.
+    proof: Restaurant and retail operators profiled in NineGuides case studies and Retail Specialists report bypassing 5-to-10-year primary lease liabilities and six-figure build-outs by validating menus and workflows in pop-ups, farmers markets, and shared commissaries first.
+    src: https://nineguides.com/case-studies/pop-up-to-permanent/
+  - id: REAL-600
+    subdomain: overhead_discipline
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are starting a mobile trade, hauling, detailing, landscaping, or local service business from scratch.
+    forbid: NEVER lease a commercial office, warehouse, or shop space on Day 1 when your service or trade can operate from home.
+    unless: Unless residential HOA rules, municipal zoning, or customer-facing licensing legally prohibit storing tools or vehicles at home.
+    instead: Start from your home garage, driveway, or a cheap fenced storage yard, and spend early cash on getting customers via Google Business Profile and local outreach.
+    why: Fixed commercial rent adds zero revenue on Day 1 and turns every slow winter or off-week into an existential cash-burn crisis.
+    proof: Sweaty Startup (Nick Huber) and r/sweatystartup operator threads show solo trades, junk-hauling, and mobile detailing founders starting with zero commercial rent out of garages and moving to cheap edge-of-town flex space only after steady cash flow arrives.
+    src: https://www.reddit.com/r/sweatystartup/comments/1c3u1kf/truck_and_trailer_business/
+  - id: REAL-601
+    subdomain: equipment_capex
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are buying your first service truck, cargo van, or hauling vehicle for a new trades business.
+    forbid: NEVER finance a brand-new $60k-$80k work truck on Day 1 just to look established to customers.
+    unless: Unless you have guaranteed multi-year contract volume and a zero-downtime requirement where a manufacturer warranty prevents lost revenue exceeding the payment.
+    instead: Buy a clean, mechanically sound used truck or trailer with cash or minimal debt, and keep repair reserves instead of taking on heavy monthly truck payments.
+    why: New commercial vehicles lose steep value immediately and saddle a young business with rigid debt service before cash flow stabilizes.
+    proof: "Operators on r/personalfinance, r/Entrepreneur, and r/sweatystartup report severe buyer's remorse from immediate off-the-lot depreciation and being underwater on new truck loans during slow months, favoring used Ford F-250/350s or Chevy Silverados paid in cash."
+    src: https://www.reddit.com/r/personalfinance/comments/1xuxbno/bought_a_brand_new_truck_regret_it_now_damage/
+  - id: REAL-603
+    subdomain: site_selection
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are evaluating a retail, trades, or food unit in a strip center or urban corridor.
+    forbid: "NEVER sign a commercial lease relying on a broker's or landlord's verbal promise about zoning or customer parking."
+    unless: Unless your business is purely appointment-free B2B storage/dispatch where municipal industrial zoning is already confirmed in writing.
+    instead: Verify municipal zoning for your exact use in writing with the city and lock dedicated customer parking counts plus an Exclusive Use clause into the lease.
+    why: A space that fails municipal use zoning or lacks guaranteed customer parking cannot legally open or sustain customer turnover.
+    proof: Commercial lease postmortems from LeaseLens and National Law Review warn that unallocated parking gets eaten by neighboring tenants and missing exclusive-use clauses let landlords lease next door to direct competitors.
+    src: https://leaselens.org/blog/restaurant-lease-red-flags
+  - id: REAL-604
+    subdomain: lease_due_diligence
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You are preparing to sign a lease on an existing commercial building or second-generation retail/restaurant unit.
+    forbid: "NEVER accept a commercial space \"as-is\" without hiring your own mechanical, electrical, and plumbing inspector first."
+    unless: Unless the landlord delivers brand-new, permitted mechanical systems with transferable manufacturer warranties verified in the lease exhibits.
+    instead: Pay an independent HVAC/MEP technician or kitchen engineer to inspect rooftop units, electrical panels, and plumbing before signing, and require landlord delivery warranties in writing.
+    why: "Landlords rarely volunteer the true age or code defects of hidden building systems, and an \"as-is\" signature transfers every failure directly to you."
+    proof: "Daymark Engineers and r/Entrepreneur operator threads document tenants inheriting 15-to-20-year-old failing systems under \"as-is\" clauses and getting hit with $10,000-$30,000+ replacement bills weeks after move-in."
+    src: https://daymarkengineers.com/blog/the-hidden-risks-of-restaurant-leases-why-an-engineers-expertise-is-essential/
   - id: REAL-450
     subdomain: pre_pour_inspection
     tier: A
@@ -4967,6 +5117,21 @@ walls:
     why: Unforeseen behind-the-wall structural defects, code upgrades, and material shocks wipe out a 2%-3% buffer immediately, forcing equity-destroying capital calls or corner-cutting that wrecks asset value.
     proof: JLC, NAHB, and CRE value-add benchmarks require 5%-10% contingency on standard jobs and 10%-15% on complex custom/sloped or heavy repositioning builds; 2%-3% buffers consistently trigger emergency equity calls.
     src: https://www.jlconline.com/management/business-planning/job-costing-for-survival_o
+  - id: REAL-602
+    subdomain: equipment_capex
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: You need an excavator, skid steer, lift, or specialized machine for early customer jobs.
+    forbid: NEVER buy specialized heavy machinery outright before proving you will run it at least four days a week year-round.
+    unless: Unless no local rental yard carries the unit or the payout from a single contracted job covers the used purchase price in full.
+    instead: Rent equipment per job and calculate break-even days (monthly payment + insurance + storage + maintenance divided by daily rental rate) before buying.
+    why: Renting per project transfers storage, depreciation, and repair headaches to the rental yard while keeping your balance sheet flexible.
+    proof: Founders on r/sweatystartup emphasize that idle seasonal equipment acts as a balance-sheet anchor and advise renting from a yard until sustained utilization exceeds 4+ days per week year-round.
+    src: https://www.reddit.com/r/sweatystartup/comments/1yfozkr/small_rental_business_advice/
   - id: REAL-453
     subdomain: rework_cost_capture
     tier: B

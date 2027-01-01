@@ -29,7 +29,7 @@ description: Pure-YAML negative-space failure audit using native Unix tools (rg,
    ```bash
    # Direct grep with clean YAML context blocks (or filter by profession via role: / region via geo:)
    rg -i -C 5 "<keyword1>|<keyword2>" data/domains/<domain>.yaml | head -n 90
-   rg -i -C 5 "role: (electrician|plumber|chef|er_nurse|trucker|trial_lawyer|sre|therapist)" data/domains/ | head -n 90
+   rg -i -C 5 "role: (first_time_founder|electrician|plumber|agency_owner|er_nurse|trucker|trial_lawyer|sre|therapist)" data/domains/ | head -n 90
    rg -i -C 5 "geo: (CN|JP|KR|DE|EU|BR|IN|SEA|UAE|KSA|MENA|US)" data/domains/ | head -n 90
 
    # Top Diamond S3 walls are sorted to the very top of every domain YAML file

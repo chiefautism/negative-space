@@ -3,16 +3,16 @@ title: B2B Sales, Pricing & Revenue Architecture
 regime: Regime A — Metric Exists (Winning by Design Bowtie + David Skok SaaS Unit Economics)
 backbone: Awareness / ICP -> Outbound -> Discovery -> Demo / POC -> Pricing & Packaging -> Negotiation & Close -> Commit->Onboard Handoff -> Retention & Expansion
 stats:
-  total: 489
-  diamond_s3: 115
+  total: 522
+  diamond_s3: 120
   code_provable: 20
-  informal_only: 469
-  stpa: {omitted: 132, wrong_regime: 237, bad_timing: 66, overdone: 54}
+  informal_only: 502
+  stpa: {omitted: 144, wrong_regime: 251, bad_timing: 70, overdone: 57}
 stages:
   - stage: 01_icp_positioning
     title: 1. ICP, Positioning & Category Messaging
     criterion: ICP Fit %, Inbound Conversion %, Message-Market Fit
-    count: 22
+    count: 25
     diamond_s3: 4
     walls:
       - id: SALES-317
@@ -127,6 +127,22 @@ stages:
         why: Low-ticket local operators feel minimal dollar pain per workflow failure and churn quickly, whereas commercial verticals suffer acute financial loss from missed workflows and willingly pay $1,000-$75,000/year for the exact same underlying software.
         proof: Patrick McKenzie (patio11) launched Appointment Reminder at ~$30/month for hair salons and massage therapists (high churn, low no-show pain), then pivoted toward HVAC contractors and medical practices, closing deals up to a $75,000 enterprise contract.
         src: https://www.kalzumeus.com/2014/12/22/kalzumeus-software-year-in-review-2014/
+      - id: SALES-593
+        subdomain: day0_validation
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: You are polling friends, relatives, or online acquaintances to decide whether people will pay for your idea
+        forbid: "NEVER treat \"I would totally buy that!\" from friends, family, or social media polls as proof that a business is viable."
+        unless: Friends or family are actually paying full market price out of pocket for a service they already buy elsewhere.
+        instead: Ask 10 strangers who have the problem right now to hand over real cash or a deposit today, and count only cleared payments.
+        why: Friends love you and want to encourage you, so they lie politely for free. Strangers owe you nothing—only a stranger pulling out a card proves your offer solves a pain worth paying for.
+        proof: "r/smallbusiness operators report that friends and family give polite praise that fails to convert into real sales, while CB Insights' failure tracking shows 42%–43% of shutdowns trace back to no real market need."
+        src: https://www.reddit.com/r/smallbusiness/comments/1x5x50a/friends_and_family_that_encourage_you_to_start/
       - id: SALES-011
         subdomain: ai_saas_differentiation
         tier: A
@@ -286,6 +302,22 @@ stages:
         why: "Saying 'Google uses it' does not protect a Japanese kacho from blame if localization or local support breaks; only proof that a domestic peer in their own vertical survived implementation neutralizes career risk."
         proof: YKBridge and Nihonium note that Fortune 500 Western logos carry minimal persuasion in Tokyo until paired with recognizable local Japanese brand deployments (for example, SoftBank or listed domestic firms) and local SIer credibility.
         src: https://www.ykbridge.net/b2b-sales-in-japan
+      - id: SALES-628
+        subdomain: value_framing
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: Cold calling or emailing commercial buyers in a crowded category like office cleaning, IT, or marketing.
+        forbid: NEVER pitch local businesses by listing your generic features or trying to be slightly cheaper than their existing vendor.
+        unless: You are bidding on a strict line-item commodity tender awarded solely to the lowest compliant unit price.
+        instead: Call out one expensive hidden cost they are losing money on right now—like sick days from dirty high-touch surfaces or broken local listings—and pitch that exact fix.
+        why: "Business owners ignore 'we do better work for less' pitches because switching vendors feels risky; they switch only when staying put visibly costs them money or headaches today."
+        proof: "r/sweatystartup B2B cold-calling operators and r/HowToEntrepreneur threads note shifting away from commodity price pitches to 'poking the bear' on hidden costs like employee absenteeism wins switching deals."
+        src: https://www.reddit.com/r/HowToEntrepreneur/comments/1xbi0j7/how_did_you_get_your_first_10_customers_not_the/
       - id: SALES-465
         subdomain: positioning
         tier: S
@@ -302,10 +334,26 @@ stages:
         why: Claiming to do everything for everyone eliminates meaningful differentiation, drops you into commodity price comparisons against thousands of peers, and strips away your ability to command premium fees or push back on bad buying processes.
         proof: "2Bobs podcast ('Seven Words You Can't Say in Business Development') & David C. Baker (1,000+ agency engagements): Blair Enns calls 'full service' code for 'undifferentiated small firm trying to look large,' destroying pricing power and win rates."
         src: https://2bobs.com/podcast/seven-words-you-cant-say-in-business-development
+      - id: SALES-621
+        subdomain: niche_positioning
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: Writing your first pitch, website headline, or flyer when you want to appeal to as many buyers as possible.
+        forbid: "NEVER list 10 different services for 'everyone' on your offer just because you are afraid of turning away potential money."
+        unless: An existing paying customer who already trusts you explicitly asks to add a second job while you are on site.
+        instead: Pick the single painful problem you can deliver fastest and cleanest and pitch only that one core offer to your first 20 buyers.
+        why: A laundry list of unrelated services confuses prospects, makes you look like an amateur jack-of-all-trades, and makes quoting and scheduling chaotic for a solo operator.
+        proof: "Nick Huber's Sweaty Startup guides and r/sweatystartup operators report narrowing down to 1-2 high-demand core services stops customer confusion and lets solo founders standardize quotes and delivery immediately."
+        src: https://www.reddit.com/r/sweatystartup/comments/1bvniox/business_card_help/
   - stage: 02_outbound_pipeline
     title: 2. Outbound, Cold Calling & Pipeline Generation
     criterion: Qualified Pipeline $, Reply Rate %, Outbound CAC
-    count: 64
+    count: 75
     diamond_s3: 11
     walls:
       - id: SALES-389
@@ -474,6 +522,27 @@ stages:
         why: Counter-intuitively, citing giant logos alienates mid-market buyers who assume your product is overbuilt, overpriced, and unsupported for companies of their size.
         proof: Gong Labs analysis of millions of recorded B2B calls revealed that dropping mismatched, one-size-fits-all enterprise logos early spikes buyer skepticism, triggers defensive pushback, and drops win rates compared to size- and industry-matched proof.
         src: https://www.gong.io/blog/social-proof
+      - id: SALES-596
+        subdomain: lead_capture
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        confirmations: 4
+        if: You are a solo or first-year local service operator running jobs while marketing brings in inbound calls
+        forbid: NEVER let inbound customer calls roll to voicemail while you are out working in the field without an immediate callback or live booking path.
+        unless: You are actively on a ladder, roof, or live electrical panel and have automated instant text-back catching the lead.
+        instead: Answer the phone live whenever safe, or set up an instant missed-call text-back and online booking link so every caller locks a quote slot within 2 minutes.
+        why: Customers calling a plumber, cleaner, or contractor rarely leave voicemails—they dial the next number on Google 10 seconds later, starving your pipeline of deposit-ready jobs.
+        proof: Nick Huber (The Sweaty Startup) and Tommy Mello (A1 Garage Door Service) emphasize that most local trades miss calls and lose ready-to-buy leads immediately to the first competitor who answers live.
+        src: https://www.sweatystartup.com/blog/the-essential-tools-you-need-to-start-any-business
+        extra_src:
+          - https://calljolt.com/blog/guides/home-service-business-missed-call-statistics
+          - https://megawebvision.com/insights/missed-call-statistics
+          - https://www.reddit.com/r/smallbusiness/comments/wui66c/phone_etiquette_are_you_losing_business/
       - id: SALES-245
         subdomain: cold_call_opening_hooks
         tier: S
@@ -565,6 +634,38 @@ stages:
         why: "Statutory TCPA penalties ($500-$1,500 per call) and carrier \"Spam Likely\" flagging wipe out contact rates and expose both the client and agency to immediate regulatory and reputational shutdown."
         proof: "FCC Declaratory Ruling 24-17 explicitly classifies AI-generated voices as regulated \"artificial or prerecorded voice\" calls under the TCPA requiring prior express consent, while Twilio documents unattested outbound calls getting blocked or labeled \"Spam Likely.\""
         src: https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal
+      - id: SALES-614
+        subdomain: missed_call_recovery
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: You miss an inbound phone call from a new or unknown number while physically unable to answer
+        forbid: DO NOT leave missed inbound callers in silence when your hands are full on a ladder or with another client.
+        unless: You already have a live receptionist or call center answering 100% of calls within 3 rings.
+        instead: "Configure an automated missed-call text-back (via OpenPhone, Jobber, or Twilio) that fires in seconds: 'Sorry I missed your call—I am with a client/on a ladder. How can I help?'"
+        why: Most solo founders physically cannot pick up every ring, and buyers prefer texting over voicemail; an instant SMS buys you the 15-minute window needed to call back.
+        proof: r/smallbusiness operators report that instant missed-call SMS catches the ~80% of callers who refuse to leave voicemails, keeping them engaged instead of dialing the next Google result.
+        src: https://www.reddit.com/r/smallbusiness/comments/1o43hn8/how_do_you_handle_the_need_for_speed_with/
+      - id: SALES-625
+        subdomain: local_field_outreach
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: Completing a visible local service job like power washing, window cleaning, lawn care, or exterior painting.
+        forbid: "NEVER pack up your gear and drive away after finishing a residential job without knocking on the immediate neighbors' doors."
+        unless: Local HOA or municipal rules strictly prohibit door-to-door knocking in that subdivision.
+        instead: Knock on the 5 to 10 surrounding houses while your truck and results are visible and offer a quick free estimate while you are already on their street.
+        why: "Seeing real work on a neighbor's property dissolves stranger skepticism immediately and clusters multiple jobs on the same block with zero extra travel time."
+        proof: "Operators on r/sweatystartup and r/WindowCleaning call the 'neighbor knock' their highest-converting first-10-customer tactic because neighbors can physically see the finished work next door."
+        src: https://www.reddit.com/r/sweatystartup/comments/1sz5f38/door_to_door_client_finding/
       - id: SALES-012
         subdomain: B2B Outbound Channel Selection
         tier: A
@@ -929,6 +1030,70 @@ stages:
         why: When weather is mild, emergency-repair search volume shrinks while competitors keep bidding—driving CPC and CPA sharply upward on cold traffic; mining your existing CRM database and unsold summer/winter estimates fills capacity at a fraction of cold-ad CAC.
         proof: "John Wilson (Owned and Operated: \"Avoid These 3 Money-Wasting Mistakes\") warns that passively \"pressing the LSA button\" in slow seasons fails without proactive outbound sales/canvassing, and Inshalytics' HVAC Google Ads data shows low-intent shoulder-season clicks spike CPA without owned-database tune-up campaigns."
         src: https://inshalytics.com/blogs/hvac-google-ads-budget
+      - id: SALES-615
+        subdomain: voicemail_expectations
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: A caller inevitably reaches your voicemail because you are out of range or on another call
+        forbid: "NEVER leave the default carrier voicemail message or a vague 'we will get back to you soon' greeting."
+        unless: You forward all unanswered calls directly to a live answering service with zero voicemail fallback.
+        instead: "Record a crisp greeting stating your exact guaranteed callback window (e.g., 'Leave your name, address, and job details, and I will call or text you back within 2 hours') and honor it strictly."
+        why: Callers abandon voicemail because 69% of missed business calls never get returned within 48 hours; stating a hard callback commitment separates you from flaky competitors.
+        proof: r/sweatystartup operators find that generic greetings trigger dead-end hang-ups, whereas promising a concrete callback window (like under 2 hours) and telling callers they can text that number converts holdouts into booked leads.
+        src: https://www.reddit.com/r/sweatystartup/comments/1xznzkn/cleaning_business_startup_help/
+      - id: SALES-616
+        subdomain: lead_conversion_audit
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: first_time_founder
+        if: Inbound leads feel slow or unprofitable and you are tempted to raise daily ad spend
+        forbid: DO NOT increase your Google Ads or Local Services Ads budget to fix slow sales before auditing your phone booking rate.
+        unless: Your tracked call-answer rate is above 95% and your qualified lead-to-booking rate already hits your target margin.
+        instead: Listen to your last 20 inbound calls, track what percentage actually booked, and fix weak scripts plus missed night/weekend coverage before adding a dollar of ad budget.
+        why: Pouring more ad spend onto a leaky phone funnel doubles your cost per booked job while handing frustrated clickers straight to better-staffed competitors.
+        proof: "Tommy Mello (A1 Garage Door Service) warns that poor call-center booking rates and unstaffed nights/weekends/holidays are the #1 silent killer of home-service marketing ROI, wasting paid clicks before techs ever roll."
+        src: https://www.contractorgrowthnetwork.com/podcast/scaling-your-contracting-business-w-tommy-mellow/
+      - id: SALES-626
+        subdomain: outbound_follow_up
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: Running cold email, LinkedIn DMs, or cold calls to land your first 10 B2B or commercial accounts.
+        forbid: DO NOT send a single cold email or leave one unanswered call and write off the prospect when they do not reply on the first try.
+        unless: The prospect explicitly asks you to stop contacting them or says no clearly.
+        instead: Send 3 to 4 short, polite follow-ups spaced a few days apart referencing one concrete detail about their business, and hit a fixed weekly target like 50 calls or visits.
+        why: Busy owners miss or forget the first cold touch; most early-stage B2B deals close on follow-ups, and volume breaks the beginner fear of rejection after the first few nos.
+        proof: Starter Story founder interviews and r/sweatystartup cold-calling threads report breakthrough replies come from persistent follow-ups and hitting 50+ weekly outreach touches once initial rejection anxiety breaks.
+        src: https://www.reddit.com/r/sweatystartup/comments/1gnjpq9/cold_calling/
+      - id: SALES-627
+        subdomain: pitch_delivery
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: first_time_founder
+        if: Knocking on doors, walking into local shops, or cold calling prospects for your first jobs.
+        forbid: NEVER recite a stiff, over-rehearsed corporate sales script or hand out a crowded business card crammed with walls of text.
+        unless: You are presenting to a formal corporate procurement team that expects a standardized written bid packet.
+        instead: Use a casual 15-second opener naming one thing you noticed, write the quote on the back of a minimal card (name, phone, QR code), and let them decide without pressure.
+        why: Robotic scripts trigger instant telemarketer defenses, and cluttered business cards get tossed in the trash because nobody reads tiny print on cardstock.
+        proof: "Practitioners on r/sweatystartup report casual neighborhood openers with quotes written on minimal cards outperform rehearsed scripts and text-heavy cards that make prospects' eyes glaze over."
+        src: https://www.reddit.com/r/sweatystartup/comments/pbfik5/how_did_you_get_your_first_clients/
       - id: SALES-081
         subdomain: cold-outbound-video
         tier: B
@@ -1118,6 +1283,38 @@ stages:
         why: Prospects delete unrecognized sales voicemails the instant they hear an unfamiliar rep name and company, because it triggers the mental spam filter before any business context lands.
         proof: John Barrows (JB Sales) outbound playbook documents that opening voicemails with name and company triggers an immediate deletion reflex, advising reps to earn attention in the first 10–20 seconds with the reason for the call (a pattern Gong Labs links to a 2.1x cold-call lift).
         src: https://www.youtube.com/watch?v=-9d5frqRwcQ
+      - id: SALES-610
+        subdomain: speed_to_lead
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: A potential customer submits a quote request, text, or contact form from Google, your site, or a directory
+        forbid: DO NOT wait 4 hours or until the end of the workday to reply to web quote forms or inbound messages.
+        unless: The inquiry arrives outside waking hours (e.g., midnight)—send an automated instant confirmation SMS and call first thing at 8:00 AM.
+        instead: Call or text them back within 5 minutes of submission, even if only to confirm receipt and book a quick estimate time.
+        why: In local services and retail inquiries, the first operator to hold a real conversation wins the booking before slower competitors even finish checking their inbox after dinner.
+        proof: MIT Sloan / Dr. James Oldroyd Lead Response Management data shows contacting a lead within 5 minutes vs. 30 minutes makes you 100x more likely to connect and 21x more likely to qualify them; waiting just 10 minutes drops odds 4x to 5x.
+        src: https://www.cirrusinsight.com/blog/response-time-statistics
+      - id: SALES-620
+        subdomain: outbound_outreach
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: Launching your first business and trying to land your first 10 paying customers from scratch.
+        forbid: NEVER sit behind your laptop tweaking a website or waiting for SEO and organic inbound to bring your first 10 sales.
+        unless: You already have an active buyer waitlist or paid channel that converted before launch.
+        instead: Pick 20 to 50 real prospects today and knock on their doors, call them, or send personalized direct messages offering to solve their problem this week.
+        why: A brand-new website has zero traffic, zero reviews, and zero trust, so strangers bounce within seconds while weeks pass with zero revenue.
+        proof: Starter Story case studies (Moonlight cold-emailed 1,000 developers; lemlist cold-emailed early leads) and r/smallbusiness founders report initial customers come from high-volume manual outreach, not passive SEO.
+        src: https://www.starterstory.com/moonlight-breakdown
       - id: SALES-436
         subdomain: prospecting_data
         tier: A
@@ -1133,6 +1330,22 @@ stages:
         why: Static US databases index LinkedIn patterns and SEC-style corporate filings, missing the vast majority of French regional PMEs and forcing SDRs to hammer the same oversaturated 10% of Paris tech contacts.
         proof: "Origami's French B2B prospecting analysis citing INSEE data shows France has over 4 million businesses, 96% of which have fewer than 10 employees, leaving ~90% of the French economy absent from North American static databases."
         src: https://origami.chat/blog/french-market-b2b-prospecting
+      - id: SALES-623
+        subdomain: warm_network_activation
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: Starting from zero clients with no online reviews, no case studies, and no advertising budget.
+        forbid: NEVER skip reaching out to your existing contacts, former coworkers, and neighbors out of pride while trying to cold-sell strangers first.
+        unless: Your offering is strictly specialized B2B and nobody in your personal network works near that industry.
+        instead: Message 30 people who already know and trust you with a clear founding offer and ask directly who they know who needs that exact fix this month.
+        why: Total strangers demand reviews and proof before trusting an unknown brand, whereas people who already know your character will give you your first paid jobs and first reviews.
+        proof: "UpFlip's cleaning-business launch guide (Chris Mondragon) and r/sweatystartup / r/smallbusiness threads report founders repeatedly landing their first 3-10 paying clients from warm personal networks before cold outreach scales."
+        src: https://www.upflip.com/features/skills
       - id: SALES-437
         subdomain: outbound_etiquette
         tier: B
@@ -1178,6 +1391,22 @@ stages:
         why: Slow email follow-ups drop candidate response rates by 80% within half an hour and surrender 70%+ of competitive placements to faster shops, while a <20% gross margin spread looks profitable on $5M topline until a single claim or overtime spike wipes out net earnings
         proof: "TalentPrism benchmarks show SMS+phone hits 45-65% 24h response vs 5-15% email-only, response drops 80% after 30 minutes, first-to-submit wins 70%+ of the time, and spreads <20% get wiped out by one workers' comp claim; Bullhorn/Pin data shows 56% of fastest-growing agencies place in <10 days"
         src: https://www.pin.com/blog/state-of-recruitment-agencies-report/
+      - id: SALES-624
+        subdomain: lead_intake_hygiene
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: Putting a contact phone number on your first flyers, yard signs, Google Business Profile, or social accounts.
+        forbid: DO NOT print or post your personal cell phone number on public marketing materials and mix family texts with sales leads.
+        unless: You are running a one-weekend pilot with 10 neighbors only and not printing permanent flyers or online listings.
+        instead: Set up a dedicated Google Voice or low-cost VoIP business line on day one so you know every ring is a lead and can hand the number off later.
+        why: Mixing personal and business lines makes you answer leads unprofessionally on errands, and migrating off a personal number later breaks referrals and listings.
+        proof: First-year mistake threads on r/smallbusiness warn that using a personal cell tethers owners 24/7 to mixed spam and family calls and creates an administrative tangle when hiring help.
+        src: https://www.reddit.com/r/smallbusiness/comments/1h2hagl/i_made_a_mistake_when_i_started_my_business_and_i/
   - stage: 03_discovery_qualification
     title: 3. Discovery, Multi-Threading & Qualification
     criterion: SQL->Opp %, Economic-Buyer Access %, Forecast Accuracy
@@ -2563,8 +2792,8 @@ stages:
   - stage: 05_pricing_packaging
     title: 5. Pricing Architecture, Packaging & Unit Economics
     criterion: ACV, Gross Margin %, LTV/CAC, Bracket Economics
-    count: 125
-    diamond_s3: 39
+    count: 132
+    diamond_s3: 42
     walls:
       - id: SALES-470
         subdomain: pricing_power
@@ -2604,6 +2833,44 @@ stages:
         src: https://www.smartlead.ai/blog/vaibhav-namburi-and-nick-abraham-interview
         extra_src:
           - https://www.sendiq.co.uk/blog/pay-per-meeting-vs-retainer-which-pricing-model-works-best/
+      - id: SALES-595
+        subdomain: pricing_strategy
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        confirmations: 2
+        if: You feel nervous about charging market rates because you are new and think cutting prices in half will make sales easier
+        forbid: NEVER slash your Day-1 prices 50% below competitors hoping cheap rates will buy you forgiving, low-maintenance customers.
+        unless: You are running a strictly time-boxed intro discount for your first 3 beta clients in exchange for documented testimonials and referrals.
+        instead: Price at standard market rates from Day 1, compete on speed and reliability, and raise prices whenever buyers accept without blinking.
+        why: Discount buyers are counter-intuitively the hardest to satisfy, demand free extras, and leave zero margin to fix mistakes. Market pricing attracts serious clients and funds real service quality.
+        proof: Steve Chou (My Wife Quit Her Job) priced his first 2011 product 50% below rivals ($199/$299) and got flooded with complaining, demanding buyers—while every subsequent price hike improved customer quality and cut support load with zero drop in sales.
+        src: https://mywifequitherjob.com/are-you-pricing-your-products-too-low-for-your-small-business/
+        extra_src:
+          - https://www.reddit.com/r/smallbusiness/comments/1fc3zdj/why_does_it_feel_like_clients_who_pay_the_least/
+      - id: SALES-597
+        subdomain: pricing_overhead
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        confirmations: 2
+        if: Setting prices for your first 10 to 20 paid jobs as a brand-new founder or contractor
+        forbid: DO NOT underprice yourself as the cheapest option in town in Year 1 just to win initial customers and reviews.
+        unless: A strictly bounded, pre-defined launch pilot where the buyer explicitly agrees to a public testimonial and the normal rate is printed on the quote.
+        instead: Price at full sustainable market margin covering taxes, card fees, rework, and overhead—if you discount for an early case study, show the full retail price and label it a time-limited beta credit.
+        why: Low-ball buyers squeeze hardest on scope and pay slowest, trapping you at full capacity with zero profit to absorb a single late invoice or broken tool.
+        proof: r/smallbusiness and Starter Story Year-1 postmortems consistently warn that bargain pricing attracts the highest-friction, scope-creeping, late-paying buyers while wiping out cash buffer on hidden fees and rework.
+        src: https://www.reddit.com/r/smallbusiness/comments/1jgatb1/whats_the_biggest_mistake_you_made_when_starting/
+        extra_src:
+          - https://www.reddit.com/r/smallbusiness/comments/1k78tn7/cheap_customer_that_is_more_pain_than_gain/
       - id: SALES-109
         subdomain: institutional_discount_resale
         tier: S
@@ -2864,6 +3131,22 @@ stages:
         why: Under pure per-seat pricing, delivering 5x AI productivity cuts a client team from 5 seats to 1, causing an ~80% contract contraction at renewal even when the customer loves the product—turning product success into NRR erosion.
         proof: "Kyle Poyar's 2025 State of B2B Monetization survey (240 software/AI firms) reports pure seat pricing fell from 21% to 15% and flat-fee from 29% to 22% as hybrid rose from 27% to 41%; Klarna's AI push raised ARR/employee from $575k to $1M while shrinking staff, punishing seat-only vendors at renewal."
         src: https://www.growthunhinged.com/p/2025-state-of-b2b-monetization
+      - id: SALES-602
+        subdomain: pricing_floor
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: You have kept your prices flat for over a year while your calendar is packed, burnout is high, and your bank account barely grows.
+        forbid: NEVER stay stuck at starving rookie rates out of fear that raising prices by 20% to 40% will put you out of business.
+        unless: Your prices are already above local premium market rates and your close rate on qualified quotes has fallen below 15%.
+        instead: "Give existing clients 60 to 90 days' written notice of a 25% to 40% rate hike and immediately quote all new leads at the higher rate."
+        why: The clients who quit over a fair price increase are almost always your worst, lowest-margin complainers, while the remaining clients keep paying—giving you more revenue for much less work.
+        proof: "A documented r/smallbusiness service founder raised rates 40% across 22 clients with 3 months' notice: 7 left, 2 negotiated, 13 accepted immediately—dropping workload ~35% while monthly revenue rose 12%."
+        src: https://www.reddit.com/r/smallbusiness/comments/1rcbykx/i_finally_raised_my_prices_by_40_after_3_years_of/
       - id: SALES-015
         subdomain: b2b_agency_pricing
         tier: A
@@ -3540,6 +3823,22 @@ stages:
         why: "Technicians love closing with 0% APR because it kills sticker shock, but if the 10%–15% merchant fee isn't embedded in the pricebook, every \"easy\" financed install quietly transfers your entire net profit margin to the finance lender."
         proof: "Python simulation verified against Tommy Mello / ServiceTitan Integrated Financing benchmarks: on a $12,000 job, an unbaked 10% 0%-APR dealer fee ($1,200) halves 20% net profit ($2,400->$1,200) and wipes out 100% of net profit at 45% GM / 35% SG&A ($1,200->$0), whereas fee-adjusted pricebooking (`$13,333`) preserves margin while capturing ServiceTitan's 16% average-ticket lift and 32% top-tier close rate."
         src: https://www.servicetitan.com/blog/consumer-financing-myths
+      - id: SALES-599
+        subdomain: margin_math
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: You calculate prices by adding a percentage markup onto your cost, or you offer percentage discounts off your retail price.
+        forbid: DO NOT confuse markup with profit margin or offer a discount percentage larger than your actual gross margin.
+        unless: You are liquidating perishable or dead inventory intentionally below cost purely to recover shelf space and emergency cash.
+        instead: Calculate selling price by dividing your total cost by (1 minus desired margin), and verify that any discount still leaves positive net cash after card and platform fees.
+        why: A 50% markup on a $100 cost creates a $150 price—only a 33% margin ($50 profit)—so giving a customer a 35% or 50% discount off retail forces you to lose cold cash on every sale.
+        proof: "r/smallbusiness operator breakdowns show the exact trap: a $100 item marked up 50% to $150 yields just a 33% margin, and a 50% discount off retail sells it for $75—an immediate $25 cash loss per unit."
+        src: https://www.reddit.com/r/smallbusiness/comments/1yixa7j/margin_vs_markup_a_50_markup_is_only_a_33_margin/
       - id: SALES-010
         subdomain: agency_unit_economics_pricing
         tier: A
@@ -4104,6 +4403,21 @@ stages:
         why: Pure PAYG exposes ARR to rapid customer throttling during macro slowdowns and alarms enterprise procurement with uncapped bills, while bespoke outcome pricing stalls in attribution disputes and unscalable custom contracts.
         proof: "Kyle Poyar's 3,000+ company UBP survey (\"The state of usage-based pricing in SaaS\") shows pure UBP adoption cooled from 46% to 41% as usage firms decelerated faster in slowdowns, and his 2025 survey of 240 firms found outcome-based pricing remains out of reach for 95% of the market."
         src: https://www.growthunhinged.com/p/the-state-of-usage-based-pricing
+      - id: SALES-607
+        subdomain: pricing_floor
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: You hesitate to quote a healthy price because the dollar amount feels too expensive to spend out of your own personal bank account.
+        forbid: NEVER price your business services based on what you personally feel comfortable spending out of your own household budget.
+        instead: Price based on the financial cost of the problem to the client—such as lost business revenue, damaged property, or saved executive hours—not your personal comfort with big numbers.
+        why: Your customer is often a homeowner protecting a $500k asset or a business making $50k/month; pricing from your broke-founder wallet leaves thousands on the table and makes serious buyers distrust you.
+        proof: The Futur (Chris Do) and UpFlip founder interviews highlight that underpricing out of personal sticker shock signals amateur risk to commercial buyers who happily pay 3x-5x more for certainty.
+        src: https://www.youtube.com/watch?v=wakp6znyH34
       - id: SALES-091
         subdomain: price_framing_and_anchoring
         tier: B
@@ -4179,6 +4493,37 @@ stages:
         why: Hourly T&M punishes expert technicians by paying the company less when they fix a problem in 20 minutes while making homeowners anxious about unpredictable final bills
         proof: "ServiceTitan / Nexstar & Yay Blitz Home Service Unit Economics benchmarks: flat-rate pricebooks decouple revenue per technician hour from elapsed minutes, eliminate customer clock-watching friction upfront, and enable top shops to maximize gross profit per tech hour without dragging out repairs"
         src: https://yayblitz.com/home-service-unit-economics/
+      - id: SALES-605
+        subdomain: client_offboarding
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: A needy or annoying client is not abusive enough to fire outright, yet costs twice as much hassle as normal accounts.
+        forbid: DO NOT keep billing a high-maintenance client the same standard flat rate as your easy, low-touch customers.
+        instead: "Raise that specific client's renewal or next project quote by 50% to 100% so they either fire themselves or pay enough to make the headache profitable."
+        why: "A steep price adjustment removes emotional drama: if they walk away you get your time back, and if they stay at double the rate you suddenly have the budget to hire extra help to deal with them."
+        proof: "Service pros on r/PoolPros and r/smallbusiness routinely apply 50-100% 'PITA' price hikes to difficult accounts—reporting that roughly half leave quietly and the rest happily pay premium rates."
+        src: https://www.reddit.com/r/PoolPros/comments/1x74s0y/when_you_try_to_fire_a_client_by_raising_their/
+      - id: SALES-608
+        subdomain: competitor_pricing
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: You are entering a local market and only guessing what established operators actually quote and include.
+        forbid: DO NOT guess local market rates from outdated website flyers or hearsay when launching your pricing tiers.
+        unless: You operate in a tiny tight-knit niche where every buyer knows each other and fake inquiries would burn local trust.
+        instead: Call 5 local competitors as a real prospect (or request written quotes), log their exact prices, wait times, and phone etiquette in a spreadsheet, and price in the upper half with faster response.
+        why: Website prices are often bait or years out of date; hearing real phone quotes exposes both how sloppy competitors are at answering the phone and how much higher real market pricing actually sits.
+        proof: r/smallbusiness operators who mystery-shopped 5-10 local rivals routinely discovered competitors charging 25-50% more than rumored while taking days to return calls—exposing instant room to charge full market rate.
+        src: https://www.reddit.com/r/smallbusiness/comments/34pffy/anyone_called_all_their_competitors_pretending_to/
       - id: SALES-357
         subdomain: support_economics
         tier: S
@@ -4296,8 +4641,8 @@ stages:
   - stage: 06_negotiation_closing
     title: 6. Negotiation, Discounting, Procurement & Comp
     criterion: Close Rate %, Realized Discount %, Cash Upfront %
-    count: 86
-    diamond_s3: 17
+    count: 91
+    diamond_s3: 18
     walls:
       - id: SALES-106
         subdomain: brokerage_fee_pass_through
@@ -4517,6 +4862,22 @@ stages:
         why: "Without explicit internal-bench and pool-spinoff triggers, clients routinely use your external shortlist to validate an internal #2 promotion—or quietly hire a runner-up into a sister role—and refuse to pay your final installment."
         proof: "Contract benchmarks compiled by Executive Search Research LLC show MassArt RFP 26-10 mandates full final payment if 3+ viable candidates were presented before an internal hire, and Marshall University's signed AGB Search contract charges 25% of base ($120,000 minimum) for any additional pool hire within 12 months."
         src: https://topexecutivesearchfirms.org/research/executive-search-mandate-design/
+      - id: SALES-630
+        subdomain: dm_checkout_friction
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: Selling products or custom orders via Instagram and getting friendly followers messaging you in DMs.
+        forbid: NEVER act as a free personal shopper in Instagram DMs without immediately sending a direct checkout or payment link.
+        unless: You are scoping a high-ticket custom project over $2,000 that genuinely requires custom specs before invoicing.
+        instead: Answer once with the exact price, one clear choice, and a direct checkout link, and treat every chat as unvalidated until money lands.
+        why: Cozy DM back-and-forth feels like sales momentum, but casual social browsers treat free chatting like entertainment and vanish the moment they have to pay.
+        proof: "r/smallbusiness Instagram-shop threads document loyal followers treating owners like personal shoppers over DMs while refusing to complete checkout on the business's actual website."
+        src: https://www.reddit.com/r/smallbusiness/comments/1ryypbf/for_those_running_an_instagram_shop_or_homebased/
       - id: SALES-080
         subdomain: closing_commitments
         tier: B
@@ -5181,6 +5542,38 @@ stages:
         why: "Introducing \"discount\" unprompted signals that list price is inflated, destroys pricing integrity, and trains procurement to stall until quarter-end for deeper margin cuts."
         proof: "Gong Labs call analysis shows saying \"discount\" on a sales call correlates with a 17% drop in likelihood to close, while shifting from corporate \"we\" to personal \"I\" in tense negotiations builds collaborative trust."
         src: https://www.gong.io/blog/negotiation-skills-techniques
+      - id: SALES-604
+        subdomain: competitor_pricing
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: first_time_founder
+        if: A rival business enters your market or underbids you by 20% to 40% on the exact same service.
+        forbid: DO NOT slash your prices to match an undercutting competitor who is bidding below sustainable margins.
+        unless: You discover a competitor genuinely has a structural cost advantage from specialized machinery or bulk purchasing that you cannot match.
+        instead: Let the low-ball competitor win the price-shoppers, and pitch your higher quote around verified turnaround speed, clean job sites, warranties, and answering the phone live.
+        why: Competitors operating at razor-thin or negative margins eventually cut corners, ghost customers, or burn out and fold—you just have to stay solvent and reliable until they self-destruct.
+        proof: Tommy Mello (A1 Garage Door Service) and r/sweatystartup operators facing $10k-$15k undercuts report winning buyers by pricing above the fray on speed, warranty, and reliability while low-margin rivals burn out.
+        src: https://mycontractoruniversity.com/tommy-mellos-lessons-learned-from-his-2-billion-success/
+      - id: SALES-617
+        subdomain: quote_follow_up
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: You send a written estimate or quote and have not heard back within 24 to 48 hours
+        forbid: NEVER send a quote or estimate and passively assume silence means the customer chose someone else.
+        unless: The prospect explicitly replies that they hired another vendor or canceled the project—log them for a friendly 6-month check-in instead.
+        instead: Send a polite text and quick follow-up call asking if they had questions on scope or timing, and follow up 2–3 times before marking the lead lost.
+        why: Homeowners and buyers get busy and lose track of emails; a 15-second follow-up text often catches them right when they are finally ready to book.
+        proof: "r/sweatystartup operators repeatedly note that most small tradespeople never follow up once on quotes, allowing organized founders who simply check back in to win jobs even when they aren't the cheapest bid."
+        src: https://www.reddit.com/r/sweatystartup/comments/1emqc4k/happy_i_found_this_sub_here_is_my_contribution/
       - id: SALES-103
         subdomain: negotiation_simulator_validation
         tier: B
@@ -5424,6 +5817,37 @@ stages:
         why: Waiting until resignation turns the recruiter into a desperate salesperson fighting an unexpected ego-stroke salary bump, causing late-stage fall-offs after weeks of sunk delivery work.
         proof: "Greg Savage (Can You Counter the Counteroffer?) calls post-offer counteroffer defense \"too little, too late, too bad\" where recruiters sound desperate and lose deals, stressing counteroffer inoculation must begin at first interview."
         src: https://thesra.co/2022/02/28/can-you-counter-the-counteroffer/
+      - id: SALES-603
+        subdomain: discounting
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: first_time_founder
+        if: You are presenting a price quote to a prospect and feel nervous before they even respond.
+        forbid: DO NOT apologize for your price, over-explain your costs line by line, or offer an unprompted discount when the prospect goes quiet.
+        instead: State your total price clearly in one sentence, stop talking, and wait for the client to answer; if budget is genuinely tight, remove deliverables from the scope instead of cutting your rate.
+        why: Nervous rambling and instant self-discounting prove to the buyer that your original price was fake, inviting them to haggle every future invoice and question your authority.
+        proof: Chris Do (The Futur) and r/smallbusiness operators show that dropping prices without shrinking scope destroys credibility, whereas scoping down deliverables preserves hourly profitability.
+        src: https://thefutur.com/watch/price-the-client-not-the-job
+      - id: SALES-606
+        subdomain: scope_control
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: "A client agrees to a flat project fee and then starts adding 'one quick extra tweak' by text or email."
+        forbid: DO NOT agree to a fixed-price job without writing down exact deliverables, revision limits, and how extra requests get billed.
+        unless: The task takes under 5 minutes and builds huge goodwill with an already high-margin, low-drama client.
+        instead: List the exact included items and max revision rounds (such as 2 rounds) in writing before starting, and respond to out-of-scope asks with a polite add-on quote before doing the extra work.
+        why: "Free 'quick favors' easily double the hours on a flat-fee job, turning a profitable $1,000 project into a $12/hour grind and training the client that your time is free."
+        proof: "r/smallbusiness service providers cite unbilled scope creep and unlimited revisions as the #1 leak turning flat-fee agency and contractor jobs unprofitable, often making the smallest client the most demanding."
+        src: https://www.reddit.com/r/smallbusiness/comments/xq7ak2/4th_and_smallest_client_is_the_most_demanding_i/
       - id: SALES-455
         subdomain: calendar_cadence
         tier: B
@@ -5474,8 +5898,8 @@ stages:
   - stage: 07_handoff_onboarding_impact
     title: 7. Sales->CS Handoff (Leaky Knot) & Time-to-Impact
     criterion: TTFV Days, First-Value Attainment %, 90-Day Churn
-    count: 22
-    diamond_s3: 3
+    count: 26
+    diamond_s3: 4
     walls:
       - id: SALES-448
         subdomain: market_entry_ops
@@ -5506,6 +5930,22 @@ stages:
         why: If Sales sells abstract credits without mapping them to real weekly workflows or handing that model to CS, customers either fear surprise bills and block adoption or under-consume, collapsing expansion and NRR.
         proof: "Gong Labs Trends (Nov 2026) found consumption-pricing mentions jumped 27% YoY (rising from 6.8% to 12.4% of AI-native deals), and AI deals discussing usage pricing in the first 5 calls won at 42.7% vs. 34.0% baseline (+26% relative lift); meanwhile Ebsta x Pavilion's 2025 benchmark shows expansion drives 52% of new revenue as new-logo win rates fell from 29% to 19%."
         src: https://www.gong.io/trends
+      - id: SALES-619
+        subdomain: dispatch_scheduling
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: first_time_founder
+        if: You are scheduling multiple on-site estimates or service jobs across town in a single day
+        forbid: NEVER book field appointments back-to-back with zero drive-time or job-overrun buffer just to cram more jobs into a day.
+        unless: All jobs are in the exact same building/HOA complex with predictable fixed-scope durations—even then keep a short buffer for cleanup.
+        instead: Insert a mandatory 30-to-45-minute transit and overrun buffer between every scheduled arrival window.
+        why: One rusted bolt or unexpected add-on at 10 AM ruins every afternoon appointment, turning three potential 5-star reviews into three angry customers.
+        proof: r/sweatystartup operators identify back-to-back scheduling as a primary root cause of cascading late arrivals, rushed messy jobsites, and customer complaints across afternoon appointments.
+        src: https://www.reddit.com/r/sweatystartup/comments/1h8znq1/just_my_two_cents_about_your_sweaty_startup/
       - id: SALES-214
         subdomain: saas_pricing_software_gtm
         tier: B
@@ -5703,6 +6143,22 @@ stages:
         why: "Lead conversion intent collapses after 5 minutes; clients who call leads 2–4 hours late close nobody and fire the agency claiming 'the leads are garbage' even when CPL hits target."
         proof: Seven Figure Agency (Josh Nelson) and NextPhone speed-to-lead benchmarks show sub-5-minute contact dramatically outperforms 30+ minute delays, preventing clients from blaming ad quality for 0% close rates.
         src: https://sevenfigureagency.com/reduce-churn/
+      - id: SALES-629
+        subdomain: concierge_onboarding
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: Selling a new B2B tool, SaaS, or setup-heavy digital service to your first 10 customers.
+        forbid: DO NOT hand your first cold-outreach buyers a self-serve signup link and expect them to set up or migrate on their own.
+        unless: Your product is an impulse sub-$10 digital download where manual labor costs more than the sale price.
+        instead: "Build a working sample or perform the entire setup manually for them ('white-glove' concierge onboarding) before or right after they agree to try it."
+        why: Early buyers are busy and skeptical of unproven tools; handing them a finished setup removes switching friction and earns real testimonials fast.
+        proof: "Starter Story's case study of Liinks shows the founder acquired early users by finding competitor users, manually rebuilding their page in advance, and sending the live preview in cold outreach."
+        src: https://www.starterstory.com/businesses/liinks-supercharge-your-link-in-bio/growth-channels
       - id: SALES-375
         subdomain: sales_cs_handoff
         tier: S
@@ -5749,6 +6205,38 @@ stages:
         why: Without pre-agreed 90-day diagnostic milestones and board-level KPIs, clients evaluate part-time leadership on immediate lagging revenue/cash swings outside executive control and cancel at the first budget review.
         proof: "Kamyar Shah's fractional CMO engagement playbook enforces sequential 30/60/90-day gates (audit -> weekly KPI cadence -> scale) so buyers judge objective milestones rather than subjective feelings, combating Column Content / Frak findings that ~42% of fractional engagements fail or end under 12 months."
         src: https://kamyarshah.com/fractional-cmo-engagement-model-how-it-actually-works-in-practice/
+      - id: SALES-611
+        subdomain: appointment_reliability
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: first_time_founder
+        if: An earlier job, supplier stop, or traffic delay threatens your promised arrival window
+        forbid: NEVER show up late to an appointment or wait until your arrival window expires to text the customer.
+        unless: Sudden road closure or emergency occurs less than 30 minutes out—call immediately the moment you know you will miss the window.
+        instead: Call or text the customer at least 30 minutes before the window starts with an honest, specific new ETA so they can adjust their day.
+        why: Customers block off work or childcare to let you in; showing up late without warning feels disrespectful and destroys trust before you even touch the job.
+        proof: Nick Huber (Sweaty Startup) and r/sweatystartup operators emphasize that simply showing up on time and communicating early if delayed puts a new local service business ahead of 90% to 95% of competitors.
+        src: https://www.reddit.com/r/sweatystartup/comments/1h8znq1/just_my_two_cents_about_your_sweaty_startup/
+      - id: SALES-612
+        subdomain: jobsite_standards
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: "You or your crew finish a repair, installation, cleaning, or trade job at a customer's property"
+        forbid: DO NOT pack up your tools and drive away without inspecting and cleaning every trace of your work.
+        unless: The customer explicitly asks you to leave leftover materials or packaging on-site—document that request in writing/text and photo.
+        instead: "Run a mandatory 5-minute final walk-through, sweep/wipe debris, haul all trash to truck bins, and snap an 'After' photo before touching the truck keys."
+        why: Homeowners judge the unseen quality of your trade work by the visible cleanliness you leave behind; a clean floor and zero scrap turns a routine job into a referral.
+        proof: "r/sweatystartup field operators require end-of-job 'After' photo uploads in CRMs (Jobber/Housecall Pro) and a 5-minute walk-through because stray trash or muddy footprints are a top trigger of 1-star complaints."
+        src: https://www.reddit.com/r/sweatystartup/comments/1gc5l9s/any_recommendations_or_advice/
       - id: SALES-377
         subdomain: customer_onboarding
         tier: A
@@ -5782,7 +6270,7 @@ stages:
   - stage: 08_retention_expansion_scale
     title: 8. Retention, Churn, Expansion & Cash-Flow Scaling
     criterion: NRR %, Logo Retention %, CAC Payback Months
-    count: 74
+    count: 77
     diamond_s3: 19
     walls:
       - id: SALES-379
@@ -6374,6 +6862,22 @@ stages:
         why: "Growing campaign GMV creates a fatal revenue illusion: cash locks up in 90-to-120-day accounts receivable while creator payroll and production costs are due immediately, triggering insolvency or public creator boycotts on the first delayed enterprise invoice"
         proof: Digiday and Lumanu payment-term reports show enterprise brands routinely enforce Net-60 to Net-120 terms while creators demand 30%-50% upfront deposits; when intermediary Defy Media lost its Ally Bank credit line in Nov 2018, ~50 creators were left owed $1.7M in withheld payouts
         src: https://digiday.com/marketing/in-a-booming-influencer-economy-creators-seek-standardization-for-payment-terms/
+      - id: SALES-618
+        subdomain: complaint_recovery
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: first_time_founder
+        if: A customer calls or messages upset about a late arrival, missed detail, or messy work area
+        forbid: "DO NOT argue, blame traffic, or tell a complaining customer that 'the job before yours ran long.'"
+        unless: The customer is attempting clear fraud or making abusive threats—document everything with photos and disengage calmly.
+        instead: Own it 100% with zero excuses, dispatch yourself or your lead immediately to fix the issue, and proactively offer a partial refund or credit before they ask.
+        why: A single permanent 1-star Google review costs far more in lost future calls than refunding a job; buying back goodwill early protects your long-term local reputation.
+        proof: "r/smallbusiness and r/sweatystartup veteran owners treat messy or late complaints as five-alarm fires: absorbing an upfront invoice credit and sending an immediate make-right visit stops 1-star Google reviews before they get posted."
+        src: https://www.reddit.com/r/sweatystartup/comments/1h8znq1/just_my_two_cents_about_your_sweaty_startup/
       - id: SALES-041
         subdomain: enterprise_channel_sales
         tier: A
@@ -6794,6 +7298,38 @@ stages:
         why: Retainer clients stay 40.4 months vs 14.9 months for project work (Focus Digital), and Fred Reichheld/Bain showed a 5-point retention lift raises profit 25-95%; high churn and >20% client concentration destroy both cash flow and exit multiples.
         proof: "Karl Skutski (TobinLeff) documents >20-25% concentration cuts M&A multiples (3-4x generic vs 6x+ recurring) or forces risky earnouts; Focus Digital (2026) benchmarks 25.9% retainer vs 56.4% project churn; Sakas's Levergy case study shows hiring a Director of Client Experience cut churn to enable a 2025 exit."
         src: https://blog.tobinleff.com/mergers-acquisitions-articles/10-things-to-know-before-selling-my-business
+      - id: SALES-600
+        subdomain: client_offboarding
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: An active customer repeatedly disrespects you, blows up your phone after hours, nitpicks invoices, or demands constant unbilled favors.
+        forbid: NEVER keep a toxic, disrespectful, or chronically demanding client just because you are afraid of losing their monthly invoice.
+        unless: The client represents over 50% of your immediate rent or payroll survival cash, in which case replace half their revenue with new leads first before cutting them loose.
+        instead: Send a polite two-sentence termination email citing shifting business focus or capacity limits, finish or refund open work cleanly, and spend those freed hours prospecting better clients.
+        why: One nightmare client steals the mental energy and calendar slots of five pleasant, profitable clients, burns out you and your helpers, and blocks you from ever finding higher-margin accounts.
+        proof: "r/smallbusiness operators consistently report the 80/20 headache split: the bottom 15-20% of low-paying or toxic accounts consume up to 80% of customer support hours and team stress."
+        src: https://www.reddit.com/r/smallbusiness/comments/jnkyqe/firing_a_client/
+      - id: SALES-613
+        subdomain: customer_data_capture
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: first_time_founder
+        if: You complete a sale, estimate, or walk-in transaction for a first-time buyer
+        forbid: DO NOT let a paying customer walk out or finish a job without capturing their phone number and email.
+        unless: A walk-in cash customer declines to share contact details after being offered a digital receipt or loyalty perk—never hold up the line over it.
+        instead: Collect their name, mobile number, and email at checkout or booking via a digital receipt, warranty/maintenance record, or simple CRM (Square, Jobber, or spreadsheet).
+        why: If you never save who bought from you, every slow month forces you back to paying Google or Meta from scratch instead of calling or texting people who already trust you.
+        proof: UpFlip operator case studies and The Restaurant Boss (Ryan Gromfin) highlight that retaining an existing buyer costs 5x less than acquiring a new one, making an owned contact list your highest-ROI asset.
+        src: https://www.upflip.com/blog/client-management-software
       - id: SALES-496
         subdomain: scope_control
         tier: A

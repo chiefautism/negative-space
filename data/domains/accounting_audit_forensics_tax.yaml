@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Corporate Accounting & Tax Audits
 focus: WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s
 stats:
-  total: 264
+  total: 277
   code_provable: 15
-  informal_only: 249
-  diamond_s3: 93
+  informal_only: 262
+  diamond_s3: 95
 walls:
   - id: ACCT-263
     subdomain: venture_debt_service_solvency
@@ -1125,6 +1125,36 @@ walls:
     why: "Booking upfront deposits directly into revenue pulls future cash flow into the seller's trailing 12 months—even appearing on tax returns—leaving the buyer on Day 1 to fulfill prepaid jobs with zero remaining cash inflow."
     proof: "Heather Endresen (Viso Business Capital / Acquisitions Anonymous): QoE reviews routinely restate margins because sellers book customer deposits straight into revenue instead of deferred revenue, overstating earnings even on tax returns."
     src: https://visocap.net/2026/12/08/sizing-an-sba-loan-to-bankable-cash-flow/
+  - id: ACCT-336
+    subdomain: multi_account_allocation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Operating out of a single business checking account where all incoming revenue accumulates together
+    forbid: DO NOT keep all revenue, payroll, taxes, and operating spend pooled in one checking account and rely on mental math.
+    unless: Unless you actively enforce weekly zero-based cash earmarking inside a strict 13-week cash forecast before every spend decision
+    instead: "Split incoming deposits on a fixed bi-weekly schedule into dedicated sub-accounts (Tax, Owner's Pay, Profit, Operating Expenses) and spend strictly from the OpEx balance."
+    why: "Under Parkinson's Law, expenses unconsciously expand to consume whatever balance sits in one big pot—another SaaS tool, nicer gear, or a premature hire eats every dollar."
+    proof: "Mike Michalowicz's Profit First method and Relay's multi-account banking data show physical sub-account splits curb spending creep driven by Parkinson's Law across 7-figure and first-year firms alike."
+    src: https://relayfi.com/blog/profit-first-method/
+  - id: ACCT-337
+    subdomain: backward_vs_forward_cash
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Hiring a bookkeeper to reconcile monthly statements and an accountant to file annual taxes
+    forbid: "NEVER assume a bookkeeper's clean monthly close or a CPA's tax return means your upcoming cash flow is safe."
+    unless: Unless you explicitly pay a fractional CFO or bookkeeper to produce and review a weekly rolling 13-week cash forecast with you
+    instead: Maintain your own forward-looking 13-week cash flow sheet updated weekly with real customer payment dates and upcoming lump-sum bills using current A/R and A/P data.
+    why: "Bookkeepers and tax CPAs look backward at cleared history; neither automatically warns you that a late client check or annual insurance renewal will bounce next week's payroll."
+    proof: "Relay's practitioner analysis notes monthly closes only audit last month's transactions, while 51% of employer firms report uneven cash flow challenges in the Fed's 2024 Small Business Credit Survey."
+    src: https://relayfi.com/blog/cash-flow-mistakes/
   - id: ACCT-139
     subdomain: job_borrow_overbilling_illusion
     tier: S
@@ -2359,6 +2389,35 @@ walls:
     why: Booking uncollected hours as paper profit lets partners draw cash that has not hit the bank yet, starving fixed payroll when predictable seasonal collection troughs arrive and trapping the firm on its credit line
     proof: DecipherHQ law firm cash-flow analysis documents how accrual-based partner draws ahead of net-30 to net-90 collection cycles collide with seasonal troughs, turning bridge LOCs into permanent working-capital debt
     src: https://decipherhq.com/blog/law-firm-cash-flow
+  - id: ACCT-331
+    subdomain: customer_deposits
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Receiving large customer deposits or advance payments for jobs delivered weeks or months later
+    forbid: DO NOT spend upfront customer deposits or next-year retainers as personal profit before delivering the job.
+    unless: Unless operating on formal accrual accounting where unearned deposits sit untouched as a liability until earned
+    instead: Park unearned customer deposits in a dedicated holding or materials sub-account (tracked as deferred revenue) and release cash only as materials and work are completed.
+    why: Burning customer deposits on current overhead leaves zero cash to buy job materials or refund cancellations, and can trigger current-year income taxes before job expenses occur.
+    proof: Threads on r/smallbusiness and r/Bookkeeping document founders getting hit with surprise taxes when 1099-K forms count spent December deposits as current-year taxable income.
+    src: https://www.reddit.com/r/smallbusiness/comments/sje0ka/how_do_i_deal_with_taxes_when_holding_large/
+  - id: ACCT-332
+    subdomain: fiduciary_taxes
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Collecting sales tax or VAT at checkout or withholding payroll taxes from employee paychecks
+    forbid: "NEVER dip into collected sales tax, VAT, or employee payroll withholdings to cover a slow week's rent or vendor bills."
+    instead: Sweep collected sales tax, VAT, and payroll tax liabilities out of operating checking weekly into a separate untouchable tax reserve account.
+    why: Sales tax, VAT, and payroll withholdings are fiduciary government trust funds; spending them triggers severe personal liability, heavy penalties, and rapid bank levies.
+    proof: Postmortems on r/smallbusiness repeatedly identify spending pooled sales and payroll taxes out of operating checking as one of the fastest paths to frozen bank accounts and forced closure.
+    src: https://www.reddit.com/r/smallbusiness/comments/1wimdt8/the_cash_flow_mistakes_that_silently_kill_small/
   - id: ACCT-143
     subdomain: factoring_dilution_contra_setoff
     tier: A
@@ -2839,6 +2898,50 @@ walls:
     why: Retiring owners avoid writing off dead stock because write-downs hurt taxable income and book value; unadjusted obsolete inventory acts as a hidden price chip that yields zero cash conversion post-close.
     proof: "Acquisitions Anonymous ($11.4M Midwest trailer dealership at $5-7M ask with only $354K EBITDA) and Allied Consulta diligence standards: heavy unverified inventory masks weak true profitability and traps cash in unsellable 180+ day aged stock."
     src: https://www.acquanon.com/episodes/11m-trailer-dealership-great-business-or-sketchy-add-backs
+  - id: ACCT-333
+    subdomain: gross_vs_net_tax
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: first_time_founder
+    if: Receiving high gross payouts or a Form 1099-K from Stripe, Square, or payment processors
+    forbid: DO NOT treat gross sales deposits as taxable income or skip logging deductible receipts until tax time.
+    instead: Record and categorize every business receipt weekly in your ledger so your books prove true net profit (Revenue minus Expenses) against gross 1099-K totals.
+    why: You owe income tax on net profit rather than gross revenue, but without contemporaneous expense receipts an auditor can disallow deductions and tax your raw gross deposits.
+    proof: Practitioners on r/smallbusiness note grossing $100k with $70k in tracked expenses yields ~$30k taxable profit, while lost receipts leave owners paying tax on inflated gross margins.
+    src: https://www.reddit.com/r/smallbusiness/comments/1ec18s5/what_do_i_pay_business_taxes_on/
+  - id: ACCT-334
+    subdomain: non_pnl_cash_drains
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Making monthly payments on equipment loans, credit card balances, or taking owner draws
+    forbid: DO NOT forecast cash using only P&L expense lines while leaving out loan principal, card paydowns, and owner draws.
+    unless: Unless your business carries zero debt, zero credit cards, and pays the owner solely via W-2 payroll on the P&L
+    instead: Enter the full cash withdrawal of every loan payment (principal plus interest), credit card paydown, and owner draw into your weekly 13-week cash forecast.
+    why: P&L statements hide debt principal repayments and owner draws on the balance sheet, causing founders to wonder why cash keeps vanishing every month despite paper profits.
+    proof: "Relay's cash-flow guide shows a $2,400 equipment-loan payment drains $2,400 of cash while the P&L records only the interest, creating hidden cash shortages between paydays."
+    src: https://relayfi.com/blog/cash-flow-mistakes/
+  - id: ACCT-335
+    subdomain: bookkeeping_hygiene
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Reviewing incoming bank deposits or inter-account transfers inside QuickBooks Online or Xero bank feeds
+    forbid: "NEVER blindly click \"Add\" on QuickBooks bank feed deposits when an invoice payment was already recorded."
+    unless: Unless the deposit is a brand-new cash sale with no prior invoice or payment entry in the ledger
+    instead: "Always \"Match\" incoming bank deposits to open invoice payments or Undeposited Funds, code internal moves as Account Transfers, and reconcile to $0.00 monthly."
+    why: "Clicking \"Add\" instead of \"Match\" double-counts revenue and inflates taxes on phantom income, while forced reconciliations hide errors inside a discrepancy account."
+    proof: "Andrea MacDonald, CPA at Steadfast, documents clients facing P&Ls claiming $200,000 in profit while unable to make payroll because blind bank-feed \"Add\" clicks double-counted income."
+    src: https://workwithsteadfast.com/how-to-fix-common-quickbooks-online-problems-small-business-owners-face/
   - id: ACCT-112
     subdomain: password_policy_audit_compliance
     tier: B
@@ -3051,6 +3154,49 @@ walls:
     why: Sub-$3M owner-operated businesses have the sloppiest QuickBooks hygiene and highest rate of misbooked deposits and fake add-backs, yet the buyer carries a full 10-year personal guarantee if earnings evaporate.
     proof: Heather Endresen (Viso Business Capital) notes SBA SOP 50 10 8.1 only mandates QoE at $3M+ purchase price, while Elliott Holland (Guardian Due Diligence, $1M-$7M deal focus) & Stanford 2024 Search Fund Study show sub-scale SMBs suffer frequent unverified add-backs and rising loss rates.
     src: https://guardianduediligence.com/about/
+  - id: ACCT-325
+    subdomain: bank_account_separation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Opening a business or taking your very first customer payment
+    forbid: NEVER run business sales or business expenses through your personal checking account or personal debit card.
+    instead: "Open a dedicated business checking account and business card before taking payment #1, and route 100% of sales and expenses through it."
+    why: Mixing personal groceries and business deposits blinds you to real burn rate, ruins audit trails, and exposes your personal home and savings to business lawsuits.
+    proof: "Bookkeepers on r/smallbusiness and r/Bookkeeping report co-mingled accounts force costly retroactive equity-draw cleanup and let courts pierce an LLC's liability veil."
+    src: https://www.reddit.com/r/smallbusiness/comments/1qa6pma/is_it_normal_for_a_small_business_owner_to_mix/
+  - id: ACCT-327
+    subdomain: tax_reserves
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Receiving customer payments or settled card payouts into your business bank account
+    forbid: NEVER leave income-tax, VAT, or quarterly estimated tax money sitting inside your main operating checking account.
+    unless: Unless your business is currently operating at a verified net tax loss confirmed by your accountant
+    instead: "Open a separate Tax Savings account and automatically sweep 25% to 35% of profit (or your CPA's set rate) the day deposits clear, and lock it against operating spend."
+    why: Tax cash sitting in your main checking account tricks your brain into thinking you can afford extra spend, leaving you broke with penalties when quarterly or April bills land.
+    proof: On r/smallbusiness, a $1M-revenue founder reported eating painful tax penalties after skipping quarterly tax set-asides; practitioners recommend automatic 25%–35% sweeps.
+    src: https://www.reddit.com/r/smallbusiness/comments/1oki786/1m_revenue_and_i_just_paid_tax_penalties_because/
+  - id: ACCT-328
+    subdomain: cash_flow_cadence
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Running day-to-day operations in your first year of business
+    forbid: DO NOT wait until month-end closing or annual tax season to review weekly cash-in, cash-out, and upcoming bills.
+    instead: Block 15 to 30 minutes on the exact same day every week to match bank feeds, check cash balances against the next 2–4 weeks of bills, and log unpaid invoices.
+    why: Waiting 30 days lets a late-paying client slip past 45 days overdue and allows quiet subscription or vendor drains to wipe out payroll cash before you spot the leak.
+    proof: "Relay cites the MetLife & U.S. Chamber Q4 2025 Small Business Index showing only 24% of firms feel very comfortable with cash flow, while 61% struggle in Intuit's study."
+    src: https://relayfi.com/blog/cash-flow-mistakes/
   - id: ACCT-244
     subdomain: owner_labor_deferred_capex_sde_inflation
     tier: A
@@ -3149,6 +3295,51 @@ walls:
     why: "Vague scope phrases like 'tax and accounting services' lead clients to assume audit responses, extra subsidiaries, and messy catch-up work are included, silently eroding fixed-fee profitability"
     proof: Aero Workflow and Karbon practice-management analyses document how generic engagement scopes and unbilled 30-to-60-minute email favors systematically collapse fixed-fee CAS and legal margins
     src: https://www.aeroworkflow.com/the-role-of-engagement-letters-in-preventing-scope-creep/
+  - id: ACCT-326
+    subdomain: owner_compensation
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Needing money from your business to cover personal rent, food, or living costs
+    forbid: DO NOT swipe your business debit or credit card for personal groceries, vacations, or household bills.
+    unless: "Unless an accidental swipe happens once, in which case log it immediately as an Owner's Draw—not a business expense"
+    instead: "Transfer a flat, scheduled Owner's Draw or payroll salary from business checking to your personal checking account, and pay personal bills only from personal funds."
+    why: Random personal swipes silently drain operating capital, distort your real profit margins, and invite tax audit penalties when personal errands look like fake deductions.
+    proof: "Bookkeepers on r/Bookkeeping warn every stray personal swipe must be manually reclassified as an Equity Owner's Draw, wasting hours of paid bookkeeping cleanup."
+    src: https://www.reddit.com/r/Bookkeeping/comments/1jz6nb0/personal_and_business_bank_accounts_mixed/
+  - id: ACCT-329
+    subdomain: accounts_receivable
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Completing client services or delivering B2B orders on payment terms
+    forbid: DO NOT wait until the end of the month to send customer invoices or let overdue invoices sit without weekly follow-up.
+    unless: Unless you collect 100% payment upfront at checkout or contract signing
+    instead: Send the invoice the exact day work finishes, pull your Accounts Receivable Aging report weekly, call at 7 days past due, and pause new work past 30 days overdue.
+    why: "Every day you delay invoicing pushes your bill down the customer's payment queue while your own rent, suppliers, and payroll dates remain rigidly fixed."
+    proof: "Intuit's cash flow study found the average U.S. small business holds $53,399 in unpaid receivables (33% over $20,000), while 53% globally still wait for fixed billing dates."
+    src: https://investors.intuit.com/news-events/press-releases/detail/282/quickbooks-study-cash-flow-woes-mean-a-third-of-small-businesses-cant-make-payroll-pay-bills
+  - id: ACCT-330
+    subdomain: working_capital_billing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: first_time_founder
+    if: Taking on custom builds, trades jobs, catering, or multi-week client projects
+    forbid: NEVER front 100% of job materials and subcontractor labor out of pocket on Net-30 or Net-60 payment terms.
+    unless: Unless selling low-ticket retail or point-of-sale goods paid instantaneously at the register
+    instead: Collect a 30% to 50% upfront deposit (or progress milestones) covering materials before ordering supplies, and tie final delivery to remaining payment.
+    why: Advancing material and labor costs for 30 to 60 days turns your tiny business into an interest-free bank for clients and starves your operating cash even on profitable jobs.
+    proof: Trades and service founders on r/smallbusiness report nearly going broke despite strong sales when fronting materials on Net-30/60 terms; Intuit notes U.S. firms lose $43,394/yr from cash gaps.
+    src: https://www.reddit.com/r/smallbusiness/comments/1sab7vm/cash_flow_almost_broke_me_even_when_business_was/
   - id: ACCT-272
     subdomain: qsbs_irc_1202
     tier: B
