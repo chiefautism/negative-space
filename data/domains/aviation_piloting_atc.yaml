@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Piloting, IFR/IMC & ATC
 focus: Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion
 stats:
-  total: 300
-  code_provable: 38
-  informal_only: 262
-  diamond_s3: 59
+  total: 317
+  code_provable: 41
+  informal_only: 276
+  diamond_s3: 65
 walls:
   - id: AVIA-300
     subdomain: helicopter_ground_resonance_recovery
@@ -182,6 +182,22 @@ walls:
     why: An uncorrupted protection law executes faithfully on corrupted transient inputs; without physical angular-rate bounds and persistence checks, millisecond electronics spikes translate into violent negative-G elevator deflections at cruise Mach.
     proof: "Qantas Flight 72 (ATSB, 7 Oct 2008): Faulty #1 ADIRU sent spurious AoA spikes ~70 sec apart at FL370, causing A330-303 FBW computers to command two uncommanded nose-down pitch maneuvers (~8.4 deg down), injuring 110 of 315 onboard (12 seriously)."
     src: https://aviationrisklab.com/qantas-72/
+  - id: AVIA-431
+    subdomain: spatial_disorientation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: airline_ga_pilot
+    if: Applying go-around or climb thrust in IMC or over featureless dark water/terrain with no visible outside horizon
+    forbid: DO NOT push the yoke forward to counter a sudden pitch-up sensation during thrust increase in IMC or dark-night departures/go-arounds without verifying attitude on the artificial horizon.
+    unless: Bright daytime VMC with an unmistakable natural horizon and continuous peripheral ground-texture cues
+    instead: Lock eyes onto the primary attitude indicator (ADI), vertical speed indicator, and airspeed tape, flying strictly by instrument pitch targets rather than vestibular seat-of-the-pants pitch sensations.
+    why: Inner-ear otolith organs cannot physically distinguish forward linear acceleration from gravity-vector tilt induced by a steep nose-up pitch, making sudden forward thrust feel like an impending stall.
+    proof: "NTSB AAR-20/02 (Atlas Air Flight 3591, B767, 2019) & Black Box Down / Mentour Pilot analyses of Gulf Air 072 (A320, 2000): linear acceleration a rotates the gravito-inertial resultant vector backward by atan(a/g) (~19 deg at 0.35g), creating a false pitch-up illusion that caused pilots to push nose-down into Trinity Bay and the Persian Gulf."
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR2002.pdf
   - id: AVIA-070
     subdomain: asrs_part107_part61_currency_trap
     tier: S
@@ -618,6 +634,66 @@ walls:
     why: "Incompatible grease thickeners chemically attack each other's soap/gel sponge network: the mixture either liquefies and slings out of high-speed wheel bearings or turns into a hard wax plug that starves heavily loaded jackscrews of oil."
     proof: NTSB DCA00MA023 (Alaska Airlines 261, 2000) exposed fatal stabilizer jackscrew thread wear from lubrication failure; FAA/OEM bulletins warn mixing incompatible clay and lithium-complex greases breaks down thickener matrices, causing oil bleed-out or caked starvation.
     src: https://www.ntsb.gov/investigations/Pages/DCA00MA023.aspx
+  - id: AVIA-432
+    subdomain: automation_flight_controls
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: "Intervening manually on a conventionally linked Boeing control column or wheel when the other pilot's hands are on the controls"
+    forbid: NEVER apply opposing force on a Boeing dual-control yoke against the other pilot without executing an immediate verbal positive transfer of control.
+    unless: Single-pilot certification operations or verified mechanical jam on one side requiring intentional breakout override
+    instead: "Call out 'My controls' clearly, obtain verbal 'Your controls' confirmation so the other pilot releases the column completely, or disconnect autopilot cleanly before applying corrective input."
+    why: Boeing 777 yokes decouple through an unannounced mechanical breakout clutch when opposing force crosses threshold, splitting each pilot onto half the control channels with no audio or visual dual-input warning so the controls feel jammed.
+    proof: "BEA Final Report on Air France Flight 011 (Boeing 777-300ER, Paris-CDG, April 2022) & Mentour Pilot breakdown: opposing pilot forces exceeding ~50 lbs triggered the mechanical yoke override clutch, desynchronizing pitch controls for 12 seconds and causing 53 seconds of conflicting go-around inputs with zero cockpit alert."
+    src: https://bea.aero/en/transport-commercial/themes-de-securite/dual-inputs-an-underestimated-phenomenon-on-aeroplanes-with-conventional-flight-controls/
+  - id: AVIA-433
+    subdomain: autothrottle_mode_awareness
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Using FLCH (Flight Level Change) during descent or approach while the missed-approach altitude is already dialed above current aircraft altitude
+    forbid: DO NOT manually pull thrust levers to idle after selecting FLCH with the MCP altitude window set above current altitude expecting autothrottle speed protection to remain active.
+    unless: Autothrottle is completely disengaged (switches OFF) and the pilot flying is actively scanning N1/EPR and airspeed tape
+    instead: Verify the Flight Mode Annunciator (FMA) reads SPD rather than HOLD whenever managing airspeed manually, or disconnect autothrottle explicitly and fly thrust manually against target Vref.
+    why: In Boeing FLCH transition logic, manually overriding throttles to idle places the autothrottle into HOLD mode where servo authority freezes at idle and stops guarding minimum airspeed.
+    proof: "NTSB Investigation DCA13MA120 (Asiana Airlines Flight 214, Boeing 777-200ER, SFO, July 2013) & Mentour Pilot analysis: selecting FLCH with MCP altitude at 3,000 ft commanded a climb, and manually retarding throttles to idle transitioned autothrottle into HOLD mode, allowing airspeed to decay well below Vref into stick-shaker stall before seawall impact."
+    src: https://www.ntsb.gov/investigations/Pages/DCA13MA120.aspx
+  - id: AVIA-434
+    subdomain: autothrottle_mode_awareness
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Flying an ILS/glideslope approach with single-channel autopilot and autothrottle engaged while a radio altimeter flags or reads erroneous low altitude
+    forbid: NEVER leave autothrottle engaged during an approach when left/right radio altimeters disagree or show spurious negative ground elevations.
+    unless: Both radio altimeters are verified healthy and cross-checked within tolerance during a monitored CAT II/III autoland
+    instead: Cross-check both radio altimeters and FMA thrust modes continuously; if any RA discrepancy appears or FMA unexpectedly commands RETARD above flare height, immediately disconnect autothrottle and advance thrust manually.
+    why: Autothrottle flare logic can take height cues from a single radio altimeter channel and pull throttles to idle in mid-air while the autopilot pitches up to hold glideslope, silently trading airspeed for altitude until stall.
+    proof: "Dutch Safety Board Final Report & Flight Safety Foundation analysis of Turkish Airlines Flight 1951 (Boeing 737-800, Schiphol, Feb 2009): a faulty left radio altimeter reading -8 ft tricked the autothrottle into idle RETARD flare mode while the autopilot pitched nose-up to stay on glideslope, stalling the aircraft short of Runway 18R."
+    src: https://flightsafety.org/asw/aug10/asw_aug10_p1.pdf
+  - id: AVIA-435
+    subdomain: structural_aerodynamics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Encountering heavy wake turbulence or Dutch roll upset below design maneuvering speed Va in transport or GA aircraft
+    forbid: DO NOT apply rapid, alternating full-deflection rudder reversals to counter wake-turbulence roll or yaw oscillations even when airspeed is below maneuvering speed Va.
+    unless: Single-input aerodynamic certification test regimes explicitly authorized in flight-test operations
+    instead: Stabilize bank with coordinated aileron and smoothly neutralize rudder toward center rather than cycling pedal-to-pedal reversals.
+    why: FAR/CS structural certification for maneuvering speed Va covers only a single full-deflection control input from steady 1g flight, not cyclic opposing reversals that amplify sideslip inertia beyond ultimate tail load.
+    proof: "NTSB Accident Report AAR-04/04 (American Airlines Flight 587, Airbus A300-600, Nov 2001): flying at ~245 kt (below ~270 kt Va), rapid full-deflection rudder reversals compounded sideslip aerodynamic loads to roughly twice ultimate limit load, snapping off the vertical stabilizer."
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR0404.pdf
   - id: AVIA-331
     subdomain: pilot_induced_oscillation
     tier: A
@@ -703,6 +779,21 @@ walls:
     why: Prior false-alarm unreliability destroys operator trust in the vibration indicator, causing pilots to ignore accurate peak readings; coupled with coincidentally reduced smoke and vibration when autothrottle is disconnected, legacy air-conditioning mental models lead crews to shut down the intact engine.
     proof: "AAIB / University of Glasgow Human Factors Analysis of the Kegworth Accident (January 8, 1989, British Midland Boeing 737-400 G-OBME, 47 killed, 74 injured): after a port fan blade detached, the crew ignored their airborne vibration monitors (perceived as \"notoriously unreliable\"), mistakenly shut down the healthy right engine due to cabin smoke assumptions, and crashed on the M1 embankment when the damaged left engine failed on approach."
     src: https://www.dcs.gla.ac.uk/~johnson/SYS_SCS_2013/Tutorials/4.%20Day%20Four%20Exercise%20Human%20Factors%20of%20the%20Kegworth%20Accident.pdf
+  - id: AVIA-436
+    subdomain: icing_instrumentation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Departing after prolonged taxi or hold in freezing rain, snow, or slush on EPR-referenced turbofan engines
+    forbid: NEVER set takeoff thrust using EPR alone during freezing precipitation or ground icing delays without engine anti-ice active and cross-checking N1/acceleration.
+    unless: Dry OAT above freezing with zero visible moisture and confirmed N1-primary thrust instrumentation
+    instead: Engage engine anti-ice per freezing-moisture procedures before takeoff, verify clean N1/EPR correlation during static run-up, and abort immediately if acceleration or engine instrument pairing looks sluggish.
+    why: An ice-plugged inlet total pressure (Pt2) probe causes the EPR ratio gauge to read falsely high against ambient pressure, masking a severe thrust shortfall during rotation.
+    proof: "NTSB Safety Recommendations A-82-79 through 89 (Air Florida Flight 90, Boeing 737-200, Jan 1982): ice-blocked JT8D Pt2 inlet probes trapped lower reference pressure, displaying a false-high 2.04 EPR while actual thrust was only 1.70 EPR—causing low takeoff acceleration and low-altitude stall into the 14th Street Bridge."
+    src: https://www.ntsb.gov/safety/safety-recs/recletters/A82_79_89.pdf
   - id: AVIA-302
     subdomain: helicopter_ground_resonance_prevention
     tier: S
@@ -2951,6 +3042,51 @@ walls:
     why: Low-contrast masking tape blends seamlessly into silver or white fuselage skins at night or from the ramp, causing both mechanics and walk-around pilots to miss a tiny port blockage that invalidates every primary air-data instrument after liftoff.
     proof: Aeroperú Flight 603 (Boeing 757, 1996, 70 fatalities) crashed after silver/masking tape left over static ports crippled airspeed and altitude readouts; FAA AC 43-6D & safety bulletins mandate bright flagged devices.
     src: https://www.faa.gov/documentlibrary/media/advisory_circular/ac_43.13-1b_w-chg1.pdf
+  - id: AVIA-437
+    subdomain: automation_flight_controls
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Receiving recurring non-critical computer faults (such as Rudder Travel Limiter SYS warnings) in cruise on fly-by-wire aircraft
+    forbid: NEVER pull Flight Augmentation Computer (FAC) or primary flight-control circuit breakers in flight to clear a nuisance fault outside an explicit QRH/ECAM checklist.
+    unless: Emergency fire/smoke isolation checklist explicitly directing the crew to pull a named circuit breaker
+    instead: Use only the approved overhead pushbutton reset procedure defined in the ECAM/QRH, and if faults persist, accept the degraded redundancy and consult maintenance/dispatch on the ground.
+    why: Hard-cutting power to flight computers via maintenance circuit breakers bypasses graceful software reconfigurations, abruptly tripping autopilot and stripping stall/bank envelope protections.
+    proof: "KNKT Final Report PK-AXC (Indonesia AirAsia Flight 8501, Airbus A320, Dec 2014) & Mentour Pilot breakdown: after three ECAM resets for a cracked solder joint in the Rudder Travel Limiter, pulling FAC circuit breakers in flight disconnected autopilot/autothrottle, degraded Normal Law to Alternate Law, and induced a 2-deg rudder kick into a 54-deg bank and unrecoverable stall."
+    src: https://www.aaiu.ie/sites/default/files/FRA/KNKT%20Indonesia%20Final%20Report%20PK-AXC%20Airbus%20A320-216%20Air%20Asia%20PT%20Indonesia%202015-12-01.pdf
+  - id: AVIA-438
+    subdomain: automation_flight_controls
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Flying a non-linked sidestick aircraft (Airbus) in Alternate or Direct Law when airspeed is unreliable or stall warning sounds
+    forbid: DO NOT make simultaneous sidestick inputs without depressing and holding the Priority Takeover pushbutton when recovering from an upset or stall in Alternate Law.
+    unless: "Both pilots confirm hands-off transfer via standard 'My controls / Your controls' callout with zero simultaneous input"
+    instead: "Verbally assert 'I have control', press and hold the sidestick Priority Takeover button for >40 seconds to latch sole authority, and pitch nose-down decisively to reduce angle of attack."
+    why: Without mechanical linkage, neither pilot feels what the other stick is commanding, and algebraic summing of opposing inputs cancels pitch-down stall recovery commands.
+    proof: "BEA Final Report & FAA Summary on Air France Flight 447 (Airbus A330-203, June 2009): after pitot icing dropped the jet into Alternate Law, non-linked sidesticks masked the PF's continuous nose-up hold past 40 deg AoA and averaged opposing dual inputs during a 10,000+ fpm descent into the Atlantic."
+    src: https://bea.aero/fileadmin/uploads/tx_elyextendttnews/presentation.rapport.final.05juillet2012.en_04.pdf
+  - id: AVIA-439
+    subdomain: stall_spin_aerodynamics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Experiencing stick-shaker activation or stick-pusher actuation in icing or high-weight approach configurations
+    forbid: DO NOT pull back on the control column against an active stick shaker or overpower an automatic stick pusher during an approach stall.
+    unless: Confirmed nose-down horizontal tailplane stall (pitch-down trim/yoke snatch on flap extension with uncommanded negative-G) requiring flap retraction and aft pitch recovery
+    instead: "Execute immediate wing-stall recovery: relax/push forward to lower angle of attack, apply maximum power, level the wings, and climb smoothly once stall warning ceases."
+    why: Pulling through the stick pusher forces the wing deeper past critical angle of attack, guaranteeing an asymmetric wing drop and violent roll-off near the ground.
+    proof: "Flight Safety Foundation ASW analysis of Colgan Air Flight 3407 (Bombardier Q400, Buffalo, Feb 2009): startled by stick shaker at low speed, the captain pulled ~37-105 lbs aft overriding the automatic stick pusher and retracted flaps, driving the aircraft into an unrecoverable low-altitude wing drop."
+    src: https://flightsafety.org/asw/mar10/asw_mar10_p20-25.pdf
   - id: AVIA-304
     subdomain: helicopter_landing_site_selection
     tier: A
@@ -3264,6 +3400,51 @@ walls:
     why: Roughly 85-90% of applied wrench torque overcomes thread and under-head friction; halving friction with grease or oil at the same wrench setting doubles bolt tension, snapping studs or crushing composite/aluminum collars.
     proof: "FAA AC 43.13-1B Ch 7 & AC 43-4B: thread lubrication cuts thread friction drastically so dry torque on wet threads stretches bolts toward yield/snap; pre-painting torque-seal destroys its purpose as a post-torque slip indicator."
     src: https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43-4B.pdf
+  - id: AVIA-440
+    subdomain: stall_spin_aerodynamics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: airline_ga_pilot
+    if: Turning onto final from a circling approach while high, fast, or overshooting extended centerline at high density altitude
+    forbid: NEVER extend flight spoilers or steepen bank past 30 deg at low altitude to salvage an unbriefed circling approach overshoot.
+    unless: Straight-in speedbrake deployment strictly above published minimum spoiler-retraction altitude (typically 500-1,000 ft AGL) with wings level
+    instead: Retract spoilers immediately, level the wings, apply TOGA/go-around power, and fly the published missed approach before re-briefing a new approach.
+    why: Flight spoilers dump wing lift and increase stall angle sensitivity at the exact moment a steep circling bank multiplies load factor and stall speed.
+    proof: "Blancolirio (Juan Browne) & NTSB Final Report on Bombardier Challenger 605 N605TR (Truckee-Tahoe KTRK, July 2021): switching unbriefed from Runway 20 to circling Runway 11, the FO deployed flight spoilers in a tight steep turn to dump altitude, killing lift margin and causing a left-wing asymmetric stall below stick-pusher recovery height."
+    src: https://www.ntsb.gov/news/press-releases/Pages/NR20230817.aspx
+  - id: AVIA-441
+    subdomain: autothrottle_mode_awareness
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Climbing or maneuvering under autopilot and autothrottle when uncommanded bank or control-wheel deflection develops
+    forbid: NEVER ignore rising roll trim/aileron wheel deflection or sluggish climb under autothrottle without physically checking both thrust levers and N1/EPR symmetry.
+    unless: Planned asymmetric single-engine climb training with verified rudder trim and hands-on manual thrust control
+    instead: Scan both thrust lever positions and engine N1/EPR gauges immediately; if an asymmetric split exceeds limits, disconnect autothrottle and autopilot, match thrust manually, and recover wings level.
+    why: An autopilot will mask severe asymmetric thrust with opposite aileron until roll authority saturates and disconnects abruptly at extreme bank angles.
+    proof: "KNKT Final Report & Mentour Pilot breakdown of Sriwijaya Air Flight 182 (Boeing 737-500, Jan 2021): a sticking autothrottle linkage retarded the left lever to ~34% N1 while the right stayed at ~92% N1 and a false spoiler signal inhibited the Cruise Thrust Split Monitor, rolling the jet past 45 deg into a fatal dive."
+    src: https://www.ainonline.com/aviation-news/air-transport/2022-11-10/sj-182-crash-highlights-throttle-failure-and-crew-error
+  - id: AVIA-442
+    subdomain: icing_instrumentation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Observing airspeed divergence on takeoff roll, frozen airspeed/altitude after liftoff, or simultaneous overspeed and stall warnings
+    forbid: DO NOT chase indicated airspeed or pitch down for an overspeed clacker when the airspeed/altitude indications disagree across instruments or the stick shaker activates simultaneously.
+    unless: Both primary airspeed indicators, standby ASI, and GPS/groundspeed trend agree with zero pitot-static or rudder-ratio flags
+    instead: "Execute the Unreliable Airspeed memory items immediately: disconnect AP/AT/FD, set known pitch attitude and thrust power (e.g., 15 deg / climb thrust or level-flight pitch/N1), and cross-check GPS groundspeed and standby instruments."
+    why: Blocked pitot or static ports trap pressure so indicated airspeed climbs artificially as ambient static pressure drops with altitude, inverting overspeed alerts into a lethal stall trap.
+    proof: "FAA Lessons Learned on Birgenair Flight 301 (B757-200, Feb 1996, wasp-blocked pitot tube) & Black Box Down / Aeroperu 603 (taped static ports): trapped pressure read falsely high overspeed with altitude gain, triggering simultaneous overspeed clackers and real stick shakers while crews pitched down/reduced thrust into a fatal stall and ocean impact."
+    src: https://www.faa.gov/lessons_learned/transport_airplane/accidents/TC-GEN
   - id: AVIA-296
     subdomain: maintenance_parts_authority_bias
     tier: B
@@ -3297,6 +3478,53 @@ walls:
     why: Dynamic rollover catches pilots off guard precisely when they stop expecting a snag (such as after a seemingly solid log landing or on innocent-looking grass or wet pavement that freezes a skid down), leading to an aggressive takeoff input instead of a guarded slow pickup.
     proof: "Pilot Yellow concluding takeaway from his near-rollover accident (\"expect that that skid stuck to the ground even if you're in a nice grassy field area... it's in those instances where you don't expect it that's when dynamic rollover will get you\")."
     src: https://www.youtube.com/watch?v=kVO7AsihmvE
+  - id: AVIA-443
+    subdomain: pressurization_human_factors
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Hearing an intermittent warning horn during climbout on aircraft with shared or similar auditory alerts (e.g., Boeing 737 Classic/NG)
+    forbid: DO NOT dismiss an intermittent cabin-altitude horn in climb as a nuisance takeoff-configuration warning without verifying cabin altitude, differential pressure, and bleed/pack switches.
+    unless: "Aircraft fitted with distinct voice/ECAM/EICAS 'CABIN ALTITUDE' alerts where cabin altitude is verified stable below 8,000 ft"
+    instead: Check the cabin altitude gauge and pressurization mode selector immediately; if cabin altitude climbs above 10,000 ft or pressurization is in MAN, don oxygen masks immediately and descend.
+    why: Shared horn acoustics trigger confirmation bias toward ground-test configuration faults while progressive hypoxia degrades cognitive judgment before visual blackout.
+    proof: "Flight Safety Foundation ASW & Mentour Pilot analysis of Helios Airways Flight 522 (Boeing 737-300, Aug 2005): the pressurization mode selector was left in MAN after maintenance, and the crew mistook the cabin-altitude warning horn for an impossible airborne takeoff-config horn until insidious hypoxia incapacitated them at FL340."
+    src: https://flightsafety.org/asw/jan07/asw_jan07_p18-24.pdf
+  - id: AVIA-444
+    subdomain: stall_spin_aerodynamics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: airline_ga_pilot
+    if: Experiencing a partial or total engine failure after takeoff in a single-engine aircraft below safe turnback altitude (typically 700-1,000 ft AGL)
+    forbid: NEVER attempt a 180-deg turnback to the departure runway after an engine failure below your pre-briefed turnback altitude AGL.
+    unless: Altitude exceeds aircraft-tested minimum turnback AGL proven at safe altitude with dual-certified instructor and crosswind/runway length allows a downwind landing
+    instead: Lower the nose immediately to best glide speed (Vg), pick a landing spot within 30 deg left or right of runway heading, and fly the airplane under full control to touchdown.
+    why: Turning back takes ~225 degrees of teardrop maneuvering while high bank load factors spike stall speed right after climbout airspeed bleeds off during startle delay.
+    proof: "FAA P-8740-44 & NTSB FTW96LA270 ('Impossible Turn' accident study) and Blancolirio breakdowns: reversing course requires ~225 deg of teardrop turn plus a 3-4s startle delay, while a 45-deg bank raises stall speed by sqrt(sec(45)) = +18.9% and a 60-deg bank by +41.4%, turning panic pulls into fatal low-altitude stall-spins."
+    src: https://www.faasafety.gov/files/gslac/library/documents/2018/Nov/164492/P-8740-44.pdf
+  - id: AVIA-446
+    subdomain: performance_density_altitude
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    role: airline_ga_pilot
+    if: Taking off from high-elevation strips or on hot afternoons where density altitude exceeds ~4,000-5,000 ft in normally aspirated aircraft
+    forbid: NEVER depart a hot, high-elevation runway heavy without calculating exact density altitude, leaning for max power, and verifying positive out-of-ground-effect climb margin.
+    unless: Turbocharged/turbine aircraft within verified AFM hot-and-high second-segment climb and accelerate-stop weight limits
+    instead: Compute density altitude before loading, reduce gross weight or delay departure to cool morning hours, use POH-specified best-power leaning during run-up, and abort by midfield if airspeed/rotation is not achieved.
+    why: Thin air simultaneously cuts combustion mass flow, propeller thrust, and wing lift while requiring higher true airspeed to reach liftoff IAS, trapping overloaded aircraft in ground effect.
+    proof: "NTSB WPR21LA319 (Piper PA-28-140 at ~9,000 ft DA) & Blancolirio density-altitude analyses: normally aspirated engines lose ~3.5% horsepower per 1,000 ft DA (reducing a 200 HP engine to ~151 HP at 7,000 ft DA) while takeoff roll expands ~10% per 1,000 ft DA, leaving zero climb margin once out of ground effect."
+    src: https://data.ntsb.gov/carol-repgen/api/Aviation/ReportMain/GenerateNewestReport/103701/pdf
   - id: AVIA-401
     subdomain: startle_effect_stall_recovery
     tier: S
@@ -3435,6 +3663,36 @@ walls:
     why: Dark, recessed airframe bays swallow black sockets, flashlights, and stainless wire clippings easily; once a panel is buttoned up, vibration migrates loose items directly into bellcranks, control cables, or intake ducts.
     proof: FAA AC 150/5380-5B & SKYbrary Maintenance FOD human-factors bulletins document left-behind tools, rags, and clipped safety-wire ends jamming flight-control pulleys and causing catastrophic turbine FOD ingestion.
     src: https://skybrary.aero/sites/default/files/bookshelf/2473.pdf
+  - id: AVIA-445
+    subdomain: spatial_disorientation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Conducting a night visual approach toward a brightly lit airport surrounded by unlit water, forest, or featureless terrain
+    forbid: DO NOT fly an unassisted VFR night approach solely by visual runway perspective over dark water, desert, or unlit terrain without vertical guidance.
+    unless: Continuous precision vertical guidance (ILS/LPV glideslope or verified on-glidepath PAPI) is actively cross-checked down to threshold crossing height
+    instead: Back up every night visual approach with ILS/LPV/RNAV glideslope, VASI/PAPI lights, or a strict 300 ft/NM distance-altitude crosscheck, and go around immediately if PAPI goes all red or height is unverified.
+    why: Without peripheral horizon or textured ground lights, the human visual system misjudges vertical subtended runway angle as being too high, driving premature descents below the 3-deg path.
+    proof: "PubMed spatial-disorientation study (PMID 17760289) & Black Box Down night-approach CFIT series: absent peripheral ground texture and horizon cues create the 'black hole' visual illusion where pilots perceive excess height and subconsciously fly a shallow glidepath into water or terrain short of threshold."
+    src: https://pubmed.ncbi.nlm.nih.gov/17760289/
+  - id: AVIA-447
+    subdomain: unstabilized_approach
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: airline_ga_pilot
+    if: Crossing 1,000 ft AGL in IMC or 500 ft AGL in VMC while fast, high, unconfigured, exceeding ~1,000 fpm sink, or facing unbriefed tailwind/convective shear
+    forbid: DO NOT continue an approach past the stabilized-approach gate (1,000 ft IMC / 500 ft VMC) if airspeed, sink rate, glideslope, configuration, or tailwind limits are out of tolerance.
+    unless: Briefed visual circling maneuver with explicitly approved company stabilization gate at 300 ft AGL wings-level in final landing configuration
+    instead: Execute an immediate, no-blame go-around at the gate callout rather than attempting a late dive-and-drive salvage onto a wet or short runway.
+    why: Excess kinetic energy combined with a tailwind and wet-runway hydroplaning consumes thousands of feet in flare float, leaving insufficient stopping distance even with max brakes and reversers.
+    proof: "Mentour Pilot & Jet Diaries breakdown of Pegasus Airlines Flight 2193 (B737-800, Istanbul SAW, Feb 2020) and TSB Report A05H0002 (Air France 358): continuing high/fast unstabilized approaches in storms and tailwinds caused late touchdowns (2,000 m down a 3,000 m runway on PC2193; 3,800 ft down on AF358) and catastrophic runway excursions."
+    src: https://www.youtube.com/watch?v=vKoUvfTsCoQ
   - id: AVIA-430
     subdomain: hardware_locking
     tier: A

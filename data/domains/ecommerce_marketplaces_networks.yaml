@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: E-Commerce & Marketplaces
 focus: Disintermediation, cold-start failure, chargeback/return fraud & commingling
 stats:
-  total: 188
+  total: 201
   code_provable: 29
-  informal_only: 159
-  diamond_s3: 50
+  informal_only: 172
+  diamond_s3: 52
 walls:
   - id: MKTPL-177
     subdomain: checkout_payments
@@ -528,6 +528,21 @@ walls:
     why: "Amazon MCF defaults to Amazon Logistics tracking codes that Walmart's automated compliance audit flags as invalid tracking, blowing past the 1% defect tolerance and triggering account termination plus frozen disbursements."
     proof: Zentail (Allison Lee) documents that Walmart enforces <2% 90-day Order Defect Rate, >99% on-time delivery, and >99% 14-day Valid Tracking Rate—explicitly rejecting Amazon Logistics MCF tracking codes as invalid and banning third-party branded boxes, triggering sudden Walmart suspension and payout holds.
     src: https://www.zentail.com/blog/how-to-avoid-walmart-marketplace-suspension
+  - id: MKTPL-238
+    subdomain: working_capital_and_cac
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Scaling paid Meta acquisition aggressively off a 3.0x+ platform ROAS while running 60 to 120+ days of inventory outstanding (DIO).
+    forbid: NEVER scale Meta ad spend purely off in-platform ROAS without underwriting net marketing contribution margin (CM3) against your Cash Conversion Cycle (CCC).
+    unless: Unless supplier payment terms exceed 90+ days (negative CCC) or you run zero-inventory print/make-on-demand fulfillment.
+    instead: Calculate daily CM3 after landed COGS, 3PL pick/pack, shipping, payment fees, and total ad spend, and cap spend growth unless CM3 exceeds 10% to 20% or DPO covers DIO.
+    why: Platform ROAS ignores fulfillment, returns, and inventory lag; when CCC is positive 60-90+ days, faster ad-driven top-line growth consumes working capital exponentially faster than customer cash settles.
+    proof: Operators Podcast / Finance Operators benchmarks cite DTC DIO at 60-120+ days and positive CCC at 60-90+ days; post-iOS Meta ROAS is 20%-40% over-attributed, starving cash at 3.5x ROAS if CM3 sits near 2%.
+    src: https://www.youtube.com/@OperatorsPodcast
   - id: MKTPL-079
     subdomain: cold_start_ad_simulation
     tier: A
@@ -646,6 +661,21 @@ walls:
     why: Token expiration and missing Solution Provider Portal roles fail silently with 403s rather than throwing visible Seller Central alerts, leaving agencies making pricing or restock decisions on stale or partial data.
     proof: Skale Strategy (100+ brand implementations) documents that Amazon SP-API refresh tokens expire every 365 days and upon role updates, returning silent 403 errors with no Seller Central warning banner—causing agency reports and automated feeds to quietly drop data at month 12.
     src: https://www.skalestrategy.com/blog/seller-central-user-permissions-agency-access
+  - id: MKTPL-240
+    subdomain: omnichannel_cannibalization
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Launching the core Shopify hero SKU into Costco or Target doors at parity or discounted per-unit pricing compared to your direct website.
+    forbid: NEVER place identical hero SKUs in Target or discounted Costco multi-packs at lower effective unit pricing without modeling DTC conversion cannibalization and data loss.
+    unless: Unless retail velocity creates verified net-new household penetration whose repeat LTV and organic search halo exceed lost first-party DTC margin.
+    instead: Differentiate retail SKUs via exclusive multi-packs, Costco roadshow bundles, or channel-unique variants, and evaluate total omnichannel CM3 rather than isolated wholesale revenue.
+    why: Existing high-margin DTC repeat buyers migrate to convenient Target shelves or Costco multi-packs, inflating top-line wholesale volume while compressing blended margin and cutting off first-party customer retention data.
+    proof: Limited Supply & Operators Podcast note $30 DTC buyers switch to cheaper Target/Costco packs at lower net margin, while Jason Panzer (HexClad) built Costco roadshows separately before pivoting to DTC after losing 90% of offline sales in COVID.
+    src: https://podcasts.apple.com/us/podcast/operators/id1717876804
   - id: MKTPL-185
     subdomain: cod_rto_verification
     tier: S
@@ -1348,6 +1378,36 @@ walls:
     why: Because Walmart hides the exact Competitive Price threshold from its API, API-only agencies miss silent listing unpublishings for weeks while client SKUs sit dark in search.
     proof: "Cart.com's Walmart Marketplace documentation notes that Walmart automatically unpublishes SKUs flagged for price parity under \"Reasonable Price Not Satisfied\" whenever landed price exceeds competing Amazon/web offers—and does not expose the target Competitive Price via API, making it invisible to automated feeds alone."
     src: https://cart.com/knowledge/solving-price-parity-for-your-walmart-listings
+  - id: MKTPL-239
+    subdomain: wholesale_retail_ops
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Shipping wholesale purchase orders to Target, Best Buy, or Walmart while booking gross invoice value as realized cash revenue and matching remittances manually.
+    forbid: NEVER enter big-box wholesale (Target, Walmart, Best Buy) without automated EDI 820/ASN systems and a 2% to 6%+ compliance deduction reserve in unit economics.
+    unless: Unless selling strictly through low-volume boutique independents or cash-on-delivery direct wholesale without EDI mandates.
+    instead: Automate EDI 820 remittance parsing, ASN generation, and AI routing-guide checks before warehouse pick-pack, and underwrite wholesale margin net of early-pay and compliance deductions.
+    why: Manual ASNs and minor routing-guide slips (barcode placement, pallet height, OTIF misses) trigger automatic retailer invoice deductions that silently strip 2%-6%+ off expected cash collections.
+    proof: "Operators Newsletter (\"You Should Quit, Here's How + Why\") cites a $10,000 Target invoice paying $9,400 (-6% via EDI 820 fines/shortages), and Sean Frank warns Ridge's Best Buy/Nordstrom EDI rules \"WILL BREAK YOU\" without systems."
+    src: https://operatorscontent.com/p/you-should-quit-heres-how-why
+  - id: MKTPL-241
+    subdomain: catalog_and_inventory_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Expanding a hero-product brand into dozens of unvalidated SKUs, niche sizes, or seasonal colorways bound by overseas factory MOQs.
+    forbid: NEVER expand past core hero products into 30+ unvalidated SKUs or colorways without strict velocity gates and a pre-committed SKU kill protocol.
+    unless: "Unless you run ultra-short-lead domestic small-batch production with near-zero MOQs like Portland Leather Goods' curated micro-drops."
+    instead: "Track weeks-on-hand and CM3 per SKU, validate demand via small-batch micro-drops, and ruthlessly cut the bottom 20%-30% slow tail using Matt Bertulli's 5 kill signals."
+    why: Every added colorway multiplies factory MOQs, safety stock, and 3PL storage fees; slow-moving tail inventory traps up to 80% of working capital in dead stock while starving winning SKUs of cash.
+    proof: "Operators (\"How to Launch More Products\", \"When to Kill a Product: 5 Signals\") & Limited Supply warn tail SKUs bleed working capital and advise cutting the bottom 20%-30% of catalogs via small-batch runs and strict discontinuation rules."
+    src: https://operatorscontent.com/p/how-to-launch-more-products
   - id: MKTPL-075
     subdomain: two_sided_marketplace_promotions
     tier: A
@@ -2091,6 +2151,66 @@ walls:
     why: "TikTok Shop's automated Order Volume Limits and 90-day commission freezes punish fulfillment or claim violations asymmetrically, wiping out ad momentum and agency cash flow overnight."
     proof: TikTok Shop governance and Seller University policies empower TikTok to trigger daily Order Volume Limits (OVL) that throttle GMV Max scaling and to freeze affiliate commissions for up to 90 days—or permanently deduct commissions and promo fees—when partner networks trigger fake engagement, misleading claims, or fulfillment SLA breaches.
     src: https://seller-sg.tiktok.com/university/essay?knowledge_id=7654182014748418&lang=en
+  - id: MKTPL-242
+    subdomain: omnichannel_sku_fungibility
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Selling identical physical products across Shopify, Amazon FBA, TikTok Shop, and brick-and-mortar retail with separate SKUs and boxes per channel.
+    forbid: DO NOT create separate channel-specific packaging or barcodes for Shopify, Amazon, TikTok Shop, and retail unless legally mandated by a channel contract.
+    unless: Unless a major club retailer like Costco requires an exclusive club-pack carton configuration that cannot be sold on DTC.
+    instead: "Standardize packaging, labeling, and barcodes across all channels to satisfy the single strictest retailer's compliance spec so inventory remains fungible across pools."
+    why: Non-fungible channel packaging splits safety stock across silos, forces separate factory MOQs per channel, and leaves you stocked out on Amazon while sitting on stranded DTC cartons.
+    proof: "Operators Newsletter (\"You Should Quit, Here's How + Why\", Sharoon Thomas checklist) warns separate channel packaging multiplies active SKUs and MOQs, recommending standardizing on the strictest channel's spec."
+    src: https://operatorscontent.com/p/you-should-quit-heres-how-why
+  - id: MKTPL-243
+    subdomain: erp_and_inventory_accounting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Supplying your own packaging to a co-manufacturer who buys raw ingredients and bills you a per-finished-unit assembly fee.
+    forbid: "NEVER book a contract manufacturer's per-unit assembly invoice alone as finished-goods COGS without relieving consigned packaging off the BOM at receipt."
+    unless: Unless operating a full turnkey co-man contract where the manufacturer procures, owns, and bills 100% of packaging and raw materials in a single unit price.
+    instead: Configure ERP/WMS receiving to automatically consume consigned packaging off the Bill of Materials (BOM) so total landed unit cost equals packaging consumed plus co-man invoice.
+    why: Omitting consigned packaging from finished-goods cost artificially inflates gross margin (CM1) on monthly P&Ls, hides packaging scrap at the co-man, and triggers painful year-end inventory write-downs.
+    proof: "Operators Newsletter (\"You Should Quit, Here's How + Why\", Sharoon Thomas CPG ops checklist) cites unconsumed co-man packaging on the BOM as a top silent distortion of finished-goods COGS and inventory valuation."
+    src: https://operatorscontent.com/p/you-should-quit-heres-how-why
+  - id: MKTPL-249
+    subdomain: sku_velocity_tiering
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Allocating inventory across a 2-to-4-node 3PL fulfillment network for a brand carrying long-tail, seasonal, or slow-moving SKUs (bottom 50% by velocity).
+    forbid: DO NOT mirror your entire SKU catalog evenly (50/50 or 25/25/25/25) across every regional 3PL fulfillment node.
+    unless: Brands with 1-3 uniform hero SKUs where every SKU exceeds 2,000 monthly orders per region.
+    instead: "Segment SKUs into three velocity tiers: stock Tier A (top 5%-20% SKUs, 30-45 days safety stock) in every node, demand-weight Tier B (next 30%) only where regional share >35%, and consolidate Tier C (bottom 50%) in a single primary warehouse."
+    why: Slow-moving Tier C SKUs split across multiple warehouses fail to turn, rack up 180-to-365-day aged-inventory surcharges, and force expensive inter-warehouse transfers or deep liquidation discounts while fast movers simultaneously stock out at high-demand nodes.
+    proof: "nVentory's multi-warehouse positioning benchmark specifies Tier A (top 20% SKUs, 30-45 days safety stock), Tier B (>35% regional share), and Tier C (bottom 50% single-node); eCom Logistics Podcast (Steven Ciemcioch, Warehouse Anywhere) confirms prioritizing only top 5% SKUs for micro-fulfillment nodes."
+    src: https://nventory.io/blog/multi-warehouse-fulfillment-strategy
+  - id: MKTPL-250
+    subdomain: oms_routing_and_sync
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Operating 2+ regional 3PL warehouses connected to an ecommerce storefront or ERP via batch inventory files or distance-only routing rules.
+    forbid: NEVER run multi-node 3PL order routing on batch-file inventory syncs or pure geographic proximity logic that ignores real-time node stock and carrier zone maps.
+    unless: Single-item-per-order stores with real-time webhook inventory locks (<1 minute) and 100% node stock parity.
+    instead: Mandate API-level sub-hourly WMS-to-OMS inventory sync, node-level reorder points ((Node Daily Demand * Lead Time) + Node Safety Stock), and zone-plus-availability routing that avoids split shipments.
+    why: Batch sync latency sells phantom inventory and triggers oversells, while naive geographic proximity routing ignores carrier zone geometry and node stockouts—splitting multi-line orders across two warehouses and doubling pick-and-pack and parcel base charges.
+    proof: "nVentory's multi-warehouse engineering analysis shows a properly routed 2-node network drops average parcel zone from 5.2 to 3.1 ($1.80-$2.60/shipment saved), whereas batch-file syncs cause phantom inventory oversells and proximity routing ignores actual carrier zone boundaries."
+    src: https://nventory.io/blog/multi-warehouse-fulfillment-strategy
   - id: MKTPL-098
     subdomain: meta_ads_creator_negotiation
     tier: B
@@ -2113,6 +2233,21 @@ walls:
     why: Over-restricting what a creator can say strips out their natural cadence and audience-tested instincts, consistently producing stiffer, worse-performing ads than briefs that combine essential guardrails with delivery flexibility.
     proof: "Ben Heath ('Copy This Meta Ads Strategy, It'll Blow Up Your Business', drawing on his dual perspective as advertiser and creator) observes that strictly scripted ad integrations consistently underperform ads where creators have flexibility to sound natural."
     src: https://www.youtube.com/watch?v=IRyR9PzSnM8
+  - id: MKTPL-244
+    subdomain: omnichannel_fulfillment
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Fulfilling consumable CPG products (supplements, skincare, food) into Amazon FBA, retail DCs, and Shopify from shared 3PL warehouse stock.
+    forbid: DO NOT allocate consumable inventory across Amazon FBA, big-box retail, and DTC from one 3PL without enforcing channel-specific remaining shelf-life rules at lot routing.
+    unless: Unless selling non-perishable durable hardware (wallets, cookware, phone cases) with no expiration or shelf-life receiving gates.
+    instead: Enforce lot-level FEFO (First Expired, First Out) routing in your WMS so freshest production lots go to strict retail/FBA docks while shorter-dated compliant lots clear via DTC.
+    why: Amazon FBA and big-box DCs reject entire pallets that breach minimum remaining shelf-life windows, turning sellable inventory into unbudgeted return freight, chargebacks, and forced write-offs.
+    proof: "Operators Newsletter (\"You Should Quit, Here's How + Why\", Sharoon Thomas checklist) flags channel-specific Amazon vs DTC shelf-life rejection thresholds as a primary cause of silent inventory write-offs."
+    src: https://operatorscontent.com/p/you-should-quit-heres-how-why
   - id: MKTPL-196
     subdomain: sea_voucher_stacking_margin
     tier: B
@@ -2217,6 +2352,21 @@ walls:
     why: Unthrottled ads accelerate remaining stock depletion into a zero-velocity cliff that collapses A9 organic rank and wastes click budget on dead or competitor-owned Buy Box pages.
     proof: "Advertising Spire documents a live seller whose 5-day November stockout crashed BSR from #180 to #740, spiked ACoS from 18% to 61%, and left keyword rankings unrecovered 3 weeks after restocking; Mike Begg warns agencies without inventory triggers run accounts with no seatbelt."
     src: https://advertisingspire.com/blog/amazon-inventory-out-of-stock/
+  - id: MKTPL-245
+    subdomain: finance_marketing_alignment
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Scaling daily paid media budgets while finance reconciles channel margins and unsold inventory weeks later in manual spreadsheets.
+    forbid: NEVER run paid acquisition and inventory reorders off separate Ads Manager views and delayed end-of-month finance spreadsheets.
+    unless: Unless operating a pre-PMF single-SKU storefront under $1M/year where Shopify plus one bank balance already provides complete cash and inventory visibility.
+    instead: Unify Finance and Marketing on a single daily scorecard displaying channel-segmented CM3 dollars, MER, top-profit SKUs, and cash tied up in unsold inventory.
+    why: Disconnected dashboards let media buyers scale spend on out-of-stock or low-margin SKUs while unsold inventory quietly traps millions in working capital before finance flags the cash bleed.
+    proof: "Sean Frank (Ridge) in \"Sean Frank's Interactive Dashboard\" built a unified brand scorecard in <1 hour tracking cash in unsold inventory, most profitable SKUs, and channel margins to cure finance-marketing misalignment."
+    src: https://operatorscontent.com/p/sean-franks-interactive-dashboard
   - id: MKTPL-208
     subdomain: beauty_3pl_operations
     tier: A
@@ -2276,6 +2426,21 @@ walls:
     why: "Paying PPC clicks that convert on an unauthorized reseller's Buy Box subsidizes grey-market undercutters while uncollected FBA inventory discrepancies silently forfeit 1–3% of gross revenue."
     proof: "Marketplace Pulse (Juozas Kaziukenas) highlights how traditional distributor leaks create dozens of unauthorized sellers competing for the Buy Box under a brand's own ASINs; Seller Sage pairs campaign restructure with FBA reimbursement recovery in the first 30–60 days to capture immediate margin before the 18-month FBA claim window expires."
     src: https://www.marketplacepulse.com/articles/amazon-brand-agency-industry
+  - id: MKTPL-248
+    subdomain: channel_concentration_risk
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Operating a scaling consumer brand where nearly all demand originates from one ad network or one physical retail partner.
+    forbid: NEVER leave 90%+ of revenue dependent on a single acquisition channel (Meta-only DTC) or a single retail format (Costco-only roadshows).
+    unless: Unless the brand is still sub-$5M/year and has not yet achieved repeatable product-market fit and unit profitability on its primary beachhead channel.
+    instead: Master your hero product first, then deliberately build a second independent demand and distribution pillar (omnichannel retail, Amazon, AppLovin/TikTok, or owned organic) before a channel shock hits.
+    why: Algorithm changes, ad-account bans, or retail lockdowns can erase 50%-90% of revenue overnight; single-channel concentration turns a platform shift into an existential cash-flow crisis.
+    proof: "Operators (\"10 Rules to Not Get Cooked in 2027\") warns single-channel brands are going extinct; Jason Panzer's HexClad lost ~90% of offline revenue overnight when COVID shut Costco roadshows, forcing an emergency DTC pivot."
+    src: https://operatorscontent.com/p/10-rules-to-not-get-cooked-in-2027
   - id: MKTPL-182
     subdomain: checkout_ux
     tier: B
@@ -2346,3 +2511,33 @@ walls:
     why: "Stranded units are pure deadweight in Amazon's eye: you pay full warehouse rent on unsellable cubic feet while zero-velocity aging drags down your IPI score and shrinks FBA capacity for healthy SKUs."
     proof: Canopy Management and EcomBrainly note stranded units accrue full monthly storage ($0.78–$2.40/cu ft) and aged surcharges while generating zero sales, directly depressing two IPI pillars (stranded % and 90-day sell-through) toward the 400 capacity-cut floor.
     src: https://canopymanagement.com/amazon-ipi-how-to-protect-your-fba-storage-and-fees/
+  - id: MKTPL-246
+    subdomain: pricing_and_unit_econ
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: dtc_operator
+    if: Watching contribution margin compress under higher CPMs and shipping rates while keeping hero SKU pricing static out of conversion-rate fear.
+    forbid: DO NOT absorb rising Meta CAC and fulfillment inflation passively or run margin-crushing discounts without testing price elasticity up to the conversion cliff.
+    unless: Unless selling undifferentiated commodity products in a rigid MSRP-locked retail category with direct price-matching algorithms.
+    instead: Test structured price increases in 5%-15% steps while tracking contribution dollars per session, stopping before the ~20% cliff where volume drop-off erodes total profit.
+    why: Every incremental dollar of price increase flows nearly 100% straight to CM1 and expands allowable CAC headroom, whereas discounting to buy volume destroys unit economics faster than conversion lifts recover.
+    proof: "Operators Newsletter (\"5 Ways To Make MORE Profit & Q4 Inventory\", Mehtab Bhogal & Matt Bertulli) notes DTC brands routinely raise prices 15% without major volume loss before hitting a drop-off cliff near 20%."
+    src: https://operatorscontent.com/p/5-ways-to-make-more-profit-q4-inventory
+  - id: MKTPL-247
+    subdomain: sourcing_and_cogs
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dtc_operator
+    if: Sourcing a new hero physical product or renegotiating landed COGS and payment terms ahead of a major Q4 or retail scale-up.
+    forbid: NEVER lock into the first or second overseas manufacturer quote when sourcing a new hero SKU or scaling PO volume.
+    unless: Unless bound to a single patented IP/tooling partner whose proprietary mold cannot be quoted across competing contract manufacturers.
+    instead: Source and solicit quotes from 30 to 40+ vetted vendors per product to benchmark true factory cost floors and extract >90-day payment terms.
+    why: Accepting early broker or factory quotes leaves 10%-30% landed COGS and critical DPO payment terms on the table, permanently handicapping CM1 and cash conversion cycle for the life of the product.
+    proof: "Operators Newsletter (\"5 Ways To Make MORE Profit & Q4 Inventory\", Mehtab Bhogal & Matt Bertulli) explicitly recommends speaking with 30-40+ vendors per product to unlock terms and pricing leverage, alongside Native's unit-cost renegotiations."
+    src: https://operatorscontent.com/p/5-ways-to-make-more-profit-q4-inventory

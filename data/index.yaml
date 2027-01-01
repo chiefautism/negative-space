@@ -1,101 +1,101 @@
 # negative-space — Compact Always-On Domain Index (<170 lines)
 # Pure YAML data repo: grep data/domains/<domain>.yaml or trees/<domain>.yaml directly (zero CLI, zero install).
-version: 5.5.0
+version: 5.6.0
 stats:
-  total_walls: 15100
-  code_provable: 3770
-  informal_only: 11330
-  diamond_s3: 3770
-  practitioner_s2: 10677
-  foundational_s1: 653
-  with_unless_boundary: 3407
-  with_instead_escape: 3603
-  with_geo_tag: 1999
-  with_role_tag: 1691
-  unique_roles: 161
-  multi_source_confirmed: 198
+  total_walls: 15482
+  code_provable: 3820
+  informal_only: 11662
+  diamond_s3: 3906
+  practitioner_s2: 10833
+  foundational_s1: 743
+  with_unless_boundary: 3791
+  with_instead_escape: 3986
+  with_geo_tag: 2383
+  with_role_tag: 2076
+  unique_roles: 184
+  multi_source_confirmed: 200
   layer0_oracles: 509
   oracle_tools: 36
   domains: 85
   trees: 15
-  unique_urls: 9442
+  unique_urls: 9765
   purged_obvious: 6074
   purged_wikipedia: 1392
 trees:
-  - trees/sales.yaml  # 467 walls (107 S3)
-  - trees/fundraising_vc_ma.yaml  # 501 walls (166 S3)
+  - trees/sales.yaml  # 489 walls (115 S3)
+  - trees/fundraising_vc_ma.yaml  # 514 walls (170 S3)
   - trees/cryptography_math_protocols.yaml  # 444 walls (127 S3)
   - trees/dating_social.yaml  # 112 walls (15 S3)
-  - trees/marketing.yaml  # 299 walls (66 S3)
-  - trees/product_ux_design.yaml  # 202 walls (61 S3)
+  - trees/marketing.yaml  # 306 walls (69 S3)
+  - trees/product_ux_design.yaml  # 212 walls (64 S3)
   - trees/defi_web3_smart_contracts.yaml  # 230 walls (72 S3)
-  - trees/databases_storage_internals.yaml  # 328 walls (104 S3)
+  - trees/databases_storage_internals.yaml  # 338 walls (109 S3)
   - trees/ai_ml_data.yaml  # 306 walls (51 S3)
-  - trees/security_opsec.yaml  # 411 walls (97 S3)
+  - trees/security_opsec.yaml  # 424 walls (101 S3)
   - trees/law_contracts.yaml  # 457 walls (159 S3)
-  - trees/investing_trading.yaml  # 228 walls (65 S3)
-  - trees/business_bankruptcy.yaml  # 428 walls (124 S3)
-  - trees/hiring_management.yaml  # 264 walls (59 S3)
+  - trees/investing_trading.yaml  # 246 walls (72 S3)
+  - trees/business_bankruptcy.yaml  # 472 walls (143 S3)
+  - trees/hiring_management.yaml  # 271 walls (61 S3)
   - trees/programming.yaml  # 262 walls (51 S3)
 oracles: data/oracles.yaml
 pillars:
-  01-computing-and-math:  # Computing, Math & Security (3514 walls | CP:2349 | INF:1165 | S3:931)
+  01-computing-and-math:  # Computing, Math & Security (3566 walls | CP:2365 | INF:1201 | S3:949)
     ai_ml_data: {file: data/domains/ai_ml_data.yaml, n: 306, cp: 184, s3: 51}
-    cloud_devops_sre_incidents: {file: data/domains/cloud_devops_sre_incidents.yaml, n: 241, cp: 107, s3: 64}
+    cloud_devops_sre_incidents: {file: data/domains/cloud_devops_sre_incidents.yaml, n: 247, cp: 110, s3: 66}
     compilers_pl_formal_verification: {file: data/domains/compilers_pl_formal_verification.yaml, n: 301, cp: 212, s3: 88}
     cryptography_math_protocols: {file: data/domains/cryptography_math_protocols.yaml, n: 444, cp: 424, s3: 127}
-    cyber_social_engineering_fraud: {file: data/domains/cyber_social_engineering_fraud.yaml, n: 107, cp: 11, s3: 29}
-    databases_storage_internals: {file: data/domains/databases_storage_internals.yaml, n: 328, cp: 277, s3: 104}
+    cyber_social_engineering_fraud: {file: data/domains/cyber_social_engineering_fraud.yaml, n: 111, cp: 12, s3: 30}
+    databases_storage_internals: {file: data/domains/databases_storage_internals.yaml, n: 338, cp: 282, s3: 109}
     defi_web3_smart_contracts: {file: data/domains/defi_web3_smart_contracts.yaml, n: 230, cp: 194, s3: 72}
     gpu_hpc_distributed_ml_infra: {file: data/domains/gpu_hpc_distributed_ml_infra.yaml, n: 119, cp: 80, s3: 23}
-    hardware_embedded_firmware: {file: data/domains/hardware_embedded_firmware.yaml, n: 120, cp: 54, s3: 24}
+    hardware_embedded_firmware: {file: data/domains/hardware_embedded_firmware.yaml, n: 123, cp: 57, s3: 25}
     math: {file: data/domains/math.yaml, n: 317, cp: 302, s3: 122}
     open_source_communities_governance: {file: data/domains/open_source_communities_governance.yaml, n: 79, cp: 4, s3: 12}
     programming: {file: data/domains/programming.yaml, n: 262, cp: 122, s3: 51}
-    security_opsec: {file: data/domains/security_opsec.yaml, n: 411, cp: 241, s3: 97}
-    semiconductors_vlsi_asic: {file: data/domains/semiconductors_vlsi_asic.yaml, n: 126, cp: 74, s3: 30}
+    security_opsec: {file: data/domains/security_opsec.yaml, n: 424, cp: 241, s3: 101}
+    semiconductors_vlsi_asic: {file: data/domains/semiconductors_vlsi_asic.yaml, n: 142, cp: 78, s3: 35}
     telecommunications_networking_rf: {file: data/domains/telecommunications_networking_rf.yaml, n: 123, cp: 63, s3: 37}
-  02-engineering-and-physical:  # Engineering, Hardware & Physical World (3561 walls | CP:656 | INF:2905 | S3:840)
-    architecture_acoustics_hvac: {file: data/domains/architecture_acoustics_hvac.yaml, n: 153, cp: 17, s3: 26}
-    automotive_mechanics_transport: {file: data/domains/automotive_mechanics_transport.yaml, n: 161, cp: 14, s3: 26}
-    aviation_piloting_atc: {file: data/domains/aviation_piloting_atc.yaml, n: 300, cp: 38, s3: 59}
+  02-engineering-and-physical:  # Engineering, Hardware & Physical World (3708 walls | CP:680 | INF:3028 | S3:892)
+    architecture_acoustics_hvac: {file: data/domains/architecture_acoustics_hvac.yaml, n: 166, cp: 17, s3: 32}
+    automotive_mechanics_transport: {file: data/domains/automotive_mechanics_transport.yaml, n: 176, cp: 19, s3: 30}
+    aviation_piloting_atc: {file: data/domains/aviation_piloting_atc.yaml, n: 317, cp: 41, s3: 65}
     chemistry_lab_industrial_safety: {file: data/domains/chemistry_lab_industrial_safety.yaml, n: 176, cp: 8, s3: 48}
     crisis_emergency_disaster_response: {file: data/domains/crisis_emergency_disaster_response.yaml, n: 127, cp: 13, s3: 33}
     energy_grid_oil_renewables: {file: data/domains/energy_grid_oil_renewables.yaml, n: 161, cp: 71, s3: 44}
-    energy_hardware_ee: {file: data/domains/energy_hardware_ee.yaml, n: 121, cp: 63, s3: 28}
+    energy_hardware_ee: {file: data/domains/energy_hardware_ee.yaml, n: 135, cp: 70, s3: 34}
     forestry_wildfire_water_resources: {file: data/domains/forestry_wildfire_water_resources.yaml, n: 106, cp: 22, s3: 27}
     manufacturing: {file: data/domains/manufacturing.yaml, n: 271, cp: 10, s3: 47}
-    maritime_naval_shipping: {file: data/domains/maritime_naval_shipping.yaml, n: 164, cp: 33, s3: 46}
-    metallurgy_welding_machining_cnc: {file: data/domains/metallurgy_welding_machining_cnc.yaml, n: 152, cp: 16, s3: 35}
+    maritime_naval_shipping: {file: data/domains/maritime_naval_shipping.yaml, n: 180, cp: 36, s3: 53}
+    metallurgy_welding_machining_cnc: {file: data/domains/metallurgy_welding_machining_cnc.yaml, n: 165, cp: 16, s3: 40}
     mining_geology_tunneling: {file: data/domains/mining_geology_tunneling.yaml, n: 88, cp: 21, s3: 23}
     oil_gas_offshore_pipelines: {file: data/domains/oil_gas_offshore_pipelines.yaml, n: 101, cp: 9, s3: 31}
     optics_lasers_photonics: {file: data/domains/optics_lasers_photonics.yaml, n: 89, cp: 40, s3: 24}
-    physics_engineering: {file: data/domains/physics_engineering.yaml, n: 109, cp: 61, s3: 43}
+    physics_engineering: {file: data/domains/physics_engineering.yaml, n: 121, cp: 66, s3: 48}
     rail_transit_high_speed: {file: data/domains/rail_transit_high_speed.yaml, n: 86, cp: 28, s3: 21}
-    real_estate_construction: {file: data/domains/real_estate_construction.yaml, n: 363, cp: 45, s3: 76}
+    real_estate_construction: {file: data/domains/real_estate_construction.yaml, n: 396, cp: 46, s3: 84}
     real_world_ops_events_venues: {file: data/domains/real_world_ops_events_venues.yaml, n: 131, cp: 7, s3: 20}
     robotics_control_drones: {file: data/domains/robotics_control_drones.yaml, n: 102, cp: 47, s3: 20}
     space_aerospace_orbital: {file: data/domains/space_aerospace_orbital.yaml, n: 152, cp: 55, s3: 45}
-    supply_chain_logistics: {file: data/domains/supply_chain_logistics.yaml, n: 234, cp: 21, s3: 66}
+    supply_chain_logistics: {file: data/domains/supply_chain_logistics.yaml, n: 248, cp: 21, s3: 71}
     supply_procurement_vendor_mgmt: {file: data/domains/supply_procurement_vendor_mgmt.yaml, n: 109, cp: 4, s3: 29}
     urban_planning_transport: {file: data/domains/urban_planning_transport.yaml, n: 105, cp: 13, s3: 23}
-  03-business-and-markets:  # Business, Finance, Sales & Law (4208 walls | CP:357 | INF:3851 | S3:1199)
-    accounting_audit_forensics_tax: {file: data/domains/accounting_audit_forensics_tax.yaml, n: 260, cp: 15, s3: 92}
+  03-business-and-markets:  # Business, Finance, Sales & Law (4366 walls | CP:367 | INF:3999 | S3:1255)
+    accounting_audit_forensics_tax: {file: data/domains/accounting_audit_forensics_tax.yaml, n: 264, cp: 15, s3: 93}
     antitrust_ip_patents_licensing: {file: data/domains/antitrust_ip_patents_licensing.yaml, n: 144, cp: 0, s3: 54}
-    business_bankruptcy: {file: data/domains/business_bankruptcy.yaml, n: 428, cp: 37, s3: 124}
-    ecommerce_marketplaces_networks: {file: data/domains/ecommerce_marketplaces_networks.yaml, n: 188, cp: 29, s3: 50}
+    business_bankruptcy: {file: data/domains/business_bankruptcy.yaml, n: 472, cp: 38, s3: 143}
+    ecommerce_marketplaces_networks: {file: data/domains/ecommerce_marketplaces_networks.yaml, n: 201, cp: 29, s3: 52}
     fashion_textiles_apparel_consumer: {file: data/domains/fashion_textiles_apparel_consumer.yaml, n: 148, cp: 16, s3: 28}
-    fundraising_vc_ma: {file: data/domains/fundraising_vc_ma.yaml, n: 501, cp: 93, s3: 166}
-    hiring_management: {file: data/domains/hiring_management.yaml, n: 264, cp: 6, s3: 59}
-    hospitality_retail_restaurants: {file: data/domains/hospitality_retail_restaurants.yaml, n: 190, cp: 3, s3: 37}
+    fundraising_vc_ma: {file: data/domains/fundraising_vc_ma.yaml, n: 514, cp: 93, s3: 170}
+    hiring_management: {file: data/domains/hiring_management.yaml, n: 271, cp: 6, s3: 61}
+    hospitality_retail_restaurants: {file: data/domains/hospitality_retail_restaurants.yaml, n: 210, cp: 3, s3: 44}
     immigration_global_tax_mobility: {file: data/domains/immigration_global_tax_mobility.yaml, n: 106, cp: 0, s3: 44}
     insurance_actuarial_underwriting: {file: data/domains/insurance_actuarial_underwriting.yaml, n: 166, cp: 32, s3: 49}
-    investing_trading: {file: data/domains/investing_trading.yaml, n: 228, cp: 80, s3: 65}
+    investing_trading: {file: data/domains/investing_trading.yaml, n: 246, cp: 88, s3: 72}
     law_contracts: {file: data/domains/law_contracts.yaml, n: 457, cp: 5, s3: 159}
-    marketing: {file: data/domains/marketing.yaml, n: 299, cp: 6, s3: 66}
+    marketing: {file: data/domains/marketing.yaml, n: 306, cp: 6, s3: 69}
     personal_finance_career: {file: data/domains/personal_finance_career.yaml, n: 160, cp: 9, s3: 38}
-    product_ux_design: {file: data/domains/product_ux_design.yaml, n: 202, cp: 7, s3: 61}
-    sales: {file: data/domains/sales.yaml, n: 467, cp: 19, s3: 107}
+    product_ux_design: {file: data/domains/product_ux_design.yaml, n: 212, cp: 7, s3: 64}
+    sales: {file: data/domains/sales.yaml, n: 489, cp: 20, s3: 115}
   04-strategy-and-institutions:  # Strategy, Game Theory & Institutions (747 walls | CP:219 | INF:528 | S3:204)
     chess_esports_competitive_strategy: {file: data/domains/chess_esports_competitive_strategy.yaml, n: 54, cp: 14, s3: 18}
     diplomacy_governance_institutions: {file: data/domains/diplomacy_governance_institutions.yaml, n: 80, cp: 20, s3: 22}
@@ -116,17 +116,17 @@ pillars:
     pr_crisis_journalism_reputation: {file: data/domains/pr_crisis_journalism_reputation.yaml, n: 105, cp: 2, s3: 21}
     public_speaking_persuasion_debate: {file: data/domains/public_speaking_persuasion_debate.yaml, n: 59, cp: 7, s3: 11}
     publishing_journalism_academic_research: {file: data/domains/publishing_journalism_academic_research.yaml, n: 109, cp: 22, s3: 25}
-  06-biology-and-human:  # Biology, Medicine & Human Dynamics (1905 walls | CP:28 | INF:1877 | S3:363)
+  06-biology-and-human:  # Biology, Medicine & Human Dynamics (1930 walls | CP:28 | INF:1902 | S3:373)
     agriculture_food_ecology: {file: data/domains/agriculture_food_ecology.yaml, n: 212, cp: 1, s3: 33}
     bio_medicine: {file: data/domains/bio_medicine.yaml, n: 194, cp: 16, s3: 51}
     dating_social: {file: data/domains/dating_social.yaml, n: 112, cp: 0, s3: 15}
     dentistry_ophthalmology_derm: {file: data/domains/dentistry_ophthalmology_derm.yaml, n: 137, cp: 0, s3: 26}
     education_performance: {file: data/domains/education_performance.yaml, n: 102, cp: 0, s3: 26}
     mental_health_burnout_habits: {file: data/domains/mental_health_burnout_habits.yaml, n: 134, cp: 0, s3: 23}
-    nutrition_metabolism_longevity: {file: data/domains/nutrition_metabolism_longevity.yaml, n: 91, cp: 0, s3: 22}
+    nutrition_metabolism_longevity: {file: data/domains/nutrition_metabolism_longevity.yaml, n: 96, cp: 0, s3: 23}
     parenting_pedagogy_child_dev: {file: data/domains/parenting_pedagogy_child_dev.yaml, n: 93, cp: 3, s3: 12}
     pharma_wetlab_bioprocessing: {file: data/domains/pharma_wetlab_bioprocessing.yaml, n: 123, cp: 1, s3: 28}
-    sports_athletics_biomechanics: {file: data/domains/sports_athletics_biomechanics.yaml, n: 129, cp: 2, s3: 22}
-    surgery_clinical_diagnostics: {file: data/domains/surgery_clinical_diagnostics.yaml, n: 273, cp: 2, s3: 50}
+    sports_athletics_biomechanics: {file: data/domains/sports_athletics_biomechanics.yaml, n: 136, cp: 2, s3: 25}
+    surgery_clinical_diagnostics: {file: data/domains/surgery_clinical_diagnostics.yaml, n: 286, cp: 2, s3: 56}
     travel_survival_expeditions: {file: data/domains/travel_survival_expeditions.yaml, n: 150, cp: 3, s3: 28}
     veterinary_animal_husbandry: {file: data/domains/veterinary_animal_husbandry.yaml, n: 155, cp: 0, s3: 27}

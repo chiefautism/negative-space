@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Electrical Engineering & Thermal
 focus: Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout
 stats:
-  total: 121
-  code_provable: 63
-  informal_only: 58
-  diamond_s3: 28
+  total: 135
+  code_provable: 70
+  informal_only: 65
+  diamond_s3: 34
 walls:
   - id: EE-006
     subdomain: emi_shielding_usb
@@ -204,6 +204,22 @@ walls:
     why: "When a utility service neutral corrodes or opens under load, the building's entire 120V return current diverts through the GEC and metallic water main to earth/neighboring services; breaking that clamp bare-handed puts full 120V load voltage directly across the gap in your hands."
     proof: "Mike Holt technical analyses (\"Current on GEC\") and NIOSH open-neutral plumbing shock cases document severe shock and arc hazards when technicians opened GEC clamps or cut metal water pipes carrying full service neutral return current."
     src: https://forums.mikeholt.com/threads/current-on-gec.2589829/
+  - id: EE-203
+    subdomain: power_delivery_network
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Filtering a power rail feeding a high-speed PLL, ADC, or MCU domain using a series ferrite bead into local ceramic bypass capacitors
+    forbid: NEVER drop a ferrite bead in series with low-ESR MLCC power-rail decoupling without analyzing DC-bias saturation and LC tank resonance.
+    unless: Board-level impedance simulation and network analyzer verification at max DC load current confirm damping keeps resonant gain below 1–2 dB across all switching harmonics.
+    instead: Simulate the PDN impedance profile at operating DC current, add lossy parallel damping (e.g., an electrolytic/tantalum cap or MLCC + series resistor) if a Q-peak appears, or power the sensitive node with a local LDO.
+    why: At frequencies below its resistive crossover, a ferrite bead behaves as an inductor; paired with low-ESR MLCCs it forms a high-Q resonant tank whose voltage gain peaks sharply at f = 1/(2*pi*sqrt(L*C)), amplifying switching harmonics rather than filtering them.
+    proof: "Robert Feranec & Eric Bogatin ('Shall We Use a Ferrite Bead in Power Rail or Not?') explain that at sub-10 MHz frequencies a ferrite bead acts as a low-loss inductor; paired with low-ESR MLCCs it forms a high-Q LC tank that exhibits a sharp impedance resonance peak, amplifying rail noise instead of attenuating it, while DC bias further degrades inductance."
+    src: https://www.youtube.com/watch?v=HaLMjVkKYMw
   - id: EE-088
     subdomain: conductor_ampacity_termination
     tier: S
@@ -296,6 +312,51 @@ walls:
     why: "Transformers operate symmetrically in reverse: 120V accidentally fed into the secondary winding from an external control bus, test cord, or UPS steps right back up through the turns ratio to lethal 480V on the supposedly \"dead\" primary lugs."
     proof: "EC&M \"Guidelines for installing transformers, part 1\" and industrial LOTO safety advisories emphasize bidirectional step-up backfeed hazards where 120V secondary auxiliary or UPS power re-energizes disconnected 480V primary terminals."
     src: https://www.ecmweb.com/content/article/20888440/guidelines-for-installing-transformers-part-1
+  - id: EE-201
+    subdomain: pcb_grounding_emc
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pcb_hardware_engineer
+    if: Designing mixed-signal PCBs containing ADCs, DACs, microcontrollers, and switching power supplies on a shared board
+    forbid: DO NOT split a PCB ground plane into separate AGND and DGND islands when any signal trace or coupling path crosses the split.
+    unless: Reinforced galvanic isolation barriers (e.g., medical or mains creepage/clearance slots) where zero copper traces cross the isolation gap and communication uses optocouplers/digital isolators.
+    instead: Use a single continuous, uninterrupted solid ground reference plane and partition analog and digital components into separate physical zones so return currents never overlap.
+    why: High-frequency return currents flow tightly coupled underneath their signal trace to minimize magnetic field energy; cutting the reference plane destroys that tight coupling, multiplying loop inductance and turning the board edge or split slot into an unintended EMI radiator.
+    proof: "Robert Feranec & Rick Hartley ('Ground in PCB Layout - Separate or Not Separate?') show that high-frequency return currents follow minimum impedance directly beneath the signal trace; crossing a ground-plane split forces return currents on a wide detour around the gap, creating a radiating slot antenna and severe cross-coupling."
+    src: https://www.youtube.com/watch?v=vALt6Sd9vlY
+  - id: EE-202
+    subdomain: pcb_stackup_return_path
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pcb_hardware_engineer
+    if: Designing a 4-layer PCB with fast digital edges (>10 MHz or sub-ns rise times) or controlled-impedance differential pairs like USB/RMII/SPI
+    forbid: DO NOT use a 4-layer Sig-GND-PWR-Sig stackup for high-speed signals without tightly coupled return stitching across GND-PWR layer transitions.
+    unless: Slow legacy <1 MHz control boards or when an explicit stitching capacitor connects GND and PWR immediately next to every L1-to-L4 signal transition via.
+    instead: Adopt a Sig/PWR - GND - GND - Sig/PWR stackup (two internal ground planes adjacent to both outer routing layers) and place ground-stitching vias beside every signal layer-change via.
+    why: When a signal jumps from a GND-referenced outer layer to a PWR-referenced outer layer, its displacement return current cannot cross the dielectric gap locally unless a low-inductance return path (same-net GND plane via or adjacent decoupling capacitor) exists right at the transition.
+    proof: "Robert Feranec & Rick Hartley ('How to Decide on Your PCB Layer Ordering, Pouring and Stackup') and Phil's Lab #56 demonstrate that Sig-GND-PWR-Sig leaves Layer 4 referenced to a noisy PWR plane (poor dielectric coupling to GND), forcing return currents on L1-to-L4 via transitions to wander across distant decoupling caps and blow EMC limits."
+    src: https://www.youtube.com/watch?v=52fxuRGifLU
+  - id: EE-211
+    subdomain: power_drivers_ecu
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Replacing a powertrain control module diagnosed with a dead cylinder spark/injector driver (e.g., P0351-P0358 coil driver open/shorted) or burnt internal MOSFET output stage.
+    forbid: NEVER bolt in a replacement PCM/ECM after an ignition coil or solenoid driver failure without first testing the downstream coil, injector, or solenoid windings for shorts.
+    unless: The vehicle uses smart logic-level coils where the power MOSFET resides inside the coil pack itself and the PCM only sends a low-current 5V trigger pulse with verified harness isolation.
+    instead: Measure primary winding resistance, test for power/ground shorts under heat, and inspect coil/solenoid current ramps with a low-amp clamp before connecting the replacement computer; replace any shorted inductive load simultaneously.
+    why: "Internal ECM low-side MOSFET drivers lack individual replaceable fuses; leaving the root-cause shorted coil or solenoid plugged in repeats the exact overcurrent destructive transient on the new ECU's silicon die."
+    proof: "Pine Hollow Auto Diagnostics PCM driver case studies: an internally shorted ignition coil primary draws massive current spikes through the PCM's internal solid-state MOSFET driver, instantly frying the brand-new replacement computer on first key-on."
+    src: https://www.youtube.com/@PineHollowAutoDiagnostics
   - id: EE-101
     subdomain: mixed_signal_pcb_grounding
     tier: A
@@ -348,6 +409,22 @@ walls:
     why: A second neutral-to-ground bond puts the equipment ground, EMT conduit, and building water pipes directly in parallel with the feeder neutral—so ordinary 120V appliance current continuously rides on metal pipes and shocks anyone who breaks a pipe or ground clamp.
     proof: "Mike Holt field diagnostics (\"Current on GEC\" / \"Bonding from subpanel\") document downstream neutral-to-ground bonds diverting normal return current onto EGCs, metallic conduits, and copper water piping, energizing plumbing and tripping GFCIs."
     src: https://forums.mikeholt.com/threads/current-on-gec.2589829/
+  - id: EE-204
+    subdomain: power_delivery_network
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Designing broadband power-distribution decoupling networks for FPGAs, MCUs, or high-speed digital ICs
+    forbid: NEVER blindly parallel multiple different MLCC capacitance values (e.g., 10 uF + 100 nF + 1 nF) in the same footprint without checking anti-resonance peaks.
+    unless: "Explicit PDN S-parameter/SPICE simulation confirms parallel ESR damps all anti-resonance poles below the IC's allowable voltage ripple impedance target."
+    instead: Use multiple identical low-ESL capacitance values in the smallest practical package with minimal via inductance, or verify mixed-value networks with controlled ESR so anti-resonance peaks stay below Z_target.
+    why: "Above its self-resonant frequency a larger capacitor behaves inductively (ESL), forming a parallel LC tank with the smaller capacitor's capacitance; at the anti-resonant frequency their reactances cancel, driving PDN impedance up into a sharp spike."
+    proof: "EEVblog #859 (Dave Jones, 'Bypass / Decoupling Capacitor Tutorial') measures real capacitor impedance curves and demonstrates that mixing different nominal values in parallel creates parallel LC anti-resonance impedance spikes between the larger cap's ESL (inductive above self-resonance) and smaller cap's capacitance, raising PDN impedance above using uniform caps."
+    src: https://www.youtube.com/watch?v=BcJ6UdDx1vg
   - id: EE-189
     subdomain: conduit_and_pulling
     tier: A
@@ -363,6 +440,21 @@ walls:
     why: Dish soaps contain salts and harsh surfactants that chemically attack and embrittle PVC/nylon insulation over time, and once the water evaporates inside warm conduit, the residue cures into concrete-hard glue that makes future wire replacement impossible.
     proof: "Veteran electricians on Mike Holt's Technical Forum (\"Whats your favorite type of wire lube?\") document conduits welded shut and cracked PVC/THHN jackets years after dish-soap pulls due to surfactant attack and hardened dried residue."
     src: https://forums.mikeholt.com/threads/whats-your-favorite-type-of-wire-lube.12655/
+  - id: EE-205
+    subdomain: analog_signal_integrity
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pcb_hardware_engineer
+    if: Designing low-level microphone/piezo preamplifiers, precision op-amp integrators, PLL loop filters, or AC-coupled audio paths on PCBs subject to vibration or flex
+    forbid: NEVER place Class II ferroelectric MLCCs (X5R/X7R/Y5V) in high-gain analog signal paths, VCO loop filters, or sensitive sensor front-ends.
+    unless: Capacitors are strictly used for non-critical bulk power supply decoupling or the circuit tolerates tens of millivolts of mechanical/acoustic microphonic error.
+    instead: Use Class I C0G/NP0 ceramic capacitors or film capacitors in all sensitive analog signal and frequency-determining nodes.
+    why: Class II ceramics rely on ferroelectric barium-titanate crystals that exhibit a reversible piezoelectric effect; mechanical PCB vibration or flex generates charge displacement across the capacitor plates, injecting millivolt-level microphonic noise into high-impedance nodes.
+    proof: "EEVblog #162 (Dave Jones, 'Ceramic Capacitor Piezoelectric Effect on an Oscilloscope') directly demonstrates on a scope that tapping or flexing a board with high-K Class II ceramic capacitors generates millivolt-level spurious voltage spikes via barium-titanate piezoelectricity, whereas Class I C0G/NP0 dielectrics are non-piezoelectric."
+    src: https://www.youtube.com/watch?v=KFCRB4d991E
   - id: EE-007
     subdomain: esd_ground_loops
     tier: S
@@ -759,6 +851,38 @@ walls:
     why: The Amps jack places a near-zero-ohm shunt directly between your probes; touching a 480V bus with a lead left in Amps turns your multimeter into a bolted short circuit that can blow off cheap glass fuses and detonate the plastic meter casing in your face.
     proof: "Fluke \"Multimeter safety guide\" explains probing live power while plugged into the A/mA jack creates a dead short across the internal shunt; only CAT III/IV meters with high-energy ceramic HRC fuses (up to 50 kA+ interrupting) contain internal arc blasts."
     src: https://www.fluke.com/en-us/learn/blog/safety/multimeter-guide
+  - id: EE-199
+    subdomain: passive_components_mlcc
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Sizing compact 0402/0603/0805 high-CV ceramic bypass, buck output, or LDO stability capacitors on a 3.3V–24V DC power rail
+    forbid: NEVER select a Class II MLCC (X5R/X7R) solely by its nominal datasheet capacitance and rated voltage without checking its DC-bias curve.
+    unless: Using Class I C0G/NP0 ceramics (zero DC-bias drop), electrolytic/polymer capacitors, or verified vendor DC-bias models confirming sufficient uF at worst-case rail voltage and temperature.
+    instead: Check the vendor DC-bias curve (e.g., Murata SimSurfing), derate voltage rating 2x–3x or step up package size (0805/1206), or parallel extra MLCCs to meet minimum effective uF.
+    why: High electric field gradients across ultra-thin ferroelectric barium-titanate dielectric layers lock dipoles in alignment under DC bias, collapsing incremental permittivity and starving switching/linear regulators of phase margin and holdup energy.
+    proof: "EEVblog #626 (Dave Jones, 'Ceramic Capacitor Voltage Dependency') shows Class II barium-titanate MLCCs (X5R/X7R) in small packages like 0603/0805 lose 50% to >80% of their nominal capacitance near rated DC voltage (e.g., a nominal 10 uF cap dropping to ~2–3 uF under bias), starving regulators of required stability capacitance."
+    src: https://www.youtube.com/watch?v=2MQyQUkwmMk
+  - id: EE-207
+    subdomain: ldo_stability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Selecting output decoupling capacitors for older PNP/PMOS linear regulators such as the LM1117 family
+    forbid: NEVER swap an electrolytic or tantalum output capacitor for an ultra-low-ESR MLCC on legacy LDOs without verifying the datasheet ESR stability window.
+    unless: The selected LDO datasheet explicitly specifies zero-ESR ceramic output capacitor stability across full load current and temperature extremes.
+    instead: Use a tantalum/electrolytic capacitor inside the required ESR window (e.g., 0.3–22 ohm for LM1117), add a small series resistor (0.3–1 ohm) with an MLCC, or switch to an explicitly ceramic-stable modern LDO.
+    why: "Legacy lateral-PNP/PMOS LDO topologies rely on the output capacitor's ESR zero to contribute phase lead before the regulator's internal second pole erodes phase margin below zero; ultra-low-ESR ceramics eliminate that zero inside the control bandwidth."
+    proof: "Texas Instruments' LM1117 datasheet specifies a mandatory output capacitor ESR window of 0.3 ohm to 22 ohm for loop stability; replacing it with a <10 mohm MLCC pushes the stabilizing ESR zero (1 / (2*pi*ESR*Cout)) past unity-gain crossover, collapsing phase margin and triggering sustained MHz rail oscillation."
+    src: https://www.ti.com/lit/ds/symlink/lm1117.pdf
   - id: EE-011
     subdomain: evse_thermal_protection
     tier: S
@@ -1281,6 +1405,38 @@ walls:
     why: High-impedance 10 MOhm DMMs draw microamps, so capacitive coupling between a dead wire and adjacent live conductors in parallel conduit registers frighteningly high voltages with zero current capacity—leading techs to chase phantom faults or miss genuine crossed feeds.
     proof: "Fluke \"Dual Impedance Digital Multimeters\" documents 10 MOhm DMMs displaying 50V-120V capacitive coupling from adjacent live conductors in shared raceways, whereas LoZ mode (~3 kOhm input impedance) collapses ghost voltage to zero."
     src: https://www.fluke.com/en-us/learn/blog/digital-multimeters/dual-impedance-digital-multimeters
+  - id: EE-206
+    subdomain: bench_measurement_safety
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Debugging microcontroller clocks, SPI/I2C rise times, op-amp stability, or switching ripple on the electronics bench
+    forbid: DO NOT leave a switchable passive oscilloscope probe set to 1x when probing crystal oscillators, fast digital edges, or high-impedance nodes.
+    unless: "Measuring sub-MHz millivolt noise on a low-impedance (<50 ohm) rail where 10x attenuation pushes the signal below the scope's vertical noise floor."
+    instead: "Set the probe to 10x (and verify probe compensation on the scope's square-wave cal output) to minimize capacitive loading (~10–15 pF) and preserve full probe bandwidth."
+    why: In 1x mode, the 10x series compensation network is bypassed, placing ~100 pF of coax cable and scope input capacitance directly across the probed node—forming a low-pass RC filter with source impedance that kills multi-MHz edges and detunes or stalls crystal oscillators.
+    proof: "EEVblog #453 (Dave Jones, 'Mysteries of x1 Oscilloscope Probes Revealed') demonstrates that switching a probe to 1x connects the coaxial cable capacitance (~100 pF+) directly to the circuit, collapsing probe bandwidth to just a few megahertz and severely loading high-impedance or oscillator circuits."
+    src: https://www.youtube.com/watch?v=OiAmER1OJh4
+  - id: EE-210
+    subdomain: analog_signal_integrity
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Buffering a precision ADC reference capacitor, driving coaxial cables, or driving large gate/filter capacitances directly from an op-amp output
+    forbid: DO NOT connect an operational amplifier output directly to a heavy capacitive load (shielded cable, reference cap, or large MOSFET gate) without isolation compensation.
+    unless: The op-amp datasheet explicitly guarantees unlimited capacitive load stability across all gain settings, or AC phase-margin simulation proves >45 degrees margin at maximum Cload.
+    instead: Insert a series isolation resistor (R_iso, typically 10–100 ohm) outside the local DC feedback loop paired with a high-frequency feedback capacitor (dual-feedback compensation) or use a cap-load-stable op-amp.
+    why: Open-loop output resistance Ro and load capacitance Cload introduce an additional -90 degree phase lag inside the feedback loop; when that pole drops near or below unity-gain crossover, negative feedback turns into positive feedback oscillation.
+    proof: "Texas Instruments TIDU032C ('Capacitive Load Drive Solution') and FEDEVEL ('6 Reasons Your Op-Amp Signal Looks Bad') prove that Cload combines with the op-amp's open-loop output impedance Ro to add an extra pole fp = 1/(2*pi*Ro*Cload), eroding phase margin below 0 degrees and causing sustained ringing or oscillation."
+    src: https://www.ti.com/lit/ug/tidu032c/tidu032c.pdf
   - id: EE-058
     subdomain: pcb-design
     tier: A
@@ -1413,6 +1569,52 @@ walls:
     why: Water permeating silicone gel accumulates preferentially along the continuous gel-to-FR-4 boundary, forming an interfacial conductive moisture film that bridges even wide 5-10 mm planar clearances. Physically milling a narrow slit through the FR-4 laminate interrupts this continuous moisture-collection plane and redistributes tangential electric stress, outperforming double the unslotted creepage distance.
     proof: Univ. of Rostock (MDPI Energies 16(14):5353, 2023, Fig. 9-10) demonstrated that milling a 4 mm x 1 mm intermediate slit in a 5 mm FR-4 gap raised 90 C water-aged PD inception from 3.884 kV to 12.91 kV (3.3x) and raised near-failure withstand from 26.08 kV to 36.35 kV—outperforming an unslotted 10 mm gap (31.32 kV).
     src: https://www.mdpi.com/1996-1073/16/14/5353
+  - id: EE-208
+    subdomain: pcb_assembly_dfm
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pcb_hardware_engineer
+    if: Laying out QFN exposed thermal pads, BGA fanouts, or dense SMD decoupling footprints for standard reflow assembly
+    forbid: DO NOT place open, unplugged vias directly inside fine-pitch SMD pads or unmasked QFN thermal pads unless paying for VIPPO (filled & capped) fabrication.
+    unless: The board house is contracted for plugged/capped VIPPO vias or small-diameter tented/encroached thermal via arrays with calibrated solder-paste aperture reduction.
+    instead: Use short dog-bone traces to offset vias outside solderable pads, or specify IPC-4761 Type VII epoxy-filled and copper-capped via-in-pad (VIPPO) / solder-mask-defined patterns per package guidelines.
+    why: Capillary forces pull liquid SnAgCu solder through open plated-through barrels during reflow, depleting joint volume under the component lead/pad and trapping outgassing flux voids directly under hot power dice.
+    proof: "Texas Instruments Application Report SLOA120 ('QFN Layout Guidelines') warns that open vias inside reflowed solder pads wick molten solder down the barrel by capillary action, creating severe solder starvation, thermal/electrical voids, or open/tombstoned joints."
+    src: https://www.ti.com/lit/an/sloa120/sloa120.pdf
+  - id: EE-209
+    subdomain: pcb_thermal_power_layout
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pcb_hardware_engineer
+    if: Configuring polygon connect rules in KiCad or Altium for buck converter power paths, QFN ground paddles, and local high-speed IC bypass capacitors
+    forbid: DO NOT apply default 4-spoke thermal reliefs to vias or pads on high-frequency decoupling capacitors, switching regulator PGND, or high-current pours.
+    unless: Manual hand-soldering reworkability is required on heavy multi-ounce ground planes for low-frequency connectors or small asymmetric 0402 passives prone to tombstoning during reflow.
+    instead: Use direct solid copper connections for all power/PGND vias and high-frequency decoupling ground vias, reserving thermal reliefs only for hand-soldered through-hole pins or tombstoning-prone small passives.
+    why: Four narrow spokes act as localized inductive chokes and thermal bottlenecks at the plane entry point, raising high-frequency PDN impedance and starving power ICs of lateral heat conduction into internal planes.
+    proof: "Phil's Lab #93 (Phil Salmony, 'Thermal PCB Design Tips') highlights that narrow thermal-relief spokes introduce unnecessary series inductance and thermal/electrical constriction resistance right where low-impedance ground return and heat spreading into inner copper planes are critical."
+    src: https://www.youtube.com/watch?v=8v-wC5cM_Yk
+  - id: EE-200
+    subdomain: switching_regulator_layout
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Laying out a buck or boost DC-DC converter switching multi-amp currents at hundreds of kHz to multi-MHz frequencies
+    forbid: "NEVER place a switching regulator's high-frequency input bypass capacitor far from the VIN/PGND pins or route its return through long traces and thin vias."
+    unless: Low-di/dt linear regulators or sub-mA micro-power converters where peak switching edges cannot excite radiated emissions or ground bounce.
+    instead: Place the smallest high-frequency ceramic input capacitor immediately adjacent to VIN and PGND pins on the same layer, using short wide copper pours and multiple parallel ground vias right at the pad.
+    why: In a buck converter, input current pulses abruptly from zero to full inductor current every switching cycle; parasitic loop inductance L multiplies fast di/dt into V = L * di/dt voltage spikes while loop area radiates proportional magnetic-field EMI.
+    proof: "Phil's Lab #60 (Phil Salmony, 'Switching Regulator PCB Design') demonstrates that the input-capacitor/high-side/low-side 'hot loop' carries discontinuous square-wave di/dt currents; enlarging this loop area turns the PCB into a magnetic dipole antenna radiating severe EMI and injecting switch-node ringing."
+    src: https://www.youtube.com/watch?v=AmfLhT5SntE
   - id: EE-184
     subdomain: testing_and_loto
     tier: S
@@ -1428,6 +1630,21 @@ walls:
     why: An NCVT stays deceptively silent on live conductors if its battery sags, its capacitive tip cracks, the wire carries DC, or metal shielding/damp gloves block the electric field—turning one blind cut or bare-hand grab into an immediate electrocution.
     proof: "Fluke electrical testing safety guidelines (\"Preparing for absence of voltage testing\" and \"Non-contact voltage detector basics\") explicitly prohibit NCVTs for absence-of-voltage proof and mandate three-step Live-Dead-Live contact testing per NFPA 70E."
     src: https://www.fluke.com/en-us/learn/blog/electrical/part-1-electrical-testing-safety-preparing-for-absence-of-voltage-testing
+  - id: EE-198
+    subdomain: bench_measurement_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pcb_hardware_engineer
+    if: Probing primary-side SMPS circuits, AC mains rectifiers, or earth-referenced industrial rails with a standard passive oscilloscope probe
+    forbid: "NEVER clip a mains-powered bench oscilloscope's ground alligator lead onto any live, neutral, or primary-side floating node without isolating the measurement setup."
+    unless: The oscilloscope is truly battery-operated with fully isolated floating BNC channels or an active isolated differential probe is used.
+    instead: Use a dedicated high-voltage differential probe (or battery-powered isolated-channel scope) and leave the bench scope safely earthed.
+    why: Standard mains-powered oscilloscopes tie all BNC outer shields directly to AC Protective Earth; connecting the ground clip to any non-earth-referenced potential establishes a low-impedance short-circuit path through the probe lead and scope chassis.
+    proof: "EEVblog #279 (Dave Jones, 'How NOT To Blow Up Your Oscilloscope!') demonstrates that the probe ground clip connects directly through the coax shield to the BNC shell and mains Protective Earth (PE); clipping it to a 120V/230V hot or neutral-offset node creates a dead short straight to earth, vaporizing the probe wire, PCB traces, or scope front-end."
+    src: https://www.eevblog.com/2012/05/18/eevblog-279-how-not-to-blow-up-your-oscilloscope/
   - id: EE-188
     subdomain: conduit_and_pulling
     tier: A

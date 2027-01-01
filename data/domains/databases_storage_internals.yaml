@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Database Internals & Storage
 focus: Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM
 stats:
-  total: 328
-  code_provable: 277
-  informal_only: 51
-  diamond_s3: 104
+  total: 338
+  code_provable: 282
+  informal_only: 56
+  diamond_s3: 109
 walls:
   - id: DB-034
     subdomain: duckdb_memory_management_window_execution
@@ -1125,6 +1125,42 @@ walls:
     why: When the proxy records client statement names before awaiting server ErrorResponse on Parse, client and proxy state desynchronize, turning a single recoverable SQL parse error into fatal 08P01 connection drops.
     proof: "PgBouncer GitHub Issue #1630: a failed Parse message still left the statement name registered on the client, causing subsequent valid Parse requests with that name to disconnect with 'prepared statement name is already in use (SQLSTATE 08P01)'."
     src: https://github.com/pgbouncer/pgbouncer/issues/1630
+  - id: DB-458
+    subdomain: postgresql_btree_wal_amplification
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: sql_db_repro
+    stage: 02_indexes_query_planner
+    stpa: wrong_regime
+    geo: global
+    role: backend_db_engineer
+    if: running high-volume INSERT workloads on a PostgreSQL table with a random UUIDv4 primary key and full_page_writes enabled
+    forbid: DO NOT assume PostgreSQL heap tables protect random UUIDv4 primary keys from severe B-tree WAL and index bloat
+    unless: the entire B-tree index fits within shared_buffers between checkpoints or total insert volume is negligible
+    instead: use sequential BIGINT IDENTITY keys or time-ordered UUIDv7 so B-tree inserts remain localized on the hot rightmost leaf page
+    why: PostgreSQL writes an entire 8 KB full-page image to the WAL on the first modification of any page after a checkpoint; random UUIDv4 inserts touch thousands of distinct cold leaf pages instead of one hot rightmost page, driving 2.8x-3x WAL amplification and ~69% vs ~90% leaf fill-factor
+    proof: "Cybertec (Ants Aasma, 'Unexpected downsides of UUID keys in PostgreSQL') & Postgres.ai 10-20M row benchmarks ('UUIDv4 vs UUIDv7: what a random primary key costs in Postgres'): UUIDv4 triggers ~2.8x-3x more WAL from full-page writes and ~69% vs ~90% B-tree leaf density"
+    src: https://postgres.ai/blog/uuidv4-vs-uuidv7-what-a-random-primary-key-costs-in-postgres
+  - id: DB-459
+    subdomain: postgresql_mvcc_write_amplification
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: sql_db_repro
+    stage: 02_indexes_query_planner
+    stpa: overdone
+    geo: global
+    role: backend_db_engineer
+    if: running high-throughput UPDATE workloads on PostgreSQL tables with multiple secondary indexes
+    forbid: NEVER index frequently mutated columns on update-heavy PostgreSQL tables without accounting for non-HOT secondary index write amplification
+    unless: updates never touch any indexed column and heap pages maintain sufficient free space (fillfactor < 100) for HOT updates
+    instead: avoid indexing volatile columns, lower table fillfactor to preserve Heap-Only Tuple (HOT) headroom on heap pages, or split hot mutable attributes into a separate narrow table
+    why: PostgreSQL MVCC appends a new physical row version on every UPDATE and points secondary indexes directly to physical tuple IDs (ctid); any non-HOT update changes the ctid and forces index writes across every secondary index on the table, causing severe write amplification and WAL bloat
+    proof: "Uber Engineering postmortem ('Why Uber Engineering Switched from Postgres to MySQL'): non-HOT MVCC updates changed physical ctids, forcing updates across every secondary index, inflating WAL volume, and stalling replication pipelines"
+    src: https://www.uber.com/blog/postgres-to-mysql-migration/
   - id: DB-044
     subdomain: filesystem_write_ordering_durability
     tier: S
@@ -1236,6 +1272,23 @@ walls:
     why: Aggressive failover timers turn sub-minute transient network blips into multi-hour split-brain corruption, and hasty failback permanently destroys user writes committed on the promoted node.
     proof: "GitHub's Oct 21, 2018 post-incident analysis documents a 43-second optical maintenance partition between US East and primary DCs that caused Orchestrator to promote West Coast MySQL primaries; dual writes created split-brain requiring 24 hours 11 minutes of careful data reconciliation over speed."
     src: https://github.blog/news-insights/company-news/oct21-post-incident-analysis/
+  - id: DB-455
+    subdomain: pgbouncer_transaction_pooling
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_backups_recovery_capacity
+    stpa: bad_timing
+    geo: global
+    role: backend_db_engineer
+    if: enabling PgBouncer in transaction pooling mode for an existing ORM or PostgreSQL application driver
+    forbid: DO NOT enable PgBouncer transaction pooling without disabling legacy named prepared statements or auditing session-scoped SQL state
+    unless: PgBouncer >=1.21 handles protocol-level prepared statements and application queries are strictly stateless within each transaction
+    instead: upgrade to PgBouncer >=1.21 with protocol-level prepared statement tracking (or set ?pgbouncer=true / prepareThreshold=0 on legacy drivers) and eliminate session-pinned advisory locks, TEMP tables, LISTEN/NOTIFY, and bare SET commands
+    why: "In transaction pooling mode, PgBouncer multiplexes each transaction onto an arbitrary backend server connection; named prepared statements fail with 'prepared statement does not exist', and session variables or TEMP tables silently leak across tenants if server_reset_query is omitted"
+    proof: PgBouncer official compatibility matrix (pgbouncer.org/features.html) documents failure of PREPARE/EXECUTE, LISTEN/NOTIFY, TEMP tables, and session SET commands in transaction pooling mode and session-state leakage without server_reset_query DISCARD ALL
+    src: https://www.pgbouncer.org/features.html
   - id: DB-103
     subdomain: pg_view_security_invoker_rollback_trap
     tier: A
@@ -1562,6 +1615,24 @@ walls:
     why: "When pipelined reset commands execute asynchronously against the server connection, the proxy's cleanup callback can wipe mappings registered by newer Parse messages already buffered in the pipeline."
     proof: "PgBouncer GitHub Issue #1535: pipelined DEALLOCATE ALL erased a later named prepared-statement mapping created in the same pipeline stream, breaking subsequent Execute calls."
     src: https://github.com/pgbouncer/pgbouncer/issues/1535
+  - id: DB-456
+    subdomain: postgresql_memory_sizing
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 06_backups_recovery_capacity
+    stpa: wrong_regime
+    geo: global
+    role: backend_db_engineer
+    if: sizing PostgreSQL global work_mem on a high-concurrency OLTP instance with complex queries or parallel execution
+    forbid: NEVER size PostgreSQL global work_mem as if it were a per-connection memory cap (Total RAM / max_connections)
+    unless: concurrency is strictly bounded by a pooler and queries execute single-sort plans with max_parallel_workers_per_gather = 0
+    instead: keep global work_mem conservative (e.g., 4-16 MB) bounded against max_connections * operations_per_query * parallel_workers and raise it per-role via ALTER ROLE only for heavy batch or reporting users
+    why: PostgreSQL allocates up to work_mem separately for every sort (ORDER BY, DISTINCT, merge join) and hash-table node in a query plan and multiplies it across parallel workers; a high global work_mem across hundreds of concurrent connections easily exceeds system RAM and invokes the Linux OOM killer
+    proof: "EnterpriseDB ('How to tune PostgreSQL for memory'): work_mem is allocated independently per sort or hash-table operator node and multiplied across parallel worker processes, causing OOM killer crashes when multiplied by max_connections"
+    src: https://www.enterprisedb.com/blog/how-tune-postgresql-memory
   - id: DB-088
     subdomain: postgresql_query_observability
     tier: A
@@ -1607,6 +1678,23 @@ walls:
     why: An INVALID concurrent index gives zero read speedup while imposing full index-maintenance CPU and I/O tax on every write—and failed unique concurrent indexes can still trigger uniqueness errors.
     proof: PostgreSQL documentation specifies that interrupted concurrent index builds leave behind INVALID catalog entries (indisvalid = false) that the query planner ignores (idx_scan = 0) yet PostgreSQL still updates on every INSERT/UPDATE/DELETE, creating silent write overhead.
     src: https://www.postgresql.org/docs/current/sql-createindex.html
+  - id: DB-462
+    subdomain: lsm_tombstone_compaction
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_durability_wal_fsync_storage
+    stpa: overdone
+    geo: global
+    role: backend_db_engineer
+    if: storing delete-heavy or TTL-expiring message/event timelines in Apache Cassandra or similar JVM LSM-tree databases
+    forbid: DO NOT issue bulk row-level deletes across wide partitions in Cassandra or JVM LSM-tree stores without bounding tombstone scan depth
+    unless: workloads are strictly append-only or expire entire SSTables atomically via TimeWindowCompactionStrategy with zero range scans over tombstones
+    instead: bucket partitions into bounded time windows so expired SSTables drop whole via TWCS without tombstones, or run thread-per-core C++ engines like ScyllaDB to eliminate JVM GC pauses
+    why: LSM-tree deletes append tombstone markers rather than freeing records immediately; range queries across heavily deleted partitions must scan millions of tombstones into heap memory, causing JVM garbage-collection pauses and cascading timeouts
+    proof: "Discord Engineering postmortem ('How Discord Stores Trillions of Messages'): bulk message deletions in Cassandra left millions of tombstones per partition, triggering massive JVM stop-the-world GC pauses and read timeouts until migrating to ScyllaDB"
+    src: https://discord.com/blog/how-discord-stores-trillions-of-messages
   - id: DB-168
     subdomain: zero_copy_replication_consistency
     tier: S
@@ -3224,6 +3312,42 @@ walls:
     why: "Because PgBouncer reassigns backend connections on every COMMIT, any untracked GUC like search_path either fails startup checks or persists silently on the backend and leaks into unrelated tenants' queries."
     proof: "PgBouncer GitHub Issue #1176: PostgreSQL historically did not report search_path changes in ParameterStatus packets, preventing PgBouncer transaction pooling from tracking or restoring search_path across backend switches and causing startup rejections or cross-tenant schema drift."
     src: https://github.com/pgbouncer/pgbouncer/issues/1176
+  - id: DB-457
+    subdomain: mysql_innodb_clustered_index
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: sql_db_repro
+    stage: 01_schema_migrations_locks
+    stpa: wrong_regime
+    geo: global
+    role: backend_db_engineer
+    if: designing a write-heavy MySQL InnoDB table whose index working set exceeds innodb_buffer_pool_size in RAM
+    forbid: NEVER use random UUIDv4 (especially CHAR(36)) as a MySQL InnoDB clustered primary key on large tables
+    unless: the entire table and all secondary indexes permanently fit inside innodb_buffer_pool_size with low write throughput
+    instead: use BIGINT AUTO_INCREMENT, time-ordered UUIDv7/ULID in BINARY(16), or MySQL 8.0 UUID_TO_BIN(uuid, 1) to keep inserts clustered at the rightmost B-tree leaf page
+    why: InnoDB physically clusters table rows by primary key in 16 KB pages and copies the full primary key into every secondary index leaf; random UUIDv4 inserts scatter across cold pages once exceeding RAM, causing ~50% page-split fragmentation, secondary index bloat, and buffer-pool cache thrashing
+    proof: "Percona Database Performance Blog (Yves Trudeau, 'UUIDs are Popular, but Bad for Performance — Let's Discuss') & Hussein Nasser InnoDB analyses: random UUIDv4 triggers ~50% B-tree page splits, random disk I/O once exceeding buffer pool, and 36-byte CHAR(36) duplication across every secondary index"
+    src: https://www.percona.com/blog/uuids-are-popular-but-bad-for-performance-lets-discuss/
+  - id: DB-461
+    subdomain: postgresql_vacuum_bloat_and_wal
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: sql_db_repro
+    stage: 03_mvcc_isolation_concurrency
+    stpa: omitted
+    geo: global
+    role: backend_db_engineer
+    if: running PostgreSQL with application transaction blocks or physical/logical CDC replication slots
+    forbid: DO NOT leave idle_in_transaction_session_timeout = 0 or unbounded replication slots (max_slot_wal_keep_size = -1) in production PostgreSQL
+    unless: every client guarantees sub-second transaction completion and automated watchdogs drop disconnected replication slots before disk fills
+    instead: configure idle_in_transaction_session_timeout to reap stalled transactions and set a finite max_slot_wal_keep_size (PG 13+) while monitoring pg_replication_slots active status
+    why: An idle-in-transaction session pins the xmin horizon so VACUUM cannot reclaim dead tuples and queues DDL locks, while an orphaned replication slot forces PostgreSQL to retain WAL segments past max_wal_size until the disk fills 100% and halts the primary
+    proof: "Postgres.ai bloat documentation ('How to deal with bloat') & Notion Postgres sharding postmortem ('Sharding Postgres at Notion'): pinned xmin horizons and stalled VACUUM dead-tuple reclamation under heavy writes drove runaway bloat, while inactive replication slots retain WAL past max_wal_size until disk exhaustion"
+    src: https://postgres.ai/docs/administration/how-to-deal-with-bloat
   - id: DB-002
     subdomain: agentic_filesystem_crash_testing
     tier: S
@@ -3491,6 +3615,23 @@ walls:
     instead: Alert on max(age(datfrozenxid)) and per-table relfrozenxid approaching autovacuum_freeze_max_age (default 200M), tune table-level autovacuum cost limits, and enforce idle_in_transaction_session_timeout plus stale replication slot cleanups.
     why: One forgotten idle-in-transaction session or orphaned replication slot freezes the global xmin horizon, rendering autovacuum powerless until the cluster hits the hard wraparound write-stop wall.
     proof: "Sentry's July 20, 2015 outage (down most of the US working day) and Mailchimp/Mandrill's Feb 4-5, 2019 outage (~40.5 hours, 05:35 UTC Feb 4 to 22:09 UTC Feb 5, delivering only ~80% of queued mail) occurred when 32-bit XIDs (~2.1B horizon) forced PostgreSQL to refuse all writes."
+    src: https://blog.sentry.io/transaction-id-wraparound-in-postgres/
+  - id: DB-460
+    subdomain: postgresql_xid_wraparound
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_mvcc_isolation_concurrency
+    stpa: omitted
+    geo: global
+    role: backend_db_engineer
+    if: operating write-heavy PostgreSQL clusters where autovacuum is throttled, disabled, or blocked from freezing old tuple XIDs
+    forbid: NEVER disable PostgreSQL autovacuum or allow age(datfrozenxid) to climb unmonitored toward the 2.1 billion 32-bit XID wraparound ceiling
+    unless: the database is strictly read-only with zero transaction ID consumption
+    instead: alert continuously on max(age(datfrozenxid)), tune autovacuum cost limits aggressively so freezing keeps pace with transaction rate, and terminate long-running blockers early
+    why: PostgreSQL tracks MVCC visibility with 32-bit transaction IDs (~2.1 billion future window); if VACUUM fails to freeze old tuples before wraparound, PostgreSQL enters emergency safety lockdown rejecting all INSERT/UPDATE commands until manual single-user VACUUM completes
+    proof: "Sentry 2015 outage postmortem ('Transaction ID Wraparound in Postgres') & Mailchimp/Mandrill multi-day outage postmortem: exhausting the ~2.1B 32-bit XID ceiling forced PostgreSQL write lockdown ('database is not accepting commands to avoid wraparound data loss') requiring single-user VACUUM recovery"
     src: https://blog.sentry.io/transaction-id-wraparound-in-postgres/
   - id: DB-084
     subdomain: consensus_cluster_sizing
@@ -4716,6 +4857,23 @@ walls:
     why: Edge-case changes in PostgreSQL logical decoding reorderbuffer allocation can trigger deterministic palloc size overflows on specific WAL sequences, permanently wedging downstream replication consumers until manually skipped.
     proof: "OpenStreetMap Foundation June 25–26, 2025 outage: following a PG 15.13 backport patch, osmdbt-get-log failed with 'invalid memory alloc request size 1243650064', halting planet replication diffs for ~16 hours (21:33–13:22 UTC)."
     src: https://operations.osmfoundation.org/post-mortems/2025-06-25-replication-outage/
+  - id: DB-463
+    subdomain: mysql_proxysql_routing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_replication_consensus_sharding
+    stpa: omitted
+    geo: global
+    role: backend_db_engineer
+    if: operating MySQL or PostgreSQL read-write splitting proxies (ProxySQL, Vitess, Pgpool) in front of primary-replica clusters
+    forbid: NEVER allow ProxySQL or read-write splitter rule misses or replica flaps to silently fall back onto the primary writer pool without circuit breaking
+    unless: the primary writer has verified spare capacity headroom to absorb 100% of replica read QPS without saturating its thread pool
+    instead: isolate read-only traffic in dedicated replica hostgroups with explicit query-rule validation, circuit breaking, and load shedding instead of unbounded primary fallback
+    why: "When a query-routing rule miss or replica health-check race diverts read-replica volume to the primary writer, the primary's connection pool and CPU saturate rapidly, escalating a localized read blip into a full write outage"
+    proof: "GitHub Engineering postmortem ('February service disruptions post-incident analysis'): query routing errors redirected read traffic onto primary MySQL nodes alongside ProxySQL connection-pooling bottlenecks under load shifts, triggering cascading service disruptions"
+    src: https://github.blog/2020-03-26-february-service-disruptions-post-incident-analysis/
   - id: DB-375
     subdomain: balance_invariants_and_accounting
     tier: B
@@ -4762,3 +4920,20 @@ walls:
     why: Silent version skews, unmounted volumes, permission drifts, and missing WAL segments only surface during recovery; streaming replication also replicates accidental deletions in real time and is not a backup.
     proof: "GitLab.com Jan 31, 2017 database outage (~18 hours downtime, 6 hours of production data permanently lost when ~300 GB was truncated to ~4.5 GB): pg_dump failed silently due to 9.2 vs 9.6 binary mismatch, WAL-E restores were untested, LVM/Azure snapshots were not active on DB disks, and DMARC dropped failure emails."
     src: https://about.gitlab.com/blog/gitlab-dot-com-database-incident/
+  - id: DB-454
+    subdomain: postgresql_connection_pooling
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_backups_recovery_capacity
+    stpa: omitted
+    geo: global
+    role: backend_db_engineer
+    if: deploying stateless serverless functions (AWS Lambda) or autoscaling microservice pods against PostgreSQL
+    forbid: NEVER open direct PostgreSQL backend connections per Lambda invocation or microservice pod without PgBouncer transaction pooling in front
+    unless: total bounded client connections across all pods and Lambdas are strictly capped below max_connections and DB memory limits
+    instead: route all ephemeral application connections through PgBouncer in transaction pooling mode with a bounded backend server pool sized to database CPU capacity
+    why: "PostgreSQL forks a dedicated OS process per client connection (~5-10 MB private memory each plus context-switching overhead); sudden Lambda concurrency spikes or pod restarts saturate max_connections ('FATAL: sorry, too many clients already') and trigger the Linux OOM killer"
+    proof: "Hussein Nasser (Backend Engineering) & Brandur Leach ('How to Manage Connections Efficiently in Postgres') + EnterpriseDB guides document ~5-10 MB per forked PostgreSQL OS process and cascading connection-storm OOM under burst concurrency"
+    src: https://brandur.org/postgres-connections

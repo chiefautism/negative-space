@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Automotive Mechanics & NHTSA Recalls
 focus: Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs
 stats:
-  total: 161
-  code_provable: 14
-  informal_only: 147
-  diamond_s3: 26
+  total: 176
+  code_provable: 19
+  informal_only: 157
+  diamond_s3: 30
 walls:
   - id: AUTO-203
     subdomain: can_bus_off_faults
@@ -60,6 +60,38 @@ walls:
     why: Breaking and restoring power by pulling a fuse wakes dormant gateway, BCM, and telematics modules (spiking draw back to 300-850 mA for up to an hour), whereas fuse mV drop (V = I * R) reveals live current without disturbing sleep state.
     proof: "Vehicle Service Pros / Snap-on Diagnostics Parasitic Draw Diagnosis & AA1Car Battery Drain Guide: documents 300 to 850 mA module wake-up spikes lasting up to 60 minutes (normal sleep <= 50 mA) and recommends non-intrusive fuse mV-drop charts."
     src: https://www.vehicleservicepros.com/service-repair/diagnostics-and-drivability/article/21289056/snap-on-diagnostics-parasitic-draw-diagnosis-from-a-vehicle-battery
+  - id: AUTO-253
+    subdomain: parasitic_draw
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    role: master_diag_tech
+    if: Troubleshooting an overnight parasitic battery drain (>50 mA steady draw) on a vehicle equipped with networked body, infotainment, or gateway modules.
+    forbid: DO NOT pull fuses one-by-one while watching an inline ammeter to hunt a parasitic battery draw on modern CAN/LIN-networked vehicles.
+    unless: Checking a non-networked pre-OBD-II classic vehicle with zero sleep-state electronic control modules, or after the mV drop test has already pinpointed the single culprit fuse to verify current collapse.
+    instead: Latch all door/hood/trunk switches, wait 20-45 minutes for full module sleep, and probe DC millivolts across the exposed top test pads of each installed fuse undisturbed using a fuse-rating mV-to-mA chart (e.g., 0.1 mV across a 10A ATO fuse equals ~57 mA).
+    why: Re-energizing a module when re-inserting a fuse triggers network wake-up frames across the CAN bus, resetting sleep timers for up to 45 minutes per pull and masking the true steady-state leak.
+    proof: "Pine Hollow Auto Diagnostics & South Main Auto parasitic draw diagnostics: pulling and re-seating a fuse interrupts B+ and wakes sleeping modules for 5-45 minutes, whereas undisturbed fuse mV drop isolates the active branch via V=I*R in minutes."
+    src: https://www.pinehollowdiagnostics.com
+  - id: AUTO-255
+    subdomain: sensor_reference_buses
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: US
+    role: master_diag_tech
+    if: Seeing multiple 5V sensor low-voltage DTCs at once, a no-start, or sudden module dropout accompanied by a collapsed ~0V reading on a sensor 5V reference pin.
+    forbid: NEVER replace multiple sensors or the ECM when scan data shows 0V across several unrelated 5-volt reference sensors (MAP, TPS, fuel pressure, A/C pressure) simultaneously.
+    unless: Every shared sensor and wiring branch is unplugged and the 5V bus remains at 0V, which isolates an internal short inside the harness or a failed 5V regulator inside the ECM itself.
+    instead: Consult the schematic to identify all sensors sharing that 5V reference bus, watch the 5V line on a meter or scope, and unplug shared sensors one by one until the 5V rail snaps back up to 5.0V.
+    why: Current-limited 5V linear regulators inside the ECM fold back to near zero volts to protect internal traces when any single external branch shorts to ground, creating a cascade of misleading multi-sensor fault codes.
+    proof: "Pine Hollow Auto Diagnostics 5V reference diagnostics: because the ECM regulator feeds multiple sensors in parallel on one shared 5V bus, a single shorted A/C transducer or FTP sensor pulls the entire bus to ground and disables every sibling sensor."
+    src: https://www.youtube.com/@PineHollowAutoDiagnostics
   - id: AUTO-081
     subdomain: seatbelt_nonuse_evidentiary_bar
     tier: S
@@ -260,6 +292,21 @@ walls:
     why: HALS and UV absorbers migrate toward the outermost clearcoat strata; chasing deep defects to zero depth leaves a shiny panel stripped of solar protection that yellows, micro-checks, and peels 12-24 months later.
     proof: DeFelsko automotive paint-gauge engineering guides and I-CAR CRN-1184 show standard magnetic/eddy-current gauges read the entire 3.5-6.0 mil stack while factory clearcoat is only 1.2-2.0 mils thick with UV absorbers concentrated near the top; exceeding 0.3-0.5 mil removal causes premature UV delamination.
     src: https://www.defelsko.com/resources/how-to-use-paint-thickness-gauges-for-better-automotive-detailing
+  - id: AUTO-252
+    subdomain: can_bus_networks
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Diagnosing U-code network communication dropouts, erratic dash gauges, or no-comm conditions on a vehicle high-speed CAN-H / CAN-L bus.
+    forbid: NEVER declare a high-speed CAN bus healthy solely because a static ohmmeter reads 60 ohms across OBD-II DLC pins 6 and 14.
+    unless: Initial static resistance measures 120 ohms (missing one terminator/open backbone) or near 0 ohms (dead short), which already isolates a gross physical wiring/termination fault before powering the bus.
+    instead: Capture CAN-H and CAN-L simultaneously on a two-channel oscilloscope (verifying ~2.5V idle mirroring to ~3.5V CAN-H and ~1.5V CAN-L dominant bits without ringing or stuck bias) and unplug suspect modules or star-connector combs to isolate bus pull-downs.
+    why: Static 60 ohms only confirms the two 120-ohm backbone termination resistors exist in parallel; when powered on, a shorted module transceiver, water-logged star splice, or open spur branch can still corrupt differential frames or drag the bus bias voltage off 2.5V.
+    proof: "Pine Hollow Auto Diagnostics (Chevy Truck & Infiniti CAN case studies) & PicoAuto CAN Library: a 60-ohm static reading (two 120-ohm terminators in parallel) misses live transceiver lockups, bus capacitance faults, or open spur wires past a CAN splitter block."
+    src: https://www.youtube.com/@PineHollowAutoDiagnostics
   - id: AUTO-220
     subdomain: ignition_service
     tier: A
@@ -347,6 +394,21 @@ walls:
     why: Alcohol acts as a mild plasticizer/solvent on soft urethane-acrylic clearcoats; simultaneously softening the resin while stripping all polishing oil lubrication turns a clean microfiber wipe into an abrasive drag pass.
     proof: "Autogeek IPA clearcoat-interaction analysis notes that clearcoats act as semi-permeable membranes: high-concentration IPA swells and softens sensitive clearcoats while offering zero lubricity, causing instant towel micro-marring, hazing, and sticky smearing that worsens with repeated wiping."
     src: https://autogeekonline.net/threads/ipa-confusion.113511/
+  - id: AUTO-256
+    subdomain: brakes_abs_corrosion
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Diagnosing false ABS brake pedal pulsation just before coming to a stop on dry pavement (common on Rust Belt GM trucks and SUVs) with no open-circuit WSS codes.
+    forbid: DO NOT replace an ABS wheel speed sensor for low-speed (<5 mph) uncommanded ABS activation without grinding away rust jacking on the knuckle mounting pad.
+    unless: The vehicle uses sealed unitized hub bearings with internal Hall-effect sensors bolted inside an enclosed grease cavity rather than an exposed knuckle-mounted inductive sensor.
+    instead: Unbolt the wheel speed sensor, chisel and wire-brush all layered iron oxide scale off the cast-iron knuckle/hub mounting bore until bare metal is flat, check sensor AC/square-wave output at 2-3 mph on a scope, and coat the bore lightly with anti-seize/grease.
+    why: Iron oxide occupies several times the volume of base steel; bolting a brand-new sensor onto an uncleaned rusty pad reproduces the exact excessive tone-ring air gap and low-speed signal dropout immediately.
+    proof: "South Main Auto (Eric O., GM truck/SUV Rust Belt ABS diagnostics): expanding rust beneath the sensor flange lifts the sensor out of the knuckle by fractions of a millimeter, dropping inductive AC voltage below the ABS module threshold under 5 mph."
+    src: https://www.youtube.com/@SouthMainAuto
   - id: AUTO-180
     subdomain: motorcycle_countersteering_dynamics
     tier: S
@@ -1364,6 +1426,51 @@ walls:
     why: Waterborne basecoats require airflow and evaporation to coalesce; unlike fast solvent reducers, trapped water cannot safely diffuse through cured 2K polyurethane clearcoat and instead destroys inter-coat adhesion.
     proof: PPG Clearcoat Delamination technical bulletin documents that applying impermeable 2K urethane clearcoat over un-flashed waterborne basecoat seals residual water underneath; subsequent booth baking or sun exposure builds vapor pressure causing blistering and wholesale clearcoat peeling.
     src: https://www.ppg.com/en-GB/automotive-refinish/delamination-of-clearcoat
+  - id: AUTO-249
+    subdomain: ecu_wiring_harness
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Encountering a module no-communication code (U0100), intermittent engine stall, or random limp-mode fault where a shop suspects a dead computer.
+    forbid: DO NOT condemn or replace an expensive ECM, PCM, or BCM on a no-comm or intermittent stall complaint before verifying loaded power/ground feeds and inspecting factory harness splices.
+    unless: All ECM power/ground pins hold <0.2V drop under a 5A load, wakeup/ignition feeds are verified on a scope, and CAN/LIN bus integrity is confirmed good right at the ECM connector.
+    instead: Pull wiring schematics to locate shared power/ground feed splices inside the loom, load-test every ECM power and ground pin at the connector, and unwrap suspected harness sections to inspect factory crimp splices for green copper sulfate corrosion.
+    why: Automotive ECUs are heavily potted and rarely fail spontaneously without water intrusion or external shorts; hidden corroded factory splices inside split loom mimic a dead module by dropping supply voltage intermittently during vibration or thermal soak.
+    proof: "Pine Hollow Auto Diagnostics (Ivan Temnykh, Ford EcoBoost surge-stall-no-start series) & South Main Auto (Eric O.): repeated 'parts cannon' ECM swaps failed because green-crusty corrosion inside a buried factory engine-harness crimp splice starved module power under load."
+    src: https://www.youtube.com/@PineHollowAutoDiagnostics
+  - id: AUTO-250
+    subdomain: connector_sealing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Testing live sensor, injector, fuel pump, or ABS wheel-speed circuits on sealed automotive wiring harnesses exposed to road spray or humidity.
+    forbid: NEVER pierce wire insulation with sharp probes or test-light needles when testing Weather-Pack, Metri-Pack, or other sealed underhood/underbody connectors.
+    unless: Testing interior climate-controlled cabin harnesses or performing emergency piercing that is immediately stripped, soldered/heat-shrink sealed with adhesive-lined tubing after diagnosis.
+    instead: Back-probe gently from the rear cavity alongside the silicone wire seal using dedicated fine spoon/back-probe pins, or insert a matching terminal breakout adapter on the connector face without nicking insulation.
+    why: Even a microscopic pinhole compromises the hermetic seal; thermal cycling draws salty moisture inward by capillary wicking inside the jacket, creating hidden multi-inch copper oxide rot invisible from outside.
+    proof: "South Main Auto (Eric O.) & Pine Hollow Auto Diagnostics Rust Belt teardowns: insulation-pierced pinholes wick road-salt brine along copper strands via capillary action under the PVC sheath, rotting the conductor into green crust 6 months later."
+    src: https://www.youtube.com/@SouthMainAuto
+  - id: AUTO-251
+    subdomain: engine_sensors
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Replacing a faulty crankshaft position (CKP) or camshaft position (CMP) sensor on modern tightly synchronized VVT, GDI, or distributorless ignition engines.
+    forbid: DO NOT install cheap aftermarket knock-off camshaft or crankshaft position sensors when replacing failed OEM Hall-effect or VR engine-timing sensors.
+    unless: An OEM sensor is permanently discontinued and the replacement aftermarket unit is verified on a lab scope against a known-good waveform across cold start and hot soak.
+    instead: Install genuine OEM or OE-tier manufacturer sensors, and verify clean square-wave/AC zero-crossing edges and cam-crank phase alignment on a dual-channel oscilloscope before releasing the vehicle.
+    why: ECMs calculate millisecond injection and spark timing from exact edge timing and hysteresis margins; low-grade aftermarket sensors shift signal phase or amplitude enough to desynchronize fuel/spark without always setting an immediate circuit code.
+    proof: "Rainman Ray's Repairs & Pine Hollow Auto Diagnostics: budget aftermarket cam/crank sensors exhibit skewed Hall switching thresholds, altered air-gap sensitivity, and EMI glitches that trigger crank-no-start, hot-soak stalls, or false correlation DTCs straight out of the box."
+    src: https://www.youtube.com/@RainmanRaysRepairs
   - id: AUTO-072
     subdomain: compressed_air_rail_induction_limit
     tier: A
@@ -1400,6 +1507,22 @@ walls:
     why: The tires remain tucked toward the outside of the turn relative to the chassis until reverse countersteering (pushing the outside bar) drives the wheels back underneath the center of mass to stand the bike upright.
     proof: Chaos Causes countersteering tutorial demonstrating that standing the motorcycle back up after a corner requires pushing the opposite side of the handlebars from turn-in.
     src: https://www.youtube.com/watch?v=Ckf47afEFpQ
+  - id: AUTO-257
+    subdomain: electrical_diagnostics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: US
+    role: master_diag_tech
+    if: Verifying B+ power or chassis ground integrity at a fuel pump, radiator fan, blower motor, or starter relay socket during a no-op diagnosis.
+    forbid: NEVER rely on a low-draw LED test light or high-impedance logic probe to prove a power or ground circuit can carry actuator operating current.
+    unless: Testing low-current 5V sensor logic signals, ECU data lines, or airbag squib circuits where a 5A halogen load would damage delicate solid-state drivers or deploy pyrotechnic actuators.
+    instead: Load the circuit with a halogen headlight bulb (~4-5A draw) or a dedicated LoadPro/incandescent load tester while measuring voltage across the power and ground legs; a dim bulb or >0.5V drop proves high circuit resistance.
+    why: "Low-current LEDs require milliamp-level trickle current that easily passes through corroded splices; real electromechanical loads demand amps that immediately expose hidden series resistance via Ohm's law."
+    proof: "South Main Auto & Pine Hollow Auto Diagnostics: an LED test light draws ~10-20 mA and illuminates at full brightness through green-crusty terminals that collapse to <2V the instant a 5A headlight load or 10A fuel pump connects."
+    src: https://www.southmainauto.com
   - id: AUTO-070
     subdomain: new_engine_break_in_oil_debris
     tier: A
@@ -1816,6 +1939,83 @@ walls:
     why: Heat accelerates chemical reactivity while evaporating carrier water rapidly, concentrating active iron-chelating salts against raw aluminum alloys and sensitive caliper finishes.
     proof: Autogeek detailing wheel-care case reports demonstrate that thioglycolate-based iron removers accelerate chemically on hot rotors and uncoated cast-aluminum calipers, permanently etching/staining bare aluminum a chalky white-gray and dulling painted caliper clearcoats.
     src: https://autogeekonline.net/threads/cleaning-wheels-how-to-keep-iron-remover-off-brake-calipers.65171/
+  - id: AUTO-254
+    subdomain: connector_terminals
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Investigating intermittent sensor circuit DTCs, random stalls over bumps, or faults that clear temporarily after unplugging and replugging a harness connector.
+    forbid: DO NOT condemn a sensor or control module on intermittent dropout codes without physically testing female connector terminal pin drag and retention tension.
+    unless: Using a factory-specified terminal test kit matching the exact terminal blade thickness; never jam a standard 2 mm multimeter probe into a 0.64 mm micro-terminal cavity.
+    instead: Insert a matching known-good male test terminal pin of the exact blade/round gauge into each female cavity to feel for crisp spring retention drag, and de-pin/replace any spread or fretted terminals.
+    why: Unplugging a connector temporarily wipes oxide films and shifts spring alignment, creating a false fix; a spread female terminal loses normal contact force and causes high-resistance fretting corrosion during road vibration.
+    proof: "South Main Auto (Eric O.) & Pine Hollow Auto Diagnostics: female terminals spread by oversized multimeter probes or heat cycling look intact visually and make static contact while parked, then micro-arc and open under engine vibration."
+    src: https://www.youtube.com/@SouthMainAuto
+  - id: AUTO-258
+    subdomain: ground_distribution
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Seeing unrelated accessories trigger together (e.g., wipers moving when blinkers flash, dim cluster lights, or elevated sensor ground readings >0.1V above battery negative).
+    forbid: DO NOT chase phantom multi-module dashboard glitches or skewed analog sensor readings as separate failures without voltage-drop testing shared chassis and engine ground studs.
+    unless: Measured voltage drop from the target component ground pin to battery negative stays below 0.05V with all adjacent high-amperage loads energized simultaneously.
+    instead: Measure DC voltage drop directly from the shared ground eyelet/stud and ECM sensor-return pin back to battery negative while running high-draw loads (headlights, blower high, rear defogger), and clean oxidized ground lugs to bright metal.
+    why: When a shared ground stud develops even 0.5-2 ohms of rust resistance, a 10A fan load elevates that local ground node by 5-20V, pushing current backward through parallel module and sensor grounds.
+    proof: "South Main Auto & Rainman Ray's Repairs: a corroded shared ground stud forces high-current return paths to backfeed through adjacent low-current sensor and lamp grounds, creating floating positive voltage offsets on ground lines."
+    src: https://www.youtube.com/@RainmanRaysRepairs
+  - id: AUTO-260
+    subdomain: engine_mechanical_diagnostics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Evaluating a dead-cylinder misfire, suspected jumped timing belt/chain, plugged catalytic converter, or uneven cranking cadence prior to invasive mechanical disassembly.
+    forbid: DO NOT tear down a cylinder head or timing cover for suspected compression, valve, or timing faults before verifying with scope relative compression and an in-cylinder pressure transducer.
+    unless: The engine is mechanically seized and cannot crank, or a physical timing-chain inspection cover already shows visibly snapped guides or shredded belt teeth.
+    instead: Perform a starter-current relative compression test with fuel/ignition disabled, then pull one spark plug to capture a running/cranking in-cylinder pressure transducer waveform (30 inHg to 265 psi) to verify valve events and exhaust backpressure directly.
+    why: Mechanical teardowns cost hours of non-billable guesswork if the fault is actually an ignition/injector issue or a clogged exhaust; pressure waveforms resolve breathing, sealing, and cam timing symmetry non-invasively.
+    proof: "Pine Hollow Auto Diagnostics (PHAD 265-psi Pressure Transducer Kit) & PicoAuto Library: starter amp-clamp peaks reveal low compression cylinders in seconds, while in-cylinder pressure pockets pinpoint timing tooth shifts and restricted exhausts without removing a valve cover."
+    src: https://www.pinehollowdiagnostics.com
+  - id: AUTO-248
+    subdomain: electrical_diagnostics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: US
+    role: master_diag_tech
+    if: Diagnosing a slow-crank starter, inoperative fuel pump, dim headlight, or suspected high-resistance power/ground feed on a 12V vehicle circuit.
+    forbid: NEVER clear a starter, fuel pump, cooling fan, or ground circuit using an unloaded ohmmeter continuity beep or open-circuit 12.6V multimeter check alone.
+    unless: Testing a completely disconnected bare harness segment on a bench purely for open-circuit infinity (OL) before load verification.
+    instead: Perform a dynamic loaded voltage-drop test across each cable segment, relay contact, and ground return while the circuit draws full operating current (or load it with a 4-5A halogen headlight bulb), requiring <0.1V drop per connection and <0.5V total path drop.
+    why: A digital multimeter has ~10 megaohm internal impedance and draws only microamps, so even a necked-down single copper strand shows full battery voltage and low ohms unloaded; under real actuator amperage, I*R voltage collapse starves the load and heats the surviving strand.
+    proof: "Pine Hollow Auto Diagnostics (Ivan) & South Main Auto (Eric O., 'Voltage Drop, Do We Really Need To Know It!?'): a single surviving copper strand measures ~0.1 ohms unloaded and passes 12.6V to a 10 MOhm DMM, yet collapses nearly the full 12V under a 5-150A load."
+    src: https://www.youtube.com/@SouthMainAuto
+  - id: AUTO-261
+    subdomain: starting_charging
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: US
+    role: master_diag_tech
+    if: Diagnosing a slow-cranking engine, single solenoid click, or rapid relay chatter where battery open-circuit voltage reads 12.4-12.6V.
+    forbid: NEVER replace a starter motor or battery on a slow-crank / click-no-start complaint without load-testing voltage drop across both the main B+ cable crimps and the engine block ground strap.
+    unless: Both positive and negative cranking voltage drops are verified under <0.5V while battery terminal voltage holds >9.6V under load and starter current draw confirms open brushes or shorted armature.
+    instead: Measure voltage drop while cranking from the battery positive post directly to the starter B+ stud (and separately from battery negative post to the starter housing); any reading >0.5V per leg pinpoints a rotted crimp, solenoid contact, or ground strap.
+    why: At 150-300A cranking draw, just 0.03 ohms of hidden oxidation inside a battery crimp or block strap steals 4.5-9V of cranking potential, starving starter torque even with a brand-new battery and starter installed.
+    proof: "South Main Auto & Rainman Ray's Repairs starter case studies: green-crusty corrosion hidden underneath sealed battery cable crimps or oxidized engine-to-chassis ground straps drops 2-6V under 150A+ cranking, mimicking a dead starter or seized motor."
+    src: https://www.youtube.com/@RainmanRaysRepairs
   - id: AUTO-221
     subdomain: aluminum_thread_fasteners
     tier: S
@@ -1921,3 +2121,33 @@ walls:
     why: Even microscopic oil droplets in compressed air instantly contaminate atomized paint droplets, ensuring fisheyes land directly inside the wet film regardless of how cleanly the panel was wiped.
     proof: Strands Industrial Coatings compressed-air defect investigation reports that trace compressor oil, air-tool lubricant, or moisture bypassing saturated desiccant beads atomizes directly through the fluid nozzle, seeding widespread fisheyes and pinholes across the entire panel.
     src: https://strandsindustrialcoatings.com/fisheyes-with-air-spray-guns/
+  - id: AUTO-259
+    subdomain: harness_diagnostics
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Diagnosing an intermittent misfire, stall, or communication loss that refuses to stay broken while the vehicle sits still in the service bay.
+    forbid: NEVER sign off on a wiring harness or connector repair based solely on a static parked continuity check without performing a live loaded shake/wiggle test.
+    unless: Visual disassembly has already uncovered a completely severed conductor or dead short to chassis steel at a known pinch point.
+    instead: Monitor the circuit live under load on an oscilloscope or min/max multimeter while aggressively flexing, pulling, and tapping harness looms, bulkheads, and sensor pigtails—and applying targeted heat/cold if thermal.
+    why: Static bench checks freeze mechanical boundary conditions; without dynamic mechanical agitation and current flow, micro-fractured strands and loose terminal crimps hide behind normal baseline readings.
+    proof: "South Main Auto ('shake test') & Pine Hollow Auto Diagnostics: fractured copper strands inside intact wire insulation often rest touching while stationary and cold, passing static checks until engine torque or road vibration parts the break."
+    src: https://www.youtube.com/@SouthMainAuto
+  - id: AUTO-262
+    subdomain: aftermarket_interference
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: master_diag_tech
+    if: Troubleshooting erratic anti-theft immobilizer lockouts, unexplained wake-up battery drains, or intermittent ignition/CAN drops on a vehicle with non-factory wiring under the dash.
+    forbid: DO NOT spend hours chasing OEM wiring diagrams on bizarre no-start, CAN glitch, or parasitic drain complaints while leaving aftermarket alarms, remote starters, or Scotch-Lock T-taps wired in.
+    unless: A complete visual trace confirms 100% factory unmolested harnesses with zero aftermarket modules, add-a-fuses, or T-tap splices anywhere on the vehicle.
+    instead: Inspect under-dash, kick-panel, and battery-post harnesses for aftermarket remote starters, trackers, plow controllers, or Scotch-Lock insulation-displacement taps, and physically disconnect/restore spliced factory wires before OEM diagnostics.
+    why: Insulation-displacement taps nick copper strands and fail to seal against humidity, while rogue aftermarket immobilizer relays and CAN sniffers intercept factory start-enable signals in ways OEM schematics never document.
+    proof: "Pine Hollow Auto Diagnostics (aftermarket interference policy) & Rainman Ray's Repairs: aftermarket alarms, remote starts, and Scotch-Lock T-taps sever copper strands, wick moisture into OEM CAN/ignition lines, and inject rogue wake-up loads."
+    src: https://www.pinehollowdiagnostics.com

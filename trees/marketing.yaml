@@ -3,16 +3,16 @@ title: Marketing, Distribution, Brand & Growth Loops
 regime: Regime A — Metric Exists (CAC, Payback, Incrementality, Organic Share, Conversion)
 backbone: Positioning & Category -> Channel Selection -> Paid Acquisition & Creative -> Organic/SEO/UGC/Creator -> Conversion & Funnel -> Attribution & Brand Equity
 stats:
-  total: 299
-  diamond_s3: 66
+  total: 306
+  diamond_s3: 69
   code_provable: 6
-  informal_only: 293
-  stpa: {omitted: 90, wrong_regime: 121, bad_timing: 41, overdone: 47}
+  informal_only: 300
+  stpa: {omitted: 91, wrong_regime: 127, bad_timing: 41, overdone: 47}
 stages:
   - stage: 01_positioning_category_brand
     title: 1. Positioning, Brand Architecture & Rebrands
     criterion: Distinctiveness, Recall, Zero Brand Dilution
-    count: 43
+    count: 44
     diamond_s3: 5
     walls:
       - id: MKT-202
@@ -474,6 +474,22 @@ stages:
         why: Unbounded horizontal claims fail to signal who the buyer should replace, leave you unable to locate decision-makers systematically, and collapse back into generalist competition whenever demand softens.
         proof: "2Bobs podcast ('How to Make Horizontal Positioning Work') & Punctuation pre-tests: Baker notes 'challenger brands' sweeps in every #2+ brand on earth; viable niches require roughly 10-200 peers and 2,000-10,000 prospects."
         src: https://2bobs.com/podcast/how-to-make-horizontal-positioning-work
+      - id: MKT-387
+        subdomain: channel_conflict
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: strategy_exec
+        if: Pivoting a multi-billion-dollar wholesale consumer brand toward Direct-to-Consumer (DTC) digital channels while reorganizing internal product groups.
+        forbid: "NEVER flatten sport- or craft-specific R&D teams into generic retail buyer demographics (men's/women's/kids') during a wholesale-to-DTC channel shift without guarding core performance niches."
+        unless: Your business operates purely as a 100% vertically integrated luxury house (like Hermès at 71% gross margin) with zero wholesale discovery dependency.
+        instead: Streamline retail buyer interfaces externally while preserving obsessive vertical R&D teams dedicated to everyday practitioner products (like daily running trainers), not just halo stunts.
+        why: Mirroring retail store floor plans inside product engineering severs feedback loops with niche practitioners, leaving everyday workhorse categories exposed to hyper-focused vertical challengers.
+        proof: "Acquired Podcast (\"Nike\", July 2023): As Nike ($51B revenue, 60% wholesale / 40% direct, 44% gross margin vs Adidas 46%) reorganized from sport-specific units into men's/women's/kids' under outsider CEO John Donahoe, focused running insurgents Brooks, On, and Hoka each scaled past $1B annual revenue run-rates."
+        src: https://www.acquired.fm/episodes/nike
       - id: MKT-093
         subdomain: behavioral_economics_problem_solving
         tier: B
@@ -566,8 +582,8 @@ stages:
   - stage: 02_channel_market_fit
     title: 2. Channel-Product Fit, Platform Risk & Distribution
     criterion: Marginal CAC, Channel Concentration Risk
-    count: 22
-    diamond_s3: 1
+    count: 24
+    diamond_s3: 2
     walls:
       - id: MKT-228
         subdomain: icp_channel_mismatch
@@ -583,6 +599,22 @@ stages:
         why: Indie-hacker audiences built on X hop continuously between shiny tools, inflating initial signup volume while locking in structural ~20% monthly churn that stalls net revenue growth.
         proof: Starter Story founder Jack Friks (Post Bridge) scaled to $20K-$40K MRR via building in public on X, but suffered ~20% monthly churn because X attracted fellow indie hackers and short-term tool experimenters rather than committed business marketers.
         src: https://www.youtube.com/watch?v=k-aEdS28AH0
+      - id: MKT-385
+        subdomain: go_to_market
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: strategy_exec
+        if: Running a self-serve SMB SaaS product when large corporate logos offer oversized contracts conditioned on custom features and dedicated support.
+        forbid: NEVER let a profitable self-serve SMB software business chase enterprise whale accounts by accepting bespoke roadmap checkboxes, 42-page security audits, and concierge SLAs.
+        unless: Your product exhibits low SMB retention and high seat-expansion economics that mathematically require $50K+ ACVs and enterprise sales from inception.
+        instead: Maintain uniform customer sizing so losing any random 10% of accounts never threatens survival, or ring-fence enterprise sales in a completely separate product and org unit.
+        why: Once a whale account dominates revenue or infrastructure, purchasing managers and compliance lawyers dictate your roadmap over end users, turning focused software into bloated checkbox soup and leaving cash flow hostage to one renewal.
+        proof: "37signals REWORK Podcast (\"The Biggest Customer Conundrum\", Dec 2024): DHH & Jason Fried saw a single Campfire customer (Twitter, 5,000 seats consuming 50% of servers on a $100/mo plan, immediately agreeing to $5,000/mo) pull them into concierge bondage; Slack's settings showed 100+ checkboxes traced to individual enterprise deals."
+        src: https://37signals.com/podcast/biggest-customer-conundrum/
       - id: MKT-084
         subdomain: franchise_rule_extraterritorial_limit
         tier: S
@@ -864,11 +896,27 @@ stages:
         why: A single platform policy tweak or recommendation shift can slash social reach by 80% overnight; without an owned list, you cannot reliably notify buyers, launch products, or prove guaranteed impressions to sponsors.
         proof: Digital benchmarks show organic social reaches only 1%-5% of followers (0.5%-1% conversion) and can drop overnight on algorithm changes, whereas healthy email lists achieve 95%+ inbox delivery and 1%-5% campaign conversion (5%-10%+ on automated flows)—3x-5x higher efficiency.
         src: https://misarmail.com/blogs/email-marketing-vs-social-media
+      - id: MKT-384
+        subdomain: rented_channel_dependency
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Scaling top-of-funnel acquisition for a PLG SaaS product after initial launch buzz fades and acquisition efficiency begins slipping.
+        forbid: DO NOT pour budget into paid search/Meta ads or rely on a single static acquisition channel to mask weak organic retention or decaying growth loops.
+        unless: High-ACV enterprise ABM motions (>$25k ACV) with verified <12-month CAC payback on tightly targeted paid campaigns.
+        instead: Invest in owned/earned distribution (virality, shareable template libraries, high-intent SEO/AEO for LLM citations), filter out low-LTV personal-email paid traffic, and layer a fresh growth loop every ~18 months.
+        why: "Paid channels rent someone else's audience at rising auction costs and attract the lowest-converting users; meanwhile, unrefreshed growth loops saturate every ~18 months, blowing out blended CAC payback when retention is weak."
+        proof: "Elena Verna (\"10 Growth Tactics That Don't Work\") warns rented SEO/SEM/paid social channels degrade at algorithm whim and every growth loop decays in ~18 months; Growth Unhinged's 2026 F2P survey (200 firms) confirms paid ads convert worst while Webflow's ChatGPT traffic converts at 24% (6x Google) and Fyxer work emails hold 10x LTV vs personal emails."
+        src: https://www.growthunhinged.com/p/how-to-improve-free-to-paid-conversion
   - stage: 03_paid_ads_creative_unit_econ
     title: 3. Paid Acquisition, Ad Fraud, Creative & ROAS
     criterion: Incremental ROAS, 30-Day Payback, Ad-Fraud Loss %
-    count: 69
-    diamond_s3: 23
+    count: 71
+    diamond_s3: 24
     walls:
       - id: MKT-195
         subdomain: ad_fraud_incentives
@@ -1109,6 +1157,22 @@ stages:
         why: "Meta's Andromeda retrieval engine (10,000x model capacity) uses deep neural embeddings on frames, hooks, and copy before auction ranking. It flags near-duplicate variants as the same entity and suppresses delivery, leaving the brand invisible to unreached buyer segments."
         proof: "Common Thread Collective's Statlas portfolio (170+ brands) and a 3,014-advertiser Andromeda rollout study showed ROAS fell 7% on average (31% collapse for high-ticket, 35% for affordable products) and CVR dropped 17% (3.5% to 2.9%) for low-diversity accounts, whereas brands shipping 20+ conceptually distinct ads/month achieved 65% higher ROAS across a 1M+ creative study"
         src: https://commonthreadco.com/blogs/coachs-corner/meta-andromeda-roas-creative-strategy-2026
+      - id: MKT-381
+        subdomain: org_and_executive_hiring
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: dtc_operator
+        if: Scaling a $20M-$100M DTC brand and recruiting a Fortune 500 CPG VP of Marketing accustomed to large brand budgets, agency layers, and quarterly planning cycles.
+        forbid: NEVER hire a legacy Fortune 500 VP of Marketing to lead hands-on DTC performance growth, daily creative testing, and paid social execution.
+        unless: Unless the brand is already >$150M+ omnichannel with established internal creative/media operators and hires specifically for national retail trade marketing.
+        instead: Keep growth teams lean with generalist operators ($5M revenue/employee benchmark, OpEx <15%) who own creative velocity and CM3 payback, and confine big-brand execs to retail/enterprise expansion if needed.
+        why: Enterprise executives replace rapid daily creative iteration and strict CAC payback discipline with slow governance, bloated agency retainers, and unmeasurable brand-awareness spend that breaks unit economics.
+        proof: "9 Operators (E044 & E081) and Sean Frank highlight why corporate playbooks stall agile DTC brands, contrasting corporate bloat with Ridge's ~7% payroll-to-revenue and $5M revenue/employee and Pela's <15% OpEx rule."
+        src: https://www.youtube.com/@Operators9
       - id: MKT-126
         subdomain: click_fraud_sinkhole_mitigation
         tier: A
@@ -1663,6 +1727,22 @@ stages:
         why: Unrelated shock visuals and clickbait headlines inflate 3-second views and curiosity clicks while failing to qualify buyers. Meta then optimizes delivery toward curiosity clickers rather than purchasers, crashing conversion rate and wasting client budget.
         proof: "Launchcodex (Olivia Tran & Georgia Callahan), citing Triple Whale 2025 data across 14 industries, showed CTR rose in all 14 industries while ROAS declined in 13 of 14; Taylor Sicard's 2026 Motion diagnostic ladder flags a >35% hook rate paired with <15% hold rate as an overpromising clickbait failure"
         src: https://launchcodex.com/blog/creative-brand-strategy/how-to-measure-creative-performance-beyond-ctr/
+      - id: MKT-383
+        subdomain: peak_season_media_buying
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: dtc_operator
+        if: Running Meta and upper-funnel campaigns during pre-Black Friday / Cyber Monday browsing weeks and seasonal gifting windows.
+        forbid: NEVER lock pre-BFCM and peak gifting media buying to static 1-day click ROAS caps that choke top-of-funnel consideration pools.
+        unless: Unless inventory is constrained to <3 weeks of supply ahead of peak week and raising spend would force an early stockout before promo harvest.
+        instead: Lower efficiency targets ahead of BFCM to capture early gifters, tighten ROAS floors during peak promo harvest days, and widen attribution windows to match multi-day buying cycles.
+        why: Gifting shoppers browse days or weeks before converting on promo; enforcing short 1-day click ROAS floors early in Q4 starves the retargeting pool and caps peak-week revenue harvest.
+        proof: "Operators Newsletter (\"Ridge's Best Q1: YoY Ad Spend by Channel\") details Ridge's seasonal pacing model: intentionally lowering efficiency targets pre-BFCM, tightening during peak windows, and adjusting beyond 1-day click."
+        src: https://operatorscontent.com/p/ridges-best-q1-yoy-ad-spend-by-channel
       - id: MKT-091
         subdomain: advertising_creative_foundations
         tier: B
@@ -1847,7 +1927,7 @@ stages:
   - stage: 04_organic_seo_content_ugc
     title: 4. Organic, SEO, Influencers, UGC & Build-in-Public
     criterion: Qualified Intent %, Viral K-Factor, Cohort Retention
-    count: 57
+    count: 58
     diamond_s3: 16
     walls:
       - id: MKT-291
@@ -2620,6 +2700,22 @@ stages:
         why: "Google's Helpful Content system specifically demotes recognizable 'SEO-first' over-optimization patterns built to game checklists rather than help users complete tasks, turning high-effort template content into site-wide algorithmic drag."
         proof: "Cyrus Shepard (Zyppy, 'How Recent Google Updates Punish Good SEO: 50-Site Case Study' from a 4,000+ website database) showing negative correlation between formulaic on-page over-optimization signals and post-Helpful Content organic traffic performance."
         src: https://zyppy.com/seo/google-updates-punish-good-seo/
+      - id: MKT-386
+        subdomain: distribution_moat
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: strategy_exec
+        if: Competing as a lean software or consumer startup against entrenched incumbents with massive paid-acquisition budgets.
+        forbid: NEVER rely on sterile corporate brand accounts and formulaic marketing copy while neglecting direct, opinionated founder and operator distribution channels.
+        unless: You already command household-name mass-market brand recognition backed by multi-million-dollar sports or broadcast media budgets.
+        instead: Build asymmetric distribution by having founders and product builders out-teach the market candidly and reply directly to users—moves 60,000-person incumbents cannot replicate.
+        why: "Modern feeds filter out sanitized corporate accounts as zero-signal noise; incumbents' legal, PR, and committee structures prevent candid operator voices, creating a free distribution edge for smaller teams."
+        proof: "37signals REWORK Podcast (\"Competing with giants\", Aug 2026): Jason Fried & DHH highlight that non-household corporate social handles draw \"crickets,\" whereas direct founder/operator voices and out-teaching (Rework, Shape Up, direct CEO replies at a 60-person company) build durable distribution against Google, Apple, and Jira."
+        src: https://37signals.com/podcast/competing-with-giants/
   - stage: 05_funnels_email_conversion
     title: 5. Landing Pages, Email Deliverability, Launches & Scarcity
     criterion: Opt-In->Paid %, Inbox Placement, Spam/Phishing Risk
@@ -3583,8 +3679,8 @@ stages:
   - stage: 06_attribution_measurement_pr
     title: 6. Attribution, Incrementality & Reputation/PR Backfire
     criterion: True Lift vs Last-Click, Streisand/Osborne Risk
-    count: 39
-    diamond_s3: 10
+    count: 40
+    diamond_s3: 11
     walls:
       - id: MKT-187
         subdomain: experimental_validity_trap
@@ -3701,6 +3797,22 @@ stages:
         why: "Shipping an SRM-contaminated 'miracle lift' means rolling out a tracking bug, bot filter mismatch, or broken variant flow that destroys real revenue post-launch and permanently shreds agency credibility with client engineering and executive teams"
         proof: "Fabijan, Vermeer, and Dmitriev (KDD 2019, Microsoft) proved ~6% of online experiments exhibit SRM (and ~10% of LinkedIn triggered analyses); Ronny Kohavi shows even a 0.2% traffic allocation gap creates SRM and invalidates conclusions, invoking Twyman's Law ('any figure that looks interesting is usually wrong')"
         src: https://exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVermeerDmitriev.pdf
+      - id: MKT-382
+        subdomain: attribution_and_incrementality
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: dtc_operator
+        if: Diversifying ad spend beyond Meta into emerging mobile, video, or affiliate platforms where view-through or self-attributed ROAS looks unusually high or low.
+        forbid: DO NOT scale or kill new acquisition channels (AppLovin, TikTok Shop, YouTube) solely on in-platform CPA/ROAS without geo-holdout incrementality testing (iCPA).
+        unless: Unless total ad spend is too small (<$50k/month) for statistical power in geo-lift experiments, in which case use blended MER and post-purchase surveys.
+        instead: Run controlled geo-lift / holdout tests to measure true incremental CPA (iCPA) and track cross-channel halo lift on Amazon and direct web search before shifting major budget blocks.
+        why: Platform dashboards systematically over-claim conversions from existing buyers (high ROAS, terrible iCPA) while under-crediting upper-funnel channels whose demand converts on Amazon or branded search.
+        proof: Marketing Brew & Operators Newsletter show Ridge scaling AppLovin to 30%-40% of BFCM spend ($15 CPM, 50% lower 3s view cost vs Meta) via geo-lift, while Cody Plofker (Jones Road) paused after incrementality tests showed buyer overlap.
+        src: https://www.marketingbrew.com/stories/2025/02/25/advertisers-and-wall-street-are-high-on-applovin-not-all-are-sold
       - id: MKT-361
         subdomain: measurement_architecture
         tier: B

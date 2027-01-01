@@ -3,16 +3,16 @@ title: Hiring, Incentives, Org Design & Executive Management
 regime: Regime A/B Hybrid — Retention, Velocity & Culture Minimal Criterion (Zero Toxic Incentives)
 backbone: Role & Hiring -> Onboarding & Ramp -> Incentives & Comp -> Org Structure & Communication -> Performance & Firing -> Scaling & Founder Operations
 stats:
-  total: 264
-  diamond_s3: 59
+  total: 271
+  diamond_s3: 61
   code_provable: 6
-  informal_only: 258
-  stpa: {omitted: 92, wrong_regime: 91, bad_timing: 50, overdone: 31}
+  informal_only: 265
+  stpa: {omitted: 93, wrong_regime: 92, bad_timing: 52, overdone: 34}
 stages:
   - stage: 01_hiring_interviews_selection
     title: 1. Hiring Signals, Interviews, References & Executive Hires
     criterion: 90-Day High-Performer Hit Rate, Zero Mis-Hire Blast Radius
-    count: 76
+    count: 77
     diamond_s3: 13
     walls:
       - id: ORG-216
@@ -417,6 +417,22 @@ stages:
         why: Executive candidates systematically conceal derailers and exaggerate team wins as individual achievements; relying on hand-picked cheerleaders leaves a 30%-50% mis-hire rate that triggers costly unpaid replacement searches.
         proof: "Topgrading founder Dr. Brad Smart found traditional executive assessments succeeded only 33% of the time (20% without) because they skipped calls with former bosses, whereas mandatory full-chain boss references lift high-performer hiring to 75%-90%+; Egon Zehnder's Claudio Fernández-Aráoz documents 30%-50% executive failure rates."
         src: https://topgrading.com/our-story/
+      - id: ORG-346
+        subdomain: service_manager_promotion
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: home_service_owner
+        if: Scaling past $2M–$3M revenue and looking to hire your first Service Manager out of the existing field crew
+        forbid: DO NOT promote your highest-producing wrench-turning technician straight into a Service Manager seat without structured sales-coaching, P&L literacy, and boundary-setting training.
+        unless: The technician has already completed a formal supervisory/P&L probation as a field team lead with a backfill producer ready to absorb their truck revenue.
+        instead: Run a structured transition track (intermediate field lead, P&L and sales-coaching academy, and Al Levi 7-Power operating manuals) or hire a trained manager while keeping your top closer producing in the field.
+        why: Diagnostic speed and wrench skill do not transfer to coaching, boundary setting, or reading gross-margin variances; pulling your top revenue tech into an untrained management seat creates a double P&L hit—losing their high-ticket production while field close rates and ticket discipline decay across the remaining crew.
+        proof: "Service Business Mastery Podcast (\"Why Promoting Your Best Technician Almost Always Backfires\") and Al Levi's 7-Power Contractor playbook document that uncoached tech-to-manager promotions pull a top billable producer off the truck while creating an overwhelmed manager unable to coach options or enforce peer accountability."
+        src: https://www.youtube.com/watch?v=A92UuZnKlD4
       - id: ORG-005
         subdomain: cofounder_matching_vetting
         tier: A
@@ -1595,8 +1611,8 @@ stages:
   - stage: 03_org_design_conway_scale
     title: "3. Org Design, Span of Control, Conway's Law & Reorgs"
     criterion: Decision Latency, Zero Bureaucratic Gridlock
-    count: 52
-    diamond_s3: 12
+    count: 55
+    diamond_s3: 13
     walls:
       - id: ORG-300
         subdomain: agency_promotion_leadership
@@ -1782,6 +1798,22 @@ stages:
         why: Asking one person to simultaneously enforce change orders and wine-and-dine for upsells creates an impossible psychological conflict; one function always silently collapses.
         proof: "Karl Sakas (Sakas & Company, \"Keep Project Management and Strategy Separate\") and Jason Swenk highlight that hybrid AM/PM generalists either appease clients by giving away free scope or neglect account expansion to chase deadlines."
         src: https://sakasandcompany.com/keep-project-management-and-strategy-separate/
+      - id: ORG-347
+        subdomain: service_manager_span_of_control
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: US
+        role: home_service_owner
+        if: Designing the field ops org chart as truck count scales past 6–10 active service vans
+        forbid: NEVER assign a Service Manager more than 5 direct technician reports regardless of how experienced the manager is.
+        unless: The role is strictly administrative dispatch coordination without coaching, ride-alongs, call-ticket reviews, or performance accountability.
+        instead: Cap every Service Manager or field supervisor at 3–5 direct reports and split teams into pods or add a field lead layer before expanding fleet headcount.
+        why: Service revenue depends on daily call-by-call coaching of diagnostic photos, good-better-best options, and callback prevention; once a manager oversees 6+ techs, coaching collapses into reactive firefighting and unmonitored callbacks silently erode margin and customer reviews.
+        proof: Tommy Mello (A1 Garage Door Service, scaled to ~700 staff across 32 markets) and Al Levi (The 7-Power Contractor, ServiceTitan Toolbox for the Trades) enforce a hard 5-direct-report ceiling because above 5 reports, ride-alongs, option audits, and quality control immediately break down.
+        src: https://independentbusinessjournal.com/profiles/a1-garage-door-service/
       - id: ORG-326
         subdomain: am_capacity
         tier: A
@@ -1961,6 +1993,22 @@ stages:
         why: "When every client engagement depends on a lone consultant's personal intuition and hours, delivery quality varies wildly, knowledge walks out the door, and gross margins collapse the moment the founder stops billing directly."
         proof: "Jennifer Zick's Authentic Brand scales fractional CMOs as W-2 employees backed by the proprietary Authentic Growth Methodology, an internal operating/client-services team, and a collaborative Mindshare peer group—avoiding the lone-wolf 1099 variance that keeps founder-pod margins stuck at 40–50%."
         src: https://authenticbrand.com/article/how-authentic-matches-our-fractional-cmos-to-our-clients/
+      - id: ORG-351
+        subdomain: support_headcount_scaling
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: founder_ceo
+        if: Support ticket volume rises in lockstep with new customer signups or recurring error categories dominate the helpdesk queue
+        forbid: NEVER scale customer support headcount linearly with user growth instead of fixing the upstream product bugs and UX friction generating the tickets
+        unless: Unless the product explicitly sells bespoke white-glove concierge services priced at 60%+ gross margin per human hour
+        instead: Route engineers onto support rotations, tag every ticket to root-cause product/UX defects, and eliminate the top ticket-generating bugs before hiring another support rep
+        why: Adding support reps treats product defects with linear human payroll, permanently compressing SaaS gross margins and training engineering teams to ignore broken user flows.
+        proof: "SaaStr benchmark analysis (Jason Lemkin): Scaling support linearly destroys 80-90% software gross margins and traps startups as human agencies; SaaStr data shows customer support hiring fell 65% in 2 years as elite teams shifted resolutions upstream and achieved 48% median (~70% best) automated deflection across 13 vendors."
+        src: https://www.saastr.com/customer-support-hiring-has-fallen-65-in-just-2-years-its-the-one-category-ai-has-almost-destroyed-but-its-not-the-last/
       - id: ORG-002
         subdomain: co-founder conflict & governance
         tier: A
@@ -2202,6 +2250,22 @@ stages:
         why: Unexpected AM resignations trigger immediate client flight when no secondary contact has built trust, and founder-dependent accounts destroy enterprise value during due diligence.
         proof: "Karl Sakas ('Account manager turnover: When they quit unexpectedly') warns against handing top clients to brand-new hires when AMs resign; TobinLeff co-founder Karl Skutski notes founder-owned client relationships trigger valuation discounts in agency M&A."
         src: https://sakasandcompany.com/account-manager-turnover/
+      - id: ORG-348
+        subdomain: csr_dispatch_org_split
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: home_service_owner
+        if: Operating between $2M and $4M annual revenue with a single office coordinator answering phones and managing the dispatch board
+        forbid: DO NOT keep inbound CSR call-taking and live field dispatching combined in one employee seat once revenue reaches $2.5M–$3M.
+        unless: Total active fleet is 1–3 trucks with fewer than ~15 daily calls where one person can handle both without call abandonment.
+        instead: "Split the seat cleanly into dedicated CSRs (\"bucket fillers\" incentivized on booking rate) and a dedicated Dispatcher (\"bucket organizer\" incentivized on tech utilization, ticket match, and drive-time compression)."
+        why: Inbound call capture and live board optimization demand opposite cognitive modes and KPIs; forcing one coordinator to juggle both guarantees dropped $200+ leads whenever a tech calls in from a jobsite or late-afternoon schedule reshuffles hit.
+        proof: "John Wilson and Jack Carr (Owned and Operated #98) identify $2.5M–$3M revenue as the structural split point where combining CSR and dispatch causes missed inbound calls during routing fires and sloppy truck assignments during phone spikes."
+        src: https://www.ownedandoperated.com/post/owned-and-operated-separating-dispatch-and-csr-roles-in-your-home-service-business
       - id: ORG-158
         subdomain: engineering_org_sizing
         tier: B
@@ -2337,8 +2401,8 @@ stages:
   - stage: 04_management_feedback_trust
     title: 4. Management Operating Cadence, Delegation & Accountability
     criterion: Clear Ownership, Zero Micromanagement/Abdication
-    count: 45
-    diamond_s3: 5
+    count: 46
+    diamond_s3: 6
     walls:
       - id: ORG-275
         subdomain: customer_onboarding_ops
@@ -2414,6 +2478,22 @@ stages:
         why: Starting with simple teams creates a false sense of security that hides fatal design flaws until broad rollout, forcing teams to revert or abandon half-finished migrations and destroying organizational trust for future migrations.
         proof: "Will Larson in \"Migrations: the sole scalable fix to tech debt\", drawing on Uber's Puppet-to-self-service migration to warn that leaving one migration partially finished makes teams \"exceedingly suspicious\" of the next."
         src: https://lethain.com/migrations/
+      - id: ORG-349
+        subdomain: systems_delegation
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: restaurant_operator
+        if: You are scaling from one or two units toward a multi-unit brand and delegating store operations to managers
+        forbid: DO NOT assume single-unit profitability means your business is systemized when you personally still own scheduling, ordering, or fire-fighting
+        unless: Deliberate boutique chef-counter model capped permanently at one dining room with zero plans for multi-unit replication
+        instead: "Audit every workflow where you are an undocumented bottleneck, codify training into step-by-step manuals/videos, and track each store's standalone P&L and Prime Cost independently"
+        why: Hero management masks missing SOPs at one or two stores because the founder silently patches scheduling gaps, vendor disputes, and training failures by working 70-120 hours a week. The moment unit count outstrips founder hours, undocumented processes collapse simultaneously across stores.
+        proof: "Making Dough Show / Mattenga's Pizzeria (Matt & Hengam Stanfield, PMQ): \"You don't know you're an integral part of scheduling or sales until store 5 or 6, when everything breaks and you have to rebuild.\""
+        src: https://www.pmq.com/all-systems-go/
       - id: ORG-099
         subdomain: estimation_deadlock_triage
         tier: A
@@ -2949,7 +3029,7 @@ stages:
   - stage: 05_retention_burnout_attrition
     title: 5. Key-Person Retention, Equity Refresh & Toxic High-Performers
     criterion: Regrettable Attrition < 5%
-    count: 25
+    count: 26
     diamond_s3: 7
     walls:
       - id: ORG-198
@@ -3216,6 +3296,22 @@ stages:
         why: When a client wants to hire your star engineer full-time, an all-or-nothing ban incentivizes backdoor side deals; a clean buyout turns inevitable talent graduation into immediate cash profit.
         proof: Javixor Labs and offshore MSA breakdowns show omitting buyout formulas invites silent direct poaching that strips your best billable talent, while punitive 24-month bans with liquidated damages stall enterprise procurement.
         src: https://www.javixorlabs.com/blog/subcontract-overflow-engineering-work/
+      - id: ORG-352
+        subdomain: founder_stubbornness_burnout
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: founder_ceo
+        if: Founding technical teammates depart mid-fundraise and active cohort liquidity degrades into low-quality inventory
+        forbid: NEVER drag out a broken marketplace loop for years on pride and dwindling bridge cash after co-founders walk out and retention drops off a cliff
+        unless: Unless a clean replacement technical co-founder is onboarded and cohort retention measurably rebounds within one quarter
+        instead: Conduct a brutal 60-day root-cause viability audit with remaining backers and either pivot the core mechanism immediately or execute an orderly wind-down and return remaining capital
+        why: Refusing to wind down or radically pivot a broken marketplace loop wastes remaining investor capital and burns years of founder stamina on top-of-funnel vanity metrics that cannot retain users.
+        proof: "Mixergy interview (Andrew Warner & Nikki Durkin, 99dresses): When all 3 co-founders quit mid-raise during visa travel, a $1.2M seed collapsed to $595k; Durkin pushed solo across 4 years (2010-2014) despite degrading item quality and engagement \"falling off a cliff\" until total burnout forced shutdown."
+        src: https://mixergy.com/interviews/nikki-durkin-99dresses-interview/
       - id: ORG-174
         subdomain: counteroffer_career_standing
         tier: B
@@ -3302,7 +3398,7 @@ stages:
   - stage: 06_firing_pip_layoffs
     title: 6. Underperformance, Firing Delays, Layoffs & Legal Hygiene
     criterion: Fast Clean Exits, Zero Morale Contagion
-    count: 29
+    count: 30
     diamond_s3: 7
     walls:
       - id: ORG-194
@@ -3674,6 +3770,22 @@ stages:
         why: Courts disregard boilerplate contractor labels whenever the hiring entity retains pervasive behavioral and operational control over how, when, and in what attire work is performed
         proof: "FedEx Ground Driver Misclassification Settlements: $228M California settlement for ~2,300 drivers (June 2015) followed by $240M settlement across 20 states (June 2016)"
         src: https://www.forbes.com/sites/robertwood/2015/06/16/fedex-settles-driver-mislabeling-case-for-228-million/
+      - id: ORG-350
+        subdomain: payroll_burn_denial
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: US
+        role: founder_ceo
+        if: Monthly payroll and brand-sponsorship burn outpace net revenue by multiples while equity markets tighten
+        forbid: NEVER keep ballooning payroll and vanity marketing partnerships running while hoping the next funding round closes before cash runs out
+        unless: Unless signed, non-contingent customer prepayments or wired escrow funds already cover 12+ months of payroll
+        instead: Execute decisive headcount and sponsorship cuts at 9-12 months of remaining runway rather than waiting for term-sheet rejection at 2-4 weeks of cash
+        why: Payroll obligations carry statutory severance and notice lags, so delaying cuts until bridge rounds fail guarantees an immediate disorderly shutdown with zero time to pivot or sell.
+        proof: "Fast postmortem (Business Insider / Domm Holland on 20VC): After raising $120M+ including a Stripe-led round, Fast burned cash on rapid hiring and sports sponsorships; Holland later admitted ballooning payroll drove cash depletion and wished he cut headcount months earlier before Fast abruptly shut down in April 2022."
+        src: https://www.businessinsider.com/fast-ceo-big-reason-fintech-failed-was-hiring-too-many-2022-4
       - id: ORG-252
         subdomain: layoff_execution
         tier: A

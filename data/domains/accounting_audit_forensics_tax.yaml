@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Corporate Accounting & Tax Audits
 focus: WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s
 stats:
-  total: 260
+  total: 264
   code_provable: 15
-  informal_only: 245
-  diamond_s3: 92
+  informal_only: 249
+  diamond_s3: 93
 walls:
   - id: ACCT-263
     subdomain: venture_debt_service_solvency
@@ -1110,6 +1110,21 @@ walls:
     why: Buyers must pay a replacement executive after you leave; if your P&L shows $400K profit only because you take a $50K salary, true EBITDA is ~$250K, erasing over a third of your expected exit valuation.
     proof: FE International 2026 benchmarks reported by The Agency Business classify agencies under $500K EBITDA / $2M revenue on SDE (2.0x-3.5x), noting Adjusted EBITDA multiples typically run 0.7x-0.8x of SDE multiples after normalizing owner pay; Parakeeto requires deducting $100K+ market-rate owner comp before benchmarking net profit.
     src: https://www.theagency.business/blog/agency-valuation-multiples
+  - id: ACCT-322
+    subdomain: revenue_recognition
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: smb_acquirer
+    if: Acquiring a cash-basis contractor, custom manufacturer, or service business that collects upfront customer deposits or retainers
+    forbid: NEVER accept cash-basis tax-return revenue as true earned EBITDA when upfront customer deposits are booked straight to top-line sales
+    unless: 100% of billing occurs strictly upon final delivery or completion with zero prepaid deposits or milestone retainers.
+    instead: Commission a Quality of Earnings adjustment to reclassify unearned customer deposits out of revenue onto the balance sheet as deferred-revenue liabilities
+    why: "Booking upfront deposits directly into revenue pulls future cash flow into the seller's trailing 12 months—even appearing on tax returns—leaving the buyer on Day 1 to fulfill prepaid jobs with zero remaining cash inflow."
+    proof: "Heather Endresen (Viso Business Capital / Acquisitions Anonymous): QoE reviews routinely restate margins because sellers book customer deposits straight into revenue instead of deferred revenue, overstating earnings even on tax returns."
+    src: https://visocap.net/2026/12/08/sizing-an-sba-loan-to-bankable-cash-flow/
   - id: ACCT-139
     subdomain: job_borrow_overbilling_illusion
     tier: S
@@ -2809,6 +2824,21 @@ walls:
     why: "Per David Maister's Net Income Per Partner equation, partner income multiplies with leverage; under-leveraged partners performing junior compliance work cap both hourly yield and firm growth"
     proof: "The 2026 Rosenberg Survey reports average staff-to-equity-partner leverage of 6.0:1 to 7.7:1 driving $615k-$640k+ IPP ($700k+ for highly leveraged firms vs sharply lower IPP at 3:1-4:1), validating David Maister's NIPP leverage formula"
     src: https://rosenbergassoc.com/2026-rosenberg-survey-7-things-you-need-to-know/
+  - id: ACCT-323
+    subdomain: inventory_forensics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: smb_acquirer
+    if: Acquiring a dealership, wholesale distributor, manufacturer, or parts-heavy contractor carrying material inventory on the balance sheet
+    forbid: NEVER accept seller book value for inventory or include aged, damaged, or dead SKUs at cost inside the closing working capital peg
+    unless: All inventory is strictly build-to-order under non-cancellable customer POs or backed by a manufacturer 100% buyback guarantee.
+    instead: Pull a SKU-level aging report (0-90, 90-180, 180+ days), physically spot-count high-value stock, and write down SKUs with zero turns over 12-24 months out of the purchase price
+    why: Retiring owners avoid writing off dead stock because write-downs hurt taxable income and book value; unadjusted obsolete inventory acts as a hidden price chip that yields zero cash conversion post-close.
+    proof: "Acquisitions Anonymous ($11.4M Midwest trailer dealership at $5-7M ask with only $354K EBITDA) and Allied Consulta diligence standards: heavy unverified inventory masks weak true profitability and traps cash in unsellable 180+ day aged stock."
+    src: https://www.acquanon.com/episodes/11m-trailer-dealership-great-business-or-sketchy-add-backs
   - id: ACCT-112
     subdomain: password_policy_audit_compliance
     tier: B
@@ -2991,6 +3021,36 @@ walls:
     why: "Calling an advance retainer 'nonrefundable' does not bypass fiduciary trust rules; premature withdrawal or commingling creates strict-liability bar violations that destroy licenses and trigger malpractice exposure"
     proof: "ABA Formal Opinion 505 and ABA Model Rule 1.15 (reported in ABA Journal) warn that unearned 'nonrefundable' fees remain client property until earned and that trust commingling triggers suspension or disbarment"
     src: https://www.abajournal.com/web/article/ethics-opinions-warns-about-handling-retainer-and-other-fees
+  - id: ACCT-321
+    subdomain: quality_of_earnings
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: smb_acquirer
+    if: Reviewing QuickBooks financials, broker add-back schedules, or tax returns during pre-close SMB financial diligence
+    forbid: DO NOT trust QuickBooks P&L revenue, net income, or seller add-backs without a line-by-line bank-statement proof-of-cash tie-out
+    unless: The target already has multi-year PCAOB-audited financial statements and a buyer-commissioned QoE proof-of-cash covering 24+ months.
+    instead: Reconcile 24 months plus TTM of raw bank and credit-card statements directly against reported deposits, tax returns, and every claimed personal or one-off add-back
+    why: Small-business QuickBooks files are routinely back-dated, misclassified, or staged with owner loan injections booked as revenue and recurring operational expenses disguised as one-time add-backs.
+    proof: "Jed Morris's Acquiring Minds study of 60+ failed SMB buyers found ~65% of failures involved seller misrepresentation or staged financials; Acquisitions Anonymous's $11.4M trailer dealership breakdown ($354K EBITDA) flagged dubious add-backs and shareholder distributions."
+    src: https://jedmorris.com/why-acquisitions-fail
+  - id: ACCT-324
+    subdomain: quality_of_earnings
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: smb_acquirer
+    if: Buying a Main Street or lower-middle-market business under the $3M SBA SOP 50 10 8.1 mandatory Quality of Earnings threshold
+    forbid: DO NOT skip an independent buyer-side Quality of Earnings review just because the purchase price sits below the $3M SBA bank mandate
+    unless: The buyer is a licensed CPA/transaction-advisory specialist who personally executes full 24-month bank-to-tax-return proof-of-cash and accrual restatement workpapers.
+    instead: Hire an SMB-specialized QoE firm to run proof-of-cash, margin-by-SKU/customer, and accrual-to-cash normalization covering 2 fiscal years plus TTM before closing
+    why: Sub-$3M owner-operated businesses have the sloppiest QuickBooks hygiene and highest rate of misbooked deposits and fake add-backs, yet the buyer carries a full 10-year personal guarantee if earnings evaporate.
+    proof: Heather Endresen (Viso Business Capital) notes SBA SOP 50 10 8.1 only mandates QoE at $3M+ purchase price, while Elliott Holland (Guardian Due Diligence, $1M-$7M deal focus) & Stanford 2024 Search Fund Study show sub-scale SMBs suffer frequent unverified add-backs and rising loss rates.
+    src: https://guardianduediligence.com/about/
   - id: ACCT-244
     subdomain: owner_labor_deferred_capex_sde_inflation
     tier: A

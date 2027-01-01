@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Business & Chapter 11 Bankruptcies
 focus: SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths
 stats:
-  total: 428
-  code_provable: 37
-  informal_only: 391
-  diamond_s3: 124
+  total: 472
+  code_provable: 38
+  informal_only: 434
+  diamond_s3: 143
 walls:
   - id: BIZ-496
     subdomain: unit_economics
@@ -1649,6 +1649,244 @@ walls:
     why: Regional tax rebates arrive 12–18 months after monthly payroll clears; when industry strikes or greenlight freezes hit incoming volume, fixed multi-country leases and debt covenants trigger simultaneous cross-border insolvency.
     proof: Technicolor Group (MPC, The Mill, Mikros Animation) collapsed in Feb 2025—shutting Culver City (200+ layoffs), entering UK administration, and filing a Canadian NOI listing ~$49M CAD liabilities vs ~$30M CAD assets amid strikes and debt overload.
     src: https://www.screendaily.com/news/vfx-giant-technicolor-on-verge-of-administration/5202334.article
+  - id: BIZ-519
+    subdomain: post_close_integration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: smb_acquirer
+    if: Operating a newly acquired first SMB and being pitched a second bolt-on competitor within the first 6-12 months post-close
+    forbid: "NEVER close a second bolt-on acquisition within weeks of Acquisition #1 before integrating systems, stabilizing cash conversion, and building liquidity reserves"
+    unless: The platform company has >18 months of stable post-close cash flow under the new owner, a dedicated integration COO, and ring-fenced non-recourse financing.
+    instead: "Enforce a 12-to-18-month stabilization gate on Acquisition #1—proving audited cash flow, crew retention, and untouched credit lines—before signing a second LOI"
+    why: "Stacking two unintegrated payrolls, incompatible cultures, and doubled working-capital swings multiplies cash burn before the operator understands the first business's seasonal trough."
+    proof: "Jed Morris (Acquiring Minds / 'Buyer Beware'): after buying a $1.2M landscaping firm ($400K, 2/3 PG seller note), he bought a second weeks later scaling to $2.5M rev / 35 staff; the combined firm collapsed in ~8 months (June 3, 2024), costing ~$750K, >$1M PG debt, and his house."
+    src: https://acquiringminds.co/articles/jed-morris-buyer-beware
+  - id: BIZ-522
+    subdomain: dispatch_for_profit_routing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: US
+    role: home_service_owner
+    if: Assigning daily HVAC/plumbing service calls across multiple technicians on a live dispatch board
+    forbid: NEVER run pure route-based or pure dollar-based dispatching without matching technician close capability to high-opportunity calls inside tight geographic zones.
+    unless: Operating a low-ticket recurring route business (e.g., weekly pool/lawn maintenance) with near-zero diagnostic upsell variance.
+    instead: "Implement blended dispatch-for-profit: keep tight geographic zones to protect wrench time above 40% while routing high-ticket replacement/aging-equipment calls to your highest-converting diagnostic closers and tune-ups to maintenance techs."
+    why: "Unblended dispatch fails from both ends: blind proximity routing wastes aging-system replacement leads on low-converting techs, while blind dollar routing burns 3+ hours/day in windshield time on top producers whose only scarce asset is billable hours on tools."
+    proof: "John Wilson and Jack Carr (Owned and Operated #76) report average HVAC/plumbing service wrench-time utilization is only ~40% of an 8-hour shift, and explain that pure route dispatch sends your worst closer to 10 tune-ups while pure dollar dispatch traps top closers in 45-minute drives for 4–5 calls/day."
+    src: https://www.ownedandoperated.com/post/owned-and-operated-maximizing-the-daily-potential-of-your-business
+  - id: BIZ-528
+    subdomain: call_center_offshoring_failure
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: home_service_owner
+    if: Attempting to cut SG&A overhead by moving call-center CSR seats to an overseas or outsourced third-party team
+    forbid: DO NOT offshore your entire inbound call center before internal CSR scripts, call-QA scoring, and dispatch handoff SOPs are fully documented and proven in-house.
+    unless: You already operate a documented, QA-monitored call center and are strictly outsourcing after-hours overflow with narrow booking-only scripts.
+    instead: Build and stabilize scripts, QA call scoring, and CSR-to-dispatch handoffs in-house first, then layer vetted remote/overseas or AI overflow seats gradually onto a proven system.
+    why: "Payroll savings on an uncalibrated call center are an illusion: dropped context between CSRs and dispatchers causes missed windows, unbooked $200+ leads, and brand damage whose lost lifetime revenue dwarfs the wage differential."
+    proof: "John Wilson (Owned and Operated) tried to save a couple hundred thousand dollars by moving Wilson's call center fully overseas without mature SOPs—losing potentially millions and spending years fixing inter-department disconnects—echoing Tommy Mello's failed outsourced call center experiment at A1 Garage."
+    src: https://www.ownedandoperated.com/post/avoid-these-3-money-wasting-mistakes-home-service-owners
+  - id: BIZ-532
+    subdomain: cash_conversion_cycle
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: global
+    role: dtc_operator
+    if: Growing a physical-goods DTC brand past $15M/year with 60-90 day ocean lead times and upfront supplier production deposits.
+    forbid: DO NOT accept prepaid or Net-30 overseas factory terms on long-lead inventory while funding hyper-growth solely from retained earnings and short-term debt.
+    unless: Unless the brand holds excess equity capital specifically earmarked to finance 120+ days of inventory float without triggering covenant breaches.
+    instead: Negotiate >90-day supplier payment terms (DPO > 90) or localize on-demand manufacturing closer to customers so checkout cash arrives before vendor invoices come due.
+    why: Profitable bootstrapped brands hit sudden liquidity walls when quarterly tax bills and next-season factory PO deposits collide; achieving a negative CCC turns working capital from a cash sink into self-funding growth.
+    proof: "Matt Bertulli (Pela Case / Lomi) in Operators \"Your Brand Health Checklist\" targets a negative CCC via >90-day supplier terms and North American manufacturing, while Sean Frank (Ridge) flags $15M-$18M+ growth tax/inventory crunches."
+    src: https://operatorscontent.com/p/your-brand-health-checklist
+  - id: BIZ-536
+    subdomain: bridge_debt_hedging
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: wrong_regime
+    geo: US
+    role: cre_developer_builder
+    if: Signing non-recourse floating-rate bridge loans carrying completion, rate-cap maintenance, and bad-boy carve-out guaranties.
+    forbid: "NEVER assume a 'non-recourse' bridge loan shields sponsor personal assets if rate-cap maintenance, completion deadlines, or lien covenants are breached."
+    unless: Loan agreement explicitly waives personal recourse triggers for market-driven rate-cap cost spikes or missed stabilization milestones.
+    instead: Audit every carve-out trigger with counsel and fund dedicated completion and rate-cap escrows so liquidity shortfalls cannot convert non-recourse debt into personal deficiency liability.
+    why: Bridge lenders enforce rate-cap maintenance and completion covenants as recourse triggers; when foreclosed properties clear below debt basis via credit bid, lenders pursue principals personally for the deficiency.
+    proof: "The Real Deal (Nov 2024): lenders including Acres Capital, Starwood Mortgage Capital, and Rialto Capital sued Tides Equities principals personally for $5M to $30M+ in deficiency claims over breached rate-cap and completion covenants."
+    src: https://therealdeal.com/new-york/2024/11/27/acres-goes-after-personal-assets-of-tides-equities-principals/
+  - id: BIZ-537
+    subdomain: premature_growth_team_hire
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: saas_growth_lead
+    if: Early-stage SaaS startup below $1M ARR or with unflattened retention cohorts facing pressure to accelerate top-line growth by expanding payroll.
+    forbid: NEVER hire a dedicated growth team, Head of Growth, or scaled sales/engineering headcount before proving true cohort retention PMF and clean internal telemetry.
+    unless: Capital-intensive deep-tech or regulated infrastructure requiring upfront R&D or compliance headcount prior to commercial launch.
+    instead: "Keep growth founder-led with a lean single-digit core team, hire strictly \"when it hurts\" with high ARR-per-employee discipline, and wait until >=$1M ARR with clean data before adding growth specialists."
+    why: Growth and sales teams only amplify existing retention—they cannot manufacture PMF; scaling payroll ahead of cohort retention locks in fixed burn that forces desperate discounting and feature bloat just to feed overhead.
+    proof: "Elena Verna (\"10 Growth Tactics That Don't Work\") advises waiting until >=$1M ARR with reliable data before forming a growth team; Growth Unhinged's 2024 Benchmarks (800+ firms) shows <$1M ARR firms cut median headcount from 12 to 7 while top-quartile growth jumped 150% to 250%, and 37signals runs >100k customers and double-digit million profits with <80 staff."
+    src: https://www.lennysnewsletter.com/p/jason-fried-challenges-your-thinking
+  - id: BIZ-540
+    subdomain: cold_start
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: wrong_regime
+    geo: global
+    role: strategy_exec
+    if: Bootstrapping a new two-sided marketplace from zero liquidity where neither buyers nor sellers gain value without the other side present.
+    forbid: NEVER split early acquisition spend equally across buyers and sellers or launch an empty two-sided marketplace expecting both sides to wait for liquidity.
+    unless: Your market is inherently one-sided where the exact same user persona acts as both buyer and seller (e.g., Poshmark or Match).
+    instead: Target the harder side first (often supply, 2-10x harder to win) with a single-player SaaS or syndication tool that delivers network-independent value at zero demand.
+    why: Launching an empty two-sided platform creates an anti-network effect where early arrivals churn permanently; single-player software gives the hard side an immediate reason to join and stay until demand catches up.
+    proof: "NFX (Pete Flint & Thumbtack CEO Marco Zappacosta): OpenTable spent 7 years onboarding restaurants with standalone reservation SaaS before consumer demand tipped; Thumbtack ($1.7B+ valuation) unlocked pro supply via a free 1-click Craigslist HTML profile publisher before liquidity existed."
+    src: https://www.nfx.com/post/billion-dollar-marketplace-thumbtack
+  - id: BIZ-542
+    subdomain: distribution_moat
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: wrong_regime
+    geo: global
+    role: strategy_exec
+    if: Launching a new hardware or format standard against emerging rivals in a market dependent on third-party content or complementary ecosystems.
+    forbid: NEVER trust superior engineering specs alone in a standards war while keeping licensing closed or antagonizing upstream content and distribution gatekeepers.
+    unless: Your product is a self-contained single-player appliance with zero third-party content, software, or complementor dependency.
+    instead: Build open cross-licensing alliances with rival OEMs and share ecosystem upside with content owners early—as Sony later did with Philips on the 1980 CD standard—to lock in distribution ubiquity.
+    why: In platform and format wars, buyers choose the ecosystem with the deepest content library and widest hardware compatibility rather than isolated engineering fidelity; hostile treatment of gatekeepers drives them straight to your rival.
+    proof: "Acquired Podcast (\"SONY\", Mar 2022): Sony's 1975 Betamax had superior technical quality, but antagonized MCA Universal (Lew Wasserman/Sid Sheinberg) into a Nov 1976 copyright suit and an exclusive alliance with Matsushita/JVC's VHS, killing Betamax until Sony itself had to sell VHS decks in the 1990s."
+    src: https://www.acquired.fm/episodes/sony
+  - id: BIZ-545
+    subdomain: channel_conflict
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: wrong_regime
+    geo: global
+    role: strategy_exec
+    if: An incumbent with a dominant high-margin licensing franchise confronts a platform shift (such as desktop to mobile) where rivals use free OS or integrated hardware models.
+    forbid: NEVER force a new-paradigm product to preserve your legacy desktop UI, chip architecture, or per-seat OEM licensing model just to avoid cannibalizing existing cash cows.
+    unless: Regulatory mandates or enterprise file-format dependencies strictly compel customers to run the exact legacy interface on the new form factor.
+    instead: "Charter an autonomous ring-fenced team empowered to adopt the new paradigm's native UX and monetization model—even competing with legacy lines—before carriers and developers lock you out."
+    why: Defending legacy licensing margins against a free or vertically integrated rival starves hardware partners of economics and slows product-market fit until the competing developer ecosystem hits irreversibility.
+    proof: "Acquired Podcast (\"The Steve Ballmer Interview\" & \"Microsoft Volume II\"): Ballmer admitted forcing \"Windows everywhere\" (desktop UI, Intel, OEM licensing) doomed Windows Phone against \"less-than-free\" Android; missing Verizon's 2008/2009 window forced a ~$7B-$7.5B Nokia buyout in 2013 while Microsoft's P/E fell from 75x to 14x (2000-2014)."
+    src: https://www.acquired.fm/episodes/the-steve-ballmer-interview
+  - id: BIZ-548
+    subdomain: horizontal_expansion
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: US
+    role: strategy_exec
+    if: An asset-light marketplace or consumer data leader enters capital-intensive principal buying (e.g., iBuying homes) using internal valuation models.
+    forbid: NEVER expand a high-margin asset-light lead-gen or pricing-data marketplace into holding illiquid physical inventory on your own balance sheet under algorithmic volume quotas.
+    unless: You operate a dedicated commodity-hedging desk, multi-cycle underwriting team, and >30% unit margin buffers capable of absorbing macro illiquidity shocks.
+    instead: "Keep asset-heavy principal risk off-balance-sheet via partner marketplaces or strictly capped exposure, and never enforce volume targets (\"Project Ketchup\") that override underwriting discipline."
+    why: Lead-gen marketplaces earn software margins without inventory risk; taking principal balance-sheet ownership pairs algorithmic extrapolation bias with leverage so a single macro turn erases years of core profit.
+    proof: "LA Times & MIT AI Risk Repository postmortems (Nov 2021): Zillow shut down Zillow Offers after a $304M Q3 2021 inventory write-down and >$500M in total iBuying losses, cutting 2,000 jobs (25% of staff) when aggressive algorithmic bids overpaid for homes right as the market cooled."
+    src: https://www.latimes.com/business/story/2021-11-02/zillow-shuts-home-flipping-business-after-losses-ibuyers-home-sales
+  - id: BIZ-554
+    subdomain: crowdfunding_cogs_trap
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: bad_timing
+    geo: US
+    role: founder_ceo
+    if: Running a viral hardware launch or crowdfunding campaign whose order volume jumps orders of magnitude past initial prototypes
+    forbid: DO NOT lock fixed pre-order or crowdfunding reward pricing across tens of thousands of units before finalizing tooling and factory COGS
+    unless: Unless the hardware uses off-the-shelf contract-manufactured subassemblies with signed fixed-price supplier contracts prior to launch
+    instead: Cap early-bird reward tiers to small pilot batches and lock binding Tier-1 supplier BOM quotes plus a 30% logistics buffer before opening unlimited pre-orders
+    why: Negative gross margin per pre-sold unit scales linearly with viral success, turning a record-breaking launch into an unfulfillable liability that forces founders to rob retail cash flow to survive.
+    proof: "Coolest Cooler postmortem (IdeaProof): Ryan Grepper raised $13.28M from 62,642 Kickstarter backers at ~$185/unit below actual production COGS; Chinese manufacturing overruns forced selling retail units while ~20,000 backers went unfulfilled before an Oregon DOJ probe and Dec 2019 shutdown."
+    src: https://ideaproof.io/failure/coolest-cooler
+  - id: BIZ-555
+    subdomain: inventory_forecast_mismatch
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: US
+    role: founder_ceo
+    if: Planning next-year hardware manufacturing runs immediately after a breakout product launch or record crowdfunding round
+    forbid: NEVER extrapolate a viral launch spike into rigid full-year factory purchase orders without mid-year cancellation gates
+    unless: Unless excess inventory can be liquidated above landed unit cost through guaranteed distributor buybacks
+    instead: Commit rolling 60-90 day component purchase orders anchored to trailing 90-day retail sell-through rather than top-down annual stretch targets
+    why: "Hardware cash cycles punish even modest forecast misses: missing an aggressive revenue target by 18% freezes working capital in unsold finished goods while supplier payables come due immediately."
+    proof: "Pebble postmortem (Eric Migicovsky): After a $20.3M Kickstarter spike and >2M lifetime watches (~$230M sales), Pebble ordered inventory for a $100M 2015 sales target; hitting $82M triggered a lethal inventory oversupply and cash crunch that forced cancelling products and selling software assets to Fitbit in 2016."
+    src: https://medium.com/@ericmigi/why-pebble-failed-d7be937c6232
+  - id: BIZ-557
+    subdomain: cash_runway_governance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: US
+    role: founder_ceo
+    if: Shifting a labor-heavy business from 1099 contractors to W-2 payroll or running with under 90 days of cash buffer
+    forbid: NEVER abdicate raw bank-balance and pay-period cash visibility to an outsourced bookkeeper or CFO while operating near zero runway
+    unless: Unless a full-time internal controller runs daily cash-zero-date forecasting reviewed live every Monday by founders and board observers
+    instead: Reconcile weekly cash-in/cash-out against biweekly 26-pay-period calendars directly as CEO and alert co-founders and the board the day runway drops below 8 weeks
+    why: Outsourced accountants model accrual averages rather than exact payroll wire dates, so three-paycheck months and unpriced W-2 tax loads can empty the bank days before a verbal bridge closes.
+    proof: "Zirtual postmortem (Fortune / Ryan Keating): After shifting 400+ workers from 1099 to W-2 in Jan 2015 (+20-30% labor cost -> ~$400k/mo burn on $1M MRR), CEO Maren Kate Donovan relied on outsourced CFO spreadsheets that clashed over 26-vs-24 pay periods; when a $3M bridge pulled out Aug 5, 2015, Zirtual collapsed overnight at 1:34 a.m. Aug 10."
+    src: https://fortune.com/2015/08/13/zirtuals-outsourced-cfo-gives-his-side-of-the-shutdown-story/
+  - id: BIZ-561
+    subdomain: unit_economics_insolvency
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: US
+    role: founder_ceo
+    if: Offering unlimited usage tiers where the company pays third-party suppliers full retail price per user transaction
+    forbid: NEVER scale an all-you-can-eat consumer subscription priced below marginal retail fulfillment cost hoping data monetization will bail out unit economics later
+    unless: Unless ironclad wholesale supply contracts cap per-user variable cost well below subscription ARPU across the top decile of power users
+    instead: Enforce positive contribution margin per active subscriber from Day 1 via usage caps, wholesale supplier discounts, or tiered pricing before spending on growth
+    why: Subsidizing negative unit economics creates adverse selection where the heaviest users flock to the platform and turn every viral signup into accelerated cash burn.
+    proof: "APM Spectacular Failures S1E2 (Lauren Ober, \"MoviePass begins with plenty of drama\"): MoviePass charged $9.95/mo unlimited while paying theaters ~$12+ per ticket (~$40+/user/mo cost); scaling to 3M users burned $20M-$40M+/mo and drove >$219M single-quarter net losses at HMNY before bankruptcy."
+    src: https://www.spectacularfailures.org/episode/2019/06/21/moviepass-begins-with-plenty-of-drama
   - id: BIZ-140
     subdomain: startup_cash_flow_contingency
     tier: A
@@ -1910,6 +2148,91 @@ walls:
     why: Because professional firm assets walk out the door every night, un-staggered capital return clauses force a shrinking partnership to bleed cash reserves right when revenue drops, turning manageable attrition into an irreversible liquidity death spiral
     proof: "Columbia Law School analysis of Howrey's 2011 collapse documents how massive immediate capital payouts to departing partners while overall revenues dropped starved operating liquidity and prevented turnaround"
     src: https://law-economic-studies.law.columbia.edu/sites/law-economic-studies.law.columbia.edu/files/content/docs/why_law_firms_collapse_11.0.pdf
+  - id: BIZ-521
+    subdomain: call_center_script_friction
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: overdone
+    geo: US
+    role: home_service_owner
+    if: Building or revising Customer Service Representative (CSR) phone scripts and CRM intake checklists
+    forbid: DO NOT let CSR intake scripts bloat past 3 minutes with multi-step qualification questionnaires during inbound booking calls.
+    unless: Handling specialized commercial bid intake or complex multi-trade project scoping where dispatch cannot deploy without engineering specs.
+    instead: Strip the intake flow to essential booking data (name, address, issue, dispatch window) to hit a 2–2.5 minute average booking time and move non-urgent profiling to post-booking or field arrival.
+    why: Homeowners with an urgent breakdown or leak call down the Google LSA list until someone locks an appointment fast; forcing an 11-minute interrogation spikes caller abandonment and hands paid leads directly to the next contractor on Google.
+    proof: John Wilson (Owned and Operated, Wilson Companies) disclosed that over-engineering their CSR script pushed average booking duration to 11 minutes, causing callers to hang up and abandon until they stripped it down to 2–2.5 minutes.
+    src: https://www.ownedandoperated.com/post/build-a-sales-and-marketing-engine-that-scales
+  - id: BIZ-525
+    subdomain: fleet_capital_allocation
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: US
+    role: home_service_owner
+    if: Specifying fleet vehicles for a growing residential HVAC, plumbing, or electrical service fleet
+    forbid: DO NOT default to buying $50,000–$60,000 high-roof sprinter vans for standard daily service routes when lighter chassis or trailer staging can handle the job.
+    unless: A specialized commercial or heavy plumbing drain/jetting unit physically requires high-roof payload and onboard mounted machinery on every daily dispatch.
+    instead: Standardize daily service techs in lower-capex $27K-class pickups/compact vans with tight seasonal SKU lists and separate the payload for heavy jobs using dedicated enclosed install trailers.
+    why: Oversized vans do not raise technician revenue per hour, yet they double debt service, insurance, and fuel burn while physically inviting techs to hoard slow-moving inventory—turning every van into an uncounted rolling junk drawer that freezes working capital.
+    proof: "John Wilson (Owned and Operated: \"Your Fleet Is a Capital Allocation Decision\") shows $60K vans vs. $27K pickups double capital lockup and create hidden space that fills with obsolete 8-year-old parts, duplicate SKUs, lost refrigerant, and untracked shrinkage across a fleet."
+    src: https://www.ownedandoperated.com/post/your-fleet-is-a-capital-allocation-decision
+  - id: BIZ-527
+    subdomain: post_acquisition_fleet_and_warehouse
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: US
+    role: home_service_owner
+    if: Absorbing an acquired fleet of aging service vans or considering bringing fleet repair and full warehousing in-house
+    forbid: "DO NOT keep running high-mileage post-acquisition \"hooptie\" trucks past 150,000 miles or build an unspecialized in-house mechanic shop and self-run warehouse too early."
+    unless: Operating a dense single-metro fleet of 50+ identical vehicles with dedicated ASE mechanics and audited barcode warehouse controls.
+    instead: Cycle fleet trucks out at 100,000–150,000 miles (~5 years) via structured fleet leases and outsource non-core vehicle repairs and bulk distribution until scale justifies dedicated controls.
+    why: "End-of-life vehicle hospice triggers a hidden cascade: unscheduled breakdowns force last-minute truck swaps, blown arrival windows, lost replacement sales, tech morale collapse, and customer callbacks whose revenue loss dwarfs the lease payment on a reliable fleet."
+    proof: "John Wilson's 2018 acquisition of old fleet trucks cost dozens of hours/week in repair downtime, vehicle swaps, and callbacks until switching to 5-year enterprise leases, while Tommy Mello (A1 Garage) shut down his own fleet repair and self-run warehouse after theft and spoiled stock proved it cost more than outsourcing."
+    src: https://www.ownedandoperated.com/post/the-big-problem-with-old-fleet-trucks
+  - id: BIZ-547
+    subdomain: innovators_dilemma
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: bad_timing
+    geo: global
+    role: strategy_exec
+    if: Operating an attention-driven platform hit simultaneously by an external monetization/privacy shock and a fast-rising rival format stealing user time.
+    forbid: NEVER delay shipping a lower-monetizing defensive product format for 6-12 months just to smooth quarterly earnings optics or protect legacy ad CPMs while a rival steals daily user attention.
+    unless: You lack the balance-sheet liquidity (<12 months runway) to survive two to four quarters of deliberate margin and ARPU compression.
+    instead: Self-cannibalize immediately while users still open your app, absorbing short-term ARPU and valuation drawdowns to halt daily compounding user defection to the rival.
+    why: "Ad-targeting efficiency is meaningless once a rival owns the user's habit; waiting two quarters for earnings narratives to clear lets the challenger's recommendation loop reach escape velocity."
+    proof: "Acquired Podcast (\"Meta\", Oct 2024): Hit simultaneously by Apple's ATT ($10B 2022 revenue hit) and TikTok, Zuckerberg shipped lower-monetizing Reels anyway—absorbing a record -$232B single-day drop (-26%) and -72% 2022 drawdown before rebounding 5x to $1.5T market cap ($135B rev, $47B op income)."
+    src: https://www.acquired.fm/episodes/meta
+  - id: BIZ-558
+    subdomain: cogs_margin_fragility
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: US
+    role: founder_ceo
+    if: Selling low-margin commodity-linked physical goods funded by personal debt or friends-and-family capital
+    forbid: NEVER scale thin-margin physical retail or wholesale SKUs without dynamic price-pass-through clauses or landed-COGS shock buffers
+    unless: Unless fixed-price raw-material supply contracts match the full duration of fixed customer retail pricing
+    instead: Stress-test unit contribution against 50%+ raw-material or freight spikes and build flexible pricing or vendor hedges before signing personal guarantees
+    why: Thin-margin physical businesses lack absorption room for input inflation, so a single commodity shock flips gross margin negative overnight and turns working capital into personal debt.
+    proof: "Mixergy interview (Andrew Warner & Gary Nealon): Before building RTA Cabinets, Nealon raised ~$250k for a dollar-store venture where an oil spike drove plastic COGS up 50-60% in the first two months, collapsing margins and leaving him with ~$1.5M in personal debt and bankruptcy by age 30."
+    src: https://mixergy.com/interviews/how-did-gary-nealon-go-from-bankruptcy-to-building-a-company-that-will-make-a-projected-40m-this-year/
   - id: BIZ-156
     subdomain: trademark_dispute_insolvency_leverage
     tier: B
@@ -2271,6 +2594,24 @@ walls:
     why: Accrual P&L books revenue at invoicing while growth inflates AR and payroll/vendor bills clear immediately; rapid revenue expansion mathematically consumes working capital faster than margins replenish it, bankrupting profitable companies before an accrual report flags trouble
     proof: Python working-capital simulation (starting $100k cash, 15%/mo revenue growth from $100k/mo at 20% accrual margin, 80% in-month payroll/AP vs 60-day AR collection lag) shows -$72,000 cash in Month 2 despite $43,000 cumulative accrual profit, plunging to -$100,962 cash by Month 6 despite $175,074 cumulative accrual profit; Accordion 13-week cash-flow methodology
     src: https://www.accordion.com/our-insights/knowledge/13-week-cash-flow-forecasting-guide/
+  - id: BIZ-523
+    subdomain: service_pricing_unit_econ
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: US
+    role: home_service_owner
+    if: Building or updating an HVAC, plumbing, or electrical flat-rate residential service pricebook
+    forbid: DO NOT price flat-rate service books off competitor street rates or naive 2x–3x wage markups below your true burdened billable-hour floor ($250–$450/hr).
+    unless: The department operates high-utilization commercial contract maintenance (>75% billable hours) with lower residential marketing CAC and fixed-overhead load.
+    instead: Compute true Overhead Cost per Billable Hour (OPH) plus Net Profit per Hour (NPH) using actual wrench-time utilization (40%–60% of 2,080 paid hours) so flat-rate task pricing recovers $253–$425+/billable hour.
+    why: Most contractors pay techs for 40 hours/week but only bill 16–28 hours due to drive time, huddles, and supply runs; pricing a flat-rate book as if utilization were 100% leaves overhead unrecovered on every service ticket and guarantees negative net profit per hour.
+    proof: "Python simulation verified against Ruth King (Service Business Mastery / HVACR Business) & John Wilson's 40%–60% wrench-time benchmark: at $38/hr base + 30% burden ($49.40/paid hr) and $150K–$180K/truck annual overhead, 832–1,248 billable hrs/yr yields a $202.53–$339.85/hr break-even floor and $253.16–$424.81/hr required for 20% net profit (explaining why ACCA median contractors earn only 5.8% net vs. 20%–25% healthy flat-rate service)."
+    src: https://www.youtube.com/watch?v=YAxrdlllr-s
   - id: BIZ-002
     subdomain: ar_hardware_unit_economics
     tier: S
@@ -4301,6 +4642,193 @@ walls:
     why: "Legally, sealing a drawing assumes full professional responsibility for its structural integrity and interface assumptions; rushing 'stamp-first' favors for a top client turns minor design-build coordination gaps into firm-ending claims and insurer non-renewal."
     proof: "Mark Blankenship, CPCU (STRUCTURE Magazine) details a 5-partner structural firm hit with a >$2M sports arena bleacher repair claim after sealing an out-of-state designer's plans first and reviewing later (missing uncoordinated stacked pinned connections), followed by a fatal swing-stage lawsuit and E&O policy non-renewal."
     src: https://www.structuremag.org/article/when-good-engineers-make-bad-business-decisions-a-risk-management-solution/
+  - id: BIZ-520
+    subdomain: call_booking_rate_gate
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: home_service_owner
+    if: Evaluating adding a new service truck or increasing monthly Google Ads / LSA marketing spend
+    forbid: DO NOT add trucks or scale paid LSA/PPC ad spend until inbound call-booking rate is locked above 80%–90%.
+    unless: Additional trucks are strictly backfill capacity for already-booked multi-day install backlog rather than inbound service demand.
+    instead: Audit recorded inbound calls, train CSRs to treat every ring as a $200+ asset, tie CSR bonuses to booked jobs (e.g., $5 per $80 LSA booking), and lock >80%–90% booking conversion before expanding fleet capacity.
+    why: Adding trucks fixes capacity on paper while leaking $200+ paid leads at the front desk; when booking rate sits at 40%–60%, doubling marketing spend simply doubles wasted customer acquisition cost while fixed truck payments and idle tech wages crush net cash flow.
+    proof: "Tommy Mello & Susy Boyter of Callcap (\"Getting Your Booking Rates To As High As 90%\") and ServiceTitan Back 2 Basics ($20,000/mo spend / 100 leads = $200 CPL) show lifting booking rate from 50% to 80%–90%+ yields 60%–80% more booked jobs with zero extra ad spend."
+    src: https://www.youtube.com/watch?v=HzavBqnX8MM
+  - id: BIZ-529
+    subdomain: ebitda_to_cash_leakage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: omitted
+    geo: US
+    role: home_service_owner
+    if: Managing a $5M–$20M+ multi-truck home service P&L where revenue grows but owner take-home cash stays tight
+    forbid: DO NOT treat top-line revenue growth or 13% paper EBITDA as healthy cash flow while ignoring $10K–$50K/month software bloat, un-renegotiated vendor terms, and material creep.
+    unless: Temporarily running intentional below-target net margin during a pre-funded greenfield branch launch with explicit cash-burn runway caps.
+    instead: Build an annual profit plan backward from 50% Gross Margin / 30% SG&A / 20% EBITDA (10%+ true net cash profit), audit SaaS bloat monthly, renegotiate supplier rebates early, and clamp materials spend down toward 23%.
+    why: EBITDA ignores truck debt principal, capex replacements, and working-capital drag; operators celebrating $10M revenue and 13% paper EBITDA go cash-broke from unmonitored SaaS subscriptions, 2% material creep, and uncollected cancellation/discount leakage.
+    proof: "John Wilson and Jack Carr (Owned and Operated #274: \"Stop Losing Money in 2026\" & \"Why Your $10M Business Isn't Worth $10M\") expose how ~13% EBITDA leaves minimal net cash after debt/capex, citing $10K–$50K/month in software bloat and materials creeping from 23% to 25% while 38% of businesses fail from running out of cash."
+    src: https://www.ownedandoperated.com/post/274-stop-losing-money-in-2026-the-profit-plan-for-higher-ebitda
+  - id: BIZ-533
+    subdomain: retail_working_capital
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: US
+    role: dtc_operator
+    if: Rolling a DTC brand into hundreds or thousands of big-box doors with 40%-50% off MSRP wholesale pricing, upfront slotting allowances, and Net-60/90 payout lags.
+    forbid: DO NOT sign Target, Walmart, or Costco POs carrying upfront slotting fees and Net-60/90 terms without ring-fencing retail working capital from weekly Meta ad cash.
+    unless: Unless the retailer accepts consignment/roadshow terms with rapid weekly settlement or DTC retains sufficient free cash flow to cover 90+ days of PO float.
+    instead: Model full retail cash trough including upfront door-fill COGS, slotting cash outlay, and 60-90+ day receivable lag, and secure dedicated credit or retail-funded terms before scaling ad spend.
+    why: "Big-box rollouts require manufacturing massive door-fill inventory months before invoicing and waiting 60-90+ days for payment, while Meta and Google demand cash weekly—crushing liquidity during \"record\" PO quarters."
+    proof: Limited Supply (Nik Sharma & Moiz Ali) wholesale breakdowns document 40%-50% off MSRP wholesale pricing, hundreds of thousands in slotting fees, 1%-5%+ chargebacks, and Net-60/90 delays starving weekly Meta budgets.
+    src: https://podcasts.apple.com/us/podcast/limited-supply/id1648435118
+  - id: BIZ-535
+    subdomain: break_even_diligence
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: US
+    role: restaurant_operator
+    if: You are acquiring an existing restaurant or operating a single unit under tight cash pressure
+    forbid: NEVER take over or operate a restaurant relying on broker cash-flow pitches or top-line sales without reading the P&L and knowing exact break-even
+    unless: Turnaround acquisition funded explicitly with 12+ months of dedicated working-capital reserves sized for zero-staffing restart
+    instead: Audit historical vendor invoices, payroll burden, and fixed occupancy to calculate exact weekly break-even revenue before taking keys or committing marketing spend
+    why: "Top-line sales and broker pro-formas conceal underwater fixed leases, bloated labor rosters, and supplier arrears. Operators who cannot read a P&L and pinpoint weekly break-even burn personal equity working 120-hour weeks before realizing the unit's baseline economics are negative."
+    proof: "Making Dough Show (Hengam & Matt Stanfield, Pizza Marketplace): bought a Schertz, TX pizzeria in 2014 unable to read a P&L, lost all staff in 2 weeks, and discovered it ran ~$200,000 below break-even."
+    src: https://www.pizzamarketplace.com/articles/mattengas-pizzeria-grows-to-6-units-with-tight-operations/
+  - id: BIZ-538
+    subdomain: marketplace_liquidity
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: strategy_exec
+    if: Launching a two-sided local services marketplace across multiple metros simultaneously using deep promotional introductory offers.
+    forbid: NEVER expand a two-sided local services marketplace into 30+ cities or subsidize 75% of demand with steep trial discounts before unsubsidized cohort retention flattens in one city.
+    unless: You sell a zero-marginal-cost digital service with verified organic 6-month cohort flattening in your initial seed city.
+    instead: Saturate a single hyper-local atomic market until unsubsidized cohorts retain organically and lock in repeat workflow value before replicating the city playbook.
+    why: Deeply discounted trial offers attract price-sensitive one-off bargain hunters while high take rates incentivize supply and demand to transact off-platform, causing multi-city expansion to multiply CAC burn instead of compounding local liquidity.
+    proof: "Homejoy (Adora Cheung, Forbes & First Round Review): raised ~$38M-$40M and launched 30+ US/Canada/UK cities in 6 months, but ~75% of bookings relied on promos/Groupon, 1-month repeat retention sat at ~15-25%, and cleaners bypassed ~50% take rates off-platform before its July 2015 shutdown."
+    src: https://www.forbes.com/sites/ellenhuet/2015/07/23/what-really-killed-homejoy-it-couldnt-hold-onto-its-customers/
+  - id: BIZ-543
+    subdomain: distribution_moat
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: wrong_regime
+    geo: US
+    role: strategy_exec
+    if: Scaling a standalone software product distributed via manual user downloads on top of an operating system controlled by a rival platform giant.
+    forbid: NEVER assume a multi-billion-dollar valuation or 15M-user standalone product lead protects you from an OS incumbent bundling a free, good-enough clone into its default channel.
+    unless: "Binding antitrust consent decrees prohibit bundling or your product's core value depends on cross-OS network collaboration the OS vendor cannot serve."
+    instead: Build cross-platform multi-player lock-in, proprietary data/workflow moats, or alternative zero-friction distribution loops before the OS owner bundles a free substitute.
+    why: Frictionless pre-installed default distribution at zero marginal price beats superior standalone software that requires deliberate user acquisition, installation, or payment.
+    proof: "Acquired Podcast (\"Microsoft Volume II\"): Netscape exploded from 1M to 15M users in one year and hit a $10B valuation in late 1995, yet Microsoft licensed Mosaic via Spyglass for $2M, bundled IE free into Windows (80-90%+ share), and climbed from 0% to >60% share by 1998, collapsing Netscape's standalone model."
+    src: https://www.acquired.fm/episodes/microsoft-volume-ii
+  - id: BIZ-544
+    subdomain: unit_economics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: US
+    role: strategy_exec
+    if: Scaling viral referrals, free giveaways, or paid acquisition where top-line signup and DAU charts appear strong.
+    forbid: NEVER run growth or product decisions off aggregate DAUs, downloads, or siloed ad-click metrics without tracking per-team failure rates and first-experience poison rates.
+    unless: Your business is pure single-session ad arbitrage where repeat user retention and referral trust carry zero LTV.
+    instead: Unify ad attribution, activation, and delivery latency into one chronological event stream, track reversal/failure pairs and poison rates by cohort, and call outlier users directly.
+    why: "Vanity DAU spikes mask \"leaky bucket\" churn (\"Monkey's Paw\" metrics), and poisoned first transactions permanently destroy both the user and their referral network before aggregate numbers show decay."
+    proof: "First Round Review (\"I'm Sorry, But Those Are Vanity Metrics\", Looker founder Lloyd Tabb): a 2014 recruitment app spammed Facebook friends to hit 33M DAUs and $49M funding in <2 years before crashing from silent churn; Venmo caught a UX flaw via mirrored payment/reversal pairs and LiveOps lifted revenue by routing on contractor attendance."
+    src: https://review.firstround.com/im-sorry-but-those-are-vanity-metrics/
+  - id: BIZ-546
+    subdomain: channel_conflict
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: wrong_regime
+    geo: global
+    role: strategy_exec
+    if: Commanding 90%+ share in a hardware-software ecosystem when a cheaper, higher-capacity media transition threatens proprietary manufacturing and royalty controls.
+    forbid: NEVER betray a hardware/format partner publicly over royalty splits or trap third-party developers on expensive legacy physical media solely to protect piracy and licensing margins.
+    unless: Proprietary physical media is legally or technically required for closed-loop safety or medical/industrial hardware certification.
+    instead: Share software royalty upside to keep key complementors exclusive, adopt the superior media format early, and preserve backwards compatibility so your install base compounds across generations.
+    why: Punitive royalty terms and constrained legacy formats alienate third-party publishers and drive spurned hardware partners into launching rival platforms that strip away your multi-generational install-base moat.
+    proof: "Acquired Podcast (\"Nintendo: The Console Wars\"): Nintendo fell from ~90-95% NES share (62M units) after Sega cut EA's royalty from $10 to $2 capped at $2M/game, publicly betrayed Sony at June 1991 CES over CD royalties, and shipped cartridge-only N64 late (33M units vs PS1's 102M and PS2's 155M)."
+    src: https://www.acquired.fm/episodes/nintendo-the-console-wars
+  - id: BIZ-550
+    subdomain: capital_allocation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: US
+    role: strategy_exec
+    if: Committing multi-year, multi-billion-dollar R&D and operating losses into an unproven next-generation platform outside your core profit engine.
+    forbid: NEVER fund an unrelated, capital-intensive hardware or moonshot ecosystem horizontally unless your core profit pool generates enough surplus that the annual burn is a ~1% market-cap hedge.
+    unless: You are an early-stage deep-tech venture explicitly capitalized from day one to absorb binary R&D risk with no legacy core profit pool to jeopardize.
+    instead: Defend and compound your core category profit pool first, model break-even against realistic historical benchmarks (e.g., iPhone cash flows), and cap speculative horizontal burn to an amount that cannot threaten core solvency.
+    why: Without a fortress core cash geyser, horizontal hardware or moonshot bets consume more capital than even the most profitable consumer product in history could repay inside a decade, starving core defense.
+    proof: "Acquired Podcast (\"Meta\", Oct 2024): Reality Labs racked up ~$60B in cumulative operating losses from 2019-2024 ($15-20B/yr); Ben Gilbert & David Rosenthal modeled that even matching the iPhone + Services profit stream starting immediately wouldn't break even until 2035 (11 years), making it rational only as a ~1% annual hedge on Meta's $1.5T cap ($47B operating income)."
+    src: https://www.acquired.fm/episodes/meta
+  - id: BIZ-551
+    subdomain: retail_lease_overcommitment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: founder_ceo
+    if: Expanding brick-and-mortar retail footprint after hitting high-margin store sales in core domestic malls
+    forbid: NEVER sign multi-year oversized flagship retail leases or rush into dozens of unvalidated geographies off peak store momentum
+    unless: Unless the landlord grants capped percentage-of-rent terms or early termination options tied to foot-traffic floors
+    instead: Test new markets with short-term pop-ups or flexible sub-3-year leases with co-tenancy kickout clauses and strict per-store payback gates
+    why: Long-term fixed commercial leases lock in occupancy liabilities for 5-10 years while foot traffic and category demand can shift in 12 months, turning temporary retail momentum into structural insolvency.
+    proof: "APM Spectacular Failures S2E2 (Lauren Ober): Forever 21 peaked at ~$4.4B revenue and ~800 stores, then signed 35k-40k sq ft multi-level mall leases across 47 countries, burning $100M+/yr in international losses before its Sept 2019 Ch.11 ($1B+ liabilities, $81M sale)."
+    src: https://www.spectacularfailures.org/episode/2020/08/10/forever-21-goes-from-rags-to-riches-to-bankruptcy-court
+  - id: BIZ-552
+    subdomain: manufacturing_demand_spike
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: founder_ceo
+    if: Experiencing hyper-growth hardware demand driven by an external shock, lockdown, or viral media wave
+    forbid: NEVER commit capital expenditure to custom factories or multi-year warehouse expansions off a sudden macro or viral demand spike
+    unless: Unless demand stays elevated across 4+ consecutive post-spike quarters with contracted multi-year B2B take-or-pay backlog
+    instead: Absorb temporary demand spikes with contract-manufacturer flex capacity, dynamic lead-time waitlists, and modular 3PL warehousing before building owned plants
+    why: Exogenous demand spikes pull forward future cohorts rather than permanently lifting baseline adoption, leaving owned factories and fixed logistics capacity stranded with massive depreciation and carrying costs once orders mean-revert.
+    proof: "Peloton postmortem: After surging to a $50B market peak in Jan 2021, Peloton committed to its Peloton Output Park Ohio plant and expanded warehousing; when demand normalized, unsold inventory gluts forced 2,800 job cuts (Feb 2022), $800M annual cost cuts, and a 94% valuation crash to ~$3B."
+    src: https://www.whatjobs.com/news/the-business-mistake-that-cost-peloton/
   - id: BIZ-056
     subdomain: capex_working_capital_death_spiral
     tier: A
@@ -5599,6 +6127,23 @@ walls:
     why: Burying technician salaries or founder security engineering hours in SG&A creates phantom 70% software-like margins, masking underwater retainers until cash flow collapses as headcount scales.
     proof: Service Leadership Index benchmarks (Paul Dippell / Gary Pica) show industry-average MSPs achieve ~45%–46% MRR gross margin and ~8.6%–11% Adjusted EBITDA (vs. 53%–55%+ MRR GM and 19%–20%+ EBITDA for Best-in-Class), while average project GM languishes at 19%–34% when fully burdened.
     src: https://brianhoppe.com/msp-kpis-benchmarks/
+  - id: BIZ-541
+    subdomain: marketplace_structure
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: global
+    role: strategy_exec
+    if: Selecting a category and monetization model for a two-sided transaction marketplace or booking platform.
+    forbid: NEVER build a commission-based marketplace in a low-promiscuity category where buyers stick to one supplier after discovery or where concentrated oligopolist suppliers control pricing.
+    unless: Your platform owns mandatory compliance, insurance, or embedded fintech payment rails that prevent buyers and suppliers from transacting off-platform.
+    instead: "Choose fragmented supply with high buyer promiscuity (many repeat choices across suppliers), or pair low-frequency/high-loyalty categories with high AOV, high take rate, or an always-on utility hook like Zillow's Zestimate."
+    why: If a buyer finds one trusted provider and books direct forever, marketplace LTV dies after transaction one; if supply consists of a few large incumbents, suppliers dictate terms and compress platform take rates to near zero.
+    proof: "NFX Network Effects Bible & First Round Review (Casey Winters): Expedia earns most profit on fragmented hotels rather than concentrated airlines; hair-salon marketplaces fail from low frequency + 1-salon loyalty driving off-platform disintermediation, while Zillow bridged 1-2x/lifetime purchases via Zestimate retention."
+    src: https://www.nfx.com/post/network-effects-bible
   - id: BIZ-091
     subdomain: customer_discovery
     tier: B
@@ -5946,6 +6491,125 @@ walls:
     why: Continuing delivery on delinquent accounts compounds unrecoverable payroll sunk costs; clients rarely pay old invoices faster when they are still receiving fresh deliverables for free every Friday.
     proof: "Carl Smith (Bureau of Digital, cited by WithJack) pioneered the 'Pause Clause' halting work after 5-10 days of non-payment or missing client inputs; Karl Sakas advises Agile shops to bill by sprint and withhold the next sprint immediately when past-due rather than working ahead on uncollectible AR."
     src: https://withjack.co.uk/contract-clauses-for-clients-that-ghost-you-mid-project/
+  - id: BIZ-518
+    subdomain: debt_service_buffer
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_debt_covenants_lbo
+    stpa: overdone
+    geo: US
+    role: smb_acquirer
+    if: Financing an SMB buyout with a floating-rate 10-year SBA 7(a) loan priced at Prime + 2.0% to +2.75% with a personal guarantee
+    forbid: DO NOT close an acquisition that barely clears the 1.25x SBA regulatory DSCR floor on floating-rate personally guaranteed debt
+    unless: Debt is fixed-rate for the full 10-year term and revenue is >80% multi-year contracted recurring with near-zero maintenance CapEx.
+    instead: Size maximum SBA leverage to maintain >=1.50x pro forma DSCR on historical earnings and stress-test debt service at +150-200 bps Prime rate hikes
+    why: A 1.25x DSCR leaves only $0.25 of pre-capex cushion per $1.00 of fixed debt service; a single lost account or a 150 bps Prime rate jump triggers missed payroll and personal bankruptcy.
+    proof: "Viso Business Capital & Pioneer Capital Advisory benchmarks: SBA SOP 50 10 8.1 sets 1.25x as a scraping-by floor (15.5% annual debt service at 9.5% Prime+2.5%), while Prime rising from 7% to 8.5% cuts max debt from 3.75x to 3.5x bankable EBITDA; 1.5x is the prudent safety threshold."
+    src: https://visocap.net/2026/12/08/sizing-an-sba-loan-to-bankable-cash-flow/
+  - id: BIZ-524
+    subdomain: markup_vs_margin_erosion
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: US
+    role: home_service_owner
+    if: Updating flat-rate task prices after supplier cost hikes or technician hourly wage increases
+    forbid: NEVER apply a cost markup percentage as if it were a gross margin percentage or absorb wage raises without a 1.3x pricebook adjustment.
+    unless: Operating on a contractual cost-plus agreement where payroll burden and fixed overhead are explicitly billed as separate line items.
+    instead: "Calculate selling prices using the gross-margin divisor Price = Cost / (1 - Target_Margin) and raise service pricing by at least 6.5% whenever field wages rise 5% to cover parallel tax and workers' comp burden."
+    why: Confusing a 30% markup with a 30% gross margin loses 7 points of margin on every invoice, while unadjusted 2%–3% parts inflation and 5% wage bumps quietly erase the entire 5.8% net profit buffer of a median residential contractor within a single year.
+    proof: "HVAC Pricing Guide / ACCA math shows a 30% markup on $100 yields $130 (only a 23% margin vs. $143 required for 30% margin), and Ruth King's profitability formula proves a 5% wage hike requires >=6.5% pricebook lift once payroll taxes and workers' comp are included."
+    src: https://hvacsoftware.solutions/blog/hvac-pricing-guide
+  - id: BIZ-526
+    subdomain: inventory_truck_stock_shrink
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: US
+    role: home_service_owner
+    if: Managing parts replenishment, supply-house house accounts, and warranty replacements across 3+ service trucks
+    forbid: NEVER expense truck stock purchases to general supplies without job-linked consumption, transfer logging, warranty tracking, and monthly physical cycle counts.
+    unless: Running zero-stock single-trade installs where 100% of materials are job-specific pre-staged packouts delivered straight to the site.
+    instead: Treat each van as an individual sub-warehouse with strict min/max par templates on top 50–100 SKUs, scan parts directly to job invoices, log van-to-van transfers and warranty core returns, and reconcile physical counts monthly against the GL.
+    why: Unreconciled truck stock hides theft, unbilled field repairs, lost warranty vendor credits, and duplicate hoarding inside aggregate COGS—making losing service jobs appear profitable on paper until year-end tax/inventory adjustments wipe out cash reserves.
+    proof: "TrueMeasure Accounting's truck inventory reconciliation framework and John Wilson (Owned and Operated #274) document how unreconciled van stock, delayed supply-house receipts, and unlogged warranty returns bury shrinkage inside COGS and drive material spend from 23% up to 25%+ of revenue."
+    src: https://truemeasureaccounting.com/plumbing-service-truck-inventory-reconciliation/
+  - id: BIZ-534
+    subdomain: multi_unit_expansion
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: restaurant_operator
+    if: You are evaluating a lease or acquisition for a second restaurant location while your flagship store struggles with consistency or Prime Cost
+    forbid: "NEVER open Location #2 to rescue cash flow or while Location #1 still depends on daily founder firefighting instead of written systems"
+    unless: Acquiring a distressed second shell solely as an asset-strip/relocation replacement while simultaneously shutting down the non-viable first lease
+    instead: "Prove documented recipes, cash/inventory controls, and profitable <=60%-65% Prime Cost in Unit #1 running without your daily presence before signing Lease #2"
+    why: "Adding a second location never fixes a broken restaurant; it divides the owner's attention bandwidth in half and doubles fixed rent, payroll, and shrinkage exposure. Expansion must be the reward for codified operational excellence, not an escape from single-unit deficits."
+    proof: "The Restaurant Boss (Ryan Gromfin, Agave & Rye case) & RestaurantOwner.com (Matt Brice): Yavonne & Wade Sarber spent 15 years firefighting 2 chaotic OH stores before closing/selling to clear tax debt and rebuilding Agave & Rye on documented systems to scale to 5+ units."
+    src: https://therestaurantboss.com/agave-and-rye-case-study/
+  - id: BIZ-539
+    subdomain: atomic_wedge
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: US
+    role: strategy_exec
+    if: Operating an early marketplace with initial traction in one category or city while facing pressure to open new verticals or geographies.
+    forbid: NEVER expand into a second category or launch 10 cities simultaneously before articulating the exact repeatable acquisition steps that won your first market.
+    unless: Supply and demand share one global, non-geographic liquidity pool where cross-border transactions require zero local city operations.
+    instead: Focus relentlessly on dominating the core white-hot category—as DoorDash spent ~10 years winning food delivery—until supply quality drives rising cohort retention and your city playbook is repeatable.
+    why: Aggregate top-line metrics mask failing expansion cohorts; without an articulated, scalable core acquisition loop, premature horizontal expansion dilutes supply density and wrecks unit economics.
+    proof: "First Round Review (Casey Winters, Grubhub/Pinterest/Eventbrite): scaled Grubhub from 3 cities (40,000 users) to 1,000+ cities (1M+ customers) by lifting cohort retention via supply curation, and explicitly warned DoorDash not to expand beyond food delivery until winning the core ~10-year wedge."
+    src: https://review.firstround.com/how-to-build-a-scalable-marketplace-dos-and-donts-from-the-growth-expert-behind-grubhub-pinterest-and-more/
+  - id: BIZ-559
+    subdomain: founder_ego_pivot_block
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: US
+    role: founder_ceo
+    if: Internal R&D or a competitor proves a disruptive technology that threatens your core high-margin legacy business
+    forbid: NEVER block cannibalizing your own legacy cash-cow product out of executive pride or short-term gross-margin protection once a substitute technology emerges
+    unless: Unless the core legacy business has legally protected monopoly duration exceeding the substitute technology adoption curve
+    instead: Ring-fence an autonomous team with separate P&L targets and explicit permission to cannibalize legacy revenue before external entrants capture the market
+    why: "Protecting legacy margins delays customer migration only inside the incumbent's org chart while competitors happily take lower initial margins to win the entire future platform."
+    proof: "APM Spectacular Failures (Lauren Ober, \"Kodak misses its moment\"): Despite inventing the first digital camera, Kodak management protected its lucrative film and print cash cow until collapsing demand and missed technological windows forced Chapter 11 bankruptcy reorganization."
+    src: https://www.spectacularfailures.org/episode/2019/07/15/kodak-misses-its-moment
+  - id: BIZ-560
+    subdomain: incumbent_ego_disruption
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: wrong_regime
+    geo: US
+    role: founder_ceo
+    if: An upstart digital or mail-order competitor threatens a high-margin incumbent revenue stream like late fees or brick-and-mortar rentals
+    forbid: NEVER let legacy store-footprint pride or punitive fee revenue prevent acquiring or pivoting into the emerging distribution model
+    unless: Unless switching costs or regulatory moats prevent consumers from adopting the lower-friction entrant
+    instead: Acquire the disruptive entrant early or phase out customer-hostile fee models proactively while reallocating store cash flow into digital fulfillment
+    why: Customer-hostile penalty fees disguise churn fragility as profit until a frictionless competitor triggers rapid defection across thousands of fixed-lease stores.
+    proof: "Blockbuster strategy autopsy (Stratrix): Peak footprint of 9,094 stores and 84,300 staff plus $800M in annual late-fee revenue (2000) led leadership to reject a $50M Netflix buyout; late fees plunged to $134M by 2010 and Blockbuster filed Chapter 11 with $1.46B in debt."
+    src: https://www.stratrix.com/the-fall/why-blockbuster-collapsed-a-strategy-autopsy
   - id: BIZ-368
     subdomain: shoulder_season_capex_squeeze
     tier: A
@@ -6057,6 +6721,91 @@ walls:
     why: "A 25% markup over pay rate yields far less than 25% gross margin once payroll taxes, workers' comp, and holiday accruals are deducted—turning high-volume temp contracts into cash-burning traps."
     proof: Greg Savage (4 Ways to Boost Your Temp Business) defines Temp GP strictly as bill rate minus pay rate minus statutory on-costs (~15%+ in Australia and similar payroll/WC loads globally), noting even small monthly margin leaks compound into massive dollar losses.
     src: https://thesra.co/2024/11/18/4-ways-to-boost-your-temp-business/
+  - id: BIZ-530
+    subdomain: material_preplanning_and_packouts
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_unit_economics_margins
+    stpa: omitted
+    geo: US
+    role: home_service_owner
+    if: Preparing next-day service calls and equipment installs across a multi-truck fleet
+    forbid: DO NOT dispatch technicians or install crews without locked pre-planned material lists and pre-staged packout kits for your top 50–100 SKUs.
+    unless: A true emergency diagnostic uncovers an uncommon non-stock specialty component requiring same-day distributor pickup or courier runner delivery.
+    instead: Enforce job pre-planning before dispatch, stage standardized packout kits and consignment equipment in the warehouse, and stock high-turn top 50–100 SKUs on trucks so crews roll straight from morning huddle to the first jobsite.
+    why: Every unscheduled supply-house run burns 45–90 minutes of paid technician time, fuel, and windshield fatigue—turning a 2-hour billable call into a 3.5-hour sunk shift while dropping first-time fix rates and forcing schedule bumps across the afternoon board.
+    proof: "John Wilson (Owned and Operated: \"How to Fix the Material Costs That Are Killing Your Margins\" & \"Warehouse Management: Sales Folders, Packout Kits, & Vendor Relationships\") shows pre-planned material lists, top-SKU truck stocking, and packout kits eliminate the mid-day supply-house runs that crush service wrench-time below 40%."
+    src: https://www.youtube.com/watch?v=zfzh1159H-c
+  - id: BIZ-531
+    subdomain: laundromats
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_supplier_customer_concentration
+    stpa: omitted
+    geo: US
+    role: boring_asset_operator
+    if: Purchasing an independent mom-and-pop laundromat where the seller pushes for a fast direct bill-of-sale closing to save escrow fees
+    forbid: NEVER hand over purchase funds directly to a laundromat seller outside formal bulk-sale escrow and UCC/tax lien clearance
+    unless: Buying only disconnected used machines at a verified liquidation auction with zero assumed lease, trade name, or business continuity.
+    instead: Route the transaction through formal escrow with bulk-sale clearance, UCC-1 searches, and tax-clearance certificates covering unpaid property taxes, vending sales tax, payroll taxes, and SBA/EIDL liens
+    why: Mom-and-pop cash businesses frequently carry undisclosed SBA/EIDL blanket liens, unpaid vending sales tax, or municipal utility liens that attach to the equipment and successor business, allowing creditors to seize machines after closing.
+    proof: "Laundromat Resource (Why Escrow Matters: Protecting Yourself in Laundromat Transactions) documents buyers inheriting unpaid property taxes, vending sales tax, employment tax, and undisclosed SBA/EIDL loans when skipping formal escrow clearance."
+    src: https://laundromatresource.com/blog/why-escrow-matters-protecting-yourself-in-laundromat-transactions
+  - id: BIZ-549
+    subdomain: pivot_discipline
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_insolvency_restructuring_ch11
+    stpa: omitted
+    geo: US
+    role: strategy_exec
+    if: Core monetization KPIs collapse across two consecutive quarters or an external platform fee hike breaks your 12-month financial scenario while legacy user traffic remains high.
+    forbid: "NEVER keep a structurally broken legacy product \"limping along in a corner\" with shared CEO mindshare or ignore two consecutive quarterly unit-KPI whiffs because vanity traffic is still rising."
+    unless: The legacy product throws off >50% of company net cash flow under a fully autonomous GM with zero shared engineering or executive roadmap conflict.
+    instead: Kill or physically quarantine the dying legacy unit immediately, model 12-month unit economics on the platform shock, promote adaptable internal builders, and brace for 25-30% voluntary turnover.
+    why: Keeping a dying unit on life support drains leadership attention and fuels endless internal lobbying to reinvest scarce marketing dollars into a dead channel until runway runs out.
+    proof: "First Round Review (\"Pivot Survival Tactics from Kabam's 3 Near-Death Triumphs\", CEO Kevin Chou): Kabam's sports ad RPM plunged from $0.80 to $0.02 and revenue fell from $3M to $300K with $2M cash left; by killing legacy lines and later modeling Facebook's 30% tax early to pivot to mobile before Zynga, Kabam exited for $800M."
+    src: https://review.firstround.com/pivot-survival-tactics-from-kabams-3-near-death-triumphs/
+  - id: BIZ-553
+    subdomain: viral_fad_retail_leases
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: overdone
+    geo: US
+    role: founder_ceo
+    if: A specialty retail or food concept goes viral with lines out the door across early flagship stores
+    forbid: NEVER lock into 70+ expensive long-term retail leases based on a single-product novelty or food craze
+    unless: Unless store unit economics remain profitable at a conservative 40% drop in post-viral same-store foot traffic
+    instead: Monetize peak fad awareness through high-margin wholesale CPG distribution, licensing, or short-term kiosks before committing to 1,000-3,000 sq ft store leases
+    why: Trend-driven consumer fads decay faster than commercial lease terms expire, trapping single-category retailers in high-rent locations once novelty fades.
+    proof: "Crumbs Bake Shop postmortem (Business Insider): Expanded to 70+ stores selling 1M+ gourmet cupcakes/month in 1,000-3,000+ sq ft leases; once same-store sales slid in 2011, fixed rent crushed margins and forced abrupt closure of all 48 remaining stores and 2014 bankruptcy."
+    src: https://www.businessinsider.com/4-reasons-why-crumbs-bake-shop-closed-2014-7
+  - id: BIZ-556
+    subdomain: ego_overhead_leases
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_premature_scaling_expansion
+    stpa: bad_timing
+    geo: global
+    role: founder_ceo
+    if: Launching an underfunded early-stage company on personal savings or friends-and-family capital
+    forbid: NEVER sign traditional long-term office leases or build status-driven fixed overhead before revenue covers burn
+    unless: Unless physical lab, warehouse, or regulated clinic space is legally required to deliver the core product
+    instead: Operate out of zero-commitment remote setups or month-to-month coworking desks until repeatable customer cash flow funds fixed space out of profit
+    why: Prestige overhead satisfies founder vanity while consuming scarce early runway that contributes zero validated learning or customer acquisition.
+    proof: "Mixergy interview (Andrew Warner & Brent Beshore, AdVentures): Beshore admitted signing a traditional office lease and taking on heavy overhead on Day 1 was an \"ego thing\" to look legitimate while underfunded on friends-and-family money, creating severe early financial distress."
+    src: https://mixergy.com/interviews/brent-beshore-adventures-interview/
   - id: BIZ-405
     subdomain: treasury_liquidity_management
     tier: B

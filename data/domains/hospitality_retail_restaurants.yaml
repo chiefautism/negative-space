@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Restaurants, Retail & Franchising
 focus: Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion
 stats:
-  total: 190
+  total: 210
   code_provable: 3
-  informal_only: 187
-  diamond_s3: 37
+  informal_only: 207
+  diamond_s3: 44
 walls:
   - id: RETAIL-030
     subdomain: bankruptcy_executory_noncompete_rejection
@@ -257,6 +257,51 @@ walls:
     why: Fermentation speed scales sharply with internal dough temperature; relying on recipe clock times when ambient or flour temps swing causes chronic under-proofed bricks in winter and collapsed dough in summer.
     proof: "King Arthur Baking DDT guide: targeting 75°F–78°F (24°C–26°C) right out of the mixer keeps yeast and lactic acid bacteria kinetics uniform across winter and summer shifts instead of swinging from 4h over-proofing to 8h under-proofing."
     src: https://www.kingarthurbaking.com/blog/2018/05/29/desired-dough-temperature
+  - id: RETAIL-258
+    subdomain: menu_engineering
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: You are engineering a menu or deciding which entrees servers should upsell and highlight
+    forbid: NEVER rank or promote menu items solely by low food cost percentage while ignoring contribution margin dollars
+    unless: Loss-leader traffic builders deliberately priced near cost with verified high-margin beverage attachment
+    instead: Rank items on a 2x2 popularity-vs-dollar contribution margin matrix (Menu Price minus Ingredient Cost) using 30-90 days of POS sales mix data
+    why: Operators deposit gross profit dollars, not percentages. Obsessing over a 25% food cost percentage leads teams to push cheap items with tiny dollar margins that consume the same seat turn and dish-pit labor as high-dollar Stars without paying fixed rent.
+    proof: "RestaurantOwner.com Menu PQ & MenuSpy (Kasavana & Smith framework): a 38% food-cost steak contributes far more gross profit dollars to overhead than a 20%-food-cost low-price item."
+    src: https://www.restaurantowner.com/public/Whats-Your-Menu-PQ.cfm
+  - id: RETAIL-268
+    subdomain: espresso_extraction_physics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Dialing in dense specialty light-roast espresso on an espresso machine targeting traditional 9-bar pressure and 25-30 second shot times.
+    forbid: DO NOT keep grinding finer to force puck resistance up to 9 bar once flow chokes or clumps, chasing textbook 25-30 second extraction times.
+    unless: Unless pulling porous, brittle dark-roast traditional blends that maintain uniform flow without puck fracturing at 9 bar.
+    instead: Grind coarser and reduce peak brew pressure toward 6 bar (or pull a 15-20 second coarser turbo shot) for uniform bed permeability and higher, cleaner extraction.
+    why: Overly fine grinds create cohesive clumping and localized density gradients; under 9 bar, water fractures the puck along paths of least resistance, simultaneously over-extracting channel walls (harsh bitterness) while leaving dense zones under-extracted and sour.
+    proof: "Cameron et al. (University of Oregon, Matter 2020) and James Hoffmann's 'Did Science Just Reinvent Espresso?' & 'Understanding Espresso: Pressure (Episode #6)' show finer grinds past peak permeability trigger channeling and drop extraction yield, whereas coarser 6-bar/15-20s turbo shots extract more evenly."
+    src: https://www.cell.com/matter/fulltext/S2590-2385(19)30410-2
+  - id: RETAIL-271
+    subdomain: meat_thermal_physics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Pulling a thin steak or a crisp-seared thick cut off a hot skillet or grill immediately prior to slicing and serving.
+    forbid: DO NOT rest thin steaks for 10 minutes or place any freshly seared steak flat onto a cold, wet plate while resting.
+    unless: Unless resting a thick (>1.5 inch) high-heat-seared steak or roast on a warm wire rack for 5-10 minutes to finish gentle core carryover equilibration.
+    instead: Serve and slice thin steaks promptly without prolonged resting, and rest thicker steaks on an elevated wire rack so air circulates beneath the crust.
+    why: Thin steaks have a high surface-area-to-volume ratio and minimal thermal mass, turning cold before any equilibration benefit accrues; placing any hot seared steak flat on a cold plate traps escaping vapor underneath, condensing into liquid that turns the Maillard crust soggy.
+    proof: "J. Kenji López-Alt's Serious Eats steak physics guides and Chris Young's controlled resting tests ('Proof Resting Doesn't Keep Meat Juicy') show resting primarily equilibrates carryover heat rather than reabsorbing juices, while thin cuts cool fast and flat plates trap steam that ruins crust crispness."
+    src: https://www.youtube.com/watch?v=pYA8H8KaLNg
   - id: RETAIL-050
     subdomain: perishable_markdown_cadence
     tier: A
@@ -439,6 +484,66 @@ walls:
     why: Above 18-20C ethanol vapor overwhelms delicate aromatics, making structured reds taste hot, flabby, and soupy within minutes in a warm glass
     proof: "Decanter red wine serving temperature guide: historical 'room temp' (chambre) meant 15-18C unheated European stone rooms; above 18C alcohol volatilizes aggressively and masks fruit acidity"
     src: https://www.decanter.com/learn/red-wine-serving-temperature-420885/
+  - id: RETAIL-257
+    subdomain: recipe_costing
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: You are costing menu recipes and building plate cost spreadsheets to price dishes
+    forbid: NEVER fold kitchen labor or gas/electric utility overhead into individual dish plate cost calculations
+    unless: Central commissary manufacturing packaged CPG SKUs with metered machine runtime per batch
+    instead: Put strictly edible plate ingredients in food cost, keep labor and utilities separate, and combine COGS + total labor only at the Prime Cost level (<=60% target)
+    why: Utilities like a hot 36-inch flat-top are largely fixed daily operating expenses, and line-cook labor scales by ticket batching rather than linearly per plate. Stuffing them into plate cost breaks theoretical-vs-actual food cost comparisons and obscures true ingredient margin.
+    proof: "The Restaurant Boss (Ryan Gromfin): cooking 7 burgers vs 1 burger on a preheated 36-inch grill takes nearly identical utilities and marginal labor, making per-plate allocation arbitrary."
+    src: https://therestaurantboss.com/labor-utilities-plate-cost/
+  - id: RETAIL-261
+    subdomain: inventory_accounting
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: You are closing weekly or monthly food inventory to compute Beginning Inventory + Purchases - Ending Inventory
+    forbid: DO NOT calculate period COGS using mismatched invoice cutoff dates or stale count-sheet unit prices
+    unless: Automated EDI invoice-to-inventory platforms that auto-update weighted average costs in real time upon receiving scan
+    instead: Lock vendor invoice entry to the exact physical count cutoff timestamp and update count-sheet unit costs to latest invoice prices before running COGS
+    why: "If Tuesday's meat delivery is counted in Ending Inventory while its invoice is posted next period, COGS artificially plunges this week and explodes next week. Chefs then tear up recipes or accuse staff over phantom accounting swings."
+    proof: "RestaurantOwner.com (Sydney Lynn, Restaurant Solutions): failing to match purchase dates to inventory count windows and leaving stale item prices on count sheets are the #1 causes of distorted COGS."
+    src: https://www.restaurantowner.com/public/Why-Controlling-Food-Costs-is-More-Important-Than-Ever-Right-Now-and-How-to-Do-It-Right.cfm
+  - id: RETAIL-263
+    subdomain: inventory_cash_flow
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: Vendors pitch volume discounts on perishables or bar stock beyond your 3-to-7-day usage cycle
+    forbid: DO NOT bulk-buy slow-moving inventory just to chase vendor case discounts and leave excess stock sitting on shelves
+    unless: Non-perishable dry goods or allocated vintage wines with verified locked storage and discount ROI exceeding cost of capital
+    instead: Maintain lean par levels matched to sales velocity and buy trackable pack formats (e.g., 6-packs over loose cases for high-shrink bottled drinks) so cash stays in the bank
+    why: Overstuffed walk-ins and liquor closets create liquidity crunches while masking internal theft—staff rationalize taking bottles or proteins when shelves look abundant. Lowering standing inventory frees operating cash immediately and makes missing units impossible to hide.
+    proof: "The Restaurant Boss (Ryan Gromfin): excess inventory is cash trapped on shelves vulnerable to spoilage and theft; buying 6-packs vs loose cases makes bar discrepancies immediately visible."
+    src: https://www.youtube.com/watch?v=XWM191VUPVo
+  - id: RETAIL-265
+    subdomain: cash_pos_controls
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: Front-of-house staff or bartenders handle cash payments and operate POS terminals across shifts
+    forbid: DO NOT allow shared cash drawers, untracked bank handoffs, or post-payment POS cash voids without unique manager credentials
+    unless: 100% cashless operations where zero physical currency is accepted at any register or bar terminal
+    instead: Assign one person per fixed-amount drawer (e.g., $300 signed at handoff), require distinct two-factor manager approval + reason code on voids, and audit weekly shift-aggregate over/short patterns per employee
+    why: "Allowing a cashier to manually pop a drawer and void a cash ticket after the guest pays lets them pocket the cash silently. Worse, adjusting deposits to \"fix\" overages or checking shifts in isolation hides rhythmic multi-day skimming patterns that only weekly per-employee aggregation reveals."
+    proof: "The Restaurant Boss (Ryan Gromfin) & LevelCFO: single-shift drawers look clean while an employee runs +$8 Tuesday and -$12 Thursday; on a $2M restaurant, each 1% leakage costs $20K/year."
+    src: https://therestaurantboss.com/handle-cash-restaurant-part-2/
   - id: RETAIL-070
     subdomain: menu_engineering_and_guest_perception
     tier: B
@@ -1111,6 +1216,51 @@ walls:
     why: Residual condensation dilutes microfoam while post-steam vacuum suck-back draws raw milk inside the wand and boiler, breeding rancid bacteria and blocking steam jets
     proof: "Pantechnicon Design & Clive Coffee steam wand maintenance: closing the valve inside cooling milk creates a vacuum that sucks milk back into the steam boiler and clogs tip holes with baked casein"
     src: https://www.pantechnicondesign.com/blogs/news/how-to-maintain-your-espresso-machine-steam-wands
+  - id: RETAIL-256
+    subdomain: prime_cost_benchmarks
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: You are calculating Prime Cost and labor percentages on your weekly flash report or P&L
+    forbid: DO NOT measure labor cost using hourly FOH/BOH wages alone or let Prime Cost drift above 65% of sales
+    unless: High-minimum-wage, no-tip-credit states (e.g., CA, OR, WA) temporarily repricing menus, though <=65% remains the survival ceiling
+    instead: "Include working-owner/manager salaries, payroll taxes, benefits, and workers' compensation in total labor, holding Prime Cost <=65% (<=60% QSR/best-in-class)"
+    why: "Omitting salaried management, payroll taxes, benefits, and workers' comp understates true labor expense and gives false comfort while Prime Cost silently crosses 65%-70%. Because rent and debt service are fixed, crossing that ceiling wipes out net margin even in busy rooms."
+    proof: "RestaurantOwner.com (Jim Laube): food, beverage, and labor are >50% of total costs and ~90% of short-term controllable costs; profitability collapses as Prime Cost nears 65%-70%."
+    src: https://www.restaurantowner.com/public/Why-Prime-Cost-Is-the-Most-Important-Number-That-Should-Be-on-Your-PL.cfm
+  - id: RETAIL-259
+    subdomain: menu_engineering
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: POS sales mix shows a popular item sits in the high-popularity, low-contribution-margin Plowhorse quadrant
+    forbid: DO NOT feature or discount high-volume, low-margin Plowhorse dishes in prime menu real estate
+    unless: Signature traffic-anchor item where guest price elasticity has been A/B tested and any increase provably kills repeat visits
+    instead: Test small strategic price increases, trim hidden garnish/portion cost without hurting guest value, or bundle high-margin sides/drinks while highlighting Stars
+    why: Plowhorses fill kitchen tickets and burn prep labor while leaving minimal dollars after ingredients. Discounting or boxing them on the menu cannibalizes your high-margin Stars and accelerates margin compression as food inflation hits.
+    proof: "MenuSpy / Kasavana & Smith Menu Engineering & The Restaurant Boss: Plowhorses drive high ticket volume while starving cash margin, whereas dropping dollar signs and spotlighting Stars shifts mix toward higher profit."
+    src: https://menuspy.ai/guides/menu-engineering-guide/
+  - id: RETAIL-260
+    subdomain: food_cost_variance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: Your food cost percentage spikes above budget at period close and you are diagnosing the kitchen
+    forbid: NEVER track Actual COGS alone without reconciling against Theoretical (Ideal) recipe-mix COGS variance
+    unless: Rotating daily chef tasting menus with unstandardized market-catch weights where POS recipes cannot be pre-built
+    instead: Calculate Actual COGS minus Theoretical COGS (POS sales mix x standardized recipe cost) weekly, targeting <1%-2% variance and investigating >3%-5% gaps immediately
+    why: Actual COGS alone cannot separate an innocent guest shift toward higher-food-cost steaks (higher theoretical) from line cooks double-portioning proteins or stealing (higher variance). Without both numbers, operators blame vendors or cut quality instead of fixing portioning and shrink.
+    proof: "meez & RestaurantOwner.com Ideal Cost benchmarks: top kitchens hold Actual-vs-Theoretical variance under 1%-2%; gaps >3%-5% expose over-portioning, unrecorded waste, or theft."
+    src: https://www.getmeez.com/blog/actual-vs-theoretical-food-costs
   - id: RETAIL-043
     subdomain: restaurant_survival_modeling
     tier: A
@@ -2013,6 +2163,96 @@ walls:
     why: Skipping the purge mixes stale oxidized coffee or old grind sizes into the test puck, causing false choke/gush readings that lead baristas to chase phantom grind settings
     proof: "Barista Hustle Grind Retention glossary & troubleshooting guide: stale or old-setting grounds trapped between burrs and exit chute skew particle size and shot times unpredictably"
     src: https://www.baristahustle.com/glossary/grind-retention/
+  - id: RETAIL-264
+    subdomain: theft_shrinkage
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: A manager, cook, or bartender reports elevated product waste, dead plates, or bar spillage on shift logs
+    forbid: "NEVER treat kitchen or bar \"waste\" and \"spillage\" write-offs as unverified pass-through expenses"
+    unless: New menu rollout week with pre-approved R&D testing batches explicitly logged under a separate marketing/R&D GL code
+    instead: Require physical inspection or waste-bucket sign-off, separate waste from transfers/staff meals, and audit unexplained category variance against recipe depletion weekly
+    why: "Because food is perishable, \"waste\" is trivially abused to disguise product taken home or resold out the back door, while casual unlogged shift drinks quietly erode bar pour cost. Separating verified waste from unexplained variance exposes whether the leak is training or theft."
+    proof: "LevelCFO & Ryan Gromfin (Typsy): over-reporting \"waste\" is a primary cover for managers/staff stealing steaks or liquor; a 2-point unexplained variance on $600K F&B purchases costs $12K/year."
+    src: https://levelcfo.com/blog/restaurant-financial-controls-theft-shrinkage/
+  - id: RETAIL-266
+    subdomain: pos_comp_abuse
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: You review weekly POS exception reports or notice rising comps and discounts as a percentage of gross sales
+    forbid: "NEVER leave POS \"manager comps\" and employee discounts un-audited on the P&L by assuming they reflect genuine guest recovery"
+    unless: Pre-authorized promotional voucher campaigns with serialized physical or digital redemption codes tied to POS tracking
+    instead: Review comps and discounts weekly by employee and reason code, requiring owner/GM sign-off on any comp above $20 and cross-checking against cash-tendered ratios
+    why: Comps and discounts sit above net sales or in promotional lines that many busy owners never audit by individual server or shift lead. Without weekly per-employee comp-rate benchmarking against shift peers, internal cash skimming looks like hospitality.
+    proof: "LevelCFO restaurant controls stack: staff collect full cash from guests, ring the check at a discount/comp, and pocket the spread while the P&L hides the theft as \"marketing\" or \"comps.\""
+    src: https://levelcfo.com/blog/restaurant-financial-controls-theft-shrinkage/
+  - id: RETAIL-267
+    subdomain: receiving_portion_control
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: You operate multi-unit fast-casual or quick-service restaurants facing food inflation and vendor price creep
+    forbid: DO NOT accept 30%+ food cost as an inevitable cost of multi-unit fast-casual expansion without back-door receiving and portion controls
+    unless: Ultra-high-protein steakhouse or seafood concepts where wholesale center-of-plate commodity cost structurally exceeds 35% of menu price
+    instead: Enforce strict back-door receiving verification (weight/count/temp checks), standardized prep recipes, and ongoing production monitoring across every unit
+    why: Paying unverified vendor invoices for short-weighted deliveries, accepting bruised produce, and letting line cooks eyeball scoop portions silently add 5 to 8 points of food cost across every unit. Tight back-door receiving and portion discipline compound directly into multi-unit net profit.
+    proof: "RestaurantOwner.com case study (Juan Martinez, Don Juan Mexican Grill, NE PA): maintains a 22% food cost average across all 5 fast-casual locations via procurement, receiving, and production controls."
+    src: https://www.restaurantowner.com/public/How-One-RO-Member-Runs-a-22-Food-Cost.cfm
+  - id: RETAIL-269
+    subdomain: espresso_puck_preparation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Dosing and tamping dry-ground specialty espresso from a single-dose grinder into a portafilter basket.
+    forbid: NEVER tamp directly over un-raked, electrostatically clumped espresso grounds straight out of the grinder chute.
+    unless: Unless using a commercial grinder with validated active de-ionizing and low-retention declumping confirmed clean via bottomless portafilter diagnostics.
+    instead: Mist whole beans lightly before grinding (Ross Droplet Technique, RDT) to dissipate static charge and stir grounds with fine-needle WDT prongs before leveling and tamping.
+    why: Bean fracture generates static electricity that binds fines and chaff into dense micro-clumps and air voids; tamping compresses these density disparities in place rather than erasing them, creating permanent channeling paths under pressure.
+    proof: "James Hoffmann's 'How I Make Espresso: Tools and Techniques' demonstrates how RDT water misting dissipates triboelectric charge on fractured beans while fine-needle WDT breaks up clumps and homogenizes bed density to eliminate bottomless extraction spraying."
+    src: https://www.youtube.com/watch?v=xb3IxAr4RCo
+  - id: RETAIL-270
+    subdomain: coffee_water_chemistry
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Brewing specialty light-roast espresso or filter coffee where water constitutes over 90% of the beverage.
+    forbid: DO NOT brew delicate, acid-forward specialty coffee with high-bicarbonate alkaline tap water or unbuffered zero-mineral distilled water.
+    unless: Unless brewing very dark roasts where elevated bicarbonate alkalinity is intentionally used to mute sharp roasty bitterness.
+    instead: Use filtered or remineralized reverse-osmosis water balanced for moderate extraction hardness and controlled bicarbonate (HCO3-) alkalinity buffer.
+    why: Excess bicarbonate alkalinity chemically neutralizes desirable organic acids in light roasts, making coffee taste flat, dull, and chalky; conversely, zero-alkalinity water provides no buffering capacity, leaving the cup aggressively sour.
+    proof: "James Hoffmann's coffee water guides and Lance Hedrick's 'Ultimate Guide to Water for Coffee' detail how water (>90% of espresso) governs flavor clarity via bicarbonate alkalinity neutralizing coffee acids versus extraction ions carrying flavor compounds."
+    src: https://www.youtube.com/watch?v=tiB6TpJRmOs
+  - id: RETAIL-273
+    subdomain: bread_baking_physics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Loading proofed lean hearth bread or sourdough loaves into a preheated home or deck oven at the start of baking.
+    forbid: DO NOT bake proofed lean artisan bread or sourdough loaves in a dry, unsteamed oven during the opening phase of the bake.
+    unless: Unless baking enriched sandwich loaves or brioche where fat coats the surface and a soft, non-crisp crust is desired.
+    instead: Trap or inject steam during the initial baking phase (via a preheated lidded Dutch oven or active steam pan), then vent to dry heat to set and brown the crust.
+    why: Dry oven heat dehydrates and rigidifies the outer dough skin within minutes of loading, locking the crust before internal CO2 expansion and water vaporization peak, choking oven spring and yielding a thick, dull, torn crust.
+    proof: "ChainBaker's 'Steaming Methods for Breadmaking Compared' demonstrates that early-bake steam keeps the dough exterior moist to delay crust solidification, maximizing CO2-driven oven spring, starch gelatinization shine, and thin crispness after venting."
+    src: https://www.chainbaker.com/steaming/
   - id: RETAIL-086
     subdomain: monthly_staff_meeting_compensation
     tier: B
@@ -2275,6 +2515,36 @@ walls:
     why: Dry ice sinks out of sight in dense liquids and remains at -78.5C; swallowing even a pea-sized shard freezes tissue and expands violently into gas inside the stomach
     proof: "AFDO 2016 Resolution 8 & documented bar injury cases: solid dry ice at -78.5C causes instant cryogenic mucosal burns and rapid CO2 expansion gastric perforation if swallowed"
     src: https://www.afdo.org/resolutions/2016-resolution-8-liquid-nitrogen-and-dry-ice-use-as-food-and-beverage-ingredients/
+  - id: RETAIL-255
+    subdomain: prime_cost_tracking
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: You are running an independent restaurant and reviewing food cost and payroll performance
+    forbid: NEVER wait for monthly or quarterly CPA P&L statements to review food, beverage, and labor percentages
+    unless: Single-item pop-up or catering event operating for fewer than 7 days with one-off batch purchasing
+    instead: Compute and review Prime Cost (COGS plus total labor) every Monday for the prior 7-day period alongside your managers
+    why: Monthly accountant P&Ls arrive 30 to 45 days after the damage happened, letting over-scheduling, portion creep, and waste compound across four to six pay cycles unchecked. Weekly tracking forces immediate schedule and prep corrections and builds cost stewardship across shift leaders.
+    proof: RestaurantOwner.com (Joe Erickson) reports operators tracking Prime Cost weekly vs monthly add 2% to 5%+ directly to bottom-line net profit by catching drift mid-month.
+    src: https://www.restaurantowner.com/public/Primed-for-Recovery-How-to-Use-Weekly-Prime-Cost-Tracking-in-Your-Restaurant.cfm
+  - id: RETAIL-262
+    subdomain: key_item_inventory
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: restaurant_operator
+    if: You operate a restaurant or bar with high-cost proteins, cheeses, or premium liquor and lack daily shrink visibility
+    forbid: NEVER skip daily bar and walk-in key-item counts because full-restaurant inventory feels too time-consuming
+    unless: Automated RFID/weight-scale pour-monitoring systems already reconciling every ounce poured against POS rings per shift
+    instead: Run a 5-to-10-minute daily Key Item Inventory on the top 20% highest-cost/high-velocity items (80/20 rule) and reconcile counts + deliveries against POS PLU/P-Mix sales
+    why: Waiting 30 days for a full shelf-to-sheet count guarantees you catch bartender give-aways or steak walk-outs weeks too late to identify the shift or employee responsible. Daily 80/20 counts create immediate psychological deterrence and catch variance in 24 hours.
+    proof: "The Restaurant Boss (Ryan Gromfin): tracking top 20% key items takes 5-10 minutes per shift/day without software and immediately exposes bar/kitchen over-pouring, un-rung orders, and theft."
+    src: https://therestaurantboss.com/key-item-inventory-to-lower-restaurant-food-cost-percentage/
   - id: RETAIL-205
     subdomain: str_dynamic_pricing
     tier: A
@@ -2333,3 +2603,33 @@ walls:
     why: Eyeballing shot glasses mistakes fluffy crema volume for liquid yield, masking under-extracted sour shots or over-extracted bitter shots when roast age shifts
     proof: "Barista Hustle brew ratio standard: volumetric crema varies wildly with roast freshness, whereas mass-based Dose:Yield ratio (1:1.5 ristretto to 1:2.5+ light roast) governs extraction balance"
     src: https://baristahustle.discourse.group/t/brew-ratio-pour-over-v-espresso/3181
+  - id: RETAIL-272
+    subdomain: meat_thermal_physics
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Prepping thick refrigerated steaks for searing and monitoring internal doneness during active skillet or grill cooking.
+    forbid: "NEVER pierce cooking or resting meat repeatedly with a fork to check doneness, nor rely on 1-hour counter tempering to warm a thick steak's center."
+    unless: Unless inserting a single thin leave-in wireless probe once before a low-temperature oven reverse-sear cycle.
+    instead: Cook straight from refrigeration using frequent flipping or reverse-searing for even gradients, and verify core temperature via a single thin instant-read probe insertion.
+    why: Every fork puncture breaches pressurized muscle fiber bundles and creates direct escape channels for internal moisture; meanwhile, muscle tissue conducts heat poorly at ambient air temperature, so counter tempering barely shifts core temperature while wasting prep time.
+    proof: "J. Kenji López-Alt's 'The Food Lab: Steak Lies' (Serious Eats) measured internal steak temperatures during 1-2 hour counter tempering, proving the core stays nearly cold while repeated flipping cooks more evenly and avoiding fork punctures prevents pressurized myowater loss."
+    src: https://www.youtube.com/watch?v=hbt0V726RyI
+  - id: RETAIL-274
+    subdomain: bread_fermentation_physics
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Mixing lean bread doughs and running bulk fermentation in kitchens with shifting ambient temperatures.
+    forbid: DO NOT run bread bulk fermentation by fixed clock time ignoring dough temperature, nor add yeast into a long autolyse hydration rest.
+    unless: Unless intentionally executing a cold retard after bulk fermentation to suppress yeast while building organic acid flavor, or a brief modified fermentolyse.
+    instead: Adjust water temperature to target a final dough temperature of 24-26 °C (75-79 °F), track volumetric rise rather than minutes, and run strict autolyse with flour and water alone.
+    why: "Yeast and lactic acid bacteria rates shift sharply with dough temperature, causing clock-based schedules to wildly under- or over-proof; meanwhile, yeast in autolyse triggers premature gas/acid production and salt's hygroscopic pull tightens gluten before full hydration."
+    proof: "ChainBaker's 'How Bread Dough Temperature Affects Fermentation' and 'Baking Step Number 2: Autolyse' establish the 24-26 °C (75-79 °F) final dough temperature benchmark for predictable yeast/LAB activity and show flour-water autolyse boosts extensibility without premature fermentation or salt tightening."
+    src: https://www.chainbaker.com/baking-step-number-2-autolyse/

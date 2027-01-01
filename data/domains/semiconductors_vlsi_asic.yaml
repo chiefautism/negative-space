@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Semiconductors, VLSI & ASIC Tape-Out
 focus: CDC metastability, hold-time violations, antenna effect, electromigration & yield
 stats:
-  total: 126
-  code_provable: 74
-  informal_only: 52
-  diamond_s3: 30
+  total: 142
+  code_provable: 78
+  informal_only: 64
+  diamond_s3: 35
 walls:
   - id: VLSI-017
     subdomain: on_chip_sca_fault_countermeasures
@@ -324,6 +324,66 @@ walls:
     why: Asserting an asynchronous soft reset on the launch flop changes its Q output immediately without waiting for a clock edge; if that transition arrives at a same-clock capture flop near the active clock edge, it violates setup/hold and induces metastability or clock-gate glitches.
     proof: Semiconductor Engineering RDC signoff analyses document same-clock RDC silicon failures causing metastability on capture flops, warm-reset memory controller corruption while retaining RAM contents, and runt clock glitches when asynchronous soft-reset transitions propagate into ICG cells.
     src: https://semiengineering.com/reset-domain-crossing-verification/
+  - id: VLSI-179
+    subdomain: metallization_beol
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: semiconductor_fab_engineer
+    if: Scaling a logic process node beyond 2x area density without EUV lithography by combining multi-patterning and new metallization
+    forbid: NEVER stack an unproven interconnect material jump (such as pure cobalt M0/M1 gap-fill) together with aggressive multi-patterning (SAQP/hex-patterning) in the same baseline node ramp.
+    unless: Acceptable only on non-volume R&D pathfinding test chips or when EUV single-patterning and verified barrier-seed gap-fill chemistries already show <0.1 defects/cm2 in pilot runs.
+    instead: Decouple node shrinks from unproven BEOL material swaps by limiting scaling to <=2.0x per generation, introducing EUV before sub-40nm metal pitches, or validating cobalt/ruthenium liners on a mature node first.
+    why: Each additional SAQP spacer/etch loop multiplies overlay and sidewall defectivity while narrow-trench cobalt deposition forms seams and micro-voids, causing catastrophic compound yield collapse and uncontrollable contact resistance spikes.
+    proof: "Asianometry (\"Can You Do 7nm Chips Without EUV?\") and SemiAnalysis document how Intel's 10nm node targeted a 2.7x density jump (~100.8M Tr/mm2) using 193i SAQP plus pure cobalt M0/M1 contacts; high-aspect-ratio CVD/ALD cobalt gap-fill voiding compounded SAQP overlay defects, collapsing HVM yield for years."
+    src: https://newsletter.semianalysis.com/p/intel-is-throwing-the-kitchen-sink
+  - id: VLSI-180
+    subdomain: lithography_euv
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: TW
+    role: semiconductor_fab_engineer
+    if: Defining lithography ground rules for a leading-edge 3nm-class foundry node targeting high-volume smartphone and HPC customers
+    forbid: DO NOT mandate EUV double patterning across dozens of critical layers in a volume foundry node without a relaxed single-patterning fallback variant.
+    unless: Permissible only for a single anchor customer willing to absorb wafer-price premiums and early SRAM-density compromises while a relaxed HVM variant is taped out in parallel.
+    instead: Design relaxed-pitch rules that eliminate EUV double patterning (dropping EUV mask count from ~25 to ~19 layers) or use self-aligned single-exposure pitch-splitting schemes with wide overlay margins.
+    why: EUV double patterning doubles mask and scanner passes on the most stochastic-sensitive layers, amplifying edge-placement error (EPE), cycle time, and defect density D0 far faster than the incremental area shrink recovers.
+    proof: "SemiAnalysis's 3nm node teardown shows TSMC N3B required ~25 EUV layers with heavy EUV double patterning, hurting D0 defect density, SRAM scaling, and cost, forcing TSMC to launch N3E with ~19 single-exposure EUV layers whose D0 curve matched N5 maturity."
+    src: https://newsletter.semianalysis.com/p/tsmcs-3nm-conundrum-does-it-even
+  - id: VLSI-184
+    subdomain: advanced_packaging_25d
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Preparing planarized SiO2/SiCN dielectric and embedded Cu pad surfaces for room-temperature direct hybrid bonding
+    forbid: DO NOT release copper-dielectric hybrid bonding CMP lots with Cu pad dishing outside the 3 to 5 nm recess window or without front-end-grade megasonic particle cleaning.
+    unless: None — bumpless hybrid bonding has no compressible solder reflow buffer to absorb topography or trapped particulates.
+    instead: Hold CMP Cu recess strictly within 3 to 5 nm across all pattern densities via dummy Cu tiling, activate surfaces with hydrophilic plasma, and qualify <10 nm particle defectivity in a Class 1/ISO 3 front-end cleanroom.
+    why: Without compliant micro-bump solder to bridge step heights or encapsulate debris, rigid dielectric-to-dielectric van der Waals/covalent bonding converts nanometer-scale CMP non-planarity or dust into large-area electrical opens and delamination voids.
+    proof: IMEC hybrid bonding metrology demonstrates that excess Cu dishing (>5 nm) leaves permanent open air gaps after anneal, Cu protrusion blocks dielectric covalent fusion, and a single sub-micron particle creates an unbonded void tens to hundreds of times larger than the particle itself.
+    src: https://www.imec-int.com/en/articles/wafer-wafer-hybrid-bonding-pushing-boundaries-400nm-interconnect-pitch
+  - id: VLSI-186
+    subdomain: lithography_euv
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Tuning EUV scanner exposure dose and Chemically Amplified Resist (CAR) thickness for tight-pitch contacts, vias, or metal lines at <=5nm nodes
+    forbid: DO NOT starve EUV exposure dose below the stochastic photon-shot-noise floor simply to hit wafer-per-hour throughput targets on sub-30nm pitch features.
+    unless: Acceptable only on relaxed-pitch non-critical layers printed with 193i DUV or large-margin EUV features with redundant dual-via layouts.
+    instead: Enforce stochastic-aware OPC/design rules, increase EUV photon dose or adopt high-absorption metal-oxide resists (MOR), and screen rare tail failures with e-beam inspection rather than optical brightfield alone.
+    why: At 13.5nm wavelength, each EUV photon carries 92 eV (~14x higher energy than 193nm DUV), so constant energy dose delivers 14x fewer photons; cutting dose for throughput creates Poisson shot-noise dropouts that randomly break or short single transistors.
+    proof: "Semiconductor Engineering's EUV defect studies show 13.5nm EUV carries 14x fewer photons per mJ than 193nm DUV, making photon shot noise and acid diffusion in CAR resists drive random missing contacts and micro-bridges at parts-per-billion tail probabilities that optical tools miss."
+    src: https://semiengineering.com/searching-for-euv-defects/
   - id: VLSI-138
     subdomain: clock_domain_crossing
     tier: A
@@ -362,6 +422,21 @@ walls:
     why: A contradictory or overly tight `assume()` makes the antecedent of `assert(A |-> B)` unreachable; the formal solver reports a 100% pass vacuously without ever exercising the logic where silicon bugs live.
     proof: Dan Gisselquist (ZipCPU formal verification postmortems) details how over-constrained or contradictory `assume()` statements silently lock out legal transitions so `assert()` implications pass vacuously while real deadlocks and overflows remain unproven.
     src: https://zipcpu.com/formal/2024/07/06/verifjourney.html
+  - id: VLSI-188
+    subdomain: lithography_euv
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Maintaining 13.5nm Extreme Ultraviolet laser-produced plasma (LPP) light sources firing pulsed lasers at ~25 um molten tin droplets tens of thousands of times per second
+    forbid: DO NOT operate an LPP EUV tin-plasma source without continuously tuned H2 radical flushing and scheduled collector-mirror reflectivity metrology.
+    unless: None — unbuffered tin-plasma vapor coats Mo/Si multilayer optics within hours of sustained firing.
+    instead: Maintain calibrated hydrogen buffer flow (with controlled trace gas chemistry) to convert deposited Sn into volatile stannane (SnH4) gas and schedule proactive collector mirror swaps before source power throttles WPH.
+    why: Even a few nanometers of stray tin or ion-induced pitting on the 40-50 alternating Mo/Si Bragg layers destroys 13.5nm reflectivity, silently starving wafer-plane EUV dose or triggering unscheduled fab line stops.
+    proof: ASML and arXiv EUV source studies document that tin plasma blasts high-energy Sn ions and debris onto the Mo/Si Bragg multilayer collector mirror; only continuous H2-radical etching (Sn + 4H -> SnH4) prevents rapid reflectivity collapse and unplanned multi-day source downtime.
+    src: https://arxiv.org/pdf/2009.10393
   - id: VLSI-174
     subdomain: fpga_synthesis_fmax
     tier: B
@@ -905,6 +980,22 @@ walls:
     why: Repeated key-dependent arithmetic operations create sustained high- or low-current workloads that shift thermal/power budgets and bias CPU P-states across iterations.
     proof: Hertzbleed (2022, CVE-2022-23823) demonstrated key recovery against constant-time SIKE and later affected ECDSA and Classic McEliece implementations across Intel and AMD chips.
     src: https://www.hertzbleed.com/hertzbleed.pdf
+  - id: VLSI-181
+    subdomain: yield_modeling_economics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Architecting a large server CPU or AI accelerator exceeding ~500 mm2 total silicon area on an early-ramp leading-edge node
+    forbid: NEVER ship monolithic logic dies approaching the ~858 mm2 0.33 NA EUV reticle limit into production before fab defect density D0 matures below 0.1/cm2.
+    unless: Acceptable only when inter-die latency or shoreline bandwidth per mm forbids chiplet serialization and customers pay super-linear margins for binned monolithic silicon.
+    instead: Partition the design into <=200 mm2 chiplets (separate compute CCDs and I/O dies) or add redundant harvestable cores/SRAM repair rows, stitched via advanced packaging.
+    why: Under Poisson and Murphy/Negative-Binomial defect statistics, killer-defect loss scales exponentially with continuous die area A while circular wafer edge geometry wastes more periphery on oversized squares.
+    proof: MIT 2.830J yield modeling (Poisson Y=exp(-A*D0), Murphy Y=((1-exp(-A*D0))/(A*D0))^2) and Semiconductor Engineering reticle-limit analyses show an 800 mm2 monolithic die at D0=0.2/cm2 yields ~20.2% (Poisson) vs ~67.0% per 200 mm2 chiplet (3.3x more usable silicon per wafer, like AMD EPYC/Zen).
+    src: https://semiengineering.com/designs-beyond-the-reticle-limit/
   - id: VLSI-058
     subdomain: masked_rom_sem_imaging_exposure
     tier: S
@@ -1067,6 +1158,36 @@ walls:
     why: Because `en` originates from rising-edge flip-flops, it changes while `clk` is HIGH; combinational AND gating leaks that transition straight onto the clock tree as a narrow runt pulse that falsely clocks downstream registers and breaks STA/ATPG.
     proof: iVLSI and ZipCPU clock-gating engineering notes show that `clk & en` chops the HIGH clock phase into runt glitches whenever `en` toggles after a rising edge, whereas a low-transparent latch holds `en` stable across the entire HIGH phase and integrates DFT `TE` bypass.
     src: https://www.ivlsi.com/clock-gating-and-integrated-clock-gating-icg/
+  - id: VLSI-189
+    subdomain: advanced_packaging_25d
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Packaging multi-reticle 2.5D AI accelerators (2.5x to 3.3x+ reticle interposers) onto large organic ABF substrates via solder micro-bumps
+    forbid: NEVER scale CoWoS silicon interposers past 2x reticle size without matching substrate/mold CTE stiffness and validating coplanarity across the ~260C reflow profile.
+    unless: Applicable with looser tolerances only on small single-reticle (<850 mm2) interposers using larger >55 um C4 bump pitches.
+    instead: Model full-stack thermo-mechanical warpage across 25C-260C, tune underfill/mold-compound cure shrinkage and dummy silicon stiffeners, or transition to organic/glass-bridge RDL interposers (CoWoS-L/R) for oversized footprints.
+    why: Warpage scales super-linearly with interposer span while micro-bump height shrinks below ~20 um, leaving zero vertical compliance when a thin brittle silicon slab bows against a high-expansion organic package substrate.
+    proof: "Semiconductor Engineering's multi-chiplet warpage analyses report a massive CTE mismatch between silicon interposers (~2.6 ppm/C) and organic substrates/copper (~15-17 ppm/C); during ~260C reflow, differential bowing causes micro-bump non-wet opens, solder bridging, and interposer cracking."
+    src: https://semiengineering.com/mitigating-warpage-in-multi-chiplet-systems/
+  - id: VLSI-190
+    subdomain: hbm_3d_stacking
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: KR
+    role: semiconductor_fab_engineer
+    if: Bonding thinned vertical TSV DRAM dies into 8-hi, 12-hi, or 16-hi High Bandwidth Memory stacks for high-TDP AI accelerators
+    forbid: DO NOT scale HBM DRAM stacks to 12-hi or 16-hi using unoptimized solid TC-NCF film without accounting for cumulative die warpage and trapped-void thermal resistance.
+    unless: Acceptable for lower-layer-count (<=8-hi) HBM only if Advanced TC-NCF film thickness is minimized and ultrasonic/vacuum void-reduction stages pass thermal-cycling reliability.
+    instead: Use liquid Mass Reflow Molded Underfill (MR-MUF) with high-conductivity thermal dummy bumps or transition directly to fluxless Cu-Cu hybrid bonding for 16-hi HBM4 stacks to eliminate adhesive film barriers.
+    why: Sequential layer-by-layer thermocompression over solid polymer film traps micro-air pockets that act as thermal insulators and accumulates uneven mechanical bow across thin (<50 um) DRAM dies.
+    proof: "Tom's Hardware's HBM4 packaging analysis details how SK Hynix's liquid MR-MUF outperforms sequential Thermal Compression Non-Conductive Film (TC-NCF) on thermal dissipation (~30% lower thermal resistance) and void suppression, while Samsung is pivoting to hybrid bonding for HBM4 as 16-hi stacks hit NCF thickness/warpage limits."
+    src: https://www.tomshardware.com/pc-components/dram/samsung-to-adopt-hybrid-bonding-for-hbm4-memory
   - id: VLSI-086
     subdomain: pcb_ground_plane_hatching
     tier: A
@@ -1199,6 +1320,22 @@ walls:
     why: Electromigration voiding elevates power-grid resistance and dynamic IR drop, reducing effective gate overdrive (V_DD - V_th) on transistors already slowed by NBTI/HCI V_th shift and accelerating timing collapse nonlinearly.
     proof: IEEE IRPS / UPC DTCO reliability studies show FEOL V_th drift and BEOL EM interconnect resistance growth couple through dynamic IR drop into a positive degradation feedback loop that precipitates systemic timing failure.
     src: https://www.cs.upc.edu/~jordicf/gavina/BIB/files/PhD_Jain.pdf
+  - id: VLSI-183
+    subdomain: advanced_packaging_25d
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Selecting a 3D copper-to-copper hybrid bonding flow for stacking logic, SRAM, or accelerator chiplets below 10 um interconnect pitch
+    forbid: NEVER choose Wafer-to-Wafer (W2W) hybrid bonding over Die-to-Wafer (D2W) when integrating large heterogeneous dies whose incoming wafer yields are below 95%.
+    unless: Permissible only when sub-1 um alignment pitch strictly exceeds D2W pick-and-place tool accuracy AND both wafers exceed ~95%+ baseline yield (such as CMOS image sensors or uniform memory arrays).
+    instead: Use Die-to-Wafer (D2W) hybrid bonding with KGD pick-and-place so only pre-tested functional chiplets are bonded onto known-good base wafers, reserving W2W for high-yield homogeneous CIS or 3D NAND arrays.
+    why: W2W lacks any die-level selection mechanism before permanent Cu-Cu and dielectric fusion, mathematically squaring or cubing defect exposure by mating good dies on one wafer to dead dies on the other.
+    proof: "IMEC's 400nm-pitch hybrid bonding research notes W2W aligns whole wafers blindly, compounding wafer defects: two 80%-yielding wafers stacked via W2W yield at most 0.80 * 0.80 = 64% (or ~51% at 3 layers), whereas KGD-filtered D2W preserves base-die yield times bonding yield."
+    src: https://www.imec-int.com/en/articles/wafer-wafer-hybrid-bonding-pushing-boundaries-400nm-interconnect-pitch
   - id: VLSI-076
     subdomain: pcb_substrates_packaging
     tier: A
@@ -1457,6 +1594,36 @@ walls:
     why: Standard RTL simulation ignores power rails and isolation clamps; a wrong clamp value or premature isolation release lets floating `X`s and crowbar currents propagate into always-on logic, corrupting SoC state or locking up wake-up in silicon.
     proof: DVCon low-power UPF papers and Semiconductor Engineering UPF analyses document silicon bring-up failures caused by `ISO_CLAMP_VALUE_CONFLICT` polarity mismatches, un-isolated late ECO nets, and isolation release occurring before retention restore completes.
     src: https://semiengineering.com/writing-reusable-upf-for-rtl-and-gate-level-low-power-verification/
+  - id: VLSI-187
+    subdomain: lithography_euv
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Operating an ASML Twinscan NXE EUV scanner in production where tin droplets, hydrogen plasma, and wafer outgassing circulate near the reticle stage
+    forbid: NEVER run high-power (>250W) EUV high-volume manufacturing without an intact EUV pellicle protecting the reflective photomask from scanner debris.
+    unless: Permissible only in early R&D shuttle runs with aggressive daily mask cleaning and optical mask inspection between small wafer batches.
+    instead: Qualify high-transmission (>=88-90% single-pass) polysilicon or carbon-nanotube (CNT) EUV pellicles rated for >400W source power and inspect mask adders between every lot.
+    why: Unlike refractive DUV pellicles made of thick polymer, almost all matter absorbs 13.5nm EUV light, tempting fabs to run pellicle-less to save ~20% scanner throughput—until one stray particle turns a $300k reticle into a 0%-yield repeater.
+    proof: "ASML's EUV pellicle engineering report details that EUV light passes through the ~13-50nm membrane twice (losing ~18-20% throughput per pass inefficiency), yet without a pellicle a single sub-micron particle on the reflective reticle prints a repeating killer defect on every die of every wafer."
+    src: https://www.asml.com/en/company/stories/2022/the-euv-pellicle-indistinguishable-from-magic
+  - id: VLSI-192
+    subdomain: fab_chemicals_supply_chain
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: JP
+    role: semiconductor_fab_engineer
+    if: Running multi-fab high-volume 3D NAND or DRAM production fed by shared ultra-pure material or gas supply lines
+    forbid: DO NOT share un-isolated process material batches across multiple mega-fabs simultaneously without staggered lot-release cutoffs and tool-level contamination sensors.
+    unless: Impractical only for legacy single-line specialty fabs where separate chemical tanks are physically absent, in which case pre-use pilot wafer sign-off is mandatory.
+    instead: Stagger new material lot introductions across isolated fab modules/lines and maintain inline trace-impurity monitors so an excursion halts one line rather than two whole plants.
+    why: Synchronized lot cutovers across twin joint-venture fabs convert a single vendor impurity into a simultaneous multi-plant shutdown, wiping out exabytes of WIP and global market supply in days.
+    proof: "Tom's Hardware's report on the January-February 2022 Kioxia/Western Digital contamination incident documents tainted material entering 3D NAND lines across both Yokkaichi and Kitakami plants, destroying ~6.5 to 7 exabytes (~13% of Q1 global NAND output) and halting fabs for ~1 month."
+    src: https://www.tomshardware.com/news/contaminated-fabs-resume-operations-after-a-month
   - id: VLSI-172
     subdomain: rtl_synthesis_mismatch
     tier: B
@@ -1472,6 +1639,22 @@ walls:
     why: "Simulators ignore synthesis comments, so RTL simulation evaluates latch retention or priority-encoded ordering while synthesis strips logic via don't-care minimization—producing silent simulation-versus-silicon divergences that fail only in gates or hardware."
     proof: "Clifford Cummings' SNUG \"Evil Twins of Verilog Synthesis\" and Stuart Sutherland's SNUG Boston 2006 Standard Gotchas paper document invisible pre-synthesis vs. gate-level mismatches caused by `full_case`/`parallel_case` pragmas, solved natively by SystemVerilog `unique`/`priority`."
     src: https://sutherland-hdl.com/papers/2006-SNUG-Boston_standard_gotchas_paper.pdf
+  - id: VLSI-182
+    subdomain: advanced_packaging_25d
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Assembling a heterogeneous 2.5D package combining a large GPU/ASIC logic die with 4 to 8 HBM memory stacks on an interposer
+    forbid: DO NOT bond logic dies or HBM stacks onto an expensive CoWoS silicon interposer without full wafer-level Known-Good-Die (KGD) electrical and at-speed screening.
+    unless: Only repairable if failed HBM stacks can be reworked prior to underfill cure, which is infeasible once CoW molding or hybrid bonding completes.
+    instead: Enforce wafer-sort structural scan, memory BIST, and thermal burn-in KGD screening on every logic die and HBM stack prior to CoW (Chip-on-Wafer) placement.
+    why: Multi-chiplet package yield multiplies the individual die yields across every component on the interposer, so a single unscreened defective HBM stack scraps the entire multi-thousand-dollar GPU and remaining good memory stacks.
+    proof: "SemiAnalysis's AI Supply Chain Analysis highlights KGD screening as the decisive economic gate in CoWoS + HBM packaging: packaging 1 logic die (Y=0.90) and 8 HBM stacks (Y=0.95 each) without KGD yields at most 0.90 * 0.95^8 = 59.7% before bonding loss, destroying ~40% of total module silicon value."
+    src: https://newsletter.semianalysis.com/p/ai-expansion-supply-chain-analysis
   - id: VLSI-163
     subdomain: clock_domain_crossing
     tier: S
@@ -1532,3 +1715,64 @@ walls:
     why: Without nearby uncommitted spare cells, even a one-gate bug or localized hold failure discovered in A0 bring-up forces changing FEOL transistor base layers—triggering a full mask-set respin costing tens of millions of dollars and months of lost market window.
     proof: Design-Reuse and industry metal-ECO analyses report that patching silicon bugs via metal-only ECOs using pre-placed spare cells modifies only 3-6 upper metal masks ($1M-$3M, 8-12 weeks) versus $15M-$25M+ and 4-6+ months for a full 75-100+ mask base-layer respin.
     src: https://www.design-reuse.com/article/61618-implementation-of-metal-eco-using-mask-programmable-cell-for-hold-timing-violations/
+  - id: VLSI-191
+    subdomain: fab_chemicals_supply_chain
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: TW
+    role: semiconductor_fab_engineer
+    if: Receiving a new lot of lithography photoresist, developer, or high-purity etching chemical for an active high-volume foundry line
+    forbid: NEVER introduce an unscreened vendor batch of photoresist or specialty wet chemical onto volume production wafers based solely on vendor Certificate of Analysis (CoA).
+    unless: None — a single contaminated chemical lot propagates across thousands of WIP wafers in hours before end-of-line electrical test catches the yield drop.
+    instead: Run incoming chromatographic/particle-speciation fingerprinting and blanket/patterned pilot qualification wafers on every chemical lot before releasing it into shared fab distribution loops.
+    why: Vendor CoAs rarely screen for novel degradation byproducts or trace foreign polymers formed during upstream synthesis, and waiting until final wafer-sort electrical test lets days of WIP run through poisoned tracks.
+    proof: "TSMC's official Q1 2019 Fab 14B incident disclosure confirmed a single supplier batch of abnormally treated photoresist containing an undetected foreign polymer ruined 12nm/16nm pattern transfer, forcing tens of thousands of wafer scraps and a ~$550M Q1 revenue loss."
+    src: https://pr.tsmc.com/english/news/1984
+  - id: VLSI-185
+    subdomain: yield_modeling_economics
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Tracking inline excursion budgets and tool-level defectivity across a 16nm-to-3nm logic wafer flow exceeding 1,000 sequential steps
+    forbid: NEVER validate a leading-edge fab ramp using average step yield targets above 99.9% without modeling compound yield loss across the full 1,000+ sequential process flow.
+    unless: None — serial wafer fabrication has zero inherent redundancy across sequential global pattern-transfer layers.
+    instead: Set per-step yield gates above 99.99% (<=100 ppm excursion loss per step) and audit cumulative end-of-line yield continuously using multiplicative step-yield rollups.
+    why: Engineers routinely underestimate multiplicative compounding across 1,000+ serial steps where a seemingly tiny 0.1% per-step wafer loss annihilates nearly two-thirds of fab output before final electrical test.
+    proof: "Asianometry's TSMC Deep Dive documents that advanced logic nodes require >1,000 sequential deposition, litho, etch, and clean steps to reach ~95-96% mature wafer yield: even 99.9% per step across 1,000 steps yields only 0.999^1000 = 36.8%, whereas 99.995% yields 95.1%."
+    src: https://www.asianometry.com/p/tsmc-deep-dive-podcast
+  - id: VLSI-193
+    subdomain: fab_chemicals_supply_chain
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: semiconductor_fab_engineer
+    if: Qualifying ultra-high-purity hydrogen fluoride (HF), EUV photoresists, or Ajinomoto Build-up Film (ABF) insulation layers for multi-chiplet AI substrates
+    forbid: NEVER design an advanced-node fab or AI package roadmap around a single-source specialty chemical, photoresist, or ABF build-up film without qualified dual-source inventory buffers.
+    unless: Unavoidable temporarily during bleeding-edge R&D when only one chemical innovator exists, provided commercial HVM sign-off includes a funded second-source qualification timeline.
+    instead: Qualify at least two geographically independent chemical/substrate suppliers in the baseline POR (Process of Record) and hold >=90-day strategic safety stock for single-origin bottlenecks.
+    why: Re-qualifying an alternative ultra-pure etchant, resist, or ABF dielectric in a live fab takes 6 to 18 months of reliability testing, leaving unbuffered fabs completely exposed to geopolitical export restrictions or factory fires.
+    proof: "USITC's semiconductor chemical supply-chain study documents how Japan's July 2019 export controls on 99.999%+ HF, EUV photoresists, and fluorinated polyimides (up to 90-day license delays) threatened Korean fabs, while Ajinomoto ABF remained a single-source chokepoint for AI package substrates."
+    src: https://www.usitc.gov/publications/332/working_papers/the_south_korea-japan_trade_dispute_in_context_semiconductor_manufacturing_chemicals_and_concentrated_supply_chains.pdf
+  - id: VLSI-194
+    subdomain: fab_facilities_reliability
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: semiconductor_fab_engineer
+    if: Operating a continuous semiconductor foundry in a region subject to extreme weather, grid curtailment, or voltage sags
+    forbid: DO NOT rely solely on municipal power grids for 24/7 wafer fabs without automated safe-quench tool interlocks, on-site cogeneration/UPS ride-through, and freeze-hardened UPW loops.
+    unless: None — wafer fabrication tools cannot tolerate unscheduled mid-recipe power drops without wafer loss and multi-week chamber requalification.
+    instead: Install dual-substation feeds with on-site backup generation sized to execute controlled tool-chamber purges and safe WIP parking across all wet benches, CVD furnaces, and lithography tracks.
+    why: Losing power or ultra-pure water (UPW) mid-deposition or mid-etch ruins thousands of WIP wafers instantly inside active chambers and requires weeks of particle decontamination and tool-matching before normal yield returns.
+    proof: TrendForce and Samsung disclosures on the February 2021 Winter Storm Uri Texas outage show that abrupt power interruption at Samsung Austin Line S2 scrapped ~71,000 in-process wafers, forced a month-long restart/requalification halt, and caused ~$270M-$360M in direct damages.
+    src: https://www.trendforce.com/presscenter/news/20210219-10669.html

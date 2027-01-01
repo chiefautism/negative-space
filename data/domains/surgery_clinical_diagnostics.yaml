@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Surgery, Anesthesia & Diagnostics
 focus: Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis
 stats:
-  total: 273
+  total: 286
   code_provable: 2
-  informal_only: 271
-  diamond_s3: 50
+  informal_only: 284
+  diamond_s3: 56
 walls:
   - id: SURG-257
     subdomain: radiotherapy_treatment_planning
@@ -579,6 +579,96 @@ walls:
     why: Moist esophageal mucosa closes a 3V lithium battery circuit that generates hydroxide ions and liquefactive necrosis starting within 2 hours, rapidly eroding into the trachea or aorta even before classic chest symptoms appear
     proof: National Capital Poison Center Button Battery Ingestion Triage & Treatment Guideline documents fatal aortoesophageal fistulas within hours and recommends honey (10 mL q10min up to 6 doses if >=12 mo & <=12h) to slow alkaline necrosis prior to urgent endoscopy
     src: https://www.poison.org/battery/guideline
+  - id: SURG-382
+    subdomain: electrolyte_resuscitation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Correcting severe chronic hyponatremia (>48h or unknown onset), especially with concurrent hypokalemia, alcohol use disorder, malnutrition, or liver disease
+    forbid: NEVER correct chronic hyponatremia faster than 6-8 mEq/L in 24 hours (or >4-6 mEq/L/24h in high-risk patients) with rapid hypertonic saline or unchecked diuresis
+    unless: Acute symptomatic hyponatremia (<48h onset) with active seizures or herniation risk, where an initial controlled 4-6 mEq/L rise is required urgently before halting further rapid correction
+    instead: Limit correction to 4-6 mEq/L in the first 24 hours (strictly <=8 mEq/L per 24h), monitor serum Na+ frequently, and clamp brisk free-water diuresis with desmopressin (DDAVP) plus D5W re-lowering if overshoot occurs
+    why: In chronic hyponatremia, brain cells extrude organic osmolytes to prevent swelling; rapid extracellular sodium elevation pulls water out of adapted glia faster than osmolytes can be re-accumulated, triggering myelin breakdown in the pons and extrapontine white matter (ODS)
+    proof: PMC8786124 documents osmotic demyelination syndrome occurring even at <=10 mEq/L/day correction when hypokalemia or malnutrition coexist, driving modern consensus ceilings of 4-6 mEq/L (max 8 mEq/L) per 24h
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC8786124/
+  - id: SURG-384
+    subdomain: acid_base_toxicology
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Managing severe salicylate (aspirin) toxicity presenting with marked compensatory tachypnea, respiratory alkalosis, and high-anion-gap metabolic acidosis
+    forbid: NEVER sedate, paralyze, or intubate a salicylate-poisoned patient solely to normalize tachypnea, nor place them on standard low-minute-ventilation ventilator settings
+    unless: Frank hypercapnic respiratory exhaustion or loss of airway protection, provided pre-intubation IV NaHCO3 and immediate high-minute-ventilation matching minimize apnea and acidemia
+    instead: Avoid intubation while airway reflexes hold; alkalinize blood and urine with IV sodium bicarbonate, pursue emergent hemodialysis, and if intubation is unavoidable, match high pre-intubation minute ventilation immediately
+    why: Salicylates stimulate the medullary respiratory center to sustain protective respiratory alkalosis; brief peri-intubation apnea or normal ventilator PaCO2 targets cause sudden acidemia, driving unionized salicylic acid across the blood-brain barrier into fatal cerebral edema and arrest
+    proof: PMC5390632 demonstrates that suppressing salicylate-driven medullary hyperventilation via sedation or low mechanical minute ventilation causes a sharp pH drop that converts salicylate into unionized drug flooding the CNS
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5390632/
+  - id: SURG-389
+    subdomain: sodium_channel_blockade
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: toxicology_ems_clinician
+    if: Managing wide-complex tachycardia or QRS widening in a suspected tricyclic antidepressant (TCA) or sodium-channel-blocker overdose
+    forbid: NEVER treat wide-complex tachycardia caused by tricyclic antidepressant or sodium-channel-blocker overdose with standard Class Ia/Ic/III antiarrhythmics like amiodarone or procainamide
+    unless: Confirmed monomorphic ventricular tachycardia from structural heart disease or ischemia with no sodium-channel-blocker exposure and normal baseline conduction
+    instead: Administer immediate IV boluses of hypertonic sodium bicarbonate to narrow the QRS complex and alkalinize serum, alongside airway/hemodynamic support and lipid emulsion if refractory
+    why: Adding sodium-channel or potassium-channel blocking antiarrhythmics compounds fast cardiac Na+ channel inhibition and prolongs repolarization, precipitating sine-wave arrest; hypertonic NaHCO3 supplies both extracellular Na+ and alkalemia to displace the toxin
+    proof: "EMS 20/20 podcast 'The Chronicles of Na+rnia' (Spencer Oliver, Chris Pfingsten & Dr. Ryan Feldman) dissects prehospital sodium-channel blocker overdose failure when wide-complex rhythms are treated like ischemic VT instead of receiving NaHCO3"
+    src: https://podcasts.apple.com/us/podcast/ems-20-20/id1513102098
+  - id: SURG-390
+    subdomain: anticholinergic_toxicology
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Managing severe anticholinergic agitation or delirium after unknown polypharmacy, cyclic antidepressant, or massive diphenhydramine ingestion with QRS >=100 ms
+    forbid: NEVER administer physostigmine for anticholinergic delirium when the 12-lead ECG shows QRS prolongation (>=100 ms) or cyclic antidepressant exposure is suspected
+    unless: Isolated pure antimuscarinic poisoning (e.g. atropine or Datura) with a strictly normal 12-lead ECG (QRS <100 ms, normal PR/QTc) under continuous cardiac monitoring
+    instead: Control agitation and seizures with IV benzodiazepines and reverse sodium-channel-blocker QRS widening immediately with IV hypertonic sodium bicarbonate boluses
+    why: Large diphenhydramine and TCA ingestions block both muscarinic receptors and cardiac fast sodium channels; physostigmine-induced cholinergic surge triggers lethal vagal bradycardia, heart block, and asystole in a Na+-channel-blocked heart
+    proof: PMC10332772 designates QRS prolongation (>=100 ms) and tricyclic antidepressant toxicity as strict contraindications to physostigmine due to precipitated bradyarrhythmias, seizures, and asystole; Chubbyemu covers multi-receptor Benadryl organ toxicity
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10332772/
+  - id: SURG-392
+    subdomain: toxic_alcohol_management
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Evaluating suspected toxic alcohol ingestion (antifreeze, windshield fluid, snowglobe fluid) early post-ingestion or with unexplained metabolic acidosis
+    forbid: DO NOT rule out ethylene glycol or methanol poisoning from a normal initial anion gap or delay fomepizole while awaiting send-out toxic-alcohol levels
+    unless: Confirmed non-toxic etiology of elevated osmolal gap (e.g. measured ethanol fully explaining the gap) with normal pH, zero oxalate crystals, and no clinical ingestion history
+    instead: Calculate the serum osmolal gap alongside the anion gap immediately, administer IV fomepizole empirically upon clinical suspicion, and evaluate early for hemodialysis
+    why: Early after ingestion, unmetabolized ethylene glycol or methanol raises the osmolal gap while the anion gap remains normal; waiting for acidemia or send-out chromatography allows irreversible renal calcium-oxalate necrosis or formate-induced blindness
+    proof: "PMC4806829 explains how parent alcohols elevate the osmolal gap before alcohol dehydrogenase converts them into anion-gap-widening acids, requiring early fomepizole; Chubbyemu ('A Dad Mistakenly Drank A Snowglobe') depicts ethylene glycol kidney injury"
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC4806829/
+  - id: SURG-394
+    subdomain: acetaminophen_toxicology
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Risk-stratifying acetaminophen toxicity with staggered dosing over hours, unknown time of ingestion, or extended-release formulations
+    forbid: NEVER apply the single-ingestion Rumack-Matthew nomogram to withhold N-acetylcysteine (NAC) in staggered, chronic, or extended-release acetaminophen overdoses
+    unless: Verified single acute immediate-release acetaminophen ingestion with exact known ingestion time, plotted between 4 and 24 hours post-ingestion
+    instead: Initiate N-acetylcysteine (NAC) immediately upon suspicion of toxic cumulative exposure and track serial acetaminophen concentrations, AST/ALT, and INR rather than plotting a single nomogram point
+    why: Staggered or extended-release dosing blunts peak plasma concentration below the single-ingestion nomogram treatment line even while sustained NAPQI production depletes hepatic glutathione and triggers fulminant liver necrosis
+    proof: PubMed 26567585 establishes that the Rumack-Matthew nomogram applies strictly to single acute ingestions (>=4h post-ingestion) and cannot exclude hepatotoxicity in staggered or delayed-absorption patterns
+    src: https://pubmed.ncbi.nlm.nih.gov/26567585/
   - id: SURG-316
     subdomain: fibrin_sheath_air_embolism
     tier: A
@@ -2422,6 +2512,81 @@ walls:
     why: Because magnesium is excreted exclusively by the kidneys, preeclamptic or postpartum oliguria drives rapid serum accumulation; loss of patellar reflexes is the final bedside warning sign immediately preceding medullary respiratory paralysis
     proof: StatPearls Magnesium Toxicity (NBK554593) and ISMP high-alert magnesium protocols document progression from absent patellar reflexes (9-12 mg/dL) to respiratory arrest (12-18+ mg/dL) and mandate immediate cessation plus 1 g IV calcium gluconate reversal
     src: https://www.ncbi.nlm.nih.gov/books/NBK554593/
+  - id: SURG-383
+    subdomain: electrolyte_resuscitation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Treating acute (<48h) symptomatic hyponatremia with seizures, vomiting, or obtundation following massive rapid free-water intake
+    forbid: DO NOT wait passively for spontaneous diuresis or infuse hypotonic/isotonic maintenance fluids while acute water-intoxication cerebral edema worsens
+    unless: Chronic (>48h) asymptomatic hyponatremia without neurological deterioration, where rapid 3% saline boluses risk osmotic demyelination syndrome
+    instead: Immediately administer a controlled bolus of 3% hypertonic saline to raise serum sodium enough to reverse cerebral edema and prevent brainstem herniation
+    why: Acute free-water overload drops plasma osmolality faster than brain cells can extrude intracellular osmolytes, driving rapid water influx into neurons, intracranial hypertension, and uncal herniation
+    proof: "Chubbyemu (Dr. Bernard Hsu) case 'A Mom Drank 3 Gallons Water In 2 Hours' (YouTube) reconstructs acute water-intoxication encephalopathy where rapid extracellular dilution outpaces renal excretion and causes fatal cerebral edema"
+    src: https://www.youtube.com/watch?v=ASFLvK0hvZs
+  - id: SURG-386
+    subdomain: sympathomimetic_toxicology
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Treating acute chest pain, tachycardia, or hypertensive crisis in a patient with active cocaine or acute sympathomimetic intoxication
+    forbid: NEVER administer beta-blocker monotherapy (especially non-selective beta-blockers) to treat acute cocaine or sympathomimetic chest pain and hypertension
+    unless: Chronic guideline-directed beta-blocker therapy (e.g. carvedilol or metoprolol) for heart failure or ACS outside acute cocaine vasospasm, as reviewed in PMC7231080, or after alpha blockade is established
+    instead: Administer IV benzodiazepines first to blunt central catecholamine outflow, paired with nitroglycerin or an alpha-antagonist such as phentolamine for coronary vasospasm
+    why: Cocaine blocks presynaptic catecholamine reuptake, stimulating both alpha and beta receptors; blocking beta-2-mediated vasodilation leaves alpha-1 coronary and systemic vasoconstriction unopposed, risking worsened vasospasm and myocardial ischemia
+    proof: PMC2111405 details cocaine catecholamine reuptake blockade and the unopposed alpha-adrenergic vasoconstriction hazard when acute beta-blockade blocks beta-2 vasodilation without alpha antagonism
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC2111405/
+  - id: SURG-387
+    subdomain: sympathomimetic_toxicology
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Resuscitating severe sympathomimetic tachycardia, ventricular arrhythmia, rhabdomyolysis, or acute kidney injury after concentrated caffeine or massive energy-drink intake
+    forbid: DO NOT dismiss massive caffeine-powder or stacked energy-drink ingestions as benign stimulants or rely solely on potassium boluses for refractory tachyarrhythmias
+    unless: Mild routine dietary caffeine intake without hemodynamic instability, dysrhythmia, or rhabdomyolysis
+    instead: Administer benzodiazepines and short-acting beta-blockade (such as esmolol) to blunt catecholamine surge, monitor K+ carefully during intracellular shift, hydrate aggressively for rhabdomyolysis, and consider hemodialysis in severe poisoning
+    why: Massive caffeine antagonizes adenosine receptors and inhibits phosphodiesterase, triggering an intense catecholamine surge that drives intracellular potassium shift, refractory ventricular dysrhythmias, and myoglobinuric acute kidney injury
+    proof: "Chubbyemu (Dr. Bernard Hsu) 'A Student Drank 2 Gallons Coffee' and 'A Gamer Drank 12 Energy Drinks In 10 Minutes' (YouTube) trace acute high-dose caffeine toxicity through sympathomimetic cardiac stress, rhabdomyolysis, and renal failure"
+    src: https://www.youtube.com/watch?v=tAtaIZD0Ebs
+  - id: SURG-391
+    subdomain: airway_resuscitation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: toxicology_ems_clinician
+    if: Preparing rapid sequence intubation (RSI) for a critically ill, altered, acidemic, or borderline-hypotensive emergency patient
+    forbid: NEVER push induction sedatives and initiate positive-pressure ventilation before resuscitating hypotension and preload in shocked or tox-altered patients
+    unless: Immediate cardiac arrest or complete airway obstruction where securing oxygenation cannot wait for hemodynamic priming
+    instead: "Resuscitate before you tube: optimize intravascular volume, start push-dose or continuous vasopressors before induction, maximize pre-oxygenation, and use hemodynamically neutral induction doses"
+    why: Induction agents ablate compensatory sympathetic tone while positive-pressure ventilation increases intrathoracic pressure and collapses venous return, causing immediate cardiovascular collapse in preload-dependent or acidemic patients
+    proof: "EMS 20/20 Episode 246 'Lives Out: An EMS 20/20 Mystery' (Spencer Oliver, Chris Pfingsten & Dr. Will Heuser) highlights altered-mental-status airway management and the rule of resuscitating blood pressure before tubing to prevent peri-intubation arrest"
+    src: https://longpausemedia.com/podcasts/ems-20-20/episodes/lives-out-an-ems-20-20-mystery
+  - id: SURG-393
+    subdomain: co_oximetry_diagnostics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Assessing a patient after fire smoke, faulty heater, or generator exhaust exposure presenting with headache, confusion, syncope, or ischemia despite normal SpO2
+    forbid: NEVER rely on standard two-wavelength finger pulse oximetry (SpO2) to exclude hypoxia or carbon monoxide poisoning in smoke or exhaust exposure
+    unless: Verified laboratory blood-gas co-oximetry confirming normal carboxyhemoglobin and methemoglobin fractions alongside normal arterial PaO2
+    instead: Obtain direct carboxyhemoglobin (COHb) measurement via blood-gas laboratory co-oximetry or calibrated multi-wavelength pulse CO-oximetry, and administer 100% normobaric oxygen immediately
+    why: Carboxyhemoglobin absorbs red light similarly to oxyhemoglobin, fooling standard two-wavelength pulse oximeters into reporting falsely normal SpO2 readings while tissue oxygen delivery and mitochondrial respiration collapse
+    proof: PubMed 9792574 proves standard two-wavelength pulse oximetry cannot distinguish carboxyhemoglobin from oxyhemoglobin and consistently overestimates true arterial oxyhemoglobin saturation (SaO2) in CO poisoning
+    src: https://pubmed.ncbi.nlm.nih.gov/9792574/
   - id: SURG-023
     subdomain: surgical_safety_operations
     tier: A
@@ -3180,6 +3345,36 @@ walls:
     why: Newborns have immature hypothalamic thermoregulation and frequently manifest severe bacteremia with hypothermia and quiet floppiness rather than fever; waiting for a fever or hypotension misses the narrow window before septic shock and meningitis
     proof: NCBI StatPearls Neonatal Sepsis (NBK531478) and AAP neonatal sepsis frameworks highlight hypothermia, poor feeding, and lethargy—not fever—as the classic early signs of invasive Group B Strep or E. coli sepsis where antibiotic delay drives mortality
     src: https://www.ncbi.nlm.nih.gov/books/NBK531478/
+  - id: SURG-385
+    subdomain: acid_base_toxicology
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Evaluating an agitated, diaphoretic, or hyperventilating patient whose finger pulse oximeter reads normal with clear lung sounds
+    forbid: "DO NOT anchor on 'anxiety hyperventilation' or administer anxiolytics without checking acid-base status and anion gap in tachypneic patients with normal SpO2"
+    unless: Confirmed normal venous/arterial pH, normal anion gap, normal lactate, and negative toxicological/metabolic screen with a clear behavioral panic presentation
+    instead: Obtain an immediate VBG or ABG, electrolytes with calculated anion gap, lactate, and toxicology screen (including salicylates and toxic alcohols) before attributing tachypnea to panic
+    why: Salicylate poisoning, DKA, and toxic-alcohol acidosis produce profound compensatory hyperventilation with completely normal pulse oximetry; anchoring on anxiety delays bicarbonate, antidote, or dialysis therapy until abrupt arrest
+    proof: "EMS 20/20 (Spencer Oliver & Chris Pfingsten) and ZDoggMD diagnostic error analyses warn against confirmation bias labeling systemic crises as 'just anxiety', while PMC5390632 shows salicylate hyperventilation masks lethal acidosis"
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5390632/
+  - id: SURG-388
+    subdomain: cardiac_diagnostics
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Evaluating epigastric burning, nausea, unexplained fatigue, or dyspnea in an elderly, female, or diabetic patient presenting like reflux or indigestion
+    forbid: NEVER diagnose GERD or peptic ulcer disease and discharge an elderly, female, or diabetic patient with epigastric discomfort without ruling out acute coronary syndrome first
+    unless: Serial negative high-sensitivity troponins, non-ischemic serial 12-lead ECGs, and confirmed alternative gastrointestinal pathology
+    instead: Acquire a 12-lead ECG within minutes of evaluation and obtain serial troponins regardless of whether antacids or GI cocktails appear to ease discomfort
+    why: Diabetic autonomic neuropathy blunts classic substernal chest pain pathways, while inferior/posterior ischemia frequently presents as vagal epigastric discomfort; mislabeling it as GERD causes catastrophic delays to PCI or thrombolysis
+    proof: PMC11344021 documents silent myocardial infarction and atypical epigastric/nausea presentations in diabetic patients with autonomic neuropathy frequently misdiagnosed as GERD or peptic ulcer disease, causing critical reperfusion delays
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11344021/
   - id: SURG-332
     subdomain: pulse_oximetry_monitoring
     tier: A

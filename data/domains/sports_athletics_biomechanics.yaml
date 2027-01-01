@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Sports Science & Biomechanics
 focus: ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting
 stats:
-  total: 129
+  total: 136
   code_provable: 2
-  informal_only: 127
-  diamond_s3: 22
+  informal_only: 134
+  diamond_s3: 25
 walls:
   - id: SPORT-051
     subdomain: sideline_staff_liability
@@ -155,6 +155,51 @@ walls:
     why: Athletes unconsciously shift propulsion and braking loads upstream to their hip extensors and ankle plantarflexors to hit symmetric horizontal hop distances while their reconstructed quadriceps remains severely underloaded.
     proof: Kotsifaki et al. (BJSM, 2022) demonstrated that during horizontal hop propulsion the knee contributes only ~10-15% of total work while the hip and ankle absorb ~85-90%, whereas vertical jumps demand ~30-34% knee work and unmask persistent quadriceps avoidance at discharge.
     src: https://doi.org/10.1136/bjsports-2020-103677
+  - id: SPORT-183
+    subdomain: hypertrophy_programming
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Programming direct working sets for a single muscle group (such as quads, chest, or deltoids) within a single hypertrophy workout.
+    forbid: DO NOT accumulate more than 10-12 hard working sets (0-4 RIR) for a single muscle group inside one hypertrophy training session.
+    unless: Unless performing low-effort technical warm-ups or light blood-flow rehab sets stopped well shy of failure (>5 RIR).
+    instead: Cap direct single-session muscle volume around 5-10 hard sets and split higher weekly volume (10-20+ sets/week) across 2-3 weekly sessions.
+    why: Local protein synthesis and effective fiber recruitment saturate by roughly 6-10 hard sets in a bout; piling on extra sets yields near-zero growth stimulus while exponentially increasing systemic fatigue and exposing poorly vascularized tendons to repetitive shear under deteriorating form.
+    proof: "Dr. Mike Israetel (Renaissance Periodization, 'Training Intensity & Volume to Balance Gains and Fatigue') and James Krieger's Weightology meta-analysis show per-session hypertrophy plateaus near 6-10 hard sets per muscle; sets beyond 10-12 become junk volume that degrades recovery and spikes tendon overuse."
+    src: https://weightology.net/the-members-area/evidence-based-guides/set-volume-for-muscle-size-the-ultimate-evidence-based-bible/
+  - id: SPORT-185
+    subdomain: hypertrophy_biomechanics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Performing hypertrophy resistance exercises (such as curls, leg extensions, presses, or squats) where resistance peaks near full muscle stretch.
+    forbid: DO NOT cut off the deep stretched bottom range of motion to load heavier weights in the easier top half of a hypertrophy lift.
+    unless: Unless working around an acute end-range joint impingement or tendon injury under supervised load-range modification.
+    instead: Use a full range of motion—or lengthened partials biased toward the stretched initial phase—with a load controlled cleanly at maximum muscle length.
+    why: Active mechanical tension combined with passive stretch-mediated mechanotransduction peaks at long muscle lengths; truncating the stretched bottom range removes the highest-stimulus phase of the repetition and wastes effort in the biomechanically shortened zone.
+    proof: Pedrosa et al. (2022, Eur J Sport Sci, PMID 33977835) on knee extensions (100°-65° initial stretched ROM vs. 65°-30° final shortened ROM) and Pedrosa et al. (2023, Sports, PMID 36828324) on preacher curls (0°-68° initial vs. 68°-135° final) found superior regional hypertrophy from long-length training while shortened-only partials produced minimal growth.
+    src: https://pubmed.ncbi.nlm.nih.gov/33977835/
+  - id: SPORT-188
+    subdomain: exercise_physiology_longevity
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Building a preventive longevity and healthspan regimen aimed at minimizing long-term all-cause mortality risk.
+    forbid: DO NOT chase unvalidated longevity supplements while neglecting structured Zone 2 aerobic base training and VO2max intervals.
+    unless: Unless acute orthopedic or cardiopulmonary instability requires medically supervised cardiac rehabilitation prior to high-intensity interval exertion.
+    instead: Anchor weekly training around ~3 hours of Zone 2 steady work (<2.0 mmol/L lactate) plus dedicated Zone 5 VO2max intervals (such as 4x4 minutes) before adding minor supplements.
+    why: VO2max and mitochondrial oxidative capacity exhibit one of the steepest inverse mortality gradients in medicine, far outperforming any supplement; Zone 2 builds mitochondrial density and metabolic flexibility while Zone 5 intervals expand peak cardiac output and oxygen delivery.
+    proof: "Mandsager et al. (2018, JAMA Network Open) cited by Dr. Peter Attia demonstrated that high cardiorespiratory fitness (VO2max) dramatically lowers all-cause mortality risk—exceeding the protective effect of avoiding smoking—while Attia's Zone 2 framework targets 1.7-2.0 mmol/L lactate for mitochondrial health."
+    src: https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2707428
   - id: SPORT-039
     subdomain: concussion_injury_risk_modeling
     tier: A
@@ -565,6 +610,21 @@ walls:
     why: Non-osmotic arginine vasopressin (AVP) secretion during prolonged racing impairs free-water excretion; forcing plain water or hypotonic sports drinks dilutes serum sodium <135 mmol/L, driving fatal cerebral and pulmonary edema that mimics dehydration
     proof: 3rd International EAH Consensus Statement (Hew-Butler et al., Clin J Sport Med 2015, PMID 26102445) documents fluid overload plus non-osmotic AVP driving fatal EAH encephalopathy and mandates thirst-guided drinking and 100 mL 3% hypertonic saline boluses
     src: https://pubmed.ncbi.nlm.nih.gov/26102445/
+  - id: SPORT-184
+    subdomain: hypertrophy_programming
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Progressing into late weeks of a hypertrophy mesocycle when pumps diminish, soreness persists, and rep strength stalls or drops.
+    forbid: DO NOT keep adding weekly sets past Maximum Recoverable Volume (MRV) when multi-session performance drops and joints ache.
+    unless: Unless executing an intentional, single-week functional overreach immediately preceding a scheduled full deload week.
+    instead: Begin mesocycles near Minimum Effective Volume (MEV), progress across Maximum Adaptive Volume (MAV), and execute a planned deload week immediately upon reaching MRV.
+    why: "Beyond MRV, cumulative muscular microtrauma, systemic CNS fatigue, and slow-healing tendon inflammation exceed the body's recovery rate, turning extra training into catabolic stress, declining motor output, and chronic tendinopathy."
+    proof: "Renaissance Periodization's 'Training Volume Landmarks for Muscle Growth' defines MEV (~6-10 sets/week), MAV, and MRV across 0-4 RIR working sets (30-85% 1RM, 5-30 reps), documenting that exceeding MRV triggers overreaching, regressed gains, and connective-tissue breakdown requiring a deload."
+    src: https://rpstrength.com/blogs/articles/training-volume-landmarks-muscle-growth
   - id: SPORT-047
     subdomain: impact_biomechanics_instrumentation_audit
     tier: A
@@ -1393,6 +1453,36 @@ walls:
     why: Pain subsides weeks before tendon collagen stiffens and remodels, so premature rest deconditions the tendon while premature plyometrics exceed its unadapted energy-storage capacity.
     proof: Cook et al. (BJSM, 2016) establish that structural tendon matrix remodeling requires 3-6 months due to low vascular turnover, pain does not correlate linearly with imaging pathology, and complete rest rapidly reduces tendon load capacity.
     src: https://doi.org/10.1136/bjsports-2015-095422
+  - id: SPORT-186
+    subdomain: tendon_biomechanics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Reversing direction at the bottom stretched position of heavy squats, presses, Romanian deadlifts, or lengthened partials.
+    forbid: NEVER drop rapidly into the bottom stretch of a lift and rebound ballistically off joints and tendons to clear the sticking point.
+    unless: Unless training competition Olympic lifts or plyometric power blocks explicitly targeting stretch-shortening cycle rate of force development.
+    instead: Lower under a controlled eccentric cadence, transition smoothly or pause briefly in the deep stretch, and initiate the concentric lift purely with muscular tension.
+    why: Ballistic bouncing shifts peak deceleration forces from muscle fibers onto passive elastic structures—tendons, ligaments, and joint capsules—via stretch-reflex momentum; because avascular tendons adapt much slower than skeletal muscle, repeated bounce-loading drives tendinopathy and acute tears.
+    proof: "Dr. Mike Israetel and Dr. Milo Wolf's execution breakdown ('Dr. Mike Israetel DEBUNKS long-length partials?! [Full ROM Science]') emphasizes that eliminating ballistic bottom-end bouncing preserves muscular tension in the stretched range while shielding slower-adapting tendons from peak deceleration shear."
+    src: https://www.youtube.com/watch?v=BVxr1V9cGP4
+  - id: SPORT-189
+    subdomain: functional_strength_aging
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Programming long-term strength and conditioning for adults over 35-40 aimed at preserving independence and preventing late-life injury.
+    forbid: DO NOT neglect progressive grip strength, loaded carries, and eccentric braking strength in adult longevity fitness programs.
+    unless: Unless acute hand, wrist, or elbow tendinopathy temporarily requires lifting straps to maintain upstream posterior-chain and back loading safely.
+    instead: Train heavy carries, dead hangs, and controlled eccentric lower-body strength regularly while tracking handgrip dynamometry as a core functional biomarker.
+    why: Because upper-body force routes through the hands, grip strength tracks systemic muscle mass and neuromuscular integrity, while eccentric strength provides the deceleration control needed to recover balance during trips and prevent catastrophic hip fractures.
+    proof: "Dr. Peter Attia ('Avoiding Injury, Part II: Grip Strength' and Episode #202 / AMA #27) details epidemiology linking low grip strength to sarcopenia, falls, and higher all-cause mortality, pairing grip resilience with eccentric strength to maintain stability and arrest momentum during slips."
+    src: https://peterattiamd.com/avoiding-injury-part-ii-grip-strength/
   - id: SPORT-103
     subdomain: intermediate_program_adherence
     tier: B
@@ -1505,3 +1595,18 @@ walls:
     why: During hard racing, splanchnic blood flow drops sharply; unadapted intestinal SGLT1/GLUT5 transporters cannot absorb sudden 90-120 g/h sugar loads, leaving hyperosmolar carbohydrates in the lumen to draw water and trigger cramping, vomiting, and DNF diarrhea
     proof: Jeukendrup (Sports Med 2017, PMID 28332114) proves progressive gut training upregulates SGLT1/GLUT5 intestinal transporters, accelerates gastric emptying, and slashes race-day GI distress at 90+ g/h carbohydrate intake
     src: https://pubmed.ncbi.nlm.nih.gov/28332114/
+  - id: SPORT-187
+    subdomain: hypertrophy_programming
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Tracking weekly effective hypertrophy set volume across compound and isolation lifts using 30-85% 1RM loads (5-30 reps).
+    forbid: DO NOT log comfortable sets stopped at 5+ Reps in Reserve (RIR) as countable working sets in a hypertrophy volume budget.
+    unless: Unless executing planned deload/recovery sessions or explosive speed-work sets where bar velocity rather than fatigue proximity is the target.
+    instead: Push working sets to 0-4 Reps in Reserve (ending within 0-4 reps of muscular failure with intact form) before counting them toward MEV/MAV targets.
+    why: "Under Henneman's size principle, high-threshold fast-twitch motor units with the largest growth potential are only fully recruited as fatigue accumulates near failure during moderate-load sets; stopping 5+ reps short leaves key fibers unstimulated while still costing session time."
+    proof: "Renaissance Periodization's 'Training Volume Landmarks for Muscle Growth' explicitly restricts countable working sets to loads of 30-85% 1RM (5-30 reps) executed at 0-4 RIR, as sets stopped further from failure under-recruit high-threshold motor units."
+    src: https://rpstrength.com/blogs/articles/training-volume-landmarks-muscle-growth

@@ -3,11 +3,29 @@ pillar: 02-engineering-and-physical
 title: Metallurgy, Welding & CNC Machining
 focus: Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter
 stats:
-  total: 152
+  total: 165
   code_provable: 16
-  informal_only: 136
-  diamond_s3: 35
+  informal_only: 149
+  diamond_s3: 40
 walls:
+  - id: METAL-178
+    subdomain: abrasive_wheel_loading
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist_welder
+    confirmations: 2
+    if: Deburring, beveling, or surface-grinding aluminum or soft non-ferrous alloy brackets on a pedestal or surface grinder
+    forbid: NEVER grind aluminum, brass, or soft non-ferrous metals on a closed-structure vitrified aluminum-oxide grinding wheel meant for steel.
+    unless: Unless grinding with a specialized open-porosity non-ferrous wheel under continuous flood coolant and frequent diamond dressing before pore glazing occurs.
+    instead: Use a dedicated belt grinder, carbide rotary burr, or coarse open-structure silicon-carbide wheel dressed and lubricated with wax/stearic stick to prevent chip smearing.
+    why: Loaded aluminum turns the abrasive face into a solid metal-on-metal friction disk; localized thermal expansion plus uneven mass distribution inside a brittle vitrified bond causes explosive wheel failure at 3,600+ RPM.
+    proof: "Norton Abrasives & Whitby Abrasives compliance guides: gummy aluminum smears into vitrified wheel pores ('loading'), spiking friction heat and asymmetric imbalance until centrifugal force shatters the wheel."
+    src: https://whitbyabrasives.ca/blogs/news/abrasive-safety-and-compliance-speed-ratings-inspection-storage-and-ppe-requirements
+    extra_src:
+      - https://web.mit.edu/course/other/machineshop/Grinder/aluminum.html
   - id: METAL-013
     subdomain: sulfidation_corrosion_metallurgy
     tier: S
@@ -137,21 +155,6 @@ walls:
     why: In climb milling, tooth entry pulls the table in the feed direction; any lead-screw slack snaps shut instantaneously, slamming the cutter into an uncontrolled full-width bite and risking handwheel kickback.
     proof: "Harvey Performance 'Conventional vs. Climb Milling' technical guide: manual acme screws carry 0.010–0.030 in backlash that lets climb-milling forces violently pull the workpiece into the cutter, snapping end mills."
     src: https://www.harveyperformance.com/in-the-loupe/conventional-vs-climb-milling/
-  - id: METAL-178
-    subdomain: abrasive_wheel_loading
-    tier: S
-    surprisal: 3
-    scope: craft
-    proof_mode: informal_only
-    geo: global
-    role: cnc_machinist_welder
-    if: Deburring, beveling, or surface-grinding aluminum or soft non-ferrous alloy brackets on a pedestal or surface grinder
-    forbid: NEVER grind aluminum, brass, or soft non-ferrous metals on a closed-structure vitrified aluminum-oxide grinding wheel meant for steel.
-    unless: Unless grinding with a specialized open-porosity non-ferrous wheel under continuous flood coolant and frequent diamond dressing before pore glazing occurs.
-    instead: Use a dedicated belt grinder, carbide rotary burr, or coarse open-structure silicon-carbide wheel dressed and lubricated with wax/stearic stick to prevent chip smearing.
-    why: Loaded aluminum turns the abrasive face into a solid metal-on-metal friction disk; localized thermal expansion plus uneven mass distribution inside a brittle vitrified bond causes explosive wheel failure at 3,600+ RPM.
-    proof: "Norton Abrasives & Whitby Abrasives compliance guides: gummy aluminum smears into vitrified wheel pores ('loading'), spiking friction heat and asymmetric imbalance until centrifugal force shatters the wheel."
-    src: https://whitbyabrasives.ca/blogs/news/abrasive-safety-and-compliance-speed-ratings-inspection-storage-and-ppe-requirements
   - id: METAL-191
     subdomain: ring_sizing_soldering
     tier: S
@@ -242,6 +245,81 @@ walls:
     why: Natural shellac is alcohol- and ketone-soluble; even a short rinse in isopropyl alcohol softens the cement so the impulse pin or pallet entry/exit stone shifts fractionally out of alignment—stopping the escapement dead or dropping the stone into the gear train.
     proof: University of Arizona MMTO horological repair documentation explicitly warns that pallet fork stones and balance roller jewels are bonded with shellac, and alcohol or acetone dissolves shellac and releases the jewels from their seats.
     src: http://kofa.mmto.arizona.edu/watches/repair/cleaning.html
+  - id: METAL-209
+    subdomain: austenitic_stainless_machining
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Finish-turning, boring, or peck-drilling work-hardening austenitic stainless steel (e.g., 304 or 316) to sneak up on final bore tolerance or clear chips.
+    forbid: "NEVER take ultra-shallow zero-DOC 'spring' passes or micro-pecks below minimum chip thickness in austenitic stainless steel (304/316)."
+    unless: Free-machining non-work-hardening alloys like 6061 aluminum or 12L14 steel where light spring passes cleanly correct tool deflection.
+    instead: Program a positive finishing depth of cut (ap >= 0.15-0.2 mm) and feed (>= 0.05-0.08 mm/rev) with sharp positive-rake PVD carbide and flood coolant, or use fewer deeper pecks without dwelling.
+    why: When chip thickness falls below the cutting edge radius, the insert skids, plows, and burnishes instead of shearing; in austenitic stainless this plastic deformation work-hardens the surface layer to roughly twice its base hardness, causing instant flank wear, chatter, and edge fracture on subsequent engagement.
+    proof: NYC CNC and Sandvik Coromant stainless troubleshooting guides document that dropping below ~0.05-0.08 mm/rev feed or ~0.2 mm DOC causes skidding that doubles surface hardness and chips carbide inserts on the following pass.
+    src: https://cnchome-beyond.com/blogs/articles/stainless-steel-machining-insert-grade-speed-feed-guide
+  - id: METAL-210
+    subdomain: tool_coatings_aluminum
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Selecting coated carbide endmills and speeds/feeds for milling soft or gummy aluminum alloys under heat and high friction.
+    forbid: NEVER mill aluminum alloys using TiAlN- or AlTiN-coated carbide endmills on a CNC or manual mill.
+    unless: "High-temperature ferrous alloys, stainless steels, or titanium where TiAlN's oxidation resistance and thermal barrier protect the carbide substrate."
+    instead: Use uncoated polished carbide, ZrN (Zirconium Nitride), or DLC-coated 2-flute or 3-flute high-helix (35-45 deg) endmills with flood coolant or air blast and healthy chip loads.
+    why: TiAlN and AlTiN coatings contain aluminum in the coating matrix; at cutting-zone temperatures, aluminum workpiece material exhibits strong chemical affinity for aluminum in the coating, smearing and welding directly onto the cutting edge as Built-Up Edge (BUE) until flutes pack solid and snap the tool.
+    proof: "NYC CNC and Haas Tip of the Day aluminum tooling breakdowns plus Tungaloy coating technical notes show TiAlN's aluminum content triggers chemical bonding with workpiece aluminum, welding flutes shut and snapping carbide endmills."
+    src: https://tungaloy.com/wpdata/wp-content/uploads/Aluminum-Milling.pdf
+  - id: METAL-211
+    subdomain: manual_milling_mechanics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Feeding a workpiece into a rotating endmill on a manual vertical or horizontal mill without preloaded ballscrews.
+    forbid: NEVER climb mill on a manual Bridgeport-style milling machine fitted with standard Acme leadscrews and bronze nuts.
+    unless: Machines explicitly equipped with preloaded ballscrews or active mechanical anti-backlash nuts engaged for climb cuts.
+    instead: Use conventional (up) milling where cutting forces push against the leadscrew thrust face, and lock all unused table axes before taking a cut.
+    why: In climb milling, cutter rotation pulls the workpiece in the feed direction; because Acme leadscrews require clearance backlash to avoid binding, zero mechanical resistance exists across that slack gap, allowing the cutter to grab and violently surge the table into massive over-engagement.
+    proof: This Old Tony and Blondihacks manual milling safety guides demonstrate how Acme nut thread clearance lets a climb-milling cutter pull the table forward through the backlash gap, spiking chip load and snapping endmills or throwing parts.
+    src: https://www.youtube.com/watch?v=-YvnrAsiq4I
+  - id: METAL-212
+    subdomain: lathe_parting_operations
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Parting off long or heavy lathe bar stock that was previously center-drilled and supported with a tailstock live center.
+    forbid: NEVER part all the way through a workpiece while its free end remains constrained by a tailstock live center.
+    unless: Short stubby workpieces cantilevered strictly from the chuck with no tailstock constraint so the parted drop can fall freely without pinching.
+    instead: Part down to a small remaining stub (leaving a thin pip) with the live center engaged, retract the tailstock clear, and finish breaking or sawing the piece off safely.
+    why: Constraining both ends of the bar creates a doubly-fixed beam; as the parting groove weakens the cross-section, axial tailstock preload and slight sag or thermal growth close the narrow kerf onto the parting blade sides, jamming and shattering the tool.
+    proof: "Blondihacks Lathe Skills (Tutorial 15: Parting) and Practical Machinist parting threads document that parting through while axially constrained between chuck and live center pinches the blade in the narrowing neck and snaps it explosively."
+    src: https://edufacturing.com/cam-software/solidcam-part-off-grooving/
+  - id: METAL-213
+    subdomain: tapping_and_threading
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Threading a blind hole that does not pass completely through the workpiece, especially in ductile metals like aluminum or mild steel.
+    forbid: "NEVER drive a spiral-point ('gun') tap into a blind threaded hole."
+    unless: Through-holes or deep blind holes intentionally drilled far deeper than thread length with dedicated chip reservoir clearance beyond the tap chamfer.
+    instead: Use a spiral-flute bottoming or semi-bottoming tap to auger chips upward out of the hole, leaving adequate drill depth clearance beneath the target thread depth.
+    why: Spiral-point taps have an angled shear face at the nose specifically ground to shoot chips forward ahead of the tap; in a blind bore those chips hit the bottom wall, compact into a solid plug, and lock the tap flutes until the shank shears off inside the threads.
+    proof: Yamawa, Cutwel, and MSC tap geometry specifications explicitly warn that spiral-point taps push chips ahead of the cutting flutes, packing blind hole bottoms solid until torque spikes and snaps the tap.
+    src: https://aimsindustrial.com.au/blogs/product-guides/blog-choosing-drill-tap
   - id: METAL-044
     subdomain: co2_laser_back_reflection_resonator
     tier: A
@@ -1034,6 +1112,36 @@ walls:
     why: "Intact crystals block alpha particles on the wrist, creating false confidence; once un-cased, dry air blasts aerosolize insoluble Radium-226 oxide dust onto the bench, into the watchmaker's lungs, and into shared cleaning solutions."
     proof: "WatchScanning's technical brief on Radium Watch Dials notes that Radium-226 has a ~1,600-year half-life—meaning dead glow reflects degraded zinc-sulfide phosphor, not decayed radium—so opening a case and disturbing or inhaling flaking dial paint dust poses an internal alpha-radiation hazard."
     src: https://www.watchscanning.com/guides/radium-watch-dials/
+  - id: METAL-214
+    subdomain: boring_vibration_dynamics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Internal boring, grooving, or threading deep bores where tool overhang exceeds four times the boring bar diameter.
+    forbid: NEVER run a standard solid steel boring bar past a 4:1 length-to-diameter (L/D) overhang ratio (or 3:1 for internal grooving/threading).
+    unless: "Ultra-light non-ferrous finishing passes where radial cutting forces remain below the bar's regenerative chatter stability lobe."
+    instead: Switch to a solid carbide boring bar (valid to 6xD), or a tuned mass-damped bar (Silent Tools, valid to 10xD steel / 14xD carbide-reinforced) clamped >= 4xD in a split sleeve.
+    why: Cantilever beam deflection scales with overhang cubed divided by diameter to the fourth power (L^3/D^4); beyond 4:1 in steel, radial cutting force excites regenerative chatter harmonics, ruining bore cylindricity and chipping carbide inserts.
+    proof: Sandvik Coromant internal turning guidelines and NYC CNC boring troubleshooting establish steel bar limits at 4xD (3xD grooving/threading) vs. carbide at 6xD (~3x modulus) and Silent Tools damped bars at 10xD-14xD.
+    src: https://www.sandvik.coromant.com/en-us/tools/silent-tools/what-is-silent-tools/silent-tools-turning/how-to-use-silent-tools-turning
+  - id: METAL-215
+    subdomain: titanium_machining_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Turning or milling titanium alloys that generate continuous thin ribbons, fine swarf, or elevated cutting-zone temperatures.
+    forbid: DO NOT machine titanium dry at high speeds, allow fine titanium swarf to accumulate, or apply water/CO2 extinguishers to burning titanium chips.
+    unless: Slow, heavily lubricated manual cuts producing thick discrete chips that are immediately cleared and submerged under wet coolant.
+    instead: Run lower SFM with positive chip loads, high-pressure lubricious flood coolant to keep swarf wet and cool, frequent chip housekeeping, and keep Class D dry powder or dry sand at the machine.
+    why: "Titanium's low thermal conductivity (6-10x lower than steel) traps heat at the tool-chip interface instead of shedding it with the chip, igniting high-surface-area fine ribbons; water or CO2 on burning titanium dissociates into hydrogen gas, causing violent explosions."
+    proof: Haas Tip of the Day / NYC CNC titanium workflows and reactive metal fire data note Ti thermal conductivity is 6-10x lower than steel, concentrating heat at the edge while fine swarf ignites well below solid Ti (~2,200 F) and reacts explosively with water.
+    src: https://hontitan.com/is-titanium-flammable/
   - id: METAL-045
     subdomain: laser_cutting_aluminum_oxygen_assist
     tier: A
@@ -1690,6 +1798,51 @@ walls:
     why: During the pre-midnight wind-up, the date-driving finger rests inside the date-ring teeth under jumper spring tension; snapping the quick-set corrector drives the ring sideways against that locked finger and shears teeth off brass or delrin calendar wheels.
     proof: "WatchScanning's calendar danger-zone technical guide explains that date-driving gears mesh with the date wheel between roughly 8 PM and 4 AM (10 PM–2 AM on some calibers, 9 PM–3 AM standard), so forcing quick-set during engagement chips teeth off the date-driving wheel."
     src: https://www.watchscanning.com/guides/watch-date-change-danger-zone/
+  - id: METAL-216
+    subdomain: lathe_spindle_mounts
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Operating older threaded-spindle lathes (South Bend, Logan, Atlas, Myford) during reverse threading, braking, or stuck-chuck removal.
+    forbid: NEVER run a threaded-nose lathe spindle in reverse under load or hammer against cast-iron backgears to unstick a seized chuck.
+    unless: Modern camlock (D1-x), L-taper, or bolted flange spindles equipped with mechanical locking pins that positively resist reverse rotation.
+    instead: Use a through-spindle chuck keeper for light reverse cuts (<0.005-0.010 in), or break a seized chuck free using a hardwood block on the bed ways in low backgear, or unbolt the chuck body from its backplate.
+    why: Right-hand spindle threads depend on forward spindle cutting torque to stay seated against the register shoulder; reversing motor torque or braking inertia unscrews the heavy chuck off the nose at speed, while locking cast-iron gear teeth to take impact loads snaps gear teeth.
+    proof: Abom79, Lathes.co.uk, and South Bend shop manuals warn that reverse torque spins threaded chucks off onto the bed ways and hammer-locking cast-iron backgear teeth fractures the headstock gearing.
+    src: https://www.lathes.co.uk/stuck-chuck/
+  - id: METAL-217
+    subdomain: deep_hole_drilling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Drilling blind or deep holes on a lathe tailstock or CNC mill where hole depth exceeds three to four times the drill diameter.
+    forbid: DO NOT drill blind or deep holes past 3xD-4xD continuously without chip-evacuation pecking or high-pressure through-tool coolant.
+    unless: Dedicated parabolic-flute or gun-drilling setups fed by high-pressure through-tool coolant (70-150+ bar) engineered to fracture and evacuate chips continuously.
+    instead: Program a G83 full-retract peck cycle (or clear tailstock flutes manually every ~1xD) and supply pressurized coolant or cutting oil to flush chips before re-entering.
+    why: Once depth exceeds 3xD-4xD, helical drill flutes lack evacuation velocity; stringy chips pack tight, bind against the hole wall, spike friction and temperature, and instantaneously snap the drill body flush inside the blind hole.
+    proof: Deep-hole drilling engineering guides and Blondihacks lathe tutorials show chip evacuation fails past 3xD-4xD, causing swarf packing, bird-nesting, extreme torque spikes, and snapped twist drills inside the bore.
+    src: https://mfg-solution.com/cnc-hole-drilling-how-the-technology-really-works/
+  - id: METAL-218
+    subdomain: tool_geometry_setup
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Aligning a parting blade or internal boring bar in a quick-change tool post prior to feeding into rotating lathe stock.
+    forbid: NEVER set a lathe parting blade or boring bar cutting edge below spindle centerline height.
+    unless: Upside-down rear-mounted or inverted-spindle boring configurations specifically compensated for reverse cutting vector geometry.
+    instead: Set parting blades dead-on spindle centerline (verified via steel rule pinch test or gauge) and boring bars dead-on or 0.05-0.1 mm above center max, with minimal stickout.
+    why: A cutting edge positioned below the workpiece centerline sits underneath the rotating tangent arc; radial deflection pulls the rotating bar downward onto the top rake face, increasing depth of cut in a positive-feedback dig-in loop until the thin blade snaps.
+    proof: Blondihacks Lathe Skills (Parting), Cutwel guides, and Sandvik internal turning guidelines confirm below-center parting edges experience negative clearance wedging, self-feeding downward and snapping blades, while below-center boring bars rub and chatter.
+    src: https://www.cutwel.co.uk/blog/top-tips-for-parting-off
   - id: METAL-185
     subdomain: rotating_spindle_entanglement
     tier: S
@@ -1795,6 +1948,36 @@ walls:
     why: Cavitation micro-jets drive aqueous detergent past aged crystal/caseback seals into the dial and plates while washing away pivot oils and leaving moisture trapped inside the mainspring barrel and keyless works.
     proof: "Watch Repair Station's ultrasonic safety guide documents that ultrasonic cavitation strips lubricants from assembled movement pivots, forces suspended grime deeper into jewel clearances, degrades rubber gaskets, and shatters adhesive-set crystals."
     src: https://watchrepairstation.co.uk/2026/08/05/ultrasonic-cleaning-watches/
+  - id: METAL-219
+    subdomain: lathe_spindle_bar_whip
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: cnc_machinist
+    if: Feeding bar stock through a manual or CNC lathe headstock spindle where an unsupported tail end extends behind the machine.
+    forbid: NEVER spin slender bar stock projecting unsupported more than ~3x diameter out the rear (outboard) end of a hollow lathe spindle.
+    unless: Stubby bars fully contained inside the headstock bore or completely enclosed inside a rated rigid bar-feeder liner tube.
+    instead: Cut stock short enough to stay inside the spindle bore, or support and fully enclose the outboard length with an outboard spider, steady rest, or synchronized bar-feeder tube while capping RPM.
+    why: "Minor initial bow or radial runout in cantilevered outboard stock generates centrifugal force scaling with RPM squared; above critical speed, the bar bows past yield violently ('bar whip'), turning a rotating shaft into a lethal high-energy flail that wrecks machine and operator."
+    proof: Abom79 outboard spindle shop demos and Washington State FACE fatality investigation (27-year-old machinist killed by 3-ft unsupported stainless bar whipping >80 degrees out rear of CNC lathe spindle) prove lethal bar-whip kinetics.
+    src: https://lni.wa.gov/safety-health/safety-research/files/2012/LatheStruckByBar.pdf
+  - id: METAL-220
+    subdomain: machine_guarding_entanglement
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: "Clearing long continuous metal ribbons ('bird's nests') or operating near exposed rotating chucks, spindles, and leadscrews."
+    forbid: NEVER reach in to pull stringy chips by hand or wear gloves, loose sleeves, or jewelry near a rotating lathe spindle.
+    unless: Completely locked-out or dead-stopped spindles verified stationary before any hands or tools enter the work envelope.
+    instead: Stop the spindle completely and wait for full rundown before clearing swarf with a hooked chip puller or pliers; keep sleeves rolled tight and wear ANSI Z87.1 eye protection.
+    why: Continuous ductile steel or stainless turnings possess high tensile strength and razor edges; once snagged on a glove or sleeve, the rotating workpiece winds the stringer like a winch, pulling hands directly into the spinning chuck jaws.
+    proof: OSHA 29 CFR 1910.212 machine guarding standards, CDC NIOSH reports, and Abom79 shop safety rules warn that stringy swarf and loose fabric entangle operators into spinning chucks faster than human reaction time.
+    src: https://stacks.cdc.gov/view/cdc/166372
   - id: METAL-187
     subdomain: metallurgical_cross_contamination
     tier: A
@@ -1840,3 +2023,18 @@ walls:
     why: Eccrine sweat salts and fatty acids slowly etch into clear dial lacquer and oxidize gilt prints or thermally blued steel hands, leaving permanent ghost fingerprints that only appear weeks after the watch leaves the bench.
     proof: "Caliber Corner's watchmaking workshop guide highlights that human fingertips begin secreting skin oils immediately after a scrub and dry, transferring acidic fingerprints onto dials, hands, and movement surfaces even during a 5-minute battery swap."
     src: https://calibercorner.com/finger-cots-for-watchmaking/
+  - id: METAL-221
+    subdomain: workholding_and_rigidity
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Setting up a lathe parting blade or turning tool holder for deep radial grooving or cut-off operations.
+    forbid: NEVER part off or take heavy radial cuts with excessive tool overhang or an unlocked lathe carriage.
+    unless: Facing or longitudinal turning passes where carriage feed motion is actively engaged along the bed ways.
+    instead: Extend the parting blade only slightly past the cut radius needed to clear the cross-slide, verify perpendicular squareness to the spindle axis, lock the carriage, and flood with cutting oil.
+    why: Parting blades have minimal lateral thickness to conserve kerf width; excess overhang reduces stiffness cubically while carriage backlash allows axial wander that rubs the groove walls, welding chips and snapping the blade.
+    proof: Blondihacks, Abom79, and Cutwel cut-off guides emphasize that tool rigidity drops with the cube of overhang while unlocked carriage play lets cutting torque pull thin blades sideways into instant binding and fracture.
+    src: https://www.youtube.com/watch?v=9V6jU_LyiPc

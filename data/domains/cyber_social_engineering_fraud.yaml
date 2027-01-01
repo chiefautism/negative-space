@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Social Engineering & Corporate Fraud
 focus: BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading
 stats:
-  total: 107
-  code_provable: 11
-  informal_only: 96
-  diamond_s3: 29
+  total: 111
+  code_provable: 12
+  informal_only: 99
+  diamond_s3: 30
 walls:
   - id: FRAUD-171
     subdomain: auction_antitrust_cartels
@@ -20,6 +20,22 @@ walls:
     why: "In standard private-value English auctions, rational bidders shade maximum bids downward by the full buyer's premium (bidding v/1.1 for a 10% premium), shifting nearly the entire fee incidence onto sellers' hammer prices—meaning settlements paying buyers 5% overcharges misallocate seller losses."
     proof: "Ashenfelter & Graddy (NBER w10795, 2004): in In Re Auction Houses Antitrust Litigation ($512M total settlement; $256M each), buyers were allocated 5% overcharges vs. 1% for sellers despite empirical wine-auction data showing a 10% buyer's premium lowered hammer prices by ~10%, shifting incidence to sellers."
     src: https://www.nber.org/system/files/working_papers/w10795/w10795.pdf
+  - id: FRAUD-194
+    subdomain: quant_fraud_custody
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    geo: US
+    role: futures_options_trader
+    if: Evaluating an external fund or managed account claiming steady 10%-12% annual returns with ultra-low volatility via equity collars or options arbitrage.
+    forbid: NEVER allocate capital to a fund whose reported Sharpe ratio and drawdown smoothness exceed theoretical bounds of its stated options strategy.
+    unless: Returns are verified by an independent PCAOB-inspected custodian directly connected to regulated clearinghouse settlement logs.
+    instead: Replicate the stated strategy (e.g., split-strike conversion) via independent Monte Carlo bounds and require verifiable clearinghouse trade confirms.
+    why: A genuine split-strike conversion (long stock + OTM put + short OTM call) retains collar beta and equity drawdowns; near-zero down months and extreme Sharpe ratios without volatility are mathematically impossible without fabricated fills.
+    proof: "Bernard & Boyle / Patrick Boyle analysis of Bernie Madoff: reported Sharpe ratios and smooth split-strike conversion returns were mathematically outside theoretical option-collar bounds, proving fraud years before 2008."
+    src: https://www.sfu.ca/~poitras/JD_Madoff_09.pdf
   - id: FRAUD-111
     subdomain: identity_theft_charging_unit
     tier: S
@@ -761,6 +777,21 @@ walls:
     why: Paper COAs and fabricated exhibition histories are routinely forged by sophisticated syndicates, whereas physical chemistry cannot backdate synthetic pigments or modern binders into earlier decades.
     proof: "The Art Newspaper reports Wolfgang Beltracchi's forged 1914 Campendonk (sold with fabricated provenance) was exposed by titanium white (commercialized ~1916-1921), and James Martin of Orion Analytical exposed Knoedler Gallery fakes via anachronistic synthetic pigments despite gallery pedigrees."
     src: https://www.theartnewspaper.com/2012/12/01/how-the-detection-of-titanium-white-gave-away-beltracchi
+  - id: FRAUD-192
+    subdomain: help_desk_verification
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: redteam_ciso
+    if: Handling IT help-desk requests for MFA device resets, lost-phone lockouts, or privileged password recovery
+    forbid: NEVER allow help-desk agents to reset MFA or enroll new devices based solely on static PII or phone verification.
+    unless: Self-service re-enrollment cryptographically signed by an already-provisioned backup hardware FIDO2 key.
+    instead: Require live video identity verification against HR photo records plus mandatory manager callback before any MFA re-enrollment.
+    why: Employee biographical facts and org-chart relationships are publicly scrapable, allowing fluent callers to pass knowledge-based checks and hijack MFA.
+    proof: "Darknet Diaries Ep 144 'Rachel' (Rachel Tobac) & 2023 MGM Resorts CISA/Scattered Spider advisories: vishing callers used LinkedIn OSINT to persuade help-desk staff into resetting VIP MFA."
+    src: https://darknetdiaries.com/episode/144/
   - id: FRAUD-048
     subdomain: microblog_phishing_classification
     tier: A
@@ -1180,6 +1211,21 @@ walls:
     why: When simulated phishes are indistinguishable from legitimate daily emails and failures trigger penalties, employees experience the program as an unfair trap, generating organizational pushback rather than progressive resilience; effective programs instead use non-punitive comprehension framing and graduated difficulty.
     proof: "Employee pushback against senior IT security team's role-targeted simulations mimicking daily work/social-media emails when framed as punitive tests in Security.SE #207389."
     src: https://security.stackexchange.com/questions/207389/when-is-phishing-education-going-too-far
+  - id: FRAUD-193
+    subdomain: social_engineering
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: redteam_ciso
+    if: Handling urgent phone requests to reception, facilities, or administrative assistants for internal contacts or building exceptions
+    forbid: NEVER trust inbound Caller ID or urgent executive pretexts to bypass reception, visitor, or directory rules.
+    unless: Pre-registered visitor approvals verified inside the physical access ticketing system prior to arrival.
+    instead: Train staff to reject inbound authority exceptions and verify every request via an internal directory callback on a known channel.
+    why: Telephone caller ID is trivially spoofed, and urgency combined with executive authority short-circuits frontline staff verification habits.
+    proof: "Darknet Diaries Ep 107 'Alethe' (defense contractor assessments): spoofed caller IDs and urgent authority pretexts tricked staff into disclosing internal data and relaxing visitor rules."
+    src: https://darknetdiaries.com/episode/107/
   - id: FRAUD-172
     subdomain: exchange_treasury_commingling
     tier: S
@@ -1265,3 +1311,18 @@ walls:
     why: No rational seller liquidates verifiable bullion below global spot price to a stranger in a parking lot; manufactured time scarcity is specifically engineered to bypass Sigma, ultrasonic, and acid verification.
     proof: "Precious Metals Refinery and Global Bullion Suppliers fraud alerts document that roadside urgency scams ('stranded without gas/flight money') and high-pressure 'estate liquidation' bait-and-switches substitute brass, copper-nickel, or overpriced private rounds below spot."
     src: https://preciousmetalsrefinery.com/gold-scams-exposed-how-to-spot-and-avoid-fraud/
+  - id: FRAUD-195
+    subdomain: quant_fraud_custody
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: futures_options_trader
+    if: Parking trading collateral or idle stablecoins on centralized exchanges or yield desks promising double-digit APY without segregated custody.
+    forbid: DO NOT keep non-active trading margin on opaque platforms that commingle custody, lack real-time proof of liabilities, or promise unexplained ~20% yields.
+    unless: Counterparty provides cryptographically verified proof of both reserves and total liabilities alongside independent GAAP/regulatory segregation.
+    instead: Keep idle capital in segregated regulated treasury/SIPC custody or self-custody, posting only minimal active margin needed for live trades.
+    why: Smooth double-digit yields without transparent borrower collateral come from circular token subsidies or secret rehypothecation; an exchange database flag like allow_negative can bypass liquidation engines and drain billions overnight.
+    proof: "Patrick Boyle & Coffeezilla investigations of FTX/Alameda & Celsius/Anchor (2022): Gary Wang's allow_negative code flag let Alameda run an undisclosed $65B backdoor credit line while ~20% Anchor/yield promises masked insolvency before bankruptcy."
+    src: https://www.youtube.com/watch?v=ygP9drB62Eo

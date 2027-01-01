@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Physics & Hard Engineering
 focus: Aerospace, civil, structural, nuclear, thermal & control-system disasters
 stats:
-  total: 109
-  code_provable: 61
-  informal_only: 48
-  diamond_s3: 43
+  total: 121
+  code_provable: 66
+  informal_only: 55
+  diamond_s3: 48
 walls:
   - id: PHYS-009
     subdomain: geotechnical_computational_mechanics
@@ -338,6 +338,22 @@ walls:
     why: Any clearance inside submerged pin joints turns reversing ocean wave loads into millions of impact-hammering cycles, accelerating fretting wear, stress concentration, and fatigue fracture until lateral bracing disconnects.
     proof: "Texas Tower No. 4 (January 15, 1961; U.S. Air Force / Senate Preparedness Subcommittee): standing in 185 ft of water 63 miles off Long Island, underwater pin-connected X-bracing hammered and fatigued from cyclic Atlantic waves, collapsing in a winter storm (28 dead)."
     src: https://www.pdhengineer.com/texas-tower-collapse-2026-december/
+  - id: PHYS-167
+    subdomain: dam_spillway_hydraulics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: civil_structural_eng
+    if: Inspecting, rehabilitating, or detailing concrete chute spillways subjected to high-velocity flood releases (e.g., 20-30 m/s)
+    forbid: NEVER allow unsealed transverse joints, wide cracks, or upward-facing concrete slab offsets to remain in high-velocity spillway chutes.
+    unless: Unless velocities are subcritical and below stagnation-jacking thresholds verified against anchored slab uplift resistance with zero drain-backpressure assumptions.
+    instead: Install embedded flexible waterstops, keyed/doweled slab joints with chamfered downward offsets, continuous bi-directional rebar mats, lateral cutoff walls, and grouted bedrock anchors sized for stagnation uplift.
+    why: When fast chute flow strikes an offset edge or open crack, kinetic energy (0.5*rho*v^2) converts directly into stagnation pressure beneath the slab; once uplift exceeds slab weight plus anchor capacity, one lifted slab initiates a catastrophic upstream headcutting chain reaction.
+    proof: "Practical Engineering (Grady Hillhouse, 'What Really Happened at the Oroville Dam Spillway?') + Bernoulli stagnation math: at v=30 m/s, stagnation head v^2/(2g) = 45.9 m (450 kPa), ~49x the 9.1 kPa deadweight of a 0.38 m (15 in) slab; Oroville's 2017 blowout forced ~200,000 evacuations."
+    src: https://practical.engineering/blog/2021/5/17/what-really-happened-at-the-oroville-dam-spillway
   - id: PHYS-079
     subdomain: containment_sump_debris_transport
     tier: S
@@ -470,6 +486,36 @@ walls:
     why: Independent hardware interlocks silently catch and neutralize lethal software race conditions in the legacy system—converting catastrophic failures into harmless nuisance trips—so removing hardware safeguards during modernization exposes latent software bugs directly to physical energy paths.
     proof: "Leveson & Turner (Safeware App. A) documented that Therac-20 reused software routines containing the same latent editing/race bugs found in Therac-25, yet Therac-20's independent mechanical and electrical hardware interlocks blew fuses and blocked unsafe beams harmlessly—masking the software defects across clinical use until Therac-25 removed those hardware interlocks."
     src: https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf
+  - id: PHYS-165
+    subdomain: geotechnical_liquefaction
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Constructing or assessing earthen dams, levees, or load-bearing embankments containing saturated sandy soils subject to rising water levels or seismic loading
+    forbid: DO NOT build earthen embankments or structural fills from loose, uncompacted saturated cohesionless sand without lift-by-lift compaction and internal drainage.
+    unless: Unless the embankment zone is proved dilative under consolidated-undrained triaxial testing at worst-case phreatic surface and drained of excess pore pressure.
+    instead: Compact cohesionless fills in thin lifts above critical-state density, install filtered internal chimney/blanket drains, and test suspect legacy embankments for brittle contractive static-liquefaction behavior.
+    why: "Loose contractive sand fails like brittle glass rather than ductile steel: rising pore water pressure from static reservoir rise pushes grains apart past peak shear strength, collapsing intergranular friction and turning the solid embankment into a flowing slurry within seconds."
+    proof: "Practical Engineering (Grady Hillhouse, 'What Really Happened at Edenville and Sanford Dams?') & 2021 IFT Interim Report: Edenville Dam (May 2020) breached via static liquefaction of uncompacted saturated sand without overtopping or earthquake, damaging >2,500 structures (>$200M)."
+    src: https://practical.engineering/blog/2021/10/14/what-really-happened-at-edenville-and-sanford-dams
+  - id: PHYS-166
+    subdomain: dam_spillway_hydraulics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Designing or operating steep concrete dam spillways or diversion-tunnel spillways with flow velocities exceeding ~25-30 m/s (55-100+ mph)
+    forbid: DO NOT route un-aerated high-velocity spillway flows (>30 m/s) over concrete chutes or tunnels without aeration slots and tight surface-offset tolerances.
+    unless: Unless hydraulic modeling demonstrates cavitation index (sigma) remains well above incipient damage thresholds at maximum probable flood discharge.
+    instead: Incorporate engineered aeration ramps/slots to entrain air bubbles along the boundary layer and grind all concrete form offsets and calcite deposits smooth.
+    why: "Small surface bumps accelerate local flow so Bernoulli static pressure drops below water's vapor pressure, boiling cold water into vapor bubbles; when swept downstream, bubbles implode via supersonic micro-jets that pit concrete and trigger runaway rock scour."
+    proof: "Practical Engineering (Grady Hillhouse, 'The Glen Canyon Dam Crisis') & DamFailures.org / USBR 1983 case study: a ~0.25-in calcite deposit in Glen Canyon's 41-ft tunnel triggered cavitation that carved a 35-ft-deep, 134-ft-long crater into Navajo sandstone until USBR retrofitted aeration slots."
+    src: https://www.youtube.com/watch?v=5_hKEz4v0pw
   - id: PHYS-070
     subdomain: alternator_isolation_switch_load_dump
     tier: A
@@ -516,6 +562,36 @@ walls:
     why: Extreme instantaneous dose rates (~100x nominal current) saturate ion chambers so they under-read and trigger opaque fault pauses while displaying zero delivered dose; conditioned to frequent benign low-dose-rate pauses, operators press Proceed repeatedly, stacking multiple lethal overdoses.
     proof: "In the July 26, 1985 Hamilton, Ontario Therac-25 overdose, the console displayed \"htilt\" and zero dose after 5 seconds, prompting the operator to press \"P\" (proceed) four more times (5 exposures total); FDA cited AECL because software failed to warn when transmission ion chambers saturated beyond measurement limits and masked cryptic pauses like Malfunction 54 (Leveson & Turner, Safeware App. A)."
     src: https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf
+  - id: PHYS-162
+    subdomain: geotechnical_retaining
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Proportioning the base footing of a concrete cantilever retaining wall to resist overturning moments from retained backfill
+    forbid: DO NOT extend a cantilever retaining wall footing solely forward at the toe like a crane outrigger while omitting an inward heel slab.
+    unless: Unless property-line or existing-utility conflicts force a toe-only L-wall compensated by deep drilled-shaft anchorage or post-tensioned tiebacks.
+    instead: Extend the footing inward beneath the retained earth (heel) so the dead weight of the soil column resting on top of the heel creates a stabilizing restoring moment.
+    why: "Concrete alone is expensive ballast; placing the footing under the retained soil turns the backfill's own weight into the stabilizing counter-moment about the toe, whereas a toe-only footing sacrifices that gravity arm and concentrates bearing stress at the front edge."
+    proof: "Practical Engineering (Grady Hillhouse, 'Why Retaining Walls Collapse') explains that unlike crane outriggers, extending a retaining wall footing inward into the retained soil recruits backfill deadweight as a vertical lever arm against lateral overturning."
+    src: https://practical.engineering/blog/2021/12/5/why-retaining-walls-collapse
+  - id: PHYS-164
+    subdomain: bridge_hydraulics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Installing rock riprap countermeasures to protect bridge piers or abutments against riverbed scour in fine-grained alluvial soils
+    forbid: NEVER dump bare riprap boulders directly onto fine riverbed sand or silt as bridge-pier scour armor without an underlying filter layer.
+    unless: Unless the natural riverbed consists of coarse cobbles/gravel already meeting Terzaghi filter-retention ratios against the armor stone gradation.
+    instead: Install a properly graded granular gravel filter blanket or needle-punched geotextile fabric beneath the riprap layer before placing armor stone.
+    why: Large riprap stones leave wide interstitial voids; high-velocity vortices penetrate those gaps and suck fine sand and silt out from beneath the rocks (winnowing), causing the entire rock blanket to sink into a newly formed scour hole.
+    proof: "Practical Engineering (Grady Hillhouse, 'How Engineers Stop Rivers from Destroying Bridge Foundations?') & FHWA HEC-18: without a granular or geotextile filter, turbulent currents winnow fine sediment upward through boulder voids, causing riprap to settle and fail."
+    src: https://www.engr.colostate.edu/CIVE510/Manuals/HEC-18%204th%20Ed.(2001)%20-%20Evaluating%20Scour%20at%20Bridges.pdf
   - id: PHYS-011
     subdomain: geotechnical_seepage_soil_mechanics
     tier: S
@@ -804,6 +880,22 @@ walls:
     why: Concentrated upward nut bearing bends the unstiffened channel flanges inward and upward, subjecting the longitudinal groove weld to severe prying tension until the weld fractures and lets the washer and nut slip-stick and pull straight through the buckled flanges.
     proof: "Hyatt Regency Kansas City collapse (1981): NBS BSS 143 debris and mockup testing documented collapse initiation at fourth-floor connection 9UE via upward rotation of MC8x8.5 channel bottom flanges, localized web yielding above the fillet line, and fracture of the lower longitudinal weld seam back past the inner rod hole at 18.2 to 19.3 kips (vs. 68 kips AISC-compliant capacity)."
     src: https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf
+  - id: PHYS-169
+    subdomain: subsurface_seepage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: civil_structural_eng
+    if: Designing an earthfill embankment dam core keyed into fractured or pervious rock abutments
+    forbid: DO NOT construct zoned earthfill dam cores from low-plasticity dispersive silt (loess) in steep narrow rock key trenches without continuous graded filters.
+    unless: Unless a concrete cutoff wall or full-depth secant barrier isolates the core from fractured rock and self-healing graded filter zones arrest any migrating fines.
+    instead: Flatten key-trench side slopes to prevent soil arching, construct cores from plastic cohesive clay, thoroughly grout fractured abutment rock, and interpose multi-stage sand/gravel filter zones downstream of the core.
+    why: Soil arching transfers overburden weight laterally onto steep trench walls, starving the core base of vertical confining stress; seepage through unsealed abutment fractures then scours cohesionless silt particles, shortening the seepage path and escalating hydraulic gradient in a runaway piping loop.
+    proof: "Practical Engineering (Grady Hillhouse, 'The Wild Story of the Teton Dam Failure') & critical gradient physics: Teton Dam (1976, 11 killed) failed on first filling as soil arching across steep key-trench walls kept internal pipes open while upward/exit gradients exceeded i_c = (G_s-1)/(1+e) ~ 1.0 in erodible loess."
+    src: https://www.youtube.com/watch?v=J7ieKmP96Hc
   - id: PHYS-071
     subdomain: reactor_instrumentation_human_factors
     tier: S
@@ -1146,6 +1238,22 @@ walls:
     why: Vessel impact energy scales linearly with mass and quadratically with velocity, so modern 200+ million-pound container ships shatter legacy pier fenders and shear non-redundant piers, triggering progressive span collapse.
     proof: "Francis Scott Key Bridge (March 26, 2024; NTSB): Pier 17 protection was overwhelmed by the 984-ft, 213-million-pound loaded container ship M/V Dali after electrical blackout, collapsing the main truss spans and killing 6 road-maintenance workers."
     src: https://www.ntsb.gov/news/press-releases/Pages/NR20251118.aspx
+  - id: PHYS-170
+    subdomain: excavation_shoring
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: civil_structural_eng
+    if: Excavating below the water table inside a sheet-pile wall, cofferdam, or circular caisson founded in permeable sand or silt
+    forbid: DO NOT dewater a sheet-pile cofferdam or excavation caisson in saturated sand without exterior well-point dewatering or cutoff embedment to block base heave.
+    unless: Unless piezometer monitoring and 2D flow-net seepage modeling confirm a factor of safety >= 1.5-2.0 against exit-gradient heave across the worst-case excavation depth.
+    instead: Draw down external groundwater with perimeter well points, drive sheet piles/caissons into an underlying impermeable stratum or deep enough to lengthen seepage paths below critical gradient, or excavate wet under balanced water head and pour a tremie seal plug.
+    why: Pumping inside an unsealed caisson steepens the hydraulic gradient at the interior toe; once upward seepage force matches submerged grain weight (i_c ~ 1.0), effective stress drops to zero, turning the excavation floor into liquefied quicksand that erupts into the pit.
+    proof: "Practical Engineering (Grady Hillhouse, 'The Bizarre Paths of Groundwater Around Structures'): 2015 British Columbia sewage lift-station caisson bottom blew out, pulling a worker into a sand-boiling sinkhole when shortened flow paths pushed upward seepage gradient to critical quick-condition i_c = (G_s-1)/(1+e) ~ 1.0."
+    src: https://practical.engineering/blog/2022/6/2/the-bizarre-paths-of-groundwater-around-structures
   - id: PHYS-040
     subdomain: articulation_driveline_slip_joint_lubrication
     tier: A
@@ -1269,6 +1377,37 @@ walls:
     why: Losing primary underwater bracing multiplies the effective unbraced buckling length of slender legs, dropping lateral collapse resistance below routine winter storm wave forces even before visible topside distress worsens.
     proof: "Texas Tower No. 4 (1961 Senate Preparedness Investigating Subcommittee chaired by Sen. John Stennis): despite chronic vibration (\"Old Shaky\"), September 1960 Hurricane Donna damage, and crew requests to evacuate, TT-4 remained manned until collapsing on Jan 15, 1961 (28 dead)."
     src: https://www.govinfo.gov/app/details/CHRG-87shrg70733
+  - id: PHYS-168
+    subdomain: dam_spillway_hydraulics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Detailing sub-slab drainage networks beneath concrete spillway chutes, stilling basins, or canal linings
+    forbid: DO NOT embed underdrain pipes inside the structural concrete thickness of a spillway chute instead of trenching them into the foundation below.
+    unless: Unless the concrete section above the pipe independently meets full structural thickness, crack-width, and shear-transfer design criteria without relying on drain relief.
+    instead: Trench perforated underdrain pipes entirely into the underlying foundation subgrade beneath a uniform full-depth, doubly reinforced concrete slab.
+    why: Intruding pipes act as stress-concentrating voids that halve local slab thickness, inducing thermal/shrinkage cracks directly aligned with the drain network; during high chute flows, pressurized surface water pours straight down through those cracks into the drains faster than they can evacuate it.
+    proof: "Practical Engineering (Grady Hillhouse, 'What Really Happened at the Oroville Dam Spillway?') & 2018 IFT Report: herringbone drains intruded into Oroville's 15-in slab, thinning concrete cover to <=7 in and causing shrinkage cracks directly above the drains that fed uplift water underneath."
+    src: https://practical.engineering/blog/2021/5/17/what-really-happened-at-the-oroville-dam-spillway
+  - id: PHYS-173
+    subdomain: pipeline_hydraulics
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: civil_structural_eng
+    if: Installing buried pressurized water or force-main piping with unrestrained push-on or mechanical joints at elbows, tees, wyes, or caps
+    forbid: DO NOT bury pressurized bell-and-spigot pipelines with bends, tees, reducers, or dead-end caps relying solely on loose trench soil passive resistance.
+    unless: Unless the entire pipeline is continuously butt-fused (HDPE) or full-penetration welded steel capable of carrying full longitudinal axial tension across the change in direction.
+    instead: Pour properly sized concrete thrust blocks bearing against undisturbed native trench wall soil, or install mechanically restrained joints across the calculated friction-distribution length on both sides of each fitting.
+    why: Internal fluid pressure pushes longitudinally at every change in direction or area; uncompacted trench backfill yields easily under sustained or surge thrust, allowing push-on bell-and-spigot joints to telescope apart underground and trigger high-pressure main breaks and sinkholes.
+    proof: "Practical Engineering (Grady Hillhouse, 'Why Do Pipes Move Underground?') + thrust statics: straight push-on couplers hold axial pressure, but a 90-deg bend on a 0.6 m pipe at 700 kPa (~100 psi) generates F = 2*P*A*sin(45 deg) = 279.9 kN (~63 kips) of unbalanced blowout thrust."
+    src: https://practical.engineering/blog/2020/3/10/why-do-pipes-move-underground
   - id: PHYS-134
     subdomain: subsea_cable_recovery_mechanics
     tier: B
@@ -1280,3 +1419,49 @@ walls:
     why: Paying out excessive grapnel rope dampens tension feedback at the vessel winch so operators cannot detect hook engagement or cable parting, while attempting to lift an unbroken cable induces uncontrolled catenary tension and kinking; additionally, lowering spliced bights too quickly causes looping and seabed self-kinking.
     proof: "KIS-ORCA Submarine Cable Maintenance protocol: specifies tuning grapnel rope scope strictly to maintain seabed contact without losing tension sensitivity, cutting damaged-but-unbroken cables via ROV or cutting grapnel prior to recovery, and moving slowly while lowering final joints to prevent looping."
     src: https://kis-orca.org/subsea-cables/submarine-cable-maintenance/
+  - id: PHYS-163
+    subdomain: bridge_hydraulics
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Designing bridge piers, abutments, or pile foundations across alluvial rivers or flood-prone channels
+    forbid: DO NOT place river bridge piers on shallow spread footings or size piles without modeling contraction, local horseshoe-vortex, and long-term scour depths.
+    unless: Unless foundations are keyed directly into verified non-erodible, unweathered bedrock below any possible channel migration path.
+    instead: Drive piles or socket drilled shafts below the combined FHWA HEC-18 total scour depth (long-term degradation + contraction scour + local pier scour) and inspect underwater bathymetry after major flood surges.
+    why: Flood flow hitting a blunt pier plunges downward into a horseshoe vortex that amplifies bed shear stress and scoops out sediment; removing tens of feet of lateral soil support turns buried friction piles into unbraced slender columns that buckle or topple under load.
+    proof: "Practical Engineering (Grady Hillhouse, 'How Engineers Stop Rivers from Destroying Bridge Foundations?') & FHWA HEC-18: hydraulic scour causes ~60% of US bridge failures (e.g., 1987 I-90 Schoharie Creek Bridge collapse) via horseshoe-vortex excavation around piers."
+    src: https://www.youtube.com/watch?v=b34YCyXpGjc
+  - id: PHYS-171
+    subdomain: subsurface_seepage
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Designing or auditing concrete gravity dams, weirs, or submerged hydraulic retaining structures impounding a differential water head
+    forbid: DO NOT size a concrete gravity dam against sliding and overturning using dry deadweight alone while neglecting sub-base uplift water pressure.
+    unless: Unless continuous foundation piezometers prove uplift pressures remain below design-relieved limits and drainage galleries are actively maintained clear of mineral scaling.
+    instead: Include full triangular/uplift pore-pressure distributions across the dam-foundation interface and internal lift joints, and install foundation grout curtains plus drilled drainage galleries to relieve uplift head.
+    why: "Reservoir water seeping beneath a dam's base and into rock fissures exerts upward hydrostatic pressure equal to the local piezometric head, directly subtracting from the concrete's stabilizing weight and cutting frictional sliding resistance at the exact moment horizontal reservoir thrust peaks."
+    proof: "Practical Engineering (Grady Hillhouse, 'The Bizarre Paths of Groundwater Around Structures'): neglecting uplift pressure beneath the base and within weak rock joints caused the 1928 St. Francis Dam collapse in California, killing over 400 people hours after inspection."
+    src: https://practical.engineering/blog/2022/6/2/the-bizarre-paths-of-groundwater-around-structures
+  - id: PHYS-172
+    subdomain: pipeline_hydraulics
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: civil_structural_eng
+    if: Designing or operating pressurized water mains, force mains, or industrial pipelines with high fluid mass and rapid valve-closure or pump-trip potential
+    forbid: DO NOT install fast-closing quarter-turn valves on long, rigid pressurized liquid pipelines without surge-analysis sizing and transient attenuation hardware.
+    unless: Unless transient hydraulic modeling (method of characteristics) confirms maximum Joukowsky surge plus operating pressure stays below pipe burst and joint-restraint ratings.
+    instead: "Enforce slow multi-turn valve actuation exceeding the pipe's critical round-trip wave period (2L/c) and install surge tanks, bladder accumulators, air-vacuum valves, or spring-loaded relief valves."
+    why: "Water is nearly incompressible, so slamming a valve shut in less than one wave round-trip converts the entire fluid column's kinetic momentum into a traveling pressure shockwave that can burst pipe walls or collapse conduits under trailing negative vacuum waves."
+    proof: "Practical Engineering (Grady Hillhouse, 'What is a Water Hammer?') + Joukowsky equation: stopping 2 m/s water flow abruptly (c ~ 1200 m/s) creates dP = rho*c*dv = 2.40 MPa (~348 psi) shockwave; 100 km of 1 m pipe carries ~80 million kg (~10 freight trains) of incompressible momentum."
+    src: https://practical.engineering/blog/2018/7/24/what-is-a-water-hammer

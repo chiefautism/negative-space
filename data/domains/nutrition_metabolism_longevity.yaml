@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Nutrition & Drug Interactions
 focus: Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals
 stats:
-  total: 91
+  total: 96
   code_provable: 0
-  informal_only: 91
-  diamond_s3: 22
+  informal_only: 96
+  diamond_s3: 23
 walls:
   - id: NUTR-050
     subdomain: topical_miconazole_warfarin_cyp2c9
@@ -214,6 +214,21 @@ walls:
     why: High circulating biotin saturates streptavidin-biotin capture sites in clinical immunoassays, producing falsely low cardiac troponin readings that cause missed myocardial infarctions and skewed TSH/free T4 results
     proof: FDA Safety Communication on Biotin Interference documents falsely low cardiac troponin results leading to missed acute myocardial infarctions in patients taking high-dose OTC biotin on streptavidin-biotin assays
     src: https://www.fda.gov/medical-devices/in-vitro-diagnostics/biotin-interference-troponin-lab-tests-assays-subject-biotin-interference
+  - id: NUTR-170
+    subdomain: longevity_pharmacology
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Combining off-label longevity drugs or supplements (such as metformin or resveratrol) with structured endurance or HIIT exercise in non-diabetic adults.
+    forbid: DO NOT assume off-label resveratrol or metformin stacks additively onto aerobic exercise adaptations in metabolically healthy adults.
+    unless: Unless managing diagnosed type 2 diabetes or severe clinical insulin resistance where physician-guided glycemic control takes priority.
+    instead: Audit medication-training interactions against objective VO2max and mitochondrial/strength biomarkers and avoid blunting exercise hormesis in healthy individuals.
+    why: Aerobic exercise triggers transient oxidative stress (ROS) and mitochondrial signaling that drive PGC-1alpha biogenesis, vascular remodeling, and VO2max gains; exogenous resveratrol scavenging and metformin Complex I inhibition suppress those exact hormetic signals, blunting training adaptations.
+    proof: "Gliemann et al. (2013, PMID 23873934) showed resveratrol blunted exercise-training improvements in cardiovascular health in aged men, and Dr. Peter Attia's 'Metformin and Exercise' analysis reviews clinical trials showing metformin attenuates exercise-driven CRF/VO2max and mitochondrial respiration gains in healthy older adults."
+    src: https://pubmed.ncbi.nlm.nih.gov/23873934/
   - id: NUTR-132
     subdomain: longevity_epidemiology_interpretation
     tier: A
@@ -839,6 +854,21 @@ walls:
     why: High pH, low amino-acid concentration, or warm ambient temperatures cause invisible calcium-phosphate microcrystals to precipitate and embolize pulmonary capillaries, causing acute respiratory distress and fatal cardiopulmonary arrest
     proof: 1994 FDA Safety Alert and UIC Drug Information Group / ASPEN PN filter guidelines document fatal pulmonary microvascular emboli from unfiltered Ca-PO4 precipitates and mandate 1.2-micron filters for TNAs and 0.22-micron filters for 2-in-1 PN
     src: https://dig.pharmacy.uic.edu/faqs/2021-2/august-2021-faqs/what-are-current-recommendations-for-filtering-parenteral-nutrition-pn-admixtures/
+  - id: NUTR-171
+    subdomain: cardiovascular_lipidology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: craft_science_practitioner
+    if: Evaluating long-term atherosclerotic cardiovascular disease (ASCVD) risk in asymptomatic adults with apparently normal standard lipid panels.
+    forbid: DO NOT rely solely on standard LDL-C cholesterol mass or wait for a positive coronary calcium (CAC) score before measuring and managing ApoB.
+    unless: Unless secondary reversible dyslipidemias (such as overt hypothyroidism or nephrotic syndrome) are identified and require primary endocrine/renal treatment first.
+    instead: Measure ApoB directly (alongside Lp(a)) starting in early adulthood and lower ApoB early via lifestyle and targeted therapy when elevated or discordant with LDL-C.
+    why: Every plaque-forming lipoprotein carries exactly one ApoB molecule; when particles are small and cholesterol-depleted, LDL-C mass underestimates true particle burden, allowing cumulative arterial subendothelial retention to progress silently for decades before late-stage calcification appears on CAC scans.
+    proof: "Dr. Peter Attia ('Early and aggressive lowering of apoB', Episode #202) explains that ApoB counts every atherogenic particle (LDL, IDL, VLDL, Lp(a)), noting the 20th percentile is ~80 mg/dL and showing why LDL-C discordance or waiting for middle-age CAC calcification misses decades of cumulative arterial plaque exposure."
+    src: https://peterattiamd.com/early-and-aggressive-lowering-of-apob/
   - id: NUTR-124
     subdomain: nutrigenomics_clinical_translation
     tier: A
@@ -964,6 +994,36 @@ walls:
     why: Phenytoin binds to enteral formula proteins and tube plastic while levothyroxine chelates divalent cations, slashing bioavailability and precipitating breakthrough seizures or severe hypothyroidism unless held and flushed
     proof: NHS Specialist Pharmacy Service (SPS) enteral-medicine interaction guidance documents steep drops in phenytoin and levothyroxine bioavailability with continuous EN, requiring 1-2 hour pre/post holds and 15-30 mL water flushes
     src: https://sps.nhs.uk/articles/managing-interactions-between-medicines-and-enteral-feeds/
+  - id: NUTR-167
+    subdomain: supplement_toxicology
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Evaluating refractory hypokalemia, hypertension, metabolic alkalosis, and QT prolongation or ventricular arrhythmia in a patient without classic diuretic use
+    forbid: DO NOT treat severe unexplained hypokalemia as routine GI or diuretic loss without screening for black licorice root or glycyrrhizin consumption
+    unless: Licorice-flavored confections formulated strictly with anise oil and zero Glycyrrhiza glabra root extract (glycyrrhizin)
+    instead: Obtain a targeted dietary/supplement history for real black licorice, herbal teas, or lozenges, stop glycyrrhizin intake, monitor telemetry, and aggressively replete potassium and magnesium
+    why: Glycyrrhizin inhibits renal 11-beta-hydroxysteroid dehydrogenase type 2 (11beta-HSD2), preventing cortisol inactivation; active cortisol then overstimulates mineralocorticoid receptors, causing pseudohyperaldosteronism, severe renal potassium wasting, and lethal arrhythmia
+    proof: "Chubbyemu (Dr. Bernard Hsu) 'A Man Ate 2 Pounds Licorice Candy. This Is What Happened To His Organs.' (YouTube, based on NEJM) documents fatal cardiac arrest from glycyrrhizin inhibiting renal 11-beta-HSD2"
+    src: https://www.youtube.com/watch?v=8lGmvFkAMOU
+  - id: NUTR-168
+    subdomain: supplement_toxicology
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Assessing unexplained hypercalcemia, acute kidney injury, vomiting, bone demineralization, or hepatotoxicity/elevated intracranial pressure in heavy supplement or pediatric gummy consumers
+    forbid: DO NOT assume over-the-counter gummy vitamins or fat-soluble supplements clear harmlessly in urine when ingested in mega-doses
+    unless: Clinically monitored short-term repletion of confirmed vitamin A or D deficiency with serial calcium and serum level surveillance
+    instead: Check serum 25(OH)D, ionized calcium, PTH, and hepatic transaminases, halt all vitamin A/D supplementation, and initiate aggressive isotonic hydration plus hypercalcemia-lowering therapy when indicated
+    why: Unlike water-soluble vitamins, vitamins A and D accumulate in adipose tissue and liver; excess vitamin D increases gut calcium absorption and bone resorption into nephrocalcinosis and AKI, while excess vitamin A drives hepatotoxicity and intracranial hypertension
+    proof: "Chubbyemu 'A Boy Ate 150 Gummy Vitamins For Breakfast' (YouTube) and PMC6545019 document fat-soluble hypervitaminosis A/D accumulation causing severe hypercalcemia, nephrocalcinosis, acute kidney injury, liver damage, and bone weakening"
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC6545019/
   - id: NUTR-123
     subdomain: dietary_adherence_psychology
     tier: B
@@ -1061,3 +1121,18 @@ walls:
     why: Powdered enteral products cannot be commercially sterilized and frequently harbor trace pathogens like Cronobacter; prolonged ambient hang times trigger logarithmic bacterial growth and nosocomial sepsis
     proof: ASPEN Enteral Nutrition Practice Recommendations (PMC7519612) mandate a strict 4-hour maximum hang time for reconstituted powdered formulas and human milk versus 24-48 hours for closed sterile Ready-to-Hang systems
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC7519612/
+  - id: NUTR-169
+    subdomain: electrolyte_resuscitation
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: toxicology_ems_clinician
+    if: Treating acute (<24h) severe hypernatremia with encephalopathy following massive acute sodium ingestion (such as a soy sauce purge or brine load)
+    forbid: DO NOT apply slow chronic-hypernatremia correction ceilings to acute massive salt-load poisoning while osmotic brain shrinkage progresses
+    unless: Chronic hypernatremia (>48h duration), where brain cells have synthesized idiogenic osmoles and rapid Na+ lowering risks fatal rebound cerebral edema
+    instead: Rapidly lower serum sodium with IV free water (D5W) and volume/electrolyte balancing to re-expand brain parenchyma before acute shrinkage tears dural vessels or causes irreversible brain injury
+    why: In acute hypernatremia, neurons have not yet generated compensatory idiogenic osmoles; abrupt extracellular hyperosmolality shrinks brain volume sharply, risking vascular tearing and central pontine injury unless promptly reversed
+    proof: "Chubbyemu (Dr. Bernard Hsu) 'A Woman Drank 1 Liter Soy Sauce Colon Cleanse In 2 Hours' (YouTube) demonstrates how an acute massive sodium bolus draws water rapidly out of brain tissue, driving osmotic shrinkage and neurological catastrophe"
+    src: https://www.youtube.com/watch?v=QiBpKuTrFrw

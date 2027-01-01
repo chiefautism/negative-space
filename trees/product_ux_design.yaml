@@ -3,16 +3,16 @@ title: Product Architecture, UX, Paywalls & Human Factors
 regime: Regime A/B Hybrid — Activation & Retention Metrics + Minimal Criterion (Zero Mode Error / Dark-Pattern Backlash)
 backbone: Problem & Scope -> Onboarding & Paywall -> Core Workflow & Mental Models -> Safety/Mode/Alert Design -> Pricing/Retention UX -> Scale & Feature Discipline
 stats:
-  total: 202
-  diamond_s3: 61
+  total: 212
+  diamond_s3: 64
   code_provable: 7
-  informal_only: 195
-  stpa: {omitted: 69, wrong_regime: 70, bad_timing: 35, overdone: 28}
+  informal_only: 205
+  stpa: {omitted: 71, wrong_regime: 76, bad_timing: 36, overdone: 29}
 stages:
   - stage: 01_problem_scope_validation
     title: 1. Problem Selection, Feature Creep & Scope Discipline
     criterion: Core Job Completion, Zero Premature Complexity
-    count: 34
+    count: 35
     diamond_s3: 11
     walls:
       - id: UX-181
@@ -435,6 +435,22 @@ stages:
         why: Unlike physical factories, software features carry cumulative, permanent maintenance and cognitive-load costs—so high velocity on unvalidated outputs destroys future team speed.
         proof: "John Cutler (\"Feature Factory\") and Melissa Perri (\"Build Trap\"), analyzed by Product Talk and Console (2026), show how output-driven squads maximize developer utilization while core retention stagnates—compounded by Kohavi & Thomke's (HBR 2017) finding that 80–90% of unvalidated features fail to improve target metrics."
         src: https://www.console.today/product-management/feature-factory-trap
+      - id: UX-267
+        subdomain: management_and_backlog_bloat
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: saas_growth_lead
+        if: Scaling product and engineering headcount beyond ~15 people while trying to preserve shipping speed and low fixed overhead.
+        forbid: NEVER hire non-autonomous staff who require daily 22-item to-do lists and middle-management standups, or run infinite rolling feature backlogs ahead of real product throughput.
+        unless: 24/7 safety-critical operations (e.g., clinical or aviation dispatch) requiring strict synchronous shift handoffs and supervisory sign-off.
+        instead: "Hire autonomous \"Managers of One\" vetted via 4–6 hour or 1-week sample work tests, replace status meetings with async automated check-ins, and ship in fixed 6-week Shape Up cycles with 2-week cooldowns."
+        why: Hiring hand-holding-dependent staff forces exponential middle-management layers and endless status meetings, slashing shipping velocity while inflating fixed payroll far ahead of true cohort retention.
+        proof: "On 37signals' REWORK Podcast (\"Hire Managers of One\" and \"Why Grow?\") and Lenny's Podcast, Jason Fried and DHH document running Basecamp at 16 staff and scaling 37signals to <80 employees across Basecamp, HEY, and ONCE (even surviving 2-month founder sabbaticals) via sample work tests, async check-ins, and 6-week Shape Up cycles."
+        src: https://37signals.com/podcast/hire-managers-of-one/
       - id: UX-252
         subdomain: feature_lifecycle
         tier: B
@@ -500,8 +516,8 @@ stages:
   - stage: 02_onboarding_paywall_activation
     title: 2. Onboarding Flows, Paywalls & Time-to-First-Value
     criterion: Activation %, Trial->Paid %, Day-1 Dropoff
-    count: 48
-    diamond_s3: 22
+    count: 57
+    diamond_s3: 25
     walls:
       - id: UX-138
         subdomain: paywall_sequencing
@@ -734,6 +750,54 @@ stages:
         why: In immediate-utility or impulse-driven categories, users who convert directly have substantially higher purchase intent and retention, whereas free trials subsidize single-task tourists who finish their job during the trial and cancel before billing.
         proof: "Adapty's State of In-App Subscriptions 2026 ($3B across 16,000+ apps) found that in Productivity, direct buyers generate $56.95 in 1-year LTV vs $49.13 for trial users, and in Lifestyle trial users are worth 21% less than direct buyers—even though adding a 3-day trial to a weekly plan lifts LTV 636% ($7.40 to $54.50) in aggregate."
         src: https://adapty.io/blog/high-performing-paywall-2026/
+      - id: UX-258
+        subdomain: freemium_friction_paradox
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: saas_growth_lead
+        if: Adding a freemium self-serve tier to a complex B2B product whose Time-to-Value requires connecting live data sources or configuring multi-step workflows.
+        forbid: DO NOT strip away mandatory setup friction (such as live data-source connection or credit-card qualification) just to inflate top-of-funnel freemium signup volume.
+        unless: Product delivers standalone value in under 2 minutes with zero external data integration or pre-populated sample templates suffice for real work.
+        instead: Preserve high-intent setup gates (mandatory data-source connection or a 14-day credit-card-required trial) or deploy a Reverse Trial so users hit core value before any downgrade.
+        why: "New users' peak motivation is initial curiosity to see the tool work; if frictionless freemium lets them skip hard configuration into an empty workspace, they rarely return to finish setup, rotting D7 activation and ARR."
+        proof: "Equals CEO Bobby Pinero on Lenny's Newsletter (\"Lessons from going freemium\"): going freemium and removing friction 4x'd user signups immediately, yet engagement, retention, and revenue tanked until Equals reverted to a 14-day credit-card-required trial."
+        src: https://www.lennysnewsletter.com/p/lessons-from-going-freemium-a-decision
+      - id: UX-260
+        subdomain: onboarding_profiling_myth
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: saas_growth_lead
+        if: Designing PLG onboarding for a B2B product where different personas (such as an implementing engineer vs daily business operator) follow different setup paths.
+        forbid: DO NOT strip all intent and role profiling questions from signup onboarding out of fear that extra screens will reduce downstream activation.
+        unless: Consumer or single-persona viral utility where anonymous instant creation before account creation is the primary acquisition loop.
+        instead: Use a 3-screen, ~9-question onboarding profiling flow (validated with enrichment) to branch each user into the exact persona workflow and trigger human touchpoints for high-value segments.
+        why: Users who abandon a brief profiling quiz are ultra-low-intent tourists who would never activate anyway; skipping profiling forces engineers and non-technical operators into the same generic onboarding dead end.
+        proof: "Elena Verna (\"I bet you are doing product activation all wrong\", Growth Scoop) reports that a 3-screen, 9-question onboarding profiling flow causes at most 10% signup drop-off with zero negative impact on the number of users reaching the habit loop."
+        src: https://www.elenaverna.com/p/hey-b2b-i-bet-you-are-measuring-activation
+      - id: UX-264
+        subdomain: individual_vs_team_escalator
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Running a bottom-up B2B PLG motion intended to graduate self-serve signups into six-figure enterprise contracts.
+        forbid: DO NOT treat high counts of isolated single-player accounts inside an enterprise email domain as an activated Product-Qualified Account ready for enterprise sales.
+        unless: Strictly single-player prosumer software (e.g., solo local utilities) with no enterprise team-governance upsell thesis.
+        instead: "Build a team-activation escalator: prompt same-domain signups to join existing org teams, require multi-user collaboration in the Aha! definition, and design multi-role Creator/Viewer/Approver flows."
+        why: Contented single-player users actively resist enterprise upgrades because centralized SSO, permissions, and data-retention controls restrict their personal workflow without adding individual value, trapping the escalator on step one.
+        proof: "Elena Verna (\"To PLG or not PLG?\", Growth Scoop) documents SurveyMonkey enterprise logos holding 800+ paid and 1,000+ free individual accounts where enterprise sales still failed, whereas Miro refused to count an account activated until 2+ users collaborated on a board."
+        src: https://www.elenaverna.com/p/to-plg-or-not-plg
       - id: UX-165
         subdomain: onboarding_paywall_moat
         tier: A
@@ -1142,6 +1206,70 @@ stages:
         why: KakaoTalk reaches ~49M MAU of 51M Koreans, making Kakao/Naver login essential, yet Kakao blocks account_email and phone scopes without Business App review (whose individual route assumes Korean ID), while Naver blocks all non-test users until review approval.
         proof: "Kakao Developers & Naver Developers 2026 OAuth specs (kauth.kakao.com, nid.naver.com): KOE004/KOE006 errors, 3–5 business day Kakao Business App review requiring D-U-N-S for foreign firms, and mandatory Naver review plus state parameter."
         src: https://nqsolution.kr/en/insights/kakao-naver-login-integration
+      - id: UX-259
+        subdomain: enterprise_self_serve_handoff
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Operating a self-serve freemium or free-trial funnel that attracts corporate-domain signups with complex data migration, security, or multi-stakeholder buying needs.
+        forbid: NEVER leave enterprise or mid-market self-serve signups in a 100% unassisted DIY onboarding flow on ideological pure-PLG grounds.
+        unless: Average contract value (ACV) is under $500/year with zero enterprise security, compliance, or data-migration requirements.
+        instead: Profile signups by company domain and role during onboarding, then route qualified accounts (PQAs) to non-quota Sales-Assist or Customer Success touchpoints alongside in-app tech touch.
+        why: Complex buyers face data-migration, SSO, and procurement hurdles that self-serve tooltips cannot resolve; refusing human onboarding touchpoints silently kills high-ACV conversions before the 14-day trial window closes.
+        proof: "Growth Unhinged's 2026 survey of 200 B2B software products (Kyle Poyar, ChartMogul, ProductLed) found 80% of free-trial products and 69%–70% of freemium products deploy human touchpoints (AE, CS, or sales-assist) when enterprise users self-serve."
+        src: https://www.growthunhinged.com/p/free-to-paid-conversion-report
+      - id: UX-261
+        subdomain: freemium_vs_reverse_trial
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Selecting the primary self-serve entry model for an AI-enabled or multi-tier B2B SaaS product that incurs real LLM token or compute COGS per active user.
+        forbid: NEVER launch an uncapped pure freemium tier as your primary landing gate expecting double-digit free-to-paid conversion or zero gross-margin drag.
+        unless: Free users incur near-zero marginal compute/AI COGS AND directly drive viral or UGC acquisition loops (e.g., watermarked public embeds or shared links).
+        instead: Deploy a Reverse Trial (auto-starting signups on full paid features without a credit card for 14 days, then downgrading to a constrained free plan) or strictly meter free AI credits while gating scale and governance.
+        why: Pure freemium lacks conversion urgency and hides paid capabilities users never discover, trapping free-to-paid conversion in the low single digits while unmonetized AI token consumption erodes gross margins.
+        proof: "Elena Verna (\"Reverse Trials: Examples\") notes top pure freemium models peak at 3%–5% conversion; Kyle Poyar's 2026 survey of 200 products shows 25% of freemium products convert under 2.5% (median 8% overall) while CC-required trials hit 30% (>5x no-CC trials)."
+        src: https://www.elenaverna.com/p/reverse-trials-examples
+      - id: UX-263
+        subdomain: setup_vs_habit_confusion
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Instrumenting product activation KPIs in analytics tools (Amplitude, Mixpanel, PostHog) to guide growth experiments and forecast retention.
+        forbid: "NEVER count account setup milestones (login, profile completion, empty project creation) or single-flag \"active last week\" metrics as completed user activation."
+        unless: One-off transactional consumer utilities (e.g., annual tax prep or single-use document converters) that have no recurring weekly or monthly habit loop.
+        instead: "Define activation across three sequential gates: Setup, a quantitative Aha! moment (e.g., 5+ responses viewed or 2+ collaborators), and Habit Loop frequency (e.g., active 3 of 4 weeks or 3 of 5 days/week)."
+        why: Counting setup clicks as activation creates false-positive dashboards where users configure an empty workspace, never experience the value payoff, and churn silently before monetization.
+        proof: "Elena Verna (\"I bet you are doing product activation all wrong\", Growth Scoop) states 90% of monetization and retention issues stem from misdefined activation, citing SurveyMonkey (Aha = 5+ responses viewed; monthly habit) and Miro (Aha = 2+ collaborators; weekly habit)."
+        src: https://www.elenaverna.com/p/hey-b2b-i-bet-you-are-measuring-activation
+      - id: UX-265
+        subdomain: split_funnel_ownership
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Structuring cross-functional ownership across a B2B PLG funnel where onboarding occurs in-product and conversion occurs via paywalls or sales-assist.
+        forbid: NEVER assign product activation exclusively to Product/UX with zero conversion accountability while Sales or Growth owns free-to-paid revenue in a separate silo.
+        unless: Pre-$1M ARR startups under ~10 employees where founders directly own both product onboarding and revenue conversion.
+        instead: Unify accountability under a shared activation-to-conversion owner who pairs in-product onboarding telemetry with waterfall lead enrichment and automated sales-assist triggers.
+        why: Siloed ownership lets Product optimize superficial onboarding completion rates while the highest-leverage revenue step—converting activated free teams into paid accounts—falls unowned between departments.
+        proof: "Kyle Poyar's 2026 Free-to-Paid report (200 B2B products) shows Product owns activation 49% of the time while Sales (28%) or Growth (26%) owns F2P conversion, despite a 1pp F2P lift yielding ~15% more trial revenue; SafetyCulture fixed a 500k-signup backlog with an AI inbound BDR, lifting meetings 3x and opps 2x."
+        src: https://www.growthunhinged.com/p/how-to-improve-free-to-paid-conversion
       - id: UX-200
         subdomain: paywall_experimentation
         tier: S
@@ -1157,6 +1285,22 @@ stages:
         why: Repeated significance checking under multiple-testing inflates Type-I error and exploits early weekday/high-intent install skew, while tiny effect sizes (5–10% from copy/colors) are mathematically drowned out by binomial variance in low-conversion paywalls.
         proof: Superwall reports that daily peeking at p < 0.05 inflates false-positive rates to ~25–30% and low-volume (<1K views/wk) micro-tests waste 3 months chasing noise; Adapty calculates at 20,000 views and 2% CVR (400 purchases), random noise opens fake 15% lifts, and detecting <10% lifts needs ~500 subscriptions/variant (~25,000 viewers each).
         src: https://superwall.com/blog/how-to-ab-test-a-paywall
+      - id: UX-262
+        subdomain: day7_ttv_cliff
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: saas_growth_lead
+        if: Evaluating PLG growth after a launch surge or marketing campaign where signups climb sharply while first-week product usage collapses.
+        forbid: DO NOT celebrate top-of-funnel signup spikes or scale paid acquisition while Day-7 activation sits below 15% and Day-14 retention continues decaying without flattening.
+        unless: Multi-month top-down enterprise ERP or hardware implementations where self-serve Day-7 telemetry is not the primary customer entry path.
+        instead: Freeze acquisition scaling and compress Time-to-Value inside the first 7 days—via pre-populated templates, dummy data, or concierge setup—until Day-7 activation reliably predicts 90-day retention.
+        why: Users make stay-or-go decisions in days, not months; pouring acquisition budget into a sub-15% Day-7 funnel incinerates CAC because lifecycle emails after Day 14 cannot rescue users who never experienced core value.
+        proof: "Amplitude's 2025 Product Benchmark Report (2,600+ companies) shows 90th-percentile products decay from ~21% Day-1 activation to ~12% at Day 7 and ~9% at Day 14; 69% of strong Day-7 activators hold top 3-month retention (18.5% vs 3.8% median), while >98% of unactivated users in median products churn by Day 14."
+        src: https://amplitude.com/blog/time-to-value-drives-user-retention
       - id: UX-249
         subdomain: launch_telemetry
         tier: A
@@ -1173,6 +1317,22 @@ stages:
         why: Retrofitted telemetry misses failure paths and segmentation keys, leaving PMs blind for weeks while waiting for another release cycle—especially on mobile or gated enterprise deployments.
         proof: "Specky's audit of Pendo benchmarks (2019, 615 apps; 2024, 6,800 apps) emphasizes that incomplete or uninstrumented product areas remain invisible post-launch, preventing teams from diagnosing whether low adoption stems from eligibility, exposure, first use, or broken repeat workflows; Docsio's PRD spec mandates logging every auth fallback event before release."
         src: https://www.specky.space/blog/why-80-percent-features-never-used
+      - id: UX-266
+        subdomain: competitor_flow_cargo_cult
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Redesigning pricing tiers, paywalls, or self-serve onboarding flows in a competitive B2B SaaS category.
+        forbid: "NEVER flat-out copy a competitor's public pricing page, onboarding flow, or homepage layout assuming their live UX represents a validated winner."
+        unless: Non-differentiating standard UI conventions (e.g., OAuth SSO sign-in buttons or standard credit-card checkout validation).
+        instead: Use competitor flows strictly as hypothesis inputs and validate changes via segmented A/B or pre-post tests tuned to your own ICP, ACV, and acquisition channels.
+        why: Public competitor screens hide their actual conversion metrics, channel mix, and segment economics; cargo-culting them imports unverified experiments or misaligned paywalls into your own funnel.
+        proof: "Elena Verna on Lenny's Podcast (\"10 Growth Tactics That Don't Work\") warns copied competitor flows may be failing tests or untouched multi-year legacy pages; Growth Unhinged's 2026 F2P report shows Webflow's ChatGPT traffic converts at 24% (6x Google) and Fyxer work emails carry 10x LTV vs personal emails."
+        src: https://www.elenaverna.com/p/my-latest-podcast-with-lenny-10-growth
       - id: UX-223
         subdomain: playtesting
         tier: B

@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Venture Capital, Boards & M&A
 focus: SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks
 stats:
-  total: 501
+  total: 514
   code_provable: 93
-  informal_only: 408
-  diamond_s3: 166
+  informal_only: 421
+  diamond_s3: 170
 walls:
   - id: VC-237
     subdomain: post_money_safe_stacking
@@ -414,6 +414,8 @@ walls:
     harness: python_math_sim
     stage: 05_ma_diligence_structuring
     stpa: omitted
+    geo: US
+    role: smb_acquirer
     if: Conducting due diligence on a B2B manufacturing, machining, or services business financed with an 80% SBA 7(a) loan
     forbid: NEVER measure customer concentration solely as a percentage of top-line revenue without computing customer-level gross margin and EBITDA contribution
     unless: Pricing and gross margins are strictly uniform across all accounts under automated rate cards with zero key-employee relationship ownership.
@@ -1985,6 +1987,40 @@ walls:
     why: "Headline multiples mask extreme downside risk: a 7x deal paying 40% cash, 30% earnout, and 30% illiquid minority stock often nets far less cash than a 5x deal paying 80% upfront."
     proof: "David C. Baker (2Bobs, 170+ agency deals) stresses \"terms are more important than price\"; TobinLeff's 21-deal study shows 15/21 deals included earnouts (averaging 28% of price) and 12/21 included rollover equity (averaging 21% of price); Corey Quinn shows a lower multiple at 80% cash at close regularly beats a higher multiple at 40% cash."
     src: https://blog.tobinleff.com/mergers-acquisitions-articles/what-buyers-actually-underwrite-when-buying-an-agency
+  - id: VC-628
+    subdomain: sba_underwriting
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: US
+    role: smb_acquirer
+    if: Structuring an SBA 7(a) acquisition capital stack with a seller promissory note to bridge a valuation gap
+    forbid: NEVER model an amortizing or interest-paying seller note as excluded from SBA Debt Service Coverage Ratio (DSCR) calculations
+    unless: The seller executes a binding full-standby subordination agreement deferring all principal and interest until the SBA 7(a) loan is paid in full.
+    instead: Place the seller note on full principal-and-interest standby for the entire 10-year life of the SBA loan, or include its debt service in pro forma DSCR
+    why: Under SBA SOP 50 10 8.1 Appendix 15, any seller note not on full life-of-loan standby counts in total debt service, turning a seemingly comfortable SBA-only coverage ratio into a borderline deal that fails underwriting.
+    proof: "Heather Endresen (Viso Business Capital): on a $3.5M deal ($641K EBITDA, $2.4M SBA loan, $700K seller note), DSCR looks like 1.71x on the SBA loan alone but drops to 1.33x once the non-standby seller note is counted under SOP 50 10 8.1."
+    src: https://visocap.net/2026/12/08/sizing-an-sba-loan-to-bankable-cash-flow/
+  - id: VC-639
+    subdomain: cac_churn_treadmill
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_priced_rounds_governance
+    stpa: wrong_regime
+    geo: US
+    role: founder_ceo
+    if: Scaling paid acquisition aggressively while 6-month retention falls below 40% and marginal CAC climbs above blended historical averages
+    forbid: NEVER mask rising marginal CAC and steep early cohort churn behind blended lifetime marketing averages to justify IPO or growth-round ad spend
+    unless: Unless organic referral loops bring blended CAC down fast enough to offset decaying marginal paid channels
+    instead: Pause paid ad scaling until 6-month cohort retention stabilizes and marginal CAC payback clears contribution margin within 6-12 months
+    why: As early adopters saturate, marginal paid acquisition grows more expensive while high churn forces continuous ad spend just to hold revenue flat, collapsing public and private valuations.
+    proof: "Blue Apron S-1 autopsy (Daniel McCarthy / Spectacular Failures S2E1): 60-70% 6-month churn and $169 marginal Q1 2017 CAC (vs $94 blended) trapped Blue Apron on an acquisitions treadmill; its 2017 IPO target was slashed from $3B ($15-$17) to $1.9B ($10), followed by a 1-for-15 reverse split in June 2019."
+    src: https://medium.com/@danielmc999/blue-aprons-ipo-filing-implies-troubling-customer-retention-39c11832b757
   - id: VC-097
     subdomain: capital_budgeting_real_options
     tier: A
@@ -2566,6 +2602,40 @@ walls:
     why: Unlike private AngelList SPVs where LPs bear expenses and carry, Rule 3a-9 forces the startup to fund SPV governance and co-issuer SEC filings while exposing retail holders to unexpected K-1 delays or lost QSBS eligibility.
     proof: "StartEngine's analysis of SEC Rule 3a-9 Crowdfunding Vehicles notes issuers—unlike traditional SPVs charging 5%-20% LP carry—must pay all vehicle formation/admin fees, file as co-issuers, and face Schedule K-1 burdens that can undermine preferential tax treatment."
     src: https://www.startengine.com/blog/spv-vs-custody-closed
+  - id: VC-634
+    subdomain: deal_execution
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: US
+    role: smb_acquirer
+    if: Searching for 6-12+ months with multiple dead deals and feeling social or financial pressure to finally close an acquisition
+    forbid: DO NOT waive a Month-1 walk-away criterion or footnote a red flag in Month 12 simply to end an exhausting search
+    unless: An institutional investment committee or co-investor syndicate with zero sunk-cost emotional fatigue holds binding final approval over closing.
+    instead: Codify hard kill criteria in writing on Day 1 of search and require an independent skeptical advisor or QoE lead with veto power to sign off before lifting diligence contingencies
+    why: Deal fatigue shifts the buyer from diligencing the business to diligencing reasons to say yes, while survivorship bias in media (where 8 of 10 failures vanish behind NDAs, litigation, or bankruptcy) hides the true downside.
+    proof: "Jed Morris ('Why Acquisitions Fail', 60+ post-mortem interviews): 80% of failed buyers cited deal fatigue turning early red flags into footnotes, and ~8 of 10 post-close failures end in litigation, bankruptcy, or NDAs—silencing failure feeds."
+    src: https://jedmorris.com/why-acquisitions-fail
+  - id: VC-636
+    subdomain: speed_trap
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_priced_rounds_governance
+    stpa: wrong_regime
+    geo: US
+    role: strategy_exec
+    if: Scaling a consumer or marketplace startup after raising a large late-stage growth round off viral early-adopter cohort metrics.
+    forbid: NEVER pour late-stage capital into paid acquisition, warehouses, and headcount on the assumption that mainstream cohorts will match zero-CAC early-adopter retention.
+    unless: Paid mainstream acquisition cohorts already demonstrate equal or faster contribution-margin payback than your organic early adopters.
+    instead: Validate paid acquisition payback and repeat purchase curves on non-organic mainstream cohorts across 2-3 cycles before committing heavy fixed fulfillment overhead.
+    why: Early adopters arrive via free social referrals and love niche quirks; once that pocket is exhausted, buying mainstream users spikes CAC while repeat frequency drops, turning fixed warehouses and ops headcount into a cash-burn trap.
+    proof: "NFX & HBS Prof. Tom Eisenmann (\"The Hidden Patterns of Startup Failure\"): Fab.com raised ~$350M on stellar zero-CAC early-adopter flash-sale cohorts, then hit a lethal LTV/CAC inversion and burned hundreds of millions when paid mainstream cohorts failed to repurchase; viral hit Secret similarly burned $27M and folded."
+    src: https://www.nfx.com/post/hidden-patterns-startup-failure
   - id: VC-276
     subdomain: asset_bundling_mismatch
     tier: B
@@ -4544,6 +4614,74 @@ walls:
     why: Ambiguous seat-creation rules or untethered founder seats allow an ousted CEO or hostile faction to pack the board, block successor hiring or financing rounds, and trigger paralyzing Delaware Chancery litigation.
     proof: "In 2016-2017, Uber CEO Travis Kalanick expanded the board by 3 seats and claimed one after resigning under pressure in June 2017, prompting lead VC Benchmark to sue him for fraud and breach of fiduciary duty in August 2017 until SoftBank's 2018 deal forced dismissal."
     src: https://techcrunch.com/2018/01/25/benchmarks-lawsuit-against-former-uber-ceo-kalanick-dismissed/
+  - id: VC-627
+    subdomain: sba_underwriting
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: US
+    role: smb_acquirer
+    if: "Underwriting an SMB acquisition priced under $1.5M EBITDA from a broker CIM quoting Seller's Discretionary Earnings (SDE)"
+    forbid: NEVER apply a valuation multiple or size debt off seller-quoted SDE without first deducting a market-rate replacement salary for yourself and every exiting family member
+    unless: An existing strategic acquirer in the exact same footprint is absorbing all back-office and GM functions with zero incremental replacement hires.
+    instead: "Subtract your personal financial statement living-expense draw (or $100K market floor if $0 needed), every non-staying relative's replacement wage, and proven-only add-backs to compute bankable EBITDA"
+    why: SDE assumes an unpaid owner-operator; SBA lenders under SOP 50 10 8.1 deduct your household draw ($100K-$200K) and all exiting family roles before sizing the loan, shrinking debt capacity and exposing thin equity returns.
+    proof: "Heather Endresen (Viso Business Capital / Acquisitions Anonymous co-host): under SBA SOP 50 10 8.1, banks deduct buyer PFS living draw ($100K-$200K) plus exiting spouse roles, capping SBA 7(a) loans near 3.75x bankable EBITDA—never CIM SDE."
+    src: https://visocap.net/2026/12/08/sizing-an-sba-loan-to-bankable-cash-flow/
+  - id: VC-630
+    subdomain: capex_diligence
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    geo: US
+    role: smb_acquirer
+    if: Evaluating an asset-heavy trade, excavation, trucking, HVAC, or CNC machine shop pitching high historical EBITDA
+    forbid: "NEVER treat historical EBITDA as spendable free cash flow or accept 'one-time equipment repair' add-backs in asset-heavy trades"
+    unless: The asset ledger shows documented recent fleet or machinery replacements verified by third-party inspection with >50% remaining useful life.
+    instead: Hire an independent mechanic or equipment appraiser to inspect every truck, yellow-iron unit, and CNC spindle, and deduct annualized normalized replacement CapEx from EBITDA
+    why: "Retiring sellers routinely starve fleet and machinery reinvestment for 2-3 years pre-sale while adding back major repairs as 'non-recurring,' leaving the buyer with imminent multi-hundred-thousand-dollar replacement bills right after close."
+    proof: "Acquisitions Anonymous ($4.2M coastal NC excavation deal & $5M Colorado CNC machine shop Ep 19) and Elliott Holland (Guardian Due Diligence): sellers run yellow iron and CNC mills past useful life to pump EBITDA, forcing massive Day-1 CapEx that breaks SBA debt service."
+    src: https://www.youtube.com/watch?v=KMHl3zoIYjg
+  - id: VC-631
+    subdomain: working_capital_peg
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: US
+    role: smb_acquirer
+    if: Drafting an LOI or Asset Purchase Agreement for a business with accounts receivable, inventory, or seasonal payroll cycles
+    forbid: NEVER sign an LOI or close a cash-free, debt-free deal without a line-item Net Working Capital (NWC) peg and dollar-for-dollar post-close true-up
+    unless: The business is strictly cash-upfront point-of-sale with zero accounts receivable, zero inventory, and zero deferred liabilities.
+    instead: Define the NWC peg in the LOI using 12 trailing monthly snapshots adjusted for close-date seasonality, plus a 45-to-60-day post-close true-up and independent-accountant arbitration
+    why: Without a strict peg, sellers strip working capital before close—leaving the buyer instantly cash-negative on Week 1—and even with a generic peg, ambiguous definitions trigger costly post-close shortfalls.
+    proof: "American Bar Association 2023 Private Company M&A Deal Points study (cited by Mayfaire Row Research): 42% of lower-middle-market deals had post-close WC disputes averaging an ~8% shortfall, 31% exceeded $100K, and 14% exceeded $250K."
+    src: https://www.mfrow.com/insights/working-capital-peg-business-acquisition-loi-guide
+  - id: VC-637
+    subdomain: venture_debt_overleverage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_priced_rounds_governance
+    stpa: wrong_regime
+    geo: global
+    role: founder_ceo
+    if: A board or executive team debates taking large venture debt facilities to sustain growth after unit margins or retention weaken
+    forbid: DO NOT conceal deteriorating solvency behind venture debt or replace cautious co-founders to chase debt-fueled hyper-growth without unit-margin proof
+    unless: Unless debt is strictly asset-backed working capital with verifiable payback under 6 months and zero negative-margin growth subsidies
+    instead: Keep founding operators aligned on conservative cash-flow targets, disclose covenant and cash-cliff triggers early to all stakeholders, and cut burn before layering senior debt
+    why: Venture debt masks broken unit economics only until lender covenants or cash walls hit, at which point senior creditors force an abrupt shutdown that wipes out equity and strands customers overnight.
+    proof: "Bench Accounting collapse (TechCrunch): After the board ousted co-founder/CEO Ian Crosby in late 2021 over his conservative growth stance, Bench piled up >$65M in debt (largely National Bank of Canada) and heavy cash burn, ending in an abrupt Dec 2024 holiday shutdown and bankruptcy."
+    src: https://techcrunch.com/2025/01/16/failed-fintech-startup-bench-racked-up-over-65-million-in-debt-documents-reveal/
   - id: VC-096
     subdomain: corporate_finance_real_options
     tier: A
@@ -6346,6 +6484,74 @@ walls:
     why: "Uncertain employees often quit within months of an acquisition announcement, triggering rapid client churn that wipes out the seller's earnout while departing staff face zero financial penalty."
     proof: "TobinLeff (\"12 Elements of Earn-Outs\") emphasizes Phantom Stock and Stay Bonus plans as vital seller protections that buyers welcome to prevent post-close staff defections; Karl Sakas warns that post-sale morale drops and employee turnover directly jeopardize earnout payouts."
     src: https://sakasandcompany.com/exit-your-agency-faster/
+  - id: VC-629
+    subdomain: post_close_transition
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: bad_timing
+    geo: US
+    role: smb_acquirer
+    if: Buying a founder-led or family-run business where the owner, spouse, or multiple senior operators plan to retire at or shortly after closing
+    forbid: DO NOT assume a 30-to-90-day seller transition consulting window transfers undocumented pricing, estimating, or customer relationships
+    unless: A non-family general manager already runs daily quoting, dispatch, and customer retention autonomously and signs a multi-year retention agreement.
+    instead: "Require a staged 6-to-12-month documented handover of estimating and key accounts, lock in non-family #2 operators with closing retention bonuses, or walk away"
+    why: When multiple family roles exit simultaneously, institutional quoting and relationship trust walk out the door at Day 30, causing immediate margin bleed and even prompting SBA lenders to reject the loan on transition risk alone.
+    proof: "Heather Endresen (Viso Business Capital) reports SBA banks reject deals outright when too much institutional knowledge walks out with exiting family; Jed Morris's research shows 'loyal' customer ties often turn out to be personal to the seller and vanish post-close."
+    src: https://jedmorris.com/why-acquisitions-fail
+  - id: VC-632
+    subdomain: working_capital_peg
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: wrong_regime
+    geo: US
+    role: smb_acquirer
+    if: Calculating a Net Working Capital peg or monitoring seller operations during the 90-day period between LOI signing and closing
+    forbid: DO NOT set the NWC peg from quarter-end snapshots or allow the seller unrestricted discretion over AR collections, AP payments, and inventory reorders pre-close
+    unless: Closing accounts are settled strictly on a locked-box mechanism with daily leakage indemnities audited from the lockbox date.
+    instead: Use trailing 12-month monthly balance-sheet averages and insert an explicit ordinary-course covenant banning AR acceleration, AP deferral, and inventory starvation 90 days pre-close
+    why: Sellers boost closing cash or game the peg by offering early-pay AR discounts, stretching vendor payables, and halting inventory reorders, handing the buyer empty shelves and angry suppliers on Day 1.
+    proof: "Mayfaire Row Research working capital diligence playbook and Acquiring Minds ('Learn to Avoid the #1 Reason Acquisitions Fail'): sellers pull forward AR, delay AP, and cut inventory orders pre-close; Will Smith flags working capital mismanagement as the #1 Year-1 failure cause."
+    src: https://acquiringminds.co/webinars/learn-to-avoid-the-1-reason-acquisitions-fail
+  - id: VC-633
+    subdomain: unit_economics_risk
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: US
+    role: smb_acquirer
+    if: Diligencing a job-shop manufacturer, fabrication business, or specialty contractor with multi-month production or project cycles
+    forbid: NEVER underwrite historical gross margins on fixed-price backlog without auditing material-cost escalation clauses and quote-to-delivery lag
+    unless: 100% of customer backlog is priced on cost-plus contracts or hedged back-to-back with locked vendor supply agreements at quote acceptance.
+    instead: Review open WIP quotes against current supplier commodity pricing and build material-indexing pass-through clauses into new customer contracts before close
+    why: When raw steel, refrigerant, or component prices spike mid-backlog under fixed quotes, locked-in jobs flip from 25% EBITDA margin to cash-burning losses that rapidly exhaust working capital.
+    proof: "Scott Duncan (F&M Tool and Die, Acquiring Minds): fixed-quote long sales cycles colliding with steel price inflation systematically eroded a 25% EBITDA margin business into cash collapse and eventual shutdown."
+    src: https://www.youtube.com/watch?v=BYGP2JgLBAY
+  - id: VC-638
+    subdomain: short_runway_hubris
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_distressed_lbo_restructuring
+    stpa: bad_timing
+    geo: global
+    role: founder_ceo
+    if: Backing or operating multiple cash-burning initiatives with under 9 months of runway when capital markets turn illiquid
+    forbid: NEVER deploy capital into short-runway bets assuming follow-on rounds will rescue failing ventures, nor fight losing burn battles for years out of pride
+    unless: Unless each subsidiary has independent committed funding from external lead investors for at least 18 months
+    instead: Force every initiative to reach self-sustaining cash flow inside existing cash or wind it down cleanly within 1-2 quarters rather than bleeding personal net worth to preserve face
+    why: When macro funding freezes, short-runway bets simultaneously demand bridge cash, draining reserves and personal guarantees in an escalating commitment trap.
+    proof: "Mixergy interview (Andrew Warner & Morten Lund): Early Skype investor Morten Lund went from $150M net worth to public bankruptcy in 2009 after rapidly deploying a $9M incubator fund into startups with 7-9 months runway and fighting a losing two-year burn battle out of overconfidence."
+    src: https://mixergy.com/interviews/morten-lund-interview/
   - id: VC-329
     subdomain: bridge_warrants_and_notes
     tier: B
@@ -6572,6 +6778,23 @@ walls:
     why: Single-buyer negotiations give the acquirer total pricing leverage, expose proprietary financials to a competitor, and frequently collapse late in diligence when undisclosed lenders or investors pull out.
     proof: Karl Sakas warns that rushing into unsolicited acquisition offers costs founders six to seven figures, citing a client who declined an initial inquiry and later drew a two-way bidding war, while urging checks on SBA 10%-down financing and Glassdoor CEO approval ratings before an LOI.
     src: https://sakasandcompany.com/unsolicited-acquisition-offers/
+  - id: VC-635
+    subdomain: overhead_normalization
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_ma_diligence_structuring
+    stpa: omitted
+    geo: US
+    role: smb_acquirer
+    if: Underwriting trailing operating expenses for a blue-collar contractor, fleet operator, or trade service business under a new buyer entity
+    forbid: "NEVER carry the seller's historical commercial auto, workers' comp, general liability, or rent line items into pro forma cash flow without live post-close quotes"
+    unless: The transaction is a stock purchase where existing policy rates and long-term third-party leases legally survive change-of-control without repricing.
+    instead: "Bind fresh commercial insurance quotes under the new buyer's FEIN/experience mod and verify market-rate lease renewals before waiving financing contingencies"
+    why: "Newco entities lose the seller's grandfathered insurance loss-run rates, experience modifiers, and below-market related-party rent, creating immediate 20-30%+ fixed overhead spikes that compress thin DSCR margins."
+    proof: "Jed Morris (Acquiring Minds, 'Lessons from 24 Acquisition Nightmares'): post-close commercial insurance jumped ~30% immediately upon ownership transfer, compounding cash-flow compression alongside unbudgeted integration overhead."
+    src: https://jedmorris.com/why-acquisitions-fail
   - id: VC-287
     subdomain: cofounder_vesting_and_dead_equity
     tier: S

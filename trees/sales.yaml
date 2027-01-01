@@ -3,17 +3,17 @@ title: B2B Sales, Pricing & Revenue Architecture
 regime: Regime A — Metric Exists (Winning by Design Bowtie + David Skok SaaS Unit Economics)
 backbone: Awareness / ICP -> Outbound -> Discovery -> Demo / POC -> Pricing & Packaging -> Negotiation & Close -> Commit->Onboard Handoff -> Retention & Expansion
 stats:
-  total: 467
-  diamond_s3: 107
-  code_provable: 19
-  informal_only: 448
-  stpa: {omitted: 125, wrong_regime: 231, bad_timing: 61, overdone: 50}
+  total: 489
+  diamond_s3: 115
+  code_provable: 20
+  informal_only: 469
+  stpa: {omitted: 132, wrong_regime: 237, bad_timing: 66, overdone: 54}
 stages:
   - stage: 01_icp_positioning
     title: 1. ICP, Positioning & Category Messaging
     criterion: ICP Fit %, Inbound Conversion %, Message-Market Fit
-    count: 21
-    diamond_s3: 3
+    count: 22
+    diamond_s3: 4
     walls:
       - id: SALES-317
         subdomain: b2b_vs_d2c_distribution
@@ -59,6 +59,22 @@ stages:
         why: Dubai runs on fast-moving international intermediaries, while Riyadh buyers reward visible in-Kingdom commitment, local teams, and high-trust Saudi networks; remote Dubai reps lose to onshore vendors before technical scoring.
         proof: Careem co-founders Mudassir Sheikha and Magnus Olsson expanded early into Saudi Arabia by aligning with local institutions (STC Ventures and Al Tayyar Travel Group) and empowering local teams rather than centralizing remotely in Dubai.
         src: https://mena.entrepreneur.com/en-ae/entrepreneurs/careem-its-full-speed-ahead-for-this-middle-east-startup/254894
+      - id: SALES-592
+        subdomain: whale_customer_distortion
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Early-stage or self-serve SaaS company tempted to close a single mega-contract representing >15%–20% of total ARR to hit near-term revenue targets.
+        forbid: "DO NOT distort your product roadmap, custom feature backlog, or CS headcount to land or appease one or two enterprise \"whale\" accounts."
+        unless: Purpose-built vertical enterprise software (e.g., defense or airline core systems) whose entire addressable market consists of fewer than 100 global buyers.
+        instead: Maintain a uniform product and pricing architecture across a broad base of small-to-mid-sized customers, declining bespoke roadmap commitments that diverge from core simplicity.
+        why: A single whale customer holds your roadmap hostage, injects bespoke feature bloat that degrades usability for self-serve users, and creates catastrophic revenue-cliff risk when that single contract churns.
+        proof: "Jason Fried and DHH on 37signals' REWORK Podcast (\"The Biggest Customer Conundrum\") explain how landing 1–2 whale clients splits the product into two incompatible customer classes and turns a SaaS team into a captive consulting firm, whereas Basecamp compounded >100,000 small customers profitably with no enterprise sales team."
+        src: https://37signals.com/podcast/biggest-customer-conundrum/
       - id: SALES-289
         subdomain: dark_funnel_positioning
         tier: S
@@ -289,8 +305,8 @@ stages:
   - stage: 02_outbound_pipeline
     title: 2. Outbound, Cold Calling & Pipeline Generation
     criterion: Qualified Pipeline $, Reply Rate %, Outbound CAC
-    count: 61
-    diamond_s3: 10
+    count: 64
+    diamond_s3: 11
     walls:
       - id: SALES-389
         subdomain: cold-calling
@@ -442,6 +458,22 @@ stages:
         why: "Master inboxes frequently miss replies when prospects start a fresh thread, reply from an alias, or get filtered into the sending inbox's own spam folder—silently burning warm, high-intent pipeline you already paid infrastructure and data credits to generate."
         proof: Nick Abraham (Founder of LeadBird, 10M+ cold emails, 200+ clients) disclosed in his Smartlead interview that trusting a master inbox alone missed out-of-thread and spam-folder replies inside individual mailboxes, costing $40,000-$50,000 in lost info-request deals.
         src: https://www.smartlead.ai/blog/vaibhav-namburi-and-nick-abraham-interview
+      - id: SALES-581
+        subdomain: objection_handling
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: b2b_sales_ae
+        if: Establishing credibility or sharing customer references during cold calls and early discovery with non-Fortune-500 buyers.
+        forbid: NEVER name-drop oversized household enterprise logos (such as Google or Apple) as generic social proof to mid-market or SMB buyers.
+        unless: Selling directly to Fortune 500 enterprise accounts where that marquee customer validates comparable scale, compliance, and security requirements.
+        instead: Share only vertical-, size-, and pain-matched peer references—or speak directly to common role challenges if you lack a close peer match.
+        why: Counter-intuitively, citing giant logos alienates mid-market buyers who assume your product is overbuilt, overpriced, and unsupported for companies of their size.
+        proof: Gong Labs analysis of millions of recorded B2B calls revealed that dropping mismatched, one-size-fits-all enterprise logos early spikes buyer skepticism, triggers defensive pushback, and drops win rates compared to size- and industry-matched proof.
+        src: https://www.gong.io/blog/social-proof
       - id: SALES-245
         subdomain: cold_call_opening_hooks
         tier: S
@@ -449,15 +481,18 @@ stages:
         scope: craft
         proof_mode: informal_only
         stpa: wrong_regime
-        confirmations: 2
+        role: b2b_sales_ae
+        confirmations: 3
         if: Opening an unscheduled outbound cold call to a busy B2B buyer.
         forbid: "NEVER open a cold call with 'Did I catch you at a bad time?' when interrupting a prospect's workday."
+        unless: Warm inbound callbacks or previously scheduled check-ins where the buyer explicitly asked you to call during that window.
         instead: State your name, company, and concrete reason for calling tied to a peer or business trigger immediately within the first 15-30 seconds.
         why: "An unscheduled cold call is inherently a bad time; asking forces low-EQ friction where prospects either brush you off with 'No, how can I help you?' or say 'Yes, it is a bad time' and never answer your future calls."
         proof: "30 Minutes to President's Club ('Cold Calling Masterclass'), Armand Farouk and Nick Cegelski banning 'Did I catch you at a bad time?' as a low-EQ canned opener. | Also confirmed by: Gong Labs analysis of 90,000+ cold calls showed opening with 'Did I catch you at a bad time?' makes reps 40% less likely to book a meeting, while stating the re"
         src: https://www.youtube.com/watch?v=gtKZ7fP1HZM
         extra_src:
           - https://www.gong.io/cold-calling
+          - https://www.gong.io/blog/cold-call-stats
       - id: SALES-363
         subdomain: outbound_economics
         tier: S
@@ -878,6 +913,22 @@ stages:
         why: B2B agency sales cycles lag delivery cycles by 30 to 90 days; stopping outbound at 100% utilization guarantees an empty pipeline at the exact moment normal client churn strikes.
         proof: "Josh Nelson (Seven Figure Agency) and Ryan Stewart (WEBRIS) emphasize that halting lead generation at peak capacity creates the 60-to-90-day 'feast-or-famine' cliff: when two retainers churn simultaneously, a dry CRM forces panicked discounting and toxic bad-fit client closes just to make payroll."
         src: https://sevenfigureagency.com/client-acquisition-strategies-2025/
+      - id: SALES-571
+        subdomain: shoulder_season_marketing
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: home_service_owner
+        if: Entering spring or fall shoulder months when inbound breakdown call volume dips and dispatch boards open up
+        forbid: DO NOT dump shoulder-season marketing budgets into broad, low-intent emergency Google PPC keywords when mild spring/fall weather drops demand.
+        unless: Unseasonable extreme heatwaves or freezes spike emergency breakdown search volume in your local metro during shoulder calendar months.
+        instead: Throttle broad cold PPC, lock strict negative-keyword and LSA controls, and shift spend into proactive outbound database reactivation, maintenance memberships, canvassing, and dedicated replacement offers.
+        why: When weather is mild, emergency-repair search volume shrinks while competitors keep bidding—driving CPC and CPA sharply upward on cold traffic; mining your existing CRM database and unsold summer/winter estimates fills capacity at a fraction of cold-ad CAC.
+        proof: "John Wilson (Owned and Operated: \"Avoid These 3 Money-Wasting Mistakes\") warns that passively \"pressing the LSA button\" in slow seasons fails without proactive outbound sales/canvassing, and Inshalytics' HVAC Google Ads data shows low-intent shoulder-season clicks spike CPA without owned-database tune-up campaigns."
+        src: https://inshalytics.com/blogs/hvac-google-ads-budget
       - id: SALES-081
         subdomain: cold-outbound-video
         tier: B
@@ -1051,6 +1102,22 @@ stages:
         why: "Cold prospects have low commitment; treating email as the sole channel after a positive reply leaves 30-50% of interested leads unbooked or no-showing, causing clients to judge the agency's leads as fake or low-intent."
         proof: "Jay Feldman documents campaigns booking 2 meetings/day from 900 daily sends failing on no-shows until teams added salesperson-branded iMessage reminders with short voice notes (\"Getting on in 5 minutes\"), immediate confirmation calls, and post-reply LinkedIn/Instagram touchpoints."
         src: https://blog.maildoso.ai/webinar-recaps/lead-gen-jay-cold-email-lessons
+      - id: SALES-574
+        subdomain: cold_calling
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: b2b_sales_ae
+        if: Leaving an outbound B2B prospecting voicemail after an unanswered cold call to a stranger.
+        forbid: "DO NOT start a cold prospecting voicemail with \"Hi, this is [Name] from [Company]\" before delivering the reason for calling."
+        unless: Late-stage active deal voicemails where the buyer already recognizes your name and is expecting a specific contract or scheduling update.
+        instead: Open immediately with the buyer-relevant trigger, problem hypothesis, or reason for your call in the first seconds, and place your name and callback number at the very end.
+        why: Prospects delete unrecognized sales voicemails the instant they hear an unfamiliar rep name and company, because it triggers the mental spam filter before any business context lands.
+        proof: John Barrows (JB Sales) outbound playbook documents that opening voicemails with name and company triggers an immediate deletion reflex, advising reps to earn attention in the first 10–20 seconds with the reason for the call (a pattern Gong Labs links to a 2.1x cold-call lift).
+        src: https://www.youtube.com/watch?v=-9d5frqRwcQ
       - id: SALES-436
         subdomain: prospecting_data
         tier: A
@@ -1114,8 +1181,8 @@ stages:
   - stage: 03_discovery_qualification
     title: 3. Discovery, Multi-Threading & Qualification
     criterion: SQL->Opp %, Economic-Buyer Access %, Forecast Accuracy
-    count: 56
-    diamond_s3: 13
+    count: 64
+    diamond_s3: 17
     walls:
       - id: SALES-420
         subdomain: nemawashi_invisible_pipeline
@@ -1238,6 +1305,22 @@ stages:
         why: High-volume outbound agencies win on continuous market throughput; taking narrow-TAM or low-LTV clients guarantees either fast list exhaustion (churn at month 2) or negative client ROI, driving chronic agency churn.
         proof: Eric Nowoslawski (The Signal Club & The GTM Engineer podcast) refuses retainer clients under 100,000 TAM contacts or $10,000 LTV—noting that on a 4,000-account TAM even a successful agency burns through the entire market in 1-2 months and gets fired.
         src: https://thegtmengineer.substack.com/p/the-winning-cold-outbound-formula
+      - id: SALES-578
+        subdomain: discovery
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: b2b_sales_ae
+        if: Building urgency or framing business value during early-stage discovery and introductory B2B calls.
+        forbid: DO NOT pitch ROI calculators or future savings claims before the buyer has diagnosed and quantified their Cost of Inaction (COI).
+        unless: Formal CFO-mandated late-stage procurement reviews or RFPs where the buyer already documented the status-quo cost baseline.
+        instead: "Ask 30MPC \"Chunking Up\" questions so the prospect quantifies what leaving the current problem unfixed costs them over the next two quarters before introducing your ROI case."
+        why: Premature ROI claims read as untrustworthy vendor hype because the prospect has not yet agreed their status quo is bleeding enough money or risk to justify changing anything.
+        proof: Gong Labs research across millions of recorded calls proves pitching ROI early in the sales cycle actively decreases win rates, while 30MPC (Armand Farrokh & Nick Cegelski) shows Cost of Inaction creates the timeline lever that prevents no-decision losses.
+        src: https://www.gong.io/blog/sales-stats
       - id: SALES-290
         subdomain: buying_committee_alignment
         tier: A
@@ -1295,6 +1378,38 @@ stages:
         why: Sending a junior maintenance tech to an aging system forfeits a high-leverage replacement consultation while mismatching brand stock triggers avoidable return truck rolls
         proof: "HVAC Software Hub (200+ companies) & ServiceTitan/Nexstar dispatch benchmarks: matching technician skill and brand-specific truck stock (not sending a York-stocked tech to a Carrier warranty call) lifts first-time fix rates by 28%, cuts callbacks by 45%, eliminates 60% of parts-related delays, and increases revenue per truck by 35-50%"
         src: https://hvacsoftwarehub.com/hvac/dispatch/hvac-dispatch-best-practices/
+      - id: SALES-577
+        subdomain: discovery
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: b2b_sales_ae
+        if: Running discovery on an initial B2B sales conversation while trying to complete BANT or MEDDIC qualification fields.
+        forbid: NEVER rapid-fire 15 or more sequential qualification checklist questions during an initial discovery call.
+        unless: Buyer-requested technical scoping workshops or security compliance reviews requiring line-by-line questionnaire completion.
+        instead: Space 11 to 14 targeted, open-ended questions naturally across 3 to 4 customer problems, using 30MPC Discovery Trees to connect tactical bottlenecks to executive business impact.
+        why: Counter-intuitively, asking more discovery questions past 14 does not improve qualification—it exhausts the buyer, feels like a police interrogation, and destroys conversational trust.
+        proof: Gong Labs analysis of hundreds of thousands of discovery calls shows top performers ask 11–14 targeted questions across 3–4 problems, whereas pushing past ~14 questions turns calls into interrogations and sharply drops conversion rates.
+        src: https://www.gong.io/blog/nailing-your-sales-discovery-calls
+      - id: SALES-584
+        subdomain: pricing_negotiation
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: b2b_sales_ae
+        if: Running initial discovery and alignment calls in a multi-meeting B2B sales cycle.
+        forbid: DO NOT hide ballpark pricing ranges until late-stage proposal calls out of fear of early buyer sticker shock.
+        unless: Custom multi-year systems integration engagements where pricing is impossible to ballpark before a paid scoping workshop.
+        instead: Anchor business pain and Cost of Inaction first, then introduce transparent ballpark pricing later in the first call—or within the first 5 calls for complex usage/AI models.
+        why: Counter-intuitively, withholding price until stage 4 bloats pipeline with buyers who lack budget authority and triggers fatal late-stage sticker shock after weeks of wasted SE effort.
+        proof: Gong Labs analysis of thousands of B2B deals found win rates are roughly 10% higher when pricing and budget are discussed on call 1 (after anchoring value), and AI/usage deals introducing pricing within the first 5 calls hit a 42.7% win rate versus a 34.0% baseline (26% relative lift).
+        src: https://www.gong.io/blog/data-reveals-the-best-time-to-talk-price-and-budget
       - id: SALES-225
         subdomain: enterprise_champion_altitude_matching
         tier: B
@@ -1309,6 +1424,22 @@ stages:
         why: On-the-ground technical champions only suffice for opaque technical changes; proposals that threaten existing internal functions trigger organizational resistance unless backed by C-level authority.
         proof: "HN veteran KuhlMensch in \"My Losing Battle with Enterprise Sales\", distinguishing opaque technical changes needing ground champions from function-obsoleting transformations requiring C-level clout."
         src: https://news.ycombinator.com/item?id=19007221
+      - id: SALES-588
+        subdomain: product_demo
+        tier: B
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: b2b_sales_ae
+        if: Presenting a slide deck at the start of an introductory B2B sales or discovery call.
+        forbid: "NEVER spend more than 9 minutes walking through corporate \"About Us\" and overview slide decks during an introductory meeting."
+        unless: Formal late-stage RFP finalist committee presentations where the buyer explicitly scheduled 30+ minutes for vendor slide decks.
+        instead: Compress slide context to 2–3 high-signal point-of-view slides under 9 minutes total, then transition immediately into interactive discovery or targeted problem mapping.
+        why: "Counter-intuitively, thorough company background decks burn the buyer's peak attention window on seller history, starving discovery time and forcing rushed or skipped next-step scheduling."
+        proof: Gong Labs analysis of introductory sales meetings found closed-won deals keep slide deck presentations to an average of 9.1 minutes, whereas lengthy upfront company-overview decks sharply reduce win rates.
+        src: https://www.gong.io/blog/great-salespeople-never-pitch-for-more-than-9-minutes-heres-why
       - id: SALES-397
         subdomain: discovery-calls
         tier: S
@@ -1690,6 +1821,22 @@ stages:
         why: "Booking an initial 1/3 retainer on an impossible spec turns into a 6-month zombie search that never collects Milestone 3, burns out your research team, and poisons your firm's placement completion rate."
         proof: Cowen Partners co-founder Shawn Cole reports after hundreds of C-suite placements that nearly 40% of executive searches fail (ESIX) when uncoachable buyers demand $350k-$400k Big-Four CFOs on $225k budgets or take 3-week delays between 7 interview rounds.
         src: https://cowenpartners.com/why-first-time-retained-executive-search-fails/
+      - id: SALES-576
+        subdomain: discovery
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: b2b_sales_ae
+        if: Opening a 20- to 30-minute discovery or introductory sales call before establishing call control and exit criteria.
+        forbid: NEVER dive straight into discovery interrogation or slides without setting an explicit Purpose, Plan, and Outcome (PPO) upfront.
+        unless: Short 10-minute transactional renewals where commercial scope, pricing, and decision timeline are already locked.
+        instead: Spend the first 60 seconds aligning on Purpose (why we are meeting), Plan (discovery first, brief tailored walkthrough, mutual decision), and Outcome (clear next step or polite disqualifying no).
+        why: Without an upfront contract, buyers stay guarded expecting a hard pitch ambush, withhold true operational constraints, and dodge next-step scheduling at the end of the call.
+        proof: "30 Minutes to President's Club (Nick Cegelski & Armand Farrokh) PPO framework kills defensive stalling on intro calls, backed by Gong Labs data showing 26% of intro calls skip next-step framing and lose up to 71% of close rates (~5% vs ~20%)."
+        src: https://www.30mpc.com/newsletter/how-to-cut-your-sales-cycle-in-half-without-skipping-steps-topic-process
       - id: SALES-085
         subdomain: founder-discovery-calls
         tier: B
@@ -1776,6 +1923,22 @@ stages:
         why: Rapid defensive rebuttals signal insecurity and usually answer a misdiagnosed surface objection, eroding buyer trust and collapsing conversational back-and-forth.
         proof: "Gong Labs' analysis of 67,149 screen-share demos found average/below-quota reps cut their pause time (\"Patience Score\") and launch into 21.45-second \"knee-jerk\" monologues that frequently address the wrong objection, whereas top reps pause longer, probe to clarify, and maintain normal speaker-switch cadence."
         src: https://www.gong.io/blog/handling-sales-objections
+      - id: SALES-587
+        subdomain: product_demo
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: b2b_sales_ae
+        if: Conducting scheduled virtual B2B sales meetings over Zoom, Microsoft Teams, or Google Meet.
+        forbid: DO NOT keep your webcam turned off during scheduled remote discovery, demo, or closing calls even if buyers join audio-only.
+        unless: Low-bandwidth cellular field connections, cold outbound phone calls, or 5-minute ad-hoc logistical phone check-ins.
+        instead: Join with your webcam active from second one and casually invite buyers onto video where comfortable so you can read live facial reactions and skepticism.
+        why: Without visual feedback, reps miss micro-expressions of confusion, disengagement, or price flinching, preventing real-time objection surfacing before the buyer shuts down.
+        proof: Gong Labs research on remote B2B video sales meetings found that active webcam usage correlates with win rates up to 94% higher than calls conducted without webcams.
+        src: https://www.gong.io/blog/how-video-really-impacts-remote-sales-in-2020-according-to-data
       - id: SALES-402
         subdomain: multi_threading
         tier: S
@@ -1823,6 +1986,22 @@ stages:
         why: Desperation clients consume disproportionate senior management energy, wreck team morale, crowd out right-fit pipeline work, and almost always end in write-offs or painful mid-project terminations.
         proof: "2Bobs ('Firing a Client' & 'Maintaining the Expert Position...After the Sale'): David C. Baker notes almost every client you later have to fire showed obvious warning signs at signing that sales optimism ignored under pipeline pressure."
         src: https://2bobs.com/podcast/firing-a-client
+      - id: SALES-583
+        subdomain: multi_threading
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: b2b_sales_ae
+        if: Progressing a mid-market or enterprise opportunity beyond initial discovery or first product demo.
+        forbid: "NEVER advance a deal past demo with a single point of contact without asking \"Who else gets hurt if this fails?\" and multi-threading."
+        unless: "Sub-$5K single-team tactical tools purchased on an individual manager's discretionary card without committee or procurement review."
+        instead: Map executives, managers, influencers, and technical evaluators by asking who owns downstream workflows and failure risk, and engage at least 3 buyer-side stakeholders with persona-tailored value.
+        why: Single-threaded deals collapse silently when an internal champion gets overruled in finance meetings, changes roles, or cannot defend cross-functional risk to procurement.
+        proof: "Gong Labs data proves closed-won deals include 67% more buyer contacts (at least 3 stakeholders in mid-market/enterprise) and deals lacking a decision-maker are 233% less likely to close, confirming 30MPC and John Barrows' mandatory multi-threading playbooks."
+        src: https://www.gong.io/resources/guides/the-data-backed-guide-to-multi-threading-and-team-selling
       - id: SALES-486
         subdomain: price_anchoring
         tier: A
@@ -1887,6 +2066,22 @@ stages:
         why: Chasing bad backlog during a slowdown lowers win rates, spikes non-billable BD overhead, and traps technical staff on slow-paying, litigious projects that destroy liquidity and E&O insurability.
         proof: "Citrin Cooperman's analysis of the Deltek Clarity A&E Study shows median backlog dropped nearly 3 months to 6.33 months while pursuit volume yielded diminishing win rates, and Mark Blankenship's 100-point Project Evaluator proves one bad 'C'-client project wipes out margins via 120-day AR and claims."
         src: https://www.citrincooperman.com/In-Focus-Resource-Center/Financial-Performance-for-Architecture-Engineering-Firms-at-an-Inflection-Point
+      - id: SALES-575
+        subdomain: discovery
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: b2b_sales_ae
+        if: Starting the opening minutes of a first B2B discovery call with an executive, VP, or busy department head.
+        forbid: "DO NOT ask broad, publicly Googleable discovery questions such as \"Tell me about your company\" or \"What do you guys do?\""
+        unless: Stealth-mode startups or private subsidiaries with zero verifiable public web, LinkedIn, or press footprint.
+        instead: Complete a 5-minute pre-call review of company triggers, filings, and job postings, then open with a sharp hypothesis connecting a known trigger to operational pain and impact.
+        why: "Burning live discovery minutes on basic fact-finding signals laziness and disrespect for the buyer's calendar, draining executive patience before you ever reach quantified business pain."
+        proof: John Barrows (JB Sales) highlights that asking questions answerable via a 5-minute Google or LinkedIn search kills executive credibility, while 30MPC (Nick Cegelski & Armand Farrokh) shows hypothesis-led openers accelerate movement into impact discovery.
+        src: https://www.badgermapping.com/blog/john-barrows-sales-process-techniques/
       - id: SALES-445
         subdomain: curious_demo_qualification
         tier: B
@@ -1936,7 +2131,7 @@ stages:
   - stage: 04_demo_poc_product_fit
     title: 4. Demo, POC, Free Trial & Enterprise Product Fit
     criterion: POC Win Rate %, Sales Cycle Days, Technical Sign-Off
-    count: 30
+    count: 32
     diamond_s3: 5
     walls:
       - id: SALES-314
@@ -2258,6 +2453,22 @@ stages:
         why: "Buyers do not view themselves as in an active sales cycle during call one, and feature demos force buyers to connect product capabilities to ROI themselves—causing silent stalls (\"revisit in Q4\") when momentum seems high."
         proof: "Gong Labs' analysis of 28,833 closed deals showed the top 20% fastest-closing deals spent 53% more time discussing next steps on the first meeting (later calls showed no duration effect), while a Gong Labs study of 8,382 deals showed feature-focused calls sharply reduced follow-up booking rates (e.g., Devin Reed's $83K deal flatlined after 5 months of feature demos)."
         src: https://www.gong.io/blog/short-sales-cycle
+      - id: SALES-580
+        subdomain: product_demo
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: b2b_sales_ae
+        if: Explaining product capabilities, architecture, or case studies during live B2B discovery or demo calls.
+        forbid: DO NOT speak in uninterrupted monologues longer than 2 minutes 30 seconds or dominate more than 50% of call talk time.
+        unless: One-to-many broadcast webinars, formal RFP oral presentations with fixed Q&A blocks, or asynchronous recorded Loom walkthroughs.
+        instead: Maintain a 43:57 to 46:54 talk-to-listen ratio, pause every 90–120 seconds for a buyer check-in question, and accelerate back-and-forth speaker switches in the second half of demos.
+        why: Extended seller monologues cause remote buyers to multitask and tune out, hiding silent objections until the prospect ghosts after the call ends.
+        proof: Gong Labs benchmarks show winning calls hold a 43:57 overall (46:54 discovery) talk-to-listen ratio, keep longest seller monologues under 2 minutes 30 seconds, and increase speaker switches per minute by 36% in the second half of winning demos.
+        src: https://www.gong.io/blog/talk-to-listen-conversion-ratio
       - id: SALES-198
         subdomain: saas_demo_pain_framing
         tier: B
@@ -2318,6 +2529,22 @@ stages:
         why: Forcing a live sales gate over deep-dive documentation or trial access adds friction that causes busy technical buyers to disqualify the product entirely without ever evaluating it.
         proof: "HN veteran thirdsun in \"My Losing Battle with Enterprise Sales\", stating that mandatory sales guidance without an optional self-serve deep dive usually results in dropping the product from consideration."
         src: https://news.ycombinator.com/item?id=19007221
+      - id: SALES-579
+        subdomain: product_demo
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: b2b_sales_ae
+        if: Conducting a live B2B product demonstration after discovery or during a combined discovery-and-demo call.
+        forbid: "NEVER launch into a sequential 20-minute \"harbor tour\" walking through every product screen and feature from login to settings."
+        unless: Post-sale customer onboarding, administrator training, or deep technical sandbox certifications requested after commercial selection.
+        instead: "Deliver a focused ~5-minute tailored walkthrough—or Solution Mapping demo—covering only the 2 to 3 features tied directly to the buyer's stated pain points in priority order."
+        why: Touring every tab buries the high-value workflow in irrelevant UI clutter, forces the seller into long monologues, and lets buyers leave without seeing their own urgent problem solved.
+        proof: 30MPC prescribes capping initial product tours at ~5 minutes and John Barrows limits demos to 2–3 pain-mapped features, backed by Gong Labs data showing feature-dump early calls tank follow-ups while winning demos elicit 28% more buyer questions.
+        src: https://www.gong.io/blog/sales-demos
       - id: SALES-426
         subdomain: ringi_enablement_collateral
         tier: B
@@ -2336,8 +2563,8 @@ stages:
   - stage: 05_pricing_packaging
     title: 5. Pricing Architecture, Packaging & Unit Economics
     criterion: ACV, Gross Margin %, LTV/CAC, Bracket Economics
-    count: 120
-    diamond_s3: 37
+    count: 125
+    diamond_s3: 39
     walls:
       - id: SALES-470
         subdomain: pricing_power
@@ -2621,6 +2848,22 @@ stages:
         why: Percentage-of-cash retainers punish your firm financially when a candidate accepts below-estimate cash for larger equity upside and expose you to client skepticism over whether you are pushing comp up solely to pad your final invoice.
         proof: "The Good Search (TGS) and Egon Zehnder highlight two structural flaws in 30%-33.3% cash fees (incentive to inflate salary + complexity blindness) and note $75,000-$100,000 minimum fee floors; Korn Ferry's FY26 10-K (Note 1, p. F-12) and Heidrick's FY24 10-K (Note 3, p. 50) rely on 1/3 TCC plus explicit uptick billing."
         src: https://tgsus.com/executive-search-blog/executive-search-fees-search-firm-pricing/
+      - id: SALES-589
+        subdomain: ai_seat_compression_churn
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: saas_growth_lead
+        if: Pricing B2B SaaS products that embed AI agents, copilots, or workflow automation capable of replacing manual operator seats inside customer organizations.
+        forbid: "DO NOT copy competitors' pure per-seat subscription pricing as your primary value metric when AI or automation reduces customer headcount."
+        unless: Pure human-presence collaboration tools (e.g., video conferencing or employee directories) where utility strictly scales with total active employees.
+        instead: "Decouple revenue from human headcount via hybrid pricing—combining a base platform fee or unlimited seats with metered AI credits (like Clay's rollover credits) or per-resolution pricing."
+        why: Under pure per-seat pricing, delivering 5x AI productivity cuts a client team from 5 seats to 1, causing an ~80% contract contraction at renewal even when the customer loves the product—turning product success into NRR erosion.
+        proof: "Kyle Poyar's 2025 State of B2B Monetization survey (240 software/AI firms) reports pure seat pricing fell from 21% to 15% and flat-fee from 29% to 22% as hybrid rose from 27% to 41%; Klarna's AI push raised ARR/employee from $575k to $1M while shrinking staff, punishing seat-only vendors at renewal."
+        src: https://www.growthunhinged.com/p/2025-state-of-b2b-monetization
       - id: SALES-015
         subdomain: b2b_agency_pricing
         tier: A
@@ -2882,6 +3125,22 @@ stages:
         why: "Marketing a \"breach guarantee\" overrides standard MSA limitation-of-liability disclaimers and can legally reclassify an MSSP as an unlicensed insurer; one catastrophic client ransomware claim exceeding vendor exclusions will bankrupt the agency."
         proof: Legal and insurance analyses by Brad Gross and Wes Spencer highlight that unlicensed self-funded warranties acting as breach insurance can violate state insurance laws while creating uncapped balance-sheet exposure if vendor exclusions deny a client payout.
         src: https://www.itbusinesspodcast.com/guests/bradley-gross/
+      - id: SALES-572
+        subdomain: channel_unit_economics
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: home_service_owner
+        if: Allocating digital marketing budgets across drain/tune-up leads, HVAC/sewer replacements, and Meta vs. Google Search channels
+        forbid: NEVER set one blended marketing CAC cap or identical pricebook offer across low-ticket service repairs, high-ticket replacements, and price-sensitive social channels.
+        unless: All marketed services share a narrow average ticket band and identical conversion rate across channels.
+        instead: Set service-line CAC ceilings (e.g., 10% of ticket = $1,500 allowable CAC on a $15,000 sewer/HVAC replacement vs. ~$20 on a $200 drain call) and deploy channel-specific pricebook offers for price-conscious Meta leads.
+        why: Blended CAC budgeting forces you to under-bid against competitors on $10K–$20K replacement jobs (where high CAC still nets massive gross profit dollars) while incinerating cash on cheap tune-up/social leads whose low average ticket cannot cover acquisition plus dispatch overhead.
+        proof: "John Wilson (Owned and Operated: \"Turn Your Average Ticket Into a Marketing Advantage\") proves blanket CAC caps starve $15,000 replacement campaigns ($1,500 allowable CAC at 10%) while overpaying for $200 drain calls, and reports Meta leads require channel-adjusted pricebooks to stay margin-positive."
+        src: https://www.ownedandoperated.com/post/turn-your-average-ticket-into-a-marketing-advantage
       - id: SALES-335
         subdomain: mobile_app_monetization
         tier: S
@@ -3264,6 +3523,23 @@ stages:
         why: Linking fees to final construction cost creates a perverse penalty for helping clients save money and forces hundreds of uncompensated redesign hours when contractor bids come in over budget.
         proof: "Monograph's fee estimating guide (Robert Yuen) highlights that AIA B101-2017 switched % fees to the owner's approved budget at signing specifically to stop clients from clawing back earned fees after Value Engineering, as a raw % fee penalizes a 10%-fee architect $50,000 for saving a client $500,000 in construction cost."
         src: https://monograph.com/blog/architectural-engineering-fee-estimating-guidelines
+      - id: SALES-573
+        subdomain: financing_dealer_fee_margin_protection
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: omitted
+        geo: US
+        role: home_service_owner
+        if: Presenting monthly payment financing options on residential HVAC, plumbing, or garage door replacements
+        forbid: "NEVER offer 0% APR promotional consumer financing without pre-baking the lender's ~10%+ dealer fee into your equipment pricebook and restricting plan mixes by margin tier."
+        unless: The customer selects a low-fee standard APR loan whose dealer fee is under 2% or already factored into a cash-equivalent base price.
+        instead: Lead with monthly payment options and good-better-best tiers on every ticket, lock eligible loan plans in software by margin tier, and uplift equipment pricing by the average merchant fee (e.g., Price / (1 - 0.10)).
+        why: "Technicians love closing with 0% APR because it kills sticker shock, but if the 10%–15% merchant fee isn't embedded in the pricebook, every \"easy\" financed install quietly transfers your entire net profit margin to the finance lender."
+        proof: "Python simulation verified against Tommy Mello / ServiceTitan Integrated Financing benchmarks: on a $12,000 job, an unbaked 10% 0%-APR dealer fee ($1,200) halves 20% net profit ($2,400->$1,200) and wipes out 100% of net profit at 45% GM / 35% SG&A ($1,200->$0), whereas fee-adjusted pricebooking (`$13,333`) preserves margin while capturing ServiceTitan's 16% average-ticket lift and 32% top-tier close rate."
+        src: https://www.servicetitan.com/blog/consumer-financing-myths
       - id: SALES-010
         subdomain: agency_unit_economics_pricing
         tier: A
@@ -3796,6 +4072,38 @@ stages:
         why: A single fixed price on an undefined creative brief forces you to either over-pad and lose on sticker shock, or under-pad and absorb 100% of discovery ambiguity out of delivery margin.
         proof: "Blair Enns and David C. Baker (2Bobs \"Phase Your Client Engagements\") and Karl Sakas show paid discovery phases plus value-anchoring prevent severe estimation blowouts on ambiguous creative engagements."
         src: https://2bobs.com/podcasts/phase-your-client-engagements
+      - id: SALES-590
+        subdomain: ai_workflow_negative_margin
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: saas_growth_lead
+        if: Packaging autonomous AI agents for variable-complexity workloads such as long-document parsing, multi-step research, or recursive security scanning.
+        forbid: "NEVER sell uncapped \"per-workflow\" or \"adaptive flat-rate\" AI agent tiers without hard token/credit ceilings or internal unit-margin telemetry."
+        unless: Deterministic sub-cent inference tasks where worst-case token and tool-call ceilings per workflow remain strictly below 5% of unit price.
+        instead: Enforce hybrid credit caps (base platform fee + metered credit tiers with explicit overage or rollover rules) and monitor per-run LLM COGS before quoting fixed workflow rates.
+        why: Complex agent runs can vary 10x–50x in inference and tool-call duration; uncapped flat workflow pricing turns your heaviest power users into negative gross-margin liabilities as LLM API bills outrun subscription revenue.
+        proof: "Kyle Poyar & Manny Medina's analysis of 60+ AI agent companies on Growth Unhinged (\"A new framework for AI agent pricing\", where 75% of 175 Paid.ai signups lacked pricing clarity) documents negative gross-margin reversals on uncapped complex workflows like long-doc parsing (Icertis) and security scans (XBOW)."
+        src: https://www.growthunhinged.com/p/ai-agent-pricing-framework
+      - id: SALES-591
+        subdomain: pure_ubp_volatility_trap
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: saas_growth_lead
+        if: Transitioning a B2B SaaS pricing model away from legacy per-seat subscriptions toward AI-aligned or consumption-based monetization.
+        forbid: DO NOT jump from per-seat pricing straight to pure pay-as-you-go (PAYG) or bespoke outcome-only pricing before proving clean attribution and buyer budget predictability.
+        unless: Metered developer infrastructure commodities (e.g., cloud compute, SMS, or payment rails) where pure usage billing is already standard procurement behavior.
+        instead: "Adopt a structured hybrid model—pairing a predictable subscription platform fee (or core seats) with included AI credits or standardized resolution add-ons (like Intercom's $0.99 per Fin AI resolution)."
+        why: Pure PAYG exposes ARR to rapid customer throttling during macro slowdowns and alarms enterprise procurement with uncapped bills, while bespoke outcome pricing stalls in attribution disputes and unscalable custom contracts.
+        proof: "Kyle Poyar's 3,000+ company UBP survey (\"The state of usage-based pricing in SaaS\") shows pure UBP adoption cooled from 46% to 41% as usage firms decelerated faster in slowdowns, and his 2025 survey of 240 firms found outcome-based pricing remains out of reach for 95% of the market."
+        src: https://www.growthunhinged.com/p/the-state-of-usage-based-pricing
       - id: SALES-091
         subdomain: price_framing_and_anchoring
         tier: B
@@ -3988,7 +4296,7 @@ stages:
   - stage: 06_negotiation_closing
     title: 6. Negotiation, Discounting, Procurement & Comp
     criterion: Close Rate %, Realized Discount %, Cash Upfront %
-    count: 83
+    count: 86
     diamond_s3: 17
     walls:
       - id: SALES-106
@@ -4484,6 +4792,22 @@ stages:
         why: Software estimation without inspecting underlying data models and edge cases shifts 100% of unknown-unknown risk onto the agency, collapsing your Average Billable Rate (ABR) and wiping out project margin mid-build.
         proof: "Jakob Wolitzki (Deltologic) mandates an upfront discovery/audit step to map legacy systems, data flows, and API bottlenecks before committing to fixed estimates; 2Bobs (Blair Enns & David C. Baker) and Jason Swenk similarly require paid discovery (\"Foot-in-the-Door\") to separate thinking from execution."
         src: https://2bobs.com/podcast/if-i-were-starting-a-new-firm
+      - id: SALES-586
+        subdomain: procurement
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: b2b_sales_ae
+        if: Closing mid-market or enterprise B2B opportunities requiring security review, MSA redlines, and vendor onboarding.
+        forbid: DO NOT wait for verbal selection to start InfoSec, legal, and procurement reviews sequentially one after another.
+        unless: Low-ACV click-through standard terms of service with zero security questionnaires or custom legal redlines.
+        instead: Pre-wire procurement early by building a joint work-back schedule with your champion and initiating InfoSec, Legal, and Procurement tracks in parallel before verbal sign-off.
+        why: "Running security, legal redlines, and procurement vendor setup back-to-back routinely adds weeks of unforecasted delay, pushing verbally \"won\" deals past quarter-end into frozen budgets."
+        proof: "30 Minutes to President's Club (Nick Cegelski & Armand Farrokh) procurement playbook identifies late sequential reviews as a primary cause of quarter-end slip, reinforced by Gong Labs data showing deals lacking full decision-maker alignment are 233% less likely to close."
+        src: https://www.30mpc.com/blog/how-to-build-your-own-sales-process
       - id: SALES-035
         subdomain: Enterprise Procurement & Contract Compliance
         tier: A
@@ -4841,6 +5165,22 @@ stages:
         why: Mid-search scope creep—turning a regional VP search into a global COO mandate—plus unbilled sign-on buyouts and absorbed psychometric/travel expenses silently erodes 15%-30% of partner realization on completed placements.
         proof: Riversmeet Advisory highlights severe fee variance in investment/PE searches from ambiguity around forfeited-award buyouts and variable bonuses, while Korn Ferry (FY26 10-K) and Heidrick & Struggles (FY24 10-K) pair 1/3 TCC retainers with separate indirect-expense percentages and explicit uptick fees.
         src: https://riversmeetadvisory.com/guides/executive-search-fees
+      - id: SALES-585
+        subdomain: pricing_negotiation
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: b2b_sales_ae
+        if: Presenting commercial proposals or responding to early budget resistance in B2B deal negotiations.
+        forbid: "NEVER volunteer the word \"discount\" unprompted or grant price concessions without extracting an explicit commercial give-get."
+        unless: Published multi-seat volume brackets or standardized non-profit/academic rate tables mandated by company pricing policy.
+        instead: "Anchor price against quantified Cost of Inaction, trade any concession strictly for term length, faster signature, or scope expansion, and use personal \"I\" framing (\"How can I ask my CFO...\")."
+        why: "Introducing \"discount\" unprompted signals that list price is inflated, destroys pricing integrity, and trains procurement to stall until quarter-end for deeper margin cuts."
+        proof: "Gong Labs call analysis shows saying \"discount\" on a sales call correlates with a 17% drop in likelihood to close, while shifting from corporate \"we\" to personal \"I\" in tense negotiations builds collaborative trust."
+        src: https://www.gong.io/blog/negotiation-skills-techniques
       - id: SALES-103
         subdomain: negotiation_simulator_validation
         tier: B
@@ -5020,6 +5360,22 @@ stages:
         why: With industry overhead rates at 161%-168%, any fee priced below 2.8x direct labor already operates near breakeven on day one and guarantees negative project margin as soon as Construction Administration or minor rework hits.
         proof: "PSMJ's 2026 A/E Financial Performance Benchmark Survey (320+ firms) reports a median Operating Overhead Rate of 167.6% (meaning 2.68x breakeven before profit) against a median achieved Net Direct Labor Multiplier of 3.43x (target 3.29x), while Deltek Clarity reports 161.3% overhead (2.61x breakeven)—leaving zero margin below 2.8x."
         src: https://go.psmj.com/blog/2026-ae-financial-performance-benchmark-survey-report-what-the-latest-industry-data-reveals
+      - id: SALES-582
+        subdomain: deal_progression
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: b2b_sales_ae
+        if: "A prospect asks at the end of a call to \"just send me a proposal/quote and I will review it with the team.\""
+        forbid: "NEVER accept \"send me a proposal\" at face value and email pricing without scheduling a live next-step review on the call (BAMFAM)."
+        unless: Self-serve checkout flows or regulated public-sector RFP portals that legally prohibit direct vendor review calls post-submission.
+        instead: "Use John Barrows' conditional pushback to confirm what must be in the proposal and lock a specific calendar date, time, and stakeholder invite for the live walkthrough before hanging up."
+        why: Sending an unanchored quote reduces your solution to a stripped-down price sheet, lets competitors anchor evaluation criteria, and forfeits momentum into endless email tag.
+        proof: "30MPC (BAMFAM: Book A Meeting From A Meeting) and John Barrows warn unscheduled proposals vanish into black holes, while Gong Labs shows skipping next steps drops close rates up to 71% (~5% vs ~20%), whereas specific date/time CTAs hit a 37% booking rate and fastest deals spend 53% more time on next steps in meeting 1."
+        src: https://www.gong.io/blog/driving-next-steps-isnt-enough-this-is-what-really-moves-deals-forward
       - id: SALES-488
         subdomain: price_anchoring
         tier: A

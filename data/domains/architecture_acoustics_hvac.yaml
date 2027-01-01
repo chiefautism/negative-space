@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Building Physics, Acoustics & HVAC
 focus: Thermal bridging, dew-point condensation, Legionella, room modes & fire codes
 stats:
-  total: 153
+  total: 166
   code_provable: 17
-  informal_only: 136
-  diamond_s3: 26
+  informal_only: 149
+  diamond_s3: 32
 walls:
   - id: ARCH-157
     subdomain: partition_sound_transmission
@@ -247,6 +247,66 @@ walls:
     why: "Because the prime firm remains vicariously liable to the project owner for the entire design team's work, capping a subconsultant's liability shifts all damages above that cap onto the prime's balance sheet and risks voiding E&O coverage."
     proof: "DesignPro Insurance Group risk manager Eric O. Pempus, FAIA, Esq., warns that prime A/E firms carry vicarious liability to the owner for subconsultant errors and that granting a subconsultant an unmatched LoL cap can trigger the prime E&O policy's 'liability assumed by contract' exclusion, leaving the prime uninsured for the excess damages."
     src: https://www.designproins.com/blog/2025/should-a-prime-professional-a-e-limit-the-liability-of-their-consultants
+  - id: ARCH-206
+    subdomain: vapor_control
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Designing or insulating an exterior framed wall assembly that uses low-permeance continuous exterior foam or foil-faced sheathing
+    forbid: NEVER install a Class I interior vapor barrier (6-mil polyethylene, <=0.1 perm) inside an exterior wall that already has low-permeance exterior rigid foam (<1.0 perm) or foil-faced sheathing.
+    unless: Extreme cold-storage or natatorium enclosures engineered specifically as dual-side vapor-tight cold boxes with zero liquid intrusion paths
+    instead: Omit interior polyethylene sheeting and allow inward drying through drywall painted with Class III latex paint (1.0–10 perms) or a smart vapor retarder matched to the climate zone.
+    why: Any incidental rainwater, framing moisture, or air-leakage condensation entering the stud cavity gets trapped between two impermeable barriers with no drying path to either side, driving rapid OSB decay and hidden structural mold.
+    proof: Dr. Joe Lstiburek (Building Science Corporation, BSI-073 & BSD-106) documents that pairing <=0.1 perm interior 6-mil poly with <0.1 perm foil-faced or low-perm foam creates a moisture sandwich that traps construction moisture and condensation until studs rot.
+    src: https://www.buildingscience.com/documents/building-science-insights-newsletters/bsi-073-macbeth-does-vapor-barriers
+  - id: ARCH-207
+    subdomain: vapor_control
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Building an air-conditioned home in mixed or hot-humid climates using absorbent reservoir claddings (brick veneer, manufactured stone, or 3-coat stucco)
+    forbid: NEVER place 6-mil polyethylene sheeting (<=0.1 perm) or vinyl wallpaper on the interior side of air-conditioned walls clad with reservoir materials like brick, stone, or stucco.
+    unless: Un-air-conditioned structures in severe sub-arctic climates (IECC Zone 7–8) with vapor-open non-reservoir claddings where outward winter vapor diffusion dominates
+    instead: Use vapor-open interior finishes (standard gypsum + latex paint at 1–10 perms) paired with a ventilated rainscreen drainage gap behind the reservoir cladding to exhaust solar-heated vapor outward.
+    why: Solar radiation heats rainwater stored inside porous reservoir cladding, reversing the vapor gradient inward; when that hot moisture hits the air-conditioned interior polyethylene sheet, it condenses into liquid water inside the wall cavity.
+    proof: Building Science Corporation (BSD-106 & BSI-073) shows rain-soaked brick or stucco heated by sun drives massive inward vapor pressure that condenses directly onto AC-chilled <=0.1 perm interior poly, rotting bottom plates and sheathing.
+    src: https://www.buildingscience.com/documents/digests/bsd-106-understanding-vapor-barriers
+  - id: ARCH-208
+    subdomain: crawlspace_enclosure
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Constructing a crawlspace foundation under a conditioned residence in regions with humid summers or elevated outdoor dew points
+    forbid: NEVER build a vented crawlspace with exterior foundation vents beneath an air-conditioned first-floor deck in humid or mixed climates.
+    unless: Arid desert climates or coastal flood-zone buildings where the crawlspace is elevated on open piers and completely decoupled thermally and mechanically from the conditioned floor above
+    instead: Seal all foundation vents, cover the earth floor with a continuous taped heavy ground vapor barrier, insulate the perimeter foundation walls, and condition or dehumidify the crawlspace as part of the interior envelope.
+    why: Warm, moisture-laden outdoor air cools upon contacting AC-cooled subfloor framing and ductwork, driving relative humidity above 80–100% and causing chronic condensation, fiberglass saturation, mold, and joist decay.
+    proof: Dr. Joe Lstiburek (Building Science Corporation, BSI-009) demonstrates that summer outdoor air entering cooler vented crawlspaces spikes in relative humidity, pushing floor joists above 16% moisture content (mold threshold) and 19% (rot threshold).
+    src: https://www.buildingscience.com/documents/insights/bsi-009-new-light-in-crawlspaces
+  - id: ARCH-210
+    subdomain: hvac_ducting
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Specifying central air conditioning or heat pumps for homes built with tight envelopes (<=3.0 ACH50 down to 0.60 ACH50) and continuous exterior insulation
+    forbid: NEVER size residential HVAC cooling equipment by square-footage rules of thumb (such as 1 ton per 500 sq ft) in airtight high-performance homes.
+    unless: Temporary construction conditioning or legacy uninsulated pre-1970 structures undergoing emergency like-for-like swap prior to envelope retrofits
+    instead: Perform a room-by-room ACCA Manual J load calculation using verified blower-door and glazing specs, then install right-sized variable-capacity (inverter) equipment.
+    why: "An oversized compressor satisfies the thermostat's sensible temperature setpoint in minutes before the evaporator coil stays cold long enough to condense latent moisture, producing a cold, clammy 60%+ RH mold-prone interior."
+    proof: Fine Homebuilding (Whole-Home System Design) and Matt Risinger (The Build Show) report that rule-of-thumb oversizing in <=3 ACH50 to 0.60 ACH50 homes causes short-cycling that leaves indoor relative humidity stuck above 60%.
+    src: https://www.finehomebuilding.com/project-guides/hvac/whole-home-system-design
   - id: ARCH-048
     subdomain: hvac_split_phase_leg_backfeed
     tier: A
@@ -354,6 +414,36 @@ walls:
     why: Using budget spent as a proxy for progress makes an over-budget project at 80% hours burned look 80% complete even when drawings are only 50% done, delaying corrective action until the entire fee is gone.
     proof: "Monograph's WIP reporting analysis (Chris Morgan) notes that teams whose budget consumption outpaces physical deliverables artificially inflate WIP/earned revenue on the income statement while hiding write-offs that later crush realization (which drops to 50%-70% at 61-90 days unbilled)."
     src: https://monograph.com/blog/engineering-firm-wip-reports
+  - id: ARCH-209
+    subdomain: air_sealing_insulation
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Designing a hybrid wall assembly with both cavity fiberglass/cellulose and continuous exterior rigid foam insulation in IECC Climate Zones 4 through 8
+    forbid: NEVER add thin exterior rigid foam (<20% of total assembly R-value in Zones 4–5 or <50% in Zones 6–8) over cavity-insulated walls in cold climates.
+    unless: IECC Climate Zones 1–3 where prolonged winter freezing temperatures do not depress sheathing temperatures below interior dew points
+    instead: Size exterior continuous insulation to meet climate-specific R-value ratios (20%–35% of total R-value in Zones 4–5, and >=50% in Zones 6–8) so structural sheathing stays above the indoor dew point.
+    why: Undersized exterior foam acts as a low-perm outer layer without warming the sheathing enough; indoor humidity leaking into the cavity still hits a sub-dew-point wood sheathing surface and condenses behind the foam.
+    proof: Building Science Corporation (BSD-163 & BSI-100) establishes minimum exterior-to-total R-value ratios—typically 20%–35% in Zones 4–5 (e.g., R-7.5 to R-10 exterior over R-13 cavity) and >=50% in Zones 6–8—to prevent cold-weather sheathing condensation.
+    src: https://www.buildingscience.com/documents/digests/bsd-163-controlling-cold-weather-condensation-using-insulation
+  - id: ARCH-212
+    subdomain: attic_roof_assemblies
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Converting a vented attic beneath dark asphalt shingles into an unvented conditioned attic in hot-humid IECC Zones 1–3
+    forbid: NEVER build an unvented asphalt-shingle roof assembly in hot-humid climates using only vapor-open open-cell foam without a vapor diffusion strategy at the roof deck or ridge.
+    unless: Cold dry climates where roof decks use >=50% exterior rigid foam above the structural sheathing keeping the deck continuously above interior dew point
+    instead: Apply air-impermeable closed-cell spray foam directly to the underside of the roof sheathing (or exterior rigid foam above the deck) or incorporate a vapor-open diffusion vent at the roof ridge per BSC guidance.
+    why: Solar radiation drives rainwater vapor inward through shingle nail holes and sheathing, while vapor-open cavity insulation allows conditioned indoor humidity to migrate upward and condense at the upper ridge deck.
+    proof: Building Science Corporation (RR-0306 & BSI-088) demonstrates that solar vapor drive through asphalt shingles plus night-sky cooling loads moisture upward into unvented roofs, condensing at the ridge unless controlled by closed-cell foam or diffusion vents.
+    src: https://www.buildingscience.com/documents/reports/rr-0306-unvented-roofs-hot-humid-climates-and-asphalt-roofing-shingles
   - id: ARCH-160
     subdomain: thermal_bridging_and_condensation
     tier: S
@@ -816,6 +906,21 @@ walls:
     why: When a project stalls for 3 to 12 months, staff must be reassigned, code requirements shift, and subconsultants raise rates; absorbing the re-familiarization and coordination startup curve uncompensated destroys firm margin.
     proof: "PSMJ Resources' contract playbook ('Prepare Your Contracts for Dysfunctional Projects') specifies a Project Restart Fee of 10% of fee earned to date (or fixed $) for any 30+ day client halt plus $10,000-$20,000 client-team reorientation fees to offset staff reassignment, code drift, and startup-curve burn."
     src: https://go.psmj.com/blog/prepare-your-contracts-for-dysfunctional-projects
+  - id: ARCH-211
+    subdomain: hvac_ducting
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Designing HVAC distribution layouts in residential homes with pitched roofs in cooling-dominated or mixed climates
+    forbid: NEVER locate HVAC air handlers and supply/return ductwork inside an unconditioned, vented attic exposed to exterior summer heat and winter cold.
+    unless: Ductless mini-split / hydronic radiant systems with zero attic air-distribution ducts or mild coastal climates with 100% of ducts buried below deep blown attic insulation inside airtight chases
+    instead: Move the thermal and air boundary up to the roof deck to create a conditioned unvented attic, or route sealed rigid sheet-metal ducts inside conditioned dropped soffits and floor trusses.
+    why: Leaky ducts in 130°F+ unconditioned attics suffer severe conductive losses and depressurize or pressurize the house, sucking humid outdoor air through wall gaps and inflating cooling energy consumption by 20% to 40%.
+    proof: Dr. Joe Lstiburek (BSC, BSI-074 Duct Dynasty) documents ~20% duct air leakage and ~20% conditioning energy penalties in 130°F+ vented attics, echoed by Matt Risinger (The Build Show, video XjI8HyUqe4w) showing dramatic cooling efficiency gains in conditioned attics.
+    src: https://www.buildingscience.com/documents/building-science-insights-newsletters/bsi-074-duct-dynasty
   - id: ARCH-040
     subdomain: building_solar_gain_envelope
     tier: A
@@ -1689,6 +1794,66 @@ walls:
     why: "A single misplaced phrase in an LoL clause strips summary-judgment protection, while missing joinder language lets an owner win a full arbitration judgment against the prime before the subconsultant's liability is ever adjudicated."
     proof: "In Johnson Nathan Strohe, P.C. v. MEP Engineering, Inc. (Colo. 2021, via ConstructionRisk / Kent Holland), an owner won a $1.2M arbitration award against the Architect, who could not join the MEP subconsultant and had the MEP's '$2,000 or 2x fee as consequential damages' LoL cap ruled ambiguous on appeal."
     src: https://www.constructionrisk.com/2022/01/limitation-of-liability-clause-ambiguous-in-engineering-agreement/
+  - id: ARCH-214
+    subdomain: vapor_control
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Selecting continuous exterior rigid foam sheathing for mixed-climate wood-frame walls with interior kraft-faced batts (~0.4 perm) or poly retarders
+    forbid: NEVER install foil-faced polyiso (<0.1 perm) or thick XPS (2 in. at ~0.55 perm) on the exterior of a wall that has an interior Class I/II vapor retarder without checking drying direction.
+    unless: "Exterior-foam-only \"Perfect Wall\" assemblies (BSI-001) where the structural framing cavity contains zero moisture-sensitive insulation or interior vapor retarders and the exterior foam alone exceeds the climate R-value ratio"
+    instead: Select vapor-permeable exterior rigid insulation such as unfaced EPS (~3 perms per inch) or fiber-faced polyiso (~3 perms per inch) or remove the interior low-perm retarder so the wall can dry outward.
+    why: Builders routinely swap EPS for foil-faced polyiso or thick XPS for higher R-per-inch without realizing they just dropped exterior permeance below 0.6 perm, accidentally locking moisture inside a kraft-faced or poly-lined stud cavity.
+    proof: Building Science Corporation (BSI-038 Mind the Gap & BSD-106) reports unfaced EPS and fiber-faced polyiso transmit ~3 perms/in., whereas foil-faced foam (<0.1 perm) and 2-inch XPS (~0.55 perm) act as exterior vapor barriers that trap cavity moisture.
+    src: https://www.buildingscience.com/documents/digests/bsd-106-understanding-vapor-barriers
+  - id: ARCH-215
+    subdomain: cladding_rainscreen
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Installing siding, stucco lath, or manufactured stone veneer over thick continuous exterior rigid foam insulation
+    forbid: NEVER fasten heavy cladding directly through more than 2 inches of exterior foam sheathing (or >1-1/2 inches of foil-faced polyiso for fiber-cement) without furring strips.
+    unless: Lightweight vinyl siding systems explicitly engineered and tested by the manufacturer for direct long-shank blind fastening up to 2 inches of foam
+    instead: Install structural 1x4 wood furring strips fastened through the foam into wall studs with engineered long screws (tested up to 6 inches of foam) and attach the cladding to the furring strips.
+    why: Long fasteners cantilevered through >2 inches of compressible foam deflect downward under cladding weight, creating sagging siding, crushed foam seams, and water-entry gaps while failing to provide a rainscreen drainage space.
+    proof: Building Science Corporation (BSI-038) limits direct cladding attachment through foam to <=2 inches (and <=1-1/2 inches of foil-faced polyiso for fiber-cement), requiring 1x4 wood furring strips over foam thicknesses from 2 to 6 inches.
+    src: https://www.buildingscience.com/documents/insights/bsi-001-the-perfect-wall
+  - id: ARCH-216
+    subdomain: attic_roof_assemblies
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Retrofitting or insulating a traditional vented attic floor in cold snow-load climates (IECC Zones 5–8)
+    forbid: NEVER blow deeper attic floor insulation to stop ice dams without first air-sealing every top plate, plumbing chase, and recessed light fixture.
+    unless: Conditioned unvented roof-deck assemblies where the entire attic air and thermal boundary is sealed directly at the roof sheathing
+    instead: Execute comprehensive ceiling-plane air sealing (canned foam/caulk at all top plates, wire penetrations, soffit drops, and airtight ICAT cans) before blowing R-49 to R-60 loose-fill insulation.
+    why: Air-permeable fiberglass and cellulose insulation cannot stop convective air transport; warm interior air bypasses the insulation through unsealed top-plate cracks and recessed fixtures, heating the roof deck above 32°F while eaves stay frozen.
+    proof: Dr. Joe Lstiburek (BSC, BSI-046 Dam Ice Dam & BSD-102) proves warm indoor air leakage via stack effect melts roof snow even under thick fiberglass batts/loose fill, forming ice dams that force meltwater backward under shingles.
+    src: https://www.buildingscience.com/documents/insights/bsi-046-dam-ice-dam
+  - id: ARCH-218
+    subdomain: mechanical_dehumidification
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Designing mechanical ventilation and moisture control for airtight homes in mixed-humid or hot-humid climates during 65°F–75°F spring and fall weather
+    forbid: NEVER rely solely on a central air conditioner to control indoor humidity in an airtight high-performance home (<=3.0 ACH50) during mild shoulder seasons.
+    unless: Arid climates (e.g., IECC Zone B) where ambient outdoor dew points consistently stay below indoor moisture comfort thresholds year-round
+    instead: Install a dedicated whole-home ventilating dehumidifier (ducted independently or with backdraft dampers) controlled by a dedicated humidistat targeting <=50% indoor RH.
+    why: Tight envelopes trap occupant-generated moisture and ventilation-air humidity, while mild outdoor temperatures prevent the AC thermostat from running the compressor—allowing indoor relative humidity to sit in the 60%+ mold-growth range for weeks.
+    proof: Matt Risinger (The Build Show) and Fine Homebuilding warn that in tight <=3.0 ACH50 homes, mild 68–74°F humid days create zero sensible cooling call, letting indoor RH climb above 60% without dedicated dehumidification.
+    src: https://www.finehomebuilding.com/project-guides/hvac/whole-home-system-design
   - id: ARCH-143
     subdomain: plumbing_client_expectations
     tier: B
@@ -1880,3 +2045,33 @@ walls:
     why: Labor represents 60%-70% of A&E expenses; every week WIP ages, the firm finances client work out of payroll cash while client memory fades, turning hard-earned hours into involuntary write-offs.
     proof: "Monograph's WIP benchmarks (citing professional services CFOs and Zweig Group) show realization decays from 85%-95% (0-30 days unbilled) to 70%-85% (31-60 days), 50%-70% (61-90 days), and 30%-50% (90+ days); monthly WIP reviews cut WIP days by 15-25 within six months and add 1.7 points to profitability."
     src: https://monograph.com/blog/engineering-firm-wip-reports
+  - id: ARCH-213
+    subdomain: flashing_waterproofing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Detailing exterior window trim, horizontal band boards, stucco control joints, or roof-to-wall intersections
+    forbid: NEVER rely on exterior caulk or elastomeric sealant beads as the primary weatherproofing barrier at trim, cladding, or flashing joints.
+    unless: Commercial curtain-wall double-stage silicone expansion joints inspected and re-caulked on an active engineered maintenance schedule
+    instead: Detail gravity-driven, shingle-lapped metal Z-flashings, head flashings, and continuous drainage planes that shed water outward without depending on sealant adhesion.
+    why: Caulk fails under UV radiation and seasonal framing expansion/contraction; once cracked, exterior sealant admits wind-driven rain while blocking the bottom exit path, holding liquid water against wood trim and sheathing.
+    proof: "Journal of Light Construction (Avoiding Stucco Failures) and Building Science Corporation (BSD-105) emphasize that UV degradation and thermal movement inevitably crack sealant beads, turning caulked-only horizontal joints into water-trapping \"buckets.\""
+    src: https://www.buildingscience.com/documents/digests/bsd-105-understanding-drainage-planes
+  - id: ARCH-217
+    subdomain: cladding_rainscreen
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Installing painted wood, cedar shingle, or fiber-cement siding on residential exterior walls
+    forbid: NEVER nail wood or fiber-cement lap siding flat against the WRB without at least a 3/8-inch continuous ventilated rainscreen air gap.
+    unless: Non-absorbent lapped vinyl siding whose hollow profile inherently provides drainage channels and vapor-open relief behind panels
+    instead: Install 3/8-inch to 3/4-inch vertical furring strips or a ventilated drainage mat with screened insect vents at top and bottom to create an uninterrupted capillary break and convective drying channel.
+    why: Capillary surface tension pins wind-driven rainwater tight between flat-nailed siding and the WRB; without airflow behind the boards, wet siding drives moisture through back-primed paint, causing peeling, cupping, and fungal decay.
+    proof: "Matt Risinger (The Build Show) specifies a minimum 3/8-inch air gap (with BSC BSI-038 requiring >=3/16-inch for wood shingles), and Fine Homebuilding (Issue #194) documents ventilated rainscreens preventing premature paint blistering and siding rot."
+    src: https://www.finehomebuilding.com/2008/04/08/keep-siding-dry-with-a-vented-rainscreen

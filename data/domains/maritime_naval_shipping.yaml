@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Naval Architecture & Shipping
 focus: Free surface effect, parametric rolling, bow-door capsizing & Vasa stability
 stats:
-  total: 164
-  code_provable: 33
-  informal_only: 131
-  diamond_s3: 46
+  total: 180
+  code_provable: 36
+  informal_only: 144
+  diamond_s3: 53
 walls:
   - id: SHIP-097
     subdomain: fixed_ballast_freeboard_erosion
@@ -172,6 +172,54 @@ walls:
     why: Free-surface metacentric height loss scales with tank length times beam cubed (L*B^3/12); a single wide slack tank or flooded cargo deck shifts the virtual center of gravity laterally on every roll, whereas halving tank beam with one centerline baffle cuts free-surface loss by 75% (factor of 4).
     proof: WorkSafeBC marine stability physics and NTSB SS El Faro investigation (33 fatalities, 2015), where progressive seawater flooding across cargo decks created massive free-surface effect that destroyed righting levers (GZ) and accelerated capsize.
     src: https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf
+  - id: SHIP-237
+    subdomain: hydrodynamics_channel_navigation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: maritime_officer
+    if: Transiting shallow canals or dredged channels where depth-to-draft ratio (h/T) falls below 1.5 and blockage factor is significant
+    forbid: "NEVER increase canal transit speed to 'power through' crosswind drift or exceed channel speed limits where under-keel clearance (UKC) is tight"
+    unless: "Deep-water open-ocean transit where water depth exceeds twice the vessel's draft and seabed pressure fields vanish."
+    instead: Reduce speed strictly within canal limits (e.g., <=8.64 kt in Suez) and recompute dynamic squat (delta_z proportional to C_B * V^2) before entering restricted reaches
+    why: By Bernoulli continuity under the hull, squat sinkage scales roughly with the square of vessel speed (V^2) and block coefficient (C_B); pushing a 400 m ULCV from 8.6 kt to 13 kt more than doubles squat sinkage, trimming the stern down and stripping away remaining UKC.
+    proof: "Casual Navigation (Kym Hughes) hydrodynamic breakdown & Panama Maritime Authority Ever Given Report: Suez limit was 8.64 knots, yet VDR showed ~12–13 knots, driving severe V^2 squat sinkage and loss of maneuverability before the 400 m ship wedged across the canal."
+    src: https://gcaptain.com/wp-content/uploads/2023/07/Final-Investigation-Report-Ever-Given-23-March-2021.pdf
+  - id: SHIP-239
+    subdomain: stability_cargo_lashing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: maritime_officer
+    if: Operating a container vessel with pronounced bow flare and transom stern in head, following, or quartering swells where wave encounter period approaches half the natural roll period
+    forbid: NEVER assume calm-looking longitudinal swells (head or following seas) are safe from violent rolling simply because beam seas are absent
+    unless: Short-chop waves with wavelengths far below 0.5x ship length where longitudinal GM variation averages out across multiple crests.
+    instead: Run real-time parametric resonance prediction (checking T_encounter ~ T_roll / 2 and wavelength ~ ship length) and alter course or speed immediately before roll amplification exceeds loading-computer limits
+    why: As wave crests and troughs pass along flared hulls, waterplane inertia and GM oscillate periodically at 2x the natural roll frequency (Mathieu instability), pumping energy into extreme 25–30° rolls within a few cycles that shear twistlocks and exceed 19° lashing-bridge limits.
+    proof: DMAIB Maersk Essen Report (25–30° parametric rolls exceeding the 19.18° loading-computer limit, 689 containers lost overboard, 258 damaged) & JTSB ONE Apus Report (>25° parametric rolls, 1,841 containers lost overboard).
+    src: https://dmaib.com/reports/2021/maersk-essen-loss-of-cargo-on-16-january-2021
+  - id: SHIP-244
+    subdomain: damage_stability_flooding
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: EU
+    role: maritime_officer
+    if: Operating roll-on/roll-off ferries or vessels with wide, continuous, unpartitioned cargo decks near or below the main freeboard deck
+    forbid: NEVER sail with unverified bow/stern door closures or allow even shallow sheets of seawater to accumulate across an undivided full-beam vehicle deck
+    unless: Subdivided cargo holds with longitudinal watertight bulkheads where compartment breadth B is cut by >=2x, reducing B^3 free-surface loss by >=8x.
+    instead: Verify bow/visor lock dogs visually and via physical interlocks before clearing berth, and enforce transverse/longitudinal floodable sub-compartment barriers and high-capacity deck scuppers
+    why: Free-surface virtual GM loss scales with the cube of compartment breadth (i = L * B^3 / 12); a thin sheet of water sloshing across an unpartitioned 25 m car deck creates an enormous free-surface moment that wipes out positive GM and flips the vessel in minutes.
+    proof: "Oceanliner Designs (Mike Brady) & Estonian World analyses of Herald of Free Enterprise (1987, 193 fatalities, bow doors left open) and MS Estonia (1994, bow visor failure): water across the wide-open Ro-Ro car deck wiped out transverse stability via free-surface effect within minutes."
+    src: https://estonianworld.com/technology/how-the-sinking-of-ms-estonia-changed-passenger-ships-forever/
   - id: SHIP-043
     subdomain: maritime_wrongful_death_preemption
     tier: S
@@ -540,6 +588,66 @@ walls:
     why: Ultrathermic rods dissociate water into free hydrogen and oxygen and vaporize trapped paint or residual oil inside voids; those gases accumulate at the top of blind compartments and detonate from the arc spark, shattering eardrums and collapsing lungs underwater.
     proof: IMCA Safety Flashes and DAN commercial diving burning advisories document severe pressure-wave concussions, perforated eardrums, and fatalities from trapped H2/O2 and hydrocarbon gas explosions inside unvented underwater structures during oxy-arc cutting.
     src: https://www.imca-int.com/resources/safety/safety-flashes/0504-underwater-explosions/
+  - id: SHIP-233
+    subdomain: ship_electrical_propulsion
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: maritime_officer
+    if: Commissioning or inspecting high-voltage/low-voltage switchboard control wiring on spring-clamp terminal blocks subject to hull and diesel-generator vibration
+    forbid: DO NOT install wire-label banding sleeves partially over crimped ferrules seated inside spring-clamp terminal block gates
+    unless: Screw-clamp or bolted ring-lug terminations verified to torque spec where insulation or label sleeves cannot enter the contact barrel.
+    instead: Verify during build and tug-test PM that label sleeves sit exclusively on wire insulation clear of the ferrule and verify every undervoltage-release (UVR) control wire
+    why: A label sleeve overlapping the ferrule inflates outer diameter, preventing the spring-clamp gate from biting bare metal; hull vibration gradually backs the wire out, opening the UVR control coil circuit and tripping main breakers HR1/LR1 instantaneously.
+    proof: "Sal Mercogliano (What's Going on With Shipping?) & NTSB MIR-25-40: MV Dali lost all power ~3 ship lengths from the Francis Scott Key Bridge when a label-banded ferrule on terminal block 381 backed out, opening the UVR coil circuit and tripping breakers HR1 and LR1."
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf
+  - id: SHIP-234
+    subdomain: ship_electrical_propulsion
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: maritime_officer
+    if: Operating auxiliary diesel generators on low-sulfur MGO inside an Emissions Control Area (ECA) after scrubber or fuel-system modifications
+    forbid: NEVER bypass redundant service/booster pumps to feed online generators continuously via a utility fuel oil flushing pump lacking auto-restart
+    unless: Stationary dockside line flushing alongside a berth with standby generators isolated on an independent service loop.
+    instead: Keep generators on dedicated, redundant service/booster pumps with automatic blackout restart, or restore standard HFO/MGO changeover lineups before restricted-water transit
+    why: A utility flushing pump on the low-voltage bus stops on any transient blackout and stays dead until manually restarted locally in the purifier room; even after switchboard breakers reclose, online generators starve of fuel pressure and trip on underfrequency.
+    proof: "NTSB MIR-25-40 & Sal Mercogliano breakdown: MV Dali fed DG3 and DG4 via an unbacked MGO flushing pump; after the first blackout was cleared by reclosing HR1/LR1, the flushing pump remained off, starving DG3/DG4 at 01:27:04 and causing the fatal second blackout."
+    src: https://www.youtube.com/watch?v=bu7PJoxaMZg
+  - id: SHIP-238
+    subdomain: hydrodynamics_channel_navigation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: maritime_officer
+    if: Navigating an off-center large-beam vessel near a sloped canal bank under strong beam winds
+    forbid: DO NOT swing the rudder repeatedly between hard-over port and hard-over starboard while surging engine RPMs to fight bank-induced yaw
+    unless: Open-water turning maneuvers with unrestricted lateral clearance and steady propulsive inflow over the rudder.
+    instead: Hold steady, measured helm angles with consistent propeller wash over the rudder and use controlled speed reduction plus early centerline alignment before asymmetric flow locks in
+    why: Near a sloped bank, high-pressure bow cushion pushes the bow away while accelerated narrow-gap flow creates intense low-pressure bank suction pulling the stern violently into the bank; rapid hard-over-to-hard-over helm reversals stall flow separation across the rudder blade, destroying restoring torque.
+    proof: "Panama Maritime Authority Ever Given Investigation & Casual Navigation: pilots ordered frantic hard-port/hard-starboard rudder reversals with fluctuating RPMs; stalled rudder flow could not counter bow cushion and stern suction, causing an unrecoverable bank-to-bank yaw swing."
+    src: https://maritimecyprus.com/2023/08/07/panama-issues-report-critical-of-suez-canal-authority-pilots-in-ever-given-grounding/
+  - id: SHIP-242
+    subdomain: bunker_fuel_engineering
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: maritime_officer
+    if: Bunkering HSFO or VLSFO at major hub ports and transferring fresh stem directly into active auxiliary-engine service tanks
+    forbid: DO NOT burn newly bunkered fuel solely on the strength of a passing standard ISO 8217 lab certificate without segregation or advanced screening
+    unless: Distillate MGO stems verified clean by GC-MS and isolated in dedicated flushed service tanks.
+    instead: Segregate new bunkers in empty storage tanks until GC-MS screening clears chlorinated hydrocarbons, phenolics, and DCPD isomers, and retain clean MGO switchover readiness during pilotage
+    why: Standard ISO 8217 tests miss up to 2,000 ppm of organic chlorides (which hydrolyze into hydrochloric acid, stripping lubricity) and unsaturated DCPD isomers (which polymerize into sticky resin), causing fuel-pump plunger seizure and simultaneous auxiliary generator blackouts weeks later.
+    proof: "NorthStandard Singapore Bunker Alert (2022: up to 2,000 ppm chlorinated hydrocarbons seizing fuel pumps and blacking out ships) & VPS/Riviera Houston/Singapore 2023 DCPD crisis (auxiliary engine fuel pump/ICU seizure causing loss of propulsion)."
+    src: https://north-standard.com/insights-and-resources/resources/archive/news/singapore-bunker-contamination-alert
   - id: SHIP-122
     subdomain: offshore_flotation_and_safety_assumptions
     tier: A
@@ -1782,6 +1890,81 @@ walls:
     why: A sudden drop in topside cold-water supply pressure or sticky boiler mixing valve sends near-boiling water straight down the umbilical; deep divers desensitized by cold and pressure suffer severe full-thickness scalds across the torso before topside can kill the pump.
     proof: U.S. Navy and commercial diving hot-water safety bulletins specify inline scald-safe shutoff valves tripping at ~110°F (43°C) and restarting near 95°F (35°C) plus protective thermal undergarments to prevent catastrophic thermal burns from topside heater spikes.
     src: https://www.navsea.navy.mil/Portals/103/Documents/SUPSALV/Diving/4-26_ANU.pdf
+  - id: SHIP-235
+    subdomain: ship_electrical_propulsion
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: maritime_officer
+    if: Transiting narrow bridge channels, pilotage waters, or congested harbor approaches where a single bus fault requires sub-15-second blackout recovery
+    forbid: NEVER leave low-voltage step-down transformer high-voltage breakers in Manual mode instead of Automatic transfer/reclosure during restricted-water passage
+    unless: Dead-ship lockout/tagout maintenance alongside a berth with shore power connected and propulsion secured.
+    instead: Set step-down transformer breakers to Automatic and verify standby generator auto-start/auto-sync interlocks on the pre-departure Engine Room checklist
+    why: Manual-mode transformer breakers force engineers to diagnose and physically reclose switchboard breakers in darkness while steering gear pumps and main-engine cooling-water pumps stop, stretching a 10-second automated recovery into a minute-long propulsion blackout.
+    proof: "NTSB Safety Recommendation M-25-028 (MIR-25-40) & Sal Mercogliano: leaving MV Dali's step-down transformer HV breakers in Manual extended the initial blackout from ~10 seconds to 58 seconds, during which cooling-water loss shut down the main engine."
+    src: https://data.ntsb.gov/carol-main-public/sr-details/M-25-028
+  - id: SHIP-240
+    subdomain: stability_cargo_lashing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: maritime_officer
+    if: Routing a deep-draft, high-GM Ultra-Large Container Vessel (ULCV) through shallow coastal Traffic Separation Schemes (~21–26 m depth) during severe beam storms
+    forbid: NEVER take the shallower inshore TSS lane in storm beam seas relying solely on static under-keel clearance and high initial metacentric height (GM)
+    unless: Deep-water offshore routing where water depth exceeds max combined heave, squat, and roll bilge immersion with margin.
+    instead: "Divert to deeper offshore lanes before storm onset whenever steep shallow-water wave periods match the ULCV's short natural roll period"
+    why: High-GM ULCVs have fast natural roll periods that synchronize with steepened shallow-water beam seas; combined downward heave and extreme roll drives the bilge/keel into intermittent seabed bottom contact, abruptly arresting roll and transmitting violent shock g-loads that snap lashing bridges.
+    proof: "Dutch Safety Board / BSU / MARIN investigation into MSC Zoe (Jan 2019, 21–26 m depth, 6.5 m Hs / 11 m max waves): high-GM roll resonance plus heave caused seabed bottom contact, hull slamming, and green water loads that collapsed stacks and lost 342 containers."
+    src: https://www.marin.nl/en/news/new-insights-msc-zoe-require-further-action-preventing-future-container-loss
+  - id: SHIP-241
+    subdomain: stability_cargo_lashing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: maritime_officer
+    if: Planning deck container stowage tiers and validating lashing-force software inputs prior to departure
+    forbid: NEVER stow unverified, mis-declared, or heavy containers in upper deck tiers above lighter boxes or trust raw shipper weights without SOLAS VGM verification
+    unless: Below-deck cell-guide stowage where vertical steel cell guides carry transverse racking loads directly into hull bulkheads.
+    instead: Enforce strict heavy-low/light-high stack weight stratification, reject unverified VGM boxes before loading, and recalculate lashing-bridge shear/racking loads with actual VGM
+    why: High-tier mass acts on a long lever arm above the hatch cover during dynamic rolling, multiplying transverse racking forces and corner-post compression beyond twistlock shear capacity and turning a single bottom-casting failure into a multi-bay domino stack collapse.
+    proof: "JTSB ONE Apus (1,841 containers lost) & DMAIB Maersk Essen investigations: exceeding lashing calculation tolerances via heavy upper-tier inertial loads and dynamic roll accelerations triggered cascading twistlock shear and cross-bay collapses."
+    src: https://jtsb.mlit.go.jp/eng-mar_report/2024/2022tk0001e.pdf
+  - id: SHIP-245
+    subdomain: damage_stability_flooding
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: maritime_officer
+    if: Navigating heavy storm seas where cargo shift or hold flooding induces a sustained list beyond 15–20 degrees
+    forbid: DO NOT assume main propulsion turbines or diesels will keep running to hold bow-into-seas heading once sustained heel exceeds machinery inclination limits
+    unless: Vessels fitted with dual cross-connected port/starboard deep-well lube-oil suctions rated for >=30° continuous list.
+    instead: Avoid storm core routing early, verify watertight integrity of ventilation trunks and fire dampers before heavy weather, and maintain sump oil levels near maximum design marks
+    why: At extreme sustained heel, oil in the main engine sump pools to the low side and uncovers the lube-oil pump suction bell; loss of lube-oil pressure triggers automatic main-engine trip, leaving the ship dead in the water broadside to hurricane waves while open vents accelerate downflooding.
+    proof: "NTSB/MAR-17/01 (SS El Faro, Oct 2015, Hurricane Joaquin, 33 lost): cargo shift and hold 3 flooding via open ventilation trunks/fire dampers caused a severe sustained list that starved the main engine lube-oil pump of suction, causing fatal propulsion loss."
+    src: https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf
+  - id: SHIP-246
+    subdomain: stability_cargo_lashing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: maritime_officer
+    if: Loading mineral concentrates, nickel ore, or fines-rich bauxite stockpiled outdoors during monsoon or heavy-rain seasons
+    forbid: "NEVER accept a shipper's moisture certificate or IMSBC 'Group C' classification at face value when loading visibly wet ore stockpiles"
+    unless: Dry, shielded cargoes tested below 90% of verified flow-table/Proctor-Fagerberg TML and loaded in dry weather with hatches closed during rain.
+    instead: "Perform repeated shipboard 'can tests' across every barge or truck lot during loading, sample independently for Transportable Moisture Limit (TML), and refuse wet cargo"
+    why: Ship vibration and rolling compact wet granular ore, forcing pore water upward until shear strength drops to zero; the solid turns into a high-density liquid slurry that sloshes across the hold as a lethal free-surface mass, capsizing the bulker in minutes.
+    proof: "IMO CCC.1/Circ.2 & Bahamas Maritime Authority Bulk Jupiter report (Jan 2015, 46,400 t Malaysian bauxite, 18 of 19 crew lost) + Nautical Institute nickel-ore study (>80 seafarers lost): moisture exceeding TML liquefied ostensibly solid cargo into a fatal free-surface slurry."
+    src: https://www.imo.org/en/mediacentre/pressbriefings/pages/38-bauxite-ccc.aspx
   - id: SHIP-100
     subdomain: officer_churn_watchstanding_signals
     tier: B
@@ -1953,3 +2136,63 @@ walls:
     why: Uninsulated exhaust manifolds and turbo casings run at 400-500°C—far above the ~250°C auto-ignition point of diesel and lube oil—so even a pinhole post-maintenance fuel weep atomizes onto a tiny exposed flange gap and flashes into an engine room fire instantly.
     proof: SOLAS Chapter II-2 Reg. 4 mandates insulation of all surfaces above 220°C exposed to flammable oil spray; CHIRP Maritime and TSB/MAIB engine-room fire bulletins link post-overhaul lagging gaps and oil-soaked insulation directly to 400-500°C turbocharger spray fires.
     src: https://assets.publishing.service.gov.uk/media/64dce32e3fde61000d4a53bd/2023-4-MoritzSchulte-ReportAndAnnexes.pdf
+  - id: SHIP-236
+    subdomain: emergency_shiphandling
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: maritime_officer
+    if: Suffering a propulsion or steering blackout while approaching a bridge pier or shoal at harbor transit speeds of 7 to 9 knots
+    forbid: DO NOT rely on transverse bow thrusters above ~3 knots or expect dropped anchors to act as emergency brakes for an 8-knot ship
+    unless: Low-speed berthing or dead-slow canal positioning below 3 knots where bow thrusters retain attached tunnel flow.
+    instead: Order immediate emergency tug arrest, execute rudder commands while steerageway and hydraulic pressure remain, and deploy anchors strictly for last-ditch bow swing rather than linear stopping
+    why: Cross-flow over the hull above ~3 knots deflects and chokes the bow-thruster jet, destroying lateral thrust; meanwhile, anchor windlasses and chain stoppers are engineered for static riding loads, not dissipating the kinetic energy of a 100,000-tonne hull at 8+ knots.
+    proof: "Sal Mercogliano (What's Going on With Shipping?) & NTSB MIR-25-40: MV Dali was moving at ~7–8.6 knots approaching Key Bridge, rendering bow thrusters hydrodynamically ineffective (>3 kt limit) and anchors incapable of arresting momentum in the remaining distance."
+    src: https://www.youtube.com/watch?v=42xJ63KQ0wA
+  - id: SHIP-243
+    subdomain: stability_cargo_lashing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: maritime_officer
+    if: Completing pre-departure stability calculations on high-windage, high-center-of-gravity vessels such as car carriers (PCTCs) or container ships
+    forbid: DO NOT depart berth with single-person, unverified ballast tank entries in the loading computer or initiate hard helm turns on marginal calculated GM
+    unless: Vessels in calm-water tug-assisted dead-slow repositioning with verified pressed-up double-bottom ballast tanks.
+    instead: Mandate independent second-officer verification of physical tank soundings against loading-computer inputs and confirm positive righting-arm (GZ) margin before casting off
+    why: Entering erroneous ballast quantities overstates virtual GM and hides slack-tank free surface losses; when a high-freeboard PCTC enters a sharp channel turn, centrifugal heeling moment overwhelms the deficient righting arm and heels the hull past its downflooding angle in seconds.
+    proof: "NTSB/MAR-21/03 (MV Golden Ray, St. Simons Sound, Sep 2019) & Sal Mercogliano: Chief Officer's ballast data-entry errors left the car carrier with an insufficient righting arm; during a hard starboard turn, centrifugal force heeled Golden Ray 60° to port in under one minute."
+    src: https://www.ntsb.gov/news/press-releases/Pages/NR20210914b.aspx
+  - id: SHIP-247
+    subdomain: hydrodynamics_channel_navigation
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: maritime_officer
+    if: Initiating a turn with ahead propulsion inside a narrow channel, harbor basin, or close to moored vessels and bridge abutments
+    forbid: DO NOT judge lateral clearance strictly by bow swing as if the ship rotates around its geometric center like a wheeled vehicle
+    unless: Moving astern, where the pivot point shifts aft to ~1/4–1/3 length from the stern and bow sweep dominates.
+    instead: Anticipate that the stern sweeps wide in the opposite direction around the forward pivot point (~1/3 length aft of the bow) and verify stern-quarter clearance before applying helm
+    why: "When moving ahead, hydrodynamic resistance shifts the pivot point forward to roughly one-third of the ship's length from the bow, giving the rudder a 2/3-length lever arm that kicks the stern heavily outward toward the outside of the turn and into nearby banks or piers."
+    proof: "Casual Navigation (Kym Hughes, harbor pilot) ship-handling physics series: ahead pivot point sits ~1/3 aft of the bow, causing wide outward stern sweep during channel turns that triggers unexpected stern-bank suction or abutment strikes."
+    src: https://www.youtube.com/watch?v=6NEkdFqt7sU
+  - id: SHIP-248
+    subdomain: damage_stability_flooding
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: EU
+    role: maritime_officer
+    if: Executing close-inshore coastal navigation or relying on two-compartment damage stability certification as an operational safety buffer
+    forbid: DO NOT sail within shoal/rock margins assuming two-compartment damage stability prevents capsize, nor delay abandon-ship decisions until heel approaches 20 degrees
+    unless: Dedicated free-fall stern lifeboats rated for extreme trim/list angles, though compartment-flooding limits still govern survival.
+    instead: Maintain strict ECDIS safety-contour guard zones offshore of coastal reefs and order muster/lifeboat lowering early while list remains well below the ~15–20° davit launch limit
+    why: A longitudinal raking impact tears open 3 to 5 adjacent watertight compartments simultaneously—instantly defeating two-compartment subdivision and flooding main switchboards; meanwhile, once asymmetric flooding heels the hull near 20°, gravity davits on the high side jam or drag boats against hull plating.
+    proof: Oceanliner Designs (Mike Brady) forensic analyses of Costa Concordia (53 m gash breaching 5 compartments vs 2-compartment design standard, instant power/pump loss) and Andrea Doria (~20° list rendering half her lifeboats unusable).
+    src: https://www.youtube.com/watch?v=feWSM4ExgN8

@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Cloud Infrastructure & SRE Outages
 focus: CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure
 stats:
-  total: 241
-  code_provable: 107
-  informal_only: 134
-  diamond_s3: 64
+  total: 247
+  code_provable: 110
+  informal_only: 137
+  diamond_s3: 66
 walls:
   - id: SRE-015
     subdomain: multi_tenant_cloud_covert_channels
@@ -507,6 +507,21 @@ walls:
     why: Unjittered retries amplify recovery load into periodic hammer blows that keep saturated queues and thread pools locked in a self-sustaining metastable failure state.
     proof: "Marc Brooker (AWS / SoCC '23 metastability research) proved mathematically and in production fleets that deterministic backoff phase-locks failing callers into synchronized thundering-herd spikes that sustain metastable outages even after the initial fault clears, whereas Full Jitter flattens retry arrivals."
     src: https://brooker.co.za/blog/resources/mbrooker_socc23_stability.pdf
+  - id: SRE-298
+    subdomain: tls13_0rtt_replay_safety
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: backend_db_engineer
+    if: enabling TLS 1.3 or QUIC 0-RTT session resumption on API gateways, load balancers, or reverse proxies
+    forbid: NEVER accept TLS 1.3 or QUIC 0-RTT early data on non-idempotent state-mutating endpoints (POST/PUT/DELETE payments or writes)
+    unless: the endpoint is strictly idempotent or validated against globally synchronized single-use anti-replay caches before execution
+    instead: restrict 0-RTT early data strictly to safe idempotent reads (GET/HEAD) and reject non-idempotent 0-RTT requests with HTTP 425 Too Early unless guarded by single-use anti-replay tokens
+    why: Because 0-RTT early data is sent before the server verifies handshake freshness, an active network attacker can capture and replay the initial encrypted flight to trigger duplicate database mutations or financial transactions
+    proof: "Cloudflare security engineering deep-dive ('Introducing Zero Round Trip Time Resumption (0-RTT)'): 0-RTT early-data flights lack full handshake freshness and can be replayed across edge nodes by an on-path attacker without decrypting payloads"
+    src: https://blog.cloudflare.com/introducing-zero-round-trip-time-resumption-0-rtt/
   - id: SRE-041
     subdomain: kubernetes_cpu_throttling
     tier: A
@@ -758,6 +773,21 @@ walls:
     why: Removing the new binary from the healthy majority turns a localized 1/N blast radius into an N/N fleet-wide failure, because every node now interprets live incoming new-format flags through the legacy broken code path.
     proof: "SEC Release No. 34-70694 analysis (Quantt): During the Aug 1, 2012 Knight Capital outage, responders uninstalled the new RLP code from the 7 correctly updated SMARS servers, exposing all incoming flagged orders to the defective Power Peg logic across all 8 servers and compounding the >$460M loss."
     src: https://www.quantt.co.uk/resources/how-a-software-bug-destroyed-a-400m-firm-in-45-minutes
+  - id: SRE-297
+    subdomain: http3_quic_transport
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: backend_db_engineer
+    if: enabling HTTP/3 (QUIC over UDP) on public internet edges or enterprise/mobile client APIs
+    forbid: DO NOT disable HTTP/2 TCP fallback or assume HTTP/3 QUIC eliminates all head-of-line stalls and middlebox packet drops
+    unless: traffic is confined to controlled internal datacenter networks with verified UDP firewall and MTU guarantees
+    instead: keep Alt-Svc fallback to HTTP/2 over TCP enabled, deploy DPLPMTUD path MTU discovery, and tune QUIC PING keep-alives shorter than 15-30s middlebox UDP timeouts
+    why: While QUIC eliminates cross-stream TCP head-of-line blocking, stateful firewalls and carrier NATs frequently throttle UDP, purge UDP connection state after 15-30s idle gaps, and black-hole large UDP packets when ICMP Fragmentation Needed is blocked
+    proof: "Cloudflare engineering blog ('The Road to QUIC') & Hussein Nasser HTTP/3 breakdowns: corporate/mobile middleboxes throttle or block UDP, expire stateful UDP NAT tables in ~15-30s, and drop oversized UDP datagrams without ICMP fragmentation signals"
+    src: https://blog.cloudflare.com/the-road-to-quic/
   - id: SRE-004
     subdomain: container_cluster_networking
     tier: S
@@ -1394,6 +1424,22 @@ walls:
     why: Simulate mode suppresses only the HTTP block action, not regex execution; adjacent greedy wildcards cause super-linear PCRE backtracking on ordinary request strings, saturating 100% of request-serving CPU cores and triggering global 502 Bad Gateway failures.
     proof: "Cloudflare July 2, 2019 global outage (27 minutes, 13:42–14:09 UTC, ~80% traffic drop): a single simulate-mode XSS WAF rule reducing to .*.*=.* took 23 steps on \"x=x\" and 4,067 steps failing on 20 chars, pinning HTTP/HTTPS CPUs at ~100% and serving global 502s."
     src: https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/
+  - id: SRE-296
+    subdomain: grpc_http2_load_balancing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: backend_db_engineer
+    if: deploying gRPC (HTTP/2) services across multiple replicas behind an L4 transport-layer load balancer
+    forbid: NEVER rely on default L4 TCP load balancing (kube-proxy ClusterIP or AWS NLB) to balance multiplexed HTTP/2 gRPC calls across scaled pods
+    unless: traffic comes from thousands of independent short-lived clients or MaxConnectionAge forces frequent TCP reconnection across pods
+    instead: route gRPC through an L7-aware proxy (Envoy, Linkerd, Istio) or use headless Kubernetes services with client-side gRPC round_robin/xDS balancing plus server MaxConnectionAge
+    why: "gRPC multiplexes thousands of concurrent RPC streams over a single long-lived HTTP/2 TCP connection; an L4 load balancer hashes only the connection 4-tuple once at TCP handshake, pinning 100% of a client's traffic to one pod indefinitely"
+    proof: "Kubernetes official engineering blog ('gRPC Load Balancing on Kubernetes without Tears') & Hussein Nasser gRPC analysis: L4 kube-proxy pins long-lived HTTP/2 TCP connections 100% to a single backend Pod while newly autoscaled replicas remain idle"
+    src: https://kubernetes.io/blog/2018/11/07/grpc-load-balancing-on-kubernetes-without-tears/
   - id: SRE-005
     subdomain: database_version_arch_migration
     tier: S
@@ -2696,6 +2742,21 @@ walls:
     why: Defenses designed to stop external intruders actively obstruct internal responders during non-malicious control-plane blackouts—locking out unused emergency consoles, breaking SSO paths, and delaying hardware intervention when remote paths are dead.
     proof: "Meta Oct 4, 2021 (~6h outage) and Cloudflare July 2, 2019 (27m outage): Meta engineers were delayed by onsite physical/router hardening, while Cloudflare engineers hit broken Access SSO and auto-disabled idle credentials blocking their global kill-switch."
     src: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
+  - id: SRE-301
+    subdomain: grpc_keepalive_tuning
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: backend_db_engineer
+    if: maintaining long-lived idle gRPC HTTP/2 channels through cloud NAT gateways, AWS NLBs, or stateful firewalls
+    forbid: DO NOT leave gRPC HTTP/2 keep-alive probes unconfigured or mismatched with server EnforcementPolicy across stateful NAT/LB middleboxes
+    unless: connections are short-lived or server-side MaxConnectionIdle closes idle channels well before middlebox NAT timeout
+    instead: configure coordinated client/server HTTP/2 keepalive time and timeout shorter than the middlebox idle eviction threshold, with matching server permit_without_stream settings
+    why: Stateful cloud load balancers silently purge idle TCP flow tables without sending FIN/RST; without coordinated HTTP/2 PING probes, clients block on dead half-open sockets until OS retransmission timeouts, while unmatched pings trigger GOAWAY ENHANCE_YOUR_CALM drops
+    proof: "Kubernetes gRPC load-balancing & production keepalive postmortem analyses: silent middlebox idle flow eviction leaves half-open zombie HTTP/2 sockets hanging indefinitely while overly aggressive client pings trigger server GOAWAY ENHANCE_YOUR_CALM disconnects"
+    src: https://kubernetes.io/blog/2018/11/07/grpc-load-balancing-on-kubernetes-without-tears/
   - id: SRE-140
     subdomain: capacity_headroom_economics
     tier: B
@@ -2760,6 +2821,38 @@ walls:
     why: Cron has no built-in overlap guard; once a slow run overlaps its next schedule, concurrent instances compete for the same locks and IOPS in a self-reinforcing pileup.
     proof: "Linux sysadmin production guides document that a 5-minute cron script slowed past 5 minutes under load spawns overlapping instance #2, #3, etc., amplifying CPU/I/O contention until the host saturates; util-linux flock -n exits immediately when the lock is held."
     src: https://stackharbor.com/en/knowledge-base/cron-prevent-overlap-flock/
+  - id: SRE-299
+    subdomain: tcp_keepalive_and_fd_exhaustion
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: backend_db_engineer
+    if: operating reverse proxies, API gateways, or microservice HTTP servers under persistent keep-alive connections
+    forbid: NEVER leave HTTP keep-alive idle timeouts, maximum concurrent connections, or server request queues unbounded in proxies or app servers
+    unless: an upstream L7 gateway strictly caps total concurrent connections and enforces sub-minute idle connection reaping
+    instead: enforce bounded keepalive_timeout, explicit max-connection caps, sufficient ulimit -n and somaxconn headroom, plus kernel tcp_keepalive probes and ingress load shedding
+    why: Hung clients or silent middlebox drops leave persistent sockets pinned open indefinitely; without strict idle timeouts and concurrency bounds, file descriptors (ulimit -n), kernel socket buffers, and conntrack tables saturate and drop healthy new handshakes
+    proof: "Hussein Nasser Keep-Alive & TCP queue analyses + AWS Builders' Library ('Timeouts, retries, and backoff with jitter'): unbounded hanging sockets exhaust ulimit -n file descriptors, conntrack tables, and worker memory into cascading timeouts and OOMs"
+    src: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
+  - id: SRE-300
+    subdomain: distributed_retry_amplification
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: backend_db_engineer
+    if: configuring client SDKs, gRPC interceptors, or database clients across multi-hop backend service architectures
+    forbid: NEVER configure unjittered fixed-interval retries or multi-layer stacked retries across microservice call chains
+    unless: retries are bounded by a global retry budget (<=10% extra traffic) with full jitter at only one layer of the stack
+    instead: retry at a single boundary layer using capped exponential backoff with full jitter combined with a token-bucket retry budget and circuit breaking
+    why: When N stacked service hops each retry on timeout without jitter, a minor downstream slowdown triggers exponential traffic amplification and synchronized retry waves that prevent the overloaded database or service from draining its queue
+    proof: "AWS Builders' Library ('Timeouts, retries, and backoff with jitter'): stacked unjittered retries multiply traffic exponentially across call hops and synchronize into thundering-herd spikes that keep recovering services pinned down"
+    src: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/
   - id: SRE-283
     subdomain: release_management
     tier: S

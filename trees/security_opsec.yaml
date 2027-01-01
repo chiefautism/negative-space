@@ -3,17 +3,17 @@ title: Cybersecurity, AppSec, Auth, Infra & OpSec
 regime: Regime A — Exploit-Falsifiable (Attack PoC / Red-Team / Threat Model)
 backbone: Auth & Identity -> Input/Parser/Injection -> API/SSRF/Business Logic -> Secrets & Supply Chain -> Network/Cloud/IAM -> OpSec, Detection & Incident Response
 stats:
-  total: 411
-  diamond_s3: 97
+  total: 424
+  diamond_s3: 101
   code_provable: 241
-  informal_only: 170
-  stpa: {omitted: 172, wrong_regime: 174, bad_timing: 36, overdone: 29}
+  informal_only: 183
+  stpa: {omitted: 179, wrong_regime: 178, bad_timing: 37, overdone: 30}
 stages:
   - stage: 01_authn_authz_sessions
     title: 1. Authentication, Sessions, JWT/OAuth, MFA & IDOR
     criterion: Zero Account Takeover, Default-Deny AuthZ
-    count: 66
-    diamond_s3: 6
+    count: 74
+    diamond_s3: 8
     walls:
       - id: SEC-062
         subdomain: os_privilege_portability
@@ -69,6 +69,22 @@ stages:
         why: Without channel binding and EPA enforcement, coerced NTLM machine authentications relayed to ADCS web enrollment yield valid domain-trusted certificates that bypass password policies and MFA via Kerberos certificate authentication.
         proof: "NSA and CISA's October 2023 joint advisory AA23-278A identified ADCS web-enrollment servers as a top systemic misconfiguration enabling unauthenticated NTLM authentication coercion and relay to forge trusted machine or Domain Controller certificates for Kerberos TGT issuance."
         src: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a
+      - id: SEC-606
+        subdomain: electronic_access_control
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: redteam_ciso
+        if: Installing electronic strike or maglock doors controlled by interior passive infrared Request-to-Exit sensors
+        forbid: NEVER mount unshielded passive infrared Request-to-Exit (REX) sensors above doors with exterior-facing gaps.
+        unless: Hermetically sealed door frames with zero gap line-of-sight and mechanical crash-bar egress switches.
+        instead: Replace PIR REX triggers with mechanical push-to-exit bars or shroud sensors with angled baffles and dual-sensor logic.
+        why: PIR sensors detect rapid thermal and motion differentials rather than human presence inside, so exterior temperature plumes trip the strike without a badge.
+        proof: "Darknet Diaries Ep 134 'Deviant' (Deviant Ollam): physical red teamers trigger unshielded interior PIR REX sensors through door gaps using compressed canned air or warmers to release electric strikes from outside."
+        src: https://darknetdiaries.com/episode/134/
       - id: SEC-211
         subdomain: oauth_open_redirect_exfiltration
         tier: A
@@ -97,6 +113,22 @@ stages:
         why: Calling an unrelated mode setter later (e.g., pipe_mode) re-initializes the shared flag word and silently resets reject_remote_clients from true back to false, exposing local pipes over SMB shares.
         proof: tokio-rs/tokio GHSA-7rrj-xr53-82p7 (CVE-2023-22466)
         src: https://github.com/tokio-rs/tokio/security/advisories/GHSA-7rrj-xr53-82p7
+      - id: SEC-608
+        subdomain: physical_hardware
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: redteam_ciso
+        if: Retrofitting electronic access control onto interior doors equipped with mechanical lever handles
+        forbid: NEVER install electronic badge locks on inward-swinging lever doors without latch guards and tight bottom sweeps.
+        unless: Fail-secure deadbolts or exit-side hardware physically shielded behind solid door-frame geometry.
+        instead: Install full-length astragal latch guards, tight under-door sweeps, and shrouded lever hardware that prevents mechanical reach-through.
+        why: An electronic lock only secures the exterior side; exposed gaps and unguarded levers let an intruder actuate the mechanical egress latch directly.
+        proof: "Darknet Diaries Ep 134 'Deviant' (Deviant Ollam): physical assessments routinely defeat electronic badge locks mechanically by reaching through bottom or frame gaps to depress interior levers."
+        src: https://darknetdiaries.com/episode/134/
       - id: SEC-367
         subdomain: latch_guard_and_deadlatch_installation
         tier: S
@@ -235,6 +267,25 @@ stages:
         src: https://www.youtube.com/watch?v=rnmcRTnTNC8
         extra_src:
           - https://www.youtube.com/watch?v=VJ4FDOw9NcI
+      - id: SEC-536
+        subdomain: endpoint_identity_isolation
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: redteam_ciso
+        confirmations: 2
+        if: When enforcing MDM and browser security policies on corporate-managed workstations
+        forbid: NEVER permit employees to sign into personal browser profiles on corporate-managed endpoints that access production or support systems
+        unless: Dedicated unmanaged test machines strictly isolated from corporate SSO, VPN, and production credentials.
+        instead: Enforce MDM browser policies that disable personal profile sync, restrict password-manager extensions, and require managed work profiles.
+        why: Browser cloud sync silently replicates corporate passwords and session state out of MDM-controlled laptops onto unmanaged personal devices and consumer accounts, bypassing enterprise endpoint controls entirely.
+        proof: "Okta Nov 3, 2023 Root Cause postmortem: an employee signed into a personal Google profile in Chrome on an Okta-managed laptop, syncing a support-system service-account username and password to their personal Google account; its subsequent compromise enabled unauthorized access to files of 134 Okta customers from Sep 28 to Oct 17, 2023."
+        src: https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/
+        extra_src:
+          - https://blog.talosintelligence.com
       - id: SEC-007
         subdomain: api_security_graphql
         tier: S
@@ -544,18 +595,6 @@ stages:
         why: Supporting international characters in domain names introduces cross-script homographs and heterographs that appear identical or confusable to users while resolving to different underlying hosts.
         proof: "readme.zh.md (网络 section): cites 'IDN 很疯狂' noting that international characters in domain names mean supporting homographs (同形异义词) and heterographs (异形异义词)."
         src: https://github.com/kdeldycke/awesome-falsehood/blob/main/readme.zh.md
-      - id: SEC-536
-        subdomain: endpoint_identity_isolation
-        tier: S
-        surprisal: 2
-        scope: spec
-        proof_mode: informal_only
-        stpa: omitted
-        if: When enforcing MDM and browser security policies on corporate-managed workstations
-        forbid: NEVER permit employees to sign into personal browser profiles on corporate-managed endpoints that access production or support systems
-        why: Browser cloud sync silently replicates corporate passwords and session state out of MDM-controlled laptops onto unmanaged personal devices and consumer accounts, bypassing enterprise endpoint controls entirely.
-        proof: "Okta Nov 3, 2023 Root Cause postmortem: an employee signed into a personal Google profile in Chrome on an Okta-managed laptop, syncing a support-system service-account username and password to their personal Google account; its subsequent compromise enabled unauthorized access to files of 134 Okta customers from Sep 28 to Oct 17, 2023."
-        src: https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/
       - id: SEC-537
         subdomain: session_token_hygiene
         tier: S
@@ -849,6 +888,22 @@ stages:
         why: Any authenticated domain account can legitimately request TGS tickets for any SPN without triggering privilege alerts, exposing weak or infrequently rotated service passwords to silent offline brute-force recovery.
         proof: "NSA and CISA AA23-278A (2023) highlighted service accounts with SPNs as prime Kerberoasting targets because any valid domain user can request service tickets encrypted with the service account's credential for offline cracking."
         src: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a
+      - id: SEC-607
+        subdomain: electronic_access_control
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: redteam_ciso
+        if: Operating physical badge access control systems for corporate offices, data centers, or restricted labs
+        forbid: DO NOT continue issuing unencrypted low-frequency RFID proximity badges or leave legacy reader fallbacks enabled.
+        unless: Low-security public amenities carrying zero access privilege to restricted rooms or corporate networks.
+        instead: Migrate exclusively to cryptographically authenticated smartcards with mutual authentication and disable legacy low-frequency emulation.
+        why: Static unencrypted badge IDs lack challenge-response cryptography, turning any brief proximity encounter into a permanent physical credential clone.
+        proof: "Darknet Diaries Ep 55 'NoirNet' (Tinker) & Ep 134 'Deviant' (Deviant Ollam): static unencrypted proximity cards broadcast plain identifiers that portable badge cloners capture and replay in seconds."
+        src: https://darknetdiaries.com/episode/55/
       - id: SEC-222
         subdomain: unverified_account_gating
         tier: B
@@ -873,6 +928,22 @@ stages:
         why: "Attackers who have implanted a reader sniffer deliberately DoS the door for 15-20 minutes to frustrate guards, then walk up in a matching integrator shirt offering to \"fix\" the trouble while gaining escorted access."
         proof: "Deviant Ollam (SANS ICS Summit 2018, \"You’re Probably Not Red Teaming\") describes denying service to a sniffed door for 15-20 minutes until guards are frustrated, then arriving in an integrator-logo shirt as the pretext repairman."
         src: https://www.youtube.com/watch?v=S75Fti-7Y9Q
+      - id: SEC-615
+        subdomain: physical_segmentation
+        tier: B
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: redteam_ciso
+        if: Provisioning temporary physical access credentials for vendors, auditors, or short-term facility visitors
+        forbid: NEVER issue unexpiring visitor or contractor badges with blanket access to IDF closets or after-hours zones.
+        unless: Escorted maintenance inside locked server cages with continuous security-team supervision and sign-off.
+        instead: Enforce automatic same-day badge expiration, strict floor-only access profiles, and separate dual-factor locks on all telecom and server closets.
+        why: Flat physical access permissions turn a temporary lobby pass or unreturned contractor badge into unrestricted after-hours access to network closets.
+        proof: "Darknet Diaries Ep 95 'Jon & Brian's Big Adventure' & Ep 41 'Just Visiting': once past reception, unsegmented corridors and unlocked closets gave physical testers direct access to core infrastructure."
+        src: https://darknetdiaries.com/episode/95/
       - id: SEC-600
         subdomain: identity_offboarding
         tier: S
@@ -889,6 +960,70 @@ stages:
         why: Orphaned vendor and ex-employee logins bypass behavioral anomaly rules because they authenticate with legitimate tokens; one forgotten MSP technician account or un-revoked client VPN login gives attackers a quiet, persistent multi-tenant bridge.
         proof: Penetration-test telemetry shows ~41% of successful network break-ins exploit valid existing/stale credentials, while SMB offboarding surveys find 79%–82% of former employees retain active work access; the 2019 Wipro phishing breach pivoted from compromised MSP accounts into a dozen enterprise clients.
         src: https://krebsonsecurity.com/2019/04/experts-breach-at-it-outsourcing-giant-wipro/
+      - id: SEC-604
+        subdomain: physical_perimeter
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: redteam_ciso
+        if: Securing primary building entrances or badge-controlled inner suites against unauthorized physical entry
+        forbid: DO NOT rely on employee politeness or unguarded badge doors without physical anti-tailgating controls.
+        unless: "24/7 staffed security checkpoints physically verifying every entrant's badge on an individual basis."
+        instead: Deploy single-person optical turnstiles or mantraps paired with mandatory visible badge-check enforcement across all staff levels.
+        why: Social norms pressure employees into holding doors for people carrying props or wearing visitor attire, rendering single-swipe badge readers ineffective.
+        proof: "Darknet Diaries Ep 90 'Jenny' (Jenny Radcliffe) & Ep 36 'Jeremy from Marketing' (Tinker): carrying props like boxes or coffee exploits courtesy habits so badged employees hold doors open."
+        src: https://darknetdiaries.com/episode/90/
+      - id: SEC-609
+        subdomain: identity_mfa
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: redteam_ciso
+        if: Protecting corporate SSO, VPN, or privileged cloud consoles with mobile push multi-factor authentication
+        forbid: NEVER deploy push-notification MFA without number-matching and strict consecutive-denial rate limits.
+        unless: Hardware-bound WebAuthn/FIDO2 authenticators that require local physical touch and origin binding.
+        instead: Require FIDO2 phishing-resistant security keys or enforce number-matching prompts with automatic lockout after repeated denials.
+        why: Unbounded approve/deny push notifications turn authentication into an endurance test where user fatigue or support impersonation produces an accidental approval.
+        proof: "Uber (Sept 2022) & Cisco (May 2022 Talos postmortem): adversaries with stolen credentials flooded users with push prompts until exhausted targets tapped Approve."
+        src: https://blog.talosintelligence.com
+      - id: SEC-610
+        subdomain: identity_mfa
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: redteam_ciso
+        if: Configuring multi-factor authentication recovery or primary login factors for workforce, admin, or financial accounts
+        forbid: DO NOT accept SMS text messages or voice calls as an MFA factor for corporate or high-value accounts.
+        unless: Out-of-band regulatory fallback where no smartphone or hardware token exists and privileged actions are blocked.
+        instead: Mandate FIDO2 passkeys, hardware security tokens, or device-bound authenticator apps and strip phone numbers from MFA options.
+        why: SMS authentication delegates enterprise identity security to external telecom support desks vulnerable to social engineering and unauthorized number porting.
+        proof: "Darknet Diaries Ep 112 'Dirty Coms' & Ep 118 'Hot Swaps' (Joseph Harris): attackers manipulate or bribe carrier support to execute SIM swaps, intercepting SMS OTPs directly."
+        src: https://darknetdiaries.com/episode/118/
+      - id: SEC-605
+        subdomain: physical_perimeter
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: redteam_ciso
+        if: Managing back-of-house logistics, loading docks, or facilities maintenance access in corporate or industrial sites
+        forbid: NEVER treat loading docks, utility corridors, or contractor doors as low-risk entrances outside front-desk access policy.
+        unless: Dedicated freight airlocks physically isolated from occupied office floors and network closets.
+        instead: Gate service doors behind monitored badge-plus-PIN readers, auto-closing door alarms, and mandatory guard sign-in regardless of workwear.
+        why: Props and trade attire trigger authority and familiarity biases, allowing intruders to skip reception screening and enter internal zones unchallenged.
+        proof: "Darknet Diaries Ep 40 'No Parking' (Kyle) & Ep 95 'Jon & Brian's Big Adventure' (RedTeam Security): hard hats, high-vis vests, and clipboards let testers walk straight through service doors and restricted facilities."
+        src: https://darknetdiaries.com/episode/40/
   - stage: 02_injection_parsers_memory
     title: 2. Injection, Deserialization, Parser Differentials & Memory
     criterion: Strict Boundary Isolation, Zero RCE
@@ -2858,7 +2993,7 @@ stages:
   - stage: 04_secrets_keys_supply_chain
     title: 4. Secrets Management, CI/CD, Dependencies & Signing
     criterion: Zero Credential Leak, Reproducible Provenance
-    count: 70
+    count: 71
     diamond_s3: 22
     walls:
       - id: SEC-542
@@ -3755,6 +3890,22 @@ stages:
         why: Identical legacy names and version strings silently conflate diverging security-patch backports and incompatible OSI versus source-available licenses, invalidating vulnerability matching and legal compliance gates unless PURLs disambiguate fork lineage.
         proof: "Safeguard (2026) documents post-fork CVE backport gaps between Elasticsearch and OpenSearch, diverging fixes between Redis and Valkey, and SBOM inventory drift where ambiguous identifiers like \"redis 7.2\" fail to distinguish forked codebases unless PURLs are updated."
         src: https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis
+      - id: SEC-614
+        subdomain: secrets_management
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: redteam_ciso
+        if: Deploying internal IT automation scripts, infrastructure runbooks, and shared administrative repositories
+        forbid: DO NOT store plaintext administrative credentials inside internal file shares, automation scripts, or shared wikis.
+        unless: Synthetic placeholder tokens used exclusively in offline training sandboxes with zero production validity.
+        instead: Inject runtime secrets from a hardened vault using short-lived tokens and run continuous secret scanning across shares and scripts.
+        why: Hard assumptions of perimeter trust allow a single compromised contractor session to escalate immediately to full administrative control via internal secret sprawl.
+        proof: "Uber Sept 2022 incident (CISA / industry postmortems): after bypassing MFA on a contractor account, the attacker found hardcoded admin credentials in PowerShell scripts to take over cloud and Slack systems."
+        src: https://cisa.gov
       - id: SEC-527
         subdomain: scanner_test_corpus_hygiene
         tier: B
@@ -3770,7 +3921,7 @@ stages:
   - stage: 05_cloud_iam_lateral_movement
     title: 5. Cloud IAM, Containers, K8s Escape & Network Segmentation
     criterion: Least Privilege Blast Radius
-    count: 40
+    count: 42
     diamond_s3: 12
     walls:
       - id: SEC-018
@@ -4231,6 +4382,22 @@ stages:
         why: Combining broad enrollment ACLs with enrollee-supplied SANs lets any standard domain user mint a cryptographically valid authentication certificate naming a Tier-0 administrator UPN, directly escalating to domain dominance.
         proof: NSA and CISA AA23-278A (2023) documented widespread enterprise ADCS templates allowing low-privileged users to specify arbitrary subjectAltName values without authorized CSR signatures or manager approval, enabling immediate impersonation of privileged UPNs.
         src: https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a
+      - id: SEC-603
+        subdomain: physical_network_access
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: redteam_ciso
+        if: Provisioning wired network drops in public lobbies, reception desks, or unescorted visitor conference rooms
+        forbid: NEVER leave live unauthenticated Ethernet wall jacks active in lobbies, conference rooms, or visitor waiting areas.
+        unless: Isolated guest-only VLAN strictly air-gapped from corporate RFC1918 and internal DNS/DHCP services.
+        instead: Enforce 802.1X port-based NAC with MACsec and place non-operational visitor wall jacks in a dead or shut VLAN until authorized.
+        why: A physical drop-box plugged into an internal jack bypasses internet-facing firewalls and initiates encrypted outbound tunnels from inside the trusted zone.
+        proof: "Darknet Diaries Ep 41 'Just Visiting' (Jack Rhysider, guests JekHyde & Carl): physical pentesters bypassed perimeter security to plant a rogue drop-box on an internal jack for persistent remote access."
+        src: https://darknetdiaries.com/episode/41/
       - id: SEC-380
         subdomain: network_closet_physical_perimeter
         tier: A
@@ -4311,11 +4478,27 @@ stages:
         why: "Internet-exposed RMM portals are the highest-ROI target for ransomware affiliates: a single authentication bypass or compromised third-party extension immediately grants SYSTEM-level remote execution across every client endpoint simultaneously."
         proof: Huntress and CrowdStrike telemetry tracked a 270%–312% surge in RMM tool weaponization, appearing in 14%–24% of security incidents; Huntress documented worm-like ScreenConnect RMM+ extension exploits pushing rogue SCKit clients and session cookie relays across hundreds of endpoints.
         src: https://www.huntress.com/blog/rogue-screenconnect-installations
+      - id: SEC-611
+        subdomain: insider_offboarding
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: redteam_ciso
+        if: Managing employee offboarding, contractor end-dates, and privileged cloud or repository credentials
+        forbid: NEVER leave VPN, contractor, or cloud keys decoupled from automated HR termination triggers or shared across users.
+        unless: Ephemeral break-glass emergency accounts sealed in dual-custody vaults with real-time pager alerting.
+        instead: Bind HRIS termination events to instant IdP/VPN/token revocation and replace shared static secrets with individual short-lived credentials.
+        why: Manual deprovisioning lags and shared credentials create lingering access paths and destroy audit attribution during insider investigations.
+        proof: "Darknet Diaries Ep 178 'Ubiquiti' (Nickolas Sharp insider case): retained VPN and shared AWS/GitHub credentials enabled an insider to exfiltrate source code and mask attribution."
+        src: https://darknetdiaries.com/episode/178/
   - stage: 06_opsec_metadata_ir
     title: 6. OpSec, Metadata Leaks, Logging & Incident Response
     criterion: Zero Forensics Blindness, Clean Containment
-    count: 88
-    diamond_s3: 14
+    count: 90
+    diamond_s3: 16
     walls:
       - id: SEC-423
         subdomain: credential_vault_breach_liability
@@ -4513,6 +4696,38 @@ stages:
         why: "A contract signed by one government agency or tenant grants zero legal authority over a separate landlord or county sheriff's jurisdiction; armed responders treat physical bypass tools as active felony burglary regardless of an executive letter."
         proof: In September 2019, Coalfire pentesters Gary DeMercurio and Justin Wynn were jailed on felony burglary charges at the Dallas County Courthouse (Adel, Iowa) despite written State Court authorization, because local county building owners and sheriff deputies were never notified (charges dropped Jan 2020).
         src: https://krebsonsecurity.com/2020/01/iowa-prosecutors-drop-charges-against-men-hired-to-test-their-security/
+      - id: SEC-612
+        subdomain: incident_response_opsec
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: redteam_ciso
+        if: Conducting live containment and forensic triage for suspected unauthorized data access or extortion threats
+        forbid: DO NOT include unvetted internal developers or system administrators on active incident-response triage channels.
+        unless: External third-party DFIR retainers operating on isolated out-of-band communication channels.
+        instead: Restrict forensic logs, containment plans, and IR war-rooms to an independent security team until insider involvement is ruled out.
+        why: When a privileged insider participates in triage, they observe detection gaps in real time and can alter logs or misdirect forensic hypotheses.
+        proof: "Darknet Diaries Ep 178 'Ubiquiti': Nickolas Sharp joined internal response discussions around the breach he staged, gaining visibility into containment and investigative leads."
+        src: https://darknetdiaries.com/episode/178/
+      - id: SEC-613
+        subdomain: redteam_engagement_safety
+        tier: B
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: LB
+        role: redteam_ciso
+        if: Executing authorized physical penetration tests or third-party facility audits in multi-tenant or dense urban buildings
+        forbid: NEVER initiate physical red-team entries or vendor work without verifying exact street address and tenant boundaries out-of-band.
+        unless: Dedicated single-tenant fenced campuses with unmistakable corporate signage verified on site maps.
+        instead: Require GPS-pinned site photos, suite numbers, and live client confirmation of the exact target threshold prior to entry.
+        why: Text-only addresses in unfamiliar cities lead to catastrophic scope errors where unauthorized third-party premises are entered instead of the contracted target.
+        proof: "Darknet Diaries Ep 6 'The Beirut Bank Job' (Jayson E. Street): lacking visual street confirmation caused the tester to physically breach and audit the wrong bank branch entirely."
+        src: https://darknetdiaries.com/episode/6/
       - id: SEC-365
         subdomain: covert_entry_attack_prioritization
         tier: A

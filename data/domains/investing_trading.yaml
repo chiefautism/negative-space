@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Investing, Trading & Financial Risk
 focus: Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales
 stats:
-  total: 228
-  code_provable: 80
-  informal_only: 148
-  diamond_s3: 65
+  total: 246
+  code_provable: 88
+  informal_only: 158
+  diamond_s3: 72
 walls:
   - id: FIN-214
     subdomain: synthetic_prime_brokerage
@@ -470,6 +470,60 @@ walls:
     why: Nominal asset diversity conceals concentrated exposure to one or two macro or style factors; when crowded peers liquidate those shared factors, every sleeve loses money in lockstep.
     proof: Attilio Meucci (Risk, 2009; PortfolioOptimizer) demonstrated that a nominal 100-stock portfolio can collapse to an Effective Number of Bets of just 1 or 2 independent drivers, explaining why seemingly diversified quant books suffered simultaneous multi-sigma drawdowns in August 2007 while the S&P 500 was flat.
     src: https://www.risk.net/derivatives/structured-products/1500233/managing-diversification
+  - id: FIN-299
+    subdomain: options_volatility
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 05_options_vol_tail_risk
+    stpa: omitted
+    geo: US
+    role: futures_options_trader
+    if: Holding or trading daily-reset inverse or leveraged volatility ETPs (such as -1x VIX futures notes) overnight.
+    forbid: NEVER hold daily-rebalanced inverse volatility ETPs as passive carry trades without modeling their end-of-day forced rebalance loop.
+    unless: Holding strictly intraday with flat exposure before the 4:00 PM ET VIX futures settlement rebalance window.
+    instead: Trade explicit defined-risk options spreads on VIX or index ETFs without daily path-dependent compounding or issuer termination triggers.
+    why: When volatility spikes, a -1x daily product loses equity and must mechanically buy back VIX futures at the 4:00-4:15 PM close; that forced buying pushes VIX futures higher, triggering an accelerating death spiral until the 80% termination clause hits.
+    proof: "Patrick Boyle analysis of Volmageddon (Feb 5, 2018): VIX jumped 115.6%, forcing ~115,862 VIX futures rebalance buys around 4:08 PM ET (25% of daily volume), wiping out 96% ($1.9B) of XIV in one afternoon."
+    src: https://www.youtube.com/watch?v=uOaV0OvfTPQ
+  - id: FIN-306
+    subdomain: futures_margin_clearing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    stage: 03_sizing_leverage_margin
+    stpa: wrong_regime
+    geo: global
+    role: futures_options_trader
+    if: Sizing leveraged positions across multiple tickers or relative-value trades assuming historical low pairwise correlations hold in drawdowns.
+    forbid: NEVER rely on historical calm-regime correlation matrices to justify >3x leverage across nominally diversified trades.
+    unless: Positions carry zero leverage and zero forced-liquidation triggers so temporary mark-to-market convergence cannot force asset sales.
+    instead: Stress-test portfolio drawdown assuming pairwise correlations jump to 1.0 during liquidity crunches and diversify across true non-correlated asset classes.
+    why: During systemic crises, forced deleveraging by overlapping funds causes unrelated asset classes to sell off simultaneously to raise cash, driving empirical correlations toward 1.0 right when leverage hits maintenance limits.
+    proof: "Patrick Boyle interview with LTCM partner Victor Haghani & TastyLive Portfolio Management Risk: LTCM's 30x+ leverage collapsed in 1998 when sovereign/credit spreads moved in unison as correlations spiked to 1."
+    src: https://www.youtube.com/watch?v=6BUatQ10HA4
+  - id: FIN-307
+    subdomain: futures_margin_clearing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_sizing_leverage_margin
+    stpa: overdone
+    geo: US
+    role: futures_options_trader
+    if: Building leveraged equity or derivatives exposure across multiple prime brokers using OTC total return swaps (TRS) or cross-margined facilities.
+    forbid: DO NOT stack undisclosed 5x-10x synthetic swap leverage across separate prime brokers on concentrated single-name equities.
+    unless: Exposure consists of ultra-liquid broad-index futures where single-fund holdings remain below 1% of daily volume.
+    instead: Aggregate total gross notional exposure across all counterparties into a single liquidity-adjusted liquidation days-to-exit limit.
+    why: Splitting synthetic TRS leverage across blind prime brokers hides true aggregate concentration; a modest dip in one anchor stock triggers simultaneous margin calls and a $20B+ fire sale where slower banks absorb massive losses.
+    proof: "Patrick Boyle postmortem on Archegos Capital (Mar 2021): Bill Hwang ran 5x-6x hidden TRS leverage (~$50B-$100B+ exposure on $36B peak equity), losing $20B in two days and $10B+ at prime brokers during ViacomCBS liquidation."
+    src: https://www.youtube.com/watch?v=0HgNStGIjlU
   - id: FIN-007
     subdomain: cash_flow_quality_and_fcf
     tier: S
@@ -832,6 +886,23 @@ walls:
     why: When a single concentrated name drops, uninformed prime brokers issue margin calls simultaneously and race to dump identical blocks into the same thin market, turning routine drawdowns into total insolvency.
     proof: In March 2021, Archegos Capital Management defaulted on concentrated TRSs split across Credit Suisse, Nomura, and peer prime brokers (SEC / Credit Suisse Special Committee Report, 2021), triggering over $10 billion in forced liquidation bank losses.
     src: https://www.sec.gov/Archives/edgar/data/1053092/000137036821000064/a210729-ex992.htm
+  - id: FIN-298
+    subdomain: futures_margin_clearing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 04_liquidity_execution_crowding
+    stpa: overdone
+    geo: US
+    role: futures_options_trader
+    if: Trading seasonal futures calendar spreads (e.g., winter vs spring natural gas) at sizes exceeding daily market depth.
+    forbid: DO NOT treat futures calendar spreads as low-risk hedges when your position exceeds a small fraction of exchange open interest.
+    unless: Positions are matched against physical storage or transport capacity enabling delivery through expiration without market liquidation.
+    instead: Stress-test spread liquidation cost against extreme basis blowouts and cap notional size to single-digit percentages of daily volume.
+    why: Calendar spreads look low-volatility in calm regimes, inviting massive leverage, yet forced unwinds into thin books let counterparties front-run the liquidation and blow out the basis exponentially.
+    proof: "Patrick Boyle breakdown of Amaranth Advisors (Sep 2006): Brian Hunter's oversized natural gas spreads lost $6.6B in three weeks, destroying a $9B hedge fund."
+    src: https://www.youtube.com/watch?v=sumr34bMQYs
   - id: FIN-103
     subdomain: queue_reactive_vs_future_price_sim
     tier: A
@@ -896,6 +967,24 @@ walls:
     why: Predictable periodic child orders signal persistent one-sided institutional demand; predatory algorithms step ahead of every scheduled tick and sell liquidity back at inflated prices.
     proof: Institutional execution research (Almgren-Chriss optimal execution; MLQ execution benchmarks) shows deterministic TWAP schedules leave detectable recurring volume footprints that low-latency HFT snipers front-run, increasing implementation shortfall via adverse markouts.
     src: https://mlq.ai/academy/how-stock-markets-and-order-books-work/execution-algorithms-vwap-twap-and-implementation-shortfall/
+  - id: FIN-302
+    subdomain: options_volatility
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 05_options_vol_tail_risk
+    stpa: bad_timing
+    geo: global
+    role: futures_options_trader
+    if: Managing short-premium options positions (strangles, short puts, credit spreads) opened around 45 days to expiration.
+    forbid: DO NOT hold short-gamma option positions inside 21 DTE chasing the final residual theta pennies to expiration.
+    unless: Position is a fully hedged long-gamma calendar/ratio or deep-ITM covered structure with zero short-gamma tail exposure.
+    instead: Close or roll 45-DTE short options mechanically at 21 DTE (or 50% max profit) to cap late-stage gamma risk.
+    why: Gamma scales non-linearly as time remaining shrinks near ATM strikes; inside 21 DTE, adverse spot moves spike delta violently while residual extrinsic theta shrinks, increasing tail risk without proportional expected return.
+    proof: "TastyLive \"Gamma Risk: Why Early Management Wins\" backtests: managing 45-DTE short options at 21 DTE sharply lowers P&L volatility and tail drawdowns compared to holding to expiration."
+    src: https://www.youtube.com/watch?v=oQNZRFb17-k
   - id: FIN-065
     subdomain: manager_selection_and_asymmetry
     tier: A
@@ -1000,6 +1089,40 @@ walls:
     why: Offshore enclave courts can reject conduit enforcement for interim freezing orders, barring asset seizure in the surrounding onshore jurisdiction and forcing claimants into separate onshore proceedings while assets risk dissipation.
     proof: "Following Trafigura's January 30, 2026 UK Commercial Court judgment for >$700M against Prateek Gupta, the DIFC Court of First Instance (H.E. Justice Robert French AC, CFI 040/2025, 9 Sept & 13 Oct 2026) ruled that \"conduit jurisdiction\" is unavailable for onshore enforcement of DIFC freezing orders against Ms Ginni Gupta and mandated an undertaking not to enforce outside the DIFC without Court permission."
     src: https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/10/13/cfi-0402025-1-trafigura-pte-ltd-2-trafigura-india-pvt-ltd-v-1-mr-prateek-gupta-2-ms-ginni-gupta
+  - id: FIN-290
+    subdomain: vending_routes
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 01_thesis_valuation_traps
+    stpa: omitted
+    geo: US
+    role: boring_asset_operator
+    if: Retrofitting cashless tap/credit card readers and cellular telemetry onto legacy or used snack and drink vending machines
+    forbid: NEVER buy or deploy a cashless card reader onto an older vending machine without verifying MDB board support, VMC EPROM firmware, and cell signal strength
+    unless: Deploying factory-new machines shipped with pre-activated MDB Level 3+ firmware and integrated factory telemetry.
+    instead: "Audit the Vending Machine Controller (VMC) for MDB compatibility and EPROM firmware updates before buying, switch the controller from 'no card' default to 'MDB card', and mount external high-gain antennas in concrete/elevator dead zones"
+    why: "Cashless accounts for 70-90% of modern vending revenue, yet legacy VMC boards ship set to 'no card' by default or require EPROM firmware/board swaps; operators mount readers that power up visibly but fail silently to trigger vends, zeroing out machine ROI."
+    proof: "Crane Connectivity Solutions' Patrick Richards (Vending Market Watch) warns legacy MDB machines need VMC EPROM firmware updates and 'every model of these machines, it seems, is set to no card by default,' causing silent cashless failure."
+    src: https://www.vendingmarketwatch.com/technology/credit-debit-rfid-card-readers/article/12395329/tips-for-installing-and-troubleshooting-telemetry-and-cashless-devices
+  - id: FIN-293
+    subdomain: cre_underwriting
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 03_sizing_leverage_margin
+    stpa: omitted
+    geo: US
+    role: cre_developer_builder
+    if: A bridge-debt property faces a maturity shortfall or rate-cap call and sponsors evaluate rescue preferred equity versus common LP capital calls.
+    forbid: NEVER underwrite rescue preferred equity or mezzanine debt as a harmless liquidity bridge without modeling compounding PIK interest and senior liquidation preferences.
+    unless: Rescue capital is contributed pro-rata by existing common LPs at parity terms with zero senior liquidation preference.
+    instead: Stress-test capital calls and rescue preferred tranches through the full waterfall so common equity holders see exact dilution and wipeout thresholds before committing capital.
+    why: Senior rescue capital carrying compounding Payment-in-Kind (PIK) interest jumps ahead of common equity in the capital stack, mathematically wiping out LPs unless exit valuations surge dramatically.
+    proof: BiggerPockets syndication capital-call and meltdown analyses show pay-to-play capital calls and high-rate PIK rescue preferred equity regularly subordinated and wiped out 100% of common LP equity in 2023-2024 restructurings.
+    src: https://www.biggerpockets.com/blog/what-to-know-about-capital-calls-as-multifamily-syndications
   - id: FIN-003
     subdomain: backtest_overfitting_multiple_testing
     tier: S
@@ -1382,6 +1505,24 @@ walls:
     why: Corporate reports are filed weeks after quarter-end and macro series are restated months later; joining on fiscal end-date silently grants the backtest future knowledge that never existed on the trade date.
     proof: López de Prado (Advances in Financial Machine Learning; The Quant Hackers) notes that non-point-in-time fundamentals leak filing data weeks or months before actual SEC publication, causing simulated alpha to vanish completely in live trading.
     src: https://thequanthackers.com/quant-research
+  - id: FIN-297
+    subdomain: options_volatility
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    stage: 05_options_vol_tail_risk
+    stpa: wrong_regime
+    geo: US
+    role: futures_options_trader
+    if: Selling short strangles or naked calls on leveraged commodity futures such as natural gas or crude oil.
+    forbid: NEVER sell uncapped naked options on supply-constrained commodities assuming Gaussian normal tail probabilities.
+    unless: Short calls are 100% covered by physically delivered inventory or locked 1:1 long futures contracts.
+    instead: Cap every short volatility structure with defined-risk long wings or size naked exposure so a 10-sigma move stays under 5% NAV.
+    why: Commodity curves exhibit extreme positive skewness and jump-diffusion weather/inventory shocks; short calls carry mathematically unbounded loss that can exceed 100% of equity overnight before stops can fill.
+    proof: "Patrick Boyle postmortem on OptionSellers.com (Nov 2018): an 18%-20% natural gas spike wiped out $150M across ~290 accounts and left clients owing negative margin deficits to INTL FCStone."
+    src: https://www.youtube.com/watch?v=TgWO9l9iT0A
   - id: FIN-013
     subdomain: distressed_capital_structure_priority
     tier: S
@@ -2310,6 +2451,23 @@ walls:
     why: Machine-speed routing bugs execute thousands of unintended fills per second; waiting for humans to distinguish an internal flag collision from an exchange glitch guarantees catastrophic balance-sheet destruction.
     proof: "On August 1, 2012, Knight Capital failed to deploy new software to 1 of 8 SMARS servers, reactivating dormant 'Power Peg' code that bought ~$7B and sold ~$3.5B across 154 stocks in 45 minutes for a $440M–$460M loss and $12M SEC Rule 15c3-5 fine."
     src: https://www.henricodolfing.ch/en/case-study-4-the-440-million-software-error-at-knight-capital/
+  - id: FIN-292
+    subdomain: cre_underwriting
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_thesis_valuation_traps
+    stpa: wrong_regime
+    geo: US
+    role: cre_developer_builder
+    if: Evaluating a commercial or multifamily acquisition where the going-in unlevered cap rate sits below the all-in cost of debt.
+    forbid: NEVER acquire a stabilized or light value-add asset at negative leverage (cap rate below debt interest rate) betting solely on aggressive rent growth to turn cash flow positive.
+    unless: Deeply discounted distressed basis bought below 60% of replacement cost with signed credit-backed leases ramping NOI within 6 months.
+    instead: Require positive leverage on Year-1 stabilized cash flows or underwrite an unlevered yield-on-cost spread at least 150-200 bps above permanent debt interest rates.
+    why: Negative leverage mathematically destroys cash-on-cash returns with every incremental dollar of debt; if rent growth stalls, investor distributions hit zero and refinancing requires massive equity infusions.
+    proof: Brian Burke (The Hands-Off Investor / BiggerPockets) warns that negative leverage crushes cash-on-cash returns; 2021-2022 Sunbelt syndications buying at ~4% caps with floating debt rising to 7%-8% saw LP equity wiped out.
+    src: https://www.biggerpockets.com/blog/what-happened-an-analysis-of-the-multifamily-meltdown
   - id: FIN-061
     subdomain: leverage, overconfidence & forecast error
     tier: A
@@ -2608,6 +2766,42 @@ walls:
     why: Borrowing-base availability resets on lagged periodic reporting schedules while banks apply 20% to 40% liquidity haircuts (advance-rate discounts) on volatile commodities. When prices surge, you need cash immediately at the higher spot price to buy cargoes and post margin, creating an acute liquidity deficit before the next redetermination clears.
     proof: "ICC / trade finance borrowing-base mechanics: Volatile metal and soft commodity inventories face 20%–40% liquidity haircuts (60%–80% advance rates) with weekly or monthly valuation lags that squeeze cash during rapid price inflation."
     src: https://academy.iccwbo.org/trade-finance/article/a-comprehensive-introduction-to-commodity-trade-finance/
+  - id: FIN-295
+    subdomain: drawdown_risk_controls
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    stage: 03_sizing_leverage_margin
+    stpa: wrong_regime
+    geo: global
+    role: futures_options_trader
+    if: Operating a discretionary or systematic strategy with a 60%-70% historical win rate that relies on tight predefined stop-losses.
+    forbid: NEVER cancel an active stop-loss order or average down into a losing position expecting mean reversion after invalidation.
+    unless: Pre-committed scale-in grids have an explicit hard portfolio-level stop-out below the final tranche.
+    instead: Exit automatically at the pre-committed stop level and log the loss before evaluating any fresh entry.
+    why: High-win-rate strategies carry small positive or negative skew; removing the stop on just 1%-2% of losing trades lets the extreme tail loss wipe out dozens of prior winners in one blowup.
+    proof: "Chat With Traders Ep. 337 (Tom Hougaard & David Capablanca): traders maintaining 60%-70% win rates routinely blow up entire accounts on one or two unstopped hope trades."
+    src: https://chatwithtraders.com/episode/337-tom-hougaard-david-capablanca
+  - id: FIN-300
+    subdomain: futures_margin_clearing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 03_sizing_leverage_margin
+    stpa: overdone
+    geo: US
+    role: futures_options_trader
+    if: Selling undefined-risk strangles or naked puts in a Reg-T or SPAN/portfolio-margin account during low-IV regimes.
+    forbid: DO NOT allocate more than 50% of net liquidating value to initial buying power reduction on undefined-risk short options.
+    unless: Every short option leg is paired with a long wing in a defined-risk spread where BPR is fixed at max loss.
+    instead: Keep aggregate initial BPR under 25%-50% (and per-position undefined risk at 3%-7% NLV) to absorb dynamic margin expansion.
+    why: "Broker margin on naked options is dynamic: during a volatility spike, IV explodes while spot moves toward short strikes, causing BPR to triple overnight and triggering forced clearinghouse liquidation at peak spreads."
+    proof: "TastyLive Buying Power Risk guide: undefined-risk strangles occupying 5% initial BPR expand to 15%-20%+ under IV spikes, forcing margin liquidations unless total portfolio BPR stays capped at 25%-50%."
+    src: https://www.tastylive.com/news-insights/how-manage-buying-power-risk-small-option-accounts
   - id: FIN-055
     subdomain: corporate_finance
     tier: A
@@ -3038,6 +3232,40 @@ walls:
     why: Arbitrageurs capture risk-free dividends by exercising deep-ITM calls right before ex-date; ignoring the extrinsic-vs-dividend check surprises traders with unexpected short stock, borrow fees, and dividend cash debits.
     proof: Options desk risk manuals (InsiderFinance) show call holders systematically exercise deep-ITM American calls before ex-dividend whenever remaining extrinsic value drops below the cash dividend, leaving unhedged short sellers short stock and liable for the full dividend debit at open.
     src: https://www.insiderfinance.io/finance-glossary/ex-dividend-assignment-risk
+  - id: FIN-291
+    subdomain: vending_routes
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 01_thesis_valuation_traps
+    stpa: overdone
+    geo: US
+    role: boring_asset_operator
+    if: Negotiating a vending machine placement contract with a host site demanding 15-25% commission or a guaranteed monthly flat rent
+    forbid: NEVER agree to pay vending commission on gross collections inclusive of sales tax, bid 20%+ without COGS/spoilage math, or sign flat rent without a low-volume exit clause
+    unless: Placement is a captive 24/7 mega-hub (hospital, airport, or university) with audited traffic guaranteeing >$2,500/month per machine at 50%+ gross margin.
+    instead: Stipulate commission strictly on net sales excluding sales tax (0-10% standard offices, 15% mid-tier), lower commissions on perishables to offset 10%+ spoilage vs 1-3% dry snacks, and add a 90-day low-volume termination clause
+    why: With ~45-50% COGS, ~5% card/telemetry fees, and 1-10% spoilage, paying 20% commission on tax-inclusive gross hands state tax dollars to the host and wipes out operator net margin—while flat rent on an unproven site forces out-of-pocket losses every slow month.
+    proof: VMFS published revenue-split benchmarks show host commissions run 0-20% (industry 5-25%) against ~50% supplier COGS plus card/telemetry fees, while Vending Review / VMFS flag tax-inclusive gross commissions as a primary margin killer.
+    src: https://vmfsusa.com/blogs/business/vending-machine-revenue-split-operator-vs-location-vs-supplier
+  - id: FIN-301
+    subdomain: options_volatility
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 05_options_vol_tail_risk
+    stpa: wrong_regime
+    geo: US
+    role: futures_options_trader
+    if: Selling naked puts, short straddles, or short strangles on clinical-stage biotech tickers ahead of FDA PDUFA or Phase 3 data readouts.
+    forbid: NEVER sell undefined-risk options or strangles on single-drug binary biotech catalysts based on high IV rank alone.
+    unless: Underlying is a diversified broad-sector ETF (e.g., XBI) where single-trial idiosyncratic failure cannot gap the index 80%.
+    instead: Express binary biotech views strictly via defined-risk vertical or butterfly spreads sized for 100% loss of debit/width.
+    why: High implied volatility before a biotech readout reflects discontinuous jump risk, not mean-reverting noise; an 80%-90% pre-market gap skips past every short strike and dries up liquidity, making rolling or stops impossible.
+    proof: "TastyLive tail-risk guidance on undefined vs defined risk: binary biotech trial failures routinely gap 80%-90% overnight through short strikes while option liquidity vanishes."
+    src: https://www.tastylive.com/news-insights/Defined-vs-Undefined-Risk-Options-Trading-Strategies
   - id: FIN-120
     subdomain: quant_research_org_design
     tier: B
@@ -3090,6 +3318,40 @@ walls:
     why: "Through Kahneman's attribute substitution, the brain quietly swaps the grueling question (\"is this better than what the price already assumes?\") for a one-second headline check (\"is this news good?\"), creating an illusion of analysis while ignoring cost."
     proof: "AlphaBrief Daily applying Daniel Kahneman's attribute substitution and Howard Marks' second-level thinking to Nvidia headline and earnings reactions."
     src: https://www.youtube.com/watch?v=-Lrz7yxzv1k
+  - id: FIN-304
+    subdomain: options_volatility
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_options_vol_tail_risk
+    stpa: bad_timing
+    geo: US
+    role: futures_options_trader
+    if: Holding short call options (naked, covered, or short legs of vertical spreads/iron condors) on dividend-paying equities into the day before ex-dividend.
+    forbid: NEVER leave an in-the-money short call open past the close prior to ex-dividend when extrinsic value is less than the dividend.
+    unless: Short call extrinsic value comfortably exceeds the cash dividend amount plus borrow cost, making early exercise negative-EV for holders.
+    instead: Check extrinsic value vs upcoming dividend daily and roll or close short ITM calls before the ex-dividend cutoff.
+    why: Long call holders exercise early before ex-dividend whenever remaining extrinsic value is below the dividend; the assigned short-call trader wakes up short shares and owes the cash dividend directly on payable date.
+    proof: "Tastytrade Dividend Risk advisory: deep-ITM short calls whose extrinsic value drops below the upcoming dividend suffer early assignment, creating an unexpected short stock position plus dividend liability."
+    src: https://support.tastytrade.com/support/s/solutions/articles/43000435205
+  - id: FIN-305
+    subdomain: options_volatility
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 05_options_vol_tail_risk
+    stpa: bad_timing
+    geo: US
+    role: futures_options_trader
+    if: Holding short options or credit spreads into 4:00 PM ET expiration close when the underlying trades near a short strike.
+    forbid: DO NOT let short option legs expire within 1% of the strike price assuming post-close exercise decisions match the 4:00 PM print.
+    unless: Underlying is a cash-settled European-style index option (e.g., SPX, NDX) with zero physical share delivery risk.
+    instead: Close all near-strike short options and spreads before 3:45 PM ET on expiration Friday to eliminate after-hours assignment uncertainty.
+    why: Option buyers have until 5:30 PM ET to submit contrary exercise instructions on after-hours news; a spread whose short leg assigns while the long wing expires leaves an unhedged 100-share/contract weekend gap risk.
+    proof: "TastyLive Pin Risk documentation: closing near-strike short options before expiration avoids post-4:00 PM contrary exercise uncertainty that converts hedged spreads into unhedged Monday share exposure."
+    src: https://www.tastylive.com/definitions/pin-risk
   - id: FIN-260
     subdomain: sovereign_bond_leverage
     tier: S
@@ -3156,6 +3418,24 @@ walls:
     why: Bankrupt and delisted companies suffer severe downward spirals before vanishing from active lists; ignoring them lets a simulated strategy buy falling knives that appear in hindsight to always recover.
     proof: Marcos López de Prado (The Three Types of Backtests, Hillsdale) documents that omitting delisted and bankrupt issuers systematically inflates historical returns and masks left-tail wipeouts in mean-reversion and value backtests.
     src: https://www.hillsdaleinv.com/uploads/The_Three_Types_of_Backtests.pdf
+  - id: FIN-303
+    subdomain: market_microstructure
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 04_liquidity_execution_crowding
+    stpa: wrong_regime
+    geo: global
+    role: futures_options_trader
+    if: Trading low-open-interest deep OTM options (5-10 delta), multi-leg spreads, or thinly traded small/micro-cap equities.
+    forbid: NEVER submit market orders or hit the natural bid/ask on options with $0.05-$0.10+ wide spreads relative to contract price.
+    unless: Emergency risk-reducing liquidation during a verified margin breach where immediate flat execution prevents forced clearinghouse sweep.
+    instead: Restrict trading to penny-wide liquid underlyings and work limit orders from mid-price, aborting if fill requires >2%-3% slippage.
+    why: On a $0.50-$1.50 option or multi-leg spread, a $0.05-$0.10 spread creates 3%-10%+ instant slippage per round trip, mathematically overwhelming positive statistical edge across repeated trades.
+    proof: "TastyLive Options Liquidity & Slippage framework: wide $0.05-$0.10+ spreads across multi-leg or deep-OTM contracts compound transaction friction on every leg, destroying expectancy unless worked at mid-price."
+    src: https://www.tastylive.com/concepts-strategies/options-liquidity
   - id: FIN-258
     subdomain: prime_brokerage_risk
     tier: S
@@ -3205,6 +3485,23 @@ walls:
     why: Short naked optionality produces smooth equity curves in calm regimes, then suffers explosive convex gamma losses during weather or supply shocks where clearinghouses liquidate into thin books below zero equity.
     proof: "On November 14, 2018, a 20% intraday natural gas surge triggered clearinghouse forced liquidations on OptionSellers.com's naked short calls, wiping out over $150 million and leaving client accounts with deeply negative balances."
     src: https://waylandz.com/quant-book-en/Famous-Quant-Disasters/
+  - id: FIN-294
+    subdomain: drawdown_risk_controls
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_tax_custody_behavioral
+    stpa: overdone
+    geo: US
+    role: futures_options_trader
+    if: Trading intraday futures or options while experiencing an adverse drawdown or emotional tilt after a sharp session loss.
+    forbid: DO NOT widen stops, disable broker-enforced daily loss kill-switches, or increase size to win back losses during a live session.
+    unless: Pre-defined automated hedging rules execute purely to flatten net delta exposure at zero additional risk budget.
+    instead: Enforce a hard server-side broker lockout at a fixed daily loss cap and step away until the next session.
+    why: Under drawdown tilt, cognitive loss aversion overrides willpower, turning a single routine losing afternoon into an unbounded revenge-trading spiral that erases months or years of statistical edge.
+    proof: "Chat With Traders Ep. 336 (Scott Pulcini): blowing past a $100,000 firm daily loss limit on E-mini S&P scalps turned a capped session loss into $1.4M in avoidable drawdown."
+    src: https://chatwithtraders.com/episode/336-scott-pulcini
   - id: FIN-279
     subdomain: backtesting_research
     tier: A
@@ -3254,3 +3551,20 @@ walls:
     why: Market makers withdraw top-of-book liquidity seconds before major macro prints to avoid adverse selection; resting stops trigger inside an empty book and fill far outside planned risk-reward boundaries.
     proof: Prop desk event-execution playbooks (FXNX) document severe bid-ask spread widening and multi-level stop-loss slippage in the initial 5-minute post-CPI/FOMC price-discovery window as liquidity providers pull quotes against toxic flow.
     src: https://fxnx.com/en/blog/news-trading-strategy-step-step-guide-forex
+  - id: FIN-296
+    subdomain: drawdown_risk_controls
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 03_sizing_leverage_margin
+    stpa: omitted
+    geo: US
+    role: futures_options_trader
+    if: Entering fast-moving equity or futures momentum trades right around the cash open or macro headlines.
+    forbid: DO NOT enter a discretionary position without a pre-written hard stop price, position size, and target recorded before execution.
+    unless: Executing pure market-neutral delta hedges against an existing options book with automated risk bounds.
+    instead: Write exact entry, hard invalidation stop, and max contract/share size before market open and submit bracket orders at entry.
+    why: Determining invalidation levels while watching live P&L fluctuate triggers anchoring to entry price, causing traders to freeze as losses breach normal risk limits.
+    proof: "Chat With Traders Ep. 335 (Alex Temiz & Bao Nguyen): top day traders mandate physical pre-market written stop/target notes to eliminate in-the-moment stop widening."
+    src: https://chatwithtraders.com/episode/335-alex-temiz-bao-nguyen

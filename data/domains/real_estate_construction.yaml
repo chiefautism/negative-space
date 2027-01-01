@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Real Estate & Construction
 focus: Structural collapses, defective materials, liens, zoning & leveraged busts
 stats:
-  total: 363
-  code_provable: 45
-  informal_only: 318
-  diamond_s3: 76
+  total: 396
+  code_provable: 46
+  informal_only: 350
+  diamond_s3: 84
 walls:
   - id: REAL-009
     subdomain: electrical_diagnostics
@@ -684,6 +684,66 @@ walls:
     why: "IR cameras catch thermal hotspots (+40C loose lugs) under load, but a cold, de-energized disconnect with dried grease or bound latching springs can jam mid-close under full fault current and detonate in the operator's face during routine power restoration."
     proof: Forensic electrical engineer Jim Phillips, P.E. documented an Arizona 277Y/480V facility arc-flash where a contractor safely de-energized the main switchboard via the utility, completed work, and was re-closing a downstream distribution disconnect when a faulty latching mechanism caused an arc-flash explosion that destroyed his face shield and hard hat.
     src: https://brainfiller.com/electrical-safety-codes-and-standards/case-study-arc-flash-while-switching-normal-operation/
+  - id: REAL-566
+    subdomain: self_storage
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Evaluating a US self-storage acquisition or ground-up build where the 3-mile or 5-mile radius exceeds 8-10 sq ft per capita or looks healthy below 6 sq ft per capita
+    forbid: NEVER treat raw 3-mile square-feet-per-capita as a binary green/red light or ignore physical barriers, aging un-climate-controlled stock, and unbuilt permitted pipeline
+    unless: Submarket has a physical monopoly constraint (island or mountain valley) with zero buildable zoned land and 93%+ physical occupancy across every competitor.
+    instead: Disaggregate competitors inside the true drive-time trade area by physical barriers (highways, rivers), facility age and climate-control quality, live web street rates, and pulled municipal building permits
+    why: A facility 4 miles away across a river or highway may not compete at all, while a low sq-ft/capita submarket with flat <1% population growth or 30-year-old drive-up sheds masks either dead demand or an imminent wave of permitted Class-A supply hitting during lease-up.
+    proof: Mark Helm (Creating Wealth Through Self Storage) and Inside Self-Storage show US baseline averages ~6 sq ft/capita (5-8 healthy), while AJ Osborne (Self Storage Income Ep. 264) warns blanket per-capita screens miss physical trade barriers and permitted pipeline gluts.
+    src: https://creatingwealththroughselfstorage.com/docs/square-foot-per-capita-myth/
+  - id: REAL-572
+    subdomain: laundromats
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Evaluating a coin-operated or hybrid laundromat where the seller reports cash/quarter income without verifiable card/POS telemetry
+    forbid: "NEVER accept a seller's claimed quarter bags, tax returns, or hand-written coin logs at face value without running a physical water-meter gallon-to-revenue audit"
+    unless: Store runs 100% cashless card/app payments with immutable merchant-processor deposits matching bank statements over 24+ months.
+    instead: "Pull 24 months of municipal water bills, log physical water meter readings concurrently with multi-week coin counts, multiply each washer model's rated gallons-per-cycle by implied turns, and cross-check dryer revenue at ~35% of wash income"
+    why: "Cash sellers routinely salt coin bags during due diligence or claim phantom cash revenue, whereas water doesn't lie—washing clothes requires exact manufacturer-rated municipal gallons per cycle, exposing inflated revenue or hidden slab leaks instantly."
+    proof: Jordan Berry (Laundromat Resource, 3 Ways to Verify Laundromat Income) mandates 2+ years of utility bills, physical meter tracking during coin counts, model-level gallons-per-wash reconciliation, and the 0.35x dryer-to-wash income sanity check.
+    src: https://laundromatresource.com/blog/3-ways-to-verify-laundromat-income
+  - id: REAL-576
+    subdomain: express_car_wash
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Selecting a parcel for a $3.5M-$6M+ express tunnel car wash based on low land cost or raw AADT traffic counts alone
+    forbid: NEVER choose an express car wash site on a 55+ mph highway, on the morning-commute side, or with <300 ft tunnel visibility and <15-car stack just for cheap land
+    unless: Site sits inside a captive master-planned retail power center anchored by a top-decile grocer with signalized dual-access ingress.
+    instead: Underwrite to PM going-home traffic capture, posted ~35 mph speed (3-5 second decision window), 300-ft tunnel visibility, 15-20+ car stack depth, and 3-mile median HHI >=$65K with >=35% renters
+    why: Fixed overhead (~$50K+/month on a $5M+ build) requires ~5,000 cars/month or 1,500-2,000 members just to break even; 55 mph pass-by traffic misses the 3-5 second turn-in window and short stacking backs cars onto public roads, halving volume from 100,000 to 50,000 cars/year.
+    proof: Wash Launch Group (60+ sites / $300M+ closed) shows these 8 site variables separate 100,000 cars/yr stabilized sites from 50,000 cars/yr strugglers, with membership ceilings dropping from 14-18% to 8-10% below $65K HHI and 35% renter thresholds.
+    src: https://www.washlaunchgroup.com/insights/site-selection-8-non-negotiables
+  - id: REAL-584
+    subdomain: bridge_debt_hedging
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Structuring a 3-year bridge loan (or 2+1+1 extension bridge loan) initially hedged with only a 1-to-2-year interest rate cap.
+    forbid: NEVER price future interest rate cap renewals using historical low-volatility premiums or treat cap extension reserves as a minor operating line item.
+    unless: Underlying loan converts automatically to a pre-negotiated fixed-rate takeout with zero DSCR or LTV re-sizing test prior to initial cap expiration.
+    instead: Model live forward SOFR volatility quotes for extension cap renewals upfront and escrow the stressed replacement cost at closing before distributing operating cash flow.
+    why: When short-dated caps expire into a rate-hiking cycle, replacement premiums surge from tens of thousands to over $1M per property, draining liquidity and causing immediate covenant default even when occupancy holds.
+    proof: "BiggerPockets & Adventures in CRE rate cap analyses and Tides Equities case coverage: rate cap replacement costs jumped from tens of thousands to $1M+ per property across Sunbelt bridge portfolios, triggering defaults."
+    src: https://www.adventuresincre.com/glossary/interest-rate-cap/
   - id: REAL-261
     subdomain: value_add_revenue_vs_capex_risk
     tier: A
@@ -977,6 +1037,66 @@ walls:
     why: Commercial retail and office leases frequently make timely statement delivery a condition precedent to recovery; one late accounting close or misapplied 95% gross-up on fixed costs forfeits legitimate pass-throughs and invites multi-year tenant audit clawbacks.
     proof: "Karma Global's CAM reconciliation audit review documents that missing contractual true-up deadlines (typically 90-120 days after fiscal year-end) can legally forfeit the landlord's right to collect unbilled shortfalls, forcing ownership to absorb tens of thousands in unrecovered OpEx."
     src: https://karmags.com/blog/10-cam-reconciliation-mistakes-that-can-lead-to-tenant-disputes/
+  - id: REAL-569
+    subdomain: self_storage
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Experiencing stalled self-storage move-in velocity or rising promotional online move-ins while property taxes and insurance expenses climb
+    forbid: NEVER slash in-place rents across the board or leave month-to-month tenants on static annual increase schedules while street rates lag inflation
+    unless: Submarket physical occupancy has collapsed below 75% amid an active local price war where churned ECRI tenants cannot be backfilled.
+    instead: Separate customer acquisition pricing (promotional online street rates) from systematic Existing Customer Rate Increases (ECRIs) every 6-9 months calibrated to tenant tenure and unit occupancy
+    why: Flat rents lock in discounted promotional move-in rates indefinitely while OpEx compounds, destroying NOI; conversely, blindly slashing street rates during a unit-mix mismatch gives away revenue on inelastic units without fixing visibility or marketing conversion.
+    proof: "Inside Self-Storage's ECRI analysis documents the industry shift from once-yearly 8-12% hikes (pre-2015) to 6-9 month ECRI cycles to bridge promotional move-in discounts to market value; AJ Osborne (Self Storage Income) warns blanket rate-cutting masks marketing/unit-mix failures."
+    src: https://www.insideselfstorage.com/revenue-management/the-ecri-evolution-modern-self-storage-rate-management-and-its-impact-on-asset-revenue-value-and-underwriting
+  - id: REAL-574
+    subdomain: laundromats
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Acquiring or turning around a neglected zombie laundromat where fewer than 20% of machines are functional or floors/plumbing are severely deteriorated
+    forbid: NEVER attempt a piecemeal rolling remodel swapping a few washers at a time while keeping a broken store open if fewer than 20% of machines work
+    unless: Store is already generating positive cash flow with >70% operational machines and only needs a targeted bank of oversized 60-80 lb extractors.
+    instead: Execute a planned 1-3 month full shutdown and complete retool (upgrading machines, bulkheads, floors, and lighting at once) and relaunch cleanly targeting $1,000/month per washer
+    why: "Rolling remodels bleed rent and utilities for months while frustrating customers with dust, half-broken aisles, and mismatched vend prices, never shaking the store's zombie-mat reputation and delaying cash-flow recovery far longer than a clean 1-3 month shutdown."
+    proof: Jordan Berry (Laundromat Resource) explicitly advises that if <20% of machines work, a 1-3 month full shutdown and complete retool outperforms a slow rolling remodel, benchmarking at $1,000/month per washer.
+    src: https://laundromatresource.com/blog/how-to-grow-remodel-and-succeed-in-the-laundromat-business
+  - id: REAL-577
+    subdomain: express_car_wash
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Operating an express tunnel Unlimited Wash Club targeting 60-75% recurring revenue while variable chemical, water, and power costs run $2-$5 per car
+    forbid: NEVER incentivize gross membership sign-ups with flat sales commissions or run tunnel chemical injectors without weekly titration and Cost-Per-Car audits
+    unless: Wash operates strictly as a high-ticket pay-per-wash ($20-$30+) full-service model with zero unlimited monthly subscriptions.
+    instead: "Track wash-frequency cohorts against your site's per-car variable cost ($2-$5/car), tune injector tips and seasonal chemistry (salt vs bug formulas), and tie manager incentives to net retention plus automated failed-card dunning"
+    why: A $34/month member washing 3 times/month is high-margin, but heavy users washing 12+ times/month flip contribution margin negative when uncalibrated chemical tips burn $1.50+/car; meanwhile ignoring expired-card involuntary churn bleeds 5-15% of members monthly.
+    proof: GHL Car Wash / ICA benchmarks place variable cost at $2-$5/car (turning a $34 member negative at ~12 washes/month) and show average churn runs 5-15%/month vs 2-4% best-in-class, with 60-75% recurring revenue targets per Simple Feasibility.
+    src: https://ghlcarwashsnapshot.com/blog/car-wash-cost-per-car-calculator/
+  - id: REAL-585
+    subdomain: leasing_ti_lc
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Building a commercial (office, retail, or industrial) DCF pro forma to project NOI, Net Effective Rent, and terminal reversion value.
+    forbid: NEVER bury Tenant Improvements (TI) and Leasing Commissions (LC) inside above-the-line operating expenses or omit multi-generation renewal TI/LCs from DCF cash flows.
+    unless: Pure NNN single-tenant ground lease where zero landlord TI/LC obligations exist through the reversion horizon.
+    instead: Model TIs and LCs explicitly below the NOI line as capital leasing costs across new and renewal lease generations while tracking Net Effective Rent (NER) separately.
+    why: Mixing capital leasing outlays above the line corrupts cap-rate NOI valuation, while omitting future renewal TI/LCs under current construction inflation severely overstates distributable cash flow.
+    proof: Adventures in CRE (A.CRE) CapEx and Net Effective Rent guides demonstrate that placing TI/LCs below the line and modeling multi-generation lease renewals with Boolean logic prevents distorted cap-rate valuations and overstated cash flows.
+    src: https://www.adventuresincre.com/capital-expenditures-cre-underwriting/
   - id: REAL-480
     subdomain: valve_winterization
     tier: B
@@ -2841,6 +2961,126 @@ walls:
     why: Warm recirculating tower water between 20-50C breeds Legionella inside scale and biofilm; mechanical fans then broadcast contaminated mist for blocks around the building, triggering fatalities, criminal/civil liability, and emergency municipal shutdowns.
     proof: "NYC public health investigations of major urban cooling-tower outbreaks—including the 2015 South Bronx outbreak (120+ cases, 12 deaths) and subsequent Central Harlem Legionnaires' clusters (CIDRAP/NYC DOHMH)—traced deadly aerosol drift directly to inadequately maintained and disinfected rooftop cooling towers."
     src: https://www.cidrap.umn.edu/sites/default/files/page-files/PHA-Legionnaires%20Harlem062326.pdf
+  - id: REAL-567
+    subdomain: self_storage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Designing a self-storage unit mix or underwriting an existing facility with heavy 10x20/10x30 inventory and sparse 5x5, 5x10, or 10x10 footprints
+    forbid: NEVER copy a suburban drive-up unit template heavy on 10x20s without matching local renter density or leave oversized vacant units un-partitioned
+    unless: Facility specifically targets rural boat, RV, or contractor vehicle storage where 10x20 to 10x30 drive-up bays command a local scarcity premium.
+    instead: Anchor residential/apartment submarkets with ~20-25% 5x10s and ~30-35% 10x10s, and partition chronic-vacancy 10x20s into 5x5 and 5x10 units to lift gross rent per square foot
+    why: Steel and drive-up unit walls are costly to alter once poured, so overbuilding large low-rate-per-sq-ft units leaves 5x10s and 10x10s sold out on waitlists while 10x20s sit empty, permanently capping facility NOI and valuation.
+    proof: Inside Self-Storage unit-mix math shows splitting one $120/month vacant 10x20 into a 5x5 ($35) and 5x10 ($60) generates $165/month combined—a 37.5% revenue gain on the exact same footprint.
+    src: https://www.insideselfstorage.com/revenue-management/boosting-self-storage-revenue-and-property-value-through-unit-mix-management
+  - id: REAL-568
+    subdomain: self_storage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Building ground-up self-storage, expanding net rentable square footage, or buying a Certificate-of-Occupancy (CO) facility with short-term debt
+    forbid: NEVER underwrite an instant 12-month stabilization or fund a self-storage lease-up on floating-rate bridge debt without multi-year interest and operating deficit reserves
+    unless: Acquisition is already 85%+ economically occupied with verified trailing 12-month collections and long-term fixed-rate debt.
+    instead: Stress-test lease-up timelines to 18-36 months (48+ months in oversupplied markets), lock fixed or capped debt with patient reserves, and avoid CO exits unless discounting 30-40%
+    why: When competing supply opens simultaneously or rates rise, lease-up stalls below breakeven and aggressive multi-month free concessions crush effective rents, forcing distressed sales at steep discounts before reaching the 75-85% optimal valuation window.
+    proof: The Storage Brief benchmark data shows healthy self-storage lease-ups take 18-36 months and stretch to 48+ months in oversupplied areas, while CO sales take 30-40% discounts vs stabilized value; AJ Osborne (Self Storage Income) highlights floating-rate bridge debt as a primary developer killer.
+    src: https://thestoragebrief.com/articles/self-storage-lease-up-valuation/
+  - id: REAL-573
+    subdomain: laundromats
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Negotiating to buy an existing leased laundromat or planning a $250K+ equipment retool in a retail strip center
+    forbid: NEVER close on a leased laundromat with fewer than 10-15 years of remaining base term plus renewal options—or less than the full equipment payoff horizon
+    unless: You own the underlying commercial real estate fee-simple alongside the laundromat operating entity.
+    instead: Make a fresh 10+ year lease (targeting 15-20+ total control years with fixed-cap renewal options and landlord TI allowances) a hard closing contingency before funding escrow
+    why: A laundromat cannot cheaply move bolted-down bulkheads, trench drains, gas mains, and electrical panels; with <10 years left, SBA/commercial lenders refuse financing, the landlord can double rent or non-renew at expiration, and resale value collapses to scrap equipment pricing.
+    proof: Jordan Berry (Laundromat Resource) and Dave Menz (Laundromat Millionaire) emphasize 10+ year leases with options (15-20+ total control years) as mandatory to preserve resale multiple, pass SBA underwriting, and amortize retool CapEx.
+    src: https://laundromatresource.com/blog/how-to-grow-remodel-and-succeed-in-the-laundromat-business
+  - id: REAL-579
+    subdomain: cladding_rainscreen
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Cladding exterior wood-framed walls with traditional 3/4-inch 3-coat stucco or adhered manufactured stone veneer
+    forbid: NEVER install 3-coat stucco or manufactured stone veneer directly over flat WRB/felt paper without a continuous capillary-break rainscreen drainage gap.
+    unless: Non-absorbent open-joint metal or vinyl rainscreen claddings mounted over masonry block substrates without moisture-sensitive wood framing
+    instead: Install a dimpled drainage mat or engineered rainscreen providing at least a 3/16-inch air gap behind stucco or >=1/2-inch drainage space behind stone veneer over two layers of WRB.
+    why: Porous stucco and stone saturate during rain and bond tightly against flat WRBs without a capillary break; solar heating then drives trapped moisture inward while gravity cannot drain bulk water fast enough to prevent sheathing rot.
+    proof: Building Science Corporation (BSI-038) mandates >=3/16-inch stucco and >=1/2-inch stone drainage gaps, while JLC reports severe un-drained stucco moisture failures regularly cost $30,000 to over $200,000 per home in structural remediation.
+    src: https://www.jlconline.com/how-to/exterior/avoiding-stucco-failures_o
+  - id: REAL-582
+    subdomain: cre_underwriting
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Underwriting a 5-to-10-year multifamily or commercial value-add hold and projecting terminal resale valuation.
+    forbid: NEVER model exit cap rate compression (10-25 bps/year lower than entry) or a flat exit-equals-entry cap rate to force IRR and Equity Multiple targets to clear.
+    unless: Deeply distressed, largely vacant asset acquired far below replacement cost where full gut-reposition and institutional lease-up genuinely re-rate the asset class.
+    instead: Step the exit cap rate upward by 5-10 bps per year of the hold period above the going-in cap rate to price in physical aging and functional obsolescence.
+    why: An asset is 5-10 years older at disposition than at acquisition; assuming buyers will pay a lower cap rate on an aging building masks terminal value risk and turns minor NOI misses into equity wipeouts.
+    proof: Adventures in CRE (A.CRE) institutional underwriting rules and Brian Burke (The Hands-Off Investor / BiggerPockets) mandate 5-10 bps/year exit cap expansion; ignoring decompression drove 20%+ value drops post-2022.
+    src: https://www.adventuresincre.com/all-in-one-walkthrough-6-underwriting-an-apartment-acquisition/
+  - id: REAL-588
+    subdomain: permitting_entitlements
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Budgeting pre-development timelines, land carry loans, and subcontractor bid locks for infill multifamily, commercial, or spec home builds.
+    forbid: NEVER treat municipal plan-check and building permit issuance as a predictable 60-to-90-day checkbox or lock subcontractor bids before permits are issued in hand.
+    unless: As-of-right ministerial building permit is already stamped and issued by the municipality prior to land closing.
+    instead: Underwrite a 6-to-12-month municipal approval buffer with capitalized land-loan interest, property taxes, consultant retainers, and flexible trade start windows.
+    why: Municipal backlogs and plan-check revisions routinely stall groundbreakings by 6-12 months, burning tens of thousands monthly in idle carry while early sub price locks expire and force higher re-bids.
+    proof: NAHB 2025 Housing Affordability Plan cites regional studies showing average permitting delays of ~6.5 months (and >1 year combined with zoning), adding tens of thousands per unit in direct carrying and compliance costs.
+    src: https://www.nahb.org/-/media/NAHB/nahb-org/file/advocacy/industry-issues/housing-affordability-crisis/plan/january-2025/2025-housing-affordability-plan.pdf
+  - id: REAL-589
+    subdomain: spec_home_job_costing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Building a spec home or developer-owned residential/mixed-use project with no end-buyer contract absorbing mid-build cost overruns.
+    forbid: NEVER price a spec home with thin margins assuming you can pass mid-build site, soil, or material surprises back to a buyer like a cost-plus custom build.
+    unless: Pre-sold build governed by a binding contract with buyer-funded allowance and material escalation pass-through clauses.
+    instead: Fund a locked 10%-15% contingency reserve upfront and fully budget soft carry costs (construction interest, taxes, utility hookups, and closing commissions) inside total basis.
+    why: Unlike cost-plus custom clients who pay change orders, a spec builder absorbs every unforeseen geotechnical, code, and price shock directly out of gross profit while remaining exposed to resale market timing.
+    proof: "Essential Craftsman (Scott Wadsworth) Spec House series (2,833 sq ft Roseburg, OR hillside build): Wadsworth stresses zero 'hat-in-hand' recovery on spec builds and warns unbudgeted soft/site costs wipe out 15%-20% spec margins."
+    src: https://www.youtube.com/watch?v=3uXg3r8_T8U
+  - id: REAL-596
+    subdomain: geotechnical_expansive_soils
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Building low-rise structures, slabs, or pavements over high-plasticity expansive clay soils (e.g., Gulf Coast or Great Plains smectite clays)
+    forbid: NEVER cast shallow slab-on-grade foundations directly on untreated expansive smectite/montmorillonite clay subject to seasonal wetting and drying cycles.
+    unless: Unless geotechnical plasticity index (PI < ~15) and free-swell testing confirm negligible volumetric moisture sensitivity across the active zone depth.
+    instead: Over-excavate and replace with non-expansive fill, chemically stabilize the subgrade (lime/cement), support structural slabs on deep piers above void forms, and grade site drainage away from the perimeter.
+    why: Clay platelets adsorb water molecules and swell with enormous uplift pressures when wet, then shrink during drought; because perimeter soils dry faster than slab interiors, differential loss of edge support leaves cantilevered concrete slabs cracking under their own weight.
+    proof: "Practical Engineering (Grady Hillhouse, 'How Soil Destroys Buildings'): differential moisture shrinkage at slab edges vs. moist centers breaks 'you gotta have dirt underneath your concrete,' causing more US annual property damage than earthquakes, floods, hurricanes, and tornadoes combined."
+    src: https://practical.engineering/blog/2018/7/1/how-soil-destroys-buildings
   - id: REAL-227
     subdomain: dam_cascade_hydrology
     tier: A
@@ -3874,6 +4114,81 @@ walls:
     why: Technicians under summer work-order pressure routinely jumper out tripped condensate float switches instead of clearing algae-clogged traps, guaranteeing silent overhead water dumps into drywall while un-scanned loose lugs climb toward arc-fault ignition.
     proof: "OxMaint's NFPA 70B thermography analysis reports fewer than 35% of facilities perform mandated annual IR inspections—missing +40C loose bus connections months before ignition—while deferred condensate drain maintenance and unverified float switches allow clogged pans to overflow silently through multi-floor ceilings."
     src: https://oxmaint.com/blog/post/blog-post-infrared-thermography-electrical-maintenance
+  - id: REAL-575
+    subdomain: laundromats
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Planning a laundromat equipment retool or upgrading to larger high-extract commercial washers and stacked dryers
+    forbid: NEVER order a $250K+ commercial washer and dryer retool package without engineering verification of incoming water, gas, electric, and sewer drain capacity
+    unless: Exact replacement machines match or reduce peak instantaneous BTU, GPM, and amperage draw of the existing permitted equipment lineup.
+    instead: Conduct a pre-purchase utility and plumbing infrastructure audit (water main diameter, gas pressure/BTUs, 3-phase power, outflow drain capacity, and municipal tap/impact fees) and bake upgrade CapEx into the purchase price
+    why: Dropping high-volume washers onto undersized water/gas lines starves fill and dry times, undersized outflow pipes back up greywater onto the floor during peak Sunday turns, and unbudgeted utility upgrades or municipal impact fees can blow a retool budget by tens of thousands.
+    proof: Dave Menz (Laundromat Millionaire / Queen City Laundry) and Jordan Berry (Laundromat Resource) highlight unbudgeted municipal water/sewer tap fees, gas/electrical service upgrades, and outflow pipe bottlenecks as major retool budget killers.
+    src: https://www.youtube.com/watch?v=9Yfs5Emty9k
+  - id: REAL-578
+    subdomain: express_car_wash
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Running a closed-loop car wash water reclaim system reusing 60-90% of tunnel water to control municipal water and sewer spikes
+    forbid: NEVER let reclaim settling pits go stagnant without aeration/oxidizer maintenance or route reclaimed water into final rinse and RO spot-free arches
+    unless: Facility uses 100% municipal fresh water pass-through where sewer rates and local drought codes permit zero-reclaim operation.
+    instead: Restrict reclaimed water strictly to heavy-duty early stages (wheel blasters, underbody, initial high-pressure knockdowns), reserve fresh/RO water for final rinses, and schedule routine pit cleanouts and odor-control dosing
+    why: "Stagnant organic road soils in un-aerated reclaim pits breed sulfur-reducing bacteria that pump foul hydrogen-sulfide rotten-egg odor onto every customer's vehicle, while greywater in final arches leaves mineral spotting and soap film that spikes churn."
+    proof: InnovateIT Car Wash reclaim specs document 60-90% freshwater savings when reclaim is confined to early pre-soak/wheel arches and paired with pit aeration/filtration, whereas final-rinse greywater causes spotting and H2S odor churn.
+    src: https://innovateitcarwash.com/car-wash-reclaim-system-savings/
+  - id: REAL-586
+    subdomain: leasing_ti_lc
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Modeling lease-up and tenant rollover cash flows in monthly or quarterly commercial real estate projections.
+    forbid: DO NOT spread Tenant Improvements (TIs) and Leasing Commissions (LCs) linearly across the lease term or align their cash outflows with rent commencement.
+    unless: Tenant self-funds 100% of buildout and landlord pays amortized brokerage commissions strictly out of collected monthly rent.
+    instead: Schedule LC payouts upfront at lease execution and TI draws across the pre-commencement buildout window, funded from dedicated leasing reserves.
+    why: Brokerage commissions are due upon lease signing and TI allowances draw down during construction before the first rent check arrives, starving operating accounts if smoothed over years.
+    proof: Adventures in CRE (A.CRE) multi-generation TI/LC modeling tutorials show front-loaded LC/TI payouts occur months before rent commencement, creating acute early-period cash deficits when modeled linearly.
+    src: https://www.adventuresincre.com/modeling-multiple-generations-of-tenant-improvements-using-boolean-logic-in-excel/
+  - id: REAL-595
+    subdomain: geotechnical_retaining
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Constructing or modifying roads, cranes, pools, or buildings near a mechanically stabilized earth (MSE) or soil-nail retaining wall
+    forbid: NEVER rely on MSE or soil-nail facing panels as primary structural support or add unanalyzed surcharge loads behind the reinforced zone.
+    unless: Unless surcharge loads are kept outside the 45+phi/2 influence zone or explicitly carried on deep sleeves/piles isolated from the reinforced backfill.
+    instead: Treat the facing as erosion protection only, size geogrid/steel strip or grouted nail embedment past the active failure wedge, and run a limit-equilibrium global stability analysis for any surcharge load.
+    why: MSE walls behave as a coherent gravity block bound by internal strip/geogrid friction; decorative concrete panels carry minimal shear, so heavy surface surcharges or steep global slip planes behind the reinforcement tail can trigger wholesale mass failure bypassing the wall face.
+    proof: "Practical Engineering (Grady Hillhouse, 'Sand Castle Holds Up A Car!' & 'Why Retaining Walls Collapse'): fiberglass-reinforced sand withstood ~600 lb wheel loads and 20 lb drops from 6 ft, while global shear planes can bypass the entire reinforced block if surcharged."
+    src: https://practical.engineering/blog/2016/5/15/mechanically-stabilized-earth-aka-mse-reinforced-soil
+  - id: REAL-597
+    subdomain: foundation_engineering
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Designing deep friction-pile foundations for heavy mid-rise or high-rise structures over stratified alluvial/marine deposits containing soft clay layers beneath bearing sands
+    forbid: DO NOT terminate high-load friction piles in dense sand overlying deep compressible clay without modeling consolidation settlement and nearby dewatering drawdowns.
+    unless: Unless total load increment at the top of the clay layer stays well below its preconsolidation pressure and regional groundwater levels are permanently protected from drawdown.
+    instead: Extend piles or drilled shafts through compressible clay strata into competent bedrock, or run coupled 3D consolidation analyses accounting for neighboring basement dewatering and asymmetric groundwater drawdowns.
+    why: Piles transfer stress bulbs downward below their tips; even if sand at the pile toe resists bearing failure, increased vertical stress plus dewatering pore-pressure drop squeezes water slowly out of deeper soft clay, causing multi-year differential settlement and structural tilt.
+    proof: "Practical Engineering (Grady Hillhouse, 'What Really Happened at the Millennium Tower?'): 950 friction piles stopped at 80 ft in Colma Sand above Old Bay Clay; accelerated consolidation from dewatering sank SF's 58-story Millennium Tower >16 in and tilted it >12 in (vs. 4-6 in predicted)."
+    src: https://practical.engineering/blog/2021/11/10/what-really-happened-at-the-millennium-tower
   - id: REAL-263
     subdomain: sponsor_underwriting_audit
     tier: B
@@ -3981,6 +4296,37 @@ walls:
     why: Close-up photos taken only at move-out or without matching check-in wide angles and verifiable timestamps fail to prove damage occurred during the tenancy rather than pre-existing, forcing full deposit refunds regardless of actual repair bills.
     proof: "UtilityProfit and Inspect360 deposit-adjudication reviews identify missing or context-free check-in photos as the #1 cause landlords lose security-deposit disputes; California AB 2801 further mandates before-and-after photographic proof for itemized deposit deductions, exposing non-compliant operators to up to double-deposit bad-faith penalties."
     src: https://www.utilityprofit.com/blog/guidelines-for-documenting-rental-property-damage-and-repairs
+  - id: REAL-593
+    subdomain: spec_home_job_costing
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Encountering framing labor hour overruns or subcontractor installation defects during an active custom home or commercial buildout.
+    forbid: NEVER pass builder estimating errors or subcontractor rework off as client change orders or conceal them inside client finish allowance overages.
+    unless: Written client-directed scope change or material upgrade signed via formal change order prior to execution.
+    instead: Book rework and estimating misses to internal variance cost codes immediately, absorb the cost cleanly, and recalibrate the estimating database before bidding the next job.
+    why: Billing owners for builder takeoff errors destroys trust and triggers legal disputes, while hiding internal rework inside allowances corrupts historical cost data so future bids repeat the exact same losses.
+    proof: "Essential Craftsman (Scott Wadsworth) Spec House practice and JLC job-costing standards mandate redoing field mistakes on the builder's dime while isolating internal rework from client allowance overages."
+    src: https://www.jlconline.com/management/business-planning/job-costing-for-survival_o
+  - id: REAL-594
+    subdomain: geotechnical_retaining
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: civil_structural_eng
+    if: Designing or constructing a retaining wall above ~1.2 m (4 ft) that holds back natural soil or graded fill exposed to rainfall or groundwater
+    forbid: DO NOT backfill earth-retaining walls with low-permeability clay or omit base collector drains and weep holes.
+    unless: Unless the wall is an impermeable secant-pile/diaphragm shoring system explicitly engineered for full hydrostatic head plus frost-heave pressure.
+    instead: Place a free-draining angular gravel drainage zone behind the wall wrapped in geotextile filter fabric, with perforated base collector pipes and daylighted weep holes at regular intervals.
+    why: Soil relies on intergranular friction to reduce lateral thrust (Ka ~ 0.25-0.35), whereas trapped groundwater exerts isotropic fluid pressure (Kw = 1.0) while saturating soil voids and freezing into an expansive ice wedge in cold climates, flipping overturning and sliding factors of safety below 1.0.
+    proof: "Practical Engineering (Grady Hillhouse, 'Why Retaining Walls Collapse') + hydrostatic mechanics: for granular backfill (Ka=0.27-0.33, gamma=18.5 kN/m3), full saturation adds 0.5*gamma_w*H^2 water thrust, multiplying total lateral overturning force by ~2.2x-3.0x (100.6 vs 40.1 kN/m at H=4 m, phi=35 deg)."
+    src: https://practical.engineering/blog/2021/12/5/why-retaining-walls-collapse
   - id: REAL-442
     subdomain: change_order_execution
     tier: S
@@ -4339,6 +4685,66 @@ walls:
     why: A single tenant utility shutoff order in an empty unit drops wall-cavity temperatures below freezing while shared wet risers remain pressurized at 60-80 psi, flooding every occupied unit below on thaw before anyone notices.
     proof: Shuk Rentals and insurance freeze-loss protocols document that unheated vacant units freeze stagnant branch lines that split and thaw into unmonitored multi-floor cascades across shared vertical risers, turning a minor thermostat lapse into multi-unit water and mold restoration.
     src: https://www.shukrentals.com/learn/winterize-rental-property-frozen-pipes
+  - id: REAL-580
+    subdomain: flashing_waterproofing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Flashing any sloped roof eave that terminates into a vertical exterior wall (such as porch roofs, dormers, or garage-to-second-story transitions)
+    forbid: NEVER terminate sloped roof step flashing against a vertical wall without installing a dedicated metal kickout (diverter) flashing that projects past the cladding face.
+    unless: Parapet roof-to-wall intersections equipped with continuous scupper boxes and full-height waterproof membrane turn-ups drained externally
+    instead: Install a seamless soldered or one-piece bent metal kickout flashing at the bottom step-flashing course that kicks roof runoff out past the siding/stucco face and directly into the gutter.
+    why: Gallons of concentrated roof runoff travel down the roof-wall channel and shoot straight behind the cladding at the bottom edge of the step flashing, silently rotting OSB, studs, and rim joists all the way to the foundation.
+    proof: Journal of Light Construction (Getting Kickout Flashings Right) and Matt Risinger (The Build Show) cite missing or undersized kickouts—mandated since the 2009 IRC—as a leading cause of hidden top-to-grade framing rot and multi-home defect lawsuits.
+    src: https://www.jlconline.com/how-to/getting-kickout-flashings-right_o
+  - id: REAL-581
+    subdomain: flashing_waterproofing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: building_science_builder
+    if: Flashing window and exterior door rough openings before setting flanged or block-frame units
+    forbid: NEVER rely on flat flexible flashing tape alone over a dead-level rough opening sill as a substitute for a sloped window sill pan with back and end dams.
+    unless: Deep recessed masonry openings detailed with welded stainless steel or EPDM through-wall subsill pans incorporating full-depth weep channels
+    instead: Build or install a rigid/molded or liquid-applied sill pan featuring a minimum 1/4-inch-per-foot outward slope, upturned end dams at both jambs, and a continuous interior back dam tied onto the exterior WRB.
+    why: Every window frame and mitre eventually leaks under wind-driven rain; without a sloped trough and rear dam, intruding water sits on the tape or wicks inward past fastener holes into the rough sill and interior flooring.
+    proof: Fine Homebuilding (Building a Foolproof Window Sill Pan) specifies a minimum 1/4 in./ft exterior slope, and JLC (3 Common Sill Pan Mistakes, citing IRC R703.8.1) warns tape-only flat sills allow wind-driven water to migrate backward into subfloors.
+    src: https://www.jlconline.com/how-to/doors/3-common-sill-pan-mistakes-and-how-to-correct-them_o
+  - id: REAL-583
+    subdomain: bridge_debt_hedging
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Financing a multifamily or commercial value-add acquisition with 2-to-3-year floating-rate SOFR bridge debt at 70%-80% LTV.
+    forbid: DO NOT close on short-term 2-to-3-year floating-rate bridge debt without a term-matched interest rate cap and stress-testing at +300-400 bps SOFR.
+    unless: Sponsor holds unencumbered balance-sheet liquidity exceeding 25%+ of loan principal dedicated solely to principal paydowns at loan extension.
+    instead: Secure long-term fixed-rate agency debt (Fannie Mae/Freddie Mac) whenever eligible, or capitalize a full-term rate cap and stressed interest reserve upfront in Sources and Uses.
+    why: When benchmark rates jump from 3%-4% to 7%-8%+, debt service doubles or triples before value-add renovations lift NOI, triggering DSCR covenant breaches, cash sweeps, and maturity foreclosure.
+    proof: "BiggerPockets multifamily meltdown analysis and The Real Deal (Apr 2023): Applesway Investment Group defaulted on $229.3M of Arbor Realty floating bridge debt across 3,200+ Houston units, losing the portfolio to a ~$204M credit bid."
+    src: https://therealdeal.com/commercial/2023/04/10/arbor-realty-forecloses-229m-multifamily-portfolio-in-houston/
+  - id: REAL-591
+    subdomain: spec_home_job_costing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Managing cash flows, subcontractor draws, and vendor invoices across active custom home or spec construction projects.
+    forbid: NEVER judge construction profitability by checking the bank-account balance or waiting until phase completion to reconcile invoices against the original bid.
+    unless: Small single-trade service job completed in under 5 days with zero progress draws or subcontractors.
+    instead: Code every labor hour, material receipt, and subcontractor invoice to line-item cost codes weekly and compute monthly Cost-to-Complete against original bid estimates.
+    why: Bank balances look artificially inflated right after client deposits or construction loan draws; by the time an untracked framing or MEP overrun drains the account, the margin is already gone.
+    proof: "Journal of Light Construction (JLC) 'Cost to Complete: An Essential Monthly Metric' & 'Job Costing for Survival': builders managing off checking balances miss estimating slippage until project cash runs dry mid-build."
+    src: https://www.jlconline.com/management/financial-management/cost-to-complete-an-essential-monthly-metric_o
   - id: REAL-450
     subdomain: pre_pour_inspection
     tier: A
@@ -4501,6 +4907,66 @@ walls:
     why: Unchanged lockbox PINs and untracked master keys let former subcontractors or scam prospects duplicate keys undetected, turning routine turn management into tenant burglaries, illegal sublet occupations, and full-building cylinder replacement claims.
     proof: "Tenant Screening & Background Check's lockbox scam analysis and Log+Key's master-key risk review document criminals exploiting unchanged static lockbox codes after self-tours to copy keys and hijack vacant units as fake landlords, while a single lost physical master key exposes management to full-building rekeying liability."
     src: https://tenantscreeningbackgroundcheck.com/lockbox-self-tour-scams/
+  - id: REAL-570
+    subdomain: self_storage
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: "Underwriting a mom-and-pop self-storage acquisition off the seller's trailing historical P&L and property tax bill"
+    forbid: "NEVER plug the seller's legacy pre-sale property tax bill or old insurance premium directly into Year-1 NOI without modeling a purchase-price step-up"
+    unless: Property sits in a non-disclosure state with verified statutory reassessment caps that explicitly exclude commercial ownership transfers.
+    instead: "Re-underwrite Year-1 property taxes at the local assessor's post-sale market value formula (excluding removable business goodwill) and bind fresh commercial insurance quotes before removing contingencies"
+    why: Long-held mom-and-pop facilities often carry artificially low tax bases; an immediate post-sale reassessment or property insurance spike compresses the NOI-to-expense spread overnight and wipes out debt-service coverage.
+    proof: Inside Self-Storage and Mark Helm (Creating Wealth Through Self Storage) document post-sale property-tax reassessments to purchase price (often improperly sweeping in goodwill/partition walls) as a top Year-1 NOI shock that lowers valuation at 5-8% cap rates.
+    src: https://www.insideselfstorage.com/tax-issues/self-storage-property-taxes-how-assessments-are-made-and-ways-to-potentially-lower-your-bill
+  - id: REAL-587
+    subdomain: leasing_ti_lc
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Underwriting tenant rollover or vacant suite lease-up in a commercial or heavy value-add repositioning asset.
+    forbid: "DO NOT model zero-month 'instant backfill' or a flat 3-month static downtime between prior lease expiration and new tenant cash rent commencement."
+    unless: Executed binding lease renewal or expansion option already signed in hand with zero buildout or free-rent period.
+    instead: Model separate marketing/LOI downtime (3-6+ months), municipal permit/buildout lag, and free-rent concession periods before cash rent starts flowing.
+    why: Between marketing, LOI negotiation, drawings, permitting, construction, and free rent, zero-revenue periods routinely stretch 6-12 months while property taxes, insurance, and debt service run unabated.
+    proof: Adventures in CRE (A.CRE) value-add office/commercial walkthroughs explicitly model 3-6+ month lease-by-lease downtime lags plus free rent because carrying costs during dark periods rapidly erode levered cash flow.
+    src: https://www.adventuresincre.com/all-in-one-walkthrough-10-underwriting-a-value-add-office-investment/
+  - id: REAL-590
+    subdomain: spec_home_job_costing
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Acquiring hillside, sloped, or raw infill lots for custom/spec homes or small commercial ground-up construction.
+    forbid: NEVER break ground or finalize a construction budget on sloped or raw infill land using rule-of-thumb foundation allowances without geotechnical and structural engineering.
+    unless: Flat, previously improved pad-ready parcel with recorded soils report, utility stubs, and engineered grading plans verified at purchase.
+    instead: Commission soils/geotech reports, drainage/erosion plans, and early structural engineering sign-offs during pre-construction due diligence before closing or locking bids.
+    why: Subsurface rock, unstable soils, retaining walls, and stormwater infrastructure blow up site-prep budgets before vertical framing starts, turning a build underwater at excavation.
+    proof: "Essential Craftsman Spec House Ep. 01 ('Due Diligence'): Scott Wadsworth engaged Harvey Engineering upfront on his Roseburg hillside lot because soil, slope, and water surprises destroy margin before framing begins."
+    src: https://www.youtube.com/watch?v=AGCC-_Cuhhw
+  - id: REAL-592
+    subdomain: construction_contingency
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: cre_developer_builder
+    if: Assembling a ground-up construction budget or heavy value-add CapEx schedule under pressure to hit a target IRR or win a client bid.
+    forbid: NEVER slash construction contingency below 5% (or strip it out as optional profit) to make a tight pro forma pencil or win a competitive bid.
+    unless: Turnkey GMP contract backed by a surety performance bond with zero hidden-condition exclusions.
+    instead: Lock a ring-fenced 5%-10% contingency for standard builds and 10%-15% for heavy rehabs, historic structures, or sloped sites, kept strictly separate from contractor fee.
+    why: Unforeseen behind-the-wall structural defects, code upgrades, and material shocks wipe out a 2%-3% buffer immediately, forcing equity-destroying capital calls or corner-cutting that wrecks asset value.
+    proof: JLC, NAHB, and CRE value-add benchmarks require 5%-10% contingency on standard jobs and 10%-15% on complex custom/sloped or heavy repositioning builds; 2%-3% buffers consistently trigger emergency equity calls.
+    src: https://www.jlconline.com/management/business-planning/job-costing-for-survival_o
   - id: REAL-453
     subdomain: rework_cost_capture
     tier: B
@@ -4529,3 +4995,33 @@ walls:
     why: "Slow maintenance turnaround breeds adversarial tenant behavior, drives annual turnover above 60% (costing 1.5-3 months' rent per turn), and lets tiny plumbing or roof leaks rot framing and subfloors into five-figure CapEx emergencies."
     proof: "Property management KPI benchmarks tie >72-hour maintenance lag directly to >60% annual turnover (vs 30-50% healthy baseline) and 1.5-3 months' rent make-ready/vacancy losses per turnover."
     src: https://landager.com/en/blog/tenant-screening/5-tenant-screening-mistakes-that-cost-landlords
+  - id: REAL-571
+    subdomain: self_storage
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: boring_asset_operator
+    if: Evaluating a self-storage facility boasting 88-95% physical occupancy on the rent roll during acquisition due diligence
+    forbid: NEVER underwrite a storage facility on physical unit occupancy alone without reconciling delinquent non-paying tenants and discounted legacy rents
+    unless: "Every unit's bank-deposit history has been reconciled 1:1 with management-software payment logs over the trailing 12 months."
+    instead: Audit economic occupancy (actual collected rent divided by gross potential rent at street rates) and age out accounts over 30-60 days past due before valuing NOI
+    why: Sellers frequently leave non-paying delinquent tenants locked in units to inflate physical occupancy above 85-90% before a sale, leaving the buyer with eviction/auction cleanout costs and 15-25% lower actual cash collections.
+    proof: AJ Osborne (Self Storage Income Ep. 264, 7 Mistakes to Avoid When Investing in Self Storage) flags phantom occupancy and trailing-book discrepancies as recurring underwriting traps that overstate stabilized NOI.
+    src: https://www.youtube.com/watch?v=kkSmd7QqXbA
+  - id: REAL-598
+    subdomain: foundation_engineering
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: civil_structural_eng
+    if: Placing concrete in submerged drilled shafts, wet bridge caissons, or underwater cofferdam seals
+    forbid: NEVER drop or free-fall concrete through standing water when pouring underwater drilled shafts, caissons, or bridge pile foundations.
+    unless: Unless the shaft casing is sealed into dry impermeable rock and fully dewatered with zero bottom inflow prior to concrete placement.
+    instead: Pump concrete through a watertight tremie pipe whose discharge end remains continuously submerged at least 1.5-3 m (several feet) inside the rising fresh concrete column to displace water upward cleanly.
+    why: Concrete poured through water segregates aggregate from cement paste and entrains water, spiking the water-to-cement ratio and leaving weak laitance seams or soil-contaminated necking zones that fail under axial or lateral structural loads.
+    proof: "Practical Engineering (Grady Hillhouse, 'Why Bridges Don't Sink') & FHWA Drilled Shafts Manual: dropping concrete (or bentonite simulant in Hillhouse's demo) through water washes out cement and raises water-cement ratio, whereas a buried tremie displaces water without mixing."
+    src: https://practical.engineering/blog/2024/7/2/why-bridges-dont-sink

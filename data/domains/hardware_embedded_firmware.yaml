@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Embedded Systems, RTOS & IoT
 focus: Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking
 stats:
-  total: 120
-  code_provable: 54
+  total: 123
+  code_provable: 57
   informal_only: 66
-  diamond_s3: 24
+  diamond_s3: 25
 walls:
   - id: FW-012
     subdomain: heterogeneous_dram_rowhammer
@@ -273,6 +273,22 @@ walls:
     why: Cortex-M7 cache invalidation rounds addresses down to 32-byte cache-line boundaries, silently discarding dirty CPU writes to adjacent variables, stack frames, or control blocks sharing the same 32-byte line without flushing them to RAM.
     proof: STMicroelectronics STM32H7/Cortex-M7 L1 cache coherency application notes document 32-byte cache-line truncation discarding dirty neighboring CPU variables during unaligned SCB_InvalidateDCache_by_Addr calls.
     src: https://community.st.com/stm32-mcus-products-25/sd-card-memory-corruption-due-to-overly-aggressive-cache-maintenance-83305
+  - id: FW-151
+    subdomain: high_speed_interconnect
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Designing >5 Gbps SerDes, PCIe Gen3+, USB3, or HDMI links on thick (>=1.6 mm) multilayer PCBs where traces drop from L1 to L3/L4
+    forbid: NEVER route multi-Gbps differential pairs from Top to a shallow inner layer through a full-thickness through-hole via without back-drilling or eliminating the stub.
+    unless: Edge rates/baud rates are low enough that the quarter-wave stub resonance frequency sits well above the 5th harmonic of the signal, or signals transition full-board from Top to Bottom.
+    instead: Route high-speed links to the bottommost signal layer so the stub is minimal, use blind/microvias, or specify controlled-depth back-drilling on the unused via barrel.
+    why: An open-ended copper barrel extending past the active signal layer reflects incident high-frequency energy 180 degrees out of phase at its quarter-wavelength resonance, shorting the signal path to ground at that frequency and inducing severe inter-symbol interference.
+    proof: "Cadence / Robert Feranec ('How to Setup Via Backdrilling to Improve Signals in High Speed Designs') explains that the unused plated barrel hanging below an inner layer acts as an open-circuited quarter-wave transmission-line stub, creating a sharp S21 insertion-loss notch at f = c / (4 * L_stub * sqrt(er)) that closes the receiver eye diagram."
+    src: https://www.youtube.com/watch?v=_7xj_TdqS88
   - id: FW-124
     subdomain: debug_interface_fusing
     tier: A
@@ -1008,6 +1024,22 @@ walls:
     why: Although payload bytes are unrestricted binary values via COBS zero-elimination, dlen is explicitly restricted below 250 (max 249 bytes) so reserved framing/overhead markers do not collide with length encoding; sending 250+ bytes violates the frame parser.
     proof: "firmware/mcu/simpleserial/README.rst (SimpleSerial v2.1): \"All bytes in the packet may take any 8-bit binary value, except dlen, which is limited to less than 250. Therefore, only 249 bytes can be sent per packet.\""
     src: https://github.com/newaetech/chipwhisperer/blob/develop/firmware/mcu/simpleserial/README.rst
+  - id: FW-150
+    subdomain: clock_oscillator_design
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Sizing external C1 and C2 load capacitors for an MCU, Ethernet PHY, or RTC quartz crystal specified with load capacitance CL
+    forbid: "NEVER populate a Pierce crystal oscillator's two external load capacitors with the crystal's raw datasheet CL value directly."
+    unless: Using a self-contained active CMOS/MEMS oscillator IC with internal load matching rather than a bare two-terminal quartz crystal resonator.
+    instead: Compute C1 = C2 = 2 * (CL - Cstray), subtracting ~3–5 pF for MCU pin and PCB trace stray capacitance (so a 12 pF crystal with 4 pF stray takes ~16 pF caps, not 12 pF).
+    why: "Because the two grounding capacitors are connected in series from the crystal's perspective, their combined load capacitance is half of an individual capacitor's value plus board/pin stray capacitance."
+    proof: "Texas Instruments Application Note SNLA290 and Phil's Lab #65 (KiCad 6 STM32 PCB Design) emphasize that C1 and C2 sit in series across the crystal loop (C_series = C/2); using C1 = C2 = CL halves the intended capacitance, shifting oscillation frequency out of ppm spec or degrading startup margin."
+    src: https://www.ti.com/lit/an/snla290/snla290.pdf
   - id: FW-025
     subdomain: networking_protocol_commoditization
     tier: A
@@ -1391,6 +1423,22 @@ walls:
     why: "The bootloader's QFU/QFM parser requires target partition identifiers and optional Vendor/Product ID metadata headers; raw linker outputs lack this DFU envelope and are rejected or flashed to invalid offsets unless wrapped via qm_make_dfu.py."
     proof: "firmware/mcu/intel_quark/boot_rom/tools/sysupdate/README.rst (qm_make_dfu): \"the compiled binary needs to be converted to a QM (Quark Microcontroller) compatible DFU file before downloading to the device... using dfu-util-qda\"."
     src: https://github.com/newaetech/chipwhisperer/blob/develop/firmware/mcu/intel_quark/boot_rom/tools/sysupdate/README.rst
+  - id: FW-149
+    subdomain: esd_protection_layout
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: pcb_hardware_engineer
+    if: Routing external USB, Ethernet, CAN, or user-accessible connector pins onto a microcontroller or transceiver PCB
+    forbid: DO NOT place ESD/TVS diodes downstream of the protected IC branch-off or return their ground pad through a long trace or single thin via.
+    unless: Purely internal board-to-board signals fully enclosed inside a grounded metal chassis with zero human-touch or cable-plugging exposure.
+    instead: Route incoming lines straight through the TVS diode pads positioned immediately adjacent to the connector pins, with multiple parallel ground vias directly on the TVS ground pad into a low-impedance plane.
+    why: Because ESD rise times are sub-nanosecond (~0.8 ns) and peak currents reach tens of amps, any parasitic trace stub between the signal path and TVS or inductance in the TVS ground return adds massive inductive overshoot directly onto the protected silicon pin.
+    proof: "Phil's Lab #75 (Phil Salmony, 'ESD Protection Basics - TVS Diode Selection & Routing') notes that an IEC 61000-4-2 ESD event hits ~30 A peak with a ~0.8 ns rise time; even a few nanohenries of stub or single-via ground inductance generates tens to hundreds of volts (V = L * di/dt), frying the IC before the TVS clamps."
+    src: https://www.youtube.com/watch?v=MmG_m4xVNfQ
   - id: FW-128
     subdomain: pcb_bringup
     tier: S

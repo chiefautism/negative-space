@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Supply Chain & Logistics Operations
 focus: Cascading failures, JIT fragility, human factors, CRM & single points of failure
 stats:
-  total: 234
+  total: 248
   code_provable: 21
-  informal_only: 213
-  diamond_s3: 66
+  informal_only: 227
+  diamond_s3: 71
 walls:
   - id: OPS-005
     subdomain: aviation_accidents
@@ -488,6 +488,81 @@ walls:
     why: "Rookies reflexively pre-pull to avoid $300+/day port demurrage, only to let the box sit on a trucker's yard for two weeks racking up pre-pull fees, yard storage, chassis rental, and steamship line detention simultaneously."
     proof: "ALS International's analysis of FMC D&D data ($15.4B collected by 9 carriers from 2020–2025) highlights that pulling a box off the terminal immediately stops demurrage but starts the detention/per-diem and chassis clocks, converting port storage into yard + equipment penalties if unloading or empty return stalls."
     src: https://www.als-int.com/insights/posts/demurrage-detention-fmc-invoice-rules-practical-guide-2026/
+  - id: OPS-282
+    subdomain: multi_node_fulfillment
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Scaling a DTC brand below 10,000 monthly orders (or under 2,000 stable monthly orders per region / $15M revenue) and considering a 4-node 3PL network to promise 2-day ground delivery.
+    forbid: NEVER split DTC inventory across 4+ regional 3PL warehouses before exceeding 500-1,000 daily orders (10,000+ monthly orders) with >40% of shipments crossing Zone 5+.
+    unless: Ultra-high-velocity consumable hero-SKU brands with >2,000 stable monthly orders per region and >40% Zone 5+ parcel volume.
+    instead: Consolidate stock in 1 central hub—or expand to 2 nodes only once >30% of demand sits >1,500 miles away or expedited air upgrades exceed $15,000-$20,000/month—and place only top-velocity Tier A SKUs regionally.
+    why: Under the Square Root Law of Inventory (SS_n ≈ SS_1 * sqrt(n)), splitting from 1 to 4 nodes doubles theoretical safety stock (sqrt(4)=2), while unpooled regional demand volatility pushes real duplicated buffer stock closer to 4x—locking up working capital for 6-18 months and triggering localized stockouts alongside dead stock and inter-warehouse LTL rebalance fees.
+    proof: Portless and nVentory multi-node fulfillment benchmarks document that brands under $15M / 500-1,000 daily orders lock working capital for 6-18 months when splitting without 2,000+ stable monthly orders per region; eCom Logistics Podcast (Steven Ciemcioch) highlights limiting distributed MFC inventory to top 5% SKUs.
+    src: https://www.portless.com/glossary/multi-node-fulfillment
+  - id: OPS-283
+    subdomain: 3pl_rate_card_modeling
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Evaluating competing 3PL quotes where sales decks highlight an attractive $2.50-$3.50 base pick-and-pack rate alongside a multi-page accessorial schedule.
+    forbid: NEVER compare or sign 3PL fulfillment proposals based on headline pick-and-pack fees without running 90 days of actual order, unit, carton, and storage history through all 20-40 accessorial lines.
+    unless: Enterprise cost-plus open-book contracts (>50,000 orders/month) where every labor hour, lease dollar, and packaging SKU is billed at verified vendor cost plus fixed fee.
+    instead: Calculate fully loaded non-freight cost per order ((Receiving + Storage + Pick/Pack + Boxes/Dunnage + Accessorials + Account/WMS Fees) / Monthly Orders) across slow, average, and peak months using 90 days of real order-composition data.
+    why: Headline pick-and-pack is often less than half of total 3PL fulfillment spend; additional-unit pick fees, receiving, storage, dunnage markups, and WMS fees routinely more than double the effective cost per order, and small per-order variances bleed tens of thousands annually straight from gross margin.
+    proof: "Zomar Group's 10,000-order/mo 3PL invoice benchmark shows a $3.20 quoted pick fee translates to $7.50/order actual cost ($32k pick, $18k storage, $9k accessorials, $7k boxes/dunnage, $6k receiving, $3k system fees = $75k); FreightWaves Checkpoint notes missing $0.40/pick at 5,000 orders/mo costs $24,000/yr."
+    src: https://www.zomargroup.com/3pl-cost-guide
+  - id: OPS-290
+    subdomain: carrier_selection_liability
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Tendering or brokering spot-market truckload freight based solely on a carrier having active FMCSA authority, an insurance certificate on file, and no out-of-service order.
+    forbid: "NEVER rely on FMCSA operating authority or a \"compliant\" paper rating as proof of safe or low-risk carrier selection on spot freight."
+    unless: Long-term dedicated contract fleets under audited asset agreements with continuous telematics monitoring and zero spot-board brokering.
+    instead: Score forward-looking carrier risk (crash/inspection trends, conditional safety ratings, authority tenure, and equipment/load ratios) and refuse conditional-rated or unvetted carriers on spot tenders.
+    why: "Federal compliance is only a minimum administrative floor—a carrier can be compliant yet catastrophic risk; after the Supreme Court's 9-0 *Montgomery* decision stripped FAAAA preemption, plaintiffs sue brokers and shippers directly for foreseeable risk, triggering $260M-$604M nuclear verdicts."
+    proof: "FreightWaves (\"Carrier Vetting 101\" & \"Why TQL's $396M Verdict Changes Freight Liability Forever\"): SCOTUS ruled 9-0 in *Montgomery v. Caribe Transport* eliminating FAAAA preemption for negligent carrier selection; TQL suffered a $396M New Mexico verdict ($300M punitive, 70% fault) after a double-brokered fatal crash, and Rob Moseley's 30 mock trials show jurors treat brokers as insurers of unvetted carriers."
+    src: https://www.freightwaves.com/news/carrier-vetting-101-spoiler-its-not-about-safety
+  - id: OPS-291
+    subdomain: spot_load_double_brokering
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Booking a cheap spot-market load off a public load board (DAT/Truckstop) via phone or email with an unfamiliar carrier or first-time dispatch.
+    forbid: "NEVER issue a spot-load rate confirmation or release dock freight without verifying the physical tractor's 17-digit VIN, connected ELD proximity, and driver ID against the scheduled auto policy."
+    unless: Repeat contracted asset carriers tendering via direct EDI with pre-linked Tier-1 ELD feeds and verified facility gate badges.
+    instead: Enforce transactional identity rails before dispatch—principal ID verification, non-VPN IP check, connected ELD auto-assigned by facility proximity, VIN matched to scheduled auto policy, and secure rate-con delivery—plus physical VIN verification at the dock gate.
+    why: Dirt-cheap spot quotes on load boards attract double-brokering rings and fictitious-pickup cargo thieves who spoof MC/DOT numbers and intercept inbox rate confirmations—voiding cargo insurance when an unapproved truck hauls the load and exposing you to unpaid carrier liens and total freight loss.
+    proof: "FreightWaves / *What The Truck?!?* & TIA Fraud Panel: Truckstop reported a 400% surge in fraud reports (Q4 2021-Q4 2022); TriumphPay CSO Garrett Wolfe & EVP Melissa Forman documented $500M-$700M/year in double-brokered freight across $23B payments; Highway CCO Michael Caney reports theft drops to zero when ELD proximity + VIN-on-auto-policy + secure rate-con rails are enforced."
+    src: https://www.freightwaves.com/news/highway-plaid-for-freight-cargo-theft
+  - id: OPS-294
+    subdomain: nmfc_density_and_fak_pricing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Shipping LTL goods whose NMFC item codes were never re-audited after July 2025 or relying on legacy blanket FAK pricing for mixed or bulky freight.
+    forbid: NEVER tender LTL freight using legacy pre-2025 NMFC commodity codes or assume a legacy Freight-All-Kinds (FAK) agreement shields low-density pallets from density reclassification.
+    unless: Single-commodity high-density freight (>50 PCF) backed by a current carrier-signed commodity addendum and verified dimensioner logs.
+    instead: Re-classify every SKU against the NMFTA Docket 2025-1 13-tier density scale (Class 50 at >50 PCF up to Class 500), capture exact handling-unit cube/weight upfront, and renegotiate explicit carrier FAK caps or density-based tariffs.
+    why: "NMFTA's 13-tier density overhaul prioritizes pounds-per-cubic-foot over legacy commodity descriptions, and LTL carriers armed with automated cross-dock dimensioners are aggressively canceling legacy FAK protections—re-rating misclassified pallets to much higher classes and invalidating shipper lane discounts."
+    proof: "FreightWaves (\"New LTL Freight Class Rules Take Effect on Saturday\" & \"What's All the Flak Over FAK\"): Cubiscan's Scooter Sayers and Averitt VP Mark Davis detail Docket 2025-1 (effective July 19, 2025) converting ~2,000 of 5,000 reviewed NMFC items (40% of catalog) to a 13-tier density scale (30-35 PCF Class 60, 35-50 Class 55, >50 Class 50) and warn carriers are eliminating or upcharging FAK programs."
+    src: https://www.freightwaves.com/news/new-ltl-freight-class-rules-take-effect-on-saturday
   - id: OPS-072
     subdomain: bullwhip_network_topology
     tier: A
@@ -2565,6 +2640,81 @@ walls:
     why: Airlines physically inspect lithium shipments at the airport acceptance desk; a missing UN 38.3 PDF or >30% SoC causes an instant hard rejection, burning non-refundable air-charter/cutoff windows and airport storage fees.
     proof: "Interworld Freight's IATA air-lithium compliance guide documents high rejection rates at IAC and airline acceptance checkpoints for missing UN 38.3 test summaries, exceeding 30% State of Charge on UN 3480, or breaching per-package net weight caps, stranding urgent shipments at airport warehouses."
     src: https://interwf.com/blog/shipping-lithium-batteries-by-air/
+  - id: OPS-284
+    subdomain: 3pl_storage_billing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Reviewing a 3PL warehouse rate card that bills storage per pallet position, bin, or cubic foot without specifying measurement timing and maximum pallet height.
+    forbid: NEVER sign a 3PL storage schedule billed on monthly peak location count (or 1st-of-month snapshots) or without aligning contractual pallet height caps to your inbound pallet build.
+    unless: Dedicated fixed-square-footage lease-back agreements billed at a flat monthly space rate regardless of pallet count or racking height.
+    instead: "Negotiate average daily inventory balance billing, match the stated max pallet height (e.g., 60\" vs 72\" on a 48x40 footprint) to your supplier's actual build, and cap or carve out 180/365-day aged-inventory surcharges."
+    why: "Peak-location billing forces you to pay a full month of storage for a pallet that sat for 4 days, half-empty pallets occupy and bill as full positions, and pallets exceeding a 3PL's 60-inch height cap automatically double-bill as two pallet positions every billing cycle."
+    proof: "3PL Cowboy (Michael Nooner) & Zomar Group contract audits document peak billing charging a full month for a 4-day pallet stay, half-empty pallets billing as full positions, overheight pallets (>60\" on 48x40) billing as 2x positions, and aged-inventory surcharges at 180-365 days (amid 4% annual US industrial rent growth per Cushman & Wakefield Q3 2026)."
+    src: https://3plcowboy.com/3pl-fees-explained/
+  - id: OPS-285
+    subdomain: 3pl_volume_minimums
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Signing a 3PL fulfillment agreement for a seasonal, promotional, or ramping DTC brand that imposes a fixed Monthly Minimum Billing Commitment (e.g., $2,500-$5,000/month).
+    forbid: NEVER accept a rigid monthly minimum billing commitment in a 3PL contract without stress-testing your slowest month or negotiating a quarterly volume true-up.
+    unless: Steady-state subscription brands whose lowest historical monthly volume stays >25% above the contractual minimum floor.
+    instead: Replace strict monthly minimums with a quarterly or rolling 90-day true-up so peak-season volume offsets slow months, and clarify in writing whether storage and accessorials count toward the minimum.
+    why: When post-holiday demand dips or an inbound container is delayed, rigid monthly minimums force you to pay phantom fulfillment fees for orders never shipped—spiking unit cost-per-order at the exact moment cash flow and revenue drop.
+    proof: "Zomar Group's Hidden 3PL Costs Guide and 3PL Cowboy's rate-card audit playbook identify rigid monthly minimums as a top off-peak cash drain and prescribe quarterly true-ups plus stress-testing the slowest historical month before signing."
+    src: https://www.zomargroup.com/3pl-cost-guide
+  - id: OPS-286
+    subdomain: 3pl_inbound_receiving
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: "Importing overseas inventory in floor-loaded 40-foot containers or mixed cartons into a domestic 3PL whose quote only lists a clean \"per-pallet\" receiving fee."
+    forbid: NEVER tender floor-loaded containers, unlabeled/mixed-SKU cartons, or ASN-less inbound freight to a 3PL without locked exception rates and a contractual dock-to-stock SLA.
+    unless: 100% single-SKU, pre-palletized domestic inbound loads with GS1-128 carton labels and verified EDI/API ASNs.
+    instead: Lock fixed floor-load container unloading tiers upfront, enforce origin carton-barcoding and ASN compliance on suppliers, mandate a 24-48 hour dock-to-stock SLA, and require written pre-approval for hourly rework labor.
+    why: Floor-loaded containers or non-compliant cartons missing ASNs trigger immediate conversion from flat per-pallet receiving to open-ended hourly special-project labor ($35+/hr base warehouse cost marked up steeply), while slow 5-day dock-to-stock queues charge you storage on stock you cannot sell.
+    proof: 3PL Cowboy (Michael Nooner) cites BLS August 2026 warehousing wages ($26.74/hr base, >$35/hr loaded) driving steep hourly special-project/floor-load billing and notes 5-day dock-to-stock delays create dead storage charges on unsellable inventory; Zomar Group flags mixed/unlabeled carton hourly conversion as a major hidden invoice spike.
+    src: https://3plcowboy.com/3pl-fees-explained/
+  - id: OPS-287
+    subdomain: 3pl_contract_exit_slas
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Finalizing a 3PL contract under launch pressure while skipping termination notice periods, inventory release terms, SLA penalty credits, and exit-handling fee schedules.
+    forbid: NEVER sign a 3PL Master Services Agreement without pre-negotiated per-pallet/per-unit offboarding exit fees, a 30-60-90 day modification clause, and explicit WMS data export rights.
+    unless: Short-term 30-day overflow pallet storage (<5 pallets) with zero SLA dependency or minimum term.
+    instead: Cap pull, count, and load-out exit fees in the initial MSA, include a 30-60-90 day SLA/pricing modification clause, enforce SLA credits for mispicks/missed cutoffs, and visit the physical warehouse floor before signing.
+    why: A DTC 3PL physically holds your entire inventory inside their building; without capped exit labor rates, data export ownership, and termination hooks, a failing 3PL can hold stock hostage behind punitive offboarding fees and slow-walk transitions, paralyzing brand revenue.
+    proof: "Esther Kestenbaum Prozan (Ruby Has Fulfillment) on Joe Lynch's *The Logistics of Logistics* (\"The Pain of Picking the Wrong 3PL\") and Chuck Intrieri's 3PL checklist mandate 30-60-90 day modification clauses and facility visits before signing; Zomar Group explicitly flags uncapped exit pull/count/load fees as what traps brands at failing 3PLs."
+    src: https://www.thelogisticsoflogistics.com/the-pain-of-picking-the-wrong-3pl-with-esther-kestenbaum-prozan/
+  - id: OPS-292
+    subdomain: chameleon_carrier_vetting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Onboarding a low-cost spot carrier showing new or recently transferred MC/DOT authority, mismatched contact metadata, or aggressive capacity offers on high-value lanes.
+    forbid: NEVER clear a spot carrier whose profile uses non-fixed VOIP phone numbers, a virtual/UPS Store mail-drop address, unvetted ELD feeds, or dispatch volume far exceeding its registered truck count.
+    unless: Physically audited asset fleets with verified commercial terminal leases, W-2 driver rosters, and OEM/Tier-1 telematics.
+    instead: Cross-check phone carriers for VOIP flags, inspect physical yards via commercial/Street View records, screen for shared VINs/officers/emails across revoked DOT numbers, and reject ELD providers that fail data-integrity standards.
+    why: "Chameleon carrier rings dodge FMCSA bans and fatal crash histories by rotating DOT/MC numbers while reusing the exact same tractor VINs, officers, VOIP lines, and virtual addresses, and legitimate-looking 5-truck authorities that \"break bad\" book 100+ loads to steal high-value cargo."
+    proof: "FreightWaves (\"Highway: Plaid for Freight\" & \"Congress Looks to Fight Chameleon Carrier Trucking Networks\"): Highway monitors 2.5M loads/mo and flags 5-truck fleets suddenly booking 100 loads or faulty ELD feeds; compliance analyst Rob Carpenter traced Indiana's 4-fatality chameleon network (AJ Partners / Sam Express) via shared VINs, officers, phones, and emails across DOT numbers."
+    src: https://www.freightwaves.com/news/congress-looks-to-fight-chameleon-carrier-trucking-networks
   - id: OPS-044
     subdomain: aviation_human_factors
     tier: B
@@ -2784,6 +2934,21 @@ walls:
     why: "Even a single unmarked wooden brace wedged behind compliant pallets triggers an agricultural Emergency Action Notice that forces the entire container out of the country at the importer's expense."
     proof: CBP and USDA/APHIS (7 CFR Part 319) issue immediate Emergency Action Notices forcing full container re-exportation for non-compliant WPM or pests, plus liquidated damages up to merchandise value; FreightWaves notes CBP caps mitigation at 1–10% on 1st violation, 10–25% on 2nd, and zero mitigation for repeat offenders.
     src: https://www.freightwaves.com/news/cbp-issues-penalty-mitigation-guidelines-for-wood-packaging-violations
+  - id: OPS-295
+    subdomain: ltl_bol_dimensioning_and_caps
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Preparing LTL Bills of Lading from catalog item weights (omitting pallet/wrap weight or overhang) or tendering 7+ pallets/bulky freight via standard LTL tariffs.
+    forbid: NEVER estimate pallet weights/dimensions (especially rounding to 0 or 5) or tender >12 linear feet (>6 standard pallets) as standard LTL without checking carrier linear-foot caps.
+    unless: Flat-rate per-pallet LTL contracts that explicitly waive density reclasses and linear-foot penalties within a stated max footprint (e.g., 48x40x72, <=2,000 lbs).
+    instead: Weigh and dimension every finished, shrink-wrapped handling unit (including 40-50 lb pallet and overhang), attach dimension/photo proof to the BOL pre-pickup, and route >12 linear feet via Volume LTL or Shared Truckload.
+    why: Automated terminal dimensioners and certified scales catch pallet overhang, stretch-wrap volume, and estimated weights ending in 0 or 5—triggering W&I inspection fees ($25-$40+), retroactive freight-class rebills, and voided discounts—while shipments exceeding 12 linear feet trigger punitive capacity-load minimums.
+    proof: "FreightWaves (\"Do Changing LTL Limits Create New Hurdles for Shippers\") reports LTL carriers lowered linear-foot caps from 16 to 12 linear feet (>6 pallets) triggering punitive rates or split deliveries; carrier tariffs (Old Dominion/Saia) impose $25-$40+ W&I inspection fees plus retroactive reclass rebills when terminal dimensioners/scales catch overhang or rounded 0/5 weights."
+    src: https://www.freightwaves.com/news/do-changing-ltl-limits-create-new-hurdles-for-shippers
   - id: OPS-225
     subdomain: 3pl_dim_weight_packaging
     tier: B
@@ -2841,3 +3006,48 @@ walls:
     why: Convex mirrors distort depth perception and leave an entire 53-foot blind-side shadow behind the trailer box; skipping a 30-second walk-around regularly turns minor tight backs into torn-off fairings, crushed utility poles, or ripped trailer roofs.
     proof: FleetTrained backing safety analyses show mirror-only blind-side maneuvers hide low yellow bollards, concrete curb corners, and overhang awnings that cause the highest frequency of preventable fleet property claims.
     src: https://fleettrained.com/topics/backing-parking/
+  - id: OPS-288
+    subdomain: dunnage_and_parcel_surcharges
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Allowing a 3PL to choose shipping box sizes and bill boxes, void fill, and FedEx/UPS parcel labels as pass-through or bundled-unknown line items.
+    forbid: NEVER accept a 3PL rate card that leaves dunnage/box markups undefined or passes through carrier surcharges at unpublished/list rates without cartonization controls.
+    unless: Single-SKU soft goods shipped exclusively in brand-supplied poly mailers under 1 lb flat-rate ground/cubic tiers.
+    instead: Specify whether standard boxes and dunnage are bundled or billed at capped cost-plus, itemize which carrier surcharges (Residential, DAS, Additional Handling) are discounted vs. list, and enforce cartonization rules to minimize dimensional weight.
+    why: Outbound parcel is typically larger than every other 3PL bucket combined; oversized cartons stuffed with expensive void fill trigger dimensional-weight tiers and $29.50+ Additional Handling surcharges, compounding unit margin erosion on every order.
+    proof: "3PL Cowboy documents FedEx 2026 published surcharges ($29.50+ dim-based Additional Handling, $6.45 residential, $6.60 residential DAS, $25.50 address correction), and Zomar Group's 10k-order benchmark shows boxes/dunnage alone adding $7,000/month ($0.70/order) alongside hidden parcel rate markups."
+    src: https://3plcowboy.com/3pl-fees-explained/
+  - id: OPS-289
+    subdomain: 3pl_invoice_auditing
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Receiving monthly 3PL fulfillment bills under standard contract terms that restrict billing disputes to a 14-to-30 day post-invoice window.
+    forbid: NEVER approve or autopay monthly 3PL invoices without reconciling raw WMS/OMS order, unit, storage, and special-project work orders inside the 14-to-30 day dispute window.
+    unless: Automated EDI-210/API invoice-reconciliation pipelines that block AP payment on >1% variance against OMS operational logs.
+    instead: "Pull raw monthly exports from your OMS/ERP (orders shipped, units picked, daily storage logs, ASNs) and require timestamped client-approved tickets for every hourly \"special project\" or rework line before the dispute clock expires."
+    why: Contractual 14-to-30 day dispute windows forfeit recovery rights if left unaudited; without line-by-line OMS cross-checks, operators routinely overpay on rising storage counts while stock falls, double-counted pallet heights, and unapproved hourly labor blocks.
+    proof: 3PL invoice-audit playbooks (Zomar Group, AMZPrep, WareNous) document standard 14-to-30 day contractual dispute windows where unverified hourly rework blocks, storage rises despite falling inventory, and duplicate pick counts become permanently non-recoverable once missed.
+    src: https://www.zomargroup.com/3pl-cost-guide
+  - id: OPS-293
+    subdomain: broker_margin_and_otd_kpis
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: logistics_operator
+    if: Writing shipper-broker contracts or spot-tendering rules that aggressively hammer freight rates to rock-bottom spreads while imposing strict 98% OTD SLA penalties.
+    forbid: NEVER squeeze spot brokerage gross margins down to 3-4% while simultaneously enforcing rigid 98%+ on-time delivery (OTD) penalty KPIs on carriers.
+    unless: Dedicated private/contract shuttle lanes with engineered transit schedules, driver detention guarantees, and ELD-verified rest buffers.
+    instead: Benchmark spot lanes against live market rate indexes leaving sustainable brokerage margin for Highway/VIN compliance verification, and pair OTD goals with explicit FMCSA hours-of-service and safety-override carve-outs.
+    why: At 3-4% gross margin, brokers cannot fund vetting tooling or absorb rate gaps, pushing desperate loads into double-brokered and non-compliant capacity—while rigid 98% OTD shipper KPIs serve as plaintiff exhibits in court proving speed was prioritized over safety.
+    proof: "FreightWaves interviews with Highway CCO Michael Caney (noting brokerages squeezed to 3-4% gross margin lose compliance alignment and incentivize fraud) and transportation attorney Rob Moseley (warning juries view 98% OTD shipper KPIs like Domino's 30-minute delivery guarantee alongside FMCSA's proposed chain-of-custody rule)."
+    src: https://www.freightwaves.com/news/why-tqls-396m-verdict-changes-freight-liability-forever

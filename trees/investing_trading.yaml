@@ -3,17 +3,17 @@ title: Investing, Trading, Leverage & Tail-Risk Management
 regime: Regime A — Ergodicity & Survival First (CAGR Subject to Zero Ruin)
 backbone: Thesis & Edge -> Backtesting & Models -> Position Sizing & Leverage -> Liquidity & Market Microstructure -> Derivatives & Tail Risk -> Taxes, Custody & Psychology
 stats:
-  total: 228
-  diamond_s3: 65
-  code_provable: 80
-  informal_only: 148
-  stpa: {omitted: 99, wrong_regime: 88, bad_timing: 19, overdone: 22}
+  total: 246
+  diamond_s3: 72
+  code_provable: 88
+  informal_only: 158
+  stpa: {omitted: 103, wrong_regime: 94, bad_timing: 22, overdone: 27}
 stages:
   - stage: 01_thesis_valuation_traps
     title: 1. Valuation Traps, Value Traps, Fraud & Narrative Risk
     criterion: Fundamental Margin of Safety
-    count: 43
-    diamond_s3: 14
+    count: 46
+    diamond_s3: 15
     walls:
       - id: FIN-072
         subdomain: startup_equity
@@ -206,6 +206,22 @@ stages:
         why: Symmetric return amplification or dampening reflects mere aggressiveness or passive defensiveness with zero selection skill or discernment; investors can replicate market beta or cash buffers cheaply via an index fund without paying active management fees.
         proof: "Howard Marks, 'How to Think About Risk' (Part 1), contrasting zero-skill symmetric leverage (+20%/-20%) and zero-skill defensiveness (+5%/-5%) against positive asymmetry (+15%/-10% or +10%/-5%)."
         src: https://www.youtube.com/watch?v=WXQBUSryfdM
+      - id: FIN-290
+        subdomain: vending_routes
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: boring_asset_operator
+        if: Retrofitting cashless tap/credit card readers and cellular telemetry onto legacy or used snack and drink vending machines
+        forbid: NEVER buy or deploy a cashless card reader onto an older vending machine without verifying MDB board support, VMC EPROM firmware, and cell signal strength
+        unless: Deploying factory-new machines shipped with pre-activated MDB Level 3+ firmware and integrated factory telemetry.
+        instead: "Audit the Vending Machine Controller (VMC) for MDB compatibility and EPROM firmware updates before buying, switch the controller from 'no card' default to 'MDB card', and mount external high-gain antennas in concrete/elevator dead zones"
+        why: "Cashless accounts for 70-90% of modern vending revenue, yet legacy VMC boards ship set to 'no card' by default or require EPROM firmware/board swaps; operators mount readers that power up visibly but fail silently to trigger vends, zeroing out machine ROI."
+        proof: "Crane Connectivity Solutions' Patrick Richards (Vending Market Watch) warns legacy MDB machines need VMC EPROM firmware updates and 'every model of these machines, it seems, is set to no card by default,' causing silent cashless failure."
+        src: https://www.vendingmarketwatch.com/technology/credit-debit-rfid-card-readers/article/12395329/tips-for-installing-and-troubleshooting-telemetry-and-cashless-devices
       - id: FIN-013
         subdomain: distressed_capital_structure_priority
         tier: S
@@ -398,6 +414,22 @@ stages:
         why: Regulatory home-country bias suppresses price discovery and manufactures false institutional social proof (DAX inclusion, €900M SoftBank convertibles, €2.25B bank/bond debt), letting an insolvent company burn cash until external auditors finally verify bank balances.
         proof: "Wirecard AG (2019–2020): After Jan 2019 FT whistleblower leaks, BaFin imposed Germany's first single-stock short ban on Feb 18, 2019 (despite Bundesbank advice) and filed criminal complaints against FT journalists in April 2019 while DPR had ~1 employee probing accounts; Wirecard collapsed owing €3.5B on June 25, 2020, and APAS fined EY €500,000 with a 2-year mandate ban."
         src: https://riskhub.org/blogs/the-wirecard-fraud
+      - id: FIN-292
+        subdomain: cre_underwriting
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: cre_developer_builder
+        if: Evaluating a commercial or multifamily acquisition where the going-in unlevered cap rate sits below the all-in cost of debt.
+        forbid: NEVER acquire a stabilized or light value-add asset at negative leverage (cap rate below debt interest rate) betting solely on aggressive rent growth to turn cash flow positive.
+        unless: Deeply discounted distressed basis bought below 60% of replacement cost with signed credit-backed leases ramping NOI within 6 months.
+        instead: Require positive leverage on Year-1 stabilized cash flows or underwrite an unlevered yield-on-cost spread at least 150-200 bps above permanent debt interest rates.
+        why: Negative leverage mathematically destroys cash-on-cash returns with every incremental dollar of debt; if rent growth stalls, investor distributions hit zero and refinancing requires massive equity infusions.
+        proof: Brian Burke (The Hands-Off Investor / BiggerPockets) warns that negative leverage crushes cash-on-cash returns; 2021-2022 Sunbelt syndications buying at ~4% caps with floating debt rising to 7%-8% saw LP equity wiped out.
+        src: https://www.biggerpockets.com/blog/what-happened-an-analysis-of-the-multifamily-meltdown
       - id: FIN-055
         subdomain: corporate_finance
         tier: A
@@ -508,6 +540,22 @@ stages:
         why: "Regulators hold the chartered bank—not the middleware—liable for AML look-backs, CIP gaps, and partner exit plans; once consent orders hit, banks ban unvetted startup onboarding and internalize compliance, eliminating the middleware's high-volume startup pipeline."
         proof: Amid 2024 sponsor-bank enforcement orders, BaaS middleware Solid abruptly wound down while Treasury Prime executed sweeping layoffs and abandoned fintech acquisition to pivot into selling software directly to banks.
         src: https://www.bankingdive.com/news/treasury-prime-lay-off-40-50-employees-marketing-liaison-direct-fintech-partner-chris-dean/708770/
+      - id: FIN-291
+        subdomain: vending_routes
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: US
+        role: boring_asset_operator
+        if: Negotiating a vending machine placement contract with a host site demanding 15-25% commission or a guaranteed monthly flat rent
+        forbid: NEVER agree to pay vending commission on gross collections inclusive of sales tax, bid 20%+ without COGS/spoilage math, or sign flat rent without a low-volume exit clause
+        unless: Placement is a captive 24/7 mega-hub (hospital, airport, or university) with audited traffic guaranteeing >$2,500/month per machine at 50%+ gross margin.
+        instead: Stipulate commission strictly on net sales excluding sales tax (0-10% standard offices, 15% mid-tier), lower commissions on perishables to offset 10%+ spoilage vs 1-3% dry snacks, and add a 90-day low-volume termination clause
+        why: With ~45-50% COGS, ~5% card/telemetry fees, and 1-10% spoilage, paying 20% commission on tax-inclusive gross hands state tax dollars to the host and wipes out operator net margin—while flat rent on an unproven site forces out-of-pocket losses every slow month.
+        proof: VMFS published revenue-split benchmarks show host commissions run 0-20% (industry 5-25%) against ~50% supplier COGS plus card/telemetry fees, while Vending Review / VMFS flag tax-inclusive gross commissions as a primary margin killer.
+        src: https://vmfsusa.com/blogs/business/vending-machine-revenue-split-operator-vs-location-vs-supplier
       - id: FIN-137
         subdomain: market_cycle_risk_assessment
         tier: B
@@ -1056,8 +1104,8 @@ stages:
   - stage: 03_sizing_leverage_margin
     title: 3. Position Sizing, Kelly Overbetting, Margin & Correlation
     criterion: Zero Forced Liquidation Under 5-Sigma Correlation
-    count: 43
-    diamond_s3: 14
+    count: 49
+    diamond_s3: 17
     walls:
       - id: FIN-214
         subdomain: synthetic_prime_brokerage
@@ -1246,6 +1294,40 @@ stages:
         why: When a single concentrated name drops, uninformed prime brokers issue margin calls simultaneously and race to dump identical blocks into the same thin market, turning routine drawdowns into total insolvency.
         proof: In March 2021, Archegos Capital Management defaulted on concentrated TRSs split across Credit Suisse, Nomura, and peer prime brokers (SEC / Credit Suisse Special Committee Report, 2021), triggering over $10 billion in forced liquidation bank losses.
         src: https://www.sec.gov/Archives/edgar/data/1053092/000137036821000064/a210729-ex992.htm
+      - id: FIN-306
+        subdomain: futures_margin_clearing
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: monte_carlo_quant
+        stpa: wrong_regime
+        geo: global
+        role: futures_options_trader
+        if: Sizing leveraged positions across multiple tickers or relative-value trades assuming historical low pairwise correlations hold in drawdowns.
+        forbid: NEVER rely on historical calm-regime correlation matrices to justify >3x leverage across nominally diversified trades.
+        unless: Positions carry zero leverage and zero forced-liquidation triggers so temporary mark-to-market convergence cannot force asset sales.
+        instead: Stress-test portfolio drawdown assuming pairwise correlations jump to 1.0 during liquidity crunches and diversify across true non-correlated asset classes.
+        why: During systemic crises, forced deleveraging by overlapping funds causes unrelated asset classes to sell off simultaneously to raise cash, driving empirical correlations toward 1.0 right when leverage hits maintenance limits.
+        proof: "Patrick Boyle interview with LTCM partner Victor Haghani & TastyLive Portfolio Management Risk: LTCM's 30x+ leverage collapsed in 1998 when sovereign/credit spreads moved in unison as correlations spiked to 1."
+        src: https://www.youtube.com/watch?v=6BUatQ10HA4
+      - id: FIN-307
+        subdomain: futures_margin_clearing
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: overdone
+        geo: US
+        role: futures_options_trader
+        if: Building leveraged equity or derivatives exposure across multiple prime brokers using OTC total return swaps (TRS) or cross-margined facilities.
+        forbid: DO NOT stack undisclosed 5x-10x synthetic swap leverage across separate prime brokers on concentrated single-name equities.
+        unless: Exposure consists of ultra-liquid broad-index futures where single-fund holdings remain below 1% of daily volume.
+        instead: Aggregate total gross notional exposure across all counterparties into a single liquidity-adjusted liquidation days-to-exit limit.
+        why: Splitting synthetic TRS leverage across blind prime brokers hides true aggregate concentration; a modest dip in one anchor stock triggers simultaneous margin calls and a $20B+ fire sale where slower banks absorb massive losses.
+        proof: "Patrick Boyle postmortem on Archegos Capital (Mar 2021): Bill Hwang ran 5x-6x hidden TRS leverage (~$50B-$100B+ exposure on $36B peak equity), losing $20B in two days and $10B+ at prime brokers during ViacomCBS liquidation."
+        src: https://www.youtube.com/watch?v=0HgNStGIjlU
       - id: FIN-250
         subdomain: currency_peg_defense
         tier: A
@@ -1270,6 +1352,22 @@ stages:
         why: "Rising prices inflate exchange variation margin and the repo lender's regulatory exposure simultaneously; because other banks reject transshipment BLs, the borrower cannot refinance the inventory and faces abrupt termination and multi-hundred-million-dollar cash buy-backs."
         proof: "During the March 8–18, 2022 LME Nickel squeeze (detailed in [2026] EWHC 159 (Comm) [106]–[110]), Citi financed ~27,000 MT (~$800M at $30k/T) for Trafigura; internal emails warned that at $50k/MT Citi's regulatory physical MTM cap would force an immediate 11 KT ($550M) buy-back and that Trafigura \"cannot really transfer this material to another repo because of the transhipment BLs,\" before Citi terminated the $850M line on Oct 27, 2022."
         src: https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/
+      - id: FIN-293
+        subdomain: cre_underwriting
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: cre_developer_builder
+        if: A bridge-debt property faces a maturity shortfall or rate-cap call and sponsors evaluate rescue preferred equity versus common LP capital calls.
+        forbid: NEVER underwrite rescue preferred equity or mezzanine debt as a harmless liquidity bridge without modeling compounding PIK interest and senior liquidation preferences.
+        unless: Rescue capital is contributed pro-rata by existing common LPs at parity terms with zero senior liquidation preference.
+        instead: Stress-test capital calls and rescue preferred tranches through the full waterfall so common equity holders see exact dilution and wipeout thresholds before committing capital.
+        why: Senior rescue capital carrying compounding Payment-in-Kind (PIK) interest jumps ahead of common equity in the capital stack, mathematically wiping out LPs unless exit valuations surge dramatically.
+        proof: BiggerPockets syndication capital-call and meltdown analyses show pay-to-play capital calls and high-rate PIK rescue preferred equity regularly subordinated and wiped out 100% of common LP equity in 2023-2024 restructurings.
+        src: https://www.biggerpockets.com/blog/what-to-know-about-capital-calls-as-multifamily-syndications
       - id: FIN-257
         subdomain: prime_brokerage_margin
         tier: S
@@ -1618,6 +1716,40 @@ stages:
         why: During a supply-shock short squeeze, OTC dealer banks hedge and transmit variation-margin calls into the CCP simultaneously—triggering multi-day margin breaches (up to 8.1% daily account breach rate vs 0.003% baseline) that overwhelm the entire default waterfall.
         proof: "LME Nickel Crisis (Mar 2022, US Treasury OFR WP 24-09): Tsingshan held 100,000–300,000 mt short (~5x LME deliverable stock, ~80% OTC); as 3M nickel surged from ~$27k/mt to >$101k/mt on Mar 8, LME Clear Q1 margin breaches hit $23.3B (max single account $2.0B = 182% of its $1.1B default fund), and a $19.75B 7:30 a.m. call would have defaulted 7 of ~45 members."
         src: https://www.financialresearch.gov/working-papers/files/OFRwp-24-09_central-clearing-and-trade-cancellation.pdf
+      - id: FIN-295
+        subdomain: drawdown_risk_controls
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: code_provable
+        harness: monte_carlo_quant
+        stpa: wrong_regime
+        geo: global
+        role: futures_options_trader
+        if: Operating a discretionary or systematic strategy with a 60%-70% historical win rate that relies on tight predefined stop-losses.
+        forbid: NEVER cancel an active stop-loss order or average down into a losing position expecting mean reversion after invalidation.
+        unless: Pre-committed scale-in grids have an explicit hard portfolio-level stop-out below the final tranche.
+        instead: Exit automatically at the pre-committed stop level and log the loss before evaluating any fresh entry.
+        why: High-win-rate strategies carry small positive or negative skew; removing the stop on just 1%-2% of losing trades lets the extreme tail loss wipe out dozens of prior winners in one blowup.
+        proof: "Chat With Traders Ep. 337 (Tom Hougaard & David Capablanca): traders maintaining 60%-70% win rates routinely blow up entire accounts on one or two unstopped hope trades."
+        src: https://chatwithtraders.com/episode/337-tom-hougaard-david-capablanca
+      - id: FIN-300
+        subdomain: futures_margin_clearing
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: overdone
+        geo: US
+        role: futures_options_trader
+        if: Selling undefined-risk strangles or naked puts in a Reg-T or SPAN/portfolio-margin account during low-IV regimes.
+        forbid: DO NOT allocate more than 50% of net liquidating value to initial buying power reduction on undefined-risk short options.
+        unless: Every short option leg is paired with a long wing in a defined-risk spread where BPR is fixed at max loss.
+        instead: Keep aggregate initial BPR under 25%-50% (and per-position undefined risk at 3%-7% NLV) to absorb dynamic margin expansion.
+        why: "Broker margin on naked options is dynamic: during a volatility spike, IV explodes while spot moves toward short strikes, causing BPR to triple overnight and triggering forced clearinghouse liquidation at peak spreads."
+        proof: "TastyLive Buying Power Risk guide: undefined-risk strangles occupying 5% initial BPR expand to 15%-20%+ under IV spikes, forcing margin liquidations unless total portfolio BPR stays capped at 25%-50%."
+        src: https://www.tastylive.com/news-insights/how-manage-buying-power-risk-small-option-accounts
       - id: FIN-258
         subdomain: prime_brokerage_risk
         tier: S
@@ -1647,11 +1779,27 @@ stages:
         why: Long-dated bonds exhibit high duration and convex price drops when yields spike; because repo debt remains fixed in nominal terms while bond assets fall, leverage ratios mechanically jump, forcing synchronized variation-margin-driven asset sales that further depress bond prices in a self-reinforcing loop.
         proof: "Bank of England Bank Underground (July 2024): UK LDI funds entered September 2022 with £300B in assets at <2x leverage, spiked to 2.7x during the mini-budget week, and sold ~£25B of gilts over five weeks—funding 74% of the £33B repo debt retirement via forced gilt sales that accounted for half of the gilt price crash."
         src: https://bankunderground.co.uk/2024/07/26/what-caused-the-ldi-crisis/
+      - id: FIN-296
+        subdomain: drawdown_risk_controls
+        tier: B
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: futures_options_trader
+        if: Entering fast-moving equity or futures momentum trades right around the cash open or macro headlines.
+        forbid: DO NOT enter a discretionary position without a pre-written hard stop price, position size, and target recorded before execution.
+        unless: Executing pure market-neutral delta hedges against an existing options book with automated risk bounds.
+        instead: Write exact entry, hard invalidation stop, and max contract/share size before market open and submit bracket orders at entry.
+        why: Determining invalidation levels while watching live P&L fluctuate triggers anchoring to entry price, causing traders to freeze as losses breach normal risk limits.
+        proof: "Chat With Traders Ep. 335 (Alex Temiz & Bao Nguyen): top day traders mandate physical pre-market written stop/target notes to eliminate in-the-moment stop widening."
+        src: https://chatwithtraders.com/episode/335-alex-temiz-bao-nguyen
   - stage: 04_liquidity_execution_crowding
     title: 4. Liquidity Cliffs, Crowded Trades, Slippage & Market Impact
     criterion: Exit Capacity Under Stress
-    count: 32
-    diamond_s3: 8
+    count: 34
+    diamond_s3: 9
     walls:
       - id: FIN-180
         subdomain: exchange_trade_cancellation_risk
@@ -1709,6 +1857,22 @@ stages:
         why: Promoter-linked offshore shells disguised as public investors evade mandatory 25% minimum-float delisting rules while cornering deliverable supply, manufacturing 800%+ price appreciation on illiquid float that collapses if margin-pledged shares face collateral calls.
         proof: "Adani Group (2023): Hindenburg mapped 38 Mauritius shells tied to Vinod Adani; offshore funds at Elara (~99% Adani-concentrated, ~$3B), Monterosa ($4.5B), and New Leaina (~95% Adani Green, $420M) drove 30%–47% of annual delivery volume in Adani Transmission (2018–2019) and up to 33% in Adani Enterprises, putting 4 listed firms near SEBI's 25% float delisting floor."
         src: https://hindenburgresearch.com/adani/
+      - id: FIN-298
+        subdomain: futures_margin_clearing
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: US
+        role: futures_options_trader
+        if: Trading seasonal futures calendar spreads (e.g., winter vs spring natural gas) at sizes exceeding daily market depth.
+        forbid: DO NOT treat futures calendar spreads as low-risk hedges when your position exceeds a small fraction of exchange open interest.
+        unless: Positions are matched against physical storage or transport capacity enabling delivery through expiration without market liquidation.
+        instead: Stress-test spread liquidation cost against extreme basis blowouts and cap notional size to single-digit percentages of daily volume.
+        why: Calendar spreads look low-volatility in calm regimes, inviting massive leverage, yet forced unwinds into thin books let counterparties front-run the liquidation and blow out the basis exponentially.
+        proof: "Patrick Boyle breakdown of Amaranth Advisors (Sep 2006): Brian Hunter's oversized natural gas spreads lost $6.6B in three weeks, destroying a $9B hedge fund."
+        src: https://www.youtube.com/watch?v=sumr34bMQYs
       - id: FIN-174
         subdomain: exchange_fee_tier_cliffs
         tier: A
@@ -2065,6 +2229,23 @@ stages:
         why: Because prime brokers can re-lend previously borrowed shares sequentially, total short interest can exceed 100% of shares outstanding; when coordinated buying or share recalls hit an over-borrowed float, short sellers face infinite theoretical loss and compete for fewer physical shares than total short obligations.
         proof: "SEC Staff Report on Equity and Options Market Structure Conditions in Early 2021 (Oct 2021): GameStop (GME) was the only stock in the SEC dataset with short interest exceeding 100% of shares outstanding, peaking at 109.26% on December 31, 2020 prior to its January 2021 short squeeze."
         src: https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf
+      - id: FIN-303
+        subdomain: market_microstructure
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: wrong_regime
+        geo: global
+        role: futures_options_trader
+        if: Trading low-open-interest deep OTM options (5-10 delta), multi-leg spreads, or thinly traded small/micro-cap equities.
+        forbid: NEVER submit market orders or hit the natural bid/ask on options with $0.05-$0.10+ wide spreads relative to contract price.
+        unless: Emergency risk-reducing liquidation during a verified margin breach where immediate flat execution prevents forced clearinghouse sweep.
+        instead: Restrict trading to penny-wide liquid underlyings and work limit orders from mid-price, aborting if fill requires >2%-3% slippage.
+        why: On a $0.50-$1.50 option or multi-leg spread, a $0.05-$0.10 spread creates 3%-10%+ instant slippage per round trip, mathematically overwhelming positive statistical edge across repeated trades.
+        proof: "TastyLive Options Liquidity & Slippage framework: wide $0.05-$0.10+ spreads across multi-leg or deep-OTM contracts compound transaction friction on every leg, destroying expectancy unless worked at mid-price."
+        src: https://www.tastylive.com/concepts-strategies/options-liquidity
       - id: FIN-287
         subdomain: execution_microstructure
         tier: A
@@ -2084,8 +2265,8 @@ stages:
   - stage: 05_options_vol_tail_risk
     title: 5. Short Volatility, Options Greeks, Pin Risk & Negative Prices
     criterion: Bounded Convexity Loss
-    count: 32
-    diamond_s3: 15
+    count: 38
+    diamond_s3: 17
     walls:
       - id: FIN-225
         subdomain: etp_rebalancing_feedback_loop
@@ -2279,6 +2460,23 @@ stages:
         why: "An undisclosed \"Auto Hold\" freezes the published benchmark index at the last pre-breach value whenever volatility crosses an internal threshold; investors see stale, artificially elevated ETN indicative values on screen while the real futures market silently triggers permanent note acceleration."
         proof: "SEC Press Release 2021-84 (May 17, 2021): between 4:00 p.m. and 5:08 p.m. on Feb 5, 2018, S&P Dow Jones Indices' undisclosed \"Auto Hold\" froze the S&P 500 VIX Short Term Futures Index ER during a 115% VIX spike, publishing artificially high static XIV indicative values while true value breached the issuer's acceleration trigger—resulting in a $9M SEC penalty."
         src: https://www.sec.gov/newsroom/press-releases/2021-84
+      - id: FIN-299
+        subdomain: options_volatility
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: omitted
+        geo: US
+        role: futures_options_trader
+        if: Holding or trading daily-reset inverse or leveraged volatility ETPs (such as -1x VIX futures notes) overnight.
+        forbid: NEVER hold daily-rebalanced inverse volatility ETPs as passive carry trades without modeling their end-of-day forced rebalance loop.
+        unless: Holding strictly intraday with flat exposure before the 4:00 PM ET VIX futures settlement rebalance window.
+        instead: Trade explicit defined-risk options spreads on VIX or index ETFs without daily path-dependent compounding or issuer termination triggers.
+        why: When volatility spikes, a -1x daily product loses equity and must mechanically buy back VIX futures at the 4:00-4:15 PM close; that forced buying pushes VIX futures higher, triggering an accelerating death spiral until the 80% termination clause hits.
+        proof: "Patrick Boyle analysis of Volmageddon (Feb 5, 2018): VIX jumped 115.6%, forcing ~115,862 VIX futures rebalance buys around 4:08 PM ET (25% of daily volume), wiping out 96% ($1.9B) of XIV in one afternoon."
+        src: https://www.youtube.com/watch?v=uOaV0OvfTPQ
       - id: FIN-112
         subdomain: mna_option_settlement
         tier: A
@@ -2306,6 +2504,23 @@ stages:
         why: Call holders who exercise before the ex-date capture the cash dividend (e.g., $2/share on an 8% DISH payout) ahead of the ex-dividend share drop, triggering mass early exercise, overnight open-interest collapse, and assignment on short call legs.
         proof: DISH 1/21/2012 $5/$2.5c credit spread dropping from 52,000 hourly volume and ~550 OI to dead overnight on 2011-11-15 $2/share special ex-dividend
         src: https://money.stackexchange.com/questions/129670/how-is-it-possible-that-these-deep-itm-stock-options-on-dish-went-from-52-000-vo
+      - id: FIN-302
+        subdomain: options_volatility
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: bad_timing
+        geo: global
+        role: futures_options_trader
+        if: Managing short-premium options positions (strangles, short puts, credit spreads) opened around 45 days to expiration.
+        forbid: DO NOT hold short-gamma option positions inside 21 DTE chasing the final residual theta pennies to expiration.
+        unless: Position is a fully hedged long-gamma calendar/ratio or deep-ITM covered structure with zero short-gamma tail exposure.
+        instead: Close or roll 45-DTE short options mechanically at 21 DTE (or 50% max profit) to cap late-stage gamma risk.
+        why: Gamma scales non-linearly as time remaining shrinks near ATM strikes; inside 21 DTE, adverse spot moves spike delta violently while residual extrinsic theta shrinks, increasing tail risk without proportional expected return.
+        proof: "TastyLive \"Gamma Risk: Why Early Management Wins\" backtests: managing 45-DTE short options at 21 DTE sharply lowers P&L volatility and tail drawdowns compared to holding to expiration."
+        src: https://www.youtube.com/watch?v=oQNZRFb17-k
       - id: FIN-211
         subdomain: fundamental_theorem_asset_pricing
         tier: S
@@ -2372,6 +2587,23 @@ stages:
         why: "Long protective legs expire off the 4:00 PM ET close while OCC accepts holder exercise instructions until 5:30 PM ET; a post-close tick turns a 'defined-risk' spread into an unhedged weekend stock position exposed to Monday gap risk."
         proof: Expiration postmortems (Trader Faculty; FINRA Rule 2360) document spreads closing $0.02 out-of-the-money at 4:00 PM ET—where the long protective leg expired worthless—getting assigned 100 unhedged shares per contract after a 4:15–5:30 PM ET move triggered OCC contrary exercise notices.
         src: https://www.traderfaculty.com/guides/pin-risk
+      - id: FIN-297
+        subdomain: options_volatility
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: code_provable
+        harness: monte_carlo_quant
+        stpa: wrong_regime
+        geo: US
+        role: futures_options_trader
+        if: Selling short strangles or naked calls on leveraged commodity futures such as natural gas or crude oil.
+        forbid: NEVER sell uncapped naked options on supply-constrained commodities assuming Gaussian normal tail probabilities.
+        unless: Short calls are 100% covered by physically delivered inventory or locked 1:1 long futures contracts.
+        instead: Cap every short volatility structure with defined-risk long wings or size naked exposure so a 10-sigma move stays under 5% NAV.
+        why: Commodity curves exhibit extreme positive skewness and jump-diffusion weather/inventory shocks; short calls carry mathematically unbounded loss that can exceed 100% of equity overnight before stops can fill.
+        proof: "Patrick Boyle postmortem on OptionSellers.com (Nov 2018): an 18%-20% natural gas spike wiped out $150M across ~290 accounts and left clients owing negative margin deficits to INTL FCStone."
+        src: https://www.youtube.com/watch?v=TgWO9l9iT0A
       - id: FIN-067
         subdomain: options_spreads
         tier: A
@@ -2505,6 +2737,54 @@ stages:
         why: Arbitrageurs capture risk-free dividends by exercising deep-ITM calls right before ex-date; ignoring the extrinsic-vs-dividend check surprises traders with unexpected short stock, borrow fees, and dividend cash debits.
         proof: Options desk risk manuals (InsiderFinance) show call holders systematically exercise deep-ITM American calls before ex-dividend whenever remaining extrinsic value drops below the cash dividend, leaving unhedged short sellers short stock and liable for the full dividend debit at open.
         src: https://www.insiderfinance.io/finance-glossary/ex-dividend-assignment-risk
+      - id: FIN-301
+        subdomain: options_volatility
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: US
+        role: futures_options_trader
+        if: Selling naked puts, short straddles, or short strangles on clinical-stage biotech tickers ahead of FDA PDUFA or Phase 3 data readouts.
+        forbid: NEVER sell undefined-risk options or strangles on single-drug binary biotech catalysts based on high IV rank alone.
+        unless: Underlying is a diversified broad-sector ETF (e.g., XBI) where single-trial idiosyncratic failure cannot gap the index 80%.
+        instead: Express binary biotech views strictly via defined-risk vertical or butterfly spreads sized for 100% loss of debit/width.
+        why: High implied volatility before a biotech readout reflects discontinuous jump risk, not mean-reverting noise; an 80%-90% pre-market gap skips past every short strike and dries up liquidity, making rolling or stops impossible.
+        proof: "TastyLive tail-risk guidance on undefined vs defined risk: binary biotech trial failures routinely gap 80%-90% overnight through short strikes while option liquidity vanishes."
+        src: https://www.tastylive.com/news-insights/Defined-vs-Undefined-Risk-Options-Trading-Strategies
+      - id: FIN-304
+        subdomain: options_volatility
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: futures_options_trader
+        if: Holding short call options (naked, covered, or short legs of vertical spreads/iron condors) on dividend-paying equities into the day before ex-dividend.
+        forbid: NEVER leave an in-the-money short call open past the close prior to ex-dividend when extrinsic value is less than the dividend.
+        unless: Short call extrinsic value comfortably exceeds the cash dividend amount plus borrow cost, making early exercise negative-EV for holders.
+        instead: Check extrinsic value vs upcoming dividend daily and roll or close short ITM calls before the ex-dividend cutoff.
+        why: Long call holders exercise early before ex-dividend whenever remaining extrinsic value is below the dividend; the assigned short-call trader wakes up short shares and owes the cash dividend directly on payable date.
+        proof: "Tastytrade Dividend Risk advisory: deep-ITM short calls whose extrinsic value drops below the upcoming dividend suffer early assignment, creating an unexpected short stock position plus dividend liability."
+        src: https://support.tastytrade.com/support/s/solutions/articles/43000435205
+      - id: FIN-305
+        subdomain: options_volatility
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: futures_options_trader
+        if: Holding short options or credit spreads into 4:00 PM ET expiration close when the underlying trades near a short strike.
+        forbid: DO NOT let short option legs expire within 1% of the strike price assuming post-close exercise decisions match the 4:00 PM print.
+        unless: Underlying is a cash-settled European-style index option (e.g., SPX, NDX) with zero physical share delivery risk.
+        instead: Close all near-strike short options and spreads before 3:45 PM ET on expiration Friday to eliminate after-hours assignment uncertainty.
+        why: Option buyers have until 5:30 PM ET to submit contrary exercise instructions on after-hours news; a spread whose short leg assigns while the long wing expires leaves an unhedged 100-share/contract weekend gap risk.
+        proof: "TastyLive Pin Risk documentation: closing near-strike short options before expiration avoids post-4:00 PM contrary exercise uncertainty that converts hedged spreads into unhedged Monday share exposure."
+        src: https://www.tastylive.com/definitions/pin-risk
       - id: FIN-267
         subdomain: volatility_etn_mechanics
         tier: S
@@ -2539,7 +2819,7 @@ stages:
   - stage: 06_tax_custody_behavioral
     title: 6. Wash Sales, Tax Drag, Counterparty Custody & Tilt
     criterion: After-Tax Net Compounding, Zero Counterparty Wipeout
-    count: 42
+    count: 43
     diamond_s3: 8
     walls:
       - id: FIN-163
@@ -3063,3 +3343,19 @@ stages:
         why: Desks track daily loss limits continuously on floating equity rather than closed balance; adding to a losing trade accelerates unrealized equity bleed until automated risk engines flatten the entire book at the bottom.
         proof: Prop desk risk rules (Lux Trading Firm; ClearEdge) enforce 3% to 5% daily drawdown limits measured on real-time floating equity (realized + unrealized P&L), making impulsive averaging down and revenge sizing the primary trigger of instant account liquidation.
         src: https://luxtradingfirm.com/prop-firm-drawdown-recovery-rules-explained/
+      - id: FIN-294
+        subdomain: drawdown_risk_controls
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: US
+        role: futures_options_trader
+        if: Trading intraday futures or options while experiencing an adverse drawdown or emotional tilt after a sharp session loss.
+        forbid: DO NOT widen stops, disable broker-enforced daily loss kill-switches, or increase size to win back losses during a live session.
+        unless: Pre-defined automated hedging rules execute purely to flatten net delta exposure at zero additional risk budget.
+        instead: Enforce a hard server-side broker lockout at a fixed daily loss cap and step away until the next session.
+        why: Under drawdown tilt, cognitive loss aversion overrides willpower, turning a single routine losing afternoon into an unbounded revenge-trading spiral that erases months or years of statistical edge.
+        proof: "Chat With Traders Ep. 336 (Scott Pulcini): blowing past a $100,000 firm daily loss limit on E-mini S&P scalps turned a capped session loss into $1.4M in avoidable drawdown."
+        src: https://chatwithtraders.com/episode/336-scott-pulcini
