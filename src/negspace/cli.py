@@ -1,4 +1,4 @@
-"""Unified CLI for negative-space: cage, loop, search, oracles, mcp, add, domains, stats, export."""
+"""Unified CLI for negative-space: cage, loop, search, oracles, add, domains, stats, export."""
 from __future__ import annotations
 
 import argparse
@@ -10,6 +10,8 @@ from collections import Counter
 from pathlib import Path
 
 from .corpus import (
+    VALID_PROOF_HARNESSES,
+    VALID_PROOF_MODES,
     append_constraint,
     classify_source_kind,
     format_cage,
@@ -20,7 +22,6 @@ from .corpus import (
     query_cage,
     route_oracles,
 )
-from .mcp_server import run_mcp_stdio
 
 
 def _filter(
@@ -32,6 +33,8 @@ def _filter(
     min_surprisal=1,
     scope=None,
     verifiability=None,
+    proof_mode=None,
+    proof_harness=None,
 ):
     if pillar:
         p = set(pillar)
@@ -49,6 +52,10 @@ def _filter(
         docs = [d for d in docs if d.get("scope") == scope]
     if verifiability:
         docs = [d for d in docs if d.get("verifiability") == verifiability]
+    if proof_mode:
+        docs = [d for d in docs if d.get("proof_mode", "informal_only") == proof_mode]
+    if proof_harness:
+        docs = [d for d in docs if d.get("proof_harness", "") == proof_harness]
     return docs
 
 
@@ -71,6 +78,8 @@ def _hybrid_prosecutor_prompt(goal: str, cage_text: str, candidate: str) -> str:
         "   - ONLY emit a kill for a scar when its WHEN regime genuinely triggers on this candidate AND the fix "
         "is practically buildable/deployable.\n"
         "   - IGNORE inapplicable scars; NEVER sacrifice core architecture to chase irrelevant walls.\n"
+        "   - If a scar is tagged `CODE-PROVABLE:<harness>`, prefer writing and running an executable reproducer/proof "
+        "harness over debating it in prose.\n"
         "   - If deterministic CLI oracles are listed, require running them instead of hand-checking code.\n"
         "   - Emit any newly uncovered non-obvious domain failure mode under `discovered_walls`.\n\n"
         f"GOAL:\n{goal}\n\n"
@@ -131,6 +140,8 @@ def cmd_search(args) -> None:
         min_surprisal=args.min_surprisal,
         scope=args.scope,
         verifiability=args.verifiability,
+        proof_mode=args.proof_mode,
+        proof_harness=args.harness,
     )
     if args.query:
         q = args.query.lower()
@@ -157,6 +168,8 @@ def cmd_cage(args) -> None:
         min_surprisal=args.min_surprisal,
         scope=args.scope,
         verifiability=args.verifiability,
+        proof_mode=args.proof_mode,
+        proof_harness=args.harness,
         local_dir=local_dir,
         include_oracles=not args.no_oracles,
     )
@@ -168,8 +181,12 @@ def cmd_cage(args) -> None:
         tags.append("diamond-S3")
     if args.scope:
         tags.append(f"scope={args.scope}")
+    if args.proof_mode:
+        tags.append(f"proof_mode={args.proof_mode}")
+    if args.harness:
+        tags.append(f"harness={args.harness}")
     print(f"# CONSTRAINT CAGE FOR: {args.goal} [{', '.join(tags)}]")
-    print(f"# Matched {len(res['walls'])} non-formal walls + {len(res['deterministic_oracles'])} CLI oracle tool route(s).\n")
+    print(f"# Matched {len(res['walls'])} walls + {len(res['deterministic_oracles'])} CLI oracle tool route(s).\n")
     print(format_cage(res["walls"], res["deterministic_oracles"]))
 
 
@@ -184,6 +201,8 @@ def cmd_loop(args) -> None:
         primary_only=not args.include_encyclopedia,
         min_surprisal=args.min_surprisal,
         scope=args.scope,
+        proof_mode=args.proof_mode,
+        proof_harness=args.harness,
         local_dir=local_dir,
         include_oracles=True,
     )
@@ -266,10 +285,6 @@ def cmd_oracles(args) -> None:
         print(f"  {tool:20s} {cnt:4d} rules")
 
 
-def cmd_mcp(_args) -> None:
-    run_mcp_stdio()
-
-
 def cmd_add(args) -> None:
     docs = load_constraints()
     pillar = args.pillar
@@ -299,6 +314,8 @@ def cmd_add(args) -> None:
             "subdomain": args.subdomain,
             "signal_tier": args.tier,
             "verifiability": args.verifiability,
+            "proof_mode": args.proof_mode,
+            "proof_harness": args.harness or "",
             "surprisal": args.surprisal,
             "scope": args.scope,
             "dont": args.dont,
@@ -312,7 +329,7 @@ def cmd_add(args) -> None:
     if local_dir is not None:
         print(f"Added project-local CEGIS scar {rec['id']} to {local_dir / '.negspace' / 'local.jsonl'}.")
     else:
-        print(f"Added {rec['id']} ({rec['domain']} | {rec['source_kind']} | S{rec['surprisal']}). Run `python3 scripts/build.py` to refresh catalogs.")
+        print(f"Added {rec['id']} ({rec['domain']} | {rec['proof_mode']} | S{rec['surprisal']}). Run `python3 scripts/build.py` to refresh catalogs.")
 
 
 def cmd_stats(_args) -> None:
@@ -323,37 +340,61 @@ def cmd_stats(_args) -> None:
     kinds = Counter(d.get("source_kind", classify_source_kind(d.get("source_url", ""))) for d in docs)
     surp = Counter(int(d.get("surprisal", 2)) for d in docs)
     scopes = Counter(d.get("scope", "spec") for d in docs)
-    vers = Counter(d.get("verifiability", "non_formal") for d in docs)
+    pmodes = Counter(d.get("proof_mode", "informal_only") for d in docs)
+    harnesses = Counter(d.get("proof_harness", "") for d in docs if d.get("proof_mode") == "code_provable")
     domains = Counter(d.get("domain", "?") for d in docs)
     urls = len({d.get("source_url") for d in docs})
     pb = kinds["primary_blood"]
-    enc = kinds["encyclopedia"]
     pct = (100.0 * pb / len(docs)) if docs else 0.0
-    print(f"Distilled Walls  : {len(docs):,}  (non-oracle, surprisal >= 2)")
-    print(f"Primary Blood    : {pb:,} ({pct:.1f}%)  |  Encyclopedia: {enc:,} ({100 - pct:.1f}%)")
+    cp = pmodes["code_provable"]
+    inf = pmodes["informal_only"]
+    print(f"Distilled Walls  : {len(docs):,}  (100% primary blood, 0% Wikipedia, surprisal >= 2)")
+    print(f"Epistemic Split  : informal_only={inf:,} ({100*inf/max(len(docs),1):.1f}%)  |  code_provable={cp:,} ({100*cp/max(len(docs),1):.1f}%)")
+    print(f"Layer 0 Oracles  : {len(oracles):,} static-analyzer rules routed to {len({o['oracle_tool'] for o in oracles})} deterministic CLI tools")
+    print(f"Primary Blood    : {pb:,} ({pct:.1f}%)")
     print(f"Surprisal        : Diamond S3={surp[3]:,} ({100*surp[3]/max(len(docs),1):.1f}%)  |  Practitioner S2={surp[2]:,}")
     print(f"Scope            : Spec/Structural={scopes['spec']:,} ({100*scopes['spec']/max(len(docs),1):.1f}%)  |  Craft={scopes['craft']:,}")
-    print(f"Verifiability    : non_formal={vers['non_formal']:,}  |  partial_sim={vers['partial_sim']:,}")
-    print(f"Oracle Routes    : {len(oracles):,} machine-checkable rules routed to {len({o['oracle_tool'] for o in oracles})} deterministic CLI tools")
-    print(f"Domains          : {len(domains)}")
-    print(f"Unique URLs      : {urls:,}")
+    print(f"Domains / URLs   : {len(domains)} domains  |  {urls:,} unique verified source URLs")
     print(f"Signal Tiers     : S={tiers['S']:,}  A={tiers['A']:,}  B={tiers['B']:,}\n")
-    print("By Pillar:")
+    print("Code-Provable Harnesses (Layer 1A — data/code_provable.jsonl):")
+    for h, cnt in harnesses.most_common():
+        print(f"  {h:22s} {cnt:5d}")
+    print("\nBy Pillar:")
     for p, cnt in sorted(pillars.items()):
-        p_pb = sum(1 for d in docs if d.get("pillar") == p and d.get("source_kind") == "primary_blood")
+        p_cp = sum(1 for d in docs if d.get("pillar") == p and d.get("proof_mode") == "code_provable")
         p_s3 = sum(1 for d in docs if d.get("pillar") == p and int(d.get("surprisal", 2)) >= 3)
-        print(f"  {p:30s} {cnt:5d}  (primary: {p_pb:5d} [{100*p_pb/max(cnt,1):4.1f}%] | diamond S3: {p_s3:4d})")
+        print(f"  {p:30s} {cnt:5d}  (code-provable: {p_cp:4d} [{100*p_cp/max(cnt,1):4.1f}%] | diamond S3: {p_s3:4d})")
 
 
 def cmd_domains(args) -> None:
-    docs = _filter(load_constraints(), args.pillar, None, None, args.primary_only, args.min_surprisal, args.scope)
+    docs = _filter(
+        load_constraints(),
+        args.pillar,
+        None,
+        None,
+        args.primary_only,
+        args.min_surprisal,
+        args.scope,
+        proof_mode=args.proof_mode,
+        proof_harness=args.harness,
+    )
     counts = Counter((d.get("pillar", ""), d.get("domain", "")) for d in docs)
     for (p, dom), cnt in sorted(counts.items()):
         print(f"{p:30s} {dom:42s} {cnt:4d}")
 
 
 def cmd_export(args) -> None:
-    docs = _filter(load_constraints(), args.pillar, args.domain, args.tier, args.primary_only, args.min_surprisal, args.scope)
+    docs = _filter(
+        load_constraints(),
+        args.pillar,
+        args.domain,
+        args.tier,
+        args.primary_only,
+        args.min_surprisal,
+        args.scope,
+        proof_mode=args.proof_mode,
+        proof_harness=args.harness,
+    )
     payload = "\n".join(json.dumps(d, ensure_ascii=False) for d in docs) + "\n"
     if args.out:
         Path(args.out).write_text(payload, encoding="utf-8")
@@ -365,7 +406,7 @@ def cmd_export(args) -> None:
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(
         prog="negspace",
-        description="Query distilled non-formal negative constraints, route deterministic CLI oracles, or run an MCP server.",
+        description="Query epistemically partitioned negative constraints (code-provable vs informal-only) and route static CLI oracles.",
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -378,6 +419,8 @@ def main(argv: list[str] | None = None) -> None:
     p_s.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
     p_s.add_argument("--scope", choices=["spec", "craft"])
     p_s.add_argument("--verifiability", choices=["non_formal", "partial_sim"])
+    p_s.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES), help="Filter to code_provable or informal_only")
+    p_s.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES), help="Filter to a specific code-provable harness")
     p_s.add_argument("--local-dir", help="Project directory containing .negspace/local.jsonl")
     p_s.add_argument("--limit", type=int, default=15)
     p_s.add_argument("--json", action="store_true")
@@ -393,13 +436,15 @@ def main(argv: list[str] | None = None) -> None:
     p_c.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
     p_c.add_argument("--scope", choices=["spec", "craft"])
     p_c.add_argument("--verifiability", choices=["non_formal", "partial_sim"])
+    p_c.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES), help="Filter to code_provable or informal_only")
+    p_c.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES), help="Filter to a specific code-provable harness")
     p_c.add_argument("--no-oracles", action="store_true", help="Suppress deterministic CLI oracle recommendations")
     p_c.add_argument("--local-dir", help="Project directory containing .negspace/local.jsonl")
     p_c.add_argument("--top", type=int, default=12)
     p_c.add_argument("--json", action="store_true")
     p_c.set_defaults(fn=cmd_cage)
 
-    p_l = sub.add_parser("loop", help="Generate or run Synthesizer <-> Adversarial Prosecutor loop")
+    p_l = sub.add_parser("loop", help="Generate or run Draft -> Hybrid Negative-Space Prosecutor -> Repair loop")
     p_l.add_argument("goal", help="Problem, architecture, contract, deal, or plan")
     p_l.add_argument("--pillar", action="append")
     p_l.add_argument("--domain", action="append")
@@ -408,6 +453,8 @@ def main(argv: list[str] | None = None) -> None:
     p_l.add_argument("--primary-only", action="store_true")
     p_l.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
     p_l.add_argument("--scope", choices=["spec", "craft"])
+    p_l.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES))
+    p_l.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES))
     p_l.add_argument("--local-dir")
     p_l.add_argument("--top", type=int, default=12)
     p_l.add_argument("--mode", choices=["prompt", "claude"], default="prompt")
@@ -423,9 +470,6 @@ def main(argv: list[str] | None = None) -> None:
     p_o.add_argument("--json", action="store_true")
     p_o.set_defaults(fn=cmd_oracles)
 
-    p_m = sub.add_parser("mcp", help="Run zero-dependency stdio MCP server for Claude Code / Codex / Antigravity")
-    p_m.set_defaults(fn=cmd_mcp)
-
     p_a = sub.add_parser("add", help="Append a newly verified failure wall (global or project-local .negspace/local.jsonl)")
     p_a.add_argument("--domain", required=True)
     p_a.add_argument("--pillar")
@@ -433,6 +477,8 @@ def main(argv: list[str] | None = None) -> None:
     p_a.add_argument("--subdomain", required=True)
     p_a.add_argument("--tier", choices=["S", "A", "B"], default="A")
     p_a.add_argument("--verifiability", choices=["non_formal", "partial_sim"], default="non_formal")
+    p_a.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES), default="informal_only")
+    p_a.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES), default="")
     p_a.add_argument("--surprisal", type=int, choices=[2, 3], default=3)
     p_a.add_argument("--scope", choices=["spec", "craft"], default="spec")
     p_a.add_argument("--local", action="store_true", help="Write to ./.negspace/local.jsonl (project-specific CEGIS memory)")
@@ -444,7 +490,7 @@ def main(argv: list[str] | None = None) -> None:
     p_a.add_argument("--source-url", required=True)
     p_a.set_defaults(fn=cmd_add)
 
-    p_st = sub.add_parser("stats", help="Show distilled corpus & oracle statistics")
+    p_st = sub.add_parser("stats", help="Show distilled corpus, epistemic split & oracle statistics")
     p_st.set_defaults(fn=cmd_stats)
 
     p_d = sub.add_parser("domains", help="List all 85 domains with counts")
@@ -452,15 +498,19 @@ def main(argv: list[str] | None = None) -> None:
     p_d.add_argument("--primary-only", action="store_true")
     p_d.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
     p_d.add_argument("--scope", choices=["spec", "craft"])
+    p_d.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES))
+    p_d.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES))
     p_d.set_defaults(fn=cmd_domains)
 
-    p_e = sub.add_parser("export", help="Export filtered JSONL slice (e.g. --primary-only --min-surprisal 3)")
+    p_e = sub.add_parser("export", help="Export filtered JSONL slice (e.g. --proof-mode code_provable --min-surprisal 3)")
     p_e.add_argument("--pillar", action="append")
     p_e.add_argument("--domain", action="append")
     p_e.add_argument("--tier", choices=["S", "A", "B"])
     p_e.add_argument("--primary-only", action="store_true")
     p_e.add_argument("--min-surprisal", type=int, choices=[2, 3], default=2)
     p_e.add_argument("--scope", choices=["spec", "craft"])
+    p_e.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES))
+    p_e.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES))
     p_e.add_argument("--out", help="Output .jsonl path (stdout if omitted)")
     p_e.set_defaults(fn=cmd_export)
 

@@ -1,19 +1,42 @@
 #!/usr/bin/env python3
 """
-Rebuild all derived artifacts (domains/, data/manifest.json, README.md, llms.txt)
-from the single canonical source of truth: data/constraints.jsonl.
+Rebuild all derived artifacts (domains/, data/code_provable.jsonl, data/informal.jsonl,
+data/diamond.jsonl, data/manifest.json, EPISTEMIC_AUDIT.md, README.md, llms.txt)
+from the single canonical source of truth: data/constraints.jsonl + data/oracle_routes.jsonl.
 """
 from __future__ import annotations
 
 import json
-import re
 import shutil
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 DOMAINS_DIR = ROOT / "domains"
+
+# Cumulative purged counts tracked across mining waves
+PURGED_OBVIOUS_COUNT = 5590
+PURGED_WIKIPEDIA_COUNT = 1392
+
+VALID_PROOF_MODES = ("code_provable", "informal_only")
+
+HARNESS_META = [
+    ("exploit_poc_repro", "Exploit / Security / Fuzz PoC", "Executable smart-contract fork exploit, auth/web/memory reproducer, or differential fuzz harness", "`foundry`, `pwntools`, `cargo-fuzz`, `atheris`, `pytest`"),
+    ("ml_eval_repro", "ML / Statistical Eval Repro", "Synthetic data-leakage, reward-hacking, covariate-shift, or calibration stress harness", "`pytorch`, `scikit-learn`, `numpy`, `scipy`"),
+    ("python_math_sim", "Numerical / Algorithmic Sim", "Executable counterexample for IEEE-754 precision, optimization, ODEs, graphs, or DSP", "`numpy`, `scipy`, `mpmath`, `sympy`"),
+    ("lean4_math", "Formal Theorem / Proof Kernel", "Machine-checked theorem, counterexample, or proof-obstruction verification", "`lean4`, `lake`, `rocq`"),
+    ("physics_fea_sim", "Physics / FEA / CFD / Robotics Sim", "Continuum mechanics, structural/thermal FEA, orbital mechanics, optics, or MuJoCo/control sim", "`alloy`, `mujoco`, `openfoam`, `calculix`, `fenics`, `poliastro`"),
+    ("zk_circuit_poc", "ZK Circuit / Witness Forgery PoC", "Under-constrained circuit witness forgery, Fiat-Shamir transcript, or soundness break", "`circom`, `halo2`, `picus`, `zkfuzz`, `foundry`"),
+    ("crypto_poc_script", "Cryptographic Attack Script", "Executable lattice/LLL, padding/CPAD oracle, invalid-curve, or nonce/timing break", "`sagemath`, `fpylll`, `wycheproof`, `python-cryptography`"),
+    ("tla_dst_chaos", "TLA+ / DST / Chaos Simulation", "Distributed consensus, split-brain, crash-recovery, or deterministic fault-injection sim", "`tla+`, `apalache`, `jepsen`, `antithesis`, `madsim`, `turmoil`"),
+    ("sql_db_repro", "Concurrent SQL / Storage Repro", "Multi-session MVCC write-skew, WAL/fsync durability, or query-planner reproducer", "`postgres`, `sqlite`, `sqlancer`, `jepsen`"),
+    ("spice_ee_sim", "SPICE / VLSI / RF Circuit Sim", "Analog/power electronics, thermal-runaway, CDC metastability, or static timing simulation", "`ngspice`, `xyce`, `verilator`, `opensta`"),
+    ("monte_carlo_quant", "Monte Carlo / Quant / Game Theory", "Stochastic ruin, non-ergodicity, options tail-risk, actuarial, or equilibrium solver", "`numpy`, `scipy`, `quantlib`, `gambit`"),
+    ("z3_smt", "SMT / SAT / Model Checking", "Automated counterexample synthesis for logic, bitvectors, protocols, or compiler passes", "`z3`, `cvc5`, `cbmc`, `kani`"),
+    ("proverif_tamarin", "Symbolic Protocol Verification", "Dolev-Yao symbolic verification of key-exchange, authentication, and secrecy protocols", "`proverif`, `tamarin-prover`, `verifpal`"),
+]
+VALID_HARNESS_SET = {h[0] for h in HARNESS_META}
 
 PILLARS = [
     ("01-computing-and-math", "Computing, Math & Security", "Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks"),
@@ -139,6 +162,8 @@ def main() -> None:
     surprisals = defaultdict(int)
     scopes = defaultdict(int)
     vers = defaultdict(int)
+    proof_modes = defaultdict(int)
+    harnesses = defaultdict(int)
 
     for r in rows:
         dom = r["domain"]
@@ -147,7 +172,13 @@ def main() -> None:
         pillar_slug = DOMAIN_MAP[dom][0]
         src_url = r["source_url"]
         src_kind = "encyclopedia" if "wikipedia.org" in src_url.lower() else "primary_blood"
-        ver = r.get("verifiability", "non_formal")
+        pm = r.get("proof_mode", "informal_only")
+        if pm not in VALID_PROOF_MODES:
+            raise SystemExit(f"Invalid proof_mode on {r['id']}: {pm}")
+        ph = r.get("proof_harness", "") if pm == "code_provable" else ""
+        if pm == "code_provable" and ph not in VALID_HARNESS_SET:
+            raise SystemExit(f"Invalid proof_harness on {r['id']}: {ph}")
+        ver = r.get("verifiability", "partial_sim" if pm == "code_provable" else "non_formal")
         surp = int(r.get("surprisal", 2))
         sc = r.get("scope", "spec")
         rec = {
@@ -158,6 +189,8 @@ def main() -> None:
             "signal_tier": r["signal_tier"],
             "source_kind": src_kind,
             "verifiability": ver,
+            "proof_mode": pm,
+            "proof_harness": ph,
             "surprisal": surp,
             "scope": sc,
             "dont": r["dont"],
@@ -174,16 +207,47 @@ def main() -> None:
         surprisals[surp] += 1
         scopes[sc] += 1
         vers[ver] += 1
+        proof_modes[pm] += 1
+        if ph:
+            harnesses[ph] += 1
 
     with jsonl_path.open("w", encoding="utf-8") as f:
         for rec in enriched:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    # Emit compact agent-first JSONL splits
+    diamonds = sorted(
+        [r for r in enriched if r["surprisal"] >= 3],
+        key=lambda x: (x["pillar"], x["domain"], x["id"]),
+    )
+    code_provable_rows = sorted(
+        [r for r in enriched if r["proof_mode"] == "code_provable"],
+        key=lambda x: (x["proof_harness"], x["domain"], x["id"]),
+    )
+    informal_rows = sorted(
+        [r for r in enriched if r["proof_mode"] == "informal_only"],
+        key=lambda x: (x["pillar"], x["domain"], x["id"]),
+    )
+
+    (DATA / "diamond.jsonl").write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in diamonds) + "\n",
+        encoding="utf-8",
+    )
+    (DATA / "code_provable.jsonl").write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in code_provable_rows) + "\n",
+        encoding="utf-8",
+    )
+    (DATA / "informal.jsonl").write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in informal_rows) + "\n",
+        encoding="utf-8",
+    )
 
     if DOMAINS_DIR.exists():
         shutil.rmtree(DOMAINS_DIR)
     DOMAINS_DIR.mkdir(parents=True, exist_ok=True)
 
     manifest_pillars = []
+    domain_audit_rows = []
 
     for p_slug, p_title, p_desc in PILLARS:
         p_dir = DOMAINS_DIR / p_slug
@@ -194,37 +258,61 @@ def main() -> None:
             for dom, (ps, f_slug, title, focus) in DOMAIN_MAP.items()
             if ps == p_slug
         ]
-        p_s3 = sum(1 for x in by_pillar[p_slug] if x["surprisal"] >= 3)
+        p_items = by_pillar[p_slug]
+        p_s3 = sum(1 for x in p_items if x["surprisal"] >= 3)
+        p_cp = sum(1 for x in p_items if x["proof_mode"] == "code_provable")
+        p_inf = len(p_items) - p_cp
+        p_cp_pct = round(100.0 * p_cp / max(len(p_items), 1), 1)
         p_readme = [
             f"# {p_title}",
             "",
             f"> {p_desc}",
             "",
-            f"**{len(by_pillar[p_slug]):,} distilled non-formal walls** (`{p_s3:,}` Diamond S3) across **{len(p_domains)} domains** · [← Back to Root](../../README.md)",
+            f"**{len(p_items):,} distilled walls** (`{p_cp:,}` code-provable [{p_cp_pct}%] · `{p_inf:,}` informal-only · `{p_s3:,}` Diamond S3) across **{len(p_domains)} domains** · [← Back to Root](../../README.md)",
             "",
-            "| Domain | File | Walls | Diamond S3 | Focus |",
-            "| --- | --- | ---: | ---: | --- |",
+            "| Domain | File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |",
+            "| --- | --- | ---: | ---: | ---: | ---: | --- |",
         ]
         dom_entries = []
         for dom, f_slug, title, focus in p_domains:
             items = by_domain[dom]
             d_s3 = sum(1 for x in items if x["surprisal"] >= 3)
+            d_cp = sum(1 for x in items if x["proof_mode"] == "code_provable")
+            d_inf = len(items) - d_cp
+            d_cp_pct = round(100.0 * d_cp / max(len(items), 1), 1)
             rel_file = f"{f_slug}.md"
-            p_readme.append(f"| **{title}** | [`{rel_file}`]({rel_file}) | **{len(items)}** | {d_s3} | {focus} |")
+            p_readme.append(
+                f"| **{title}** | [`{rel_file}`]({rel_file}) | **{len(items)}** | {d_cp} ({d_cp_pct}%) | {d_inf} | {d_s3} | {focus} |"
+            )
+            top_h = Counter(x["proof_harness"] for x in items if x["proof_mode"] == "code_provable").most_common(2)
+            top_h_str = ", ".join(f"`{h}` ({c})" for h, c in top_h) if top_h else "—"
+            domain_audit_rows.append({
+                "domain": dom,
+                "title": title,
+                "path": f"domains/{p_slug}/{rel_file}",
+                "total": len(items),
+                "code_provable": d_cp,
+                "code_provable_pct": d_cp_pct,
+                "informal_only": d_inf,
+                "diamond_s3": d_s3,
+                "top_harnesses": top_h_str,
+            })
             dom_entries.append({
                 "domain": dom,
                 "path": f"domains/{p_slug}/{rel_file}",
                 "title": title,
                 "count": len(items),
+                "code_provable": d_cp,
+                "informal_only": d_inf,
                 "diamond_s3": d_s3,
                 "focus": focus,
             })
 
             d_lines = [
-                f"# {title} (`{len(items)}` distilled walls · `{d_s3}` Diamond S3)",
+                f"# {title} (`{len(items)}` walls · `{d_cp}` code-provable [{d_cp_pct}%] · `{d_inf}` informal-only · `{d_s3}` Diamond S3)",
                 "",
                 f"> {focus}  ",
-                f"> Pillar: [{p_title}](README.md) · [Root](../../README.md)",
+                f"> Pillar: [{p_title}](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)",
                 "",
             ]
             for tier, tlabel in [
@@ -232,12 +320,11 @@ def main() -> None:
                 ("A", "Tier A — Empirical Failure Modes & Postmortems"),
                 ("B", "Tier B — Behavioral, Cognitive & Social Mechanics"),
             ]:
-                # Sort Diamond S3 first, then primary_blood, then spec scope, then ID
                 t_items = sorted(
                     [x for x in items if x["signal_tier"] == tier],
                     key=lambda x: (
                         0 if x["surprisal"] >= 3 else 1,
-                        0 if x["source_kind"] == "primary_blood" else 1,
+                        0 if x["proof_mode"] == "code_provable" else 1,
                         0 if x["scope"] == "spec" else 1,
                         x["id"],
                     ),
@@ -248,9 +335,9 @@ def main() -> None:
                 d_lines.append("")
                 for x in t_items:
                     s_badge = "DIAMOND-S3" if x["surprisal"] >= 3 else "SCAR-S2"
-                    k_badge = "PRIMARY" if x["source_kind"] == "primary_blood" else "ENCYC"
                     sc_badge = x["scope"].upper()
-                    d_lines.append(f"### `{x['id']}` — {x['subdomain']} (`{s_badge}` · `{sc_badge}` · `{k_badge}`)")
+                    ep_badge = f"CODE-PROVABLE:{x['proof_harness']}" if x["proof_mode"] == "code_provable" else "INFORMAL-ONLY"
+                    d_lines.append(f"### `{x['id']}` — {x['subdomain']} (`{s_badge}` · `{sc_badge}` · `{ep_badge}`)")
                     d_lines.append(f"- **DON'T:** {x['dont']}")
                     d_lines.append(f"- **WHEN:** {x['when']}")
                     d_lines.append(f"- **WHY:** {x['why_it_breaks']}")
@@ -262,7 +349,9 @@ def main() -> None:
         manifest_pillars.append({
             "slug": p_slug,
             "title": p_title,
-            "count": len(by_pillar[p_slug]),
+            "count": len(p_items),
+            "code_provable": p_cp,
+            "informal_only": p_inf,
             "diamond_s3": p_s3,
             "domains": dom_entries,
         })
@@ -273,14 +362,28 @@ def main() -> None:
     pb_pct = round(100.0 * pb_count / max(len(enriched), 1), 1)
     s3_count = surprisals[3]
     spec_count = scopes["spec"]
-    oracle_tools_count = len({o["oracle_tool"] for o in oracles})
+    cp_count = proof_modes["code_provable"]
+    inf_count = proof_modes["informal_only"]
+    cp_pct = round(100.0 * cp_count / max(len(enriched), 1), 1)
+    inf_pct = round(100.0 * inf_count / max(len(enriched), 1), 1)
+    oracle_tools_counts = Counter(o["oracle_tool"] for o in oracles)
+    oracle_tools_count = len(oracle_tools_counts)
 
     manifest = {
-        "schema_version": "2.0.0",
+        "schema_version": "3.0.0",
         "total_constraints": len(enriched),
         "primary_blood_count": pb_count,
         "primary_blood_pct": pb_pct,
         "encyclopedia_count": enc_count,
+        "epistemic_partition": {
+            "code_provable_count": cp_count,
+            "code_provable_pct": cp_pct,
+            "code_provable_path": "data/code_provable.jsonl",
+            "informal_only_count": inf_count,
+            "informal_only_pct": inf_pct,
+            "informal_only_path": "data/informal.jsonl",
+            "by_proof_harness": {h: harnesses[h] for h, *_ in HARNESS_META},
+        },
         "diamond_s3_count": s3_count,
         "diamond_path": "data/diamond.jsonl",
         "practitioner_s2_count": surprisals[2],
@@ -289,8 +392,8 @@ def main() -> None:
         "verifiability": {"non_formal": vers["non_formal"], "partial_sim": vers["partial_sim"]},
         "oracle_routes_count": len(oracles),
         "oracle_tools_count": oracle_tools_count,
-        "purged_obvious_count": 5441,
-        "purged_wikipedia_count": 1392,
+        "purged_obvious_count": PURGED_OBVIOUS_COUNT,
+        "purged_wikipedia_count": PURGED_WIKIPEDIA_COUNT,
         "total_domains": len(DOMAIN_MAP),
         "total_pillars": len(PILLARS),
         "unique_source_urls": unique_urls,
@@ -299,39 +402,106 @@ def main() -> None:
     }
     (DATA / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    # Emit compact agent-first data/diamond.jsonl (only counter-intuitive Diamond S3 walls)
-    diamonds = sorted(
-        [r for r in enriched if r["surprisal"] >= 3],
-        key=lambda x: (x["pillar"], x["domain"], x["id"]),
-    )
-    (DATA / "diamond.jsonl").write_text(
-        "\n".join(json.dumps(r, ensure_ascii=False) for r in diamonds) + "\n",
-        encoding="utf-8",
-    )
+    # Generate EPISTEMIC_AUDIT.md
+    code_dom = sorted([d for d in domain_audit_rows if d["code_provable_pct"] >= 60.0], key=lambda x: (-x["code_provable_pct"], -x["total"]))
+    hybrid_dom = sorted([d for d in domain_audit_rows if 15.0 <= d["code_provable_pct"] < 60.0], key=lambda x: (-x["code_provable_pct"], -x["total"]))
+    informal_dom = sorted([d for d in domain_audit_rows if d["code_provable_pct"] < 15.0], key=lambda x: (-x["informal_only"], x["domain"]))
+
+    ea = [
+        "# Epistemic Audit: What Code Can Prove vs. What Must Be Mined From Reality",
+        "",
+        "> Every single wall in `negative-space` was audited and partitioned across **3 strict epistemic layers** so neither humans nor coding agents waste tokens debating machine-checkable bugs in prose — or fool themselves into thinking a simulator can replace real-world legal, financial, clinical, and organizational postmortems.",
+        "",
+        "## 1. Three-Layer Epistemic Partition",
+        "",
+        "| Layer | File | Count | Share | What Lives Here | Right Action |",
+        "| :--- | :--- | ---: | ---: | :--- | :--- |",
+        f"| **Layer 0 — Static Tool Oracles** | [`data/oracle_routes.jsonl`](data/oracle_routes.jsonl) | **{len(oracles):,}** | — (offloaded) | Off-the-shelf static-analyzer, linter, sanitizer, and proof-checker rules across `{oracle_tools_count}` tools (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `bandit`, `stockfish`) | **STOP mining these.** Run the free deterministic CLI tool directly. |",
+        f"| **Layer 1A — Code-Provable Negative Space** | [`data/code_provable.jsonl`](data/code_provable.jsonl) | **{cp_count:,}** | **{cp_pct}%** | Deep protocol, math, ZK, crypto, physics, VLSI, DB concurrency, distributed consensus, ML eval, and quant-ruin walls that generic linters miss — **but** a targeted script, formal proof, exploit PoC, or physics/Monte-Carlo model can deterministically prove or falsify | **Prove / reproduce in code.** Tagged `proof_mode: \"code_provable\"` + exact `proof_harness`. |",
+        f"| **Layer 1B — Irreducible Informal-Only** | [`data/informal.jsonl`](data/informal.jsonl) | **{inf_count:,}** | **{inf_pct}%** | Open-world reality: court rulings & contract clauses, SEC Chapter 11 / LBO dockets, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB / NASA / CSB org drift, sales/pricing/board breakups, PR/reputation & human dynamics | **Must be mined from primary texts & postmortems.** No closed-form compiler or simulator exists. |",
+        "",
+        "## 2. All 13 Executable Proof / Simulation Harnesses (`data/code_provable.jsonl`)",
+        "",
+        "| `proof_harness` | Label | Walls | Diamond S3 | What You Prove / Falsify | Suggested CLI / Sim Stack (`agent-primitives`) |",
+        "| :--- | :--- | ---: | ---: | :--- | :--- |",
+    ]
+    for h_slug, h_label, h_desc, h_tools in sorted(HARNESS_META, key=lambda x: -harnesses[x[0]]):
+        h_s3 = sum(1 for r in code_provable_rows if r["proof_harness"] == h_slug and r["surprisal"] >= 3)
+        ea.append(f"| `{h_slug}` | **{h_label}** | **{harnesses[h_slug]:,}** | {h_s3:,} | {h_desc} | {h_tools} |")
+
+    ea += [
+        "",
+        f"## 3. Domain-by-Domain Epistemic Map (All {len(DOMAIN_MAP)} Domains)",
+        "",
+        f"### A. Code-Provable Dominant Domains (`>= 60% code_provable` — {len(code_dom)} domains)",
+        "In these domains, build formal models, exploit PoCs, fuzzers, SMT checks, or physics/circuit simulators first; prose scars tell you *which subtle invariants to test*.",
+        "",
+        "| Domain | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
+        "| :--- | ---: | ---: | ---: | ---: | :--- |",
+    ]
+    for d in code_dom:
+        ea.append(f"| [{d['title']}]({d['path']}) | {d['total']} | **{d['code_provable']} ({d['code_provable_pct']}%)** | {d['informal_only']} | {d['diamond_s3']} | {d['top_harnesses']} |")
+
+    ea += [
+        "",
+        f"### B. Hybrid Domains (`15%–59% code_provable` — {len(hybrid_dom)} domains)",
+        "Physical/mathematical/protocol mechanisms are code-provable (`code_provable`), while regulatory, maintenance, human-factors, and operational drift live in `informal_only`.",
+        "",
+        "| Domain | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
+        "| :--- | ---: | ---: | ---: | ---: | :--- |",
+    ]
+    for d in hybrid_dom:
+        ea.append(f"| [{d['title']}]({d['path']}) | {d['total']} | **{d['code_provable']} ({d['code_provable_pct']}%)** | {d['informal_only']} | {d['diamond_s3']} | {d['top_harnesses']} |")
+
+    ea += [
+        "",
+        f"### C. Irreducible Informal-Only Domains (`< 15% code_provable` — {len(informal_dom)} domains)",
+        "No compiler, theorem prover, or closed-form simulator captures these failure modes. Mining primary-blood postmortems, court dockets, filings, and practitioner autopsies is the **only** way to map this negative space.",
+        "",
+        "| Domain | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
+        "| :--- | ---: | ---: | ---: | ---: | :--- |",
+    ]
+    for d in informal_dom:
+        ea.append(f"| [{d['title']}]({d['path']}) | {d['total']} | {d['code_provable']} ({d['code_provable_pct']}%) | **{d['informal_only']}** | {d['diamond_s3']} | {d['top_harnesses']} |")
+
+    ea += [
+        "",
+        f"## 4. Layer 0 Static Tool Oracle Registry (`data/oracle_routes.jsonl` — {len(oracles):,} offloaded rules across {oracle_tools_count} tools)",
+        "",
+        "| CLI Tool | Offloaded Rules |",
+        "| :--- | ---: |",
+    ]
+    for tool, cnt in oracle_tools_counts.most_common():
+        ea.append(f"| `{tool}` | {cnt} |")
+
+    (ROOT / "EPISTEMIC_AUDIT.md").write_text("\n".join(ea) + "\n", encoding="utf-8")
 
     llms = [
         "# negative-space",
         "",
-        f"> {len(enriched):,} distilled, non-formal, 100% primary-blood negative constraints (0% Wikipedia; {s3_count:,} counter-intuitive Diamond S3; 5,441 obvious filler walls & 1,392 legacy encyclopedia rows purged) + {len(oracles):,} deterministic CLI oracle routes across {oracle_tools_count} verifiers, spanning {len(DOMAIN_MAP)} domains in {len(PILLARS)} pillars.",
+        f"> {len(enriched):,} epistemically partitioned, 100% primary-blood negative constraints (0% Wikipedia; {cp_count:,} code-provable across 13 executable harnesses + {inf_count:,} irreducible informal-only postmortems; {s3_count:,} counter-intuitive Diamond S3; {PURGED_OBVIOUS_COUNT:,} obvious filler & {PURGED_WIKIPEDIA_COUNT:,} Wikipedia rows purged) + {len(oracles):,} offloaded static CLI oracle routes across {oracle_tools_count} tools, spanning {len(DOMAIN_MAP)} domains in {len(PILLARS)} pillars.",
         "",
-        "## Agent-First Entry Points (Built for `rg`, `duckdb` & `jq` — No Embeddings Needed)",
-        f"- [data/diamond.jsonl](data/diamond.jsonl): Compact high-surprisal concentrate ({len(diamonds):,} Diamond S3 walls only — fastest first scan)",
-        f"- [data/constraints.jsonl](data/constraints.jsonl): Complete distilled 100% primary-blood corpus ({len(enriched):,} non-formal walls, `surprisal >= 2`)",
-        f"- [data/oracle_routes.jsonl](data/oracle_routes.jsonl): {len(oracles):,} machine-checkable rules routed to {oracle_tools_count} deterministic CLI verifiers (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `lean4`, `stockfish`)",
-        "- [data/manifest.json](data/manifest.json): Domain taxonomy, counts & Diamond S3 stats",
+        "## Agent-First Entry Points (Flat JSONL Built for `rg`, `duckdb` & `jq` — No Embeddings, No MCP Overhead)",
+        f"- [data/diamond.jsonl](data/diamond.jsonl): Compact counter-intuitive concentrate ({len(diamonds):,} Diamond S3 walls only — fastest first scan)",
+        f"- [data/code_provable.jsonl](data/code_provable.jsonl): {len(code_provable_rows):,} code-provable negative-space walls tagged with exact `proof_harness` (build/run PoC, Lean 4/Z3/ProVerif proof, TLA+/SQL repro, FEA/SPICE/Monte-Carlo model)",
+        f"- [data/informal.jsonl](data/informal.jsonl): {len(informal_rows):,} irreducible informal-only real-world postmortem/court/SEC/FDA/NTSB/org walls (cannot be proven by code)",
+        f"- [data/constraints.jsonl](data/constraints.jsonl): Complete unified 100% primary-blood corpus ({len(enriched):,} walls, `surprisal >= 2`)",
+        f"- [data/oracle_routes.jsonl](data/oracle_routes.jsonl): {len(oracles):,} offloaded static-analyzer rules routed to {oracle_tools_count} deterministic CLI verifiers (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `bandit`, `stockfish`)",
+        "- [EPISTEMIC_AUDIT.md](EPISTEMIC_AUDIT.md): Full 3-layer epistemic audit (13 harnesses + 85-domain code-provable vs informal-only breakdown)",
+        "- [data/manifest.json](data/manifest.json): Domain taxonomy, epistemic split & Diamond S3 stats",
         "- [BENCHMARK.md](BENCHMARK.md): Blind A/B/C + Paired CRN empirical evaluation (falsifying naive Cage-First, validating Draft -> Hybrid Prosecutor -> Repair)",
         "- [SOURCES.md](SOURCES.md): Curated open registry of primary-blood failure archives & prior art",
         "- [skill/SKILL.md](skill/SKILL.md): Drop-in Agent Skill for Claude Code / Codex / Antigravity",
-        "- [src/negspace/mcp_server.py](src/negspace/mcp_server.py): Zero-dependency stdio MCP server (`negspace mcp`)",
-        "- [src/negspace/cli.py](src/negspace/cli.py): SQLite FTS5 CLI (`negspace cage | loop | oracles | mcp | search | add --local | export | stats`)",
+        "- [src/negspace/cli.py](src/negspace/cli.py): Zero-dependency SQLite FTS5 CLI (`negspace cage | loop | oracles | search | add --local | export | stats`)",
         "",
         "## Pillars, Domains & Top Failure Subdomains",
     ]
     for pm in manifest_pillars:
-        llms.append(f"\n### {pm['title']} ({pm['count']:,} walls · {pm['diamond_s3']:,} Diamond S3)")
+        llms.append(
+            f"\n### {pm['title']} ({pm['count']:,} walls · {pm['code_provable']:,} code-provable · {pm['informal_only']:,} informal · {pm['diamond_s3']:,} Diamond S3)"
+        )
         for de in pm["domains"]:
             d_rows = by_domain[de["domain"]]
-            # Prioritize Diamond S3 subdomains, deduplicated, up to 8 crisp keywords per domain
             seen_subs: list[str] = []
             for r in sorted(d_rows, key=lambda x: (0 if x["surprisal"] >= 3 else 1, x["id"])):
                 sub = r["subdomain"]
@@ -340,30 +510,30 @@ def main() -> None:
                 if len(seen_subs) >= 8:
                     break
             sub_str = ", ".join(seen_subs)
-            llms.append(f"- [{de['title']} ({de['count']} | S3:{de['diamond_s3']})]({de['path']}): {de['focus']} — *top traps:* `{sub_str}`")
+            llms.append(
+                f"- [{de['title']} ({de['count']} | CP:{de['code_provable']} | INF:{de['informal_only']} | S3:{de['diamond_s3']})]({de['path']}): {de['focus']} — *top traps:* `{sub_str}`"
+            )
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
 
     readme = [
         "# negative-space",
         "",
-        "> **Experience is the entire space of what you could do, minus everything you learned NOT to do.**  ",
+        "> **Experience = Metrics Tree (what you optimize) + Negative Space (everything you learned NOT to do).**  ",
         "> Inspired by [*The Constraints Are the Spec*](https://chiefofautism.com/blog/constraints-are-the-spec/) · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)",
         "",
-        f"**`{len(enriched):,}`** distilled non-formal walls (**`100%` primary blood · `0%` Wikipedia** · **`{s3_count:,}` Diamond S3** in [`data/diamond.jsonl`](data/diamond.jsonl)) · **`{len(oracles):,}`** deterministic CLI oracle routes (**`{oracle_tools_count}`** tools) · **`5,441`** obvious & **`1,392`** Wikipedia walls purged · **`{len(DOMAIN_MAP)}`** domains · **`{unique_urls:,}`** verified source URLs · **zero dependencies**.",
+        f"**`{len(enriched):,}`** distilled walls (**`100%` primary blood · `0%` Wikipedia**) strictly partitioned into **`{cp_count:,}` code-provable (`{cp_pct}%`, [`data/code_provable.jsonl`](data/code_provable.jsonl))** + **`{inf_count:,}` irreducible informal-only (`{inf_pct}%`, [`data/informal.jsonl`](data/informal.jsonl))** · **`{s3_count:,}` Diamond S3** ([`data/diamond.jsonl`](data/diamond.jsonl)) · **`{len(oracles):,}`** offloaded static CLI oracle routes (**`{oracle_tools_count}`** tools) · **`{PURGED_OBVIOUS_COUNT:,}`** obvious & **`{PURGED_WIKIPEDIA_COUNT:,}`** Wikipedia walls purged · **`{len(DOMAIN_MAP)}`** domains · **`{unique_urls:,}`** verified source URLs · **zero dependencies**.",
         "",
         "---",
         "",
-        "## Two-Layer Architecture (Why Prose Alone Is Wrong)",
+        "## Three-Layer Epistemic Architecture ([Full Audit → `EPISTEMIC_AUDIT.md`](EPISTEMIC_AUDIT.md))",
         "",
-        "| Layer | What Breaks | Right Primitive |",
-        "| :--- | :--- | :--- |",
-        f"| **Layer 0 — Formal / Machine-Checkable** (`data/oracle_routes.jsonl`, `{len(oracles)}` rules) | Code UB, reentrancy, SQL migration locks, shell word-splitting, weak RNG, chess tactics, proof steps | **Don't use prose.** Run deterministic CLI tools (`slither`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `semgrep`, `lean4`, `stockfish`) from [`agent-primitives`](https://github.com/chiefautism/agent-primitives). `negspace` automatically routes matching queries to the exact CLI verifier. |",
-        f"| **Layer 1 — Non-Formal / Specification & Open World** (`data/constraints.jsonl`, `{len(enriched):,}` walls) | Wrong specs, modeling errors, SEC/tax/IP/contract traps, physical/metallurgical/bio incompatibilities, operational cascades | **No compiler exists.** Use `negative-space` as an **additive blind-spot detector** inside a Hybrid Adversarial Prosecutor + persist project-specific incidents in `.negspace/local.jsonl`. |",
+        "Every single failure mode in the corpus is classified by **whether code can prove it** — so agents never waste tokens debating linter rules in prose, prove code-provable invariants with executable harnesses, and use mined text exclusively for irreducible real-world blood:",
         "",
-        "Every raw record was audited across **3 strict axes**:",
-        f"1. **Oracle Separation:** `{len(oracles):,}` machine-checkable rules were extracted out of prose into `data/oracle_routes.jsonl`.",
-        f"2. **Surprisal & Source Distillation:** `5,441` zero-entropy / Captain-Obvious walls (`surprisal = 1`) and all `1,392` legacy Wikipedia entries were **permanently purged**, leaving **100% primary blood**: `{surprisals[2]:,}` practitioner scars (`S2`) and `{s3_count:,}` counter-intuitive Diamond walls (`S3`, mirrored in [`data/diamond.jsonl`](data/diamond.jsonl)).",
-        f"3. **Scope Tagging:** `{spec_count:,}` high-leverage `spec` walls (architecture, protocols, contracts, law, economics, physics) separated from `{scopes['craft']:,}` hands-on `craft` micro-procedures.",
+        "| Layer | Dataset | Count | What Breaks | Right Primitive |",
+        "| :--- | :--- | ---: | :--- | :--- |",
+        f"| **Layer 0 — Static Tool Oracles** | [`data/oracle_routes.jsonl`](data/oracle_routes.jsonl) | **`{len(oracles):,}`** | Off-the-shelf static-analyzer bugs (SQLi, reentrancy, shell word-splitting, Postgres lock lint, UB sanitizers, chess tactics) | **Never mine or debate in prose.** Run deterministic CLI tools (`slither`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `semgrep`, `bandit`, `stockfish`) from [`agent-primitives`](https://github.com/chiefautism/agent-primitives). |",
+        f"| **Layer 1A — Code-Provable Negative Space** | [`data/code_provable.jsonl`](data/code_provable.jsonl) | **`{cp_count:,}` (`{cp_pct}%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: \"code_provable\"` + exact `proof_harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |",
+        f"| **Layer 1B — Irreducible Informal-Only** | [`data/informal.jsonl`](data/informal.jsonl) | **`{inf_count:,}` (`{inf_pct}%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Tagged `proof_mode: \"informal_only\"`. Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + `.negspace/local.jsonl` CEGIS memory. |",
         "",
         "## Empirical Benchmark ([Full Report → `BENCHMARK.md`](BENCHMARK.md))",
         "",
@@ -371,82 +541,65 @@ def main() -> None:
         "",
         "- **Experiment 1 falsified Naive \"Cage-First\" prompting (`0/10` wins, `16.5/40` vs Vanilla `21.3/40` vs Self-Critique `32.0/40`):** dumping 10 narrow walls *before* drafting induces **Cage Tunnel Vision** (chasing niche walls while dropping baseline architecture) and **Bounded Prosecutor Blindness** (`0 violations` in 9/10 tasks).",
         "- **Experiment 2 (Paired CRN, identical Turn-1 draft, equal 3-call compute & ~685-word budget) validated `Draft → Hybrid Negative-Space Prosecutor → Repair`:** recovered **`+9.7 pts` (`16.5 → 26.2`)**, crushed Vanilla (`26.2` vs `21.3`), tied full open Self-Critique **`5–5`** (`26.2` vs `26.4`), **beat Self-Critique on Coherence (`6.3` vs `5.8`) and Deployability (`6.1` vs `5.9`)**, and won by **`+10` / `+5` / `+5`** in high-scar regulatory/financial/pharma regimes (SEC Turnaround, Pharma GMP, Cross-Border Tax/Equity).",
-        "- `negspace loop`, `negspace mcp`, and [`skill/SKILL.md`](skill/SKILL.md) all implement this proven **Draft → Hybrid Prosecutor → Repair** architecture by default.",
+        "- `negspace loop` and [`skill/SKILL.md`](skill/SKILL.md) implement this proven **Draft → Hybrid Prosecutor → Repair** workflow by default.",
         "",
-        "## Sample Diamond S3 Walls (Counter-Intuitive, Non-Formalizable)",
+        "## Quickstart (Direct `rg` / `duckdb` + Zero-Dependency SQLite FTS5 CLI)",
         "",
-        "- **`VLSI-030` (`DIAMOND-S3 · SPEC · PRIMARY`):** *Do NOT assume INT32 tensor-core accumulators in quantized integer GPU GEMMs are protected by hardware parity or ECC* — silent data corruption occurs with zero CUDA interrupts. ([arXiv:2609.19743](http://arxiv.org/abs/2609.19743v1))",
-        "- **`MKT-126` (`DIAMOND-S3 · SPEC · PRIMARY`):** *DO NOT immediately hard-block or return errors to coordinated click-fraud IPs* — immediate hard blocks hand the botnet a live calibration oracle to bypass your detector. ([HN](https://news.ycombinator.com/item?id=9628967))",
-        "- **`OPS-049` (`DIAMOND-S3 · SPEC · PRIMARY`):** *NEVER list a third-party transloader or warehouseman as sole consignee on a rail bill of lading* — creates non-party demurrage liability traps in U.S. courts. ([Harvard COLD](https://huggingface.co/datasets/harvard-lil/cold-cases))",
-        "- **`METAL-068` (`DIAMOND-S3 · SPEC · PRIMARY`):** *DO NOT directly DED-weld SS316L stainless steel into Cu-bearing Monel400 without a Ni-enriched transition layer* — copper dilution triggers hot cracking. ([arXiv:2407.16050](http://arxiv.org/abs/2407.16050v1))",
-        "- **`DB-167` (`DIAMOND-S3 · SPEC · PRIMARY`):** *NEVER assume ClickHouse MergeTree data in S3/GCS/Azure object storage is self-contained or recoverable via bucket-only backups and ATTACH.* ([ClickHouse #54644](https://github.com/ClickHouse/ClickHouse/issues/54644))",
-        "",
-        "## Quickstart (CLI + Zero-Dependency MCP Server + Agent Skill)",
-        "",
-        "Python 3.10+ standard library only (built-in **SQLite FTS5** index — `<15 ms` warm queries):",
+        "No embeddings, no vector DBs, no MCP server bloat — flat JSONL slices plus a stdlib SQLite FTS5 CLI (`<15 ms` warm queries):",
         "",
         "```bash",
         "git clone https://github.com/chiefautism/negative-space.git && cd negative-space",
         "pip install -e .   # optional (or run `PYTHONPATH=src python3 -m negspace`)",
         "",
-        "# 0. Direct agent bash/rg/duckdb queries (no embeddings or MCP required)",
+        "# 0. Direct agent bash / rg / duckdb queries over exact epistemic slices",
         "rg -i \"fiat-shamir|ckks|halo2|disintermediation|fsync\" data/diamond.jsonl",
-        "duckdb -c \"SELECT id, domain, dont FROM 'data/diamond.jsonl' WHERE domain = 'cryptography_math_protocols' LIMIT 20;\"",
+        "duckdb -c \"SELECT proof_harness, count(*) FROM 'data/code_provable.jsonl' GROUP BY 1 ORDER BY 2 DESC;\"",
+        "duckdb -c \"SELECT id, domain, dont FROM 'data/informal.jsonl' WHERE surprisal = 3 AND domain = 'law_contracts' LIMIT 15;\"",
         "",
-        "# 1. Compile a high-surprisal primary-blood Cage + automatic CLI oracle routing",
+        "# 1. Compile a Constraint Cage filtered by epistemic layer (code-provable vs informal-only)",
+        "negspace cage \"ZK circuit Fiat-Shamir transcript under-constrained witness\" --proof-mode code_provable --top 8",
+        "negspace cage \"B2B enterprise SaaS pricing, M&A earnout, and cross-border PE tax\" --proof-mode informal_only --scope spec --top 8",
         "negspace cage \"Solidity staking vault division rounding and Postgres migration locking\" --top 8",
-        "negspace cage \"B2B enterprise SaaS pricing and cross-border contractor PE tax\" --scope spec --min-surprisal 3",
         "",
         "# 2. Generate the proven 3-step Draft -> Hybrid Negative-Space Prosecutor -> Repair pack",
         "negspace loop \"Design a cloud encrypted medical ML inference API\" --scope spec --top 8 --mode prompt",
-        "negspace loop \"Design a distressed hardware turnaround bridge\" --scope spec --top 8 --mode claude",
+        "negspace loop \"Design a distressed hardware turnaround bridge\" --proof-mode informal_only --scope spec --top 8 --mode claude",
         "",
-        "# 3. Query deterministic CLI oracle routes directly (Rule 0)",
+        "# 3. Query offloaded Layer 0 CLI oracle routes directly",
         "negspace oracles",
         "negspace oracles \"Rust unsafe pointer aliasing and shell word splitting\"",
         "",
         "# 4. Project-local CEGIS memory: record an incident your repo hit so agents never repeat it",
         "negspace add --local --domain programming --subdomain cache_stampede --tier S --surprisal 3 \\",
+        "  --proof-mode code_provable --harness tla_dst_chaos \\",
         "  --dont \"...\" --when \"...\" --why \"...\" --proof \"...\" --source-url \"local://postmortem-42\"",
-        "",
-        "# 5. Run zero-dependency stdio MCP server (for Claude Code / Codex / Antigravity)",
-        "negspace mcp",
         "```",
         "",
-        "### Wire into Claude Code / Cursor / Antigravity MCP",
-        "",
-        "```json",
-        "{",
-        '  "mcpServers": {',
-        '    "negative-space": {',
-        '      "command": "python3",',
-        '      "args": ["-m", "negspace", "mcp"],',
-        '      "env": { "PYTHONPATH": "/absolute/path/to/negative-space/src" }',
-        "    }",
-        "  }",
-        "}",
-        "```",
-        "",
-        "Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for automatic **Two-Layer Rule** enforcement.",
+        "Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for automatic **Three-Layer Epistemic Rule** enforcement.",
         "",
         f"## Browse All {len(DOMAIN_MAP)} Domains ({len(PILLARS)} Pillars)",
         "",
-        "| Pillar | Directory | Domains | Walls | Diamond S3 | Scope |",
-        "| --- | --- | ---: | ---: | ---: | --- |",
+        "| Pillar | Directory | Domains | Walls | Code-Provable | Informal-Only | Diamond S3 | Scope |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
     for pm, (_, _, p_desc) in zip(manifest_pillars, PILLARS):
+        p_pct = round(100.0 * pm["code_provable"] / max(pm["count"], 1), 1)
         readme.append(
-            f"| **{pm['title']}** | [`domains/{pm['slug']}/`](domains/{pm['slug']}/README.md) | {len(pm['domains'])} | **{pm['count']:,}** | {pm['diamond_s3']:,} | {p_desc} |"
+            f"| **{pm['title']}** | [`domains/{pm['slug']}/`](domains/{pm['slug']}/README.md) | {len(pm['domains'])} | **{pm['count']:,}** | {pm['code_provable']:,} ({p_pct}%) | {pm['informal_only']:,} | {pm['diamond_s3']:,} | {p_desc} |"
         )
     readme.append("")
     for pm in manifest_pillars:
         readme.append("<details>")
-        readme.append(f"<summary><strong>{pm['title']}</strong> — {len(pm['domains'])} domains · {pm['count']:,} walls ({pm['diamond_s3']:,} Diamond S3)</summary>")
+        readme.append(
+            f"<summary><strong>{pm['title']}</strong> — {len(pm['domains'])} domains · {pm['count']:,} walls ({pm['code_provable']:,} code-provable · {pm['informal_only']:,} informal · {pm['diamond_s3']:,} Diamond S3)</summary>"
+        )
         readme.append("")
-        readme.append("| Domain | Walls | Diamond S3 | Focus |")
-        readme.append("| --- | ---: | ---: | --- |")
+        readme.append("| Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |")
+        readme.append("| --- | ---: | ---: | ---: | ---: | --- |")
         for de in pm["domains"]:
-            readme.append(f"| [{de['title']}]({de['path']}) | {de['count']} | {de['diamond_s3']} | {de['focus']} |")
+            readme.append(
+                f"| [{de['title']}]({de['path']}) | {de['count']} | {de['code_provable']} | {de['informal_only']} | {de['diamond_s3']} | {de['focus']} |"
+            )
         readme.append("")
         readme.append("</details>")
         readme.append("")
@@ -458,19 +611,22 @@ def main() -> None:
         "negative-space/",
         "├── data/",
         f"│   ├── diamond.jsonl        # {len(diamonds):,} counter-intuitive Diamond S3 walls only (agent fast-scan concentrate)",
-        f"│   ├── constraints.jsonl    # {len(enriched):,} distilled 100% primary-blood non-formal walls (0% Wikipedia, 5,441 obvious purged)",
-        f"│   ├── oracle_routes.jsonl  # {len(oracles):,} machine-checkable rules routed to {oracle_tools_count} deterministic CLI tools",
-        "│   └── manifest.json        # Compact taxonomy, primary-blood share & Diamond S3 stats",
-        "├── domains/                 # 85 Markdown catalogs grouped into 6 pillars (Diamond S3 sorted first)",
-        "├── src/negspace/            # Zero-dependency SQLite FTS5 engine, oracle router, CLI & stdio MCP server",
-        "├── skill/SKILL.md           # Drop-in agent skill (Two-Layer Rule + Draft -> Hybrid Prosecutor -> Repair)",
+        f"│   ├── code_provable.jsonl  # {len(code_provable_rows):,} code-provable walls tagged with 13 executable proof harnesses",
+        f"│   ├── informal.jsonl       # {len(informal_rows):,} irreducible informal-only postmortem/court/SEC/FDA/org walls",
+        f"│   ├── constraints.jsonl    # {len(enriched):,} unified 100% primary-blood corpus (0% Wikipedia, {PURGED_OBVIOUS_COUNT:,} obvious purged)",
+        f"│   ├── oracle_routes.jsonl  # {len(oracles):,} offloaded static-analyzer rules routed to {oracle_tools_count} deterministic CLI tools",
+        "│   └── manifest.json        # Compact taxonomy, epistemic split & Diamond S3 stats",
+        "├── domains/                 # 85 Markdown catalogs grouped into 6 pillars (Diamond S3 + epistemic badges)",
+        "├── src/negspace/            # Zero-dependency SQLite FTS5 engine, oracle router & CLI",
+        "├── skill/SKILL.md           # Drop-in agent skill (Three-Layer Epistemic Rule + Draft -> Hybrid Prosecutor -> Repair)",
         "├── scripts/",
-        "│   ├── build.py             # Rebuilds domains/, manifest.json, README.md & llms.txt from JSONL",
+        "│   ├── build.py             # Rebuilds splits, domains/, EPISTEMIC_AUDIT.md, manifest.json, README.md & llms.txt",
         "│   ├── harvest_yt.py        # Batch YouTube practitioner harvester (`yt-dlp` + proxy rotation + dedup)",
-        "│   └── verify.py            # Strict CI check (schema, zero obvious/oracle leaks, link & count parity)",
+        "│   └── verify.py            # Strict CI check (schema, epistemic parity, zero obvious/wiki/oracle leaks)",
+        "├── EPISTEMIC_AUDIT.md       # Full 3-layer epistemic breakdown across 13 harnesses & 85 domains",
         "├── BENCHMARK.md             # Honest blind A/B/C + Paired CRN empirical evaluation",
-        "├── SOURCES.md               # Verified open registry of 40+ primary-blood archives & prior art",
-        "├── llms.txt                 # Agent-ready index",
+        "├── SOURCES.md               # Verified open registry of primary-blood failure archives & prior art",
+        "├── llms.txt                 # Agent-ready subdomain-indexed map",
         "└── pyproject.toml",
         "```",
         "",
@@ -478,36 +634,41 @@ def main() -> None:
         "",
         "```json",
         "{",
-        '  "id": "VLSI-030",',
+        '  "id": "CRYPTO-041",',
         '  "pillar": "01-computing-and-math",',
-        '  "domain": "semiconductors_vlsi_asic",',
-        '  "subdomain": "tensor_core_reliability",',
+        '  "domain": "cryptography_math_protocols",',
+        '  "subdomain": "fiat_shamir_frozen_heart",',
         '  "signal_tier": "S",',
         '  "source_kind": "primary_blood",',
-        '  "verifiability": "non_formal",',
+        '  "verifiability": "partial_sim",',
+        '  "proof_mode": "code_provable",',
+        '  "proof_harness": "zk_circuit_poc",',
         '  "surprisal": 3,',
         '  "scope": "spec",',
-        '  "dont": "Do NOT assume INT32 tensor-core accumulators used in quantized integer GPU GEMMs are protected by hardware parity or ECC.",',
-        '  "when": "Running quantized integer matrix multiplications (e.g., INT8 LLM inference) on GPU tensor cores.",',
-        '  "why_it_breaks": "Because tensor-core INT32 accumulators lack both parity and ECC hardware, single or multi-bit transient faults produce silent numerical corruption without raising any hardware or CUDA error.",',
-        '  "proof": "arXiv:2609.19743v1 (\\"Syndrome Decoding for Silent Data Corruption in Quantized Integer GPU Arithmetic\\") explicitly documents that INT32 accumulators inside GPU tensor cores have neither parity nor ECC, causing transient datapath faults to return valid-format wrong integers with no interrupt.",',
-        '  "source_url": "http://arxiv.org/abs/2609.19743v1"',
+        '  "dont": "NEVER omit public inputs or initial commitment elements from the Fiat-Shamir transcript hash before deriving challenge scalars.",',
+        '  "when": "Compiling an interactive zero-knowledge proof (Bulletproofs, Plonk, Girault) into a non-interactive proof via Fiat-Shamir.",',
+        '  "why_it_breaks": "A malicious prover can compute challenge values first and forge valid-looking proofs for arbitrary false statements without knowing a witness.",',
+        '  "proof": "Trail of Bits Frozen Heart vulnerability disclosure across Bulletproofs, Plonk, and Girault implementations.",',
+        '  "source_url": "https://blog.trailofbits.com/2022/04/13/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/"',
         "}",
         "```",
         "",
         "## Verification & License",
         "",
-        "Run `python3 scripts/verify.py` to enforce zero Captain-Obvious (`surprisal=1`) leaks, zero `machine_oracle` leaks inside `constraints.jsonl`, unique IDs, valid URLs, and 100% parity across all 85 domain files, `manifest.json`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).",
+        "Run `python3 scripts/verify.py` to enforce valid `proof_mode` / `proof_harness` tagging, exact row-count parity across `constraints.jsonl`, `code_provable.jsonl`, `informal.jsonl`, `diamond.jsonl`, and `oracle_routes.jsonl`, zero Captain-Obvious (`surprisal=1`) leaks, zero Wikipedia leaks, zero static-oracle leaks, unique IDs, and 100% link parity across all 85 domain catalogs, `EPISTEMIC_AUDIT.md`, `manifest.json`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).",
     ]
     (ROOT / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
     print(
-        f"REBUILT v1.0.0 CORPUS: {len(enriched):,} distilled non-formal walls "
-        f"({pb_count:,} primary blood / {pb_pct}%, {s3_count:,} Diamond S3) + "
-        f"{len(oracles):,} oracle routes across {oracle_tools_count} tools ({unique_urls:,} unique URLs)"
+        f"REBUILT v3.0.0 CORPUS: {len(enriched):,} 100% primary-blood walls "
+        f"({cp_count:,} code_provable [{cp_pct}%] + {inf_count:,} informal_only [{inf_pct}%] | {s3_count:,} Diamond S3) + "
+        f"{len(oracles):,} Layer-0 static oracle routes across {oracle_tools_count} tools ({unique_urls:,} unique URLs)"
     )
     for pm in manifest_pillars:
-        print(f"  {pm['slug']:30s} : {len(pm['domains']):2d} domains, {pm['count']:4d} walls ({pm['diamond_s3']:3d} Diamond S3)")
+        print(
+            f"  {pm['slug']:30s} : {len(pm['domains']):2d} domains, {pm['count']:4d} walls "
+            f"(code_provable: {pm['code_provable']:4d} | informal: {pm['informal_only']:4d} | S3: {pm['diamond_s3']:3d})"
+        )
 
 
 if __name__ == "__main__":

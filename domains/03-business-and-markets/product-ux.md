@@ -1,77 +1,77 @@
-# Product Design, UX & Human Factors (`71` distilled walls · `6` Diamond S3)
+# Product Design, UX & Human Factors (`71` walls · `2` code-provable [2.8%] · `69` informal-only · `6` Diamond S3)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
-> Pillar: [Business, Finance, Sales & Law](README.md) · [Root](../../README.md)
+> Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
 ## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (12)
 
-### `UX-108` — mode_confusion_controls (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
-- **DON'T:** NEVER decouple linked ('ganged') multi-actuator controls as an implicit side effect of transferring station ownership one channel at a time on a touchscreen
-- **WHEN:** Implementing touchscreen control surfaces for coupled physical actuators (dual engines, twin shafts, synchronized valves, or paired motors) across distributed stations
-- **WHY:** Splitting a coupled control across sequential per-channel UI transfers breaks invariant symmetry without physical lever mismatch cues, producing severe uncommanded torque/yaw even though rudder or steering indicators show neutral.
-- **PROOF:** NTSB MAR-19-01 (DCA17PM024) and ProPublica investigation (Dec 20, 2019): transferring propulsion control from helm to lee helm required transferring port and starboard shafts separately via dropdowns, silently unganging the two throttles; when ordered to slow to 10 knots, the lee helmsman slowed only the port shaft while starboard stayed near 20 knots, turning the USS John S. McCain >45 degrees into tanker Alnic MC while rudders read 0 degrees. ([source](https://features.propublica.org/navy-uss-mccain-crash/navy-installed-touch-screen-steering-ten-sailors-paid-with-their-lives/))
-
-### `UX-112` — medical_device_ui_concurrency (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+### `UX-112` — medical_device_ui_concurrency (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER rely on shared cursor-position state flags to infer that prescription or form editing is finished during asynchronous hardware transitions
 - **WHEN:** Coupling interactive operator text/form editors with multi-second concurrent hardware actuation loops in medical or industrial equipment
 - **WHY:** Expert operators type faster than electro-mechanical settling windows (8s); an edge-triggered 'visited command line' boolean races with concurrent edits, silently leaving hardware actuators configured for the stale pre-edit state.
 - **PROOF:** Leveson & Turner, 'An Investigation of the Therac-25 Accidents -- Part III' (IEEE Computer 1993 / MIT 6.033): when an operator edited mode/energy and returned to the command line within the 8-second magnet-setting window, the shared data-entry completion variable only indicated the cursor had visited the command line—not that it remained unedited—causing Datent to skip re-reading edits and deliver lethal unattenuated radiation overdoses. ([source](https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html))
 
-### `UX-001` — dark-patterns (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-108` — mode_confusion_controls (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER decouple linked ('ganged') multi-actuator controls as an implicit side effect of transferring station ownership one channel at a time on a touchscreen
+- **WHEN:** Implementing touchscreen control surfaces for coupled physical actuators (dual engines, twin shafts, synchronized valves, or paired motors) across distributed stations
+- **WHY:** Splitting a coupled control across sequential per-channel UI transfers breaks invariant symmetry without physical lever mismatch cues, producing severe uncommanded torque/yaw even though rudder or steering indicators show neutral.
+- **PROOF:** NTSB MAR-19-01 (DCA17PM024) and ProPublica investigation (Dec 20, 2019): transferring propulsion control from helm to lee helm required transferring port and starboard shafts separately via dropdowns, silently unganging the two throttles; when ordered to slow to 10 knots, the lee helmsman slowed only the port shaft while starboard stayed near 20 knots, turning the USS John S. McCain >45 degrees into tanker Alnic MC while rudders read 0 degrees. ([source](https://features.propublica.org/navy-uss-mccain-crash/navy-installed-touch-screen-steering-ten-sailors-paid-with-their-lives/))
+
+### `UX-001` — dark-patterns (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely solely on self-reported UI selection prompts without systemic penalties, constraints, or counter-incentives when users choose between free and paid tiers on an unmonitored resource.
 - **WHEN:** Self-service touchscreens or interfaces gating asymmetric pricing (e.g., free 'garden waste' vs. per-kilo paid waste disposal) where inspecting every transaction is prevented by cost, staffing, or legal constraints.
 - **WHY:** The interaction forms a tragedy-of-the-commons incentive game where rational users misclassify paid cargo as free to avoid per-kilo fees; UI wording alone cannot prevent defection without external mechanisms such as payment-card tracking for repeat free-tier inspections or paid-tier lottery incentives.
 - **PROOF:** 169-upvoted UX StackExchange behavioral design analysis modeling municipal waste-facility entry kiosks as a constrained commons problem. ([source](https://ux.stackexchange.com/a/82433))
 
-### `UX-002` — packaging_allergen_clarity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-002` — packaging_allergen_clarity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not treat the front-of-pack product title ("Flour Tortillas") as a substitute for explicit "wheat" allergen disclosure in the back-of-pack ingredient declaration.
 - **WHEN:** Designing retail packaging for everyday staple foods packaged in flexible bags where colloquial product names seem self-evident.
 - **WHY:** Allergic shoppers rely on standardized ingredient and "Contains" panels to verify safety—especially given widespread gluten-free and alternative-flour tortillas—so omitting "wheat" from the ingredient block breaks the consumer safety lookup path regardless of the front title.
 - **PROOF:** FDA Food Recall H-0231-2027 (Class II): Even though the retail package was named "Tortilleria Salazar Flour Tortillas" (24 oz flexible plastic bag, UPC 7 503007 867025), Salazar Tortilleria, LLC had to recall it because the ingredient statement omitted "wheat." ([source](https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0231-2027))
 
-### `UX-105` — alerting_and_emergency_ux (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-105` — alerting_and_emergency_ux (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER ship a high-consequence broadcast or publishing workflow with a 'Cancel' control that only halts downstream propagation without a pre-built public retraction or 'All Clear' template
 - **WHEN:** Designing push-notification, emergency-alert, or mass-broadcast origination systems where false positives require active user retraction
 - **WHY:** Operators assume 'Cancel' recalls already-delivered messages, when in distributed push/EAS networks it only stops future retransmissions; forcing teams to invent an ad-hoc correction code and compose copy mid-crisis delays retraction for tens of minutes.
 - **PROOF:** FCC Report DOC-350119A1 (April 2018, pp. 12-16, n.58-59, n.66): HI-EMA sent a cancellation at 8:12 a.m. HST (5 minutes after the false alert) that only stopped EAS/WEA retransmission without notifying already-alerted phones; lacking a pre-scripted false-alert correction protocol, staff took 38 minutes (until 8:45 a.m. HST) to issue a Civil Emergency Message (CEM) and even omitted TTS audio in the rush. ([source](https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf))
 
-### `UX-106` — alerting_and_emergency_ux (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-106` — alerting_and_emergency_ux (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER embed live-trigger phrases such as 'This is not a drill' or 'Real world' inside exercise scripts wrapped only by a brief header/footer marker
 - **WHEN:** Authoring audio prompts, training simulations, or system-test messages that share communication channels with live incident responses
 - **WHY:** Attention is asynchronous and partial under multitasking or shift change; if an operator tunes in mid-stream or misses the framing prefix, high-salience emergency tokens inside the payload hijack their mental model and trigger real-world escalation.
 - **PROOF:** FCC Report DOC-350119A1 (April 2018, pp. 11, 14-15, n.76): the midnight-shift supervisor blended 'Exercise, Exercise, Exercise' at the beginning/end with 'This is not a drill' inside the recorded phone drill script; the day-shift warning officer missed the wrapper, heard 'This is not a drill,' and triggered a live ballistic missile alert. ([source](https://docs.fcc.gov/public/attachments/DOC-350119A1.pdf))
 
-### `UX-107` — safety_critical_hmi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-107` — safety_critical_hmi (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER silently drop two-party acknowledgment handshakes during control-station transfers when switching a multi-console system into an emergency or backup mode
 - **WHEN:** Designing distributed multi-operator control consoles that include degraded, manual, or emergency fallback modes
 - **WHY:** Operators transfer habits learned in normal mode into backup mode; when backup mode silently converts a two-key handshake into a unilateral takeover while rendering ownership only in small (~12pt) green corner text, the primary operator diagnoses a hardware failure instead of a silent handoff.
 - **PROOF:** NTSB Marine Accident Report MAR-19-01 (DCA17PM024) and ProPublica reconstruction (Dec 20, 2019): normal computer-assisted mode on the USS John S. McCain IBNS required both stations to press buttons to acknowledge a steering transfer, whereas Backup Manual mode made unilateral automatic offers to all consoles; an unintended tap shifted steering to lee helm, causing a perceived loss of steering and a collision killing 10 sailors and injuring 48 (>$100M damage). ([source](https://www.ntsb.gov/investigations/Pages/DCA17PM024.aspx))
 
-### `UX-109` — safety_critical_hmi (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-109` — safety_critical_hmi (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER label a console-local takeover switch with generic 'emergency override' wording that hides whether pressing it seizes or cedes control
 - **WHEN:** Designing physical or digital emergency-override controls on multi-station equipment where multiple backup locations exist
 - **WHY:** Under acute stress, operators will not actuate an irreversible-sounding emergency button if its label omits the target authority ('Take Steering Here' vs 'Override to Manual'), turning the intended failsafe into an unused ornament.
 - **PROOF:** NTSB MAR-19-01 (DCA17PM024, Section 2.6 & Finding 10): 5 of 6 bridge watchstanders on USS John S. McCain (JOOD, JOOW, conning officer, BMOW, helmsman) falsely believed the SCC 'emergency-override-to-manual' big red button ceded steering to aft steering rather than seizing control at the SCC helm—so nobody pressed it during the perceived loss of steering, missing the action NTSB found would likely have avoided the collision. ([source](https://www.ntsb.gov/investigations/Pages/DCA17PM024.aspx))
 
-### `UX-110` — financial_wire_interfaces (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-110` — financial_wire_interfaces (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER default high-value financial disbursement forms to full-balance payoff while burying interest-only vs. principal-withholding flags in cryptic cross-field overrides
 - **WHEN:** Building enterprise treasury, loan-servicing, or payment-origination UIs that support both routine interest/fee disbursements and full principal payoffs
 - **WHY:** Defaulting to the maximum destructive outflow (full principal payoff) and requiring multi-field negative overrides invites catastrophic fat-finger errors whenever an operator misunderstands a checkbox-plus-wash-account interaction.
 - **PROOF:** PRMIA Citibank-Revlon Case Study (Feb 2022, citing In re Citibank Aug. 11, 2020 Wire Transfers, SDNY Case 1:20-cv-06539-JMF) and Loeb & Loeb summary (Oct 2022): Oracle Flexcube defaulted to wiring full principal unless cryptic fields ('front'/'fund'/'principal' wash-account routing) were set, causing Citibank to wire ~$900M (including ~$500M of its own funds) instead of a $7.8M Revlon interest payment. ([source](https://prmia.org/common/Uploaded%20files/ORM%20Designation/PRMIA_Citibank-Revlon_021122.pdf))
 
-### `UX-111` — financial_wire_interfaces (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-111` — financial_wire_interfaces (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely on multi-person ('six-eyes') approval workflows over legacy forms that omit a plain-language summary of computed dollar outflow and destination accounts on the final sign-off screen
 - **WHEN:** Designing maker-checker-approver sign-off pipelines for high-value financial transfers or destructive administrative mutations
 - **WHY:** Human reviewers share the same UI-induced mental model when reviewing raw input flags rather than computed consequences; adding more approvers without changing the representation creates an illusion of safety while failing to catch $500M+ errors.
 - **PROOF:** PRMIA Citibank-Revlon Case Study (Feb 2022, pp. 3-5): Citibank's 'six eyes protocol' (Wipro maker, Wipro checker, Citibank approver) failed to catch the $900M Revlon miswire because all three reviewers inspected the same confusing Flexcube UI without a confirmation box explicitly displaying the resolved $900M principal transfer amount. ([source](https://prmia.org/common/Uploaded%20files/ORM%20Designation/PRMIA_Citibank-Revlon_021122.pdf))
 
-### `UX-114` — local_first_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-114` — local_first_architecture (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER route latency-sensitive LAN hardware control and local media libraries exclusively through cloud relays during an app rewrite.
 - **WHEN:** When migrating a connected-hardware ecosystem (speakers, appliances, smart-home devices) from LAN control to a cloud backend for mobile hardware.
 - **WHY:** Moving local discovery, music queues, and daily alarms behind cloud round-trips turns reliable LAN appliances into latency-prone, outage-vulnerable hardware and breaks offline local library playback.
 - **PROOF:** Sonos May 7, 2024 app rewrite shifted speaker control toward cloud infrastructure for Sonos Ace headphones, breaking local speaker discovery, queue editing, local libraries, and morning alarms—contributing to an 8.3% FY2024 revenue drop where Sonos's SEC filing explicitly cited "challenges resulting from our recent app rollout." ([source](https://www.sec.gov/Archives/edgar/data/1314727/000131472724000026/sono-20240928.htm))
 
-### `UX-103` — unversioned_platform_surface_breakage (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-103` — unversioned_platform_surface_breakage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume platform UI bridges, pixel APIs, or OAuth endpoints carry the same deprecation overlap guarantees as core REST/GraphQL APIs
 - **WHEN:** Architecting embedded storefront widgets, checkout pixels, or auth flows on host marketplace surfaces
 - **WHY:** Breaking mutations to unversioned host surfaces ship without release-candidate staging windows or 9-month deprecation clocks, causing silent frontend or tracking outages across all merchant storefronts simultaneously.
@@ -79,295 +79,295 @@
 
 ## Tier A — Empirical Failure Modes & Postmortems (49)
 
-### `UX-070` — disabled_submit_button_validation (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
-- **DON'T:** NEVER disable a multi-field form's Continue/Submit button until validation passes unless the form is tiny and shows live per-rule visual checkmarks as the user types.
-- **WHEN:** Multi-field forms using inline validation where untouched required fields do not yet display error messages.
-- **WHY:** Because un-interacted fields display no error indicators, disabling the Continue button strands users on an unresponsive control with no hint as to what is missing or invalid; disabled submit gates only succeed on minimal single-purpose screens (like password creation) with live checklist feedback.
-- **PROOF:** Usability testing observation and Nielsen's "Visibility of System Status" heuristic cited in ux.stackexchange.com/questions/73728 (+75/+111 votes). ([source](https://ux.stackexchange.com/questions/73728/should-form-continue-button-be-disabled-if-validation-is-incomplete))
-
-### `UX-113` — deployment_and_feature_flags (`DIAMOND-S3` · `SPEC` · `PRIMARY`)
+### `UX-113` — deployment_and_feature_flags (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER repurpose dormant legacy feature flags across fleet deployments without atomic version verification, and NEVER roll back only the updated nodes during a flag-mismatch incident
 - **WHEN:** Shipping new routing behavior behind recycled boolean flags across multi-server clusters and writing incident rollback runbooks
 - **WHY:** Any straggler node still running legacy code interprets the newly emitted flag under its defunct meaning; worse, rolling back healthy nodes during triage amplifies traffic through the legacy flag-interpretation path instead of draining or killing the flagged flow.
 - **PROOF:** Quantt case analysis citing SEC Order paragraphs 13-16 (Aug 1, 2012 Knight Capital incident): Knight repurposed a dormant 2003 'Power Peg' flag (whose share-count stop check was moved in 2005) for NYSE RLP across 8 servers, missed patching 1 server, ignored 97 pre-open warning emails, and then rolled back the 7 updated servers—routing even more orders into the unpatched Power Peg loop for >$460M loss on 4M+ orders in 45 minutes. ([source](https://www.quantt.co.uk/resources/how-a-software-bug-destroyed-a-400m-firm-in-45-minutes))
 
-### `UX-024` — navigation (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+### `UX-070` — disabled_submit_button_validation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER disable a multi-field form's Continue/Submit button until validation passes unless the form is tiny and shows live per-rule visual checkmarks as the user types.
+- **WHEN:** Multi-field forms using inline validation where untouched required fields do not yet display error messages.
+- **WHY:** Because un-interacted fields display no error indicators, disabling the Continue button strands users on an unresponsive control with no hint as to what is missing or invalid; disabled submit gates only succeed on minimal single-purpose screens (like password creation) with live checklist feedback.
+- **PROOF:** Usability testing observation and Nielsen's "Visibility of System Status" heuristic cited in ux.stackexchange.com/questions/73728 (+75/+111 votes). ([source](https://ux.stackexchange.com/questions/73728/should-form-continue-button-be-disabled-if-validation-is-incomplete))
+
+### `UX-024` — navigation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT immediately collapse a hover-triggered dropdown or mega-menu the instant the cursor leaves the parent trigger area without a directional aiming corridor.
 - **WHEN:** Hover-activated top-bar navigation menus and cascading mega-menus where submenu links extend diagonally or laterally from the parent trigger.
 - **WHY:** A straight-line cursor path from the parent trigger button toward deeper submenu links crosses outside the trigger box or over adjacent regions, instantaneously hiding the open submenu before the pointer reaches the target item.
 - **PROOF:** 298-upvoted UX StackExchange analysis documenting Bloomberg's collapsing 'Opinion' hover menu versus Amazon's triangular directional menu aiming geometry. ([source](https://ux.stackexchange.com/a/110935))
 
-### `UX-102` — renewal_receipt_churn_trigger (`DIAMOND-S3` · `CRAFT` · `PRIMARY`)
+### `UX-102` — renewal_receipt_churn_trigger (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT send automated "payment successful" receipts on every low-ticket consumer subscription renewal cycle unless legally mandated
 - **WHEN:** Auto-renewing B2C media, utility, or app subscriptions operating on habitual passive retention rather than high-touch B2B invoicing
 - **WHY:** Every monthly renewal receipt acts as an unprompted price-salience nudge that forces subscribers to re-evaluate usage against recurring cost, converting passive continuation into active voluntary churn.
 - **PROOF:** Redux Payments audit notes that Netflix, Amazon Prime, and Disney+ disabled per-renewal "payment successful" emails after observing they spiked voluntary cancellations (e.g., turning off Stripe's "Successful payments" customer email setting). ([source](https://www.reduxpayments.com/blog/involuntary-churn-guide))
 
-### `UX-010` — exploratory_reporting_design (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-010` — exploratory_reporting_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not hardcode single-metric time-series charts (such as fixed Conversion Rate over time) when designing reports intended for knowledge discovery.
 - **WHEN:** Building user-facing analytical views meant to support exploratory root-cause or knowledge discovery rather than a single static status readout.
 - **WHY:** Hardcoding one metric against time locks users into passive observation of 'what' happened; unless the chart is parameterized to plot a user-selectable Primary Metric against a user-selectable Primary Dimension, users cannot flexibly slice drivers for discovery.
 - **PROOF:** Comment by [ruimedon] in HN thread 'Ask HN: Lessons learned from implementing user-facing analytics / dashboards?'. ([source](https://news.ycombinator.com/item?id=37687798))
 
-### `UX-019` — founder_problem_extrapolation_bias (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-019` — founder_problem_extrapolation_bias (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not build an automated developer-screening product extrapolated from FAANG-scale hiring volume (thousands of resumes per posting) expecting broad market adoption.
 - **WHEN:** Founding a recruiting SaaS product (HackerRank/LeetCode style) based on Big Tech engineering management experience filtering thousands of inbound applicants per role.
 - **WHY:** Roughly 99% of companies suffer from a candidate sourcing shortage (too few applicants) rather than a resume-screening surplus, making pure screening-automation tools practically useless to almost the entire market outside hyper-volume employers.
 - **PROOF:** Comment by [itslennysfault] in HN thread 'Ask HN: Was any Starfighter postmortem ever published?' describing a failed recruiting-tech startup modeled on an ex-Amazon manager's resume-screening pain. ([source](https://news.ycombinator.com/item?id=37985450))
 
-### `UX-021` — multiplayer product loops (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-021` — multiplayer product loops (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT design a consumer product strictly as a single-player workflow when group coordination or peer-to-peer utility can be built into the core experience.
 - **WHEN:** Architecting core user journeys for consumer fintech, social, or utility products seeking durable organic acquisition.
 - **WHY:** Single-player journeys generate zero structural pull on non-users, whereas multiplayer features create social adoption loops and network effects that compound every day for the life of the company instead of expiring like daily ad spend.
 - **PROOF:** Former Monzo & Grouper operator, YC Startup School 'Consumer Startup Metrics (Part 2)'—shows how Monzo's intra-bank transfers, joint accounts, and holiday expense pots converted 6–7 person friend groups from 3 initial users. ([source](https://www.youtube.com/watch?v=fdD4y4Civp4))
 
-### `UX-025` — navigation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-025` — navigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely solely on the browser's Back button as the only navigation path back to a parent list or previous view.
 - **WHEN:** Web applications and e-commerce detail pages that users can open in a new tab or directly from a bookmark.
 - **WHY:** A page spawned in a new tab or from a bookmark has no prior browser Back history stack at all, leaving users unable to reach the parent list unless an explicit contextual return link (e.g., 'Go back to Your Results') exists on the page.
 - **PROOF:** 89-upvoted UX StackExchange answer explaining how new-tab and bookmark entry points lack browser Back history. ([source](https://ux.stackexchange.com/a/74336))
 
-### `UX-026` — navigation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-026` — navigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT allow AJAX or client-side state updates to break deterministic browser Back-button behavior.
 - **WHEN:** AJAX-heavy web applications where users navigate between list views, filters, and detail screens.
 - **WHY:** When client-side state desynchronizes from browser history, pressing Back fails to produce the anticipated effect, conditioning users to distrust and fear using the browser Back button.
 - **PROOF:** 89-upvoted UX StackExchange answer observing that inconsistent AJAX Back-button state makes users afraid to press browser Back. ([source](https://ux.stackexchange.com/a/74336))
 
-### `UX-027` — os_navigation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-027` — os_navigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT remove established software shutdown UI cues (such as the desktop Start button) in favor of relying on a physical power button without clear on-screen guidance.
 - **WHEN:** When redesigning a desktop operating system for cross-device minimalism where users hold an entrenched convention that power-on is physical and power-off is a software action.
 - **WHY:** Entrenched platform mental models lead users to treat the physical power switch as an unsafe hard cutoff; removing software shutdown clues eliminates discoverability and strands users on first use despite hardware simplicity.
 - **PROOF:** Windows 8 removed the desktop Start button to mirror tablet/phone physical power buttons, leaving desktop users with no visible clues to shut down because users mistakenly feared tapping the physical button would trigger a destructive hard power-off (which only occurs on hold). ([source](https://ux.stackexchange.com/a/25690))
 
-### `UX-028` — platform_distribution_risk (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-028` — platform_distribution_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not launch an event-bound mobile app whose commercial window lasts only days or weeks on a gated platform without a large review-delay buffer or post-event utility.
 - **WHEN:** Building a time-boxed consumer app tied to a fixed calendar deadline (e.g., an election polling iPhone app targeting a 15-day pre-election launch window) under third-party app store review.
 - **WHY:** App store gatekeepers can delay approval until the eve of the event, compressing a 15-day acquisition window into hours (e.g., 500 users in 5 hours) before the event concludes and user interest drops to zero.
 - **PROOF:** Ask HN thread "Tell me about your failed startup." (id=2088330), comment by [navdeep] on the "Obama McCain Polls" iPhone app delayed by Apple review until election eve. ([source](https://news.ycombinator.com/item?id=2088330))
 
-### `UX-034` — self_serve_analytics_ux (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-034` — self_serve_analytics_ux (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not ship self-serve analytics reports without embedding metric definitions, caveats, annotations, and explanatory narrative directly inside the report view.
 - **WHEN:** Operating self-serve reporting infrastructure for hundreds of non-analyst stakeholders who must make operational decisions from the displayed numbers.
 - **WHY:** Without inline context, definitions, and caveats directly inside the report, users lose trust in what the data shows, hesitate nervously when making decisions, flood the data team with clarification questions, and stop engaging with the reports.
 - **PROOF:** Comment by [hughess] in HN thread 'Ask HN: Lessons learned from implementing user-facing analytics / dashboards?' drawing on 5 years leading a data team serving hundreds of users. ([source](https://news.ycombinator.com/item?id=37687798))
 
-### `UX-037` — two_sided_marketplace_cold_start (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-037` — two_sided_marketplace_cold_start (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not open a two-sided labor marketplace to cross-venue shift picking on day one before acquiring dense single-player employer supply.
 - **WHEN:** Launching a hospitality shift marketplace (liveworks.app) trying to attract gig workers to pick up shifts across arbitrary restaurants with zero initial liquidity.
 - **WHY:** The demand side (workers) will not join or engage without substantial supply (restaurants posting shifts), forcing a cold-start failure unless supply is staged first (e.g., onboarding restaurants for free, processing their internal staff payroll, and only then opening cross-venue shifts).
 - **PROOF:** Postmortem by [munib_ca] on liveworks.app in HN thread 'Ask HN: Show your failed projects and share a lesson you learned'. ([source](https://news.ycombinator.com/item?id=29673707))
 
-### `UX-064` — payment_form_card_type_selector (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-064` — payment_form_card_type_selector (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER require users to manually pick their credit card brand (Visa, MasterCard) via buttons or dropdowns on a payment form when BIN prefixes already identify it.
 - **WHEN:** Online credit card checkout forms unless locked into a legacy Payment Service Provider (PSP) or Internet Merchant Account (IMA) template that mandates it.
 - **WHY:** Leading digits (4 for Visa, 5 for MasterCard) deterministically identify the card network; forcing an extra manual selection adds redundant clicks and friction at checkout, increasing payment abandonment instead of confirming the detected brand inline as the user types.
 - **PROOF:** ux.stackexchange.com/questions/51346 (+508 votes), citing Designmodo's "The Ultimate UX Design of: the Credit Card Payment Form" and Amazon's 3-field payment form pattern. ([source](https://ux.stackexchange.com/questions/51346/why-do-credit-card-forms-ask-for-visa-mastercard-etc))
 
-### `UX-073` — international_personal_name_parsing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-073` — international_personal_name_parsing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER split personal names into rigid First Name / Last Name inputs or parse a single name box back into first/last components for international users.
 - **WHEN:** Scheduling, registration, or contact-management web forms serving diverse names with titles, particles, or multi-word family names.
 - **WHY:** Assumptions behind Western first/last splits fail on names like "Joe De Maggio", "Dr. Chopra", or "Ms Sally Ann Mc Dumont", breaking heuristic string-splitting into contact databases and corrupting greetings; W3C recommends storing Full Name plus an explicit "What should we call you?" field instead.
 - **PROOF:** W3C Internationalization guide "Personal names around the world" cited in ux.stackexchange.com/questions/15770 (+120 votes). ([source](https://ux.stackexchange.com/questions/15770/merging-firstname-last-name-into-one-field))
 
-### `UX-075` — multi_column_complex_form_scanning (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-075` — multi_column_complex_form_scanning (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER arrange independent form fields into multi-column (2- or 4-column) layouts merely to eliminate vertical scrolling and pack fields above the fold.
 - **WHEN:** Large enterprise or CRM data-entry forms where stakeholders request multi-column grids to fill horizontal whitespace.
 - **WHY:** Multi-column grids of unrelated fields break top-to-bottom eye scanning and tab flow, causing users to skip fields or misinterpret reading order; horizontal grouping improves usability only when fields belong to one atomic logical unit (such as street/city/postal components) or use expandable optional sections.
 - **PROOF:** ux.stackexchange.com/questions/46019 (+77 votes) analysis of single-column vs. 2/4-column layouts in complex CRM forms. ([source](https://ux.stackexchange.com/questions/46019/what-is-the-best-way-to-deal-with-very-complex-forms))
 
-### `UX-076` — continuous_autosave_commit_boundary (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-076` — continuous_autosave_commit_boundary (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER replace explicit Save/Cancel buttons with continuous unfocus (blur) auto-save on entity-creation or high-stakes record-editing forms.
 - **WHEN:** Web application CRUD forms where users either create new database entities (e.g., contacts) or edit existing multi-field records.
 - **WHY:** In Create mode, typing a single field and navigating away persists an unwanted partial orphan record in the system; in Edit mode, typing into the wrong field immediately overwrites the existing record, destroying the user's ability to discard edits and reload before explicit Save commitment.
 - **PROOF:** ux.stackexchange.com/questions/109147 (+118 votes) failure analysis of Create and Edit modes under field-blur auto-save. ([source](https://ux.stackexchange.com/questions/109147/does-a-form-with-continuous-save-need-a-save-button))
 
-### `UX-077` — ipv4_segmented_octet_auto_advance (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-077` — ipv4_segmented_octet_auto_advance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER split an IPv4 input into four 3-digit-capped octet fields for expert data entry.
 - **WHEN:** When building forms where IT administrators or frequent operators rapidly type dotted-quad IPv4 addresses.
 - **WHY:** Fast typists rely on immediate muscle-memory backspacing to fix fat-fingered digits; typing "1912" instead of "192" hits the 3-digit field limit or auto-advances focus, so pressing Backspace twice and typing "2" leaves "12" or "191" with an empty second box instead of "192".
 - **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): expert IPv4 form entry breakdown showing typing "1912" instead of "192" followed by double Backspace and "2" produces "12" or strands "191" in box 1 with an empty box 2. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
 
-### `UX-078` — ipv4_segmented_clipboard_tab_breakage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-078` — ipv4_segmented_clipboard_tab_breakage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT split a dotted-quad IPv4 address across four separate HTML input elements.
 - **WHEN:** When users copy-paste full IP addresses from configs/terminals or navigate high-volume forms via Tab.
 - **WHY:** Separate fields break native single-string clipboard paste across the four octets and create inconsistent Tab key traversal, forcing operators out of fast keyboard workflows into manual octet-by-octet selection and entry.
 - **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): multi-field Option 1 and Option 2 IPv4 inputs fail for IT administrators because copy-and-paste and Tab traversal behave unpredictably across separated octet inputs. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
 
-### `UX-079` — ipv4_static_delimiter_delete_collision (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-079` — ipv4_static_delimiter_delete_collision (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER place visual period or space separators outside segmented IPv4 inputs that swallow or ignore typed dots.
 - **WHEN:** When expert users accustomed to dotted-quad notation type IPv4 addresses at full speed into segmented fields.
 - **WHY:** Operators reflexively type "." between octets; when the segmented field ignores or swallows the period, their muscle memory immediately presses Delete/Backspace to undo the perceived mistake, accidentally erasing the last valid digit of the octet instead.
 - **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): Option 2 (visual period- or space-separated segmented boxes) causes users who reflexively type a period and then hit DEL to erase an octet digit instead. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
 
-### `UX-081` — ipv4_strict_dot_delimiter_rejection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-081` — ipv4_strict_dot_delimiter_rejection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT reject IPv4 inputs solely because octets are separated by spaces or hyphens instead of periods.
 - **WHEN:** When parsing single-field IPv4 address inputs entered manually by IT administrators or pasted from varied sources.
 - **WHY:** Forcing strict "." delimiters in a single text box rejects unambiguous four-octet inputs like "1-2-3-4" or "1 2 3 4" during fast entry, creating avoidable validation failures where simple separator normalization would succeed.
 - **PROOF:** ux.stackexchange.com/questions/33564 top answer (+70 votes): single-field IPv4 entry (Option 3) should accept "1-2-3-4" or "1 2 3 4" rather than strictly rejecting non-period separators. ([source](https://ux.stackexchange.com/questions/33564/best-ui-to-allow-expert-users-to-enter-an-ip-address-ipv4))
 
-### `UX-083` — newsroom_product_monetization_ethics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-083` — newsroom_product_monetization_ethics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat revenue generation and product profitability as inherently unethical or avoid evaluating how editorial products sustain newsroom jobs.
 - **WHEN:** When product managers and journalists in a newsroom evaluate subscriptions, newsletters, or memberships alongside strict editorial independence norms.
 - **WHY:** Equating all business thinking with unethical interference prevents teams from designing viable products or funding mechanisms, leaving the newsroom unable to pay staff, sustain operations, or keep pace with technology.
 - **PROOF:** Knight Center talk 'What is product thinking?' notes that preserving the editorial-business line does not make it unethical to build profitable products that fund newsroom jobs and organizational survival. ([source](https://www.youtube.com/watch?v=489qQpADIRw))
 
-### `UX-084` — local_news_coverage_resource_allocation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-084` — local_news_coverage_resource_allocation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT spend 8 hours of staff reporter time writing a local meeting story that only 200 people read without redesigning distribution or coverage economics.
 - **WHEN:** When allocating scarce newsroom reporting hours to public-accountability 'stories of record' such as local school board meetings.
 - **WHY:** Pouring heavy staff hours into coverage that reaches only ~200 readers fails to empower a broad public, gives advertisers no reason to buy against the story, and fails to prove enough common good to keep donors funding the newsroom.
 - **PROOF:** Knight Center talk 'What is product thinking?' highlights the local reporter spending 8 hours at a school board meeting for 200 readers—failing advertisers and donors—contrasted with Chicago City Bureau's citizen-powered Documenters program. ([source](https://www.youtube.com/watch?v=489qQpADIRw))
 
-### `UX-085` — desktop_navigation_architecture (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-085` — desktop_navigation_architecture (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER scale a mobile-only layout or hide primary navigation behind a hamburger icon on desktop viewports.
 - **WHEN:** When building responsive web layouts served to large desktop monitors alongside mobile viewports.
 - **WHY:** A small hamburger icon in a remote corner of a large screen loses visual salience compared to a phone viewport, adding an extra click and causing out-of-sight, out-of-mind neglect that drops menu usage.
 - **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) citing NNgroup usability studies showing desktop users interact with menus much less when hidden under a hamburger icon. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
 
-### `UX-094` — homepage_carousel_discoverability (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-094` — homepage_carousel_discoverability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER place critical business or product content inside a homepage horizontal carousel.
 - **WHEN:** When deciding where to place primary value propositions, key offerings, or essential announcements on a homepage.
 - **WHY:** Horizontal carousels create a horizontal false floor and systematically suffer low engagement past the first slide, burying critical content where most visitors never click or swipe to discover it.
 - **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") warning that carousels inherently undermine content discoverability and struggle to engage users beyond the initial screen. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
 
-### `UX-098` — uncapped_free_tier_ddos_bill_shock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-098` — uncapped_free_tier_ddos_bill_shock (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER leave bandwidth or compute overage billing uncapped by default on self-serve or free-tier accounts to preserve uptime.
 - **WHEN:** Usage-based hosting, edge, and API SaaS platforms exposing public customer endpoints without mandatory hard spend caps or traffic throttling.
 - **WHY:** Uncapped high-availability billing turns unauthenticated third-party attacks (DDoS, scraping bots, or viral spikes) into unbounded financial liability for unsuspecting users; even when forgiven as PR triage, viral backlash destroys developer trust and triggers migrations.
 - **PROOF:** In February 2024, a Netlify Starter-tier static site averaging ~200 daily visitors racked up 60.7 TB over four days and received a $104,500 bandwidth bill (initially reduced 95% to ~$5,225 before CEO Matt Biilmann waived 100% after Reddit and Hacker News backlash). ([source](https://cybernews.com/news/ddos-attack-104k-bill-from-hosting-provider/))
 
-### `UX-099` — multi_axis_execution_multiplier_shock (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-099` — multi_axis_execution_multiplier_shock (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER bill simultaneously across coupled execution primitives (builds, ISR, edge fan-out, image transforms) without composite spend caps.
 - **WHEN:** Serverless and frontend cloud platforms pairing a low $20/month entry tier with multi-axis micro-metered execution billing.
 - **WHY:** Buyers anchor budgets on the flat $20 tier while routine engineering choices—such as monorepo commits triggering concurrent builds or cascading ISR revalidations—silently multiply hidden billing axes by 100x, triggering bill-shock churn and cloud exit.
 - **PROOF:** Public Vercel postmortems document monorepo commit build storms and 50,000-page cascading ISR/edge fan-out patterns generating unexpected $5,000 to $46,000+ invoices on standard apps, prompting developer migrations to Cloudflare and self-hosted VPS stacks. ([source](https://adioof.medium.com/the-vercel-bill-conversation-every-startup-avoids-until-its-too-late-1c223085f0d4))
 
-### `UX-101` — wallet_reauth_dunning_gap (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-101` — wallet_reauth_dunning_gap (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume failed digital-wallet renewals (Apple Pay, Shop Pay, PayPal) recover at the same rate as stored cards or survive subscription-app migrations intact
 - **WHEN:** Recurring B2C subscriptions where a material share of subscribers enroll via one-tap digital wallets rather than direct card-on-file credentials
 - **WHY:** Raw cards can be silently retried and refreshed via Card Account Updater or network tokens without user involvement, whereas failed wallet renewals typically require active subscriber re-authentication and one-tap re-payment links—and platform migrations can silently invalidate stored PayPal billing agreements.
 - **PROOF:** YOCTO 2026 benchmark (Nov 2025–Sep 2026 across Loop, Recharge, Skio): typical stores recover 62% of failed raw card renewals vs. 37% for Shop Pay, 32% for PayPal, and 31% for Apple Pay (~2x worse), and migrating subscription apps severed PayPal billing permissions so most PayPal renewals failed. ([source](https://yocto.agency/involuntary-churn-benchmarks/))
 
-### `UX-104` — community_retention_dynamics (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-104` — community_retention_dynamics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT apply B2B SaaS churn benchmarks or launch sprawling multi-channel forums in paid communities where retention depends on peer reply velocity.
 - **WHEN:** Operating a $40-$200/month paid community or alumni network on Circle, Discord, or Skool
 - **WHY:** Typical 7% monthly churn leaves ~43% annual retention and >12%/mo turns over the member base every 8-9 months; when top 5%-10% contributors leave or posts sit 24 hours unanswered in empty channels, reverse Metcalfe's Law collapses perceived value and accelerates mass exodus.
 - **PROOF:** Paid-community benchmarks report 7%-10% typical monthly churn (~43% annual retention at 7%/mo) and >12%/mo death-spiral turnover triggered when 24-hour unanswered posts signal an empty room. ([source](https://focus-digital.co/average-churn-rate-subscription-services/))
 
-### `UX-115` — usage_metric_pricing (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-115` — usage_metric_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER bill software creators per end-user install when end-users, subscription bundles, or malicious actors can trigger installs without marginal revenue.
 - **WHEN:** When designing metered usage-based pricing for developer tools, SDKs, or game runtimes distributed across third-party storefronts.
 - **WHY:** Decoupling the billing trigger (installs) from the developer's revenue event (net sales) creates uncapped liability on free, bundled, or pirated copies and hands hostile users an install-bombing vector to bankrupt small studios.
 - **PROOF:** Unity's September 12, 2023 Runtime Fee proposed $0.20 per install past 200,000 lifetime installs and $200,000 revenue on Personal/Plus tiers; developers immediately exposed install-bombing, charity-bundle, and Xbox Game Pass liability risks, forcing a rollback and full cancellation in September 2024. ([source](https://www.shacknews.com/article/137028/unity-engine-runtime-fees))
 
-### `UX-116` — telemetry_misinterpretation (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-116` — telemetry_misinterpretation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER treat declining telemetry click-counts on a core navigation anchor as proof that the anchor can be safely removed without breaking orientation.
 - **WHEN:** When usage analytics show power users bypassing a legacy launcher via pins or shortcuts and product teams propose replacing it with a full-screen paradigm.
 - **WHY:** Telemetry records interaction frequency, not spatial orientation or fallback recovery paths; removing the desktop Start anchor and hiding OS controls in invisible hot corners broke enterprise muscle memory and spiked retraining costs.
 - **PROOF:** Microsoft removed the Start button in Windows 8 (2012) citing declining Windows 7 Start-menu click telemetry in favor of full-screen Metro UI; enterprise IT skipped deployment (using Classic Shell/Start8 workarounds), forcing a Start button return in Windows 8.1 (2013) and hybrid Start menu in Windows 10 (2015). ([source](https://venturebeat.com/mobile/microsoft-explains-start-button-windows-8?utm_source=dlvr.it&utm_medium=tumblr&amp))
 
-### `UX-117` — habit_loop_disruption (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-117` — habit_loop_disruption (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT merge high-frequency intimate peer messaging with algorithmic creator/publisher feeds inside a single navigation surface to chase ad impressions.
 - **WHEN:** When redesigning a social app whose daily open-rate is anchored by deterministic, chronological peer communication.
 - **WHY:** Interleaving friend Stories with algorithmic publisher content breaks spatial muscle memory and degrades the deterministic social loop, lowering session frequency even among retained users.
 - **PROOF:** Snapchat's early-2018 redesign mingled friend communication and media feeds, triggering >1M petition signatures and Kylie Jenner's tweet; in Q2 2018 Snap reported its first-ever DAU decline from 191M (Q1 2018) to 188M (~3M lost), which CEO Evan Spiegel blamed on lower usage frequency from redesign disruption. ([source](https://techcrunch.com/2018/08/07/snapchat-earnings-q2-2018/))
 
-### `UX-118` — viral_loop_self_sabotage (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-118` — viral_loop_self_sabotage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER block native screenshots, clipping, and social sharing on a consumer media launch in the name of intellectual-property protection.
 - **WHEN:** When launching a paid short-form or mobile-native media platform competing for attention in social-feed ecosystems.
 - **WHY:** Modern audience acquisition depends on zero-friction user-generated memes, screenshots, and shared clips as free distribution; DRM blackouts sever the word-of-mouth loop while failing to stop determined piracy.
 - **PROOF:** Quibi launched in April 2020 ($1.75B raised) with screenshots and screen recordings disabled and no native social sharing to protect ~$100,000/minute Hollywood IP; unable to generate organic social virality or hit subscriber targets, Quibi announced its shutdown in October 2020 after 6 months. ([source](https://www.latimes.com/entertainment-arts/business/story/2020-10-22/quibi-closing-reaction))
 
-### `UX-003` — accessibility_forms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-003` — accessibility_forms (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.
 - **WHEN:** When implementing live client-side form validation on web interfaces used by screen-reader users.
 - **WHY:** Visual proximity to the right of or below an input does not register in sequential screen-reader traversal; without preceding DOM order and explicit ARIA linkage, assistive-tech users miss corrective validation feedback.
 - **PROOF:** Screen-reader compatibility analysis for inline validation notes that placing encapsulated error flags just north of inputs in HTML markup and wiring ARIA is required so assistive technologies announce errors as reliably as visual flags. ([source](https://ux.stackexchange.com/a/26176))
 
-### `UX-011` — form_validation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-011` — form_validation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT anchor inline form validation error flags solely to the input control or rely exclusively on red field borders instead of attaching the indicator to the field label.
 - **WHEN:** When designing live or inline validation for forms containing radio button groups, checkbox groups, sliders, or sorters alongside standard text fields.
 - **WHY:** Non-box and multi-element controls lack a single uniform input boundary to outline in red or attach a side flag to, breaking visual error-to-field association across control types.
 - **PROOF:** UX evaluation of live form validation across heterogeneous widgets showed that pointing encapsulated error flags at the label is the only pattern covering radio groups, checkbox groups, sliders, and sorters where red field highlighting is impossible or ambiguous. ([source](https://ux.stackexchange.com/a/26176))
 
-### `UX-013` — forms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-013` — forms (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT label confirmation or alert dialog buttons with generic 'Yes', 'No', or 'OK' instead of explicit action verbs (or multi-word verb phrases).
 - **WHEN:** Modal alerts and confirmation dialogs where users trigger or acknowledge state-changing or destructive operations (e.g., formatting a disk or logging out).
 - **WHY:** Users routinely skip reading dialog titles and explanatory body text ('nobody reads your dialog boxes'); generic labels like 'OK' are ambiguous out of context—users cannot tell whether 'OK' executes the action or merely acknowledges a warning—causing unintended destructive actions.
 - **PROOF:** 492-upvoted UX StackExchange answer citing Lukas Mathis, Microsoft UI Guidelines, and Apple Human Interface Guidelines recommending self-explanatory verbs ('Erase', 'Convert', 'Clear', 'Delete', 'Log Out'). ([source](https://ux.stackexchange.com/a/9960))
 
-### `UX-015` — forms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-015` — forms (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT use separate auto-jumping input boxes for segmented numbers in mobile touch forms.
 - **WHEN:** Mobile web and touch-screen forms where focus transitions between distinct input elements trigger OS virtual keyboard lifecycle events.
 - **WHY:** Advancing focus from field 1 to field 2 can cause the mobile OS keyboard to autoclose and autoopen, producing a jarring screen flash; because mobile users also tend to tap manually into each box, tapping for the 5th digit right as the keyboard collapses moves the cursor to another area of the screen or drops the digit.
 - **PROOF:** 247-upvoted UX StackExchange answer citing Baymard Institute findings on mobile virtual keyboard auto-close/reopen flashing and manual field-tapping behavior. ([source](https://ux.stackexchange.com/a/98915))
 
-### `UX-017` — forms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-017` — forms (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT use HTML radio buttons for an optional (non-required) field without providing an explicit 'Not Applicable' or neutral option.
 - **WHEN:** Web or OS forms where users are not required to answer a question or must be able to undo an accidental click.
 - **WHY:** Browser radio inputs emulate physical interlocked push-buttons: once any option is clicked, clicking it again cannot deselect it, trapping users who clicked by mistake with no way to restore an unselected state.
 - **PROOF:** 155-upvoted UX StackExchange answer explaining physical interlocked radio-button semantics and the failure caused by removing 'Not Applicable' from an optional field. ([source](https://ux.stackexchange.com/a/13513))
 
-### `UX-020` — mobile_navigation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-020` — mobile_navigation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT paper over a deeply nested information architecture on mobile websites by adding multi-level hierarchical breadcrumb trails.
 - **WHEN:** When porting a deeply nested desktop taxonomy (e.g., Site > Category > Subcategory > Group > Item) to mobile web users on small touchscreens.
 - **WHY:** Mobile users operate with half attention ("one eye and one thumb") and need large touch targets rather than dense text links; multi-level breadcrumbs fail mobile ergonomics while masking an over-complex hierarchy where users landed in the wrong place.
 - **PROOF:** Mobile UX analysis citing Jared Spool ("Design Copout #2: Breadcrumbs") and Luke Wroblewski's "one eye and one thumb" model shows mobile breadcrumbs only treat the symptom of deep nesting rather than guiding users locally. ([source](https://ux.stackexchange.com/a/16211))
 
-### `UX-039` — web_navigation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-039` — web_navigation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT leave a website's primary header brand logo unlinked or route it to a non-home page when the navigation bar omits an explicit Home button.
 - **WHEN:** When designing multi-page corporate or content websites that keep a persistent brand logo in the header.
 - **WHY:** Self-perpetuating web convention plus the logo's semantic role as site identity conditions visitors from any deep page context to click the logo to return to the starting point; unlinked logos feel broken and strand users lacking a Home link.
 - **PROOF:** Archived Yahoo! snapshots show clickable home-linked logos dating back to October 1996, and JonW's survey found roughly 63% of top websites omit an explicit Home button and rely on the logo instead. ([source](https://ux.stackexchange.com/a/81736))
 
-### `UX-067` — optional_radio_button_escape_hatch (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-067` — optional_radio_button_escape_hatch (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER omit an explicit "Not Applicable" or blank-equivalent option from an HTML radio button group when the underlying form field is optional.
 - **WHEN:** Web forms using native HTML `<input type="radio">` groups for non-required fields where a user may click an option by mistake.
 - **WHY:** Browsers model HTML radio buttons after mechanical preset buttons that cannot be unchecked by clicking them again; once a user misclicks any option in an optional radio group without a blank/N/A choice, they are permanently trapped with a non-empty value they never intended to submit.
 - **PROOF:** Client production incident reported in ux.stackexchange.com/questions/13511 (+155 votes) on removing "Not Applicable" from a non-required HTML radio group. ([source](https://ux.stackexchange.com/questions/13511/why-is-it-impossible-to-deselect-html-radio-inputs))
 
-### `UX-068` — form_label_alignment_eyetracking (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-068` — form_label_alignment_eyetracking (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER left-align label text when placing labels in a column to the left of form input fields.
 - **WHEN:** Desktop or wide-screen web forms using horizontal side-by-side layouts with labels positioned to the left of input controls.
 - **WHY:** Varying label word lengths create wide, irregular whitespace gaps between left-aligned labels and the input field border, increasing eye saccade travel distance and imposing substantially higher cognitive workload than top-aligned or right-aligned labels.
 - **PROOF:** Matteo Penzo's July 2006 eyetracking study "Label Placement in Forms" (via Luke Wroblewski, April 2007), cited in ux.stackexchange.com/questions/8873 (+121 votes). ([source](https://ux.stackexchange.com/questions/8873/why-might-right-aligned-field-labels-be-better))
 
-### `UX-069` — credit_card_field_splitting (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-069` — credit_card_field_splitting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER split a 16- or 17-digit credit card number into four separate 4-digit input fields with automatic focus jumping between boxes.
 - **WHEN:** Credit card entry forms used across desktop browsers and mobile touch keyboards.
 - **WHY:** On desktop, auto-advance collides with users reflexively pressing Tab after 4 digits, skipping focus into the 3rd field; on mobile, jumping focus across inputs closes and reopens the virtual keyboard with a jarring layout flash, causing taps for the 5th digit to miss or drop keystrokes compared to a single spaced input.
 - **PROOF:** Baymard Institute mobile usability research and ux.stackexchange.com/questions/98914 (+247 votes). ([source](https://ux.stackexchange.com/questions/98914/splitting-credit-card-number-fields-into-four-different-inputs))
 
-### `UX-071` — mandatory_binary_checkbox_ambiguity (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-071` — mandatory_binary_checkbox_ambiguity (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER use a single standalone checkbox to capture a mandatory binary Yes/No question in a form.
 - **WHEN:** Large or compliance-critical forms where every binary question must be explicitly answered before progression.
 - **WHY:** An unchecked single checkbox collapses two distinct states—an intentional "No" and an unanswered/forgotten question—into the same false value, preventing validation from detecting whether the user actually read and answered the mandatory prompt.
 - **PROOF:** ux.stackexchange.com/questions/124127 (+238 votes) comparison of two-state checkboxes vs. three-state (null/true/false) Yes/No radio groups. ([source](https://ux.stackexchange.com/questions/124127/what-is-better-yes-no-radio-or-simple-checkbox))
 
-### `UX-072` — placeholder_hint_focus_clearing (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-072` — placeholder_hint_focus_clearing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER clear an input's placeholder hint text immediately on focus before the user types their first character.
 - **WHEN:** Form inputs that rely on placeholder text to communicate formatting expectations or entry examples to users.
 - **WHY:** Keyboard users tab into an input before reading its placeholder, and mouse users often click before finishing reading; erasing the placeholder on focus strips away the format hint at the exact moment the user pauses inside the focused field to decide what to type.
 - **PROOF:** ux.stackexchange.com/questions/21299 (+97 votes) comparison of focus-clear vs. first-keypress-clear browsers and W3C placeholder specification. ([source](https://ux.stackexchange.com/questions/21299/removing-placeholder-text-on-focus))
 
-### `UX-074` — readonly_field_affordance_mismatch (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-074` — readonly_field_affordance_mismatch (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER render permanently uneditable data inside a read-only input textbox instead of displaying it as plain text.
 - **WHEN:** Settings, profile, or detail forms displaying fields that are never editable by any user regardless of role or permissions.
 - **WHY:** Textbox borders and form-field chrome create a strong visual affordance signaling editability; placing immutable data inside a read-only input misleads users into clicking and attempting to edit the value, causing unnecessary confusion when the field refuses input.
 - **PROOF:** ux.stackexchange.com/questions/84715 (+73 votes) analysis of immutable system values in forms. ([source](https://ux.stackexchange.com/questions/84715/should-read-only-text-appear-as-plain-text-or-in-a-read-only-textbox))
 
-### `UX-090` — form_input_validation (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-090` — form_input_validation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER reject spaces, hyphens, or parentheses in form fields for 16-digit credit cards, phone numbers, SSNs, PINs, or postal codes.
 - **WHEN:** When building checkout, identity verification, or address forms where users type or paste formatted numeric identifiers.
 - **WHY:** Forcing unspaced 16-digit entry breaks psychological chunking (groups of four digits) and blocks pasting formatted values from notes, spiking user entry errors and corrupting backend fulfillment data at high operational cost.
 - **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) detailing how strict no-space validation breaks 4-digit credit card chunking and causes expensive backend fulfillment errors. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
 
-### `UX-095` — carousel_scroll_signifiers (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-095` — carousel_scroll_signifiers (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely solely on tiny, low-contrast pagination dots to signify horizontal scrolling in a carousel.
 - **WHEN:** When implementing a horizontal carousel on a homepage or landing view where additional slides must be discovered.
 - **WHY:** Small, low-contrast dots lack visual salience against the background and fail as scroll signifiers, leaving users unaware more slides exist unless adjacent content bleeds off-screen or salient controls are present.
 - **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") demonstrating a homepage carousel whose small low-contrast bottom dots caused users to miss additional slides. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
 
-### `UX-100` — reverse_proxy_waf_metering_blindspot (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-100` — reverse_proxy_waf_metering_blindspot (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely solely on host-native WAF and DDoS protections to prevent overage bill shock when users front endpoints with external CDNs.
 - **WHEN:** Usage-based cloud hosts whose price-sensitive users insert third-party reverse proxies in front of metered origin endpoints.
 - **WHY:** External proxies mask origin request signals or bypass the host's native DDoS challenge layers, allowing automated bot loops to strike metered serverless functions and origin egress unchecked until massive overage invoices accrue.
@@ -375,61 +375,61 @@
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (10)
 
-### `UX-056` — subscription_phone_only_cancellation_obstruction (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-056` — subscription_phone_only_cancellation_obstruction (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER force subscribers of an online-enrolled membership to call a customer service phone line as the sole cancellation path.
 - **WHEN:** When implementing subscription termination flows for self-serve digital memberships or recurring e-commerce clubs.
 - **WHY:** Asymmetric exit friction (Roach Motel obstruction) weaponizes hold-queue latency, operating-hour constraints, and live retention scripts to suppress voluntary churn; frustrated members escalate to payment card chargebacks and regulatory complaints rather than completing retention.
 - **PROOF:** yamanalab/ec-darkpattern dataset.tsv page_id 885 ("To cancel your membership, please contact our customer service department by contacting us at 1-800-375-3006.", Obstruction) ([source](https://github.com/yamanalab/ec-darkpattern/blob/master/dataset/dataset.tsv))
 
-### `UX-058` — ecommerce_aggregate_purchase_social_proof (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-058` — ecommerce_aggregate_purchase_social_proof (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT surface bare, unanchored aggregate purchase counts without disclosing the measurement window or verification source.
 - **WHEN:** When rendering social-proof counters next to add-to-cart actions on e-commerce product pages.
 - **WHY:** Presenting raw unit counts without time bounds (e.g., lifetime vs. 24-hour volume) or verified-order grounding hijacks bandwagon conformity bias to exaggerate current product popularity, skewing perceived quality and driving post-purchase dissatisfaction.
 - **PROOF:** yamanalab/ec-darkpattern dataset.tsv page_id 94 ("4 people have purchased this item", Social Proof) ([source](https://github.com/yamanalab/ec-darkpattern/blob/master/dataset/dataset.tsv))
 
-### `UX-060` — ecommerce_gamified_mystery_offer_misdirection (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-060` — ecommerce_gamified_mystery_offer_misdirection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT gate standard promotional discounts behind a "spin-to-win" mystery wheel that conceals offer terms until user engagement or PII capture.
 - **WHEN:** When presenting introductory discounts or promotional overlays on storefront landing pages and checkout entry points.
 - **WHY:** Gamified mystery-offer wheels exploit variable-reward anticipation and sunk-effort commitment to misdirect attention from real pricing and harvest email or SMS consent before revealing predetermined, generic coupon tiers, increasing bounce and spam unsubscribes.
 - **PROOF:** yamanalab/ec-darkpattern dataset.tsv page_id 1799 ("Spin to unlock your mystery offer", Misdirection) ([source](https://github.com/yamanalab/ec-darkpattern/blob/master/dataset/dataset.tsv))
 
-### `UX-062` — ecommerce_low_stock_threshold_scarcity (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-062` — ecommerce_low_stock_threshold_scarcity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT pair alarmist low-stock copy with fixed small unit counts unless tied to real-time, per-variant inventory reservation.
 - **WHEN:** When displaying remaining-inventory badges near product variant selectors or add-to-cart buttons.
 - **WHY:** Alarmist stock warnings combined with low integers trigger acute stockout anxiety and impair rational sizing or feature checks; when the same static count persists across variants or restocks, users recognize the fake scarcity and experience elevated return rates.
 - **PROOF:** yamanalab/ec-darkpattern dataset.tsv page_id 1615 ("Almost gone! Only 3 left In Stock", Scarcity) ([source](https://github.com/yamanalab/ec-darkpattern/blob/master/dataset/dataset.tsv))
 
-### `UX-086` — above_the_fold_layout (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-086` — above_the_fold_layout (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER fill the entire initial viewport above the fold with a single full-screen hero image and a lone generic CTA button.
 - **WHEN:** When designing a website landing page or homepage meant to communicate capabilities and invite scrolling.
 - **WHY:** Filling 100% of the initial screen creates an illusion of completeness—functioning like a legacy splash screen—so visitors fail to realize the page scrolls and miss multiple site choices and offerings.
 - **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) comparing full-viewport hero images with a single "start here" button to dot-com-era splash screens. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
 
-### `UX-096` — navigation_pattern_conventions (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-096` — navigation_pattern_conventions (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER relocate standard homepage navigation to unconventional edges like the bottom of the screen just to optimize reach or novelty.
 - **WHEN:** When designing mobile-first or cross-device homepages where teams consider experimental navigation layouts.
 - **WHY:** Under Jakob's Law, users spend most of their time on other websites and transfer those expectations; unconventional layouts force extra explanation, add unnecessary cognitive load, and slow comprehension.
 - **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") analyzing Uniqlo's mobile-first bottom navigation buttons on its homepage, which caused user confusion despite easier reach. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
 
-### `UX-097` — homepage_visual_hierarchy (`SCAR-S2` · `SPEC` · `PRIMARY`)
+### `UX-097` — homepage_visual_hierarchy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER give multiple competing homepage blocks equal visual emphasis without a single dominant focal point.
 - **WHEN:** When composing a homepage that surfaces numerous links, content blocks, and calls to action at once.
 - **WHY:** When everything on the page is emphasized equally, nothing stands out—overwhelming visitors without a clear visual hierarchy or entry focal point and failing the screen test.
 - **PROOF:** NNgroup ("Homepage Design: 4 Common Mistakes") recommending a visual hierarchy screen test because equal emphasis across competing homepage elements overwhelms users. ([source](https://www.youtube.com/watch?v=lSwwFqWqZqQ))
 
-### `UX-045` — forms (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-045` — forms (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT split a single continuous number (such as a 16-digit credit card number) into multiple auto-advancing input boxes on desktop forms.
 - **WHEN:** Desktop web forms where users type segmented numeric identifiers and rely on Tab navigation between fields.
 - **WHY:** Auto-jumping focus creates cognitive uncertainty over whether the system or the user controls focus; if a user hits Tab out of habit right after the script auto-jumps from field 1 to field 2, focus double-skips into field 3, causing misentered digits and correction overhead.
 - **PROOF:** 247-upvoted UX StackExchange answer contrasting 4-box auto-jump tab-collision and cognitive load against a single field with inline space formatting. ([source](https://ux.stackexchange.com/a/98915))
 
-### `UX-088` — iconography_and_action_labeling (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-088` — iconography_and_action_labeling (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER ship standalone command or feature icons without an accompanying single-word text label.
 - **WHEN:** When designing toolbar controls, commands, or ambiguous symbols across web application interfaces.
 - **WHY:** Different sites reuse identical icons for different meanings and abstract commands are hard to depict pictorially; fearing severe consequences like messaging 10,000 people or placing an expensive order, users refuse to click unlabeled icons.
 - **PROOF:** Jakob Nielsen (NNgroup, "Top 10 Web-Design Mistakes" 2021 keynote) highlighting cross-site icon ambiguity (such as heart icons) and user hesitation around unlabeled actions. ([source](https://www.youtube.com/watch?v=VGxze7xMYJs))
 
-### `UX-093` — homepage_scroll_affordance (`SCAR-S2` · `CRAFT` · `PRIMARY`)
+### `UX-093` — homepage_scroll_affordance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER let a background image or animation cleanly terminate at the bottom viewport edge without peeking content below the fold.
 - **WHEN:** When designing responsive homepages tested across the most commonly used screen sizes and devices.
 - **WHY:** A visually complete initial frame creates a false floor where a bright CTA button captures user attention, causing visitors to overlook the subtle browser scrollbar and miss all content below the fold.

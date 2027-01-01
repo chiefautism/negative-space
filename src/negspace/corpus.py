@@ -1,4 +1,4 @@
-"""Core FTS5-indexed retrieval engine, deterministic oracle router, CEGIS scar memory, and Cage formatter (stdlib only)."""
+"""Core FTS5-indexed retrieval engine, 3-layer epistemic router, CEGIS scar memory, and Cage formatter (stdlib only)."""
 from __future__ import annotations
 
 import json
@@ -8,6 +8,24 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
+
+VALID_PROOF_MODES = ("code_provable", "informal_only")
+
+VALID_PROOF_HARNESSES = (
+    "exploit_poc_repro",
+    "ml_eval_repro",
+    "python_math_sim",
+    "lean4_math",
+    "physics_fea_sim",
+    "zk_circuit_poc",
+    "crypto_poc_script",
+    "tla_dst_chaos",
+    "sql_db_repro",
+    "spice_ee_sim",
+    "monte_carlo_quant",
+    "z3_smt",
+    "proverif_tamarin",
+)
 
 
 def repo_root() -> Path:
@@ -27,6 +45,8 @@ def _normalize_record(rec: dict[str, Any], is_local: bool = False) -> dict[str, 
     if "source_kind" not in rec:
         rec["source_kind"] = classify_source_kind(rec.get("source_url", ""))
     rec.setdefault("verifiability", "non_formal")
+    rec.setdefault("proof_mode", "informal_only")
+    rec.setdefault("proof_harness", "")
     rec.setdefault("surprisal", 2)
     rec.setdefault("scope", "spec")
     if is_local:
@@ -98,7 +118,7 @@ def _fts_match_expr(terms: list[str]) -> str:
 
 
 def _corpus_fingerprint(root: Path) -> str:
-    parts = []
+    parts = ["schema:v3"]
     for rel in ("data/constraints.jsonl", "data/oracle_routes.jsonl"):
         p = root / rel
         if p.exists():
@@ -161,6 +181,8 @@ def ensure_fts_index(root: Path | None = None) -> sqlite3.Connection:
                 signal_tier TEXT,
                 source_kind TEXT,
                 verifiability TEXT,
+                proof_mode TEXT,
+                proof_harness TEXT,
                 surprisal INTEGER,
                 scope TEXT,
                 payload TEXT
@@ -204,7 +226,7 @@ def ensure_fts_index(root: Path | None = None) -> sqlite3.Connection:
         )
 
         conn.executemany(
-            "INSERT INTO walls (rowid, id, pillar, domain, subdomain, signal_tier, source_kind, verifiability, surprisal, scope, payload) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+            "INSERT INTO walls (rowid, id, pillar, domain, subdomain, signal_tier, source_kind, verifiability, proof_mode, proof_harness, surprisal, scope, payload) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)",
             [
                 (
                     i,
@@ -215,6 +237,8 @@ def ensure_fts_index(root: Path | None = None) -> sqlite3.Connection:
                     w["signal_tier"],
                     w["source_kind"],
                     w["verifiability"],
+                    w.get("proof_mode", "informal_only"),
+                    w.get("proof_harness", ""),
                     int(w["surprisal"]),
                     w["scope"],
                     json.dumps(w, ensure_ascii=False),
@@ -310,6 +334,10 @@ def _score_local_scars(local_dir: Path | None, terms: list[str], filters: dict[s
             continue
         if filters.get("domains") and rec["domain"] not in filters["domains"]:
             continue
+        if filters.get("proof_mode") and rec.get("proof_mode") != filters["proof_mode"]:
+            continue
+        if filters.get("proof_harness") and rec.get("proof_harness") != filters["proof_harness"]:
+            continue
         cov = _term_coverage(rec, terms)
         if cov > 0:
             # High priority boost so project-specific CEGIS scars surface strongly
@@ -402,6 +430,8 @@ def query_cage(
     min_surprisal: int = 2,
     scope: str | None = None,
     verifiability: str | None = None,
+    proof_mode: str | None = None,
+    proof_harness: str | None = None,
     local_dir: Path | None = None,
     include_oracles: bool = True,
     root: Path | None = None,
@@ -438,6 +468,12 @@ def query_cage(
     if verifiability:
         where.append("w.verifiability = ?")
         params.append(verifiability)
+    if proof_mode:
+        where.append("w.proof_mode = ?")
+        params.append(proof_mode)
+    if proof_harness:
+        where.append("w.proof_harness = ?")
+        params.append(proof_harness)
 
     where_sql = ("WHERE " + " AND ".join(where)) if where else ""
     if expr:
@@ -482,13 +518,18 @@ def query_cage(
         _score_local_scars(
             local_dir,
             terms,
-            {"pillars": set(pillars) if pillars else None, "domains": set(domains) if domains else None},
+            {
+                "pillars": set(pillars) if pillars else None,
+                "domains": set(domains) if domains else None,
+                "proof_mode": proof_mode,
+                "proof_harness": proof_harness,
+            },
         )
     )
 
     scored.sort(key=lambda x: x[0], reverse=True)
 
-    # Diversity guard: avoid >4 walls from identical subdomain flooding one cage
+    # Diversity guard: avoid >3 walls from identical subdomain flooding one cage
     chosen: list[dict[str, Any]] = []
     sub_counts: Counter[str] = Counter()
     for _, rec in scored:
@@ -537,7 +578,17 @@ def append_constraint(record: dict[str, Any], path: Path | None = None, local_di
     if not str(record["source_url"]).startswith(("http://", "https://", "local://")):
         raise ValueError("source_url must start with http://, https://, or local://")
 
-    ver = str(record.get("verifiability", "non_formal")).strip()
+    pm = str(record.get("proof_mode", "informal_only")).strip()
+    if pm not in VALID_PROOF_MODES:
+        raise ValueError(f"proof_mode must be one of {VALID_PROOF_MODES} (static-analyzer rules belong in oracle_routes.jsonl)")
+    ph = str(record.get("proof_harness", "")).strip()
+    if pm == "code_provable":
+        if ph not in VALID_PROOF_HARNESSES:
+            raise ValueError(f"proof_harness must be one of {VALID_PROOF_HARNESSES} when proof_mode == 'code_provable'")
+    else:
+        ph = ""
+
+    ver = str(record.get("verifiability", "partial_sim" if pm == "code_provable" else "non_formal")).strip()
     if ver not in ("non_formal", "partial_sim"):
         raise ValueError("verifiability must be non_formal or partial_sim (machine-checkable bugs belong in oracle_routes.jsonl)")
     surp = int(record.get("surprisal", 3))
@@ -560,6 +611,8 @@ def append_constraint(record: dict[str, Any], path: Path | None = None, local_di
         "signal_tier": record["signal_tier"].strip(),
         "source_kind": record.get("source_kind") or classify_source_kind(record["source_url"]),
         "verifiability": ver,
+        "proof_mode": pm,
+        "proof_harness": ph,
         "surprisal": surp,
         "scope": sc,
         "dont": record["dont"].strip(),
@@ -591,8 +644,11 @@ def format_wall(w: dict[str, Any]) -> str:
     surp = w.get("surprisal", 2)
     surp_tag = "DIAMOND-S3" if surp >= 3 else "SCAR-S2"
     sc_tag = str(w.get("scope", "spec")).upper()
+    pm = w.get("proof_mode", "informal_only")
+    ph = w.get("proof_harness", "")
+    epistemic_tag = f"CODE-PROVABLE:{ph}" if pm == "code_provable" and ph else "INFORMAL-ONLY"
     return (
-        f"[{w['id']}] ({w['domain']} / {w['subdomain']} | Tier {w['signal_tier']} | {surp_tag} | {sc_tag} | {kind})\n"
+        f"[{w['id']}] ({w['domain']} / {w['subdomain']} | Tier {w['signal_tier']} | {surp_tag} | {sc_tag} | {epistemic_tag} | {kind})\n"
         f"  DON'T: {w['dont']}\n"
         f"  WHEN:  {w['when']}\n"
         f"  WHY:   {w['why_it_breaks']}\n"

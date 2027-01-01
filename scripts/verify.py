@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict CI integrity verifier for negative-space v1.0."""
+"""Strict CI integrity verifier for negative-space v3.0 (3-way epistemic partition)."""
 from __future__ import annotations
 
 import json
@@ -10,11 +10,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_JSONL = ROOT / "data" / "constraints.jsonl"
+CODE_PROVABLE_JSONL = ROOT / "data" / "code_provable.jsonl"
+INFORMAL_JSONL = ROOT / "data" / "informal.jsonl"
 DIAMOND_JSONL = ROOT / "data" / "diamond.jsonl"
 ORACLE_JSONL = ROOT / "data" / "oracle_routes.jsonl"
 MANIFEST = ROOT / "data" / "manifest.json"
 README = ROOT / "README.md"
 LLMS = ROOT / "llms.txt"
+EPISTEMIC_AUDIT = ROOT / "EPISTEMIC_AUDIT.md"
 
 REQUIRED = {
     "id",
@@ -24,6 +27,8 @@ REQUIRED = {
     "signal_tier",
     "source_kind",
     "verifiability",
+    "proof_mode",
+    "proof_harness",
     "surprisal",
     "scope",
     "dont",
@@ -31,6 +36,22 @@ REQUIRED = {
     "why_it_breaks",
     "proof",
     "source_url",
+}
+
+VALID_PROOF_HARNESSES = {
+    "exploit_poc_repro",
+    "ml_eval_repro",
+    "python_math_sim",
+    "lean4_math",
+    "physics_fea_sim",
+    "zk_circuit_poc",
+    "crypto_poc_script",
+    "tla_dst_chaos",
+    "sql_db_repro",
+    "spice_ee_sim",
+    "monte_carlo_quant",
+    "z3_smt",
+    "proverif_tamarin",
 }
 
 ORACLE_REQUIRED = {
@@ -50,10 +71,13 @@ ORACLE_REQUIRED = {
 
 def main() -> None:
     errors: list[str] = []
-    if not DATA_JSONL.exists() or not DIAMOND_JSONL.exists() or not MANIFEST.exists() or not ORACLE_JSONL.exists():
-        sys.exit("Missing data/constraints.jsonl, data/diamond.jsonl, data/oracle_routes.jsonl, or data/manifest.json")
+    for p in (DATA_JSONL, CODE_PROVABLE_JSONL, INFORMAL_JSONL, DIAMOND_JSONL, ORACLE_JSONL, MANIFEST):
+        if not p.exists():
+            sys.exit(f"Missing required data artifact: {p}")
 
     rows = [json.loads(line) for line in DATA_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
+    cp_rows = [json.loads(line) for line in CODE_PROVABLE_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
+    inf_rows = [json.loads(line) for line in INFORMAL_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
     diamonds = [json.loads(line) for line in DIAMOND_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
     oracles = [json.loads(line) for line in ORACLE_JSONL.read_text(encoding="utf-8").splitlines() if line.strip()]
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
@@ -62,9 +86,19 @@ def main() -> None:
         errors.append(f"JSONL rows ({len(rows)}) != manifest total_constraints ({manifest.get('total_constraints')})")
     if len(oracles) != manifest.get("oracle_routes_count"):
         errors.append(f"Oracle routes ({len(oracles)}) != manifest oracle_routes_count ({manifest.get('oracle_routes_count')})")
+
     expected_diamonds = sum(1 for r in rows if r.get("surprisal") == 3)
+    expected_cp = sum(1 for r in rows if r.get("proof_mode") == "code_provable")
+    expected_inf = sum(1 for r in rows if r.get("proof_mode") == "informal_only")
+
     if len(diamonds) != expected_diamonds:
-        errors.append(f"data/diamond.jsonl ({len(diamonds)}) != surprisal==3 rows in constraints.jsonl ({expected_diamonds})")
+        errors.append(f"data/diamond.jsonl ({len(diamonds)}) != surprisal==3 rows ({expected_diamonds})")
+    if len(cp_rows) != expected_cp:
+        errors.append(f"data/code_provable.jsonl ({len(cp_rows)}) != code_provable rows ({expected_cp})")
+    if len(inf_rows) != expected_inf:
+        errors.append(f"data/informal.jsonl ({len(inf_rows)}) != informal_only rows ({expected_inf})")
+    if len(cp_rows) + len(inf_rows) != len(rows):
+        errors.append(f"Partition mismatch: code_provable ({len(cp_rows)}) + informal ({len(inf_rows)}) != total ({len(rows)})")
 
     seen_ids: set[str] = set()
     by_dom: Counter[str] = Counter()
@@ -83,6 +117,14 @@ def main() -> None:
             errors.append(f"{cid}: encyclopedia/Wikipedia entry leaked into 100% primary-blood corpus: {r['source_url']}")
         if r["verifiability"] not in ("non_formal", "partial_sim"):
             errors.append(f"{cid}: machine_oracle or invalid verifiability leaked into constraints.jsonl: {r['verifiability']}")
+        pm = r["proof_mode"]
+        ph = r["proof_harness"]
+        if pm not in ("code_provable", "informal_only"):
+            errors.append(f"{cid}: invalid proof_mode {pm}")
+        elif pm == "code_provable" and ph not in VALID_PROOF_HARNESSES:
+            errors.append(f"{cid}: code_provable missing valid proof_harness: {ph!r}")
+        elif pm == "informal_only" and ph != "":
+            errors.append(f"{cid}: informal_only must have empty proof_harness, got {ph!r}")
         if r["surprisal"] not in (2, 3):
             errors.append(f"{cid}: obvious surprisal={r['surprisal']} leaked into constraints.jsonl")
         if r["scope"] not in ("spec", "craft"):
@@ -108,6 +150,7 @@ def main() -> None:
 
     rtxt = README.read_text(encoding="utf-8")
     ltxt = LLMS.read_text(encoding="utf-8")
+    etx = EPISTEMIC_AUDIT.read_text(encoding="utf-8") if EPISTEMIC_AUDIT.exists() else ""
 
     manifest_doms: set[str] = set()
     for pm in manifest.get("pillars", []):
@@ -128,11 +171,13 @@ def main() -> None:
                 errors.append(f"README.md missing link to {de['path']}")
             if de["path"] not in ltxt:
                 errors.append(f"llms.txt missing link to {de['path']}")
+            if de["path"] not in etx:
+                errors.append(f"EPISTEMIC_AUDIT.md missing link to {de['path']}")
 
     if manifest_doms != set(by_dom.keys()):
         errors.append(f"Domain set mismatch: manifest={len(manifest_doms)} vs jsonl={len(by_dom)}")
 
-    for required_doc in ("SOURCES.md", "BENCHMARK.md", "skill/SKILL.md", "src/negspace/mcp_server.py"):
+    for required_doc in ("SOURCES.md", "BENCHMARK.md", "EPISTEMIC_AUDIT.md", "skill/SKILL.md"):
         if not (ROOT / required_doc).exists():
             errors.append(f"Missing {required_doc}")
 
@@ -147,8 +192,10 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"ALL CHECKS PASSED: {len(rows):,} 100% primary-blood non-formal walls ({len(diamonds):,} Diamond S3 in diamond.jsonl) "
-        f"+ {len(oracles):,} CLI oracle routes across {len(by_dom)} domains in {len(manifest['pillars'])} pillars + zero Wikipedia + clean root."
+        f"ALL CHECKS PASSED (v3.0.0): {len(rows):,} 100% primary-blood walls "
+        f"({len(cp_rows):,} code_provable in code_provable.jsonl + {len(inf_rows):,} informal_only in informal.jsonl | "
+        f"{len(diamonds):,} Diamond S3 in diamond.jsonl) + {len(oracles):,} Layer-0 CLI oracle routes "
+        f"across {len(by_dom)} domains in {len(manifest['pillars'])} pillars + zero Wikipedia + clean root."
     )
 
 
