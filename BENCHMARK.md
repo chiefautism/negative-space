@@ -3,7 +3,7 @@
 > **TL;DR (Brutally Honest Results):**
 > - **Naive "Cage-First" prompting FAILS (`0 / 10` wins, `16.5 / 40` — worse than Vanilla `21.3 / 40`)** because dumping 10 narrow walls *before* drafting induces **Cage Tunnel Vision** (the solver spends its token budget chasing niche walls and drops core architecture) and **Bounded Prosecutor Blindness** (the prosecutor checks only the 10 boxes and exits early with `0 violations` in 9/10 tasks).
 > - **Fixing the workflow to `Draft → Hybrid Negative-Space Prosecutor → Repair` (Experiment 2, Paired CRN)** recovers **`+9.7 points` (`16.5 → 26.2`)**, **crushes Vanilla (`26.2` vs `21.3`)**, ties full open Adversarial Self-Critique **`5–5`** at strict equal compute & word count (`26.2` vs `26.4`), **beats Self-Critique on Coherence (`6.3` vs `5.8`) and Deployability (`6.1` vs `5.9`)**, and wins by **`+5` to `+10` points** in high-scar regulatory/financial/bio domains (Distressed Turnaround/SEC, Pharma GMP, Cross-Border Tax/Equity).
-> - **Why `negative-space v1.0` now enforces `Draft → Hybrid Prosecutor → Repair`** across `negspace loop`, `negspace mcp`, and `skill/SKILL.md` — and separates machine-checkable rules into `data/oracle_routes.jsonl` (Rule 0: run deterministic CLI tools instead of prose).
+> - **Why `negative-space` enforces `Draft → Hybrid Prosecutor → Repair`** in `skill/SKILL.md` — and separates machine-checkable rules into `data/oracle_routes.jsonl` (Layer 0: run deterministic CLI tools instead of prose).
 
 ---
 

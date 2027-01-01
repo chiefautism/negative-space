@@ -1,4 +1,4 @@
-name: Verify Corpus & CLI
+name: Verify Pure-YAML Corpus
 
 on:
   push:
@@ -13,8 +13,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install pyyaml
       - run: python3 scripts/verify.py
-      - run: pip install -e .
-      - run: negspace stats
-      - run: negspace cage "B2B SaaS pricing and smart contract reentrancy" --top 5
-      - run: negspace loop "Test cage prompt generation" --top 5 --mode prompt > /dev/null

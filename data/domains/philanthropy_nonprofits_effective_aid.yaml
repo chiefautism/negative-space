@@ -1,0 +1,792 @@
+domain: philanthropy_nonprofits_effective_aid
+pillar: 05-media-and-craft
+title: Philanthropy, NGOs & Foreign Aid
+focus: PlayPump, Scared Straight backfire, free-goods market crush & overhead myths
+stats:
+  total: 71
+  code_provable: 1
+  informal_only: 70
+  diamond_s3: 17
+walls:
+  - id: AID-029
+    subdomain: nonprofit_director_standing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: "When a nonprofit public benefit corporation director files a derivative or self-dealing suit on the charity's behalf and the board subsequently votes to remove them."
+    forbid: NEVER rely on a post-filing board vote removing a dissenting director to defeat their standing in a pending fiduciary-duty lawsuit.
+    why: Under California appellate precedent, a director who held standing when filing suit does not lose standing merely because opposing directors orchestrate their subsequent removal from the board, so demurrers asserting post-filing loss of standing will be overruled.
+    proof: "Summers v. Colette (Cal. Ct. App., 5th Dist., Apr. 15, 2019): Wildlife Waystation board's post-suit removal of director Margaret Summers did not strip her standing to pursue self-dealing claims against co-director Martine Colette."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-086
+    subdomain: crime_prevention_rct
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating or scaling juvenile delinquency prevention programs using prison visits or inmate confrontation.
+    forbid: NEVER fund or deploy prison-tour shock-deterrence programs for at-risk youth based on intuitive fear appeal or participant testimonials.
+    why: Fear-based prison confrontations backfire psychologically by hardening delinquent identity, triggering defiance, or normalizing prison, producing higher reoffending rates than doing nothing.
+    proof: Petrosino et al. Cochrane/Campbell systematic review of randomized trials found Scared Straight participants had higher official reoffending odds than no-treatment controls (pooled odds ratios ~1.47 to 1.68-1.72, roughly 68% higher odds of reoffending).
+    src: https://methods.cochrane.org/equity/scared-straight
+  - id: AID-092
+    subdomain: cash_transfer_spillovers
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Scaling conditional or targeted cash transfer programs in remote villages where local protein and perishable markets face transport bottlenecks.
+    forbid: NEVER deploy high-saturation targeted cash transfers in isolated markets with inelastic perishable food supply without supply-side or universal buffers.
+    why: Concentrated beneficiary demand bids up local prices of nutrient-rich perishables, pricing out ineligible poor neighbors and severely worsening malnutrition among excluded children.
+    proof: Filmer, Friedman, Kandpal, and Onishi (World Bank Policy Research) evaluation of the Philippines 4Ps CCT found local perishable food price spikes caused a 34% increase (11 percentage points) in stunting among young non-beneficiary children in high-saturation remote villages.
+    src: https://ideas.repec.org/a/tpr/restat/v105y2023i2p327-343.html
+  - id: AID-093
+    subdomain: cash_transfer_spillovers
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Modeling general-equilibrium price risks and local fiscal multipliers for GiveDirectly-style lump-sum cash transfers in connected markets.
+    forbid: DO NOT withhold large-scale unconditional cash transfers in integrated rural economies out of unverified fears of runaway consumer price inflation.
+    why: When markets are integrated and slack capacity exists, large cash infusions expand local firm revenue and generate positive income multipliers for non-recipients rather than eroding purchasing power through inflation.
+    proof: Egger, Haushofer, Miguel, Niehaus, and Walker (Econometrica, 2022) studied ~$1,000 GiveDirectly transfers in Kenya (>15% local GDP shock) and found average price inflation was ~0.1% to <1%, alongside positive spillovers and a local transfer multiplier of 2.4 to 2.5.
+    src: https://www.nber.org/system/files/working_papers/w26600/w26600.pdf
+  - id: AID-094
+    subdomain: cash_transfer_design
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Choosing between conditional (CCT) and unconditional (UCT) cash transfers for adolescent girls in high-dropout settings.
+    forbid: "NEVER tie adolescent girls' cash transfers strictly to school attendance when protecting high-risk dropouts from early marriage and pregnancy is a core goal."
+    why: Cutting off income support the moment a girl leaves school strips away her financial safety net precisely when she is most vulnerable to transactional marriage and early childbearing.
+    proof: Baird, McIntosh, and Özler (Quarterly Journal of Economics, 2011) Zomba, Malawi RCT found marriage and pregnancy rates fell 44% and 27% respectively in the UCT arm vs. control/CCT—driven almost entirely by school dropouts—even though UCT dropout reduction was 43% as large as CCT.
+    src: https://academic.oup.com/qje/article-abstract/126/4/1709/1922509
+  - id: AID-095
+    subdomain: global_health_pricing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Pricing insecticide-treated bed nets or preventative health commodities distributed at prenatal clinics in low-income settings.
+    forbid: NEVER impose nominal co-pays on high-externality preventative health goods under the assumption that user fees reduce waste or screen for the sickest.
+    why: Even tiny positive user fees crush uptake among cash-constrained households without raising usage rates among buyers or selecting for higher disease risk, collapsing community-level transmission protection.
+    proof: Cohen and Dupas (Quarterly Journal of Economics, 2010) Kenya RCT showed raising bed-net prices from $0 to $0.75 slashed uptake by 75% (~60 percentage points), yielded zero difference in home-verified net usage or maternal anemia selection, and cut effective high-risk coverage by 60%.
+    src: https://ccpr.ucla.edu/wp-content/uploads/2024/04/Free-Distribution-or-Cost-Sharing_-Evidence-from-a-Randomized-Malaria-Prevention-Experiment.pdf
+  - id: AID-102
+    subdomain: human_factors_appropriate_tech
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: "When designing \"gamified\" human-powered infrastructure intended to convert children's play into municipal or village utility output"
+    forbid: NEVER couple essential daily survival utilities like community water pumping to recreational child play energy without testing stroke discharge and adult fallback ergonomics
+    why: Once novelty wears off or torque fatigue and concrete-apron injuries deter play, essential water demand forces adult women into degrading, mechanically inefficient sideways pushing or creates coercive child labor to keep storage tanks from running dry.
+    proof: "UNICEF PlayPump Evaluation (Oct 2007): short piston strokes took ~4 hours of continuous pumping in Mozambique to fill a 2,500L tank; high starting torque exhausted primary school children and fast spinning over concrete bases caused cuts, a fractured arm, dizziness, and vomiting; adult women in Mozambique felt humiliated spinning roadside carousels, and Zambian adults paid children to spin it."
+    src: https://www-tc.pbs.org/frontlineworld/stories/southernafrica904/flash/pdf/unicef_pp_report.pdf
+  - id: AID-107
+    subdomain: juvenile_justice_deterrence
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Juvenile justice agencies or nonprofits propose prison visits, inmate rap sessions, or shock deterrence tours for teenagers ages 13–18.
+    forbid: NEVER deploy confrontational prison-tour or inmate-scare deterrence programs for at-risk or adjudicated youth instead of doing nothing.
+    why: Instead of inducing fear-based compliance, aggressive prison confrontation normalizes criminal identity, introduces impressionable adolescents to criminogenic peer dynamics, and provokes reactance or status-seeking defiance—raising official arrest odds by roughly 1.7:1 compared to no intervention.
+    proof: "Petrosino et al. (2013/2022 Cochrane/Campbell systematic review of 9 US RCTs, 1967–1992, N=946 aged 14–20; 7 trials pooled) found fixed-effect OR=1.68 (95% CI 1.20–2.36) and random-effects OR=1.72 (95% CI 1.13–2.62) for increased post-visit offending vs. controls (NJ Finckenauer 1982: 41% vs. 11%; MI DOC 1967: 43% vs. 17%)."
+    src: https://www.cochrane.org/evidence/CD002796_scared-straight-and-other-juvenile-awareness-programs-preventing-juvenile-delinquency
+  - id: AID-109
+    subdomain: youth_mentoring_social_work
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Social interventions identify high-risk youths early, label them as pre-delinquent, and deliver multi-year group activities and intensive casework.
+    forbid: "NEVER aggregate labeled \"pre-delinquent\" boys into multi-year intensive counseling and youth-club cohorts without tracking multi-decade iatrogenic health and crime outcomes."
+    why: Early clinical labeling induces stigma and expectation effects while group recreation concentrates high-risk peers together (deviancy training) and breeds dependency that collapses upon program termination, producing latent harms in adulthood that short-term evaluations miss.
+    proof: "Cambridge-Somerville Youth Study (Cabot, late 1930s) randomized pre-delinquent boys to ~5.5 years of counseling, tutoring, medical aid, and youth clubs vs. untreated controls; Joan McCord's 30-year follow-up found statistically significantly higher repeat crime, alcoholism, mental illness, stress-related disease, and earlier mortality among treated men."
+    src: https://cssh.northeastern.edu/sccj/research/cambridge-somerville-youth-study/
+  - id: AID-113
+    subdomain: humanitarian_food_aid
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Donors surge bulk grain or in-kind food shipments into fragile states experiencing active insurgencies or recent post-conflict instability.
+    forbid: DO NOT inject large-scale in-kind commodity food aid shipments into regions with active or recent civil conflict without securing distribution against armed-group capture.
+    why: Bulk, easily lootable food aid acts as a contestable rent and logistical subsidy that armed factions steal, tax at checkpoints, or sell to finance fighters—prolonging ongoing civil wars rather than stabilizing civilian welfare.
+    proof: "Nunn & Qian (2014, American Economic Review 104(6): 1630–1666) instrumented U.S. food aid via U.S. wheat production shocks and recipient eligibility, finding that increased U.S. food aid significantly increased the incidence and duration of civil conflicts in recipient countries (most pronounced where recent conflict existed), with no robust effect on inter-state war."
+    src: https://www.aeaweb.org/articles?id=10.1257/aer.104.6.1630
+  - id: AID-059
+    subdomain: rct_usage_log_causal_inversion
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: When analyzing granular implementation or engagement logs (such as tool or hint usage) generated as a by-product of a randomized controlled evaluation.
+    forbid: NEVER treat within-treatment observational regressions or naive mediation on post-assignment usage logs as causal proof of intervention harm in an RCT.
+    why: Post-assignment usage is not randomized and is undefined for the control group, creating confounding by need or latent potential usage; in an Algebra I RCT, observational and mediation analyses falsely suggested hints lowered scores while principal stratification showed positive correlation with treatment effects.
+    proof: "Paper \"Student Log-Data from a Randomized Evaluation of Educational Technology: A Causal Case Study\" (Cognitive Tutor Algebra I hint-usage RCT analysis)."
+    src: http://arxiv.org/abs/1808.02528v3
+  - id: AID-057
+    subdomain: advocacy_arguing_with_contact_backfire
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: When running longitudinal social-media persuasion or nonprofit advocacy campaigns targeting users with entrenched opposing views.
+    forbid: NEVER pair strictly opposing advocacy messaging with social endorsement gestures like liking posts when engaging entrenched opposition online.
+    why: "In a longitudinal Twitter field experiment, bots applying arguing (exclusively opposing content) alongside contact (liking subjects' posts) consistently produced a backfire effect—raising extreme opposing language above untreated controls—whereas pacing and leading with contact was most effective."
+    proof: "Paper \"Mitigating the Backfire Effect Using Pacing and Leading\" (longitudinal Twitter field experiment on anti-immigration users comparing arguing+contact vs. pacing-and-leading+contact)."
+    src: http://arxiv.org/abs/2008.00049v1
+  - id: AID-060
+    subdomain: climate_policy_regional_ban_leakage
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When designing climate-philanthropy policy advocacy or environmental regulations targeting energy-intensive, geographically mobile compute loads.
+    forbid: NEVER advocate or fund unilateral cryptocurrency-mining bans in low-emission electricity jurisdictions as a global decarbonization policy.
+    why: Geographic mobility lets banned mining operations relocate directly to regions with dirtier, higher-carbon-intensity power grids, triggering aggravated carbon leakage that produces a net increase in global carbon emissions rather than a reduction.
+    proof: "Paper \"The Unintended Carbon Consequences of Bitcoin Mining Bans: A Paradox in Environmental Policy\" (empirical displacement emissions analysis)."
+    src: http://arxiv.org/abs/2411.07254v1
+  - id: AID-068
+    subdomain: earning_to_give_career_leverage
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Advising graduates or professionals with aptitude for high-income roles on how to maximize lifetime philanthropic impact.
+    forbid: DO NOT default to direct field aid work over high-earning careers like finance without calculating how many field workers your donations could fund.
+    why: "A single person working directly in the field delivers one worker's output, whereas a high earner donating six figures annually can fund roughly five developing-country aid workers through an effective organization, quintupling total impact."
+    proof: "Peter Singer (TED, \"The why and how of effective altruism\"): cites Will Crouch's career analysis and Matt Weiger (Princeton philosophy prize winner working in NYC finance) donating six figures to fund multiple aid workers."
+    src: https://www.youtube.com/watch?v=Diuv3XZQXyc
+  - id: AID-106
+    subdomain: institutional_incentive_misalignment
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When distributing portable, high-value state-owned learning devices or tools through public schools in low-income communities
+    forbid: "NEVER build an educational hardware program's impact model around home use without legally indemnifying local school custodians against student damage or theft"
+    why: When principals and teachers face unindemnified bureaucratic or personal liability for broken equipment, rational self-preservation drives them to ban take-home use and lock devices in cabinets, severing the off-campus learning channel the deployment relied upon.
+    proof: "IDB OLPC Peru Evaluation (Dec 2011): although the program expected daily take-home use, nearly half of students did not bring XO laptops home—43% because their school prohibited it, 27% for fear of damage, and 5% for fear of theft—leaving 16.2% of students not using the laptop at all in the prior week and only 17% of teachers using it daily."
+    src: https://edutechdebate.org/wp-content/uploads/2012/03/OLPC_Peru_IDB_Report_Synopsis.pdf
+  - id: AID-073
+    subdomain: disaster_relief_capital_deployment
+    tier: B
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating disaster relief charities a year after a major catastrophe when large fractions of pledged donations remain unspent despite visible ground needs.
+    forbid: DO NOT treat slow post-disaster spending rates as evidence that relief charities are hoarding funds or neglecting urgent needs.
+    why: Spending is one of the only objective metrics charities can show for PR, giving them strong incentives to spend quickly; when less than one-third of $5B+ pledged for Haiti was spent after a year despite cholera and tent camps, slow disbursement reflected hard ground constraints and multi-year recovery reserves rather than stinginess.
+    proof: "Google TechTalks (\"GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid\") analysis of the January 2010 Haiti earthquake one year post-disaster (over $5 billion given or pledged, less than one-third spent)."
+    src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
+  - id: AID-078
+    subdomain: effective_altruism_charity_selection
+    tier: B
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Selecting specific charities to fund within a chosen cause area on a finite personal philanthropy budget.
+    forbid: DO NOT assume the best charities are only 1.5x to 2x better than average and allocate donations casually among familiar nonprofits.
+    why: Charitable impact follows an extreme heavy-tailed distribution where top organizations achieve 10x to 1,000x greater impact per dollar than average ones; assuming a modest 1.5-2x spread causes donors to forfeit orders of magnitude of achievable good.
+    proof: "Giving What We Can (\"How to find the highest impact charities\"), contrasting common donor estimates (1.5-2x) against observed 10x, 100x, or 1,000x differences across charities."
+    src: https://www.youtube.com/watch?v=rgZssMf18eM
+  - id: AID-030
+    subdomain: attorney_general_indispensable_party
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a director or fiduciary brings or defends claims for breach of charitable trust or director self-dealing on behalf of a public benefit corporation.
+    forbid: "NEVER litigate or seek final dismissal of a nonprofit director's charitable-trust or self-dealing action without joining the State Attorney General."
+    why: The State Attorney General is an indispensable party to charitable-trust and nonprofit public-benefit enforcement suits; omitting the AG exposes the pleading to demurrer, though trial courts err by dismissing without leave to amend to add the AG.
+    proof: "Summers v. Colette (Cal. Ct. App., 5th Dist., Apr. 15, 2019): trial court erred in sustaining demurrers without leave to amend, and appellate court remanded to allow Summers to add the California Attorney General as an indispensable party."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-031
+    subdomain: charitable_trust_declaratory_standing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When private parties seek declaratory relief construing the terms of a charitable trust in jurisdictions with statutory AG notice and Rule 19 joinder rules.
+    forbid: NEVER file a private declaratory judgment suit to determine charitable trust terms without serving all pleadings on and notifying the State Attorney General.
+    why: Private litigants typically lack independent standing to enforce or construe charitable trusts, triggering dismissal under Rule 19 and lack-of-standing defenses unless the State Attorney General is formally notified under statutes like Mass. G.L. c. 12, § 8G and joined as a necessary party.
+    proof: "Yeshiva Achei Tmimim Lubavitz of Worcester, Inc. v. Baylis (Mass. Super. Ct., Dec. 29, 2004): initially dismissed for lack of standing until court vacated dismissal, ordered all pleadings sent to the Massachusetts Attorney General under G.L. c. 12, § 8G, and the AG appeared as a necessary party."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-032
+    subdomain: charitable_remainder_estate_tax
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When drafting a testamentary trust with a charitable remainder intended to qualify for a federal estate tax charitable deduction under Treas. Reg. § 20.2055-2a.
+    forbid: NEVER grant trustees unrestricted investment and management powers over a split-interest charitable remainder trust without limiting corpus-invasion authority.
+    why: Under Treas. Reg. § 20.2055-2a, if broad trustee investment and management powers authorize invading trust corpus to an appreciable degree, the IRS can disallow the entire estate tax charitable deduction on the ground that the charitable remainder is not presently ascertainable and severable from the non-charitable interest.
+    proof: "First National Bank in Palm Beach v. United States, 443 F.2d 480 (5th Cir. 1971) (and companion cases 443 F.2d 467 and 443 F.2d 475): IRS challenged estate tax charitable remainder deduction under Regs. 20.2055-2a based on trustee investment and management powers authorizing corpus invasion."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-033
+    subdomain: nonprofit_hospital_uninsured_pricing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When an uninsured patient who does not qualify for statutory Charity Care, Medicare, or Medicaid challenges a nonprofit hospital's full-rate medical billing."
+    forbid: DO NOT sue a not-for-profit hospital for contract, fiduciary-duty, unjust-enrichment, or consumer-fraud liability solely over charging uninsured patients higher rates than insured payers.
+    why: Courts hold that accepting negotiated discounts from Medicare, Medicaid, and private insurers while providing free or discounted statutory Charity Care to eligible patients does not render full-rate charges to ineligible uninsured patients a breach of contract, fiduciary duty, unjust enrichment, or consumer fraud.
+    proof: "DiCarlo v. St. Mary Hospital, 530 F.3d 255 (3d Cir. 2008): Third Circuit affirmed Rule 12(c) judgment on the pleadings dismissing uninsured patient's class action against Bon Secours / St. Mary Hospital."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-034
+    subdomain: testamentary_charitable_bequest_heirs
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a testator executes a will funding a charitable or evangelistic trust while having a living grandchild from a predeceased child.
+    forbid: NEVER draft a will leaving residuary estate assets to a charitable trust without expressly naming or addressing every child and issue of any deceased child.
+    why: "Omitting a deceased child's issue from the will triggers statutory pretermitted-heir intestacy (such as N.M. Code 1915, § 5870), automatically vesting an intestate fractional share in the omitted heir and reducing the estate corpus available to fund the charitable trust."
+    proof: "Rhodes v. Yater (N.M. Sup. Ct., Dec. 2, 1921): will leaving half the estate and manuscripts to trustees for evangelization omitted the daughter of a deceased son, causing testator to die intestate as to her under Code 1915, § 5870 and entitling her to a one-fourth share."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-035
+    subdomain: public_trust_hospital_subleasing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When a county-beneficiary public trust leases a county hospital and equipment under Oklahoma's county hospital leasing statute (19 O.S. 1991, § 789)."
+    forbid: NEVER assign or sublet a county hospital lease held by a county-beneficiary public trust to a private, for-profit enterprise.
+    why: Because 19 O.S. 1991, § 789 strictly restricts non-voter-approved county hospital leases to a county-beneficiary public trust (or board of control), assigning that lease or subletting the premises to a private for-profit operator violates the statutory framework under Okla. A.G. Opin. 95-23.
+    proof: "Oklahoma Attorney General Opinion (Feb. 11, 1998) citing A.G. Opin. 95-23 and 19 O.S. 1991, § 789: a county-beneficiary public trust leasing a county hospital may not assign the lease or sublet the premises to a private, for-profit enterprise."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-036
+    subdomain: public_hospital_nonprofit_lease_election
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When county commissioners choose to lease a county hospital and equipment rather than operate it via a board of control or county-beneficiary public trust under 19 O.S. 1991, § 789.
+    forbid: NEVER lease a county hospital or its equipment directly to a charitable nonprofit without prior voter authorization at a general or special election.
+    why: Section 789 of Title 19 mandates that no county hospital or equipment therein may be leased to any entity other than a public trust of which the county is beneficiary unless the specific leasing is authorized by county voters in a general or special election, invalidating unapproved nonprofit leases.
+    proof: "Oklahoma Attorney General Opinion (Feb. 11, 1998) construing 19 O.S. 1991, § 789: leasing a county hospital or its equipment to any entity other than a county-beneficiary public trust requires specific voter authorization at a general or special election."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-037
+    subdomain: 501c3_third_party_beneficiary_suits
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When uninsured patients challenge a 501(c)(3) nonprofit hospital system's higher billing rates or aggressive debt collection in federal or state court."
+    forbid: "DO NOT bring a private third-party-beneficiary breach-of-contract or charitable-trust suit to enforce a hospital's 26 U.S.C. § 501(c)(3) tax-exempt obligations."
+    why: Federal tax exemption under 26 U.S.C. § 501(c)(3) does not create an enforceable contract between the hospital and the federal government under which patients can sue as third-party beneficiaries or claim breach of charitable trust, resulting in Rule 12 dismissal of the class action.
+    proof: "Grant v. Trinity Health-Michigan, 390 F. Supp. 2d 643 (E.D. Mich. Sept. 30, 2005): District Court granted defendants' motion to dismiss 10-count class action asserting § 501(c)(3) third-party beneficiary breach of contract, charitable trust, consumer protection, and unjust enrichment claims."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-038
+    subdomain: nonprofit_corporate_guardianship
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When contesting a trial court's appointment of a domestic nonprofit disability-services corporation as permanent guardian of the person under Indiana law."
+    forbid: "DO NOT move to disqualify a specialized domestic nonprofit care provider from guardianship of an incapacitated adult's person based on decedent-estate personal-representative rules."
+    why: "Statutory bars preventing a domestic nonprofit corporation from serving as a domiciliary personal representative of a deceased person's estate do not prohibit the court from appointing that specialized nonprofit as guardian of a living incapacitated adult's person."
+    proof: "D.R. v. Carey Services, Inc. (Ind. Ct. App., Feb. 15, 2011): affirmed designation of domestic nonprofit disability-support corporation Carey Services, Inc. as guardian of J.Y.'s person despite its inability to serve as domiciliary personal representative of a decedent's estate."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-043
+    subdomain: charitable_trust_self_dealing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a testator funds a charitable trust with closely held corporate shares, names children as trustees, and includes a will clause permitting them to purchase trust stock at book value.
+    forbid: NEVER grant family-member trustees of a testamentary charitable trust an option to buy appreciating trust stock at book value.
+    why: Even when explicitly permitted by the trust instrument, stock splits and dividends can multiply corpus holdings (from 3,200 to 47,520 shares), turning a book-value buyout into a trustee profit opportunity that triggers state Attorney General litigation over prohibited self-dealing.
+    proof: In Re Krause Estate (Krause v. Attorney General), 19 Mich. App. 155, 172 N.W.2d 468 (1969) (will sub-paragraph IV(b) book-value purchase option on Wolverine Shoe & Tanning Corp. stock)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-044
+    subdomain: conditional_charitable_gifts
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a university or charitable museum receives high-value non-liquid artworks subject to donor conditions prohibiting any sale and requiring permanent display as a single collection.
+    forbid: NEVER accept a conditional art or cultural collection gift under perpetual no-sale and unified-display mandates without long-term maintenance funding.
+    why: "Decades later, maintenance costs can outstrip the donee's budget; seeking judicial permission to sell even two pieces of a 101-piece collection invites the donor's successor to allege breach of gift conditions and demand forfeiture and reversion of the entire $60M+ collection."
+    proof: "Georgia O'Keeffe Foundation (Museum) v. Fisk University, No. M2008-00723-COA-R3-CV (Tenn. Ct. App. July 14, 2009) (50-year upkeep unaffordability on >$60M 101-piece Stieglitz/O'Keeffe collection)"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-045
+    subdomain: charitable_gift_modification
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a nonprofit donee seeks court permission to liquidate part of a restricted charitable gift because it can no longer afford compliance with decades-old conditions.
+    forbid: DO NOT file an ex parte declaratory judgment action to sell restricted charitable gift assets expecting an uncontested release from donor covenants.
+    why: "An ex parte petition does not prevent adversarial enforcement: both the donor's institutional successor in interest and the state Attorney General can intervene in the proceeding to contest the partial sale and seek reversion of the entire gifted collection."
+    proof: "Georgia O'Keeffe Foundation (Museum) v. Fisk University, No. M2008-00723-COA-R3-CV (Tenn. Ct. App. July 14, 2009) (Fisk's ex parte action met by intervention of Georgia O'Keeffe Museum and Tennessee Attorney General)"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-046
+    subdomain: donor_estate_reversion_standing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When a charitable institution holds artworks or endowment assets conveyed partly from a donor's personal holdings and partly in the donor's capacity as estate executrix or life-estate owner."
+    forbid: NEVER assume donor-imposed gift restrictions lapse with the individual donor when gifted assets came partly through an estate executrix or life-estate role.
+    why: "Even 50+ years after the gift, a successor organization to the donor's estate retains standing to intervene as successor in interest and assert full reversion of both the personal and estate-derived portions of the collection upon any attempted sale."
+    proof: "Georgia O'Keeffe Foundation (Museum) v. Fisk University, No. M2008-00723-COA-R3-CV (Tenn. Ct. App. July 14, 2009) (4 O'Keeffe paintings plus 97 Stieglitz pieces gifted via executrix/life-estate role; O'Keeffe Museum intervened as estate successor)"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-047
+    subdomain: charitable_trust_income_tax_exemption
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a trust with both charitable and individual beneficiaries retains capital gains without paying them out and claims a charitable income tax deduction as permanently set aside.
+    forbid: NEVER rely on estate-tax charitable-remainder valuation rules to claim an income tax exemption for trust capital gains not yet paid to charity.
+    why: "Unlike estate tax exemptions (such as Revenue Act of 1926 § 303(a)(3)) that permit excluding an estimated charitable value, income tax set-aside claims under § 162(a) apply a stricter test and are denied unless charitable enjoyment is \"almost certain and virtually inevitable.\""
+    proof: Tonningsen Trust v. Commissioner, 43 B.T.A. (1940) (contrasting Revenue Act of 1934 § 162(a) income tax rigor with Ithaca Trust Co. and Boston Safe Deposit estate tax estimates)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-048
+    subdomain: charitable_trust_principal_invasion
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a charitable-remainder trust governed by California or similar state law allocates capital gains to corpus while granting individuals rights to income and possibly principal.
+    forbid: "DO NOT assume state-law allocation of capital gains to corpus protects a trust's charitable income tax exemption when individual beneficiaries may reach principal."
+    why: Because no amounts are actually paid out to charity, any instrument language giving individual beneficiaries potential access to principal prevents the corpus capital gains from being permanently set aside beyond non-charitable distribution, forfeiting the § 162(a) tax exemption.
+    proof: Tonningsen Trust v. Commissioner, 43 B.T.A. (1940) (California-law corpus capital gains challenged under § 162(a) due to individual rights to income and possibly principal)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-049
+    subdomain: nonprofit_hospital_staff_bylaws
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a nonprofit hospital, its trustees, and its medical staff apply a restrictive staff-eligibility bylaw to reject a Doctor of Osteopathy holding an unrestricted state license.
+    forbid: "NEVER enforce categorical medical-staff bylaw exclusions against an unrestrictedly state-licensed physician serving as a community's sole doctor."
+    why: Where the applicant holds an unrestricted state license to practice medicine and surgery and is the only licensed physician in a local municipality, a court can void or invalidate the bylaw requirement as applied and compel review of the courtesy-staff application.
+    proof: Greisman v. Newcomb Hospital, 40 N.J. 389, 192 A.2d 817 (1963) (noting Law Division order, 76 N.J. Super. 149, voiding bylaw as to D.O. Paul A. Greisman, sole licensed physician in Newfield)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AID-087
+    subdomain: wash_infrastructure
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or funding rural community drinking-water borehole pumping infrastructure in low-income regions.
+    forbid: DO NOT scale proprietary dual-purpose novelty water hardware whose ongoing O&M relies on child play energy or billboard advertising revenue.
+    why: Children tire of spinning heavy mechanical pumps, shifting grueling manual labor onto women while proprietary components break down and promised ad revenues never materialize in remote villages.
+    proof: 2007 UNICEF field evaluation of PlayPump in South Africa and Mozambique documented unit costs escalating to ~$14,000 USD, slow pumping output forcing adult women to push heavy merry-go-rounds for hours, and broken proprietary parts outlasting unviable ad-funded maintenance.
+    src: https://www.rural-water-supply.net/en/resources/967-
+  - id: AID-088
+    subdomain: microfinance_rct
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Allocating philanthropic capital or designing poverty-alleviation programs around standardized microloan expansion.
+    forbid: NEVER project transformative household income or consumption gains from standard group-liability microcredit loans for average poor borrowers.
+    why: While loans help smooth cash flow and grow businesses for a narrow slice of experienced entrepreneurs, rigid repayment schedules fail to raise average household income or escape poverty across general borrowers.
+    proof: "Banerjee, Karlan, and Zinman (American Economic Journal: Applied Economics, 2015) synthesized 6 J-PAL RCTs across Bosnia, Ethiopia, India, Mexico, Mongolia, and Morocco, finding null or non-transformative average impacts on household income, consumption, and living standards."
+    src: https://www.aeaweb.org/articles?id=10.1257/app.20140287
+  - id: AID-089
+    subdomain: microfinance_regulation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Expanding for-profit microfinance lending in saturated regions lacking borrower-level debt visibility and client-protection enforcement.
+    forbid: DO NOT subsidize or invest in rapid commercial MFI scaling without cross-lender credit registries to block multi-lender debt stacking.
+    why: Aggressive growth targets drive multiple borrowing across competing MFIs and state SHGs, triggering household debt spirals, coercive collections, and sudden political ordinances that collapse the lending ecosystem.
+    proof: CGAP Focus Note 67 (Nov 2010) on the Andhra Pradesh microfinance crisis documented Rs. 165 billion in total state microfinance debt across 25.36 million clients and Rs. 65,000 average AP household debt vs. Rs. 7,700 national average, culminating in coercive collections, suicide allegations, and a paralyzing state ordinance.
+    src: https://www.cgap.org/sites/default/files/CGAP-Focus-Note-Andhra-Pradesh-2010-Global-Implications-of-the-Crisis-in-Indian-Microfinance-Nov-2010.pdf
+  - id: AID-090
+    subdomain: environmental_health_rct
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating or financing clean-cooking hardware subsidies, carbon-credit cookstove deployments, or indoor air-pollution interventions.
+    forbid: DO NOT extrapolate long-term health or emissions reductions from laboratory stove efficiency ratings without multi-year field-usage and maintenance audits.
+    why: Households stack traditional open fires alongside new stoves and neglect chimney or crack maintenance, causing real-world usage to decay rapidly and erasing initial smoke reductions within two years.
+    proof: "Hanna, Duflo, and Greenstone (AEJ: Economic Policy, 2016) tracked 2,575 households across 44 Orissa villages over 4 years: primary-cook exhaled CO fell 7.5% in year 1 but vanished by year 2, year-3 differential use fell to 1.8 meals/week, and lung function, cough, blood pressure, and infant mortality showed zero improvement."
+    src: https://dspace.mit.edu/entities/publication/f7543802-b87c-4a0f-bf1e-de56aa62474c
+  - id: AID-091
+    subdomain: trade_and_in_kind_aid
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating garment-donation export pipelines or trade policies governing second-hand apparel imports in developing markets.
+    forbid: NEVER assume charitable used-clothing inflows are market-neutral in low-income economies trying to build entry-level manufacturing.
+    why: Ultra-cheap imported donated clothing undercuts domestic textile and apparel producers on price, destroying the labor-intensive bottom rung of industrial employment and manufacturing growth.
+    proof: Garth Frazer (The Economic Journal, 2008) estimated that second-hand clothing imports accounted for roughly 40% of the decline in domestic apparel production and 50% of the decline in apparel employment across Sub-Saharan Africa between 1981 and 2000.
+    src: https://www.researchgate.net/publication/4810517_Used-Clothing_Donations_and_Apparel_Production_in_Africa
+  - id: AID-096
+    subdomain: in_kind_aid_rct
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or partnering with social-enterprise in-kind distribution programs such as free shoes for school-aged children.
+    forbid: DO NOT scale corporate buy-one-give-one in-kind consumer drops without verifying baseline ownership scarcity and aid-dependency attitudes.
+    why: Most children already own basic footwear, so free mass drops produce zero measurable physical health or self-esteem gains while measurably shifting attitudes toward external aid dependency.
+    proof: Wydick, Katz, Calvo, Gutierrez, and Janet (World Bank Economic Review, 2018) RCT of TOMS shoes across 1,578 children (979 households, 18 Salvadoran communities) found >90% usage but null impacts on foot health or self-esteem, ~1-in-20 local shoe displacement, and outsider-dependency agreement rising from 66% (control) to 79% (treatment).
+    src: https://openknowledge.worldbank.org/bitstreams/1a9a0d08-6f8e-5fd1-9c1e-a58fa1156e63/download
+  - id: AID-099
+    subdomain: disaster_grant_accounting
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a brand-name fundraising charity lacks field execution capacity and passes earmarked emergency donations to implementing sub-grantees
+    forbid: NEVER cite headline headquarters overhead rates to donors when disaster donations are re-granted through sub-contractors that layer separate admin and management cuts
+    why: "Each tier in the grant chain extracts both general overhead and internal \"program management\" costs from the same dollar, silently compressing actual field delivery far below advertised ratios while allowing the prime charity to report a low single-entity overhead percentage."
+    proof: "ProPublica/NPR (June 3, 2015) on American Red Cross Haiti ($488M raised after 2010 quake): despite CEO Gail McGovern promising 91 cents/dollar to Haiti, in a $5.4M shelter-upgrade project executed by Swiss and Spanish Red Cross societies ARC took 9% overhead + 24% program management + ~7% sub-grantee overhead (60% reached actual work); IFRC took 26% admin on a $6M rental grant."
+    src: https://www.propublica.org/article/how-the-red-cross-raised-half-a-billion-dollars-for-haiti-and-built-6-homes
+  - id: AID-100
+    subdomain: post_disaster_reconstruction
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When pivoting emergency disaster fundraising surpluses into multi-year permanent housing reconstruction in weak-state jurisdictions
+    forbid: NEVER announce permanent home-construction targets or commit recovery funds to neighborhoods before verifying clear land titles and municipal expropriation authority
+    why: Contested property registries paralyze multi-year inter-agency agreements until projects are canceled outright, trapping earmarked capital in headquarters panic-spending loops while displaced families remain in flood-prone sheet-metal shacks.
+    proof: "ARC Haiti (ProPublica/NPR, June 2015): $24M Campeche LAMIKA project (700 homes planned for Jan 2013) built 0 homes; a $30M USAID–ARC housing pact (Jan 2011) took 2.5+ years until Aug 2013 just to sign one site before being canceled over land disputes—leaving 6 permanent homes built nationwide (vs. 9,000 by peers) and CEO McGovern emailing in Nov 2013 about a \"wonderful helicopter idea\" to spend leftover money."
+    src: https://www.propublica.org/article/how-the-red-cross-raised-half-a-billion-dollars-for-haiti-and-built-6-homes
+  - id: AID-101
+    subdomain: aid_procurement_deployment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When scaling hardware-as-a-service social interventions whose maintenance economics depend on fixed unit density per geographic region
+    forbid: NEVER impose minimum regional hardware deployment quotas to justify centralized maintenance teams when target districts lack enough unserved sites
+    why: To hit artificial regional cluster thresholds, field contractors target already-functioning sites and tear out simpler, community-preferred legacy equipment without consent, leaving villages worse off whenever the replacement system underperforms or breaks.
+    proof: "UNICEF PlayPump Evaluation (Oct 2007): PlayPumps International's strategy—backed by a Sept 2006 $16.4M 3-year USAID/OGAC/Case/MCJ push targeting 4,000 pumps—required 100-pump clusters to employ one O&M team; lacking 100 unserved boreholes, installers replaced existing India Mark II and Afridev handpumps in Zambia, where 63% of visited sites reported zero consultation and preferred the removed handpumps."
+    src: https://www-tc.pbs.org/frontlineworld/stories/southernafrica904/flash/pdf/unicef_pp_report.pdf
+  - id: AID-103
+    subdomain: maintenance_business_models
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When structuring multi-year \"free to community\" maintenance guarantees for donated rural water, energy, or agricultural hardware"
+    forbid: NEVER centralize rural equipment repairs in a foreign vendor funded by speculative rural billboard ads while excluding local communities from maintenance
+    why: Commercial advertisers avoid remote rural sites, starving the cross-subsidy pool; meanwhile, banning local mechanics and routing repairs through an unregistered foreign SMS dispatch leaves villages stranded for months with zero local accountability.
+    proof: "UNICEF PlayPump Evaluation (Oct 2007): Roundabout Outdoor's South Africa-run ad-funded O&M monopoly failed in Zambia—75% of tanks carried zero ads (38% completely blank), one UNICEF-backed tank carried a banned British American Tobacco ad, 75% lacked O&M contact info, 63% didn't know who to call, 25% needed repair, and one school waited 5 months for a broken tap fix."
+    src: https://www-tc.pbs.org/frontlineworld/stories/southernafrica904/flash/pdf/unicef_pp_report.pdf
+  - id: AID-105
+    subdomain: edtech_ict4d_deployment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When designing large-scale educational technology or 1-to-1 hardware interventions for under-resourced public school systems
+    forbid: NEVER scale 1-to-1 student laptop deployments on the assumption that self-directed software exploration substitutes for teacher pedagogy, curriculum alignment, and field coaching
+    why: "Even near-flawless hardware logistics and high device uptime yield zero curricular test gains when teachers lack training and ongoing coaching to weave devices into daily lessons—and unstructured hardware exposure can paradoxically lower students' confidence in their own academic ability."
+    proof: "IDB Experimental Evaluation of OLPC Peru (\"Una Laptop por Niño\", Dec 2011): despite 99% student laptop delivery, 92% device functionality at 18 months, and a 5-month cognitive ability lead, Math and Language standardized tests, enrollment, and attendance showed zero significant gains after 15 months, 2/3 of schools missed planned pedagogical visits, and student homework self-perception fell (76% vs. 79% control)."
+    src: https://edutechdebate.org/wp-content/uploads/2012/03/OLPC_Peru_IDB_Report_Synopsis.pdf
+  - id: AID-108
+    subdomain: program_evaluation_methodology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluators measure program success using post-workshop questionnaires, attitudinal inventories, staff enthusiasm, or single-group testimonials.
+    forbid: DO NOT rely on participant, parent, or teacher satisfaction surveys, post-session attitude scales, or uncontrolled short follow-ups to validate youth deterrence programs.
+    why: Emotional intensity and dramatic storytelling create strong immediate compliance signals on self-report attitude scales and impress observers, completely decoupling subjective approval from downstream criminal behavior measured against randomized no-treatment controls.
+    proof: "Petrosino, Turpin-Petrosino & Buehler (2003, ANNALS AAPSS 589: 41–62): Illinois Menard (1979) received \"unanimous support\" from youth, parents, and teachers despite 17% vs. 12% police recontact; CA SQUIRES (Lewis 1983) improved all 8 attitude scales while arrests hit 81% vs. 67%; NJ's 1979 film claimed 16/17 (94%) 3-month success before Finckenauer (1982) RCT showed 41% vs. 11% reoffending."
+    src: http://users.soc.umn.edu/~uggen/Petrosino_Annals_03.pdf
+  - id: AID-111
+    subdomain: wash_appropriate_technology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Philanthropic campaigns pitch photogenic dual-use hardware upgrades for rural boreholes without side-by-side yield, capital-cost, and user-preference audits against local standard handpumps.
+    forbid: NEVER replace functioning or community-repairable handpumps with higher-cost, mechanically complex novelty water hardware to satisfy donor aesthetics or media narratives.
+    why: Packaging a pump inside a playground roundabout forces a shorter mechanical stroke and strips leverage, cutting output 3–5x while quadrupling capital cost and displacing serviceable local handpumps—leaving communities with less water per unit effort and fewer total boreholes funded.
+    proof: "SKAT Mozambique (Obiols & Erpf 2008) & UNICEF (Oct 2007): 71 of 100 PlayPumps went onto existing boreholes—43 replacing working or easily repairable handpumps (including 2-month-old Afridevs); unit cost rose from $6,500 to ~$14,000 (4x conventional boreholes), stroke shrank to 6.5 cm vs. 22 cm Afridev (625 L/h actual vs. 1,400 L/h claimed), raising fetch time from 47 to 114 min, with 63% of Zambian sites unconsulted and preferring removed handpumps."
+    src: https://objectsindevelopment.net/wp-content/uploads/2011/04/10-problems-with-the-PlayPump.pdf
+  - id: AID-112
+    subdomain: human_factors_aid_engineering
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "Designers assume children's daytime play will pre-fill overhead community tanks before early-morning and evening adult fetch peaks."
+    forbid: "DO NOT couple essential adult water or utility extraction to children's play ergonomics or unpressurized elevated storage tanks sized for surplus that never materializes."
+    why: Play does not coincide with peak household water draw or rainy days, so tanks remain empty and every liter must be pumped by stooped adults fighting piston resistance plus 7 m of extra gravitational head for zero storage buffer—exhausting women and excluding elderly or pregnant users.
+    proof: "SKAT (2008) & UNICEF (2007): 0% of inspected Mozambique PlayPump tanks stored excess water and 75% of Zambia/Mozambique communities pumped solely to fill containers directly—forcing women to bend over a 60 cm wheel and lift water 7 m (20 ft) vertically into empty tanks only to drop back down; 26/26 Mozambique adult communities disliked operation and 15/26 reported back pain."
+    src: https://objectsindevelopment.net/wp-content/uploads/2011/04/10-problems-with-the-PlayPump.pdf
+  - id: AID-050
+    subdomain: post_disaster_aid_governance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When allocating humanitarian or reconstruction foreign aid after natural disasters to stimulate private-sector entrepreneurship.
+    forbid: NEVER assume post-disaster foreign aid stimulates local entrepreneurship in countries with low government quality.
+    why: In a 2006-2016 panel of 85 countries, foreign aid is positively associated with post-disaster entrepreneurship only where government quality is high; weak state institutions block capital transmission into productive business formation.
+    proof: "Paper \"Weathering the Storm: How Foreign Aid and Institutions Affect Entrepreneurship Following Natural Disasters\" (panel of 85 countries, 2006-2016)."
+    src: http://arxiv.org/abs/2104.12008v1
+  - id: AID-052
+    subdomain: aid_cut_debt_relief_exclusion
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When designing macro-financial compensation packages after sharp bilateral donor cuts across diverse low- and middle-income recipients.
+    forbid: NEVER treat external debt service relief as a universal offset for bilateral foreign aid cuts in diaspora-dependent recipient countries.
+    why: Countries with established international diaspora remittance channels often face structural exclusion from traditional external debt markets, rendering debt service cancellation mechanically incapable of offsetting lost bilateral aid flows.
+    proof: "Paper \"Debt relief and remittances can offset foreign aid cuts for most countries, but some remain locked out\" (network-shock model of 2025 23% bilateral aid cuts / USD 26B loss across >130 countries)."
+    src: http://arxiv.org/abs/2608.21843v1
+  - id: AID-053
+    subdomain: aid_cut_remittance_headroom_lockout
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When attempting to close bilateral aid shortfalls via remittance mobilization or blended debt-plus-remittance compensation targets.
+    forbid: DO NOT assume diaspora remittance mobilization can replace lost bilateral aid in countries eligible for external debt service relief.
+    why: A global financial-architecture trade-off leaves debt-relief-positioned aid losers without large international diaspora networks, capping remittance headroom; even 18% debt service relief plus 10% remittance mobilization compensates only half of affected countries.
+    proof: "Paper \"Debt relief and remittances can offset foreign aid cuts for most countries, but some remain locked out\" (18% debt service relief + 10% remittance mobilization offsets only half of affected countries)."
+    src: http://arxiv.org/abs/2608.21843v1
+  - id: AID-061
+    subdomain: development_aid_market_distortion
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or executing ongoing development-aid distributions in African villages outside rare acute natural-disaster emergencies.
+    forbid: DO NOT ship free donated consumer goods such as mosquito nets or shoes into non-emergency villages where local merchants or manufacturers sell them.
+    why: Free foreign goods undercut prices to zero, driving local mosquito-net merchants and shoe manufacturers into bankruptcy, destroying sustainable local production ecosystems, and locking communities into aid dependency.
+    proof: "PragerU (\"How Foreign Aid Keeps Africa Poor\", speaker Maggot Wade in transcript): cites villages where free mosquito nets bankrupt local net merchants and donated shoes wipe out local shoe manufacturers."
+    src: https://www.youtube.com/watch?v=1I2-Rl7zwRw
+  - id: AID-063
+    subdomain: ngo_local_labor_and_price_inflation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Budgeting expatriate compensation, housing, and local hiring for UN, NGO, or donor-funded offices in cities like Dakar, Senegal.
+    forbid: DO NOT run cash-flush expatriate NGO or UN field offices with hardship pay and unmatchable local salaries inside developing-city economies.
+    why: Seemingly unlimited donor cash inflates housing, restaurant, and basic service costs that constrained local businesses must pay, while unmatchable salaries poach top local talent into unread report-writing and donor workshops instead of value-creating enterprises.
+    proof: "PragerU (\"How Foreign Aid Keeps Africa Poor\", speaker Maggot Wade in transcript): Dakar business owner describes NGO/UN parallel economy inflating local prices and turning top local talent into \"professional workshop attendees.\""
+    src: https://www.youtube.com/watch?v=1I2-Rl7zwRw
+  - id: AID-065
+    subdomain: humanitarian_vs_development_aid_design
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Transitioning humanitarian operations from rare acute disaster response to multi-year economic development programs.
+    forbid: NEVER extend acute natural-disaster relief handouts into a permanent, unaccountable river of peacetime development aid.
+    why: Unlike rare disaster relief, continuous peacetime aid operates without market or budget accountability, creating a parallel economy that locks locals out of productive enterprise and perpetuates dependency cycles.
+    proof: "PragerU (\"How Foreign Aid Keeps Africa Poor\", speaker Maggot Wade in transcript): explicitly separates rare natural-disaster emergency aid from continuous development aid that destroys local markets."
+    src: https://www.youtube.com/watch?v=1I2-Rl7zwRw
+  - id: AID-066
+    subdomain: effective_altruism_cost_effectiveness
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Choosing between high-cost domestic interventions and low-cost global health programs with finite philanthropic funds.
+    forbid: NEVER allocate charitable budgets by emotional proximity or empathy alone without comparing cost per life-year or outcome across causes.
+    why: "Charities differ by hundreds to thousands of times in effectiveness per dollar: funding one $40,000 guide dog for a blind American forfeits curing 400 to 2,000 people of trachoma blindness in developing countries at $20-$50 each."
+    proof: "Peter Singer (TED, \"The why and how of effective altruism\"): cites Toby Ord's cost-effectiveness calculation comparing a $40,000 guide dog against $20-$50 trachoma surgeries curing 400-2,000 blind people."
+    src: https://www.youtube.com/watch?v=Diuv3XZQXyc
+  - id: AID-067
+    subdomain: charity_impact_screening
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Selecting recipient charities for high-impact personal donations or effective-altruism giving pledges.
+    forbid: DO NOT assume a nonprofit is effective simply because it is well-run; verify actual measured impact through independent evaluators like GiveWell.
+    why: Operational polish does not guarantee measurable outcomes; after screening hundreds of charities specifically on real-world impact rather than management appearance, GiveWell recommended only three organizations (led by the Against Malaria Foundation).
+    proof: "Peter Singer (TED, \"The why and how of effective altruism\"): notes GiveWell screened hundreds of charities on actual impact—not just whether they are well-run—and recommended only three, led by Against Malaria Foundation."
+    src: https://www.youtube.com/watch?v=Diuv3XZQXyc
+  - id: AID-070
+    subdomain: nonprofit_overhead_ratio_fallacy
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating nonprofits in global health, poverty relief, education, or disaster response using financial rating summaries.
+    forbid: NEVER judge or rank charity effectiveness by the ratio of program expenses to administrative and fundraising overhead.
+    why: Overhead ratios are purely high-level accounting classifications that apply identically to an opera house, the US Golf Association, or a poverty program while revealing zero about outcomes (e.g., tutoring vs. charter schools), leading Charity Navigator and evaluators to jointly disavow over-reliance on it in 2009.
+    proof: "GiveWell co-founder (Google TechTalks, \"Giving to Charity Effectively\"): explains why program-vs-overhead charts fail to measure results and cites the 2009 joint press release by charity evaluators including Charity Navigator."
+    src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
+  - id: AID-071
+    subdomain: foundation_grantee_diligence
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Sourcing high-impact donation targets by contacting staffed grantmaking foundations or browsing their public grantee directories.
+    forbid: "DO NOT treat large foundations' referrals or one-line public grantee lists as validated proof of which charities achieve the best outcomes."
+    why: Even major foundations with large budgets and staff often deflect donors back to overhead-based Charity Navigator ratings or point to directories listing hundreds of grantees with only a single descriptive line each, leaving impact completely unverified.
+    proof: "GiveWell co-founder (Google TechTalks, \"Giving to Charity Effectively\"): recounts calling foundations for top charity recommendations and being sent back to Charity Navigator or one-line-per-org lists of hundreds of grantees."
+    src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
+  - id: AID-072
+    subdomain: charity_due_diligence_evaluation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Conducting due diligence on a nonprofit by requesting financial allocation data and auditing the academic studies it cites as proof of impact.
+    forbid: DO NOT recommend or fund a charity that cannot specify its geographic spending breakdown or address methodological flaws in its cited studies.
+    why: Charities routinely cite favorable studies without addressing methodological issues and cannot report how much money goes to each geographic region; relying on unvetted self-reporting masks ineffective programs and misallocates donor capital.
+    proof: "Google TechTalks (\"GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid\"), where GiveWell explains that almost no charities could answer basic questions on regional spending or study methodology limits until GiveWell used directed donations as leverage."
+    src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
+  - id: AID-074
+    subdomain: disaster_relief_reconstruction_bottlenecks
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Funding or managing physical debris removal and reconstruction in post-disaster urban zones with contested land tenure and governance gaps.
+    forbid: DO NOT assume additional donor money or equipment purchases will clear post-disaster bottlenecks governed by land and property rights.
+    why: Cash cannot override legal and state authority; one year after the Haiti earthquake only 10 to 15 percent of rubble was cleared not because charities lacked money for trucks, but because disputes over land ownership, work permissions, and rubble ownership halted operations regardless of funding.
+    proof: "Google TechTalks (\"GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid\"), citing Haiti earthquake recovery reports showing only 10-15% rubble clearance after one year due to property-rights disputes."
+    src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
+  - id: AID-075
+    subdomain: disaster_relief_inkind_logistics
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Mobilizing emergency supplies in response to sudden-onset disasters in congested, infrastructure-damaged regions.
+    forbid: NEVER ship unsorted in-kind goods, used clothing, or old and expired medicines to an acute disaster zone.
+    why: Donors offload unwanted, unmarked items—including old and expired medicines—that overwhelm scarce local sorting and delivery capacity; in both Haiti and the earlier Asian tsunami, donated medicines clogged highways and had to be incinerated, actively obstructing urgent logistics.
+    proof: "Google TechTalks (\"GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid\"), documenting \"stuff we don't want\" donations and medicine incineration after highway congestion in Haiti and the Asian tsunami."
+    src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
+  - id: AID-076
+    subdomain: disaster_relief_field_coordination
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Responding to high-density disasters where physical access, roads, and staging areas are severely constrained (such as Haiti).
+    forbid: DO NOT fund or deploy uncoordinated aid groups into a physically congested disaster zone simply because donors want to feel helpful.
+    why: Disaster zones have strictly limited physical room and coordination bandwidth; organizations geared toward making donors feel good rather than solving real logistics needs displace capable responders, turning well-meaning aid into net harm.
+    proof: "Google TechTalks (\"GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid\"), warning that in congested disaster areas like Haiti, giving to the wrong organization actively harms relief efforts."
+    src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
+  - id: AID-077
+    subdomain: disaster_charity_rating_methodology
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating major disaster-relief nonprofits after a catastrophe where independent ground-truth verification of program execution is unavailable.
+    forbid: NEVER publish quality rankings of disaster relief charities when field reports are conflicting and organizations are vague about operations.
+    why: Attempting to score field-work quality amid conflicting reports and vague charity self-descriptions produces false precision; evaluators must establish and grade baseline organizational transparency first rather than fabricating quality rankings.
+    proof: "Google TechTalks (\"GiveWell: Giving to Charity Effectively, from Japan Relief to Everyday Aid\"), describing GiveWell's post-Haiti decision to grade roughly 30 big-name charities on transparency rather than unassessable work quality."
+    src: https://www.youtube.com/watch?v=iZ_xiPXKq_E
+  - id: AID-082
+    subdomain: marginal_impact_forecasting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "Projecting future impact from a charity's historical cost-per-outcome data before committing incremental donations."
+    forbid: "NEVER extrapolate a charity's historical average cost-effectiveness directly to what your next marginal dollar will achieve."
+    why: Historical averages reflect past conditions and sunk budgets rather than marginal expansion economics; without pairing past evidence with forward-looking capacity expectations, donors miss diminishing returns and pay far more per outcome than historical ratios suggest.
+    proof: "Giving What We Can (\"How to find the highest impact charities\"), warning that \"past performance is no guarantee of future results\" applies to charities and evaluators must estimate what the next dollar buys."
+    src: https://www.youtube.com/watch?v=rgZssMf18eM
+  - id: AID-084
+    subdomain: charity_room_for_more_funding
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Donating to a well-known charity, one that recently received large grants, or one targeting a nearly eradicated disease.
+    forbid: DO NOT donate to a historically effective charity without checking its room for more funding, recent major grants, and non-financial bottlenecks.
+    why: If a charity is bottlenecked by a shortage of skilled employees rather than cash, already holds large recent grants relative to your gift, or faces diminishing returns near eradication, new donations fail to expand its top program and get diverted to weaker work or sit underutilized.
+    proof: "Giving What We Can (\"How to find the highest impact charities\"), detailing GiveWell and Animal Charity Evaluators' \"room for more funding\" checks (recent large grants, skilled-staff limits, diminishing returns)."
+    src: https://www.youtube.com/watch?v=rgZssMf18eM
+  - id: AID-097
+    subdomain: aid_absorption_capacity
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating room-for-more-funding gaps in large-scale public health or government-implemented delivery channels.
+    forbid: NEVER deploy large philanthropic grants into proven multilateral health programs without verifying capital rather than state logistics is the bottleneck.
+    why: When cold-chain logistics, clinic staffing, or state bureaucracy are the true bottlenecks, extra philanthropic cash sits unspent or crowds out existing budgets without expanding real coverage.
+    proof: "GiveWell's lookback postmortems documented repeated failures when attempting to fund proven multilateral interventions like broad immunizations and micronutrient delivery because logistics and state execution—not capital—were the primary bottlenecks."
+    src: https://blog.givewell.org/2013/03/21/trying-and-failing-to-find-more-funding-gaps-for-delivering-proven-cost-effective-interventions/
+  - id: AID-098
+    subdomain: rct_replication_methodology
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Translating landmark cluster-randomized trial findings into global mass-treatment policy recommendations.
+    forbid: DO NOT base universal program scaling on secondary health endpoints from a single cluster-RCT before independent re-analysis tests specification sensitivity.
+    why: While primary behavioral outcomes like school attendance may replicate, secondary clinical claims such as anemia reduction can fail under alternative analytical specifications and statistical assumptions.
+    proof: "Aiken, Davey, and colleagues (LSHTM / 3ie) pure replication and re-analysis of Miguel and Kremer's 2004 Kenya school-based deworming cluster-RCT confirmed worm-burden and attendance gains while showing secondary endpoints like anemia prevalence were sensitive to statistical specification choices."
+    src: https://pubmed.ncbi.nlm.nih.gov/26203169/
+  - id: AID-104
+    subdomain: donor_solutionism_capital_allocation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When high-profile endorsements or public-private partnerships accelerate procurement of patented \"silver bullet\" humanitarian technologies"
+    forbid: NEVER commit major scale-up aid funding to bundled single-vendor novelty hardware before verifying output physics and unbundled unit costs against conventional alternatives
+    why: Photogenic donor narratives mask elementary throughput-physics shortfalls and 4x opportunity costs, crowding out proven, locally repairable infrastructure while locking ministries into opaque, uncompetitive vendor bundles.
+    proof: "The Guardian (Nov 24, 2009): backed by a $60M PEPFAR partnership ($10M direct U.S. gov) and celebrity donors, PlayPump's advertised target (2,500 people/pump at Sphere's 15L/day minimum) required 27 hours/day of continuous play (realistic 2h/day serves ~200 people, mismatched with morning/evening draw), while WaterAid noted $14,000/unit (excluding drilling) cost as much as four conventional handpump wells."
+    src: https://www.theguardian.com/commentisfree/2009/nov/24/africa-charity-water-pumps-roundabouts
+  - id: AID-110
+    subdomain: youth_prevention_education
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: School districts or donors fund lecture-style police-led substance-abuse prevention curricula across entire grade cohorts based on intuition and institutional popularity.
+    forbid: DO NOT scale standardized uniformed-officer classroom drug-resistance curricula expecting measurable reductions in adolescent alcohol, tobacco, or illicit drug initiation.
+    why: Didactic lecture formats delivered by authority figures fail to alter peer social norms or refusal-skill self-efficacy under real peer pressure, consuming school instructional hours and prevention budgets with near-zero behavioral effect.
+    proof: "West & O'Neal (2004, American Journal of Public Health 94(6): \"Project D.A.R.E. Outcome Effectiveness Revisited\") meta-analyzed longitudinal D.A.R.E. evaluations and found overall weighted effect sizes across alcohol, tobacco, and illicit drug use were extremely small and statistically nonsignificant."
+    src: https://pubmed.ncbi.nlm.nih.gov/15249310/
+  - id: AID-069
+    subdomain: philanthropic_leverage_calibration
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Benchmarking personal philanthropic impact or overcoming donor paralysis when comparing everyday giving to dramatic altruistic acts.
+    forbid: DO NOT assume extreme bodily sacrifice is uniquely impactful when moderate financial giving to top malaria charities buys equivalent life-years.
+    why: "Fixating on rare heroic sacrifices obscures the life-saving power of modest cash gifts: an anonymous kidney chain enabling four transplants added roughly the same life-years as donating $5,000 to the Against Malaria Foundation."
+    proof: "Peter Singer (TED, \"The why and how of effective altruism\"): quotes Chris Croy's email noting his four-person anonymous kidney donation chain added roughly as many life-years as $5,000 given to the Against Malaria Foundation."
+    src: https://www.youtube.com/watch?v=Diuv3XZQXyc
+  - id: AID-080
+    subdomain: nonprofit_self_evaluation_governance
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "Reviewing a charity's track record after it discloses past operational errors or terminates one of its own programs."
+    forbid: DO NOT penalize or defund a charity for publishing a mistake log or shutting down an underperforming program.
+    why: Every organization makes mistakes; punishing candor selects for nonprofits that hide failures, whereas rigorous charities like Evidence Action publicly terminate high-cost/low-impact programs to redirect resources toward far more cost-effective work.
+    proof: "Giving What We Can (\"How to find the highest impact charities\"), citing Evidence Action's 2019 public program cancellation and public mistake logs kept by GiveWell and Animal Charity Evaluators."
+    src: https://www.youtube.com/watch?v=rgZssMf18eM
+  - id: AID-085
+    subdomain: nonprofit_financial_ratio_screening
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Filtering nonprofits using administrative-to-program expense ratios or rating rules that penalize staff and infrastructure spending.
+    forbid: "NEVER screen or reject charities based on achieving the lowest administrative or \"overhead\" expense ratio."
+    why: "Treating low overhead as a proxy for impact—the \"overhead myth\"—starves charities of skilled talent and reliable infrastructure, lowering total effectiveness; organizations that invest strategically in overhead can save more lives per dollar than low-overhead peers."
+    proof: "Giving What We Can (\"How to find the highest impact charities\"), debunking the \"overhead myth\" via the Charity E vs Charity F example where higher-overhead Charity F saves lives more cost-effectively."
+    src: https://www.youtube.com/watch?v=rgZssMf18eM

@@ -1,0 +1,945 @@
+domain: education_performance
+pillar: 06-biology-and-human
+title: Learning, Academia & Cognition
+focus: Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy
+stats:
+  total: 85
+  code_provable: 0
+  informal_only: 85
+  diamond_s3: 21
+walls:
+  - id: PERF-063
+    subdomain: title_iv_fund_misapplication
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When serving as an officer or management-firm executive overseeing Title IV-insured student loan disbursements under the Higher Education Act (20 U.S.C. § 1097(a)).
+    forbid: NEVER assume that lacking specific intent to injure or defraud shields officers or managers from felony liability for misapplying Title IV student loan funds.
+    why: "Under 20 U.S.C. § 1097(a), felony 'knowing and willfully' misapplication requires only proof of intentional conversion of loan funds to one's own use or a third party's use; specific intent to injure or defraud the United States or any other party is not an element of the offense."
+    proof: Bates v. United States, 522 U.S. 23 (1997)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: PERF-064
+    subdomain: accreditation_dispute_jurisdiction
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When a higher-education institution loses programmatic accreditation (e.g., radiologic technology accreditation revoked by JRCERT) and seeks judicial relief against the accreditor.
+    forbid: DO NOT file third-party claims or challenges against a programmatic accrediting body over loss of accreditation in state or District of Columbia local courts.
+    why: Exclusive subject-matter jurisdiction over disputes between an educational institution and its accrediting agency regarding accreditation revocation is vested in the federal courts, forcing state or local trial courts to dismiss third-party complaints against the accreditor for lack of jurisdiction.
+    proof: Board of Trustees of the University of the District of Columbia v. The Joint Review Committee on Education in Radiologic Technology, No. 14-CV-752 (D.C. 2015)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: PERF-118
+    subdomain: hea_incentive_compensation_ban
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Structuring university vendor contracts where student recruitment compensation scales directly as a percentage of Title IV tuition revenue.
+    forbid: "DO NOT predicate OPM revenue-share economics on percentage-of-tuition recruitment fees remaining exempt under the Higher Education Act's bundled-services guidance."
+    why: The Higher Education Act bans incentive compensation for student recruitment; tuition-share OPMs rely entirely on a narrow sub-regulatory bundled-services exception requiring non-marketing services alongside recruitment. Any regulatory narrowing or Third-Party Servicer reclassification turns the core revenue model into a statutory violation overnight.
+    proof: "U.S. Department of Education scrutiny of the bundled-services exception and Third-Party Servicer rules destabilized 40%-60%+ OPM tuition-share pipelines across higher education, compounding 2U's pre-bankruptcy contract contraction."
+    src: https://static.politico.com/d2/fa/065cfc1d430c97a869e2724267c9/22-12-02-rcs-et-al-to-ed-re-opms.pdf
+  - id: PERF-119
+    subdomain: isa_tila_credit_reclassification
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Offering deferred tuition via income-contingent contracts where maximum repayment caps exceed upfront cash tuition.
+    forbid: NEVER market or structure Income Share Agreements (ISAs) as non-loans or omit Truth in Lending Act (TILA) APR, finance-charge, and prepayment rules.
+    why: Federal and state regulators classify ISAs as consumer credit and private education loans. The spread between the repayment cap and cash tuition constitutes a hidden finance charge requiring TILA/Regulation Z APR disclosures, and payment-cap structures that penalize early high-earning payoffs violate federal prepayment-penalty bans.
+    proof: On September 7, 2021, the CFPB issued a consent order against Better Future Forward ruling its ISAs were private education loans under TILA/Reg Z and that its payment-cap mechanism operated as an unlawful prepayment penalty; in April 2024, the CFPB banned BloomTech and barred CEO Austen Allred from student lending for 10 years.
+    src: https://natlawreview.com/article/cfpb-action-against-student-loan-originator-sends-message-to-income-share-agreement
+  - id: PERF-126
+    subdomain: vocational_licensing_compliance
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Selling tuition-based career, coding, or business-skill cohort programs to students residing in California
+    forbid: DO NOT enroll California residents into high-ticket career, agency, or tech cohort bootcamps assuming short online courses are exempt from state vocational licensing.
+    why: Under Cal. Ed. Code § 94800 et seq., non-exempt online postsecondary training offered to California residents requires BPPE Approval to Operate; operating unlicensed exposes the school to Orders of Abatement, fines, and voided enrollment contracts carrying 100% refund liability.
+    proof: California Private Postsecondary Education Act of 2009 (Cal. Ed. Code § 94800 et seq.) empowers the BPPE to issue Orders of Abatement, heavy administrative fines, and void tuition contracts of unlicensed online programs for full refunds.
+    src: https://www.slegalinc.com/blog/bppe-compliance-california-private-postsecondary-schools
+  - id: PERF-128
+    subdomain: sleep_inertia
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Abrupt awakenings for on-call pages, emergency triage, or post-nap restarts during the first 30 minutes out of sleep regardless of prior sleep sufficiency.
+    forbid: NEVER require immediate high-stakes analytical, clinical, or emergency decisions within 10-30 minutes of waking, even after a full 8-hour sleep.
+    why: Sleep inertia transiently impairs prefrontal executive function and working-memory arithmetic immediately upon waking more severely than 24 hours of total sleep deprivation, creating a silent acute failure window even in well-rested operators.
+    proof: Wertz, Ronda, Czeisler, & Wright (2006, JAMA 295(2):163-164) measured two-digit mental addition immediately after a full 8-hour sleep episode and found cognitive performance was worse than after 24 hours of total sleep deprivation, peaking in the first 3 minutes and dissipating over 10-30 minutes.
+    src: https://www.colorado.edu/today/2006/01/10/grogginess-disorientation-awakening-more-debilitating-sleep-deprivation-according-new-cu
+  - id: PERF-129
+    subdomain: goal_pursuit_motivation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Early phases of identity-linked goals (career transitions, major creative projects, skill mastery) when peers or audiences praise the stated intention.
+    forbid: NEVER encourage students or builders to publicly announce identity-based goals before execution to manufacture social accountability.
+    why: "Social acknowledgment supplies premature symbolic 'social reality' that signals identity completion to the goal system; feeling recognized before doing the work drains motivational drive and widens the intention-behavior gap."
+    proof: Gollwitzer, Sheeran, Michalski, & Seifert (2009, Psychological Science 20(5):612-618), building on Wicklund & Gollwitzer (1982) self-completion theory, showed that publicly acknowledged identity intentions (e.g., becoming a lawyer, psychologist, or scientist) yielded less persistent goal-directed behavior than private or unacknowledged intentions.
+    src: https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2009.02336.x
+  - id: PERF-130
+    subdomain: cognitive_control_suppression
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: High-stakes exams, performances, or fatigued execution where an individual tries to push away thoughts of error, failure, or distraction.
+    forbid: NEVER instruct performers under high cognitive load, time pressure, or stress to actively suppress anxious or distracting thoughts.
+    why: Suppression relies on a capacity-hungry Operating Process (seeking distractions) plus an automatic Monitoring Process (scanning for the forbidden thought). Under stress, fatigue, or load, the Operating Process collapses while the Monitoring Process keeps firing, flooding consciousness with the suppressed target.
+    proof: "Wegner (1994, Psychological Review 101(1):34-52; following the 1987 JPSP 'white bear' study) formalized how mental control pairs an effortful Operating Process with an automatic Monitoring Process, causing suppressed thoughts to rebound with high frequency when cognitive capacity drops."
+    src: https://pubmed.ncbi.nlm.nih.gov/8121959/
+  - id: PERF-132
+    subdomain: practice_scheduling
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Learners achieve near-ceiling accuracy (95%+) during same-day blocked drills on newly introduced formulas or problem types.
+    forbid: NEVER group practice problems of one formula or procedure into contiguous same-type blocks and judge mastery by in-session practice accuracy.
+    why: "Blocking keeps the current solution template resident in working memory, masking the learner's inability to identify which rule applies; on delayed mixed assessments, learners execute procedures correctly but select the wrong formula (discrimination failure)."
+    proof: "Taylor & Rohrer (2010) in Dunlosky et al. (2013): 4th graders practicing prism formulas scored 99% vs. 68% (partial) and 98% vs. 79% (full) under blocked vs. interleaved practice, but reversed 1 day later on a criterion test to 38% (blocked) vs. 77% (interleaved) due to discrimination errors; Rohrer & Taylor (2007) found a 43% delayed-test advantage for interleaving geometric solid volumes despite worse practice scores."
+    src: https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf
+  - id: PERF-135
+    subdomain: retrieval_practice
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A learner or spaced-repetition algorithm retires flashcards from testing upon first correct recall or switches them to passive review only.
+    forbid: NEVER drop an item from future retrieval testing after a learner recalls it correctly once during an acquisition session.
+    why: A single correct recall in acquisition reflects transient contextual accessibility rather than durable consolidation; eliminating subsequent retrieval attempts forfeits the testing effect that slows long-term decay, even when passive re-exposure continues.
+    proof: "Karpicke & Roediger (2008) reviewed in Dunlosky et al. (2013): after undergraduates recalled Swahili-English translations correctly once, pairs moved to study-only cycles dropped to 36% recall 1 week later, whereas pairs kept in continued test-only cycles (with zero additional study) achieved 80% 1-week recall."
+    src: https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf
+  - id: PERF-136
+    subdomain: pretesting_effect
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Introducing dense technical text to novices who lack prior knowledge and will get nearly 90-100% of initial questions wrong.
+    forbid: NEVER withhold pre-lesson test questions until after reading out of concern that failing unfamiliar questions will encode errors or waste study time.
+    why: Attempting to retrieve an answer before instruction triggers semantic search and curiosity priming that potentiates subsequent encoding beyond mere attention direction—even when key text is already italicized or bolded and the initial guess fails completely.
+    proof: "Richland, Kornell, & Kao (2009): in Experiment 1 (N=63), undergraduates answered 95% of pretest questions wrong on a cerebral achromatopsia passage yet outperformed extended-study peers on the final test; in Experiment 2 (N=61, key text italicized), pretested items scored 71% vs. 54% for extended study (d=0.61, p<.022), and Experiment 5 showed answering pretest questions beat memorizing them."
+    src: https://learninglab.uchicago.edu/Pre-Testing_files/RichlandKornellKao.pdf
+  - id: PERF-137
+    subdomain: metacognitive_calibration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Comparing polished, fluent lectures against active-learning classrooms where students wrestle with problems and complain they learned less.
+    forbid: NEVER rely on student end-of-class ratings of perceived learning or lecture clarity as a valid indicator of actual instructional effectiveness.
+    why: "Increased cognitive load and productive struggle during active problem-solving feel slow and disfluent, causing learners to misinterpret mental friction as poor instruction while misreading an instructor's smooth delivery as their own conceptual mastery."
+    proof: "Deslauriers, McCarty, Miller, & Kestin (2019), PNAS: in a randomized crossover study in large Harvard introductory physics courses, students in active-learning sections scored nearly half a standard deviation higher on objective tests (p < 0.001) than in fluent lectures by top-rated instructors, yet reported lower feelings of learning and preferred passive lectures."
+    src: https://www.pnas.org/doi/10.1073/pnas.1821936116
+  - id: PERF-139
+    subdomain: mnemonic_decoding
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Learners link foreign words to acoustic English keywords via interactive mental images and outperform rote study on same-day recall tests.
+    forbid: NEVER assume that keyword-mnemonic imagery advantages observed on immediate vocabulary quizzes will persist without accelerating long-term forgetting.
+    why: "Earlier delayed advantages were artifacts of retrieval practice from immediate tests; over longer delays, learners struggle to decode the interactive image back into the exact target word (e.g., confusing 'molar', 'tooth', 'pliers', and 'enamel'), causing faster forgetting than rote rehearsal once initial mastery is equated."
+    proof: "Wang, Thomas, & Ouellette (1992) and Wang & Thomas (1995) reviewed in Dunlosky et al. (2013): when immediate and delayed tests were given to separate groups, the keyword-mnemonic benefit disappeared on delay; when immediate-test accuracy was equated via extra rote practice, rote repetition yielded significantly higher delayed-test recall than keyword mnemonics."
+    src: https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf
+  - id: PERF-140
+    subdomain: practice_scheduling
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Multi-week intervals between practice sessions cause visible forgetting at the start of each session compared to daily or back-to-back drills.
+    forbid: NEVER compress the spacing lag between training sessions merely because longer gaps cause heavier intersession forgetting and lower session-start scores.
+    why: Back-to-back or short-lag sessions allow effortless retrieval from residual contextual cues, producing deceptive ceiling accuracy during training; long lags force effortful retrieval and contextual re-encoding upon partial forgetting, yielding superior post-training durability.
+    proof: "Bahrick (1979) in Dunlosky et al. (2013): across 6 relearning sessions of Spanish translations separated by 0, 1, or 30 days, the 30-day group showed the highest intersession forgetting and never reached the 0-day/1-day training ceiling, yet achieved the highest retention 30 days after the final session."
+    src: https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf
+  - id: PERF-142
+    subdomain: cognitive_load_instruction
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Learners advance from novice to intermediate/expert proficiency within a curriculum that keeps delivering the same worked-example support.
+    forbid: NEVER continue assigning full step-by-step worked examples or guided scaffolds once learners have built foundational domain schemas.
+    why: Worked examples act as a substitute executive schema for novices, but once learners hold internal schemas, forcing them to reconcile redundant external steps consumes working memory and actively degrades learning relative to unguided problem-solving.
+    proof: "Kalyuga (2007), Educational Psychology Review Table 1: worked examples vs. problem-solving/exploratory tasks helped novices (Tuovinen & Sweller 1999: d=+0.91, N=17; Kalyuga & Sweller 2004: d=+1.20, N=21; Kalyuga et al. 2001a: d=+0.69, N=17) but reversed to negative effects for experts (d=-0.79, d=-0.31, d=-0.33)."
+    src: https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf
+  - id: PERF-143
+    subdomain: cognitive_load_instruction
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Technical manuals, animated tutorials, or training simulations serve both novices and experienced practitioners with identical annotated displays.
+    forbid: NEVER leave embedded explanatory text, narrated explanations, or iconic aids attached to diagrams and simulations for experienced operators.
+    why: Experienced learners automatically activate schematic mental models from bare diagrams or symbols; forcing them to co-process redundant embedded text, audio narration, or concrete icons creates split-attention and redundancy cognitive load that impairs performance.
+    proof: "Kalyuga (2007) Table 1: embedded diagram text helped novices (Kalyuga et al. 1998: d=+1.67 operation, d=+1.89 fault-finding, N=17) yet harmed experts (d=-0.44, d=-0.88, N=30); narrated animations flipped from d=+1.18 (novices) to d=-0.62 (experts); iconic vs. symbolic simulations flipped from d=+1.60 (N=64) to d=-1.39 (N=63), a 2.99 swing."
+    src: https://www.uky.edu/~gmswan3/EDC608/Kalyuga2007_Article_ExpertiseReversalEffectAndItsI.pdf
+  - id: PERF-144
+    subdomain: motor_skill_feedback
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Simulators or coaches deliver immediate error feedback after every trial because 100% feedback maximizes acquisition-phase accuracy.
+    forbid: NEVER supply corrective post-trial Knowledge of Results (KR) on 100% of practice trials when training motor or procedural skills for unguided autonomy.
+    why: Continuous external feedback induces guidance dependency that bypasses internal error-detection, proprioceptive calibration, and trial-to-trial motor stability; once external feedback is removed in real-world execution, skill accuracy drops below reduced-feedback peers.
+    proof: "Winstein & Schmidt (1990), Wulf & Schmidt (1989), and PMC7205416: reducing post-trial KR to 50% or 67% degraded acquisition accuracy in humans compared to 100% KR yet produced superior skill retention and transfer without KR; extended operant autonomy testing similarly showed 67% KR outperformed both 100% KR and 0% KR."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC7205416/
+  - id: PERF-145
+    subdomain: avalanche_education_design
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When training intermediate or advanced operators who have technical competence to justify high-hazard terrain access.
+    forbid: NEVER design risk-management curricula around snowpack theory or trap taxonomies alone without rigid pre-committed decision rules.
+    why: Technical knowledge without forced decision gates expands terrain mobility into higher-consequence zones while leaving heuristic vulnerability intact; among victims, the correlation between FACETS cues and hazard exposure nearly doubles with advanced training.
+    proof: McCammon (Avalanche News No. 68, 2004, N=715 US accidents, 1972-2003) reported Spearman correlations between FACETS cue counts and hazard exposure rising monotonically from r=0.29 (None, N=164) and r=0.35 (Basic, N=134) to r=0.56 (Advanced, N=72, p<0.001).
+    src: https://canyonguidesinternational.org/wp-content/uploads/2026/03/heuristic-traps.pdf
+  - id: PERF-053
+    subdomain: grant_compliance_liability
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When you learn during or after your PhD that your advisor falsified mandatory inter-institutional or industry exchange paperwork on the grant that funded you.
+    forbid: DO NOT report multi-year research grant fraud in which you were a funded participant before retaining an independent lawyer.
+    why: Having willingly accepted salary and participated in the fraudulent grant structure over a prolonged period exposes you personally as a party to the fraud; whistleblower protections vary widely by jurisdiction and rarely grant automatic immunity, whereas confessing unrepresented—or waiting until auditors uncover it independently—can leave you facing charges.
+    proof: "Academia.SE #51305 (\"Grant fraud, should I bust my PhD advisor?\")"
+    src: https://academia.stackexchange.com/questions/51305/grant-fraud-should-i-bust-my-phd-advisor
+  - id: PERF-141
+    subdomain: instructional_design
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: "Curriculum designers administer VARK or sensory-preference quizzes and route 'visual' vs. 'auditory' students to different media tracks."
+    forbid: "NEVER classify learners by sensory learning-style preferences (VARK) to tailor instructional presentation to each student's preferred modality."
+    why: Self-reported modality preferences do not generate the disordinal interaction required for meshing; matching presentation to content structure (e.g., spatial diagrams for geometry) and prior knowledge drives learning, while modality-matching misallocates instructional resources.
+    proof: "Pashler, McDaniel, Rohrer, & Bjork (2008), Psychological Science in the Public Interest (PMID 26162104): systematic review of studies testing the meshing hypothesis with crossover assignment found virtually zero supporting evidence, with multiple properly controlled experiments flatly contradicting learning-style matching."
+    src: https://pubmed.ncbi.nlm.nih.gov/26162104/
+  - id: PERF-016
+    subdomain: anti_doping_policy
+    tier: B
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or evaluating competitive suspension durations following anabolic-steroid-assisted training.
+    forbid: DO NOT set short competitive exclusion periods after anabolic steroid doping on the assumption that subsequent inactivity and mass loss erase the unfair advantage.
+    why: Anabolic steroids facilitate the addition of extra myonuclei to muscle fibers; because those myonuclei resist apoptosis and remain intact through prolonged disuse atrophy, the doped athlete retains an elevated cellular substrate for rapid hypertrophy upon returning to training.
+    proof: In vivo muscle-fiber imaging study demonstrating long-term nuclear permanency through severe disuse atrophy, explicitly cited as invalidating short exclusion periods after steroid doping offenses.
+    src: https://fitness.stackexchange.com/a/22310
+  - id: PERF-001
+    subdomain: biomechanics_training
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When knees buckle as the body approaches 0° (parallel to the floor) during standard floor push-ups.
+    forbid: DO NOT regress to knee push-ups when your knees collapse near the bottom of a full push-up.
+    why: At 0° horizontal alignment, upper and lower extremity weights act perpendicular to alignment, maximizing the gravitational moment at the knee and placing peak demand on the single-joint quadriceps (vastus lateralis, vastus medialis, vastus intermedius). Dropping to the knees removes this lever arm and bypasses knee-extensor recruitment entirely, whereas adjustable incline push-ups preserve posture and recruitment while scaling load.
+    proof: Biomechanical torque analysis showing peak knee moment occurs at 0° parallel alignment and explaining why knee push-ups circumnavigate vasti weakness instead of progressively loading it.
+    src: https://fitness.stackexchange.com/a/42518
+  - id: PERF-065
+    subdomain: nonprofit_conversion_tax_exemption
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a private proprietary business or technical school reorganizes into a nonprofit college while leasing and renovating campus real estate owned by a company formed by its founders.
+    forbid: DO NOT treat prior proprietary status or a lease with a founder-owned land company as automatically disqualifying a reorganized college from purely public charity property-tax exemption.
+    why: "Even where a college evolved from a proprietary school with non-transferable credits and leased a heavily renovated building from its founders' land company (with third-party tenant renovations credited against rent), the reorganized institution can still legally qualify for realty tax-exempt status as a purely public charity."
+    proof: Point Park Junior College v. Board of Property Assessment (Pa. Commw. Ct. 1976)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: PERF-068
+    subdomain: student_loan_citizenship_fraud
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When an applicant who is not a U.S. citizen, national, or qualifying resident alien completes federal guaranteed student loan applications restricted to those statuses.
+    forbid: NEVER misstate U.S. citizenship on government-guaranteed student loan applications under the assumption that avoiding false-citizenship prosecution prevents felony conviction.
+    why: Even if a trial court grants acquittal on 18 U.S.C. § 911 charges for falsely representing U.S. citizenship, incorrectly identifying as a U.S. citizen on guaranteed student loan applications independently supports a felony jury conviction under 18 U.S.C. § 1001 for knowingly and willfully falsifying a material fact within federal agency jurisdiction.
+    proof: United States v. Atiyeh A. Salem, 762 F.2d 1013 (6th Cir. 1985)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: PERF-069
+    subdomain: title_iv_rulemaking_evidence
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When the D.C. Circuit remands Department of Education Title IV regulations (such as compensation rules governing for-profit colleges) for a reasoned explanation.
+    forbid: NEVER rely on unsubstantiated assertions in a supplemented regulatory preamble to defend Department of Education Title IV rules following a judicial remand.
+    why: Supplementing a regulatory preamble on remand without supporting the Title IV restrictions with actual record evidence and substantiated assertions fails judicial review under the reasoned-explanation mandate, resulting in summary judgment against the Department of Education.
+    proof: Association of Private Sector Colleges and Universities v. Duncan, No. 14-277 (D.D.C. 2014)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: PERF-070
+    subdomain: higher_ed_tax_exemption
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a dormitory-like facility owned by a Texas higher education facility authority houses non-college kids and teens attending university-sponsored summer instructional camps under a categorically worded exemption statute.
+    forbid: "DO NOT challenge a higher education facility authority's statutory property-tax exemption on the ground that housing summer camp youths breaches an implied exclusive-use condition."
+    why: "Where the property-tax exemption statute is drafted categorically without conditional use restrictions, allowing summer campers in otherwise vacant rooms violates no statutory condition, so an appraisal district's implied exclusive-use forfeiture argument fails as a matter of law."
+    proof: Texas Student Housing Authority v. Brazos County Appraisal District and Appraisal Review Board for Brazos County Appraisal District, No. 13-0593 (Tex. Apr. 24, 2015) (Willett, J.)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: PERF-120
+    subdomain: isa_servicing_counterparty_risk
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Running university or bootcamp ISA programs where origination, compliance, and servicing are outsourced to a specialty ISA intermediary.
+    forbid: DO NOT anchor institutional tuition-financing pipelines on specialized third-party ISA originators/servicers that operate outside state student-loan licensing.
+    why: "Once state financial regulators like California's DFPI classify ISAs as private student loans, specialty ISA servicers face unlicensed-lending enforcement and exit the market. Traditional licensed student-loan servicers lack underwriting templates for income-share originations, freezing new student enrollment financing overnight."
+    proof: When regulatory pressure from the CFPB, FTC, and California DFPI forced premier ISA manager Vemo Education to disband operations, Purdue University had to pause new Back a Boiler ISA enrollments in June 2022 because replacement servicer Launch Servicing did not support new originations.
+    src: https://www.edsurge.com/news/2022-06-24-purdue-university-suspends-income-share-agreements-its-loan-alternative
+  - id: PERF-121
+    subdomain: state_postsecondary_licensure_trap
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Launching remote or hybrid coding bootcamps or career academies enrolling residents of states with active private postsecondary regulators.
+    forbid: NEVER enroll tuition-paying vocational or online bootcamp cohorts in strict regulatory states before securing formal state postsecondary approval.
+    why: State regulators assert jurisdiction over paid vocational training regardless of online delivery or deferred-tuition labels. Operating unapproved triggers cease-and-desist orders, administrative penalties, and unenforceable tuition contracts—halting enrollments or forcing state-by-state exclusions.
+    proof: "California's Bureau for Private Postsecondary Education (BPPE) fined Lambda School (later BloomTech) $75,000 in 2019 with an order to cease operations until registered, forcing compliance delays and structural ISA modifications in California."
+    src: https://www.highereddive.com/news/running-without-state-approval-lambda-school-shows-challenge-of-regulating/570906/
+  - id: PERF-122
+    subdomain: title_iv_90_10_revenue_cap
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When modeling unit economics, student mix, or revenue compliance for a proprietary (for-profit) college or vocational school.
+    forbid: NEVER count VA GI Bill, DoD Tuition Assistance, or other non-Title IV federal education grants toward the 10% non-federal revenue cushion at a for-profit college.
+    why: Following the American Rescue Plan Act of 2021 effective for fiscal years beginning on or after January 1, 2023, the 90/10 numerator under 34 CFR § 668.28 expanded from Title IV aid alone to all federal educational assistance funds. Proprietary schools that relied on military and veteran tuition to fill the 10% non-federal bucket immediately breach the cap, and failing for two consecutive fiscal years strips Title IV eligibility for at least two subsequent fiscal years.
+    proof: American Rescue Plan Act of 2021 and 34 CFR § 668.28 rulemaking effective for fiscal years starting on or after Jan 1, 2023, closing the GI Bill/DoD TA loophole and mandating automatic 2-year Title IV loss after two consecutive years >90% federal revenue.
+    src: https://ed.cooley.com/2025/07/18/ed-revises-its-interpretation-of-90-10-rule/
+  - id: PERF-123
+    subdomain: gainful_employment_d_e_cutoffs
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When launching or repricing proprietary degree programs or nonprofit/public certificate programs governed by 34 CFR Part 668 Subparts Q and S.
+    forbid: DO NOT price career-college or certificate programs above regional graduate earnings capacity assuming federal loan limits will absorb tuition inflation.
+    why: "Under the Gainful Employment rules effective July 1, 2024, a program fails if estimated annual loan payments exceed BOTH 8% of completers' median annual earnings AND 20% of discretionary earnings (annual earnings minus 150% of the federal poverty guideline), OR if graduates fail the Earnings Premium test against adults aged 25-34 with only a high school diploma. Failing either measure in two out of any three consecutive award years strips Title IV eligibility from that entire program."
+    proof: U.S. Department of Education October 2023 Financial Value Transparency and Gainful Employment rule (34 CFR Part 668 Subparts Q & S, effective July 1, 2024), establishing the 8%/20% D/E thresholds, HS-graduate earnings premium baseline, and 2-of-3-year Title IV loss.
+    src: https://www.federalregister.gov/documents/2024/12/31/2024-31271/financial-value-transparency-and-gainful-employment-earnings-thresholds-for-calculation-year-2024
+  - id: PERF-125
+    subdomain: cohort_default_rate_cliffs
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When underwriting student-outcomes risk or enrollment growth in high-debt, low-completion certificate or associate programs.
+    forbid: DO NOT expand high-attrition, open-enrollment Title IV borrowing without monitoring trailing 3-year Cohort Default Rates against the 30% and 40% statutory caps.
+    why: Under 34 CFR Part 668 Subpart N, a single-year Cohort Default Rate exceeding 40% strips Direct Loan eligibility 30 days after notice, while a CDR >= 30% for three consecutive years terminates both Direct Loans and Pell Grants for the remainder of that fiscal year plus two subsequent fiscal years. Because default cohorts lag enrollment by years, aggressive recruiting in Year 1 silently detonates Title IV eligibility years later.
+    proof: "34 CFR Part 668 Subpart N statutory Cohort Default Rate sanctions: >40% for 1 year causes Direct Loan loss within 30 days of notice; >=30% for 3 consecutive years triggers loss of Direct Loans and Pell Grants for the notice year plus two subsequent fiscal years."
+    src: https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-N
+  - id: PERF-127
+    subdomain: sleep_scheduling_capacity
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Multi-week cramming, sprint, or rotation blocks extending waking hours beyond 18h/day under the belief that initial fatigue fades with habit.
+    forbid: DO NOT design multi-week study, residency, or shift schedules at 6 hours of sleep/night assuming humans physiologically adapt to shorter sleep.
+    why: Neural circuits governing sustained attention do not adapt to chronic wake extension; every successive night adds unrecovered wakefulness debt in a cumulative dose-response curve, causing performance to degrade steadily across weeks rather than stabilizing.
+    proof: Van Dongen et al. (2003, Sleep 26(2):117-126) tracked 14 consecutive nights of 6h and 4h sleep restriction and observed zero neurobehavioral adaptation on the Psychomotor Vigilance Test, with cumulative wakefulness deficits reaching 24h and ~48h total-sleep-deprivation equivalence by day 14.
+    src: https://www.med.upenn.edu/uep/assets/user-content/documents/Van_Dongen_Dinges_Sleep_26_3_2003.pdf
+  - id: PERF-131
+    subdomain: task_switching_cognition
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Interleaved work or study blocks where practitioners jump from an unresolved, unclosed problem directly into another demanding cognitive task.
+    forbid: NEVER schedule rapid back-to-back context switches out of unfinished cognitive work assuming attention resets cleanly at task boundaries.
+    why: "Unfinished tasks leave active 'attention residue' tethered to the interrupted cognitive loop; even after physically switching to Task B, working-memory bandwidth remains partitioned on Task A, depressing analytical performance on the new task."
+    proof: "Leroy (2009, Organizational Behavior and Human Decision Processes, 'Why is it so hard to do my work? The challenge of attention residue when switching between work tasks') showed that transitioning from an unfinished Task A to Task B leaves cognitive attention stuck on Task A and degrades Task B performance."
+    src: https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html
+  - id: PERF-133
+    subdomain: diagnostic_training
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing medical, perceptual, or inductive classification curricula where grouping exemplars by disease or category feels cleaner and less confusing.
+    forbid: NEVER sequence visual or diagnostic training cases one category at a time when trainees must later classify novel out-of-sample cases.
+    why: Consecutive same-category exemplars highlight within-category similarities while obscuring subtle inter-category boundaries; interleaving forces side-by-side discriminative comparison in working memory and repeated retrieval of diagnostic criteria from long-term memory.
+    proof: "Hatala et al. (2003) cited in Dunlosky et al. (2013): medical students trained to diagnose myocardial infarction, ventricular hypertrophy, bundle branch blocks, and ischemia scored 47% accuracy on novel criterion ECGs after interleaved practice versus 30% after blocked practice; Kornell & Bjork (2008) similarly showed interleaving improved inductive classification of unseen artist styles."
+    src: https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf
+  - id: PERF-134
+    subdomain: retrieval_practice
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Learners cram or reread passages multiple times, score high on a quiz 5 minutes later, and express high subjective confidence in retention.
+    forbid: NEVER evaluate study strategies using immediate post-study tests or learner confidence ratings, and DO NOT substitute extra reading passes for retrieval tests.
+    why: Repeated restudying inflates short-term perceptual fluency and working-memory familiarity—producing high immediate recall and overconfidence—while leaving long-term retrieval pathways weak; effortful recall directly modifies memory traces via elaborative retrieval cues and slows 1-week forgetting.
+    proof: "Roediger & Karpicke (2006) Experiment 2: college students who read science passages an average of 14.2 times without testing reported higher confidence than tested peers, yet recalled only 40% 1 week later versus 61% for students who read only 3.4 times and took repeated recall tests without feedback."
+    src: https://www.psychologicalscience.org/observer/test-enhanced-learning
+  - id: PERF-138
+    subdomain: study_strategies
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Students mark sentences throughout dense readings and later review only those highlighted spans before synthesis or inference exams.
+    forbid: NEVER rely on highlighting or underlining textbook passages when learners must draw cross-concept inferences rather than recall isolated facts.
+    why: Highlighting induces a perceptual isolation effect that locks attention onto discrete marked sentences while suppressing relational processing across paragraphs, leaving learners with fragmented factual memory and impaired ability to connect ideas across the text.
+    proof: "Peterson (1992) reviewed in Dunlosky et al. (2013): education majors who underlined a 10,000-word history chapter for 90 minutes and reviewed their marked texts scored similarly on 20 factual items after 2 months, but performed worse on 20 cross-text inference items than read-only controls; Fowler & Barker (1974) also found zero overall 54-item gain with costs to unmarked material."
+    src: https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf
+  - id: PERF-146
+    subdomain: mooc_completion_attrition
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When open online courseware scales to millions of learners via asynchronous video lectures lacking cohort pacing, human tutoring, or structured accountability.
+    forbid: NEVER expect free self-paced MOOC video lectures and automated grading to achieve scalable credential completion without cohort accountability and instructor feedback.
+    why: Six years of platform R&D and course optimization failed to move completion rates upward because passive self-service content lacks the social commitment, timely human feedback, and institutional scaffolding needed to convert learner time into labor-market credentials.
+    proof: "In their January 2019 Science study of 6 years of HarvardX and MITx edX courses (2012–2018; 5.63 million learners, 12.67 million registrations), Justin Reich and José A. Ruipérez-Valiente documented that overall completion rates failed to improve and dropped from ~6% (2014–15) to 3.13% (2017–18), while even fee-paying 'verified' track completion fell from 56% (2016–17) to 46% (2017–18)."
+    src: https://www.insidehighered.com/digital-learning/article/2019/01/16/study-offers-data-show-moocs-didnt-achieve-their-goals
+  - id: PERF-002
+    subdomain: academia:peer-review
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When results from your previously rejected manuscript later appear nearly verbatim in another paper after blind peer review.
+    forbid: DO NOT report suspected referee plagiarism to a different journal editor or without dated copies of all prior submission correspondence.
+    why: "Under blind refereeing, only the original handling editor knows the referee's identity and will not disclose it; approaching without dated correspondence—or contacting an editor who is unconvinced or personally close to the referee—can cause the editor to dismiss the claim and brand you a 'bad, crazy person' across editorial networks."
+    proof: "Top answer [95↑]: 'write a formal letter to the journal editor who handled your submission. (Make sure it is the same editor.) Give all the relevant details, including dated copies of all correspondence... Perhaps the worst thing that could happen is the editor does not believe your story... and tells other editors and referees that you are a \\\"bad, crazy person.\\\" Or the editor does believe your story but is a close friend of the erring referee'"
+    src: https://academia.stackexchange.com/a/3125
+  - id: PERF-003
+    subdomain: academia:publishing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When submitting or citing quantitative derivations in applied fields (such as medical or metabolic research) whose reviewers may lack formal mathematical training.
+    forbid: DO NOT treat peer-reviewed publication in an applied domain journal as proof that a mathematical formulation is novel outside that specialty.
+    why: "Domain reviewers and editors may not recognize elementary textbook mathematics, and journals that screen only for internal correctness rather than cross-disciplinary originality allow known basics to be published as 'new' models, inviting public academic ridicule."
+    proof: "Tai (1994) published the elementary trapezoidal rule as 'A Mathematical Model for the Determination of Total Area Under Glucose Tolerance and Other Metabolic Curves' in Diabetes Care (17, 152–154), passing colleagues, editors, and reviewers because practitioners in the field lacked calculus familiarity and the journal did not enforce cross-field innovation standards."
+    src: https://academia.stackexchange.com/a/9610
+  - id: PERF-004
+    subdomain: advisor
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a dependent PhD student (especially an international student) faces advisor power abuse or research scope bait-and-switch.
+    forbid: DO NOT avoid consulting a university ombudsperson about advisor power abuse out of fear that they will act without your consent or require fluency in the local host-country language.
+    why: University ombudspersons are bound by confidentiality (similar to attorneys and doctors) and trained to de-escalate asymmetrical dependency conflicts without unilateral escalation; assuming otherwise traps the student in an abusive mismatch when neutral, confidential, English-accessible mediation is available.
+    proof: An English-speaking bioinformatics PhD student in Germany hesitated to report an advisor who forced wet-lab mouse killing, fearing language barriers and PhD termination; university ombudspersons operate under confidentiality, use English or interpreters in European research hubs, and act only with student consent barring severe harm or legal mandates.
+    src: https://academia.stackexchange.com/a/67928
+  - id: PERF-005
+    subdomain: citations
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When referencing self-developed research software in a thesis, paper, or BibTeX bibliography.
+    forbid: DO NOT cite only an unpinned GitHub repository URL in a thesis or paper when an associated publication exists (or without specifying a commit hash or DOI).
+    why: "Academic evaluation metrics reward formal publications rather than standalone code links (\"all that counts\"), so omitting the related paper forfeits career credit, while citing a mutable repository URL without a pinned commit hash or DOI fails to freeze the exact code version referenced."
+    proof: "When citing a self-authored Fortran library on GitHub, the answer warns to also cite any related publication (\"in the current academic system it is all that counts\"), include a specific commit hash in the BibTeX entry, and assign a DOI to the target commit."
+    src: https://academia.stackexchange.com/a/14015
+  - id: PERF-007
+    subdomain: grant-compliance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: After having knowingly participated over a prolonged period in academic grant fraud under a PI or advisor.
+    forbid: DO NOT self-report or blow the whistle on grant fraud in which you actively participated before consulting an independent real lawyer—and DO NOT stay silent hoping it remains hidden.
+    why: Reporting without legal counsel risks unshielded self-incrimination under jurisdictions without strict co-participant immunity, whereas staying silent forfeits cooperating-defendant leverage and leaves you maximally exposed if investigators uncover the fraud independently.
+    proof: For a former student who participated in prolonged grant fraud under an advisor, the explicit warning is to get a real lawyer first because whistleblower laws rarely guarantee protection, while waiting for the scheme to be exposed independently puts the participant in a much worse legal position.
+    src: https://academia.stackexchange.com/a/51312
+  - id: PERF-009
+    subdomain: peer-review
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When invited to peer-review a competing group's submission that overlaps with your own unpublished manuscript."
+    forbid: NEVER accept a peer-review assignment for a manuscript that independently duplicates your own unpublished work-in-progress, and DO NOT study the manuscript in detail before recusing yourself.
+    why: Reviewing a direct competitor creates an immediate conflict of interest (including reluctance to write an objective critique due to future relationship risk), and reading the confidential manuscript in detail risks cross-contaminating your own unpublished paper with ideas from the submission, compromising ethical independence and publishability.
+    proof: "A researcher writing \"paper A\" received \"paper B\" covering the same results to review and worried about future relations with the competing group; the guidance is to not study paper B in detail, immediately withdraw with full explanation to the editor, and avoid using anything from paper B to improve paper A."
+    src: https://academia.stackexchange.com/a/80597
+  - id: PERF-052
+    subdomain: research_ip_theft
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When an advisor with overseas industry ties files a translated patent containing your published PhD paper figures and equations while omitting you as inventor.
+    forbid: NEVER confront an advisor informally or stay silent when you discover your published thesis diagrams and equations filed in a foreign corporate patent without your name.
+    why: Treating cross-border IP appropriation quietly lets the external company and supervisor lock in commercial patent rights unchallenged; you must immediately escalate to the faculty or department head for academic integrity proceedings and engage university legal counsel to dispute the patent.
+    proof: "Academia.SE #135907 (\"My research paper filed as a patent in China by my Chinese supervisor without me as inventor\")"
+    src: https://academia.stackexchange.com/questions/135907/my-research-paper-filed-as-a-patent-in-china-by-my-chinese-supervisor-without-me
+  - id: PERF-058
+    subdomain: academic_doxxing_mitigation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a vindictive former partner has previously leaked your intimate photos with your identity and threatens to link them to your university bio page.
+    forbid: "DO NOT rely on a legal name change on transcripts and faculty bios alone to neutralize an ex-partner's revenge-porn harassment in an academic career."
+    why: While registrars readily reissue transcripts under a new name and faculty hiring committees typically act professionally, risk-averse university administrators and undergraduate students you teach create severe vulnerability, and an obsessive abuser can re-link the images to your new name unless stopped via copyright DMCA takedowns and restraining orders.
+    proof: "Academia.SE #79680 (\"Can leaked nude pictures damage one's academic career?\")"
+    src: https://academia.stackexchange.com/questions/79680/can-leaked-nude-pictures-damage-ones-academic-career
+  - id: PERF-077
+    subdomain: cognitive_mode_switching
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When learning a novel concept or debugging a problem where familiar mental patterns fail to reach the solution.
+    forbid: DO NOT keep grinding in tight focused mode when you get stuck trying to understand a new concept or solve an unfamiliar problem.
+    why: "Focused mode forces thoughts along pre-existing, tightly spaced neural pathways (\"close rubber bumpers\"), physically blocking access to distant patterns until you disengage attention and let diffuse resting networks explore wider connections in the background."
+    proof: "Barbara Oakley (TEDxOaklandUniversity, \"Learning how to learn\") contrasting focus-mode vs. diffuse-mode pinball pathways and citing Salvador Dali's key-drop and Thomas Edison's chair-nap techniques."
+    src: https://www.youtube.com/watch?v=O96fE1E-rf8
+  - id: PERF-081
+    subdomain: quantitative_problem_spacing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When working through sequential problem sets in technical subjects such as calculus, physics, or engineering.
+    forbid: NEVER solve a math, science, or engineering homework problem just once and put it away as finished.
+    why: Solving a problem a single time only exercises short-term context while steps are fresh; like singing a song once, it fails to build procedural fluency, causing solutions to break down days later under timed test pressure.
+    proof: "Barbara Oakley (TEDxOaklandUniversity, \"Learning how to learn\") instructing students to re-work homework problems several times over several days until the solution flows like a song from memory."
+    src: https://www.youtube.com/watch?v=O96fE1E-rf8
+  - id: PERF-082
+    subdomain: conceptual_mastery_consolidation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a lecture explanation or worked example clicks immediately and you feel ready to move on to the next chapter.
+    forbid: DO NOT stop practicing once a concept makes sense intellectually and mistake initial understanding for durable mastery.
+    why: Understanding alone without active repetition and practice across varied circumstances leaves neural pathways too fragile to retrieve or apply independently, creating false confidence that collapses during exams or real problem solving.
+    proof: "Barbara Oakley (TEDxOaklandUniversity, \"Learning how to learn\") explicitly cautioning learners against the erroneous idea that understanding alone builds mastery."
+    src: https://www.youtube.com/watch?v=O96fE1E-rf8
+  - id: PERF-083
+    subdomain: interleaved_flashcard_testing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When preparing for cumulative exams or drilling foundational concepts in quantitative and technical disciplines.
+    forbid: DO NOT review flashcards in a fixed sequence or a single static room, and DO NOT skip flashcards for math and science concepts.
+    why: Studying cards in a fixed order and constant environment binds recall to sequence and environmental cues rather than the concept itself, whereas mixing flashcards up across different places and subjects forces robust context-independent retrieval.
+    proof: "Barbara Oakley (TEDxOaklandUniversity, \"Learning how to learn\") advising students to make flashcards even in math and science, mix them up, and study them in different places."
+    src: https://www.youtube.com/watch?v=O96fE1E-rf8
+  - id: PERF-088
+    subdomain: knowledge_schema_encoding
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When reading dense technical pages or taking in new concepts that you must retain and apply days or months later.
+    forbid: DO NOT read or consume new information through shallow, isolated processing without actively linking concepts into an interconnected knowledge schema.
+    why: The brain treats disconnected facts as an energy waste and prunes them aggressively—often causing you to forget half a page in under a minute before reaching the bottom—whereas integrating facts into a dense conceptual web signals value and preserves long-term memory.
+    proof: "Justin Sung (\"Learn to Learn in 46 Minutes\") explaining why shallow processing causes forgetting within under a minute while schema-building deep processing drives top achiever retention."
+    src: https://www.youtube.com/watch?v=dYRmZdwi9mo
+  - id: PERF-093
+    subdomain: learning_science_evaluation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When adopting study techniques from university learning centers, educator blogs, or popular 'evidence-based' guides."
+    forbid: "DO NOT accept study advice labeled 'evidence-based' or official university study guides at face value without auditing their scope."
+    why: Up to 98% of teacher training curriculums globally contain scientifically outdated or inaccurate learning information, and popular advice recycles a narrow slice of studies, causing misguided effort and demotivation.
+    proof: "Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 2), citing research that up to 98% of teacher training curriculums globally include scientifically outdated or inaccurate information."
+    src: https://www.youtube.com/watch?v=eNu-pEHvZd4
+  - id: PERF-095
+    subdomain: pedagogical_research_translation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When mining academic learning-science papers to build personal study workflows.
+    forbid: DO NOT apply teacher-oriented education research directly to your solo study routine without translating it for learner-side execution.
+    why: "Most learning research studies how teachers instruct or investigates theory for research's sake rather than learner behavior; executing a nuanced finding in the wrong context turns a powerful principle into a useless time sink."
+    proof: "Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 2), explaining that only a tiny fraction of learning science targets what learners do and misapplying nuances makes techniques a waste of time."
+    src: https://www.youtube.com/watch?v=eNu-pEHvZd4
+  - id: PERF-097
+    subdomain: mastery_taxonomy_assessment
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When preparing for competitive exams, clinical application, or technical promotions using memorization drills.
+    forbid: DO NOT equate high long-term recall of hundreds of facts with functional mastery or readiness for high-stakes evaluation.
+    why: "High retention of 300 isolated facts turns you into a fact-regurgitation machine at the bottom of Bloom's and SOLO taxonomies, leaving you unable to evaluate relative importance or select contextually appropriate actions."
+    proof: "Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 3), using Bloom's revised taxonomy and SOLO taxonomy to contrast memorizing 300 facts with contextual evaluation and mastery."
+    src: https://www.youtube.com/watch?v=eNu-pEHvZd4
+  - id: PERF-098
+    subdomain: relational_concept_mapping
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When learning complex technical, medical, or academic systems where multiple concepts combine to solve problems.
+    forbid: NEVER study multi-concept domains by mastering each concept inside a standalone silo before mapping their sequence and interactions.
+    why: Complex problem solving fails if you miss concept ordering, interactions, or relative priority; siloed mastery traps you at a low knowledge tier and prevents you from even identifying the right questions about relational gaps.
+    proof: "Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 4), explaining that solving complicated problems requires getting concept sequence, interactions, and gap-identifying questions right."
+    src: https://www.youtube.com/watch?v=eNu-pEHvZd4
+  - id: PERF-099
+    subdomain: schema_driven_retention
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When needing both durable recall and deep understanding within real-world time constraints.
+    forbid: DO NOT separate memory retention drills from deep schema integration as two sequential phases when studying under tight deadlines.
+    why: Splitting rote retention from conceptual synthesis doubles your workload and breaks under time pressure; human cognitive architecture and schema theory show that building deep integrated mastery directly produces higher retention.
+    proof: "Justin Sung in 'How To Become A Top 1% Learner (Full Masterclass)' (part 4), citing human cognitive architecture and schema theory to show that deep integrated understanding simultaneously drives high retention."
+    src: https://www.youtube.com/watch?v=eNu-pEHvZd4
+  - id: PERF-102
+    subdomain: contextual_friction_generation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When reading documentation or learning a new tool, library, or concept without experiencing any mental friction.
+    forbid: DO NOT keep reading passively when you feel zero confusion; intentionally trigger confusion by asking how the material impacts your real project.
+    why: Absence of confusion is a red flag that you are not connecting dots; failing to interrogate workflow fit, trade-offs, cost, and comparisons against alternatives prevents new data from attaching to your practical schema.
+    proof: "Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 2), showing how to force productive confusion on a new software library by asking how it compares to existing libraries and fits your workflow."
+    src: https://www.youtube.com/watch?v=nIABz0Z4IRA
+  - id: PERF-103
+    subdomain: technical_documentation_acquisition
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When feeling generally confused by technical documentation or a complex subject and hoping more reading will bring enlightenment.
+    forbid: NEVER try to resolve general confusion by reading further through documentation or spending extra hours passively consuming more content.
+    why: Consuming additional text before formulating targeted questions merely injects more disconnected data points into memory, multiplying sources of confusion and worsening overwhelm instead of resolving knowledge gaps.
+    proof: "Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 2), warning that reading through documentation for extra hours without targeted questions adds disconnected data points and worsens overwhelm."
+    src: https://www.youtube.com/watch?v=nIABz0Z4IRA
+  - id: PERF-110
+    subdomain: cognitive_order_transfer
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Upskilling for a professional role where knowledge must drive real-time judgment rather than test answers.
+    forbid: NEVER use the same order and depth of learning built for exam recall when preparing knowledge for workplace problem-solving and operational decisions.
+    why: Exam-oriented encoding optimizes for static recognition or prompt-cued recall rather than relational synthesis and decision transfer, causing trained staff to freeze when real problems diverge from textbook cues.
+    proof: "Justin Sung (\"Learn To Learn in 109 minutes\"): distinguishes exam learning from job learning, noting that different workplace decisions and problems require distinct levels and orders of learning."
+    src: https://www.youtube.com/watch?v=q6DnYfLQFCI
+  - id: PERF-116
+    subdomain: learning_styles_debunking
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Selecting study formats or designing instructional programs for adults and university students.
+    forbid: "NEVER restrict your study methods to a single self-diagnosed VARK \"learning style\" (visual, auditory, read/write, or kinesthetic) based on personal comfort."
+    why: Confusing comfort-driven habits with fixed brain wiring causes learners to avoid non-preferred modalities that strengthen encoding, degrading comprehension whenever information arrives in another format.
+    proof: "Justin Sung (\"Learn To Learn in 109 minutes\"): cites decades of reliable research showing individual \"learning styles\" do not exist, even though universities and teacher-training programs still teach them."
+    src: https://www.youtube.com/watch?v=q6DnYfLQFCI
+  - id: PERF-117
+    subdomain: visual_vs_textual_encoding
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Synthesizing dense, multi-part concepts or system relationships from books, docs, or lecture notes.
+    forbid: DO NOT rely solely on linear paragraph text or written explanations to grasp complex information when visual encoding is viable.
+    why: Schooling biases learners toward reading/writing habits, forcing the brain through slow sequential text decoding instead of exploiting the orders-of-magnitude faster parallel bandwidth of visual processing.
+    proof: "Justin Sung (\"Learn To Learn in 109 minutes\"): explains that barring significant medical abnormality, human visual processing handles information tens of thousands of times faster than written paragraphs."
+    src: https://www.youtube.com/watch?v=q6DnYfLQFCI
+  - id: PERF-124
+    subdomain: tuition_discount_spiral
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When setting annual tuition pricing, financial-aid leveraging, and enrollment targets at tuition-dependent private nonprofit colleges.
+    forbid: NEVER raise published sticker tuition while matching enrollment shortfalls with institutional merit scholarships exceeding 50% of gross tuition.
+    why: Institutional merit aid is unfunded paper discounting rather than cash revenue. With NACUBO average first-time, full-time undergraduate discount rates climbing to 56.3% (2024-25 preliminary) and 57.1% (2025-26 early estimate), marginal students generate shrinking net tuition per FTE that fails to cover fixed faculty, residential, and campus facility overhead—widening operating deficits even when headcount looks stable.
+    proof: NACUBO Tuition Discounting Studies reporting average first-time, full-time undergraduate discount rates reaching 56.3% (2024-25 preliminary) and 57.1% (2025-26 early estimate), alongside declining net tuition revenue at tuition-dependent private colleges.
+    src: https://www.highereddive.com/news/tuition-discount-rate-reaches-57-for-private-nonprofits-nacubo-says/821554/
+  - id: PERF-147
+    subdomain: edtech_equity_selection
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When >65% of open online course participants originate from very-high-HDI nations and already possess prior higher-education study habits.
+    forbid: NEVER project global higher-education democratization for underserved non-consumers from unbundled self-service online course enrollments.
+    why: "Self-service online instruction presupposes independent college-level study habits and broadband/credential infrastructure; without institutional funding and human support, new EdTech modalities are 'domesticated by existing systems' and reinforce affluent credential advantages."
+    proof: "Analyzing 2017–18 MITx and HarvardX edX demographics, Reich and Ruipérez-Valiente (Science, Jan 2019) showed 68.7% of learners (954,426) lived in countries with 'very high' human development while only 1.43% (~55,000) came from 'low' human development countries, demonstrating MOOCs functioned primarily as a complementary asset for already-college-educated learners in affluent nations."
+    src: https://www.insidehighered.com/digital-learning/article/2019/01/16/study-offers-data-show-moocs-didnt-achieve-their-goals
+  - id: PERF-013
+    subdomain: advisor
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When advising a graduate student who persistently replaces thesis deliverables with megalomanic plans to overturn established science.
+    forbid: DO NOT engage in open-ended theoretical debates or rely on verbal persuasion to steer a fame-obsessed advisee away from grandiose claims during advising meetings.
+    why: "Persuasion cannot force a student to abandon a fame-seeking motive and only feeds unproductive rants; failing to constrain them to concrete short-term deadlines (or terminate the advising relationship) wastes advising time and tarnishes the advisor's own professional reputation through association."
+    proof: "An advisor whose student declared \"Einstein's physics will soon come to an end\" is advised not to debate the delusion, but to enforce strict meeting agendas tied to imminent deadlines or conference abstracts—and to fire the advisee if needed because students reflect on the advisor's reputation."
+    src: https://academia.stackexchange.com/a/56225
+  - id: PERF-015
+    subdomain: advisor
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When supervising graduate students in pragmatic academic environments where publications are treated strictly as graduation prerequisites.
+    forbid: DO NOT rely on moral or ethical lectures to deter copy-paste plagiarism among graduate students who view paper writing purely as a pragmatic graduation hurdle.
+    why: Students operating purely on pragmatic incentives dismiss abstract moralizing as irrelevant; only tying plagiarism directly to concrete personal and relational consequences—blocked graduation from rejection/retraction and causing the advisor to lose face—aligns deterrence with their actual incentive structure.
+    proof: An associate professor in China seeing 30-50% of grad students copy-paste from the internet is advised that moral arguments fail when students only care about pragmatic outcomes; framing deterrence around failed publication, future retraction blocking graduation, and advisor loss of face works instead (though at lower-tier institutions targeting lax domestic venues, strict enforcement can hurt recruitment).
+    src: https://academia.stackexchange.com/a/114556
+  - id: PERF-020
+    subdomain: athletics_longevity
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Lifespan strength programming prior to elderly age.
+    forbid: DO NOT defer building a foundational base of strength training until elderly age under the assumption that hypertrophy capacity can be created just as easily later.
+    why: The capacity to generate new myonuclei during overload is impaired in the elderly; by contrast, myonuclei added during earlier strength training are protected from the high apoptotic activity of inactive tissue, persist through prolonged disuse atrophy, retard atrophy, and act as a cellular substrate for rapid retraining.
+    proof: 2010 in vivo muscle-fiber imaging study showing overload adds persistent, apoptosis-resistant myonuclei prior to major hypertrophy and noting that the ability to create myonuclei is impaired in elderly subjects.
+    src: https://fitness.stackexchange.com/a/22310
+  - id: PERF-021
+    subdomain: athletics_longevity
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Long-term, high-frequency (multi-year daily) bodyweight conditioning.
+    forbid: DO NOT perform knuckle push-ups daily over many years as a chronic training staple.
+    why: Chronic compressive stress on the hand bones stimulates progressive calcium deposits along the knuckles and phalanges alongside persistent joint overload; over years, excessive calcification and joint stress can prevent full hand opening and induce knuckle arthritis.
+    proof: "Bone-remodeling hazard noted for excessive multi-year knuckle push-ups: pronounced calcium accumulation at knuckles and phalanges, restricted hand opening, and arthritis."
+    src: https://fitness.stackexchange.com/a/4486
+  - id: PERF-022
+    subdomain: athletics_recovery
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During short-term muscle unloading or complete training inactivity lasting ~14 days.
+    forbid: DO NOT assume strength is preserved during a 2-week training layoff just because muscle size appears unchanged.
+    why: Even before measurable muscle fiber atrophy or fiber-type shifts occur, neural degeneration degrades muscle function and reduces strength while resting plasma cortisol rises significantly—creating an endocrine environment favorable to impending muscle atrophy.
+    proof: NASA-followup unloading study measuring muscle fibers and blood work after 14 days of inactivity found unchanged fiber size and fiber-type distribution alongside significantly elevated resting plasma cortisol and reduced muscle function attributed to neural degeneration.
+    src: https://fitness.stackexchange.com/a/4121
+  - id: PERF-023
+    subdomain: athletics_recovery
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Programming intense resistance or anaerobic workouts to prevent multi-day post-exercise soreness (DOMS).
+    forbid: DO NOT rely on stretching or warming up to prevent Delayed Onset Muscle Soreness (DOMS), nor target lactic acid clearance as the remedy.
+    why: Post-exercise lactate levels show little correlation with soreness felt days later and muscle-spasm hypotheses are refuted; DOMS stems from actual muscle cell damage and metabolite release into surrounding tissue, which stretching and warm-ups do not prevent (only gradual intensity progression mitigates soreness).
+    proof: Cited DOMS literature (including Nosaka) refuting lactic-acid and muscle-spasm hypotheses, attributing soreness to actual muscle cell damage and metabolite release, and showing stretching and warm-ups fail to prevent it.
+    src: https://fitness.stackexchange.com/a/11687
+  - id: PERF-024
+    subdomain: biomechanics_diagnostics
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Video-analyzing running form and foot strike on a treadmill or track.
+    forbid: DO NOT rely solely on a side-profile camera angle when filming your running gait to diagnose form errors.
+    why: A sagittal (side-only) camera projection hides mediolateral alignment, making it impossible to judge whether feet land straight ahead or deviate left and right.
+    proof: Treadmill slow-motion gait review noting that side-view-only footage could not reveal left/right foot deviation or whether feet struck straight on.
+    src: https://fitness.stackexchange.com/a/410
+  - id: PERF-026
+    subdomain: biomechanics_injury
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Loaded barbell squatting for lower-body strength or knee-injury prevention.
+    forbid: DO NOT perform shallow half-squats under the belief that limiting squat depth spares your knees.
+    why: "Stopping at a half-squat fails to distribute exercise force into the glutes and hamstrings (the body's largest posterior-chain muscles), concentrating load directly on the knee joint itself rather than absorbing force muscularly."
+    proof: Biomechanical contrast between full squats (loading glutes and hamstrings) and half-squats (isolating force onto the knee joint and causing injury).
+    src: https://fitness.stackexchange.com/a/3471
+  - id: PERF-027
+    subdomain: biomechanics_injury
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Programming loaded squats for knee stability, lower-body strength, or rehabilitation.
+    forbid: DO NOT substitute Smith-machine squats for free-weight barbell squats assuming a guided bar path is safer for the knees.
+    why: Locking the barbell onto a fixed track constrains natural anatomical bar travel and forces the knees and hips into unnatural movement patterns under load, causing joint injury.
+    proof: Answer explicitly identifies Smith-machine squats as forcing unnatural movement patterns that lead to knee injury compared with properly performed free-weight squats.
+    src: https://fitness.stackexchange.com/a/3471
+  - id: PERF-028
+    subdomain: biomechanics_mobility
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Progressing from strong front squats (e.g., 175×15) to loaded overhead squats.
+    forbid: DO NOT program overhead squat loads based on front-squat leg strength when latissimus, upper trapezius, or pectoral tightness restricts overhead mechanics.
+    why: Because the latissimus spans from the iliac crest/lower back to the anterior humerus, tight lats restrict shoulder, spine, and pelvic motion; tight upper traps block scapular downward/rotational movement overhead; and tight pectorals pull the shoulders forward out of neutral—creating shoulder impingement and positional failure at weights far below leg strength.
+    proof: "Anatomical diagnosis explaining why a lifter easily front-squatting 175×15 fails 175×1 overhead: lat, upper-trap, and pectoral restrictions mechanically block overhead alignment and cause impingement."
+    src: https://fitness.stackexchange.com/a/11388
+  - id: PERF-029
+    subdomain: biomechanics_running
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Training or pace running where cushioned footwear masks impact feel.
+    forbid: DO NOT run with a heel strike on a fully extended leg, even when wearing cushioned running shoes.
+    why: Landing on the heel with a fully extended knee prevents the leg musculature from flexing to absorb ground-reaction forces, leaving nothing but the heel to take impact and transmitting shock straight up into the knee joint.
+    proof: Slow-motion treadmill video comparison revealing that straight-leg heel striking in shoes eliminated muscular shock absorption and explained persistent knee pain, which a bent-knee forefoot strike alleviated.
+    src: https://fitness.stackexchange.com/a/410
+  - id: PERF-030
+    subdomain: biomechanics_running
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Changing running mechanics from a heel strike to a ball-of-foot (forefoot) strike.
+    forbid: DO NOT switch abruptly to full-volume forefoot running without allowing a multi-week calf-conditioning transition.
+    why: Shifting initial ground contact to the forefoot transfers impact absorption from the skeletal heel into the calf musculature, causing calf overload and pain over the 4+ weeks required to build adequate calf capacity.
+    proof: Four-week forefoot running transition log documenting calf pain and incomplete calf muscular adaptation even after four weeks of deliberate forefoot landing.
+    src: https://fitness.stackexchange.com/a/410
+  - id: PERF-033
+    subdomain: injury_rehabilitation
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Early-stage management of a minor acute muscle strain or non-inflammatory positional pain.
+    forbid: DO NOT take NSAIDs (such as ibuprofen) immediately after an acute muscle pull or when pain occurs only in specific positions with pain-free rest.
+    why: Initial inflammation is biologically required to heal an acute injury, so suppressing it immediately interferes with repair; when pain is strictly positional rather than constant soreness and does not disrupt sleep or rest, persistent inflammation is absent and NSAIDs provide zero recovery benefit while masking pain.
+    proof: Injury-recovery analysis distinguishing beneficial early acute inflammation from detrimental persistent inflammation and explaining why positional-only pain without resting soreness gains no healing benefit from painkillers.
+    src: https://fitness.stackexchange.com/a/7135
+  - id: PERF-034
+    subdomain: injury_rehabilitation
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Maintaining aerobic conditioning or burning fat while resting an upper-body (posterior shoulder/scapular) injury.
+    forbid: DO NOT run for cardiovascular exercise while recovering from an acute shoulder or scapular injury.
+    why: Running transmits repetitive ground-impact shock vertically through the torso and shoulder girdle, aggravating painful scapular and shoulder structures (unlike walking, which elevates heart rate without impact shock).
+    proof: Shoulder-injury recovery guidance explicitly warning against running due to impact shock to the injured rear shoulder blade and recommending low-impact walking instead.
+    src: https://fitness.stackexchange.com/a/1825
+  - id: PERF-042
+    subdomain: peer-review
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When responding as an anonymous peer reviewer to an author rebuttal that uses incorrect gendered pronouns.
+    forbid: "DO NOT embed complaints about authors' default pronoun assumptions (e.g., calling a female reviewer \"he\") into your official peer-review assessment of a manuscript without explicitly separating it from your reviewer role."
+    why: "A peer reviewer's institutional mandate is strictly limited to evaluating academic value and scientific correctness; mixing personal grievances about author phrasing into the scientific review blurs role boundaries and undermines the perceived objectivity of the technical critique."
+    proof: "When authors wrote \"the reviewer and his concerns\" in a rebuttal, a female reviewer is advised that objecting to communicative behavior is acting as an activist rather than a reviewer evaluating scientific correctness, and must be explicitly separated if raised to the editor."
+    src: https://academia.stackexchange.com/a/119401
+  - id: PERF-047
+    subdomain: publishing
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When co-authoring a scientific paper in a discipline with active ideological or religious controversies (such as intelligent design).
+    forbid: "DO NOT use unattributed collective phrasing (e.g., \"the authors thank God\") in a co-authored paper's acknowledgments when only a subset of authors endorses a personal or religious thanks."
+    why: Blanket collective acknowledgments misrepresent non-participating co-authors as endorsing the religious statement in a politically sensitive field, whereas scoping the acknowledgment explicitly to the individual author preserves accuracy and prevents misattribution without risking co-author credibility.
+    proof: "In a field with an ongoing intelligent design controversy, a non-religious PhD student feared career harm from a religious supervisor's wish to thank God; attributing the thanks only to the specific author (\"X is grateful...\") isolates the personal statement without harming co-authors."
+    src: https://academia.stackexchange.com/a/77448
+  - id: PERF-048
+    subdomain: reading-comprehension
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When reading unfamiliar or citation-dense scientific literature to achieve deep comprehension rather than surface skimming.
+    forbid: DO NOT read dense academic papers on an internet-connected device or chase citations and unfamiliar terms mid-read as soon as you encounter them.
+    why: Immediate lookup triggers recursive context-switching across multiple nested introductions and definitions, fragmenting attention and preventing mental synthesis—especially wastefully because the answers to early questions frequently appear later in the very same paper.
+    proof: Switching mid-paper to cited references and Wikipedia leaves a researcher having skimmed only 2-4 introductions/conclusions in an hour with no retention; printing a hard copy, leaving computer/phone behind, logging questions in margins, and reading Abstract -> Conclusion -> body prevents the rabbit hole because later sections usually answer those questions.
+    src: https://academia.stackexchange.com/a/68608
+  - id: PERF-049
+    subdomain: sports_nutrition
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Setting daily maintenance (0.5 g/lb) or hypertrophy (1 g/lb) protein targets, especially when carrying significant body fat or recovering from injury.
+    forbid: DO NOT calculate daily protein targets from total scale bodyweight instead of lean body mass.
+    why: Body fat does not drive skeletal-muscle protein requirements; scaling protein intake to total scale weight overprescribes protein relative to actual lean tissue demand (a 250 lb and 215 lb person with identical 165 lb lean mass require the same 83 g to maintain or 165 g to grow).
+    proof: Worked example comparing a 250 lb and a 215 lb individual with identical 165 lb lean body mass, showing identical 83 g maintenance and 165 g muscle-gain protein targets.
+    src: https://fitness.stackexchange.com/a/1825
+  - id: PERF-051
+    subdomain: research_phase_pacing
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When transitioning from externally paced graduate coursework into unstructured, open-ended doctoral research.
+    forbid: "DO NOT measure early-stage PhD research progress by \"papers published\" or keep your entire degree and career fate in mind while testing a single hypothesis."
+    why: "Most early-stage research ideas fail, so judging progress by finished papers makes extended effort feel like zero progress and triggers avoidance/procrastination; tracking \"ideas tried\" sequentially while isolating the active test from big-picture career anxiety sustains execution without external class deadlines."
+    proof: "Academia.SE #5786 (\"How to avoid procrastination during the research phase of my PhD?\")"
+    src: https://academia.stackexchange.com/questions/5786/how-to-avoid-procrastination-during-the-research-phase-of-my-phd
+  - id: PERF-060
+    subdomain: doctoral_degree_planning
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When an undergraduate or early-stage researcher loves two adjacent disciplines and plans sequential doctoral degrees to master both.
+    forbid: NEVER pursue a second PhD simply to satisfy interdisciplinary passion across two fields like electrical engineering and mathematics.
+    why: A PhD certifies capacity for independent original research rather than subject-matter credential accumulation; outside fictional genius tropes, holding multiple PhDs signals pathological degree-chasing and inability to transition into an independent research career, whereas one PhD already lets you bridge both fields.
+    proof: "Academia.SE #17232 (\"Is doing two PhDs a good path?\")"
+    src: https://academia.stackexchange.com/questions/17232/is-doing-two-phds-a-good-path
+  - id: PERF-084
+    subdomain: test_anxiety_root_cause
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When freezing up or experiencing intense dread right before or during an exam despite having spent hours studying.
+    forbid: DO NOT automatically diagnose pre-exam or in-exam panic as pure test anxiety before checking whether you truly mastered the material.
+    why: Surprisingly many cases of apparent test anxiety are actually an accurate alarm triggered when you realize passive study created an illusion of competence—so treating nerves alone leaves the underlying lack of recall and problem-solving fluency unfixed.
+    proof: "Barbara Oakley (TEDxOaklandUniversity, \"Learning how to learn\") explaining that test anxiety often arises directly from coming \"face to face with the scary bear\" of realizing you have not mastered the material."
+    src: https://www.youtube.com/watch?v=O96fE1E-rf8
+  - id: PERF-091
+    subdomain: cognitive_processing_monitoring
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During active study sessions where cognitive processing happens invisibly inside your head.
+    forbid: NEVER study complex material without periodically checking and labeling whether your current mental processing is isolated or integrated.
+    why: Because mental processing has no visible external output, learners unconsciously flip back into isolated rote repetition without noticing until retention and synthesis fail on exams or projects.
+    proof: "Justin Sung in 'Learn to Learn in 46 Minutes' (part 4), warning that processing is invisible inside the brain and learners flip back and forth unless they train a self-awareness radar."
+    src: https://www.youtube.com/watch?v=dYRmZdwi9mo
+  - id: PERF-100
+    subdomain: metacognitive_confusion_calibration
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When engaging with brand-new concepts for the first time during reading, coursework, or job upskilling.
+    forbid: NEVER interpret the feeling that unfamiliar material is simple, smooth, and confusion-free as a sign that you are learning effectively.
+    why: Confusion is the cognitive symptom of your brain actively trying to organize, place, and connect incoming data; feeling zero confusion indicates your brain is not doing the connective synthesis required for learning.
+    proof: "Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 1), explaining that confusion is the symptom of learning and comparing it to a detective trying to connect clues on an evidence board."
+    src: https://www.youtube.com/watch?v=nIABz0Z4IRA

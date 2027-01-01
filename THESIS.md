@@ -67,7 +67,7 @@ Show an expert a **concrete, aggressive draft** that violates an unspoken bounda
 
 Every wall in `negative-space` is mined through two complementary modes:
 1. **Offline Vacuum (Frozen Historical Rejections):** Postmortems, court opinions, SEC restatements, FDA/NHTSA/CSB reports, CVE disclosures, PR/bug rejections — every one is reality itself saying *"NO, this broke because of X in regime WHEN."*
-2. **Online Interrogation (`negspace elicit` + `.negspace/local.jsonl`):** Propose an aggressive optimization to a domain expert (or live market) → get killed → extract the hidden wall → record it locally via CEGIS writeback so neither humans nor agents bleed on the same knife twice.
+2. **Online Interrogation (Active Constraint Acquisition + `.negspace/local.jsonl`):** Propose an aggressive optimization to a domain expert (or live market) → get killed → extract the hidden wall → record it locally via CEGIS writeback so neither humans nor agents bleed on the same knife twice.
 
 ---
 

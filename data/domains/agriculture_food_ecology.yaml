@@ -1,0 +1,1815 @@
+domain: agriculture_food_ecology
+pillar: 06-biology-and-human
+title: Food Safety, Agriculture & Ecology
+focus: Monoculture collapse, FDA food recalls, botulism & invasive species
+stats:
+  total: 164
+  code_provable: 1
+  informal_only: 163
+  diamond_s3: 18
+walls:
+  - id: AGRI-252
+    subdomain: fisheries_stock_assessment
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Commercial trawl CPUE stays stable or rises while survey spatial occupancy shrinks, catch age-structure truncates, or fishing effort concentrates into shrinking inshore or shelf pockets.
+    forbid: NEVER use commercial fleet catch-per-unit-effort (CPUE) as a linear proxy for total stock biomass in schooling or range-contracting fisheries.
+    why: Hyperstability occurs because schooling fish aggregate into dense remaining patches as geographic range contracts; fleets with modern fish-finding gear maintain high catch rates per tow right up to total stock collapse, masking plummeting biomass until spawning stock is exhausted.
+    proof: 1992 Northern Atlantic cod collapse (NAFO Divisions 2J3KL, Newfoundland, Canada); DFO reliance on commercial CPUE masked severe biomass decline until the July 1992 emergency moratorium displaced tens of thousands of fishers and processing workers (Hutchings & Myers 1994).
+    src: http://depts.washington.edu/fish437/resources/Week%202/Hutchings%20&%20Myers%201994.pdf
+  - id: AGRI-001
+    subdomain: appliance-thermodynamics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Siting a residential or commercial freezer in an unheated outbuilding, basement, or garage exposed to ambient air below 10°C (50°F).
+    forbid: DO NOT install or operate a standard freezer in an unheated garage or room where ambient temperatures drop below 10°C (50°F) without verifying its operating manual.
+    why: Cold ambient air thickens compressor oil, increasing viscosity until the compressor lubricates poorly, loses cooling capacity, or suffers mechanical damage—threatening internal freezer temperatures.
+    proof: "\"How long can I store a food in the pantry, refrigerator, or freezer?\" warns: 'if the environmental temperature drops below 10°C (50°F), oil might be too viscous and work less well or damage the compressor [7], so please refer to the operating manual before deciding on an unheated garage.'"
+    src: https://cooking.stackexchange.com/a/21069
+  - id: AGRI-021
+    subdomain: raw_dairy_pathogen_control
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Producing or releasing unpasteurized-milk cheddar cheese relying on salt, starter cultures, enzymes, and ≥3 months of aging as the microbial control barrier.
+    forbid: Do not treat a 60-day or 3+ month aging period for raw-milk cheddar as a pathogen kill step capable of eliminating Listeria monocytogenes.
+    why: Listeria monocytogenes is halotolerant, acid-tolerant, and psychrotrophic; it can survive cheddar curd salting, lactic acidification, and multi-month cave/cold maturation when present in raw milk or the aging environment, persisting into finished retail blocks.
+    proof: "FDA Food Recall H-0262-2027 (Class II): Family Farmstead Dairy, LLC recalled FAMILY FARMSTEAD brand Raw Cheddar (Mild, Aged 3+ Months, A2/A2, 100% Grass Fed, 8 oz, made from unpasteurized milk, salt, cultures, and enzymes) due to potential Listeria monocytogenes contamination."
+    src: https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0262-2027
+  - id: AGRI-083
+    subdomain: fifra_tort_preemption_limits
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Assessing product-liability exposure for EPA-registered seed-treatment pesticides whose physical formulation creates non-label safety hazards
+    forbid: "NEVER assume FIFRA labeling approval, EPA coloration-rule compliance, or an applicator's failure to wear label-mandated PPE preempts state-law defective-design pesticide claims"
+    why: Federal preemption under FIFRA and 40 C.F.R. § 153.155(b) shields compliant labeling requirements rather than physical product-design defects such as soil-matching dye choice, leaving manufacturers exposed to state-law design-defect, implied-warranty, and recklessness suits even when users omit mandated PPE.
+    proof: "Wuebker v. Wilbur-Ellis Co., 418 F.3d 883 (8th Cir. 2005): Eighth Circuit reversed summary judgment for the manufacturer, holding that FIFRA (7 U.S.C. §§ 136-136y) and EPA regulation 40 C.F.R. § 153.155(b) did not preempt state-law defective-design, implied-warranty, and recklessness claims despite the plaintiff's failure to wear label-instructed protective gear."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-090
+    subdomain: seafood_chemical_adulteration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When commercial fish processors smoke or distribute Great Lakes chubs containing environmental residues of DDT and dieldrin.
+    forbid: DO NOT assume persistent environmental DDT and dieldrin residues in wild-caught smoked fish fall outside FDCA section 201(s) food-additive enforcement.
+    why: "Federal enforcement under the Federal Food, Drug, and Cosmetic Act treats DDT and dieldrin residues in smoked chubs as raising statutory \"food additive\" liability under section 201(s), placing Great Lakes fish harvests under statutory adulteration exposure and potential elimination from the food supply."
+    proof: United States v. Ewig Bros. Co., Inc. and United States v. Vita Food Products of Illinois, Inc., 502 F.2d 715 (7th Cir. Aug. 28, 1974)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-162
+    subdomain: agricultural_zoning_wood_manufacturing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Operating an on-farm sawmill in an agricultural zone and looking to add value by turning farm-harvested hardwood lumber into finished goods.
+    forbid: NEVER manufacture and sell finished wood products like chairs on agricultural-zoned farmland, even from timber milled on that farm.
+    why: While cutting timber and milling boards fall under permitted agricultural/forestry use, assembling boards into finished furniture for sale is classified as commercial manufacturing, which agricultural zoning prohibits and penalizes.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) noting they can legally cut and mill oak and black walnut from their 700-acre forest into boards but cannot legally build and sell chairs."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-232
+    subdomain: distillery_unicap_tax_accounting
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When forecasting working capital and federal income taxes for a distillery laying down 4-to-8-year aged spirits.
+    forbid: NEVER model craft-whiskey cash taxes as if grain, oak barrels, rickhouse storage, utilities, and depreciation are deductible in the year paid.
+    why: IRC § 263A UNICAP locks overhead and production cash outflows inside balance-sheet inventory for years, creating taxable phantom income on current unaged-spirits sales while deferring deductions until matured barrels sell.
+    proof: Under IRS IRC § 263A Uniform Capitalization (UNICAP) rules, producers must capitalize direct production costs plus allocable indirect overhead (storage, insurance, utilities, depreciation) into aging inventory basis until sale.
+    src: https://www.irs.gov/pub/irs-lbi/producer-263A-computation.pdf
+  - id: AGRI-233
+    subdomain: bonded_rickhouse_ad_valorem_tax
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When selecting rickhouse locations and projecting carrying costs for multi-year bourbon or whiskey maturation.
+    forbid: NEVER site multi-year aging rickhouses in jurisdictions taxing stored barrels ad valorem without modeling compounding annual property taxes on illiquid appreciation.
+    why: Unlike point-of-sale excise taxes, ad valorem barrel taxes hit the exact same maturing inventory every year as its appraised value increases, draining cash for 4 to 10 years before the liquid generates revenue.
+    proof: Kentucky historically levied an annual state property tax of $0.05 per $100 of fair market value plus local rates on maturing spirits in bonded rickhouses before enacting phase-out legislation as barrel counts surged.
+    src: https://www.kentuckylawjournal.org/blog/aging-peacefully-kentuckys-bourbon-barrel-tax-phaseout
+  - id: AGRI-234
+    subdomain: cbma_excise_tax_cliff_controlled_group
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When structuring multi-entity beverage holdings or scaling distilled-spirits removals beyond 100,000 proof gallons per calendar year.
+    forbid: NEVER split brands across affiliated LLCs to multiply CBMA reduced excise tax tiers or price unit margins at $2.70 per proof gallon past 100,000 proof gallons.
+    why: TTB controlled-group rules aggregate affiliated producers onto a single tier cap, and crossing 100,000 proof gallons abruptly increases federal excise tax by $10.64 per proof gallon, erasing gross margin on value-priced bottles.
+    proof: Under permanent Craft Beverage Modernization Act rates on TTB.gov, spirits federal excise tax jumps nearly 5x from $2.70/proof gallon on the first 100,000 proof gallons to $13.34 up to 22.13M ($13.50 standard), subject to controlled-group aggregation.
+    src: https://www.ttb.gov/regulated-commodities/beverage-alcohol/cbma/craft-beverage-modernization-and-tax-reform-cbmtra
+  - id: AGRI-240
+    subdomain: slaughterhouse_risk_exclusion
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Drafting food-chain tissue exclusions for an emerging zoonotic pathogen before experimental organ-infectivity bioassays are complete
+    forbid: DO NOT select banned-offal exclusions by abattoir trimming ease and low commercial value while leaving higher-infectivity tissues in food
+    why: Letting abattoir cost and commercial tissue value dictate which organs stay in the human food supply leaves infectious lymph nodes, peripheral nerves, and unsplit calf tissues circulating while giving consumers and ministers false confidence that risk has been engineered out.
+    proof: "EEA Environmental Issue Report No. 22, Part 15 (\"Mad cow disease 1980s–2000\", citing BSE Inquiry 1999e para. 85): the Nov 1989 Specified Bovine Offal (SBO) ban chose tissues easiest to remove with lowest commercial value and exempted calves under 6 months to avoid carcass-splitting costs, after ~30,000 mid-incubation infected cattle had already been eaten; public BSE expenditure hit £4.2B (1996–2001)."
+    src: https://www.eea.europa.eu/en/analysis/publications/environmental_issue_report_2001_22/issue-22-part-15.pdf/@@download/file
+  - id: AGRI-242
+    subdomain: quarantine_reporting_incentives
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Enforcing biosecurity reporting and eradication rules for soil-borne pathogens that permanently devalue infected farmland
+    forbid: DO NOT mandate total crop destruction and permanent land quarantine without pairing them with grower indemnity and transition support
+    why: When positive detection triggers uncompensated crop destruction and multi-decade land obsolescence, growers face existential incentives to conceal outbreaks or walk away from unquarantined fields—allowing floodwater, tools, and migrating labor to spread spores far faster than regulators can trace.
+    proof: "FAO Food Outlook (Nov 2019, pp. 13–14): because Fusarium TR4 lacks any fungicide cure and ruins banana land for decades, \"farms are abandoned without reporting and without being adequately quarantined,\" driving unreported spread across 17 countries including Colombia (Aug 2019), affecting 70% of plantations in Guangdong/Hainan and wiping out a 1,500-ha Mozambique farm within 4 years."
+    src: https://openknowledge.fao.org/server/api/core/bitstreams/8c53fac1-1ecc-4014-b675-7773ab2dbd0c/content
+  - id: AGRI-247
+    subdomain: ruminant_internal_medicine
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Cattle within 2–48 hours of acute grain/apple/bread-dough engorgement showing fluid-splashing left flank, ruminal pH <=5, sluggish palpebral reflex, and heart rate >120 bpm
+    forbid: DO NOT withhold aggressive IV fluid resuscitation because a grain-overloaded cow has a distended, fluid-splashing rumen, and DO NOT combine oral antacids with IV sodium bicarbonate or attempt lavage in standing severe cases
+    why: L- and D-lactate accumulation creates a steep osmotic gradient that pulls intravascular water into the rumen, mimicking fluid fullness locally while causing lethal hemoconcentration and shock systemically; meanwhile, standing tube lavage risks fatal aspiration pneumonia and leaves compacted grain fermenting in the ventral sac.
+    proof: Constable (Merck Veterinary Manual, reviewed Jun 2022 / updated Sept 2026) documents that hyperosmolar ruminal lactate draws fluid into the rumen causing 10%–12% systemic dehydration and anuria (requiring up to 60 L/450 kg IV electrolytes/1.3% NaHCO3), warns oral/intraruminal antacids are undesirable alongside IV NaHCO3, and specifies rumenotomy over tube lavage in standing severe cattle to avoid aspiration and incomplete grain removal.
+    src: https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants
+  - id: AGRI-257
+    subdomain: aquatic_trophic_cascade
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Introduced forage invertebrates migrate to surface waters only at night to graze zooplankton while hiding in deep dark bottom layers during the day where juvenile target salmonids cannot feed.
+    forbid: DO NOT introduce pelagic-grazing macroinvertebrates like opossum shrimp (Mysis) to boost salmonid fisheries without modeling diel vertical migration overlap and benthic recruitment bottlenecks of non-target piscivores.
+    why: Instead of feeding pelagic salmon, nocturnal mysids outcompete them for large zooplankton while sinking to the lakebed by day—eliminating a deep-water recruitment bottleneck for previously suppressed non-native piscivores (like lake trout), which then explode, extirpate the target salmon, starve terrestrial predators, and shift primary productivity.
+    proof: "Ellis, Stanford, Goodman et al. (2011, PNAS, PMID 21199944) documented Flathead Lake, Montana: invasive Mysis diluviana unlocked a deep-water food bottleneck for lake trout (present at low density for 80 years prior), extirpating kokanee salmon, imperiling native bull and westslope cutthroat trout, starving bald eagles, and triggering a 21% step rise (+55 mg C m^-2 d^-1) in primary productivity over a 27-year time series."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3024674/
+  - id: AGRI-259
+    subdomain: biocontrol_viral_coevolution
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A vector-transmitted biocontrol virus kills hosts so rapidly that transmission windows shrink, while surviving hosts exhibit heritable resistance traits.
+    forbid: DO NOT design single-agent viral biocontrol programs assuming initial >99% lethality will remain evolutionarily stable without continuous multi-agent or genetic follow-up.
+    why: Rapid host mortality penalizes hyper-virulent viral strains in vector-borne transmission; natural selection simultaneously favors attenuated viral variants that keep hosts infectious longer and selects for host genetic resistance, eroding control efficacy and forcing sequential introductions of new agents.
+    proof: "1950 CSIRO release of myxoma virus against European rabbits (Oryctolagus cuniculus) in Australia: initial ~99.8% mortality eroded rapidly via co-evolution of rabbit genetic resistance and attenuated field virus strains that prolonged host survival for vector spread, forcing later releases of Rabbit Haemorrhagic Disease Virus (RHDV) (CSIRO / PestSmart)."
+    src: https://www.csiro.au/en/research/animals/pests/biological-control-of-rabbits
+  - id: AGRI-097
+    subdomain: detritivore_bed_management
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Managing high-density millipede populations in vegetable beds or enclosed greenhouse seedling trays.
+    forbid: DO NOT spare dense millipede populations in greenhouse or emergent seedling beds on the assumption that detritivores only eat dead matter.
+    why: Although millipedes aid decomposition in compost piles, high-density populations switch to live plant tissue, stripping outer stem layers and damaging leaves and plant apices of emergent seedlings far outweighing any soil-detritus benefit.
+    proof: "Gardening.SE #1776 (\"Are millipedes good or bad for the garden?\"): practitioner synthesis noting millipedes strip outer young stem layers, leaves, and plant apices in greenhouses and vegetable patches when numbers are high."
+    src: https://gardening.stackexchange.com/questions/1776/are-millipedes-good-or-bad-for-the-garden
+  - id: AGRI-102
+    subdomain: beneficial_insect_identification
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Scouting pumpkin or cucurbit leaves where glossy orange, black-eyed hemispherical beetles coincide with leaf chewing.
+    forbid: DO NOT spare shiny bright-orange, ladybug-shaped beetles on cucurbit vines under the assumption they are beneficial aphid predators.
+    why: "The red pumpkin beetle (Aulacophora foveicollis) mimics a ladybug's rounded silhouette while lacking black-spotted red elytra, so misidentifying and tolerating it as a biocontrol ally leaves an aggressive herbivorous pest free to devour foliage."
+    proof: "Gardening.SE #38156 (\"Are these bright orange bugs with beady black eyes ladybugs?\"): bright-orange beetles initially spared on pumpkin leaves for aphid control were identified as destructive red pumpkin beetles (Aulacophora foveicollis)."
+    src: https://gardening.stackexchange.com/questions/38156/are-these-bright-orange-bugs-with-beady-black-eyes-ladybugs
+  - id: AGRI-106
+    subdomain: ant_aphid_mutualism
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    if: Applying organic or biological pest control to potted or garden plants with visible ant trails running to aphid colonies.
+    forbid: DO NOT treat an aphid outbreak solely on the foliage while an active ant column is tending the infested plant.
+    why: Mutualistic ants actively farm aphids for honeydew and replenish colonies wiped off stems or leaves, rendering foliar-only aphid eradication futile until the ant nest itself is destroyed.
+    proof: "Gardening.SE #4166 (\"Ants and aphids - which should I fight first\"): distinct ant trails up an aphid-infested pot plant indicate ant farming, where tackling aphids first fails because ants immediately replace the lost aphids."
+    src: https://gardening.stackexchange.com/questions/4166/ants-and-aphids-which-should-i-fight-first
+  - id: AGRI-238
+    subdomain: supplier_audit_blindspots
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Qualifying multi-site ingredient suppliers, peanut roasters, or co-manufacturers operating across multiple state jurisdictions
+    forbid: "NEVER rely on state inspection registries or single-facility audits as proof of oversight across a supplier's full processing footprint"
+    why: Margin-stressed suppliers can run unregistered satellite plants completely invisible to state and federal inspection schedules while state regulators and corporate executives ignore internal whistleblower warnings until an interstate outbreak forces external intervention.
+    proof: "PCA 10-Year Sentencing Retrospective (Food Safety News, Sept 22, 2025; 2008–2009 outbreak): whistleblower Kenneth Kendrick reported rat infestations and water leaks at PCA's Plainview, TX facility in 2006, revealing a second unregistered PCA plant operating outside regulatory oversight until STOP Foodborne Illness routed him to FDA investigators in 2009 after 714 confirmed illnesses and 9 deaths."
+    src: https://www.foodsafetynews.com/2025/09/ten-years-later-how-the-pca-sentencing-changed-food-safety-justice-or-didnt/
+  - id: AGRI-003
+    subdomain: baking-chemistry
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Formulating or modifying low-fat cake or pastry recipes by replacing liquid fat with applesauce.
+    forbid: DO NOT treat applesauce (pectin) as a mechanism-equivalent drop-in substitute for oil in cakes or pie crusts expecting identical crumb and tenderness.
+    why: Lipids form a hydrophobic coating around starch and glutenin/gliadin proteins to physically block hydration and gluten formation, whereas hydrophilic pectin only sequesters free water—altering hydration dynamics and failing to protect flour identically.
+    proof: "\"Why can applesauce be used in place of oil?\" stresses: 'Oil is a lipid. Lipids bind to starch... and are hydrophobic... Pectin, on the other hand, is a gelling agent, and specifically a polysaccharide... pectin competes with the flour for water' rather than shielding flour molecules."
+    src: https://cooking.stackexchange.com/a/6875
+  - id: AGRI-004
+    subdomain: cold-chain-storage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Storing frozen proteins or perishables in freezers set warmer than -18°C (0°F) or equipped with aggressive automatic defrost cycles.
+    forbid: DO NOT apply 0°F (-18°C) freezer storage-life tables or indefinite-safety assumptions to one-star (-6°C) freezers or no-frost units with >3°C (5°F) defrost swings.
+    why: Higher baseline temperatures (-6°C) and defrost air warming exceeding 3°C (5°F) allow partial thawing and accelerated enzymatic/microbial degradation, invalidating standard shelf-life charts.
+    proof: "\"How long can I store a food in the pantry, refrigerator, or freezer?\" states safe storage at 0°F (-18°C) assumes temperature stays within 3°C (5°F) during defrost cycles, warning that above -18°C 'these times may not apply. Especially the safe storage time in one-star freezers (-6°C) is much reduced.'"
+    src: https://cooking.stackexchange.com/a/21069
+  - id: AGRI-005
+    subdomain: compound_ingredient_allergen_labeling
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Formulating and labeling refrigerated sauces or marinades containing brewed soy sauce in 0.5-gal to 1-gal foodservice jugs.
+    forbid: "Do NOT declare a compound fermented condiment such as \"Soy Sauce\" as a bare ingredient on a refrigerated sauce label without breaking out wheat (or verifying a wheat-free tamari source) in the ingredient list and allergen declaration."
+    why: "Traditional brewed soy sauce contains wheat, which is not self-evident from the common name \"Soy Sauce\"; listing \"Soy Sauce\" without its wheat sub-ingredient leaves wheat undeclared to wheat-allergic consumers and triggers an FDA Class II recall."
+    proof: "FDA Food Recall H-0264-2027 (Class II): Joonsung Trading, Inc. recalled 1-gal refrigerated Yakiniku Marinade Sauce jugs whose label declared \"Ingredient: Sugar, Black Pepper, Garlic Powder, Soy Sauce, Hondash. Contains Milk and Tuna\" due to Undeclared Wheat."
+    src: https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0264-2027
+  - id: AGRI-006
+    subdomain: fats-and-oils
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Filtering and reusing batch deep-frying oil across multiple cooking sessions.
+    forbid: DO NOT reuse home deep-frying oil beyond 3–4 uses (or 5–6 max if pristine) or without filtering and checking color/odor against fresh oil.
+    why: "Sub-filterable food breakdown products and thermal degradation progressively depress the oil's smoke point until it smokes and scorches at frying temperatures while imparting off-flavors that are hard to detect without a fresh reference sample."
+    proof: "\"Frying Oil Reuse\" warns: 'even when you filter, the result is obviously not \"pure\" oil; the more you reuse it, the lower the smoke point gets, and eventually it will actually start to smoke at deep-fry temperatures... For home use, I'd recommend no more than 3 or 4 reuses. Check the oil... Best to compare it against a sample of the same \"fresh\" oil'."
+    src: https://cooking.stackexchange.com/a/3016
+  - id: AGRI-007
+    subdomain: fermentation_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Preserving meat in salt brine or liquid at ambient temperature outside specialized cured-sausage protocols.
+    forbid: DO NOT attempt room-temperature brine lacto-fermentation of meat using vegetable fermentation protocols.
+    why: Unlike salted vegetables where benign Lactobacilli reliably dominate the ecological niche at room temperature, meat creates a protein-rich microenvironment in which Lactobacilli do not safely outcompete dangerous foodborne pathogens, causing spoilage and food poisoning.
+    proof: "Cooking StackExchange (botulism/fermentation): \"Assumption 4 is false. You can't lacto ferment meat. There is only the edge case of cured sausages, and their fermentation process is very far from the lactofermentation of vegetables... Whenever you leave some food sitting out, you create a new microenvironment which gets colonized by its own ecosystem of microorganisms.\""
+    src: https://cooking.stackexchange.com/a/121208
+  - id: AGRI-008
+    subdomain: food-safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Cooling freshly cooked dishes prior to cold storage in modern electric refrigerators.
+    forbid: "DO NOT leave hot cooked food sitting at room temperature to \"cool down\" before refrigerating unless actively chilling it in an ice or cold-water bath."
+    why: Modern refrigerators are engineered to handle hot loads without spoiling adjacent food; holding hot food on the counter keeps it lingering in bacterial growth temperatures, which is the leading driver of US foodborne illness.
+    proof: "\"Is it safe to put hot food in the fridge?\" cites USDA, FDA, and state health authorities (e.g., Alaska Food Safety Program): 'The food will spoil if it is not quickly cooled! The leading cause of foodborne illness in the United States is improper cooling, such as leaving cooked foods at room temperature'."
+    src: https://cooking.stackexchange.com/a/29857
+  - id: AGRI-009
+    subdomain: food-safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Evaluating doneness and pathogen destruction in minced/ground beef patties where surface bacteria are mixed throughout the interior.
+    forbid: DO NOT use visual patty color (brown vs. pink) to determine whether a ground beef burger has been cooked safely.
+    why: Premature browning turns ground beef brown before hitting 160°F (71°C), leaving interior pathogens alive, while meat acidity or dyes can keep fully pasteurized meat pink—decoupling color from internal temperature.
+    proof: "\"Are rare burgers safe?\" states burgers must hit 160°F (71°C) for guaranteed safety and warns: 'A variety of circumstances from acid levels in the meat to the application of dyes may cause meat to appear \"pink\" but be perfectly safe, ground beef may also appear to be brown, but may not be safe at all. Pink is not necessarily a good standard.'"
+    src: https://cooking.stackexchange.com/a/83220
+  - id: AGRI-011
+    subdomain: food-safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Handling meat (especially ground meat) across thawing, holding, cooking, and refreezing cycles.
+    forbid: DO NOT assume cooking, chilling, or refreezing restores safety to meat once it has spent more than four cumulative hours in the 41–135°F (5–57°C) danger zone.
+    why: Time spent between 41–135°F (5–57°C) accumulates across every thaw/warm cycle rather than resetting upon refreezing; exceeding four total hours adulterates the meat permanently so neither subsequent freezing nor cooking can make it safe.
+    proof: "\"How dangerous is it to refreeze meat that has been thawed?\" quotes The Professional Chef (Culinary Institute of America): 'Foods left in the danger zone for a period longer than four hours are considered adulterated. Additionally, one should be fully aware that the four-hour period is cumulative... once the four-hour period has been exceeded, heating, cooling, or any other cooking method cannot recover foods.'"
+    src: https://cooking.stackexchange.com/a/1810
+  - id: AGRI-018
+    subdomain: pesticide_residue_persistence
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Processing and packaging imported frozen whole edamame (e.g., from China) into retail or foodservice poly bags for U.S. distribution.
+    forbid: Do not assume commercial washing, blanching, or IQF freezing reduces field-applied insecticides such as chlorfenapyr and lufenuron below FDA/EPA pesticide residue tolerances on imported whole-pod legumes.
+    why: Chlorfenapyr and lufenuron are chemically stable in frozen storage and adhere to waxy pod surfaces; standard pre-freeze washing, blanching, and freezing do not degrade or strip them below U.S. Maximum Residue Limits, leaving finished frozen packs adulterated.
+    proof: "FDA Food Recall H-0242-2027 (Class III): SIMPLOT GLOBAL FOOD LLC recalled frozen Simplot Simple Goodness Whole Edamame (40 oz poly bags, 6 bags/15 lb case, UPC 071179003239, SKU 10071179003236, Product of China) for containing chlorfenapyr and lufenuron residues above tolerance levels."
+    src: https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0242-2027
+  - id: AGRI-022
+    subdomain: rte_sandwich_pathogen_control
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Assembling short-shelf-life, bulk 40-count chilled ready-to-eat breakfast sandwiches from outsourced pre-cooked bakery and protein components.
+    forbid: "Do NOT assemble \"Created Fresh\" bulk ready-to-eat breakfast sandwiches from externally supplied pre-baked biscuits without lot-level Listeria monocytogenes clearance on the incoming biscuit lot."
+    why: Fresh sandwich assembly is a cold, non-thermal combine step with no terminal listericidal kill step; any Listeria monocytogenes present on an incoming pre-baked biscuit survives directly into the finished RTE bulk pack and creates a Class I hazard.
+    proof: "FDA Food Recall H-0273-2027 (Class I): FRESHPOINT CENTRAL FLORIDA, INC. recalled Bulk 40 CT \"Created Fresh\" Breakfast Sandwich Sausage Egg (Item #010851, Best by 03/25) because the sandwiches were assembled using supplier biscuits recalled for possible Listeria monocytogenes contamination."
+    src: https://www.accessdata.fda.gov/scripts/ires/index.cfm?Product=H-0273-2027
+  - id: AGRI-074
+    subdomain: herbicide_volatilization_drift
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Applying plant-growth-regulator herbicides containing dicamba near broadleaf fruit or vegetable farms under warm temperatures or wind
+    forbid: NEVER assume avoiding direct overspray prevents broadleaf crop injury when applying dicamba-based herbicides such as Banvel or Marksman near fruits or vegetables
+    why: High temperatures, wind, and application mechanics drive two distinct off-target escape vectors—physical droplet spray drift during application and post-application volatilization—causing dicamba to contact neighboring broadleaf crops and induce leaf cupping plus stem curling and twisting.
+    proof: "Kleiss v. Cassida, 297 Ill. App. 3d 165, 696 N.E.2d 1271 (Ill. App. Ct. 1998): spraying dicamba herbicides (Banvel and Marksman) on neighboring fields damaged 185 acres of grain, fruit, and vegetable crops via off-target leaf cupping and stem curling/twisting."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-077
+    subdomain: food_contamination_insurance_exclusions
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Structuring risk transfer or commercial property coverage for meat, poultry, or ready-to-eat food manufacturing facilities
+    forbid: NEVER rely on a standard all-risk commercial property insurance policy to indemnify food-processing production losses caused by pathogenic bacterial contamination
+    why: "Despite the broad \"all-risk\" label, embedded contamination exclusions in commercial property policies can strip coverage for the entire multi-million-dollar loss from ruined production runs unless specialized contamination or recall coverage is separately secured."
+    proof: "HoneyBaked Foods, Inc. v. Affiliated FM Insurance Co., 757 F. Supp. 2d 738 (N.D. Ohio 2010): insurer Affiliated FM denied HoneyBaked's ~$8 million bacterial-contamination loss under policy exclusions, and the federal court granted summary judgment in part for the insurer."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-078
+    subdomain: pesticide_drift_statutory_notice
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Seeking civil property damages for off-target agricultural herbicide drift in jurisdictions with statutory pesticide-damage notice prerequisites
+    forbid: NEVER file a civil crop-damage lawsuit over agricultural chemical drift without first serving strict statutory notice by certified mail where required by state pesticide law
+    why: Courts enforce statutory certified-mail notice mandates strictly even when the plaintiff pleads a general civil property-damage claim rather than an administrative enforcement action under the agricultural code, resulting in complete dismissal regardless of underlying drift merits.
+    proof: "Laufer v. Doe, 2020 ND 159 (N.D. July 22, 2020): North Dakota Supreme Court affirmed dismissal of a farmer's herbicide-drift property-damage suit because he failed to notify the applicator by certified mail under N.D.C.C. § 4.1-33-18(1)."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-079
+    subdomain: aerial_applicator_drift_coverage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Procuring or reviewing aircraft chemical-applicator liability policies filed with state agriculture departments to satisfy statutory drift-coverage licensing requirements
+    forbid: NEVER assume deleting specific exclusions from an aerial crop-dusting insurance policy narrows remaining chemical-drift exclusions or guarantees state-mandated drift coverage
+    why: Removing unrelated policy exclusions does not contract the plain scope of a surviving chemical-drift exclusion; even when the policy was accepted for commercial crop-dusting licensing, the surviving exclusion still bars indemnification when off-target drift damages third-party crops.
+    proof: "Ryan v. Mountain States Helicopter, Inc., 107 Idaho 150, 686 P.2d 95 (Idaho Ct. App. 1984): appellate court vacated summary judgment for the aerial applicator, holding that deleting certain policy exclusions left a remaining exclusion intact and chemical-drift damage uncovered despite Idaho licensing proof-of-insurance rules."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-080
+    subdomain: pesticide_warehouse_fire_remediation_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Regulating retail agricultural chemical storage facilities or allocating emergency environmental cleanup liability when a dealer holds insufficient assets or insurance
+    forbid: NEVER rely on upstream pesticide manufacturers or wholesale distributors as a financial backstop for soil and groundwater remediation after an insolvent retailer warehouse fire
+    why: Fire at an agricultural retail warehouse releases stored pesticides into air, soil, and groundwater, and when the retailer is financially unable to remediate, statutory cost-recovery claims against upstream manufacturers and distributors fail and are enjoined, stranding remediation costs with public agencies.
+    proof: "Tessman Seed & Chemical Co. v. State (Minn. Ct. App. Mar. 26, 1991): after a fire at Lund's Farmer Seed and Nursery caused $470,000 in pesticide cleanup costs and the retailer could not pay, the court permanently enjoined the State from recovering remediation costs or penalties from five manufacturers and one distributor under Minn.Stat. § 18B.01, subd. 23."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-081
+    subdomain: legacy_orchard_land_conversion
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Developing, subdividing, or permitting residential neighborhoods on land with historical mid-twentieth-century commercial orchard operations
+    forbid: NEVER convert former commercial fruit-orchard acreage into residential housing without comprehensive pre-development environmental soil testing and remediation
+    why: Historical orchard pesticide and chemical residues persist in surface and subsurface soils for decades after agricultural operations cease, exposing residential developers, intervening landowners, and approving municipalities to toxic-tort and environmental cleanup litigation once homes are occupied.
+    proof: "Bonnieview Homeowners Ass'n v. Woodmont Builders, L.L.C., 655 F. Supp. 2d 473 (D.N.J. 2009): residential subdivision built on land where a fruit orchard operated in the mid-twentieth century suffered persistent environmental contamination, triggering multi-party federal litigation by homeowners against builders, prior owners, and the township."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-082
+    subdomain: seed_treatment_visual_contrast_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing dry or hopper-box agricultural seed-treatment formulations poured onto seeds at the planter box immediately before field planting
+    forbid: NEVER formulate a hopper-box seed-treatment pesticide in a color matching regional soils where applicators handle treated seed directly during planting
+    why: Matching local soil coloration defeats human visual hazard detection on bare skin and clothing during field refilling, preventing applicators from recognizing dermal contamination or washing off toxic residue promptly even when label warnings mandate protective gear.
+    proof: "Wuebker v. Wilbur-Ellis Co., 418 F.3d 883 (8th Cir. 2005): farmer became seriously ill after applying Agrox Premiere hopper-box seed treatment whose coloration matched local soil, preventing users from distinguishing toxic pesticide from dirt on their skin."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-091
+    subdomain: fishery_supply_chain_risk
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When sourcing freshwater fish from regional basins impacted by persistent organochlorine contamination for interstate food distribution.
+    forbid: NEVER base a commercial fish-processing supply chain on Great Lakes chubs without accounting for basin-wide DDT and dieldrin adulteration exposure.
+    why: Because environmental DDT and dieldrin accumulate across the entire regional watershed, statutory adulteration classification threatens not merely isolated lots but all Great Lakes fish with sweeping administrative authority to remove the entire regional catch from the food supply.
+    proof: United States v. Ewig Bros. Co., Inc. and United States v. Vita Food Products of Illinois, Inc., 502 F.2d 715 (7th Cir. Aug. 28, 1974), Nos. 73-1008, 73-1454
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-092
+    subdomain: poultry_salmonella_quarantine
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When multi-farm egg producers face USDA APHIS communicable-disease suspicion of selling Salmonella-infested eggs.
+    forbid: DO NOT assume uninfected healthy eggs across affiliated poultry farms are exempt from USDA APHIS restrictions once Salmonella infestation is suspected.
+    why: USDA APHIS regulations enacted to prevent the spread of communicable diseases in poultry impose movement restrictions and egg diversion even on healthy eggs across multiple company farms (such as three Rose Acre Indiana facilities), disrupting normal table-egg marketing across unaffected flocks.
+    proof: Rose Acre Farms, Inc. v. United States, U.S. Court of Federal Claims (Feb. 22, 2007) (three Indiana farms restricted under USDA APHIS Salmonella regulations)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-093
+    subdomain: agricultural_takings_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When poultry producers sue the United States for multi-million-dollar losses ($6M+ claimed) caused by federal Salmonella egg-diversion regulations.
+    forbid: DO NOT treat USDA APHIS Salmonella egg-diversion mandates as automatically compensable Fifth Amendment regulatory takings without proving severe Penn Central impact.
+    why: The Federal Circuit reversed a plaintiff takings victory and required rigorous determination of actual economic impact balanced against public vs. private interests under Penn Central, leaving egg producers exposed to uncompensated diversion losses where the government establishes minimal net loss or valid public-health police-power action.
+    proof: "Rose Acre Farms, Inc. v. United States, 53 Fed.Cl. 504 (2002), 55 Fed.Cl. 643 (2003), rev'd, 373 F.3d 1177 (Fed. Cir. 2004), on remand Fed. Cl. (Feb. 22, 2007)"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: AGRI-107
+    subdomain: cacio_e_pepe_cheese_emulsion
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When hydrating freshly grated Pecorino Romano with starchy pasta water to build the sludgy sauce base for traditional three-ingredient Cacio e Pepe.
+    forbid: NEVER pour freshly boiled pasta water directly into grated Pecorino Romano cheese without letting the water cool in a separate cup or bowl for 1 to 2 minutes first.
+    why: Excessively hot pasta water shocks the Pecorino Romano proteins into clumping into a stringy mass and drives the fat to separate out, ruining the smooth sludgy emulsion before it even hits the pasta.
+    proof: "Ethan Chlebowski, 'Why traditional Cacio e Pepe is so hard to perfectly execute (part 1)': demonstrates mixing reserved pasta water into grated Pecorino Romano and toasted black pepper only after cooling the water for 1 to 2 minutes, noting that if the cheese turns stringy at this stage, the water was too hot."
+    src: https://www.youtube.com/watch?v=10lXPzbRoU0
+  - id: AGRI-114
+    subdomain: woody_breast_syndrome_inspection
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When inspecting packaged commercial broiler chicken breasts at the store before purchase to prevent unpalatable texture.
+    forbid: NEVER buy a commercial broiler chicken breast that feels rigid, hard, or swollen under a finger press, or shows weird coloring or muscle striations instead of uniform color and pliability.
+    why: Rigidity, hardness, swelling, and abnormal striations or discoloration are physical symptoms of woody breast syndrome—a muscle abnormality in fast-growing broilers that makes the cooked breast unpleasantly woody and fibrous regardless of how carefully it is cooked.
+    proof: "Ethan Chlebowski, '5 Mistakes Most People make when cooking Chicken Breast. (part 1)': explains woody breast syndrome in faster-growing commercial broilers and demonstrates pressing raw breasts with a finger to reject rigid, hard, swollen, or striated/discolored meat in favor of pliable, slightly soft, uniformly colored breasts."
+    src: https://www.youtube.com/watch?v=R_uq216pA4Y
+  - id: AGRI-115
+    subdomain: chicken_breast_pull_temperature_control
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When cooking boneless, skinless chicken breast and relying on a target pull temperature like 155°F to prevent dry meat.
+    forbid: DO NOT treat pulling chicken breast at 155°F internal temperature as a standalone guarantee of juiciness while ignoring breast thickness and total cook time.
+    why: "Focusing solely on a lower internal pull temperature ignores the underlying physics of moisture loss over time; as Ethan Chlebowski's side-by-side test proved, a 155°F-pulled breast can still finish noticeably drier with 10% less retained juices than a 165°F-pulled breast if cook time and thickness are not controlled."
+    proof: "Ethan Chlebowski, 'Perfect Chicken Breast at home (According to Food Science) (part 1)': retracts his earlier generic 155°F pull tip after showing an experiment in which a breast pulled at 155°F turned out much drier and retained 10% less juices than a breast pulled at 165°F."
+    src: https://www.youtube.com/watch?v=lAn4CXk1sQw
+  - id: AGRI-118
+    subdomain: bay_leaf_thermal_extraction
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Infusing brines, pickling liquids, stocks, or cooking water with whole dried bay leaves.
+    forbid: DO NOT steep whole bay leaves in cold or room-temperature water for 10 to 15 minutes expecting aromatic extraction; always use boiling or active cooking heat.
+    why: "Heat is required to volatilize and release the bay leaf's aromatic compounds and mild bitterness; 10 to 15 minutes in unheated plain water produces virtually plain water with no flavor transfer, whereas boiling water extracts distinct aromatic and bitter notes."
+    proof: "Ethan Chlebowski (\"Do bay leaves actually do anything?\"), demonstrating a direct side-by-side tasting of a bay leaf steeped 10–15 minutes in plain room-temperature water versus boiling water."
+    src: https://www.youtube.com/watch?v=3-Iksy2CNmg
+  - id: AGRI-163
+    subdomain: on_farm_inspected_kitchen_wastewater
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Planning an inspected on-farm kitchen to process and sell value-added prepared foods such as chicken pot pies.
+    forbid: DO NOT budget or build an on-farm inspected food kitchen assuming a composting toilet or porta-potty will pass health compliance.
+    why: Health and food-safety codes reject composting toilets and porta-potties for inspected commercial kitchens, forcing an approved, certified septic field that immediately adds ~$50,000 in mandatory wastewater infrastructure costs before production can start.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) citing a $50,000 certified septic system requirement blocking them from making chicken pot pies in an inspected kitchen."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-164
+    subdomain: farm_apprentice_minor_tool_compliance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Training teenage apprentices (ages 15–17) in routine farm maintenance, fencing, or shelter construction.
+    forbid: NEVER allow farm apprentices or workers under age 18 to operate any power tools—not even a cordless drill—on a farm operation.
+    why: Labor regulations strictly prohibit minors under 18 from running powered tools regardless of how low-power or routine the tool (such as a cordless drill) is, creating immediate regulatory infractions and liability exposure for the farm.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) reporting that labor regulations barred 15- and 16-year-old apprentices from using even a cordless drill."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-168
+    subdomain: winemaking_secondary_aeration
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During secondary fermentation, aging, or bottling after the initial 3-5 day aerobic primary fermentation phase.
+    forbid: NEVER stir or introduce air into fermenting wine once it has been racked into secondary fermentation and bulk aging.
+    why: Introducing oxygen once ethanol is present destroys volatile aromatics—leaving flat, tasteless wine—and initiates aerobic oxidation of alcohol into vinegar.
+    proof: "Charles (DIY Fermentation) in 'Primary vs Secondary Fermentation', contrasting aerobic stirring in days 1-3 with air-locked secondary aging where stirring in air turns wine into flat garbage or vinegar."
+    src: https://www.youtube.com/watch?v=7YniweAGIgk
+  - id: AGRI-170
+    subdomain: winemaking_primary_vessel_geometry
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During active primary fermentation (days 1-10) when yeast rapidly converts must sugars into alcohol and CO2.
+    forbid: DO NOT run vigorous primary fermentation in a narrow-necked glass carboy instead of a wide-surface-area bucket.
+    why: "A carboy's constricted neck traps rising foam and blocks rapid CO2 bubble dissipation across the surface, causing pressure buildup and violent foam-over eruptions."
+    proof: "Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', contrasting wide primary buckets that dissipate CO2 bubbles against constricted carboy necks that erupt."
+    src: https://www.youtube.com/watch?v=HdMP3I9_hh4
+  - id: AGRI-171
+    subdomain: winemaking_fruit_cap_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Primary fermentation of fruit wines or musts containing floating solid fruit pulp or skins.
+    forbid: DO NOT leave a floating fruit cap unsubmerged on top of the must without punching it down daily during primary fermentation.
+    why: Floating fruit left exposed above the liquid dries out, grows mold, and spoils the batch while failing to extract full tannins and fruit flavors into the wine.
+    proof: "Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', warning that skipping daily cap punch-downs lets the top fruit dry out, collect mold, and spoil."
+    src: https://www.youtube.com/watch?v=HdMP3I9_hh4
+  - id: AGRI-174
+    subdomain: winemaking_premature_primary_racking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Determining the transfer point from primary bucket to secondary carboy during active sugar conversion.
+    forbid: DO NOT rack wine out of primary fermentation before the hydrometer reading drops close to 1.000 (nearly dry).
+    why: Racking too early separates the yeast from vital nutrients and biomass remaining in the primary must before most sugars are fermented, causing fermentation to stall.
+    proof: "Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', explaining that racking before gravity approaches ~1.000 deprives yeast of must components and stalls fermentation."
+    src: https://www.youtube.com/watch?v=HdMP3I9_hh4
+  - id: AGRI-183
+    subdomain: winemaking_primary_nutrient_and_oxygen
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During the aerobic bloom phase in the first 3-5 days of primary wine fermentation.
+    forbid: DO NOT fill a primary fermenter to the rim without oxygen headspace, skip yeast nutrient, or omit daily stirring during the first 3-5 days.
+    why: Yeast require dissolved oxygen and supplemental nutrients to multiply and build biomass; sealing a brim-full bucket without stirring or nutrients starves the colony and stalls fermentation.
+    proof: "HowToDoneRight in 'Wine Fermentation Problems Solved', emphasizing yeast nutrient and stirring days 1-5 with adequate oxygen headspace so yeast can bloom rather than stall."
+    src: https://www.youtube.com/watch?v=LpZppqIAXno
+  - id: AGRI-185
+    subdomain: winemaking_carboy_degassing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When degassing post-primary wine directly inside a narrow-neck glass or plastic carboy instead of an open bucket.
+    forbid: NEVER crank a drill-mounted wine whip at full speed inside a narrow-neck secondary carboy when degassing freshly fermented wine.
+    why: Rapidly agitating CO2-saturated wine beneath a tiny neck opening causes sudden gas nucleation that erupts as a pressurized wine fountain out of the carboy top, wasting batch volume and flooding the workspace.
+    proof: "NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 2) warns that getting too overpowering with a drill inside a narrow-neck carboy produces a 'wine fountain coming out of the top of your carboy'."
+    src: https://www.youtube.com/watch?v=w9G9zpYfMxA
+  - id: AGRI-187
+    subdomain: winemaking_degassing_endpoint
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When degassing wine after primary fermentation in either a 7.9-gallon bucket or a narrow-neck carboy.
+    forbid: DO NOT stop degassing after a brief stir while bubbles are still large and meringue-like; continue for 15-30 minutes with a drill whip in a bucket or up to an hour in a carboy or by hand until fine dish-soap foam appears.
+    why: Stopping while heavy meringue-like bubbles remain leaves dissolved CO2 in solution, leaving a tart, tangy carbonic-acid bite that degrades both wine flavor and longevity.
+    proof: "NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 1) specifies stirring 15-30 min by drill in a bucket (or ~1 hour in a carboy or by hand) until large meringuey bubbles shift to frothed-up dish-soap bubbles and carbonic acid odor clears."
+    src: https://www.youtube.com/watch?v=w9G9zpYfMxA
+  - id: AGRI-188
+    subdomain: winemaking_degassing_fining
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When transferring wine into secondary fermentation and preparing to dose kit fining agents for clarification.
+    forbid: DO NOT add fining agents to freshly fermented wine before thoroughly degassing dissolved CO2 out of solution.
+    why: Remaining dissolved CO2 interferes with the fining process and prevents suspended particulates from settling cleanly, stopping the fining agent from clearing the wine.
+    proof: "NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 2) states that getting all the gas out before adding the fining agent is essential 'so the fining agent can do its job'."
+    src: https://www.youtube.com/watch?v=w9G9zpYfMxA
+  - id: AGRI-194
+    subdomain: winemaking_must_sulfiting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When dosing freshly crushed and pressed grape juice in a brewing bucket with 1 crushed Campden tablet per gallon.
+    forbid: DO NOT pitch cultured wine yeast immediately after adding crushed Campden tablets to freshly pressed grape must; cover the bucket and wait 24 hours first.
+    why: Pitching yeast immediately skips the 24-hour covered rest window required for the Campden tablet to kill off harmful wild bacteria carried in on the grape skins.
+    proof: "LearnHow2 ('How to Make Wine from Grapes at Home', part 1, Steps 5-7) adds 1 crushed Campden tablet per gallon to kill bacteria on grape skins and leaves the bucket covered for 24 hours before pitching the yeast starter."
+    src: https://www.youtube.com/watch?v=zglgFHAPg7E
+  - id: AGRI-195
+    subdomain: winemaking_bottling_siphoning
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When siphoning completely fermented wine from demijohns into cleaned, sterilized bottles.
+    forbid: DO NOT siphon finished wine into bottles with the tubing outlet held above the liquid surface.
+    why: Allowing wine to splash through air from an elevated siphon tube introduces bubbles and air into the wine, which can introduce spoilage bacteria and ruin the bottled batch.
+    proof: "LearnHow2 ('How to Make Wine from Grapes at Home', part 1, Step 24) instructs placing the siphon tube low in the bottle below the liquid level to avoid air bubbles that introduce bacteria and spoil the wine."
+    src: https://www.youtube.com/watch?v=zglgFHAPg7E
+  - id: AGRI-198
+    subdomain: hydroponic_nutrient_mixing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When preparing or topping off two-part hydroponic nutrient solutions in commercial or hobbyist mixing tanks.
+    forbid: NEVER mix concentrated Part A (calcium/magnesium) and Part B (sulfate/phosphate) nutrient stock solutions together before diluting them separately in the main water reservoir.
+    why: Concentrated calcium reacts immediately with sulfates or phosphates to form insoluble chemical precipitates that fall out of solution, locking up the minerals so plants cannot absorb them and starving the crop despite normal-looking input weights.
+    proof: "Commercial hydroponic agronomist interviewed by Farming with Neelam (\"Why Do Hydroponic Plants Turn Yellow?\") explaining why Tank A and Tank B stocks must always be dissolved separately in reservoir water."
+    src: https://www.youtube.com/watch?v=47mfb_uL2aQ
+  - id: AGRI-199
+    subdomain: nft_dissolved_oxygen_thermal
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When running shallow-channel Nutrient Film Technique (NFT) systems in warm climates or summer greenhouses.
+    forbid: NEVER allow hydroponic nutrient solution temperature in an NFT system to rise above 30 degrees Celsius during summer operation.
+    why: "Above 30°C, the water's dissolved oxygen-holding capacity drops sharply, depriving submerged roots of oxygen until the roots suffocate, die back, and cause rapid crop collapse."
+    proof: "Farming with Neelam (\"Why Do Hydroponic Plants Turn Yellow?\") documenting summer plant die-off in her personal NFT system traced to >30°C water temperature and oxygen depletion."
+    src: https://www.youtube.com/watch?v=47mfb_uL2aQ
+  - id: AGRI-201
+    subdomain: hydroponic_ec_ph_coupling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When diagnosing yellowing or stalling hydroponic crops whose digital EC meter still matches target conductivity.
+    forbid: DO NOT treat an in-range EC reading (e.g., 1.5 EC) as proof that plants are receiving available nutrition when reservoir pH is off-target.
+    why: EC only measures total dissolved salts rather than individual ion availability, whereas pH governs root absorption; if pH stays high for 3 to 4 days, plants suffer nutrient lockout, turn yellow, and deteriorate even at ideal EC.
+    proof: "Commercial hydroponic agronomist in Farming with Neelam (\"Why Do Hydroponic Plants Turn Yellow?\") explaining why plants turn yellow at normal 1.5 EC if pH remains high for 3 to 4 days."
+    src: https://www.youtube.com/watch?v=47mfb_uL2aQ
+  - id: AGRI-203
+    subdomain: hydroponic_nutrient_formulation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When mixing custom Part A/B fertilizer batches or switching crop species in a hydroponic system.
+    forbid: DO NOT formulate or dose hydroponic nutrients by raw bulk weight alone without verifying crop-specific inter-nutrient ratios such as calcium-to-magnesium.
+    why: Hitting a target total weight while letting even one element sit too low or too high throws off ion competition and crop-specific calcium-magnesium balance, directly triggering nutrient deficiencies and crop failure.
+    proof: "Commercial hydroponic agronomist in Farming with Neelam (\"Why Do Hydroponic Plants Turn Yellow?\") warning beginners against dosing by weight instead of element ratio."
+    src: https://www.youtube.com/watch?v=47mfb_uL2aQ
+  - id: AGRI-209
+    subdomain: multi_crop_ph_compatibility
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When populating a shared Tower Garden or single-reservoir hydroponic system with multiple plant species.
+    forbid: DO NOT blindly set a shared multi-plant reservoir to 7.0 pH or mix outlier acid-loving crops like blueberries (pH 4.5–5.0) with neutral-pH plants.
+    why: While roughly 70% of crops tolerate ~7.0 pH, acid-loving species like blueberries require pH 4.5–5.0; forcing both onto one reservoir locks out nutrients for either the outlier or the rest of the garden, requiring outlier species to be excluded.
+    proof: "Humble Growth Hydroponics (\"Hydroponics 101\") advising growers to list every plant's target pH before planting and cut out outlier crops like blueberries (4.5–5.0 pH) from shared towers."
+    src: https://www.youtube.com/watch?v=0EklopLQqyk
+  - id: AGRI-225
+    subdomain: exclusive_produce_offtake_trap
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Signing an exclusive marketing and distribution agreement as a capital-intensive CEA grower selling fresh produce through an established packer.
+    forbid: NEVER grant a single produce marketer exclusive national offtake rights paired with open-ended marketing, freight, and commission deductions off gross sales.
+    why: The exclusive distributor sets market pricing and nets marketing fees and freight off top-line proceeds before remitting cash, insulating itself from farm COGS. Cross-default and insolvency termination clauses also give the sole buyer leverage to walk or buy distressed farms at bankruptcy discounts.
+    proof: "AppHarvest's 2022 10-K shows substantially all $14.592M net sales flowed through exclusive marketer Mastronardi Produce, which deducted commissions and logistics before payout and later acquired assets in Chapter 11."
+    src: https://www.sec.gov/Archives/edgar/data/1807707/000180770723000030/apph-20221231.htm
+  - id: AGRI-230
+    subdomain: novel_ingredient_recall_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Formulating retail or D2C packaged foods with novel proteins or unestablished agricultural ingredients distributed at national scale.
+    forbid: NEVER commercialize novel plant-protein or botanical food ingredients on vendor certificates alone without independent toxicological vetting and full-lot recall coverage.
+    why: Adverse-event clusters trigger mandatory/voluntary recalls, distributor recall handling fees ($3,000+ base plus disposal), and class-action product liability claims that wipe out brand equity far faster than supplier indemnification can be recovered.
+    proof: Daily Harvest recalled French Lentil + Leek Crumbles in June 2022 over tara flour linked to hundreds of liver/gallbladder illnesses, reaching a tentative $23M class-action settlement in May 2024; distributors add $3,000+ recall admin fees.
+    src: https://www.aboutlawsuits.com/daily-harvest-settlement-23-million/
+  - id: AGRI-235
+    subdomain: winery_cbma_tax_credit_eligibility
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a custom-crush or negociant winery blends and bottles purchased bulk wine for commercial removal from bond.
+    forbid: NEVER claim CBMA small-winery tax credits on purchased bulk wine unless your winery met statutory fermentation or valid transfer-in-bond assignment rules.
+    why: Negociants frequently assume bottling bulk wine qualifies for the $1.00/gallon small-producer credit, but failing the TTB fermentation or transfer-in-bond rules triggers retroactive full-rate excise assessments plus interest and penalties.
+    proof: "CBMA winery credits ($1.00/gal on first 30,000 wine gallons, $0.90 next 100,000, $0.535 next 620,000) require meeting the \"produced by fermentation\" standard and single-taxpayer aggregation rules, with miscalculations triggering TTB back taxes, interest, and penalties."
+    src: https://gatewaynapa.com/cbma-tax-credits-wineries-alcohol-importers-ttb-compliance-guide/
+  - id: AGRI-236
+    subdomain: post_pasteurization_sanitation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Cleaning ready-to-eat dairy freezers, fillers, and flavor tanks that incorporate compressed elastomer seals or custom weld modifications
+    forbid: DO NOT rely on Clean-In-Place (CIP) circulation alone to sanitize bolted or flat-gasketed post-pasteurization food-contact joints
+    why: "CIP fluids cannot penetrate tight mechanical compression interfaces between bolted faceplates and flat gaskets or rough non-continuous in-house splash-guard welds, allowing microbial biofilm to survive inside crevices and continuously re-seed every \"certified clean\" post-pasteurization batch."
+    proof: "FDA Form 483 Observation 12 for Blue Bell Creameries Broken Arrow, OK (May 22, 2015): Freezer 1 was logged \"clean\" following CIP wash and sanitization on Mar 20, 2015, yet disassembling the front faceplate on Mar 22, 2015 revealed black mold-like organic residue trapped on the flat white gasket sealing the faceplate to the freezer body."
+    src: https://www.fda.gov/files/about%20fda/published/Blue-Bell-Creameries--Inc.--Brenham--TX-483-Response-dated-5-22-15.pdf
+  - id: AGRI-237
+    subdomain: food_safety_test_and_hold
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Operating ready-to-eat production lines with multi-day microbiological assay turnaround times and shared distribution chains
+    forbid: DO NOT treat delayed non-food-contact swabs or total coliform counts as release gates while shipping finished ready-to-eat lots unheld
+    why: When multi-day environmental results arrive after product ships and food-contact surfaces go unsampled, months of adulterated inventory reach hospitals and consumers before corrective cleaning occurs, converting an operational lapse into multi-state fatalities and corporate criminal liability.
+    proof: "FDA Form 483 Observations 1–3 (Broken Arrow, May 22, 2015) & DOJ Plea Agreements (2020): Blue Bell sampled only non-food-contact surfaces and coliforms without root-cause analysis or lot holds, distributing L. monocytogenes-positive 3oz Institutional Chocolate cups (lot 041516Q) from Apr 2014 to Mar 2015; pleaded guilty and paid $17.25M criminal penalties plus $2.1M False Claims Act settlement."
+    src: https://www.justice.gov/archives/opa/pr/blue-bell-creameries-agrees-plead-guilty-and-pay-1935-million-ice-cream-listeria
+  - id: AGRI-239
+    subdomain: food_safety_compliance_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Procuring ready-to-eat nut pastes or high-risk dry ingredients that undergo no downstream thermal kill step in customer factories
+    forbid: DO NOT accept supplier-transmitted Certificates of Analysis (COAs) without direct laboratory chain-of-custody and hold-until-verified release
+    why: "When supplier agreements rely on vendor-controlled COA transmission without direct lab reporting or positive-test quarantine, commercial margin pressure induces falsified re-documentation (\"Just ship it\"), triggering nationwide poisonings and multi-decade executive felony sentences."
+    proof: "DOJ Prosecution & 11th Circuit Affirmance (United States v. Parnell, 2015 sentencing / 2018 & 2025 appeals): PCA shipped Salmonella-positive peanut paste to Kellogg and others with falsified COAs during the 2008–2009 outbreak (714 confirmed cases across 46 states, ~22,000 estimated illnesses, 9 deaths); CEO Stewart Parnell received 28 years in federal prison (67 felony counts), broker Michael Parnell 20 years, and QA manager Mary Wilkerson 5 years."
+    src: https://www.justice.gov/archives/opa/pr/former-peanut-company-president-receives-largest-criminal-sentence-food-safety-case-two
+  - id: AGRI-241
+    subdomain: clonal_monoculture_pathology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Re-establishing vegetatively propagated or seedless perennial commodity crops after a race-specific disease collapse
+    forbid: DO NOT rebuild a pathogen-wiped monoculture export chain by switching wholesale onto a single resistant clonal cultivar
+    why: "Asexual clonal propagation strips out the genetic heterogeneity that buffers populations against pathogen evolution, ensuring that when a new pathogen race breaches the replacement clone's single resistance gene profile, the entire global supply chain fails synchronously."
+    proof: "FAO Food Outlook (Nov 2019): after Fusarium wilt Race 1 destroyed Gros Michel export production by the 1950s ($2.3B current-equivalent trade loss), the industry switched entirely to clonal Cavendish; now Tropical Race 4 (TR4) attacks Cavendish directly, causing estimated annual losses of $253M in Taiwan, $121M in Indonesia, $14M in Malaysia, and a projected 160,000-ha / 240,000-worker global loss by 2028."
+    src: https://openknowledge.fao.org/server/api/core/bitstreams/8c53fac1-1ecc-4014-b675-7773ab2dbd0c/content
+  - id: AGRI-244
+    subdomain: basin_hydrology_planning_traps
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Approving arid-zone agricultural expansion whose water budget exceeds sustainable terminal-lake inflow without funded replacement supply
+    forbid: NEVER greenlight irreversible river-basin water extractions on the premise that a planned future interbasin diversion will offset the deficit
+    why: Irrigated acreage and regional employment lock into the over-allocated extraction regime decades before the promised offset canal is built; if political, fiscal, or environmental opposition cancels the offset project, the terminal basin collapses irreversibly with no viable retreat.
+    proof: "World Bank Case Study (Tarr & Trushin, 2004/2017): Soviet planners predicted in the 1960s that expanding Uzbekistan irrigated land (1.2M ha in 1913 to 4.2M ha in 1990) would desiccate the Aral Sea and studied a 2,550-km Ob River diversion (27B m³/yr, $12–15B in 2003 USD), then cancelled it in 1986—leaving Aral inflow at 2–5B m³/yr vs 40B m³/yr evaporation, losing 75% volume and exposing >4M ha of seabed."
+    src: https://documents1.worldbank.org/curated/en/433771484052748191/pdf/111790-WP-PUBLIC-Did-the-Desire-for-Cotton-Self-Sufficiency-Lead-to-the-Aral-Sea-Environmental-Disaster-CASESTUD.pdf
+  - id: AGRI-245
+    subdomain: transboundary_water_governance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Coordinating shared headwater reservoirs and downstream irrigation withdrawals across newly fragmented political jurisdictions
+    forbid: DO NOT manage a multi-state closed river basin through unilateral national quotas after central allocation authority dissolves
+    why: Upstream headwater controllers and downstream irrigation states optimize opposing seasonal release schedules, ignoring basin-wide environmental minimums and accelerating downstream salinization and toxic dust generation until binding interstate compacts restore joint allocation.
+    proof: "UN Chronicle (\"Dry Tears of the Aral\", 1999/2017): after 1991 independence across the 690,000 km² Aral basin, upstream headwater states (Tajikistan, Kyrgyzstan) and downstream cotton/grain states (Uzbekistan, Kazakhstan, Turkmenistan) locked into competing withdrawals, leaving 3.5 million residents facing salt-dust storms, anemia, and collapsed fisheries until the 1995 Nukus framework."
+    src: https://www.un.org/en/chronicle/article/dry-tears-aral
+  - id: AGRI-249
+    subdomain: equine_toxicology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Equine barns receiving bulk grain from multi-species feed mills, sharing augers/buckets with cattle or poultry rations, or horses showing unexplained sweating, poor performance, or arrhythmias
+    forbid: NEVER allow horses access to trace cattle/poultry feed containing monensin or assume an acutely asymptomatic horse survived low-dose ionophore cross-contamination
+    why: Monensin acts as a Na+/H+ antiporter that floods cardiomyocytes with intracellular calcium; horses are 10–40x more sensitive than cattle, so sub-lethal exposure that causes no immediate colic can silently necrose myocardium and trigger fatal arrhythmias or sudden heart failure weeks later under exercise.
+    proof: Mercer & Carnevale (Merck Veterinary Manual, reviewed Sept 2022 / updated Sept 2025) report equine monensin LD50 is 2–3 mg/kg (vs 20 mg/kg in dogs and 20–80 mg/kg in cattle), noting that while cattle/poultry use monensin safely to prevent coccidiosis and lactic acidosis, feed-mill mixing errors or low-dose equine ingestion cause delayed cardiac failure and sudden death with no antidote.
+    src: https://www.merckvetmanual.com/pharmacology/antibacterial-agents/ionophores-use-in-animals
+  - id: AGRI-250
+    subdomain: ovine_toxicology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Sheep found dead or showing icterus, red/brown urine, and brown blood following routine shearing, transport, weather extremes, or multi-species mineral access
+    forbid: DO NOT rule out chronic copper toxicosis in sheep based on safe current feed tests, normal serum copper, or non-elevated post-crisis liver copper, and NEVER feed sheep cattle/swine/goat rations (>25 ppm Cu or Cu:Mo >10:1)
+    why: Ovine hepatocytes avidly store copper with minimal biliary excretion for up to 18 months without symptoms; stress abruptly ruptures lysosomes, dumping massive copper into red blood cells (15–20x plasma rise) while depleting hepatic stores and outlasting the original culprit feed, fooling both serum and liver copper assays.
+    proof: "dvm360 Proceedings (Aug 2009) reports sheep accumulate copper in hepatocyte lysosomes for up to 18 months on feeds >25 ppm Cu or Cu:Mo >10:1 before shearing/transport triggers a 15–20x RBC copper surge, Heinz-body hemolysis, and \"gun-metal blue\" kidneys; AST/GGT rise 9 weeks early, whereas serum Cu (>2.0 ppm) is transient, post-release liver Cu drops, and current feed often tests normal."
+    src: https://www.dvm360.com/view/copper-toxicity-sheep-and-goats-proceedings
+  - id: AGRI-251
+    subdomain: ruminant_nutrition_medicine
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Feedlot cattle showing depressed chewing activity, erratic dry-matter intake, diarrhea, and increased laminitis at ruminal pH 5.0–5.4 with borderline blood pH
+    forbid: DO NOT dismiss feedlot ruminal acidosis simply because ruminal or serum lactate concentrations measure normal (0–5 mM), and DO NOT treat moderate ruminal lactate itself as purely toxic in high-nitrate rations
+    why: Subacute ruminal acidosis is driven by volatile fatty acid accumulation (150–225 mM) and impaired ruminal wall VFA/bicarbonate exchange rather than D-lactic acidemia, so lactate assays read normal while subclinical rumenitis progresses; conversely, moderate lactate protects ruminants on high-nitrate forage by donating electrons to detoxify nitrite.
+    proof: Hernández et al. (ScientificWorldJournal 2014, PMC4247954, Table 1 & Section 3) contrast acute acidosis (pH <5.0, lactate 50–120 mM, VFA <100 mM) against subacute ruminal acidosis (pH 5.0–5.4, normal lactate 0–5 mM, elevated VFA 150–225 mM), and show physiological lactate acts as an essential electron donor reducing nitrite to ammonia to prevent nitrate toxicity.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC4247954/
+  - id: AGRI-253
+    subdomain: fisheries_stock_assessment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Age-at-maturity drops, older spawning cohorts vanish from survey trawls, and fishing mortality exceeds realized population growth rate (r) during an environmental anomaly.
+    forbid: DO NOT attribute stock declines to cold-water anomalies, salinity shifts, or seal predation to defer TAC reductions when demographic age-truncation and realized growth rates indicate overexploitation.
+    why: Blaming exogenous oceanography or natural predators rationalizes keeping Total Allowable Catches elevated on a stressed, age-truncated population whose reproductive buffer has been stripped, turning a survivable environmental fluctuation into irreversible recruitment failure.
+    proof: 1994 retrospective analysis of Northern cod (Gadus morhua) off Newfoundland and Labrador by Hutchings & Myers showed overexploitation—not water temperature, salinity shifts, or seal predation cited by DFO—drove the 1992 collapse.
+    src: http://legacy.fishsource.org/system/resource/data_path/1993/Myers_et_al_Newfoundland_cod.pdf
+  - id: AGRI-254
+    subdomain: deep_sea_seamount_fisheries
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Target species occur at 1,000-1,200 m depth on isolated seamounts, exhibit high longevity and late maturity, and form dense sex-segregated pre-spawning schools that merge seasonally.
+    forbid: NEVER open deep-water seamount fisheries under basin-wide TACs without tiny spatial box catch limits and move-on triggers around spawning aggregations.
+    why: Long-lived, slow-maturing deep-sea fish accumulate decades of biomass in tiny, predictable seamount coordinates; a basin-wide TAC lets trawlers strip entire reproductive aggregations from one pinnacle after another before biological growth parameters or stock abundance are even measured.
+    proof: 2001-2002 Azores exploratory fishery for orange roughy (Hoplostethus atlanticus) at 1,000-1,200 m (ICES CM 2002/M:26) recorded 342.99 t roughy (total 373.06 t across 94 species) and had to halt fishing in mid-January on a spawning ground once the 300 t 5-NM^2 box limit was hit (precautionary TAC 2,000 t; 5 NM move-on rule after 1 t non-target bycatch).
+    src: https://www.ices.dk/sites/pub/CM%20Doccuments/2002/M/M2602.PDF
+  - id: AGRI-255
+    subdomain: pelagic_fishery_governance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Reduction-plant throughput capacity far surpasses annual biological catch, multiple ministries split fishing policy, and firms race to fill a single aggregate annual TAC before the second closed season triggers.
+    forbid: DO NOT manage an industrial upwelling fishery using only an aggregate annual catch cap and open-access licensing once fishmeal reduction plant capacity exceeds sustainable yield.
+    why: Excess processing capital creates intense political and financial pressure to override scientific caps and triggers an Olympic race-to-fish; without enforceable firm-by-firm quotas, overharvesting strips age-class resilience right before an El Nino upwelling shutdown collapses primary productivity.
+    proof: "1972 Peruvian anchoveta (Engraulis ringens) collapse: Peru held 60% of world fishmeal exports by 1964 under open access until 1968 and fragmented authority across 6 bodies (Finance, Agriculture, IMARPE, Navy, Labor, Congress), with plant capacity dwarfing catch and a 9.5M metric ton aggregate quota lacking firm-by-firm caps before the 1972 El Nino crash."
+    src: https://cmast.ncsu.edu/cmast-sites/synergy/anchovy/ashanch.html
+  - id: AGRI-258
+    subdomain: biocontrol_niche_mismatch
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: The target beetle feeds high on crop stalks or emerges seasonally out of reach of a ground-dwelling amphibian whose life stages all carry potent cardiotoxic alkaloids absent from the recipient continent.
+    forbid: DO NOT release generalist toxic vertebrate predators as agricultural biocontrol unless both microhabitat/phenological overlap with the target pest and native-predator toxin resistance are verified.
+    why: Spatiotemporal and vertical niche mismatch leaves the target crop pest untouched while all life stages of the introduced amphibian carry bufadienolide alkaloids lethal to evolutionarily naive native reptiles, marsupials, and crocodiles—triggering apex-predator collapses across an uncontainable continental invasion.
+    proof: "1935 Queensland introduction of Rhinella marina (Bufo marinus) to control sugarcane beetles (Dermolepida albohirtum): failed to control the beetle, spread across Australia's tropics and sub-tropics to Western Australia, and poisoned native vertebrate predators via bufadienolide alkaloids across all life stages; 8 years of subsequent immunological biocontrol R&D failed to yield a population-reduction tool (Shanmuganathan et al., 2010)."
+    src: https://openresearch-repository.anu.edu.au/items/415d8ab9-0fbc-4cc6-8eb5-87b3285f54c9
+  - id: AGRI-260
+    subdomain: non_target_predator_biocontrol
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: The introduced predator exhibits broad prey preference, tracks slime trails of small native arboreal or terrestrial snails, and shows jump-dispersal or climate-driven range expansion potential.
+    forbid: DO NOT release generalist predatory snails or molluscs to control fast-breeding invasive land snails on islands or mainland corridors harboring slow-reproducing endemic gastropods.
+    why: Because fast-reproducing invasive target snails outpace predation or grow too large, the carnivorous biocontrol agent switches to slow-maturing, predator-naive endemic species—causing irreversible island extinctions while continuing human-mediated jump dispersal across mainland habitats.
+    proof: 1955 introduction of the carnivorous rosy wolfsnail (Euglandina rosea) to Hawaii to control giant African land snails (Lissachatina fulica) failed to suppress the target pest while driving an estimated 8 endemic Hawaiian snail species (including Achatinella) to extinction and expanding via climate and jump dispersal in North America (Mills & McKinney 2024, Sustainability).
+    src: https://www.mdpi.com/2071-1050/16/5/1929
+  - id: AGRI-261
+    subdomain: avian_pest_eradication
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Policy targets granivorous birds seen eating winter/harvest seeds while central planners simultaneously raise grain-extraction quotas in counties reporting the highest bird-kill totals.
+    forbid: DO NOT launch mass eradication of seasonally omnivorous birds based on winter grain-foraging visibility while ignoring summer insectivore suppression and procurement-quota feedbacks.
+    why: Sparrows shift to insects like locusts and rice borers during the summer growing season; wiping out the avian predator unleashes explosive herbivorous insect swarms just as planners confiscate extra grain on the false assumption that fewer birds equal larger surpluses, compounding ecological crop failure into mass famine.
+    proof: "1958-1960 Chinese Four Pests campaign (Eyal Frank et al., UChicago EPIC / NBER 2025): ~2 billion sparrows were killed; resulting locust and rice-borer outbreaks plus procurement feedback accounted for ~20% of the Great Famine's crop-output drop, ~2 million deaths, and ~400,000 lost births, forcing Mao to drop sparrows for bedbugs in 1960 and import 250,000 sparrows from the Soviet Union."
+    src: https://climate.uchicago.edu/news/how-the-persecution-of-sparrows-killed-2m-people/
+  - id: AGRI-029
+    subdomain: cookware-maintenance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Preheating PTFE/non-stick coated pans prior to cooking.
+    forbid: DO NOT dry-heat a non-stick pan without adding a small amount of oil first.
+    why: Dry preheating subjects the polymer coating to rapid thermal stress without a heat-conducting oil film, shortening the usable lifespan of the non-stick surface.
+    proof: "\"Do you heat the pan first, then add oil? Or put the oil in and heat up with the pan?\" specifies: 'if it's a non-stick pan you do add a little oil to the pan first before heating. Most manufacturers usually recommend this to extend the life of the non-stick coating.'"
+    src: https://cooking.stackexchange.com/a/2723
+  - id: AGRI-032
+    subdomain: culinary-technique
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Boiling spaghetti or preparing chilled pasta for cold pasta salad.
+    forbid: DO NOT add olive oil to boiling pasta water—either for flavor or to stop cold pasta salad from sticking.
+    why: Boiling water wastes expensive extra-virgin olive oil and strips its raw aromatic fruit nuances without removing the free surface starch that causes cold pasta to clump; only cold running water rinses off that starch.
+    proof: "\"When you cook spaghetti, do you add olive oil to the boiling water?\" explains: 'we don't add oil to the boiling water. I'm not aware of any good reason to waste extra-virgin olive oil that way! Some oil is always added at the end... raw, so that it retains its fruit nuances and texture. If you are doing cold pasta salad and want to avoid sticky pasta, adding oil in advance won't help. You have instead to wash pasta under cold water to wash the starch away'."
+    src: https://cooking.stackexchange.com/a/3987
+  - id: AGRI-039
+    subdomain: fermentation_safety
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or evaluating non-strictly-anaerobic fermentation jars or ambient-temperature food preservation setups.
+    forbid: DO NOT equate the absence of Clostridium botulinum conditions with overall safety in ambient-temperature food ferments.
+    why: C. botulinum requires strict anaerobic conditions (such as canning or immersion under oil), whereas dozens of other food-poisoning bacteria readily colonize poorly controlled aerobic or semi-anaerobic microenvironments and are harder to exclude than C. botulinum.
+    proof: "Cooking StackExchange (botulism/fermentation): \"it looks as if you are equating the absence of botulism bacteria with food safety. This is certainly not the case! There are dozens of different kinds of bacteria which can cause food poisoning, most of which are more difficult to guard against than botulism bacteria... your fermentation can go wrong and create the wrong microorganisms, but they will not be c.b.\""
+    src: https://cooking.stackexchange.com/a/121208
+  - id: AGRI-051
+    subdomain: thermal-cooking
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Preheating uncoated metal cookware (stainless steel, cast iron, carbon steel) before adding food.
+    forbid: DO NOT add oil to a cold uncoated (regular) pan and heat them together before pan-frying.
+    why: Prolonged empty heating degrades and burns fats faster, and impatient cooks drop cold food into under-heated oil, causing proteins to bond to the bare metal into a sticky mess instead of gliding over hot, low-viscosity oil.
+    proof: "\"Do you heat the pan first, then add oil? Or put the oil in and heat up with the pan?\" notes for regular pans: 'heat them dry until you can feel the heat radiating from the surface... Add your oil at this point. You'll actually need to use less oil because the same amount will spread across a greater surface area due to its decreased viscosity as it heats... the longer fats heat without anything else in the pan, the quicker they'll break down and burn.'"
+    src: https://cooking.stackexchange.com/a/2723
+  - id: AGRI-052
+    subdomain: thermal-food-safety
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Refrigerating bulk pots, stews, or large-volume hot batches directly after cooking.
+    forbid: DO NOT place large quantities of hot cooked food into a refrigerator inside a single deep container.
+    why: A large, deep thermal mass has a low surface-area-to-volume ratio, trapping core heat in the bacterial proliferation zone long after the exterior cools; dividing into shallow containers is required for rapid heat transfer.
+    proof: "\"Is it safe to put hot food in the fridge?\" quotes the Florida Department of Health: 'Hot food can be placed directly in the refrigerator if you divide large quantities into small, shallow containers.'"
+    src: https://cooking.stackexchange.com/a/29857
+  - id: AGRI-054
+    subdomain: potato_solanine_toxicity
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When storing or preparing potatoes that have developed shoots/sprouts or green pigmentation under the skin.
+    forbid: NEVER cook or eat potato sprouts, eyes, or green-tinted potato flesh, even after peeling away the outer skin.
+    why: Potatoes naturally produce the toxin solanine, which concentrates to dangerous poisoning levels inside sprouts, eyes, and green-tinted flesh rather than just the outer peel.
+    proof: "New York Times health guide solanine poisoning guidance cited in cooking.SE #1260 (distinguishing safe non-green de-sprouted flesh from toxic green parts and shoots)."
+    src: https://cooking.stackexchange.com/questions/1260/is-it-safe-to-eat-potatoes-that-have-sprouted
+  - id: AGRI-055
+    subdomain: hot_food_refrigeration_cooling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Immediately after cooking perishable hot dishes, especially large batch volumes when an ice or cold water bath is not used.
+    forbid: DO NOT leave cooked hot food sitting at room temperature to cool down before refrigerating, and DO NOT chill large batches in a single deep container.
+    why: Leaving cooked food at room temperature delays cooling through the bacterial growth range, and improper cooling is cited as the leading cause of foodborne illness in the United States; large volumes must be split into small, shallow containers or ice-bathed to cool rapidly.
+    proof: "Alaska Food Safety and Sanitation Program Myth #10 (\"improper cooling, such as leaving cooked foods at room temperature\") and Florida Department of Health shallow-container guidance via USDA/FDA."
+    src: https://cooking.stackexchange.com/questions/8919/is-it-safe-to-put-hot-food-in-the-fridge
+  - id: AGRI-057
+    subdomain: freezer_temperature_rating_limits
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When storing frozen proteins or prepared foods long-term in sub-three-star freezers (> -18°C / 0°F) or aggressive auto-defrost units.
+    forbid: DO NOT assume frozen food remains safe indefinitely in a one-star (-6°C) compartment or a defrost freezer whose air swings over 3°C (5°F) above -18°C.
+    why: Indefinite frozen safety only holds when food stays closely at or below 0°F (-18°C) within 3°C (5°F); higher one-star temperatures (-6°C) or defrost cycles that warm product surfaces sharply reduce safe storage life.
+    proof: "Freezer star-rating and defrost-cycle temperature-tolerance bounds in cooking.SE #21068 food preservation reference."
+    src: https://cooking.stackexchange.com/questions/21068/how-long-can-i-store-a-food-in-the-pantry-refrigerator-or-freezer
+  - id: AGRI-058
+    subdomain: cumulative_danger_zone_adulteration
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Across multiple thaw-refreeze, transit, prep, or holding cycles whenever meat enters 41–135°F (5–57°C).
+    forbid: NEVER reset the four-hour food-safety clock when thawing, refreezing, or reheating meat that has previously entered the temperature danger zone.
+    why: The four-hour limit in the 41–135°F (5–57°C) danger zone is strictly cumulative across every temperature excursion; once four total hours are exceeded, the food is adulterated and cannot be recovered by subsequent freezing, cooling, or cooking.
+    proof: "The Professional Chef (Culinary Institute of America) cumulative four-hour adulteration rule quoted in cooking.SE #1363."
+    src: https://cooking.stackexchange.com/questions/1363/how-dangerous-is-it-to-refreeze-meat-that-has-been-thawed
+  - id: AGRI-060
+    subdomain: deep_fry_oil_smoke_point_degradation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When filtering, storing, and reheating used cooking oil for repeated home deep-frying cycles.
+    forbid: DO NOT continue reusing deep-frying oil beyond 5–6 batches or after darkening/off-odors appear, even if you filter out all visible solids.
+    why: "Mechanical filtering cannot remove dissolved or microscopic food impurities and thermal breakdown products, which progressively lower the oil's smoke point with each reuse until it begins smoking at standard deep-frying temperatures and imparts off-flavors."
+    proof: "Practitioner smoke-point degradation analysis and 3–4 (max 5–6) reuse limit in cooking.SE #3014."
+    src: https://cooking.stackexchange.com/questions/3014/frying-oil-reuse
+  - id: AGRI-061
+    subdomain: perpetual_soup_thermal_cooling_lag
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When storing and reusing large volumes of cooked soup across multiple days in a standard domestic refrigerator.
+    forbid: "DO NOT run a daily \"never-ending\" soup pot by topping up, reheating, and chilling the entire bulk pot overnight in a refrigerator."
+    why: A large pot of hot soup has high thermal mass and cools slowly in a refrigerator, taking several hours per cycle to drop below 40°F (4°C); daily reheat-and-chill cycles repeatedly push the entire batch through the bacterial danger zone.
+    proof: "Bulk pot thermal cooling-time analysis for perpetual soup in cooking.SE #20978."
+    src: https://cooking.stackexchange.com/questions/20978/never-ending-soup-is-it-actually-safe
+  - id: AGRI-063
+    subdomain: frozen_roast_thermal_gradient
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When cooking thick frozen roasts or whole birds (such as turkey requiring a 180°F internal temperature) using dry-heat roasting rather than braising or slow-cooking.
+    forbid: DO NOT dry-roast large cuts of frozen meat or whole poultry without thawing first.
+    why: Because thermal conduction from the surface to a frozen core takes drastically longer, the exterior meat stays at high roasting heat long past doneness and becomes severely overcooked and tough before the center reaches 180°F.
+    proof: "Whole-turkey 180°F internal-vs-exterior thermal lag failure reported in cooking.SE #18191."
+    src: https://cooking.stackexchange.com/questions/18191/is-it-bad-to-cook-frozen-meat-without-thawing-it
+  - id: AGRI-064
+    subdomain: industrial_smoked_bacon_curing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When preparing commercial packet smoked bacon that lacks explicit ready-to-eat curing certification.
+    forbid: DO NOT eat standard supermarket-packaged smoked bacon raw without cooking, even when its appearance and flavor resemble cured charcuterie.
+    why: Unlike traditionally dry-cured meats such as Parma ham or Schwarzwälder Schinken that undergo validated preservation for raw consumption, modern commercial smoked bacon is processed rapidly and is neither cured nor tested to be safe without cooking.
+    proof: "Comparison of rapid commercial packet bacon processing vs. validated Parma ham/Schwarzwälder Schinken curing in cooking.SE #13958."
+    src: https://cooking.stackexchange.com/questions/13958/is-it-safe-to-eat-smoked-bacon-without-grilling
+  - id: AGRI-065
+    subdomain: egg_cuticle_bloom_washing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When preserving freshly laid eggs in a sealed container at 35–40°F for multi-month storage.
+    forbid: DO NOT wash fresh homestead or unwashed chicken eggs before placing them into sealed refrigerated long-term storage.
+    why: "Washing strips the egg shell's natural protective \"bloom\" sealing layer, eliminating the physical barrier that blocks air permeation and airborne bacterial entry, whereas unwashed eggs preserve edibility for up to 7 months (despite runny whites)."
+    proof: "Mother Earth News 7-month egg storage experiment and 140-day/multi-month practitioner replication in cooking.SE #7663."
+    src: https://cooking.stackexchange.com/questions/7663/how-long-can-i-keep-eggs-in-the-refrigerator
+  - id: AGRI-066
+    subdomain: fridge_door_spoilage_zone
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When storing milk, eggs, or highly perishable items in a home refrigerator subject to regular door-opening cycles.
+    forbid: DO NOT store milk, eggs, or other spoilage-sensitive foods in refrigerator door shelves.
+    why: Refrigerator door compartments experience severe thermal fluctuations and routinely spike up to 59°F (15°C) during normal use, pushing milk and eggs into the microbial danger zone above 40°F (4.4°C) and sharply reducing shelf life.
+    proof: Cooking.SE +33 answer on refrigerator temperature zones documenting door shelf temperature spikes up to 59°F (15°C) that significantly decrease milk and egg shelf life.
+    src: https://cooking.stackexchange.com/questions/4529/what-temperatures-should-i-keep-my-refrigerator-and-freezer-set-at
+  - id: AGRI-067
+    subdomain: cold_storage_airflow_blockage
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When loading a refrigerator or freezer full to stabilize internal temperature against door-opening thermal loss.
+    forbid: DO NOT jam-pack a refrigerator or freezer so tightly that air cannot circulate around stored items.
+    why: While thermal mass in a full compartment dampens temperature swings, packing items without airflow gaps blocks air circulation around stored goods, hampering cooling efficiency.
+    proof: Cooking.SE +33 answer on refrigerator and freezer thermal mass vs. airflow circulation efficiency.
+    src: https://cooking.stackexchange.com/questions/4529/what-temperatures-should-i-keep-my-refrigerator-and-freezer-set-at
+  - id: AGRI-068
+    subdomain: fridge_thermal_stratification_frost
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When operating a refrigerator close to freezing (32°F–35°F / 0°C–1.6°C) with items damaged by ice crystal formation.
+    forbid: DO NOT place frost-sensitive produce or liquids against the back wall or bottom shelf of a refrigerator set near 35°F (1.6°C).
+    why: "Internal refrigerator temperatures vary sharply by zone: the back wall is coldest due to direct proximity to the cooling element and the bottom is coldest because warm air rises, creating localized freezing pockets that frost adjacent items."
+    proof: Cooking.SE +33 answer explaining internal refrigerator stratification (cooling element at the back, warm air rising leaving the bottom coldest) causing localized frost formation.
+    src: https://cooking.stackexchange.com/questions/4529/what-temperatures-should-i-keep-my-refrigerator-and-freezer-set-at
+  - id: AGRI-069
+    subdomain: fridge_thermostat_danger_zone
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When calibrating refrigerator storage temperature for raw meat, dairy, and other temperature-sensitive foods.
+    forbid: DO NOT set a refrigerator thermostat to 40°F (4.4°C) when storing milk, raw meat, or high-risk perishables.
+    why: Normal door-opening usage causes significant temperature variance inside the cabinet; setting the baseline at 40°F (4.4°C) hugs the upper food-safety threshold and risks frequent excursions into the bacterial danger zone.
+    proof: Cooking.SE +33 answer contrasting the 35°F (1.6°C) ideal setpoint against hugging the 40°F (4.4°C) danger zone under normal usage variance.
+    src: https://cooking.stackexchange.com/questions/4529/what-temperatures-should-i-keep-my-refrigerator-and-freezer-set-at
+  - id: AGRI-070
+    subdomain: risotto_surface_starch_loss
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When cooking risotto or similar rice preparations that depend on released starch to emulsify and thicken the sauce.
+    forbid: DO NOT wash or rinse rice grains prior to cooking when preparing risotto or starch-thickened creamy rice dishes.
+    why: "Washing strips loose surface starch off the rice grains; in risotto, that external starch is the primary thickening agent that builds the dish's creamy texture, so pre-rinsing removes the source of creaminess."
+    proof: Cooking.SE +38 answer on rice washing noting that risotto depends on unwashed surface starch for its creaminess.
+    src: https://cooking.stackexchange.com/questions/73475/why-should-or-shouldnt-we-wash-rice-before-cooking
+  - id: AGRI-071
+    subdomain: fried_rice_surface_starch_clumping
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When cooking white rice intended for Chinese fried rice or any dish requiring separated, individual grain texture.
+    forbid: NEVER cook unwashed white rice when preparing Chinese fried rice or dishes requiring distinct, non-clumping grains.
+    why: Milled white rice carries substantial loose surface starch; without pre-cooking rinsing, that excess starch hydrates into a thickish paste during cooking and glues the rice grains together instead of keeping them distinct.
+    proof: Cooking.SE +38 answer explaining that unwashed white rice forms a thickish paste from loose surface starch, preventing distinct grains in Chinese fried rice.
+    src: https://cooking.stackexchange.com/questions/73475/why-should-or-shouldnt-we-wash-rice-before-cooking
+  - id: AGRI-072
+    subdomain: fortified_rice_nutrient_washout
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When preparing commercially fortified white rice in contexts where added micronutrient content must be preserved.
+    forbid: DO NOT wash fortified white rice before cooking when retaining its added vitamins and minerals matters.
+    why: Fortification minerals and vitamins are applied during processing such that rinsing the grains prior to cooking strips and washes away the added nutrients before the rice is cooked.
+    proof: Cooking.SE +38 answer on rice fortification stating that washing fortified rice removes added nutrients.
+    src: https://cooking.stackexchange.com/questions/73475/why-should-or-shouldnt-we-wash-rice-before-cooking
+  - id: AGRI-094
+    subdomain: greenhouse_whitefly_control
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Treating herb, tomato, or cucurbit foliage showing clouds of 1–2 mm white flies and leaf-underside eggs.
+    forbid: DO NOT rely on a single soap-solution spray or water rinse to eliminate Greenhouse Whitefly (Trialeurodes vaporariorum) on herbs.
+    why: Spraying disturbs flying adults into dispersing temporarily while soap suppression lasts only about one day, leaving immobile scale larvae attached to leaf undersides to repopulate, drain sap, and vector plant viruses.
+    proof: "Gardening.SE #761 (\"How do I get rid of white flies on my basil?\"): practitioner trial on basil and Potentilla seedlings confirmed soap sprays suppressed Trialeurodes vaporariorum for only ~1 day before infestations returned from underside scale larvae."
+    src: https://gardening.stackexchange.com/questions/761/how-do-i-get-rid-of-white-flies-on-my-basil
+  - id: AGRI-095
+    subdomain: aquatic_larvicide_application
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Controlling floating mosquito larvae in stagnant ornamental fountains, ponds, or bird baths without chemical pesticides.
+    forbid: DO NOT pour cooking vegetable oil into fountains or bird baths as a DIY surface barrier against mosquito larvae.
+    why: Unlike horticultural spray oil or mineral oil that spreads into a microscopically thin anoxic sheen, vegetable oil beads up on the water surface—leaving open air for larval breathing tubes—and turns rancid.
+    proof: "Gardening.SE #1039 (\"How do I keep mosquitos out of my fountain?\"): user application of vegetable oil beaded up on the surface, fouled the water cosmetically and went rancid, whereas mineral/horticultural oils or Bti dunks target surface-breathing larvae cleanly."
+    src: https://gardening.stackexchange.com/questions/1039/how-do-i-keep-mosquitos-out-of-my-fountain
+  - id: AGRI-096
+    subdomain: nocturnal_seedling_diagnostics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Diagnosing mass overnight loss of young vegetable seedlings in densely planted, mulched, or damp garden beds.
+    forbid: DO NOT stop nocturnal seedling-predator inspections at 9–10 PM or attribute stem chewing solely to visible slugs.
+    why: Millipedes hide just beneath the soil surface by day and emerge later at night (around 12:30 AM) than early-evening slug sweeps; removing only slugs leaves garden debris and damp breeding pockets intact for subterranean millipedes to chew seedlings to the ground.
+    proof: "Gardening.SE #1750 (\"How do I deal with millipedes eating my vegetable seedlings?\"): 9–10 PM patrols caught only 1–2 slugs while 100+ seedlings were chewed to the ground, and a 12:30 AM inspection caught ~10 millipedes actively feeding."
+    src: https://gardening.stackexchange.com/questions/1750/how-do-i-deal-with-millipedes-eating-my-vegetable-seedlings
+  - id: AGRI-098
+    subdomain: wildlife_crop_deterrence
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Protecting ripening sweet corn patches from nocturnal raccoons without installing physical exclusion fencing.
+    forbid: NEVER deploy talk-radio deterrents in sweet corn more than 1–2 weeks before harvest, and NEVER substitute music stations or crushed garlic.
+    why: Raccoons ignore crushed garlic (which deters rabbits) and music broadcasts immediately, and although all-night talk radio mimics human presence temporarily, intelligent raccoons habituate within ~2 weeks once they realize no humans are present and resume bending stalks to strip cobs.
+    proof: "Gardening.SE #3122 (\"How do I prevent raccoons from eating my corn?\"): crushed garlic failed to save a single corn cob from stalk-bending raccoons, and practitioner timing rules restrict all-night talk radio to the final 1–2 weeks pre-harvest."
+    src: https://gardening.stackexchange.com/questions/3122/how-do-i-prevent-raccoons-from-eating-my-corn
+  - id: AGRI-099
+    subdomain: tomato_irrigation_physiology
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Managing sun-exposed, maturing tomato vines after dry spells or during sharp day-night temperature swings.
+    forbid: DO NOT flood drought-stressed tomatoes with heavy water surges or apply high fertilizer once fruits begin ripening.
+    why: Sudden water uptake or late-season fertilization forces rapid internal expansion of ripening fruit faster than the skin can stretch, splitting the epidermis into open wounds that admit mold spores and trigger on-vine rot.
+    proof: "Gardening.SE #20535 (\"Why are my tomatoes cracking and what can I do?\"): heavy rescue watering (\"watering the hell out of them\") on sun-baked Zone 7 tomatoes still produced pre-ripening skin cracks followed by mold entry and vine rot."
+    src: https://gardening.stackexchange.com/questions/20535/why-are-my-tomatoes-cracking-and-what-can-i-do
+  - id: AGRI-103
+    subdomain: orchard_borer_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Inspecting apricot or other stone-fruit trees in arid Mediterranean or Middle Eastern orchards during egg-laying season.
+    forbid: DO NOT ignore 2–3 cm black-and-white beetles on stone-fruit branches merely because the canopy shows no immediate visible damage.
+    why: Capnodis tenebrionis (Peach Flatheaded Rootborer) adults strip cortex, leafstalks, and fruit buds while larvae bore through roots to kill saplings and cause mass defoliation; failing to irrigate during oviposition preserves eggs in dry soil.
+    proof: "Gardening.SE #1132 (\"Is this beetle on my apricot tree a pest?\"): 2–3 cm black-and-white beetles on an asymptomatic Mediterranean apricot tree were identified as Capnodis tenebrionis, a destructive stone-fruit rootborer whose eggs are destroyed by oviposition-period irrigation."
+    src: https://gardening.stackexchange.com/questions/1132/is-this-beetle-on-my-apricot-tree-a-pest
+  - id: AGRI-104
+    subdomain: urban_garden_pest_attribution
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Investigating stripped leaves and buds on balcony ornamentals or herbs (e.g., Holy Basil, Money Plant) visited by multiple urban species.
+    forbid: DO NOT attribute overnight defoliation of non-fruiting herbs to rats solely from nearby droppings without nocturnal verification.
+    why: Rats rarely consume non-fruiting foliage unless starved and typically visit balconies for pet food, birdseed, or food scraps, causing misguided controls against rats while squirrels or pigeons actually strip the leaves.
+    proof: "Gardening.SE #27092 (\"Keeping rats from eating my plants\"): practitioner dissection showed rat droppings near stripped Holy Basil and Money Plant likely reflected food-scrap foraging while squirrels or pigeons were probable foliage culprits requiring night watch confirmation."
+    src: https://gardening.stackexchange.com/questions/27092/keeping-rats-from-eating-my-plants
+  - id: AGRI-105
+    subdomain: livestock_browse_exclusion
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Allowing domestic goats out of their pen into yards containing flowering perennials, shrubs, or young trees.
+    forbid: DO NOT expect unlimited free-choice hay to prevent free-ranging goats from devouring ornamental shrubs and flowering garden plants.
+    why: Unlike grazing sheep or cattle, goats are evolutionary browsers (closer to deer) that seek dietary variety and preferentially target woody shoots, stems, and flowers over grass hay regardless of caloric fullness.
+    proof: "Gardening.SE #4757 (\"Keeping goats from eating my plants\"): goats supplied with unlimited free-choice hay in their pen still heavily targeted yard flowering plants because browsers preferentially select woody shoots and stems over hay."
+    src: https://gardening.stackexchange.com/questions/4757/keeping-goats-from-eating-my-plants
+  - id: AGRI-108
+    subdomain: cacio_e_pepe_skillet_heat_control
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When combining slightly underdone spaghetti and the pre-mixed Pecorino Romano paste in the finishing skillet for Cacio e Pepe.
+    forbid: DO NOT leave the skillet burner on when pouring the Pecorino cheese-and-water paste over the pasta, and NEVER raise the burner above very low heat while creaming the sauce.
+    why: Active or medium-to-high skillet heat overheats the delicate cheese emulsion on contact, causing the cheese to stick to the pan and split its fat into a greasy, stringy mess instead of a creamy coating.
+    proof: "Ethan Chlebowski, 'Why traditional Cacio e Pepe is so hard to perfectly execute (part 1)': instructs transferring slightly underdone bronze-cut spaghetti to a skillet, shutting the heat completely off before pouring in the cheese mixture to toss, and only then turning heat to very low to slowly cream the sauce with extra pasta water as needed."
+    src: https://www.youtube.com/watch?v=10lXPzbRoU0
+  - id: AGRI-112
+    subdomain: chicken_breast_procurement_composition
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When sourcing boneless, skinless chicken breast at the grocery store and deciding whether premium pricing buys superior inherent meat flavor.
+    forbid: DO NOT pay $9 per pound for boneless, skinless chicken breast expecting the unseasoned meat itself to taste noticeably richer than $3 per pound chicken breast.
+    why: Boneless, skinless chicken breast contains only 1–3% fat and 74% water across price tiers, so the bare flesh does not taste radically different from bird to bird; real taste and aroma come from salt, spices, and cooking method (such as grilling or frying), not price per pound.
+    proof: "Ethan Chlebowski, '5 Mistakes Most People make when cooking Chicken Breast. (part 1)': cites the 100 g composition (74% water, 23% protein, 1–3% fat, 1% minerals) and notes that whether a breast costs $3/lb or $9/lb, plain sous-vided breast with nothing added tastes equally bland and boring."
+    src: https://www.youtube.com/watch?v=R_uq216pA4Y
+  - id: AGRI-113
+    subdomain: chicken_breast_muscle_fiber_sizing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When selecting packaged boneless, skinless chicken breasts at retail for pan-searing, grilling, or slicing where tenderness matters.
+    forbid: DO NOT buy oversized, large chicken breasts from faster-grown commercial birds when you want a tender, delicate bite.
+    why: Larger breasts develop thicker, coarser, long ropey muscle fibers throughout the meat, creating a noticeably more fibrous chew compared to smaller breasts whose finer muscle fibers yield a consistently tender texture.
+    proof: "Ethan Chlebowski, '5 Mistakes Most People make when cooking Chicken Breast. (part 1)': contrasts large breasts from faster-grown lower-cost birds—where long ropey muscle fibers can literally be pulled apart—against packages of smaller chicken breasts that consistently deliver a more tender, delicate bite."
+    src: https://www.youtube.com/watch?v=R_uq216pA4Y
+  - id: AGRI-116
+    subdomain: chicken_breast_thickness_cook_time
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When pan-searing or grilling boneless, skinless chicken breast over high heat without extended brining or sous-vide equipment.
+    forbid: DO NOT sear or grill whole, full-thickness chicken breasts intact without thinning them out first when aiming for fast, juicy weeknight results.
+    why: Leaving the breast thick forces a much longer total cook time for heat to reach the center, increasing firmness and moisture loss instead of letting high-heat searing build crust and reach 155°F rapidly in under 10 minutes.
+    proof: "Ethan Chlebowski, 'Perfect Chicken Breast at home (According to Food Science) (part 1)': puts 'first and most importantly thin out the breast' at the top of his 95%-of-the-time blueprint ahead of salting, high-heat searing, and removing at 155°F, achieving juicy chicken in under 10 minutes with no sous-vide or day-long brining."
+    src: https://www.youtube.com/watch?v=lAn4CXk1sQw
+  - id: AGRI-117
+    subdomain: dried_bay_leaf_freshness
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Pulling dried bay leaves from a spice cabinet to season soups, stews, brines, pickles, or rice dishes.
+    forbid: DO NOT cook with dried bay leaves older than 6 to 12 months—or any leaf that gives off no eucalyptus, clove, pine, or floral scent when sniffed—even if stored away from light, heat, and open air.
+    why: Aromatic compounds in herbs are even more volatile than water and evaporate continuously over 6 to 12 months even under ideal dark, cool, airtight storage, leaving stale leaves devoid of aroma and contributing only flat bitterness or nothing at all.
+    proof: "Ethan Chlebowski (\"Do bay leaves actually do anything?\"), citing Harold McGee's On Food and Cooking and advising cooks to sniff bay leaves and discard any that smell like nothing."
+    src: https://www.youtube.com/watch?v=3-Iksy2CNmg
+  - id: AGRI-124
+    subdomain: deep_frying_burner_responsiveness
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Managing oil temperature drops and recovery between frying batches on a standard electric range.
+    forbid: "DO NOT rely blindly on a sluggish electric stove's dial settings to hold a tight 300–350°F frying recovery window without switching to a fast-responding induction or portable gas burner if swings persist."
+    why: Thermal lag on electric elements delays heat recovery right after cold food enters the oil and then overshoots past 400°F once heated, making it far harder to stay inside the 300–400°F frying band than with responsive induction or gas heat.
+    proof: "Ethan Chlebowski (\"10 Deep Frying Mistakes most home cooks make\"), advising home cooks who struggle with electric-stove temperature lag to use a small induction or portable gas burner."
+    src: https://www.youtube.com/watch?v=ANtMFKfV3kE
+  - id: AGRI-125
+    subdomain: wok_deep_frying_vessel_selection
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Choosing a home frying vessel to submerge 2–3 pieces of chicken, battered fish, or fries while controlling oil volume and boil-over risk.
+    forbid: DO NOT fry in a narrow or straight-sided pot lacking generous overhead rim volume when a flared carbon-steel wok gives a 9-inch frying surface with only 2 inches of oil depth.
+    why: "Straight-sided pots require significantly more oil volume to match the same 9-inch surface area and lack a wok's wide flared rim, which acts as a critical third fail-safe to contain sudden steam-expansion bubble-overs before hot oil spills over the side."
+    proof: "Ethan Chlebowski (\"10 Deep Frying Mistakes most home cooks make\"), comparing a carbon-steel wok filled 2 inches deep (~9-inch diameter) against straight-sided pots and Dutch ovens."
+    src: https://www.youtube.com/watch?v=ANtMFKfV3kE
+  - id: AGRI-131
+    subdomain: frying_oil_reuse_economics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Cleaning up after home deep-frying in peanut oil or another neutral high-smoke-point frying fat.
+    forbid: DO NOT discard neutral high-smoke-point frying oil after a single session if you kept frying temperatures below 400°F and skimmed burnt debris.
+    why: Throwing out temperature-controlled (<400°F), skimmed oil after one cook multiplies ingredient cost per batch and creates needless kitchen waste, whereas straining clean un-scorched oil preserves it across multiple frying sessions.
+    proof: "Ethan Chlebowski (\"10 Deep Frying Mistakes most home cooks make\"), identifying single-use oil disposal alongside straight-sided pots as an avoidable driver of home frying cost and waste."
+    src: https://www.youtube.com/watch?v=ANtMFKfV3kE
+  - id: AGRI-133
+    subdomain: poultry_breast_size_muscle_fibers
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When selecting boneless, skinless chicken breast packages at the grocery store for seared or sliced dishes.
+    forbid: DO NOT buy packages of oversized chicken breasts from faster-grown, lower-cost birds when you want a tender, uniform bite.
+    why: Larger breasts from fast-grown commercial birds contain thicker, long ropey muscle fibers that pull apart into stringy strands and vary noticeably from package to package, whereas smaller breasts have finer muscle fibers that yield a more tender, delicate bite.
+    proof: "Ethan Chlebowski ('5 Mistakes Most People make when cooking Chicken Breast. [part 1]'): cites his expensive chicken breast test showing long ropey fibers you can literally pull apart in large breasts versus finer fibers and consistent texture in smaller-breast packages."
+    src: https://www.youtube.com/watch?v=R_uq216pA4Y
+  - id: AGRI-134
+    subdomain: woody_breast_tactile_screening
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When inspecting packaged commercial broiler chicken breasts at the grocery store prior to purchase.
+    forbid: NEVER buy a raw chicken breast without pressing it first—reject any fillet that feels rigid, hard, or swollen.
+    why: Fast-growing commercial broilers can develop woody breast syndrome, a muscle abnormality that ruins cooked texture; unlike normal breasts that feel pliable and slightly soft, affected fillets feel rigid, hard, or swollen even when raw.
+    proof: "Ethan Chlebowski ('5 Mistakes Most People make when cooking Chicken Breast. [part 1]'): demonstrates testing chicken breasts with his finger at the store to catch woody breast syndrome in fast-growing commercial broiler chickens."
+    src: https://www.youtube.com/watch?v=R_uq216pA4Y
+  - id: AGRI-136
+    subdomain: chicken_breast_thickness_searing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When pan-searing or grilling boneless, skinless chicken breast at home for a sub-10-minute cook.
+    forbid: DO NOT cook whole unthinned chicken breasts directly over high heat; always thin out the breast before searing.
+    why: Leaving a chicken breast thick extends the total cook time required for the center to reach target temperature, increasing protein firmness and juice loss before the exterior finishes; thinning first minimizes total cook time.
+    proof: "Ethan Chlebowski ('Perfect Chicken Breast at home (According to Food Science) [part 1]'): lists thinning out the breast as the first and most important step in his under-10-minute high-heat home blueprint."
+    src: https://www.youtube.com/watch?v=lAn4CXk1sQw
+  - id: AGRI-137
+    subdomain: chicken_breast_high_heat_pull_target
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: "When executing Ethan Chlebowski's high-heat searing workflow on thinned, salted boneless chicken breast."
+    forbid: DO NOT continue cooking thinned, high-heat-seared chicken breast past 155°F internal temperature when aiming to minimize firmness.
+    why: Cooking a thinned breast past 155°F over high heat increases muscle firmness and prolongs thermal exposure unnecessarily, whereas pulling at 155°F minimizes firmness and keeps total cook time under 10 minutes.
+    proof: "Ethan Chlebowski ('Perfect Chicken Breast at home (According to Food Science) [part 1]'): specifies removing thinned, salted, high-heat-seared chicken breast at 155°F specifically to minimize firmness and total cook time."
+    src: https://www.youtube.com/watch?v=lAn4CXk1sQw
+  - id: AGRI-140
+    subdomain: soil_ecology_weed_nutrient_cycling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Clearing deep-rooted indicator weeds such as dandelions, thistles, or nettles from vegetable beds or raised planters.
+    forbid: DO NOT pull and cart away deep-rooted weeds like dandelions from garden beds and rely solely on compost to replace them.
+    why: Deep-rooted weeds mine scarce subsoil minerals like calcium into their foliage; pulling and exporting them off-site permanently strips those reclaimed nutrients from the bed even if replaced with compost, whereas chopping and dropping them on the surface or steeping them into a liquid weed soak returns the mined minerals to topsoil.
+    proof: "Huw Richards (\"Why I Stopped Weeding the Garden | The BEST Weed Control Tip\") explains that dandelions indicate low calcium and mine subsoil calcium into their leaves; pulling and removing them while adding only compost creates a nutrient imbalance instead of rebalancing topsoil calcium."
+    src: https://www.youtube.com/watch?v=_Jm9FjpWO-0
+  - id: AGRI-141
+    subdomain: soil_fertility_nutrient_budgeting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Managing vegetable beds where edible roots, tubers, or fruits are harvested and removed from the garden for consumption.
+    forbid: DO NOT assume that chopping and dropping crop residues in place preserves a closed nutrient cycle after harvesting edible crops.
+    why: "Although roughly 70% of a potato's dry weight is photosynthetic starch from air and water, the remaining fraction carries essential soil-mined nutrients such as calcium out of the ecosystem; without supplementing with compost or mineral-rich weed feeds (like potassium-rich dock soaks), topsoil steadily depletes."
+    proof: "Huw Richards (\"Why I Stopped Weeding the Garden | The BEST Weed Control Tip\") contrasts woodland trees—whose fallen leaves create a closed cycle—with harvested garden potatoes, noting that even when all crop residues are chopped and dropped, taking tubers to the kitchen exports soil-derived minerals like calcium."
+    src: https://www.youtube.com/watch?v=_Jm9FjpWO-0
+  - id: AGRI-142
+    subdomain: farmers_market_merchandising
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Mid-market and late-market hours once initial morning shoppers have thinned out your produce tables.
+    forbid: NEVER leave half-empty display tables spread wide as inventory sells down during a farmers market.
+    why: Sparse, picked-over displays break the visual signal of color, brightness, and abundance that pulls foot traffic from afar; failing to shrink the table footprint and re-stack remaining produce into tall piles makes the booth look depleted and stalls remaining sales.
+    proof: "Market Gardener Institute / JM Fortier (\"Farmers Market 101 | Our SECRETS To Sell More At Market\") reports from 20 years of market experience that they start with big tables and actively shorten the tables as they sell out to keep making bigger, denser piles (\"pile high and watch it fly\")."
+    src: https://www.youtube.com/watch?v=i5xFxalePrY
+  - id: AGRI-143
+    subdomain: farmers_market_pricing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Setting retail prices for high-quality, farm-direct vegetables and top-selling staples at a farmers market.
+    forbid: DO NOT price your farmers market produce—especially top-selling crops—so low that customers never complain about the price.
+    why: "Farmers market shoppers are not seeking grocery-chain discount pricing—they pay for superior quality, the farm-stand experience, and the grower's story; underpricing top sellers leaves substantial margin on the table for the exact same production and market labor."
+    proof: "Market Gardener Institute / JM Fortier (\"Farmers Market 101 | Our SECRETS To Sell More At Market\") states that in 20 years of markets, \"if no one complains about the price it's not pricey enough,\" advising ceiling/premium prices on top sellers because it takes no extra labor to sell the same harvest at higher echelon pricing."
+    src: https://www.youtube.com/watch?v=i5xFxalePrY
+  - id: AGRI-144
+    subdomain: farmers_market_product_positioning
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Entering or competing in a farmers market where multiple growers already sell standard fresh local vegetables.
+    forbid: DO NOT vend only generic commodity vegetables at a multi-vendor farmers market without at least one signature specialty item.
+    why: When every stand offers the same everyday produce, shoppers have no specific anchor or reputation drawing them to your booth; lacking a standout signature item prevents word-of-mouth recall and forfeits your competitive edge over neighboring vendors.
+    proof: "Market Gardener Institute / JM Fortier (\"Farmers Market 101 | Our SECRETS To Sell More At Market\") highlights differentiating a crowded vegetable market with signature items unavailable in grocery chains—such as specialty mushrooms, world-class salad mix lasting 10 days in the fridge, fresh eggs, or heirloom tomatoes."
+    src: https://www.youtube.com/watch?v=i5xFxalePrY
+  - id: AGRI-148
+    subdomain: farmers_market_booth_layout
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Arranging tables, produce displays, and the POS/cash checkout point for a farmers market stand.
+    forbid: NEVER place your payment station at the entrance or middle of the market booth where paying customers block browsing shoppers.
+    why: Positioning checkout mid-table traps browsing shoppers behind stationary buyers waiting to pay, creating visible bottlenecks that deter new foot traffic and push impatient shoppers toward competing vendors nearby.
+    proof: "Market Gardener Institute / Angie (\"Farmers Market 101 | Our SECRETS To Sell More At Market\") explains that lineups are a major frustration in multi-vendor markets and stresses putting the pay station at the end of a fluid display so customers browse, pick produce along the table, pay, and clear space."
+    src: https://www.youtube.com/watch?v=i5xFxalePrY
+  - id: AGRI-153
+    subdomain: commercial_crop_diversification_pacing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Selecting the crop list for early seasons on a new commercial market garden.
+    forbid: DO NOT plant a wide catalog of commercial vegetable crops all at once in your first seasons before mastering a small core.
+    why: Each vegetable species has distinct seeding, spacing, pest, fertility, and harvest protocols; spreading attention across dozens of unfamiliar crops causes growers to miss critical steps, incur excessive labor and seed expenses, and harvest only a fraction of what was planted.
+    proof: "JM Fortier (Market Gardener Institute, \"5 Common Farming Mistakes Every New Farmer Should AVOID\") warns that trying to grow all crops at once is a \"recipe for disaster\" resulting in lots of planting, minimal harvesting, and wasted expense; he recommends mastering a few crops first and adding only 5–10 new crops per year."
+    src: https://www.youtube.com/watch?v=kqkOiiy2sYU
+  - id: AGRI-154
+    subdomain: soil_fertility_program_design
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Formulating pre-plant and side-dress fertility programs for commercial vegetable beds across different crops.
+    forbid: NEVER fertilize commercial vegetable crops blindly with generic YouTube recipes or heavy compost applications alone.
+    why: Compost alone does not supply enough immediately available nutrients for high-volume, long-duration heavy feeders, while uncalibrated generic recipes ignore native soil type and mineral balance—producing stunted yields, nutrient lockouts, or wasted amendment spend.
+    proof: "JM Fortier (Market Gardener Institute, \"5 Common Farming Mistakes Every New Farmer Should AVOID\") cautions against copying random YouTube fertility recipes or relying solely on heavy compost, advising an agronomist-guided program that pairs compost and organic fertilizers according to soil type, crop field days, and biomass volume (heavy vs. light feeders)."
+    src: https://www.youtube.com/watch?v=kqkOiiy2sYU
+  - id: AGRI-155
+    subdomain: market_driven_crop_planning
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Drafting annual crop plans, succession planting dates, and bed allocations for a commercial market farm.
+    forbid: DO NOT plan farm crop production around personal growing preferences before quantifying weekly demand for each sales channel.
+    why: Growing crops simply because you enjoy cultivating them without mapped weekly buyer commitments across markets, CSAs, restaurants, and grocers produces unsellable harvest gluts on low-demand items and shortages on reliable revenue crops.
+    proof: "JM Fortier (Market Gardener Institute, \"5 Common Farming Mistakes Every New Farmer Should AVOID\") stresses planning backward from exact weekly channel targets—such as 25 bunches of carrots for farmers market + 50 for CSA + 10 for a restaurant = 75 bunches/week—before building the crop plan and planting schedule."
+    src: https://www.youtube.com/watch?v=kqkOiiy2sYU
+  - id: AGRI-157
+    subdomain: pastured_turkey_grit_nutrition
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Raising meat turkeys on green pasture forage where birds consume roughly three times as much grass as chickens.
+    forbid: DO NOT supply pasture-raised turkeys with fine chicken-sized grit or skimp on rock volume when they are foraging heavily on grass.
+    why: Turkeys strip heavy volumes of fibrous green vegetation and require large, marble-sized stones in open pans (up to 50 lb/day for a flock) to physically grind forage in their gizzards; inadequate grit size or volume impairs pasture digestion.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) showing pastured turkeys eating 3x more grass than chickens and consuming 50 lb/day of marble-sized rocks in pans."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-158
+    subdomain: mobile_poultry_pasture_rotation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Managing large flocks of unvaccinated, unmedicated laying hens (e.g., 1,000 layers) on pasture inside portable electric netting.
+    forbid: NEVER leave a mobile laying house parked in one spot inside a netted paddock longer than 2 days or keep the perimeter net static past 4 days.
+    why: Leaving the mobile coop or perimeter oval stationary beyond the 2-day house move and 4-day whole-circle move concentrates manure, triggers fly breeding and foul odor, and undermines pasture sanitation that replaces wormers and pharmaceuticals.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) describing their 1,000-layer Millennium Feathernet rotation yielding zero smell and no flies without medication."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-159
+    subdomain: poultry_functional_genetics_selection
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Breeding and hatching replacement laying hens on-farm over multiple years to sustain an unmedicated pasture flock.
+    forbid: DO NOT select farm-hatched poultry breeding stock based on feather color, body size, or cosmetic traits instead of longevity and health.
+    why: Selecting breeders by visual appearance or size rather than whether older birds remain healthy and actively laying weeds out disease resistance and durability, trapping the flock in dependence on medications and outside stock.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) detailing 12 years of hatching their own layers using 'functional genetics' focused strictly on age, health, and productivity."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-160
+    subdomain: live_poultry_manual_handling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Picking up, inspecting, or carrying live chickens by hand inside a coop or pasture paddock.
+    forbid: NEVER hold a live chicken high up against your chest or arm with its legs unrestrained and its breast unsupported.
+    why: Holding a chicken high up leaves its feet braced or free to scratch your arms and torso and agitates the bird; placing your middle finger between its legs while resting its breast in your palm suspends the claws in open air and keeps the hen calm.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) demonstrating the proper two-leg middle-finger grip with the bird's breast resting in the palm."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-161
+    subdomain: mobile_poultry_housing_fabrication
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Designing or fabricating tractor-towed portable roosting houses that are moved across pasture every 2 days with 1,000+ birds.
+    forbid: DO NOT build mobile pasture poultry shelters using hoop-house designs that place structural cross-bracing down at ground level.
+    why: Hoop houses lack upper structural rigidity and force bracing down onto the floor plane, creating low bars that snag or run over chickens during tractor moves and create constant trip hazards for workers inside the house; overhead framing on pipe skids eliminates both hazards.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) explaining why they replaced hoop houses with overhead-braced pipe-skid shelters designed by Daniel Salatin."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-165
+    subdomain: degraded_land_startup_financing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Purchasing an inexpensive, worn-out, gullied farmstead and transitioning it toward regenerative/compost-based production.
+    forbid: DO NOT borrow money to finance silos and conventional cropping to pay the mortgage during the first decade on cheap, degraded farmland.
+    why: Degraded soil cannot generate immediate cash flow to service heavy debt on silos and crop inputs; relying on borrowed capital forces destructive short-term extraction, whereas off-farm income pays the mortgage and buys the multi-year runway needed for ecological recovery.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) explaining how his parents worked off-farm accounting and teaching jobs to pay the mortgage during a decade of experimentation on a worn-out rock pile."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-166
+    subdomain: gullied_land_conventional_rehabilitation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Rehabilitating cheap, heavily eroded, rocky hill land after taking advice from standard public or private agricultural consultants.
+    forbid: NEVER follow conventional adviser prescriptions to plow, apply chemical fertilizer, plant corn, and graze woodlots on worn-out, gullied slopes.
+    why: Tilling, row-cropping corn, relying on synthetic fertilizers, and turning livestock into woodlots on already gullied, worn-out ground accelerates erosion and capital burn instead of rebuilding organic matter through compost and managed pasture.
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) recounting how public and private advisers urged chemical fertilizer, plowing, corn, and woodlot grazing on their gullied rock-pile farm in 1961, which his father rejected."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-167
+    subdomain: poultry_respiratory_health_grading
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Assessing flock respiratory health or buying and selling live chickens in local/direct-to-consumer poultry markets.
+    forbid: "DO NOT overlook mild nasal drip ('snot') on chickens' beaks as harmless when evaluating flock health or pricing live market birds."
+    why: "Nasal discharge on a chicken's beak is an immediate indicator of subtherapeutic pneumonia and chronic respiratory compromise, degrading bird vigor and market price compared to dry-beaked stock that fetches premium buyer trust."
+    proof: "Joel Salatin (Polyface Farms) in 'Why Small Farmers Are Disappearing' (American Thought Leaders) describing Venezuelan markets where indigenous birds with nasal drip had subtherapeutic pneumonia while completely dry-beaked birds commanded top prices."
+    src: https://www.youtube.com/watch?v=kruxrHuQcGE
+  - id: AGRI-172
+    subdomain: winemaking_primary_maceration_duration
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Late primary fermentation once sugar fermentation and fruit flavor extraction are complete after 5-10 days.
+    forbid: DO NOT leave fruit pulp and gross lees sitting in primary fermentation beyond the 5-10 day flavor-extraction window.
+    why: Leaving gross lees and decomposing fruit pulp in the wine past primary causes autolytic breakdown that imparts rotten, yeasty, or meaty off-flavors to the finished batch.
+    proof: "Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', explaining that fruit sitting past 5-10 days and unremoved gross lees or pulp impart yeasty, rotten, or meaty off-flavors."
+    src: https://www.youtube.com/watch?v=HdMP3I9_hh4
+  - id: AGRI-176
+    subdomain: winemaking_secondary_headspace_topping
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: After racking wine into a secondary glass carboy for multi-month aging and clarification.
+    forbid: DO NOT leave large air headspace in a secondary carboy, and DO NOT top off that headspace with plain water.
+    why: Excessive headspace exposes a large surface area to oxygen and Acetobacter, while topping off with water dilutes flavor and drops alcohol strength below protective levels.
+    proof: "Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', warning that excess carboy headspace is the enemy in secondary and advising topping up with a similar mild wine like Moscato rather than water."
+    src: https://www.youtube.com/watch?v=HdMP3I9_hh4
+  - id: AGRI-177
+    subdomain: winemaking_secondary_racking_cadence
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During multi-month secondary clarification and aging of fruit wines after fine sediment settles to the bottom.
+    forbid: DO NOT leave homemade fruit wine sitting un-racked on settled lees in secondary past roughly 30-day intervals.
+    why: Skipping periodic 30-day racks into a fresh, sanitized carboy keeps the wine sitting on dead lees, slowing natural clarification and risking off-flavor carryover from settled sediment.
+    proof: "Quality Home Winemaking in 'Primary vs. Secondary Fermentation: Explained!', advising racking homemade fruit wines into a fresh, clean, sanitized carboy roughly every 30 days to clarify and separate settled lees."
+    src: https://www.youtube.com/watch?v=HdMP3I9_hh4
+  - id: AGRI-186
+    subdomain: winemaking_bucket_degassing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When degassing wine in a wide 7.9-gallon bucket while heavy dissolved CO2 is still foaming out of solution.
+    forbid: DO NOT run a drill-powered wine wand at full throttle even inside an open 7.9-gallon bucket during initial degassing.
+    why: Even with the larger bucket surface area, high drill speeds trigger violent foaming and splashing that throws wine over the bucket rim onto the floor, wasting finished wine.
+    proof: "NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', part 1) cautions not to 'crank open the drill' or get enthusiastic with the wine whip even in a 7.9-gallon bucket because wine will end up all over the floor."
+    src: https://www.youtube.com/watch?v=w9G9zpYfMxA
+  - id: AGRI-190
+    subdomain: winemaking_stabilization_fining
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When adding kit chemical packets (metabisulfite or fining agents) to degassed wine in the secondary fermentor.
+    forbid: NEVER dump dry metabisulfite or fining-agent packets straight into a secondary carboy without first dissolving them in about half a cup of water and stirring for two minutes.
+    why: Adding dry chemical packets un-dissolved or failing to stir for two minutes prevents metabisulfite and fining agents from dispersing evenly throughout the full carboy volume.
+    proof: "NorthernBrewerTV ('How to Degas Wine After Primary Fermentation', parts 1-2) instructs dissolving metabisulfite and fining packets in half a cup of water before pouring into the carboy and mixing for two minutes to establish them throughout the wine."
+    src: https://www.youtube.com/watch?v=w9G9zpYfMxA
+  - id: AGRI-192
+    subdomain: winemaking_airlock_diagnostics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When a primary fermentation bucket sits for days (e.g., day 7) with zero visible airlock bubbling.
+    forbid: "DO NOT assume fermentation has failed or dump a silent batch because the airlock isn't bubbling without first checking the lid seal, airlock grommet, and handle mounts and swirling the bucket."
+    why: Gas often escapes silently past a loose lid rim, a missing or poorly seated airlock grommet, or leaky bucket-handle penetrations, or stalls lightly until a gentle swirl restarts visible bubbling within an hour.
+    proof: "HowToDoneRight ('Wine Fermentation Problems Solved', part 3) demonstrates a 2-gallon bucket with zero airlock bubbles due to lid/handle/grommet leaks and shows a day-7 silent bucket bubbling within an hour after swirling."
+    src: https://www.youtube.com/watch?v=LpZppqIAXno
+  - id: AGRI-196
+    subdomain: winemaking_cap_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During the ~6-day primary fermentation of crushed grapes in a brewing bucket as gas lifts the grapes to the top.
+    forbid: DO NOT leave floating grape solids sitting dry above the liquid surface during multi-day primary fermentation.
+    why: Fermenting gas pushes the grape solids above the wine surface into a floating cap; failing to press them back below the liquid and stir daily isolates the skins from the active must.
+    proof: "LearnHow2 ('How to Make Wine from Grapes at Home', part 1, Step 12) notes that grapes rise to the top of the bucket and must be pressed below the surface and stirred every single day."
+    src: https://www.youtube.com/watch?v=zglgFHAPg7E
+  - id: AGRI-205
+    subdomain: nft_system_crop_compatibility
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When selecting crops for indoor vertical Nutrient Film Technique channels versus Deep Water Culture or net houses.
+    forbid: DO NOT plant tall fruiting crops inside an indoor vertical NFT system; use DWC or an outdoor net house instead.
+    why: Vertical NFT racks lack the vertical canopy height, root volume, and temperature conditions required for fruiting crops, causing plants to outgrow the rack and fail to fruit properly compared to shallow-rooted leafy greens and herbs.
+    proof: "Commercial hydroponic agronomist in Farming with Neelam (\"Why Do Hydroponic Plants Turn Yellow?\") explaining why the commercial farm restricts vertical NFT to leafy greens/herbs and moves fruiting crops to DWC or net houses."
+    src: https://www.youtube.com/watch?v=47mfb_uL2aQ
+  - id: AGRI-207
+    subdomain: hydroponic_reservoir_sanitation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When maintaining a recirculating commercial or hobbyist nutrient tank (e.g., 2,000 L RO-water NFT reservoir) through repeated top-offs.
+    forbid: DO NOT run a recirculating hydroponic reservoir continuously beyond 1.5 months without draining and refilling it with fresh water.
+    why: Topping off water and nutrients over more than six weeks allows unabsorbed salts, mineral precipitates, and biofilm buildup to accumulate in the tank, skewing ion balance and fouling the recirculating system.
+    proof: "Commercial hydroponic agronomist in Farming with Neelam (\"Why Do Hydroponic Plants Turn Yellow?\") reporting their 2,000 L RO reservoir (0.1 EC base) requires complete water replacement every 1.5 months to clear buildup."
+    src: https://www.youtube.com/watch?v=47mfb_uL2aQ
+  - id: AGRI-211
+    subdomain: hydroponic_reservoir_sizing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When mature or rapidly transpiring hydroponic crops draw down the nutrient reservoir daily.
+    forbid: DO NOT continue running a reservoir whose water volume drops by more than 20% per day without upsizing the tank or reducing plant count.
+    why: Losing over 20% of reservoir water in a single day rapidly concentrates leftover salts around the roots, causing EC spikes, burnt leaf tips, and pH instability between top-offs.
+    proof: "Everything Hydroponics (\"Hydroponic Troubleshooting\") setting the >20% daily reservoir level drop threshold for upsizing the tank or thinning plants to prevent salt buildup and tip burn."
+    src: https://www.youtube.com/watch?v=H0KBoAK4Fdo
+  - id: AGRI-213
+    subdomain: hydroponic_photoperiod_thermal_control
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When vegetative hydroponic crops exhibit rapid oversized growth or early flower offshoot formation.
+    forbid: DO NOT maintain long photoperiods (>14 hours) or hot grow-room temperatures once plants grow overly bushy too fast or send up premature flower offshoots.
+    why: Excessive lighting duration combined with high ambient heat pushes plants into premature reproductive bolting or runaway canopy size; failing to cut lights down to 12–14 hours and add darkness ruins vegetative leaf quality and overloads the system.
+    proof: "Everything Hydroponics (\"Hydroponic Troubleshooting\") identifying rapid overgrowth and flower offshoots as cues to reduce lighting to 12–14 hours, increase darkness, and cool hot grow environments."
+    src: https://www.youtube.com/watch?v=H0KBoAK4Fdo
+  - id: AGRI-217
+    subdomain: hydroponic_lower_leaf_diagnostics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Diagnosing yellowing foliage appearing first on the lower canopy of hydroponically grown plants.
+    forbid: DO NOT assume yellowing on lower hydroponic leaves is merely a foliar or fertilizer shortage without inspecting the roots, water temperature, and oxygenation.
+    why: Lower-leaf yellowing frequently signals active root disease driven by warm water and inadequate dissolved oxygen rather than simple nutrient absence, so adding fertilizer without fixing root-zone oxygen and temperature fails to save the crop.
+    proof: "Everything Hydroponics ('Hydroponic Troubleshooting - Vital Tips for Overcoming Common Issues') warns that yellow leaves—especially on lower plant parts—can indicate root disease, requiring immediate root inspection, water temperature monitoring, and oxygenation."
+    src: https://www.youtube.com/watch?v=H0KBoAK4Fdo
+  - id: AGRI-218
+    subdomain: kratky_initial_nutrient_dosing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Mixing and filling the initial nutrient solution for a non-circulating Kratky hydroponic container.
+    forbid: DO NOT load a passive Kratky reservoir at full target nutrient concentration (such as 1500 ppm) on day one; start at half strength (e.g., 750 ppm for a 1500 ppm target).
+    why: As water evaporates and is consumed over the grow cycle without replenishment, dissolved salts concentrate steadily in the remaining liquid—doubling an initial 1500 ppm mix to roughly 3000 ppm at the bottom of the container and ruining the plant.
+    proof: "Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') recounts starting at 1500 ppm only to watch evaporation concentrate the bottom solution to 3000 ppm and ruin the plant, establishing a rule of loading half strength (750 ppm for a 1500 ppm target)."
+    src: https://www.youtube.com/watch?v=UBPCGwkyUZ8
+  - id: AGRI-219
+    subdomain: kratky_water_to_air_ratio
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Setting initial water levels or topping up a passive Kratky vessel as plants establish and grow.
+    forbid: DO NOT fill or maintain a Kratky hydroponic container with an excessive water-to-air ratio that deprives developing roots of an air gap.
+    why: The Kratky method relies on exposing increasing air space above the waterline as the plant matures; keeping far more water than air suffocates the oxygen-absorbing upper roots and reliably triggers root rot.
+    proof: "Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') states that every single case of root rot encountered in their Kratky setups came from having way more water than air."
+    src: https://www.youtube.com/watch?v=UBPCGwkyUZ8
+  - id: AGRI-220
+    subdomain: kratky_emergency_h2o2_oxygenation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Realizing a passive Kratky container has too little air space before natural evaporation drops the water level.
+    forbid: DO NOT leave an overfilled or miscalculated Kratky jar stagnant while waiting for slow evaporation to expose air roots; dose 10 mL per gallon of 3% hydrogen peroxide.
+    why: Waiting passively for water drawdown leaves submerged roots starved of dissolved oxygen during the lag period, allowing anaerobic rot to take hold, whereas 10 mL/gal of 3% H2O2 releases concentrated oxygen bubbles on the roots and cleans the vessel.
+    proof: "Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') recommends adding 10 milliliters per gallon of 3% hydrogen peroxide whenever a Kratky miscalculation requires immediate oxygenation and cleaning before evaporation occurs."
+    src: https://www.youtube.com/watch?v=UBPCGwkyUZ8
+  - id: AGRI-224
+    subdomain: kratky_clear_jar_crop_selection
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Keeping an uncovered clear mason jar Kratky showcase in a kitchen or living space where roots remain visible.
+    forbid: DO NOT grow slow-maturing or large crops in uncovered clear glass Kratky jars used for root visibility; restrict clear display jars strictly to fast-growing leafy greens and herbs.
+    why: Because clear glass admits light into the nutrient solution, slow crops sit long enough for algae to establish and overtake the jar, whereas fast-turnaround leafy greens and herbs mature and finish before algae gets an opportunity to bloom.
+    proof: "Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') advises that if you want a clear kitchen showcase jar to see the roots, you should grow fast-maturing leafy greens and herbs that outpace algae, reserving 5-gallon buckets or opaque tubs for anything bigger."
+    src: https://www.youtube.com/watch?v=UBPCGwkyUZ8
+  - id: AGRI-226
+    subdomain: cea_hybrid_labor_paradox
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Underwriting vertical farm unit economics on the thesis that robotics and light recipes eliminate traditional agricultural labor.
+    forbid: NEVER model indoor farm labor as an automated lights-out factory cost curve without budgeting for dual-tier agricultural and engineering payrolls.
+    why: Biological facilities require both manual seeding/harvest/pack labor and expensive automation engineers, plant pathologists, and food-safety staff. Any pathogen outbreak or automated transplanter glitch wipes out full crop batches and destroys labor-to-yield economics.
+    proof: AeroFarms ($300M+ raised) and Bowery Farming (~$700M raised, Chapter 7 Nov 2024) suffered persistent hybrid labor overhead and biological contamination events (mildew, Phytophthora) that crushed labor-to-yield ratios.
+    src: https://foodlore.blog/why-vertical-farms-go-bankrupt/
+  - id: AGRI-227
+    subdomain: cpg_distributor_net_deductions
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Scaling an emerging food or beverage CPG brand through national natural/specialty distributors operating on net-of-deduction remittance terms.
+    forbid: NEVER treat UNFI or KeHE gross purchase orders as cash-collectible revenue without reserving 25% to 45% for off-invoice distributor deductions.
+    why: Distributors unilaterally deduct cash discounts, portal BI fees, spoilage allowances, slotting, free fills, and operational chargebacks before wiring payment. Booking cash receipts as revenue hides structural margin bleed until liquidity collapses.
+    proof: "CPG postmortems document UNFI/KeHE deductions averaging 25%-35% of gross sales and spiking to 40%-45% during launches, alongside UNFI's 2% cash discount, 1%-3% spoilage allowances, and 60-day initial launch PO payment holds."
+    src: https://www.confidotech.com/blogs/manage-deductions-and-disputes-for-unfi
+  - id: AGRI-228
+    subdomain: mcb_bridge_buying_drain
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Executing temporary price reductions (TPRs) or distributor off-invoice promos through UNFI or KeHE billed back as Manufacturer Chargebacks.
+    forbid: NEVER run open-ended distributor promotions or Manufacturer Chargebacks without capping promo windows and auditing MCBs against retail POS scan data.
+    why: "Distributors forward-buy (\"bridge-buy\") heavy stock right before promo end dates and charge back the full warehouse volume even after retail prices reset, while KeHE adds an 8% processing fee on top of total MCB dollars."
+    proof: KeHE bills MCBs bi-weekly with an 8% administrative processing fee ($65 minimum per DC) and ~2% Connect BI fee, while UNFI/KeHE bridge-buying inflates MCB claims beyond actual retail scan-through.
+    src: https://www.confidotech.com/resources/launching-into-kehe-deductions-and-cash-application
+  - id: AGRI-229
+    subdomain: free_fill_chargeback_squeeze
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Authorizing free-fill cases (typically one free case per SKU per DC) to secure new retail or warehouse authorizations during chain rollouts.
+    forbid: DO NOT budget retail free-fill authorizations at raw manufacturing COGS when launching new SKUs across UNFI or KeHE distribution centers.
+    why: Distributors often process free-fill cases through standard inventory systems and convert them into MCB chargebacks at wholesale list value rather than zero-dollar samples, starving cash flow right when initial PO payments are held.
+    proof: CPG launch breakdowns report UNFI per-SKU per-DC setup fees of $500-$1,000+ paired with 60-day launch PO holds and free fills billed back downstream as MCB deductions against early invoices.
+    src: https://grocerynerd.substack.com/p/grocery-update20-retailer-and-wholesaler
+  - id: AGRI-231
+    subdomain: cpg_promo_stacking_margin_floor
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Negotiating annual promotional calendars with grocery category managers and UNFI/KeHE teams to defend retail velocity thresholds.
+    forbid: NEVER commit to overlapping retailer ads, distributor MCBs, and cash discounts without modeling net unit contribution at worst-case promo depth.
+    why: "Stacking 15%-25% temporary price reductions atop 20%-25% distributor margins, cash discounts, spoilage allowances, and 8% MCB admin fees turns incremental \"high-velocity\" promotional units cash-negative while distorting P&L visibility."
+    proof: "CPG gross-to-net audits show baseline deductions (2% cash discount, 2% BI fee, 1%-3% spoilage) plus stacked promos and KeHE's 8% MCB fee consume 25%-45% of gross revenue, distorting reported P&L margins."
+    src: https://stellifyaccountingservices.com/blog/retailer-deductions-chargebacks/
+  - id: AGRI-243
+    subdomain: soilborne_pathogen_persistence
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Managing clonal perennial plantations exposed to Fusarium wilt spores moving via irrigation water, soil on equipment, and corms
+    forbid: DO NOT rely on chemical fungicides or shifting plantations onto virgin soils as durable controls for xylem-invading soil fungi
+    why: Thick-walled chlamydospores survive decades in soil without a host and evade fungicides once inside vascular xylem, while shifting farms onto virgin land merely exports inoculum via corms, vehicles, and runoff until clean arable land runs out.
+    proof: "ASM.org (Lovett, June 2021) & FAO Food Outlook (Nov 2019): Fusarium oxysporum f. sp. cubense forms thick-walled soil chlamydospores and colonizes inside plant xylem out of reach of fungicides; a single 2015 Queensland TR4 detection required destroying every banana plant on the property, and FAO notes shifting to clean land is creating acute scarcity of pathogen-free soils."
+    src: https://asm.org/articles/2021/june/clone-wars-how-fusarium-fungi-control-the-banana-i
+  - id: AGRI-246
+    subdomain: classical_biocontrol_ecology
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating imported vertebrate predators to suppress native insect pests in open agricultural ecosystems
+    forbid: DO NOT release an exotic toxic generalist predator for crop biocontrol without verifying microhabitat overlap and non-target predator susceptibility
+    why: If the pest inhabits upper crop stalks while the predator forages on the ground, pest suppression fails completely; meanwhile the toxic invader poisons naive native apex predators and consumes beneficial insectivores, degrading ecosystem resilience and worsening secondary pest damage.
+    proof: "Australian Cane Toad Biocontrol Postmortem (1935 Queensland introduction; ResearchGate analysis): imported from Hawaii to suppress native grey-backed cane beetles (Dermolepida albohirtum), ground-dwelling Rhinella marina could not reach beetles feeding high on sugar cane stalks while rapidly multiplying across Australia, poisoning native quolls, goannas, and snakes and eating beneficial predators of other crop pests."
+    src: https://www.researchgate.net/publication/344503827_A_famous_failure_Why_were_cane_toads_an_ineffective_biocontrol_in_Australia
+  - id: AGRI-248
+    subdomain: ruminant_internal_medicine
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Feedlot or dairy cattle recovering from transient ruminal pH <=5.0 acidosis or abrupt transition onto finely ground corn/barley/wheat rations
+    forbid: DO NOT declare grain-overloaded cattle cured when appetite returns at day 3–4 or omit parenteral thiamine and bacterial rumenitis prophylaxis
+    why: Acidic chemical rumenitis destroys the mucosal barrier and enriches thiaminase-producing bacteria, so cattle that survive the initial shock often suffer delayed thiamine-deficiency polioencephalomalacia, fatal fungal rumen wall invasion at days 3–5, or portal Fusobacterium translocation producing lethal liver abscesses weeks later.
+    proof: Constable (Merck Veterinary Manual 2022/2026) reports that unadapted cattle can die from 10 kg of ground grain, notes ruminal thiaminase overproduction requires 5–10 mg/kg IM/IV thiamine q3h, and warns of fatal mycotic rumenitis relapse in 3–5 days; Bowen (OSU Small Ruminant Team, 2021) documents delayed Fusobacterium necrophorum hepatic abscesses and chronic laminitis weeks to months later.
+    src: https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants
+  - id: AGRI-056
+    subdomain: ground_meat_color_vs_temp
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When cooking or evaluating minced or ground meat burgers, where surface contamination is mixed throughout the patty.
+    forbid: NEVER judge the food-safety doneness of ground beef or burgers by checking whether the interior is pink versus brown.
+    why: Mincing distributes surface bacteria throughout the entire interior, while meat acidity or added dyes can leave thoroughly cooked beef pink and other conditions can turn ground beef brown before reaching the 160°F (71°C) USDA safe internal threshold.
+    proof: "USDA 160°F (71°C) ground-beef internal temperature standard and meat-color artifact analysis in cooking.SE #83219."
+    src: https://cooking.stackexchange.com/questions/83219/are-rare-burgers-safe
+  - id: AGRI-062
+    subdomain: sensory_spoilage_test_and_ambient_caps
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When evaluating potentially hazardous foods (meat, dairy, unshelled/US shell eggs, cooked foods) exposed to 40–140°F (4–60°C), especially in warm >90°F environments.
+    forbid: "NEVER use a sight or \"smell test\" to clear perishable food left out over 2 hours (or 1 hour above 90°F / 32°C), nor trim surface mold off soft foods."
+    why: Dangerous pathogens and heat-resistant toxins produce no reliable odor or visible spoilage, while surface mold extends invisible roots deep into soft foods; ambient exposure above 90°F (32°C) halves the safe window from 2 cumulative hours (including grocery transit) to 1 hour.
+    proof: "USDA Danger Zone 2-hour / 1-hour (>90°F) cumulative exposure and invisible mold-root guidelines cited in cooking.SE #34670."
+    src: https://cooking.stackexchange.com/questions/34670/how-do-i-know-if-food-left-at-room-temperature-is-still-safe-to-eat
+  - id: AGRI-150
+    subdomain: farmers_market_price_negotiation
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Handling customers who ask for discounts or attempt to negotiate down listed prices at a retail farm stand.
+    forbid: NEVER bargain or drop posted prices for shoppers trying to nickel-and-dime you at the farmers market stand.
+    why: "Caving to ad-hoc haggling undercuts your farm's quality positioning, creates unfairness among paying customers in earshot, and trains shoppers to contest posted prices rather than respecting your margin."
+    proof: "Market Gardener Institute (\"Farmers Market 101 | Our SECRETS To Sell More At Market\") explicitly rejects haggling when asked about customers nickel-and-diming (\"I don't bargain, you don't bargain, the price is the price\")."
+    src: https://www.youtube.com/watch?v=i5xFxalePrY
+  - id: AGRI-222
+    subdomain: hydroponic_grow_light_height
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Positioning LED or indoor grow lights over seedlings and vegetative plants in a hydroponic setup.
+    forbid: DO NOT hang grow lights overly high above young hydroponic plants out of beginner trepidation instead of maintaining roughly 12 inches (12–18 inches) above the canopy.
+    why: Beginners commonly fear light burn and mount fixtures too far away, starving the plants of photon intensity and causing mysteriously stunted, slow growth instead of the intended vigorous development; fixtures should sit ~12 inches above plant tops and be raised as they grow.
+    proof: "Humble Growth Hydroponics ('Top 5 Kratky Hydroponic Mistakes You Can Avoid') notes that beginner trepidation—not overzealousness—is the usual lighting mistake, recounting stalled growth until moving lights down to ~12 inches (within a 12–18 inch working range) above plant tops."
+    src: https://www.youtube.com/watch?v=UBPCGwkyUZ8
+  - id: AGRI-256
+    subdomain: emergency_cull_welfare_policy
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Emergency disease legislation gives operators under one month to abandon specialized feed infrastructure while denying welfare-slaughter compensation on the grounds that a grace period exists.
+    forbid: DO NOT impose a short 3-week phase-in feed ban without welfare-disposal eligibility or species-validated feed substitutes when prohibiting an entire commercial feeding regime.
+    why: "A 3-week window is too short to finish or market livestock (which requires ~5 months) yet legally disqualifies farmers from Livestock Welfare Disposal compensation, while recommending high-fibre ruminant feeds like brewers' grain for monogastric pigs creates nutritional failure and bank-credit paralysis."
+    proof: "UK Parliamentary Ombudsman HC 165 (2007): Defra's 3 May 2001 swill ban (effective 24 May 2001, 3-week phase-in) excluded ~93 swill feeders (82,000-130,000 pigs) from the Livestock (Welfare) Disposal Scheme while suggesting ruminant-only brewers' grain; by mid-2002, 42 of 92 tracked operators had exited pig keeping."
+    src: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/250386/0165.pdf

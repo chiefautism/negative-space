@@ -80,5 +80,5 @@
 ## Source Classification Policy
 
 Every record in `data/constraints.jsonl` carries an explicit `source_kind` field:
-- **`primary_blood`**: Mined directly from primary trenches records above (formal proofs, CVEs/CWEs, court rulings, SEC/FDA/CPSC/FRA/NHTSA/OSHA/ASRS filings, Retraction Watch, audit registries, arXiv, StackExchange, HN, expert talks). Boosted `1.25×` in `negspace cage`.
-- **`encyclopedia`**: Macro historical disasters or classic paradoxes sourced from Wikipedia summaries. Downweighted `0.72×` in `negspace cage` and completely excluded when passing `--primary-only`.
+- **`primary_blood`**: Mined directly from primary trenches records above (formal proofs, CVEs/CWEs, court rulings, SEC/FDA/CPSC/FRA/NHTSA/OSHA/ASRS filings, Retraction Watch, audit registries, arXiv, StackExchange, HN, expert talks). The corpus is 100% `primary_blood`.
+- **`encyclopedia`**: Macro historical disasters or classic paradoxes sourced from Wikipedia summaries — completely purged from the corpus (`0%` Wikipedia).

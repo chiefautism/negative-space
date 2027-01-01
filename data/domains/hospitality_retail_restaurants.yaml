@@ -1,0 +1,1353 @@
+domain: hospitality_retail_restaurants
+pillar: 03-business-and-markets
+title: Restaurants, Retail & Franchising
+focus: Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion
+stats:
+  total: 122
+  code_provable: 1
+  informal_only: 121
+  diamond_s3: 14
+walls:
+  - id: RETAIL-030
+    subdomain: bankruptcy_executory_noncompete_rejection
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When a restaurant franchisee files Chapter 11 bankruptcy, operates as debtor-in-possession, and the franchisor seeks to enforce a post-termination radius covenant not to compete.
+    forbid: DO NOT move under 11 U.S.C. § 365(d) to force a Chapter 11 debtor-franchisee to assume or reject a franchise agreement while assuming its post-termination non-compete will remain enforceable.
+    why: Once the debtor-in-possession rejects the franchise agreement as an executory contract under § 365, an embedded post-termination covenant not to compete (such as an 18-month, 5-mile restriction) is itself deemed executory, is rejected alongside the contract, and relieves the debtor and its estate of the non-compete obligation—defeating injunctive relief.
+    proof: Burger King Corp. v. Rovine Corp. (In re Rovine Corp.), 6 B.R. 661 (W.D. Tenn., 1980-10-22)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-032
+    subdomain: territorial_encroachment_good_faith
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When a franchisor operating under Florida law (or jurisdictions enforcing an implied covenant of good faith and fair dealing) sites a new unit near an existing non-exclusive franchisee.
+    forbid: "DO NOT treat a franchise contract's express denial of \"any area, market or territorial rights\" as an unrestricted license for the franchisor to open proximate competing restaurants at will."
+    why: "Under Florida law, the implied covenant of good faith and fair dealing binds contracting parties alongside written terms; denying an exclusive territorial interest to a franchisee does not affirmatively grant the franchisor an unlimited right to cannibalize the franchisee's operations, defeating the franchisor's summary-judgment defense."
+    proof: Scheck v. Burger King Corp., 798 F.Supp. 692 (S.D. Florida, 1992-07-06)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-042
+    subdomain: post_confirmation_bankruptcy_jurisdiction
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When a reorganized restaurant franchisor and asset buyer dispute post-confirmation whether Schedule B equipment was sold or franchise agreements were assumed under the plan confirmation order.
+    forbid: "DO NOT assume post-confirmation disputes over restaurant franchise assumption or Schedule B equipment sales fall outside a bankruptcy judge's core final-judgment authority under Stern v. Marshall."
+    why: Determining whether Schedule B estate property was sold and whether Bankruptcy Code contract-assumption provisions were satisfied under a plan-confirmation order constitutes a core proceeding concerning plan confirmation, estate-asset liquidation, and debtor-creditor adjustment under 28 U.S.C. § 157(b)(2)(L) and (O), empowering the bankruptcy judge to enter final judgment.
+    proof: "Brown's Chicken & Pasta, Inc. v. Brown's Chicken & Pasta, Inc. (Bankr. N.D. Ill. Dec. 16, 2013) (holding Schedule B equipment sale and franchise-agreement assumption interpretation under the March 15, 2011 confirmation order are core proceedings under 28 U.S.C. § 157(b)(2)(L) and (O), distinguishing Stern v. Marshall)."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-057
+    subdomain: franchise_no_switching_antitrust_litigation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When a terminated fast-food restaurant manager sues a franchisor and franchisee over a franchise-agreement clause barring other system locations from hiring the manager for six months.
+    forbid: DO NOT expect Sherman Act §§ 1–2, state blacklisting, or tortious-interference claims to invalidate a 6-month intra-brand manager no-switching clause on summary judgment.
+    why: In federal district precedent addressing intra-brand franchise restrictions, Sherman Act §§ 1–2, statutory blacklisting (NRS § 613.210), and tortious-interference claims failed against both franchisor and franchisee on summary judgment.
+    proof: "Williams v. I.B. Fischer Nevada, 794 F.Supp. 1026 (D. Nev. Feb. 14, 1992), denying a Jack-in-the-Box manager's partial summary judgment motion and granting summary judgment to franchisor Foodmaker, Inc. and franchisee Fischer on Sherman Act §§ 1–2, NRS § 613.210 blacklisting, and tortious-interference claims challenging a 6-month manager no-switching clause."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-155
+    subdomain: related_party_loss_leaders
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: "A restaurant chain is controlled by a major food supplier that sells core menu commodities wholesale to the chain's restaurants."
+    forbid: NEVER allow a vertically integrated commodity supplier with controlling equity governance to mandate below-cost all-you-can-eat promotions across restaurant units.
+    why: The supplier-owner captures wholesale volume spread regardless of unit-level profitability, creating a structural agency conflict where high-volume loss-leader promos boost upstream supplier shipments while generating food-cost overruns and table-camping bottlenecks that bleed restaurant cash.
+    proof: Under controlling owner and seafood supplier Thai Union, Red Lobster made its $20 Ultimate Endless Shrimp promotion permanent in mid-2023, driving >$11M in single-quarter operating losses (scaling past $23M) and a creditor-trust lawsuit alleging inventory offloading.
+    src: https://www.insurancebusinessmag.com/us/news/breaking-news/the-295-million-shrimp-lawsuit-580478.aspx
+  - id: RETAIL-161
+    subdomain: percentage_rent_breakpoints
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: A restaurant enters a NNN lease coupling base rent with 6-10% percentage rent above a negotiated gross-sales breakpoint.
+    forbid: NEVER sign a percentage-rent retail lease with an artificial sales breakpoint or a gross-sales definition that fails to exclude delivery commissions and comps.
+    why: Landlords set artificial breakpoints below the natural base-rent/rate threshold to claw back low base rent prematurely, while broad gross-sales clauses charge 6-10% rent on the 30% DoorDash/Uber Eats commission and employee comps the restaurant never pocketed, blowing past a 10% occupancy cap.
+    proof: Commercial restaurant lease audits show NNN escalations plus 6-10% percentage rent over artificial breakpoints push occupancy past the 8-10% safety ceiling and tax uncollected delivery-app commissions when prime costs sit at 65%.
+    src: https://www.useforcs.com/blog/restaurant-percentage-rent-explained/
+  - id: RETAIL-171
+    subdomain: alcohol_franchise_distribution_lockin
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When a craft brewery enters a U.S. state using a third-party beer distributor protected by state franchise statutes.
+    forbid: NEVER sign a wholesaler-drafted distribution contract in a franchise-law state without objective volume quotas, cure timelines, and small-brewer exit carve-outs.
+    why: State alcohol franchise statutes override at-will contract termination and lock brands into underperforming distributors permanently unless statutory good cause is proven, forcing 1x to 6x+ gross-profit or DCF fair-market-value buyouts to exit.
+    proof: State beer franchise acts (e.g., NY § 55-C small-brewer exception under 300,000 bbl and Tri County Wholesale Distributors v. Labatt USA) trigger buyouts valued at 1x to 6x+ historical gross profit or full DCF lifecycle cash flows.
+    src: https://royer-cpa.com/key-ruling-on-loss-of-beer-franchise-contracts/
+  - id: RETAIL-172
+    subdomain: distributor_ma_assignment_lockin
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When a local beer wholesaler sells its distribution assets to a regional or national consolidator in a strict franchise state.
+    forbid: NEVER launch in a strict franchise-law state assuming you can block an existing wholesaler from assigning your brand rights to an unchosen consolidator.
+    why: "Franchise laws routinely protect a distributor's right to transfer brand equity in an asset sale, leaving the brewer legally bound to an undesired mega-wholesaler unless it forfeits the entire state market."
+    proof: "When Loveland Distributing Co. agreed to sell its Richmond assets to Reyes Holdings subsidiary Premium Distributors of Virginia in 2018-2019, the Virginia Beer Franchise Act blocked termination and forced Bell's Brewery to pull Two Hearted Ale out of Virginia."
+    src: https://www.brewbound.com/news/bells-brewery-to-cease-beer-shipments-to-virginia/
+  - id: RETAIL-175
+    subdomain: faa_consignment_sales_prohibition
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When pitching retail accounts or trying to place slow-moving or seasonal alcoholic SKUs on-premise or off-premise.
+    forbid: NEVER offer bars, restaurants, or retailers pay-when-sold terms or open-ended rights to return unsold seasonal beer or wine.
+    why: Federal alcohol law outlaws consignment sales except under narrow spoilage exceptions; handshake pay-when-sold arrangements expose producers and wholesalers to TTB permit suspension or revocation.
+    proof: Under the FAA Act and 27 CFR Part 11, selling alcohol with retailer return rights or pay-when-sold payment terms is an illegal consignment sale enforceable via TTB permit suspension or Offer in Compromise settlements.
+    src: https://www.ttb.gov/public-information/industry-circulars/offers-in-compromise-archives
+  - id: RETAIL-182
+    subdomain: retail_market_entry_antitrust
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: "Large-balance-sheet retailers entering European or regulated markets (e.g., Germany's GWB Section 20(IV)(2)) against entrenched discounters amid wholesale cost volatility"
+    forbid: NEVER deploy Everyday Low Price (EDLP) below-cost loss leaders or hold retail prices flat through supplier cost spikes in markets with SME-protection antitrust laws
+    why: "Unlike US antitrust focused on consumer welfare, competitor-protection statutes ban below-cost pricing by any firm with 'superior market power' relative to SMEs without requiring noticeable market impact or causal link—making even passive shelf-price holds during rival-induced supplier cost hikes illegal."
+    proof: "WilmerHale International Competition Law Update (Dec 2002) on Bundeskartellamt & German Federal Supreme Court (BGH) vs. Wal-Mart: BGH reversed the Düsseldorf Court of Appeals and upheld the FCO ban under Section 20(IV)(2) GWB on selling sugar and milk below purchase cost even where wholesale costs jumped via Aldi/Lidl supplier pressure, stripping Wal-Mart's core EDLP weapon ahead of its ~$1B 2006 exit."
+    src: https://www.wilmerhale.com/-/media/069fe75c775e4484af2fd44531ff365d.pdf
+  - id: RETAIL-050
+    subdomain: perishable_markdown_cadence
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    if: Managing perishable retail inventory where freshness sensitivity and demand uncertainty create unsold-stock waste risk
+    forbid: DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
+    why: Waiting for a late single markdown forfeits both high-freshness revenue and waste reduction; stochastic dynamic programming experiments show multiple early, inventory-conditioned successive price reductions simultaneously increase revenue and cut waste across quality-seeking and price-sensitive buyers.
+    proof: "Dynamic Markdown Strategies for Perishable Products: Waste Reduction versus Profitability (numerical experiments comparing single vs. multiple early successive markdown policies)"
+    src: http://arxiv.org/abs/2608.23046v1
+  - id: RETAIL-051
+    subdomain: franchise_vertical_integration
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Determining company-owned versus franchised outlet mix in a growing franchise network as brand equity strengthens
+    forbid: NEVER increase company-owned outlet vertical integration on the assumption that rising brand equity demands tighter corporate ownership
+    why: Contrary to transaction cost theory, the resource-based view, and the ownership redirection hypothesis, Bayesian Panel VAR estimates show higher brand equity exerts a powerful lagging inverse effect that reduces downstream vertical integration by mitigating channel governance problems.
+    proof: The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR analysis challenging ownership redirection and transaction cost predictions)
+    src: http://arxiv.org/abs/2508.06824v1
+  - id: RETAIL-164
+    subdomain: aggregator_margin_erosion
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: Selling unfilled reformer, cycling, or boutique studio seats at wholesale aggregator rate floors below variable marginal servicing cost.
+    forbid: DO NOT evaluate aggregator class-fill programs using gross seat occupancy without deducting incremental per-head instructor pay and equipment wear.
+    why: Studios treat empty spots as zero-marginal-cost perishable inventory, but high-frequency wholesale bookings trigger tiered instructor payroll bonuses and accelerate hardware wear-and-tear while compressing RPV by 50%-70%, pushing studio margins negative.
+    proof: Public studio postmortems from The Pad (San Francisco) and Yoga Vida (New York) documented 50%-70% lower revenue per visit on ClassPass and failing net margins as doubled attendance accelerated wear-and-tear and payroll.
+    src: https://www.vice.com/en/article/classpass-is-squeezing-studios-to-the-point-of-death/
+  - id: RETAIL-070
+    subdomain: menu_engineering_and_guest_perception
+    tier: B
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    if: When trying to lift check averages and net margins among budget-conscious guests without hurting repeat visits.
+    forbid: "NEVER eliminate customary visible freebies (such as complimentary chips and salsa) to cut costs; steer orders via the menu's four visual focal points instead."
+    why: "Removing expected free table items makes diners feel shortchanged and erodes goodwill, whereas placing high-margin items in the menu's four primary eye-scan zones boosts profit invisibly."
+    proof: TheRestaurantConsult turnaround audit by Kevin Maul at La Estrellita, showing how guest eyes track menu zones 1–4 while warning against cutting chips and salsa.
+    src: https://www.youtube.com/watch?v=7ma2myDMgFs
+  - id: RETAIL-004
+    subdomain: multi_entity_insolvency_contagion
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When an integrated hospitality parent attempts to isolate distress by placing a single operating subsidiary (`Arlington Inns, Inc.`) into Chapter 11 first.
+    forbid: Do not assume filing a single distressed subsidiary into Chapter 11 permanently quarantines the parent company and sister subsidiaries from bankruptcy.
+    why: Shared corporate dependencies, operational linkages, and group liquidity pressures propagate financial distress back up to the parent and sister entities, forcing them into the same Bankruptcy Court for consolidated reorganization within weeks.
+    proof: "Arlington Hospitality Inc. Form 8-K (2005-09-01), \"SEC 8-K Event of Default & Ch.11: ARLINGTON HOSPITALITY INC (CIK 0000778423) (2005-09-01)\".03: Wholly owned subsidiary Arlington Inns, Inc. filed Chapter 11 on June 22, 2005, and just 10 weeks later on August 31, 2005 parent Arlington Hospitality, Inc. and remaining subsidiaries filed Chapter 11 in the same court for consolidated administration."
+    src: https://www.sec.gov/Archives/edgar/data/778423/000095013705010961/c98222e8vk.txt
+  - id: RETAIL-024
+    subdomain: business_facilities_lease_options
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When operating a quick-service restaurant under a McDonald's-style Business Facilities Lease rather than purchasing restaurant equipment at the outset."
+    forbid: DO NOT allow a Business Facilities Lease (BFL) equipment-purchase option to expire unexercised expecting continued tenure or automatic conversion to a conventional franchise.
+    why: Under a BFL arrangement, the operator leases real property and equipment with a fixed three-year option to purchase the equipment; failing to exercise the option by the end of the lease term prevents conversion to conventional franchisee status and allows the franchisor to secure a new franchisee, with misrepresentation and implied-covenant claims failing on summary judgment.
+    proof: McDonald Corporation v. Lloyd David Barnes (Ninth Circuit, 1993-09-14)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-025
+    subdomain: franchisor_premises_vicarious_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a franchisor leases the restaurant building and premises to a franchisee and licenses operations under a franchise agreement imposing typical operational conditions.
+    forbid: "DO NOT rely solely on the franchisee's status as sole employer of restaurant staff to assume summary-judgment immunity for the franchisor against patron premises or supervision tort suits."
+    why: "Even when it is undisputed that restaurant workers are employees of the franchisee rather than the franchisor, leasing the premises while governing brand operations through franchise requirements can still create genuine issues of material fact regarding premises maintenance, training, and supervision negligence, defeating the franchisor's Rule 56 summary-judgment motion."
+    proof: "Butler v. McDonald's Corp., 110 F.Supp.2d 62 (D. Rhode Island, 2000-08-24)"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-028
+    subdomain: antitrust_tying_class_certification
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When multiple restaurant franchisees sue a franchisor for federal antitrust tying based on designated-supplier purchasing requirements in standard contracts.
+    forbid: DO NOT attempt to certify a franchisee antitrust tying class action on the theory that identical standard franchise agreements alone satisfy Rule 23 predominance.
+    why: Even assuming a per se federal antitrust violation, individualized testimony for each franchise is still required to prove (1) coercion conditioning the franchise grant on the tie, (2) actual purchases at fixed higher-than-market prices, and (3) individual injury-in-fact to business or property—which courts separate from individual damages calculation and treat as fatal to class predominance.
+    proof: "Smith v. Denny's Restaurants, Inc. (N.D. California, 1974-03-27)"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-033
+    subdomain: franchise_area_developer_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a store franchisee (such as a take-and-bake pizza outlet owner) seeks statutory FIPA relief in Washington after being solicited and supported by a county-level area development marketing franchisee.
+    forbid: "DO NOT sue a regional area development marketing franchisee as an unregistered \"subfranchisor\" under Washington's Franchise Investment Protection Act (ch. 19.100 RCW) merely because it recruits and supports store franchisees."
+    why: Holding a contractual area development marketing franchise to solicit and recruit store franchisees and provide support services does not make the area developer a subfranchisor obligated to separately register a franchise offering; the superior court dismissed the claim on summary judgment and the Court of Appeals affirmed.
+    proof: "Something Sweet, LLC v. Nick-N-Willy's Franchise Co., LLC, 237 P.3d 923, 156 Wash. App. 817 (Wash. Ct. App. 2010) (affirming summary judgment dismissing ch. 19.100 RCW unregistered-subfranchisor claims against King County area developers Michael and Patti Moore)."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-034
+    subdomain: franchise_joint_employer_exposure
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a retail or convenience-store franchisor licenses its trademark (such as 7-Eleven) under a store franchise agreement declaring stores independently owned and operated, and a franchisee terminates a store-level manager.
+    forbid: "DO NOT rely on a written franchise agreement stating each store is independently owned and operated to prevent a franchisee's store manager from naming the franchisor in a federal Title VII lawsuit."
+    why: Even with an explicit independent-owner-operator clause in the franchise agreement, a terminated store manager can sue both the franchisee and the franchisor jointly and severally for Title VII religious discrimination (42 U.S.C. § 2000e et seq.) and constitutional declaratory relief, forcing the franchisor into federal Rule 12(b)(6) and Rule 56 summary judgment defense litigation.
+    proof: Hatcher v. Augustus, 956 F. Supp. 387 (E.D.N.Y. 1997) (7-Eleven store manager Philip Hatcher suing franchisee Warner Augustus and franchisor Southland Corp. jointly and severally under Title VII despite independent-operator franchise agreement).
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-035
+    subdomain: franchise_resale_claim_assignment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When an outgoing franchisee sells restaurant locations to a replacement buyer after an earlier, higher-priced resale collapsed allegedly due to the franchisor's statements or disclosures."
+    forbid: "NEVER sign a franchise resale or transfer instrument assigning \"all right, title and interest\" in the franchise agreements without expressly carving out accrued claims against the franchisor."
+    why: "Assigning \"all right, title and interest\" in the franchise agreements transfers the seller's standing and right to sue under those agreements to the incoming buyer; after reselling for $2.85M following a failed $3.5M deal, the sellers lost on summary judgment because they had assigned away their right to sue for breach of contract and breach of the implied covenant of good faith and fair dealing."
+    proof: "Knott v. McDonald's Corp. (9th Cir. June 23, 1998) (affirming summary judgment that assigning \"all right, title and interest\" in two San Jose McDonald's franchises to Dania and Cosme Fagundo assigned away the Knotts' right to sue McDonald's)."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-036
+    subdomain: franchise_resale_walkaway_clause
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When negotiating a high-value franchise resale agreement (such as two McDonald's restaurants priced at $3.5 million) where store tours and franchisor-representative meetings occur after signing."
+    forbid: "DO NOT grant a prospective franchise buyer an \"absolute right to withdraw\" in a multi-million-dollar purchase contract prior to the buyer's meetings with franchisor representatives."
+    why: An unqualified withdrawal clause lets the prospective buyer walk away cost-free after meeting with the franchisor, collapsing the $3.5M transaction with zero contractual recourse against the buyer and forcing the seller to re-sell to another party at a $650,000 price drop ($2.85M).
+    proof: "Knott v. McDonald's Corp. (9th Cir. June 23, 1998) (prospective buyers Jason and Julie Cartie abandoned a $3.5M purchase contract containing an absolute right to withdraw after meeting McDonald's representatives, forcing a subsequent $2.85M resale)."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-037
+    subdomain: franchise_tortious_interference_standing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When a franchisor's statements to an initial prospective buyer derail a pending franchise sale and the franchisee subsequently transfers the franchises to a replacement buyer."
+    forbid: DO NOT wait until after closing an unqualified assignment of your franchises to assert tortious-interference or Rule 56(f) discovery claims against the franchisor over an aborted prior sale.
+    why: "Once the franchisee assigns all right, title, and interest in the franchises to the replacement buyer, the seller's standing to sue over the franchise relationship is extinguished, enabling the franchisor to defeat Rule 56(f) discovery motions and win summary judgment on both implied-covenant and tortious-interference claims."
+    proof: "Knott v. McDonald's Corp. (9th Cir. June 23, 1998) (district court denied Knotts' Rule 56(f) discovery motion and granted summary judgment to McDonald's on both implied-covenant and tortious-interference claims following the Fagundo assignment; affirmed)."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-038
+    subdomain: retail_lease_flood_mitigation_veto
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a mall developer or landlord retains construction plan-approval control over a tenant building a restaurant on a flood-exposed plaza adjacent to a shopping center (such as Spanish Plaza).
+    forbid: "NEVER withhold landlord plan approval for a restaurant tenant's raised floor elevation or drainage wall while retaining architectural veto power over a ground-level plaza buildout."
+    why: "Blocking the tenant's proposed higher-level floor and drainage wall leaves the restaurant defenseless against repeated post-opening flooding, driving the operator into bankruptcy and rendering the landlord liable for lease damages affirmed on appeal."
+    proof: "New Orleans Riverwalk Associates v. Robert P. Guastella Equities, Inc., 664 So. 2d 151 (La. Ct. App. 1995) (Riverwalk refused approval of Guastella's higher-level floor and drainage wall plans for HJ's Great American Cafe; repeated flooding and bankruptcy followed, and lease damages for Guastella were amended and affirmed)."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-039
+    subdomain: restaurant_buildout_lease_terms
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a restaurateur or franchisee (such as a Howard Johnson cafe operator) executes a 10-year build-to-suit plaza lease with a 5-year renewal term and assumes construction responsibility subject to landlord plan approval.
+    forbid: DO NOT sign a long-term restaurant construction lease placing buildout responsibility on the tenant subject to landlord plan approval without explicit contractual approval of flood-elevation and drainage protections.
+    why: If the landlord subsequently refuses to approve a raised floor or drainage wall, post-opening flooding within months (January 1989 opening followed by December 1989 litigation) can force the operating restaurant into bankruptcy long before appellate lease-damage recovery is finalized years later.
+    proof: New Orleans Riverwalk Associates v. Robert P. Guastella Equities, Inc., 664 So. 2d 151 (La. Ct. App. 1995) (Oct. 1988 10-year lease with 5-year renewal, Jan. 1989 opening, many days of flooding leading to Guastella bankruptcy and litigation through Dec. 1995).
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-040
+    subdomain: mall_developer_entity_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When a mall partnership, its corporate operating affiliate, and institutional co-owners collectively face consolidated lease-damage claims after rejecting a restaurant tenant's flood-prevention construction plans."
+    forbid: DO NOT assume structuring a retail mall development across layered partnerships, corporate managers, and institutional co-investors insulates affiliated entities from lease-damage judgments for rejected tenant flood safeguards.
+    why: Consolidated lease litigation following tenant flooding and bankruptcy can sweep across the developer partnership, corporate general/managing entities, and institutional co-investors together on appeal rather than confining damages to a single entity.
+    proof: New Orleans Riverwalk Associates v. Robert P. Guastella Equities, Inc., 664 So. 2d 151 (La. Ct. App. 1995) (consolidated appeal involving New Orleans Riverwalk Associates, New Orleans Riverwalk Limited Partnership, Connecticut General Life Insurance Co., Rouse-New Orleans, Inc., and The Rouse Company, amending and affirming judgment for Guastella).
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-041
+    subdomain: bankruptcy_franchise_asset_acquisition
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a buyer (such as Popgrip, LLC) purchases equipment or assumes operations from a restaurant franchisor emerging from a Chapter 11 First Amended Plan of Reorganization.
+    forbid: DO NOT assume acquiring restaurant assets under a confirmed Chapter 11 reorganization plan conveys all Schedule B equipment or effects assumption of existing franchise agreements automatically.
+    why: "Unless the confirmation order unambiguously transfers the Schedule B equipment and the acquirer strictly satisfies the Bankruptcy Code's executory-contract assumption rules, ownership of Schedule B equipment and assumption of the franchise agreements remain unresolved and trigger adversary litigation years after plan confirmation (2011 plan vs. 2013 decision)."
+    proof: "Brown's Chicken & Pasta, Inc. v. Brown's Chicken & Pasta, Inc. (Bankr. N.D. Ill. Dec. 16, 2013) (adversary dispute over whether Debtor's Schedule B equipment was sold to Popgrip, LLC and whether Popgrip complied with Bankruptcy Code contract-assumption provisions under the March 15, 2011 plan confirmation order)."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-055
+    subdomain: franchisor_vicarious_premises_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a franchisor leases the restaurant building and premises to a franchisee under standard franchise operational requirements and a patron sues for premises maintenance or negligent training and supervision.
+    forbid: "DO NOT rely solely on the franchisee's direct employment of restaurant workers to win summary judgment for a franchisor on patron negligence claims."
+    why: Even when it is undisputed that all restaurant staff are employed exclusively by the franchisee, the combination of premises leasing and franchise operational controls can create genuine issues of material fact that defeat FRCP Rule 56 summary judgment.
+    proof: "Butler v. McDonald's Corp., 110 F.Supp.2d 62 (D.R.I. Aug. 24, 2000), denying McDonald's Corp.'s FRCP Rule 56 summary judgment motion on a minor patron's claims for negligent premises maintenance and employee training/supervision even though it was undisputed all staff were employed by franchisee James Cooper."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-056
+    subdomain: franchise_personal_guarantee_liability
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When a franchisee owner personally guarantees a corporate franchisee's obligations and the franchisor terminates the franchise agreements and sues for balances due."
+    forbid: NEVER sign a personal guarantee on corporate franchise agreements assuming franchisor breach-of-duty allegations will shield personal liability for unpaid balances after termination.
+    why: A personal guarantee strips away corporate limited-liability protection, and asserting that the franchisor breached express or implied contractual duties upon termination fails to defeat summary judgment for the balances owed.
+    proof: "Wendy's International, Inc. v. Ronald Saverin, No. 08-4245 (6th Cir. July 9, 2009), affirming summary judgment holding a Wendy's franchisee owner personally liable on his personal guarantee for balances due after franchise termination in Illinois and Missouri despite his claims that Wendy's breached express and implied contractual obligations."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-058
+    subdomain: hotel_food_poisoning_damages_apportionment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a hotel-restaurant patron proves food-poisoning medical expenses at trial but receives a minimal pain-and-suffering award and appeals on inadequacy grounds.
+    forbid: NEVER expect an appellate court to overturn a low food-poisoning pain-and-suffering verdict as disproportionate to medical expenses when pre-existing illness is in evidence.
+    why: Evidence of prior illnesses, disease, and suffering allows the jury broad discretion to find that the hotel did not cause or only aggravated the severe phases of illness, insulating a small pain-and-suffering award alongside higher expense recovery from appellate reversal.
+    proof: "Hopkins v. Gunter Hotel Corp. (Tex. Ct. App. Jan. 22, 1941), overruling plaintiff's eight assignments of error and affirming a jury verdict of $120 for pain and suffering alongside $472 for illness expenses because evidence showed Mrs. Hopkins's serious symptoms could have been caused or aggravated by prior illnesses and disease."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-061
+    subdomain: food_court_lease_net_sales_drafting
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a mall landlord grants a restaurant franchisee a multi-year food-court lease containing a rent reduction triggered if continuous 12-month Net Sales fall below a fixed dollar floor.
+    forbid: NEVER draft a commercial food-court lease with a Net Sales rent-reduction threshold without explicitly addressing whether franchisor advertising and license fees are deductible.
+    why: Absent explicit lease language prohibiting the deduction, a franchisee can subtract franchisor advertising and license fees from gross receipts mid-lease to push Net Sales below the contractual threshold and enforce a rent reduction.
+    proof: "Goldmex, Inc. v. Glendale I Mall Associates, LLC, No. B265076 (Cal. Ct. App. Sept. 8, 2016), affirming judgment for La Salsa Fresh Mexican Grill franchisee Goldmex enforcing a rent reduction after deducting franchisor advertising and license fees pushed its continuous 12-month Net Sales below the 10-year lease's $800,000 threshold."
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-062
+    subdomain: commercial_lease_course_of_dealing_waiver
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "When a mall food-court landlord challenges a franchisee's mid-lease rent-reduction notice on the ground that the franchisee did not previously subtract franchisor advertising and license fees in earlier Net Sales calculations."
+    forbid: "DO NOT assume a restaurant tenant's prior habit of not deducting franchisor fees from Net Sales waives its contractual right to deduct them later for rent relief."
+    why: Prior Net Sales reporting without subtracting franchisor fees does not bar the franchisee from subsequently deducting advertising and license fees under the lease terms to drop below the rent-reduction threshold, leading courts to affirm judgment for the tenant.
+    proof: Goldmex, Inc. v. Glendale I Mall Associates, LLC, No. B265076 (Cal. Ct. App. Sept. 8, 2016), affirming judgment permitting a Glendale Galleria food-court franchisee to deduct franchisor advertising and license fees mid-lease to fall under an $800,000 Net Sales threshold even though the tenant had not previously subtracted those fees.
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-063
+    subdomain: food_liability_implied_warranty
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When defending a restaurant, hotel, or casino against patron foodborne-illness or unfit-food lawsuits under Mississippi law.
+    forbid: "NEVER assume that defeating a patron's negligence claim on summary judgment shields a hospitality or casino operator from unfit-food liability."
+    why: Breach of implied warranty of merchantability operates independently of negligence; in an en banc ruling, the Mississippi Supreme Court affirmed summary judgment for the casino on negligence while reversing summary judgment and remanding the breach-of-implied-warranty claim for further proceedings.
+    proof: Joe McGinty and Diane McGinty v. Grand Casinos of Mississippi, Inc.- Biloxi, No. 2012-CT-01777-SCT (Miss. June 14, 2018) (en banc)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-064
+    subdomain: foodborne_illness_causation_proof
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When litigating or defending alleged restaurant food-poisoning claims subject to Texas Rule of Civil Procedure 166a(i) no-evidence summary judgment.
+    forbid: NEVER expect strict liability, warranty, deceptive-trade, or negligence food-poisoning claims to survive without reliable expert cause-in-fact proof.
+    why: "Under Texas cause-in-fact doctrine (Marathon Corp. v. Pitzner), a patron must produce legally sufficient evidence that the illness would not have occurred but for eating at the restaurant; once the trial court strikes the patron's expert causation evidence for lack of reliability, all four liability theories fail together on no-evidence summary judgment."
+    proof: "Liana S. Smith v. Landry's Crab Shack, Inc. d/b/a Joe's Crab Shack, 183 S.W.3d 512 (Tex. App.—Houston [14th Dist.] 2006, No. 14-04-00354-CV)"
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-065
+    subdomain: franchise_termination_property_conversion
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a restaurant franchisor terminates franchise agreements and exercises control over property belonging to franchisee entities.
+    forbid: "NEVER assume defeating a terminated restaurant franchisee's detrimental-reliance theory insulates the franchisor from tort conversion damages over franchisee property."
+    why: "In litigation arising from the termination of Copeland's of New Orleans franchises in Lafayette and Orlando, the jury rejected the franchisees' detrimental-reliance claims yet found the franchisor liable for converting franchisee property, awarding $123,189 to BCM, LLC and $119,830 to Nawlins Kajun Foods, LLC (appealed by the parties; appellate disposition omitted from excerpt)."
+    proof: Walter A. Glod, Jr., M.D. v. W. Gregory Baker, et al., 998 So. 2d 308 (La. Ct. App. 3d Cir. 2008, No. CA 08-355)
+    src: https://huggingface.co/datasets/harvard-lil/cold-cases
+  - id: RETAIL-098
+    subdomain: manual_lever_espresso_thermals
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When dialing in light-roast or temperature-sensitive espresso recipes on an electrically preheated manual lever brew chamber.
+    forbid: NEVER mistake the Flair 58 preheat controller setting (Low ~85°C, Medium ~90°C, High ~95°C) for the actual brew water temperature inside the puck.
+    why: Even with the chamber set to High (95°C), preheated across multiple back-to-back shots, and filled with water straight off the boil, thermal losses prevent brew water from reaching 95°C and cap peak extraction temperature just above 93°C (with Low yielding mid-80s°C).
+    proof: "James Hoffmann ('The Flair 58: Frustratingly Close To Outstanding') measured brew temperatures with a Scace device and found High peaked just over 93°C, Medium around 90°C, and Low in the mid-80s°C."
+    src: https://www.youtube.com/watch?v=3X84AYoNEQw
+  - id: RETAIL-103
+    subdomain: coffee_scale_thermal_drift
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When weighing hot espresso extractions or pour-over brews on digital coffee scales.
+    forbid: NEVER place hot espresso cups, kettles, or heated brew vessels directly onto a bare coffee scale weighing plate without its silicone or rubber mat.
+    why: Digital coffee scales rely on a metal strain-gauge load cell whose electrical resistance changes with deformation; heat conducted into the metal plate and load cell distorts readings, producing a different weight output for the exact same mass.
+    proof: "James Hoffmann ('We Spent $1,850 On Coffee Scales. What’s Actually Good?') disassembles a coffee scale to show its metal load cell and explains that temperature changes alter resistance, requiring rubber heat mats."
+    src: https://www.youtube.com/watch?v=HVec3aAlWkg
+  - id: RETAIL-106
+    subdomain: coffee_scale_calibration
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When calibrating high-end coffee scales (such as the Fellow Tally Pro) with a precision 100 g calibration weight.
+    forbid: DO NOT assume running a 100 g calibration routine on a premium coffee scale guarantees a 100.0 g reading without immediately re-weighing the calibration weight.
+    why: Firmware or calibration-storage quirks can leave a persistent offset even right after calibration; two separate Fellow Tally Pro units consistently read 100.2 g (and occasionally 100.3 g) immediately after being told the reference weight was exactly 100 g.
+    proof: "James Hoffmann ('We Spent $1,850 On Coffee Scales. What’s Actually Good?') tested two Fellow Tally Pro units with a 100 g calibration weight and found both persistently read 100.2–100.3 g immediately after calibration."
+    src: https://www.youtube.com/watch?v=HVec3aAlWkg
+  - id: RETAIL-108
+    subdomain: coffee_scale_responsiveness
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Weighing espresso doses or pour-over water on an open-counter coffee scale without glass draft shields around the weigh pan.
+    forbid: DO NOT leave unshielded coffee scales such as the Acaia or Varia in 0.01 g resolution mode during active bean dosing or pouring when rapid weight stabilization is required; switch to 0.1 g mode instead.
+    why: A 0.01 g scale without physical draft shields like a lab balance picks up ambient air movement and mechanical impact noise, forcing internal filtering algorithms to take much longer before settling on a stable final weight reading.
+    proof: "James Hoffmann (\"We Spent $1,850 On Coffee Scales. What’s Actually Good?\") 120 fps bean-drop responsiveness test showed Acaia and Varia ranked in the bottom three in 0.01 g mode, whereas switching the Acaia from 0.01 g to 0.1 g made stabilization noticeably faster."
+    src: https://www.youtube.com/watch?v=HVec3aAlWkg
+  - id: RETAIL-112
+    subdomain: espresso_pressurized_portafilter
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Brewing coarsely ground coffee on an entry-level or all-in-one espresso machine equipped with a single-pinhole pressurized chamber beneath the filter basket.
+    forbid: DO NOT rely on a pressurized portafilter to fix or substitute for espresso grounds that are ground too coarse.
+    why: "The single tiny exit hole only creates artificial back pressure so coarse grounds avoid \"enamel-removing\" sourness; it cannot achieve proper fine-particle extraction, leaving good coffee muted and uninteresting."
+    proof: "James Hoffmann (\"The Philips Baristina - I'm Not Angry, Just Disappointed\") tested a light-to-medium espresso roast through the Baristina's pressurized portafilter, finding it only masked extreme sourness without producing real espresso flavor."
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-114
+    subdomain: superautomatic_espresso_mechanics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Operating or specifying push-button super-automatic bean-to-cup machines that internally transport ground coffee from burrs to brew chamber and knock-out tray.
+    forbid: NEVER expect a traditional internal-transfer bean-to-cup machine to grind true espresso-fine and cycle those grounds reliably inside the machine, even when grind adjustment is provided.
+    why: Very finely ground espresso powder resists clean mechanical transfer, clogging or fouling the repeated cycle of moving grounds to the brew chamber, knocking out the puck, and cleaning, which forces manufacturers to restrict grind fineness.
+    proof: "James Hoffmann (\"The Philips Baristina - I'm Not Angry, Just Disappointed\") explained from prior super-automatic testing that almost all bean-to-cup machines cap grind fineness because internal movement of very fine coffee fails."
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-122
+    subdomain: espresso_puck_compaction
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When pulling espresso shots on automatic or manual brewers, especially after increasing the coffee dose (e.g., to 10g).
+    forbid: DO NOT brew espresso through a soft, under-compacted coffee bed without adjusting compression force for the dose.
+    why: A soft, squishy puck provides insufficient initial hydraulic resistance, causing the first liquid into the cup to run out watery and unemulsified instead of thick and syrupy until the wet grounds swell enough to build pressure.
+    proof: "James Hoffmann's interrupted brew-head check and slow-frame shot pull on the Philips Baristina, showing an uncompacted 10g puck producing watery initial coffee-colored runoff before delayed crema formed."
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-123
+    subdomain: espresso_grind_size_extraction_yield
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When dialing in espresso grind settings and verifying shot performance with a refractometer against the 20% extraction benchmark.
+    forbid: NEVER grind espresso coffee coarsely and expect a high brew ratio like 10g-to-40g (1:4) to achieve proper extraction yield.
+    why: Coarse particles restrict soluble extraction even when pushed to a 1:4 liquid ratio, capping extraction yield around 16% instead of the ~20% desirability benchmark and yielding flat, poor-tasting shots.
+    proof: "James Hoffmann's refractometer measurements on Philips Baristina shots (10g coffee to 40g liquid), where shockingly coarse grounds capped extraction yield near 16%."
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-132
+    subdomain: sourdough_hydration_ceiling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Formulating high-hydration sourdough loaves using 12% protein white bread flour without whole-grain additions.
+    forbid: NEVER push 100% white 12% protein bread flour (with zero whole wheat) to 90% hydration expecting tall oven spring; cap that flour around 83-85% hydration.
+    why: "Without whole wheat bran and germ to bind excess free water, 90% hydration exceeds 12% white flour's absorption capacity: standard stretch-and-folds fail to build enough tensile strength, scoring drags on wet skin, and the baked loaf spreads low instead of springing upward."
+    proof: "Urban Treats Micro Bakery ('90% Hydration Sourdough Experiment') pushes 450g of 12% white bread flour to 400g water plus 100g starter, finds it extremely sticky and weak even after slap-mixing and 12h cold retard, and concludes 84% is the max sweet spot without whole wheat."
+    src: https://www.youtube.com/watch?v=DvuOEY79AM4
+  - id: RETAIL-134
+    subdomain: sourdough_sticky_dough_handling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Handling, scraping down, or folding freshly mixed sourdough dough after the initial 30-minute rest.
+    forbid: DO NOT dust your hands or sticky bulk dough with dry flour to stop sticking during early handling and folds; wet your hands with water and use a bench scraper instead.
+    why: Raw flour smeared onto wet dough partially hydrates and acts like glue on skin while creating dry, unfermented flour streaks inside the dough; water lubricates hands cleanly without altering dough hydration or impeding seam fusion.
+    proof: "little more salt ('Sourdough bread Troubleshooting beginner Mistakes') states 'You don't need flour, my friend. Flour act like glue,' demonstrating wet hands plus a scraper cleanly releasing dough after a 30-minute rest."
+    src: https://www.youtube.com/watch?v=GLSjBbIcUKo
+  - id: RETAIL-141
+    subdomain: sourdough_baking_thermal_mass_and_steam
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Preheating and baking sourdough on a home baking steel/stone with a cast-iron steam pan or inside a cast-iron Dutch oven.
+    forbid: NEVER load sourdough into an oven or cast-iron Dutch oven that has only just reached air-temp indicator; preheat your stone, steel, or Dutch oven for 45-60 minutes, trap steam immediately by shutting the door fast after pouring boiling water, and vent remaining steam after 20 minutes.
+    why: Oven air reaches setpoint long before heavy steel or cast iron saturates with heat, starving the loaf bottom of conductive energy for oven spring; delaying door closure lets critical initial steam escape so the crust sets early, while retaining steam past 20 minutes prevents crisp crust formation.
+    proof: "little more salt ('Sourdough bread Troubleshooting beginner Mistakes') preheats an upside-down tray/stone and cast-iron pan 45-60 min, pours boiling water and shuts the door fast at 230°C for 20 min, then removes remaining steam and drops to 215°C for 20 min; Urban Treats Micro Bakery preheats cast iron at 240°C for 1 full hour."
+    src: https://www.youtube.com/watch?v=GLSjBbIcUKo
+  - id: RETAIL-160
+    subdomain: ghost_kitchen_permitting_auv
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A QSR franchisor contracts with a mobile micro-kitchen operator to deploy delivery-only vessels across urban parking lots at scale.
+    forbid: NEVER lock multi-hundred-unit franchise development commitments into parking-lot delivery trailers without validating municipal zoning, utility hookups, and unit AUV.
+    why: Local health, zoning, power, and plumbing approvals stall site launches while shared multi-brand trailer disputes and delivery-only volume caps keep AUVs at less than a third of brick-and-mortar drive-thrus, destroying franchisee payback and forcing full rollout cancellation.
+    proof: "Wendy's 2021 SEC 10-K commitment with REEF Technology for 700 delivery kitchens was slashed to 100-150 sites in Aug 2022 as U.S. AUVs stayed under $500k (vs. $1.7M+ traditional stores) amid permitting hurdles before Wendy's shut down U.S. REEF units in early 2023."
+    src: https://www.restaurantbusinessonline.com/financing/wendys-pares-back-its-giant-ghost-kitchen-deal
+  - id: RETAIL-162
+    subdomain: vendor_rebate_extraction
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A franchisor mandates purchasing proprietary food and packaging solely from designated vendors while retaining supplier rebates at headquarters.
+    forbid: DO NOT build franchisor corporate revenue on undisclosed exclusive-supplier rebates and marked-up proprietary inputs that squeeze franchisee COGS.
+    why: Supplier markups embed an invisible tax inside store-level COGS, pushing franchisee prime cost above 65% and triggering royalty defaults while exposing the franchisor to Item 8 disclosure lawsuits, fraud claims, and state unfair-trade liability.
+    proof: "In Bonanno v. The Quizno's Franchise Co., franchisees litigated mandatory exclusive supplier markups and corporate-retained rebates tied to widespread store failures before Quiznos' 2014 Chapter 11; FTC Rule Item 8 strictly mandates disclosing vendor kickbacks and officer supplier equity."
+    src: https://www.franchise.org/wp-content/uploads/2026/03/Supply-Arrangements-and-Rebates_Franchisors-Rights-v-Franchisee-Revolts.pdf
+  - id: RETAIL-165
+    subdomain: hvlp_utilization_paradox
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Operating a $10-$25/month high-volume gym whose unit economics depend on thousands of enrolled members sharing a single physical box.
+    forbid: "NEVER model a High-Value, Low-Price (HVLP) gym's capacity for active member attendance above 10%-15% concurrent utilization without pricing in crowding churn."
+    why: "HVLP gym unit economics rely on monetized non-attendance (\"breakage\") to subsidize low dues; if resolution surges push concurrent attendance past the 10%-15% physical facility ceiling, equipment bottlenecks degrade UX and trigger immediate cancellation waves."
+    proof: HVLP subscription economics analyses (such as Planet Fitness at $10-$15 Classic / ~$25 Black Card) show clubs enroll thousands of dues-paying members while physical floor space and equipment only support ~10%-15% concurrent utilization.
+    src: https://www.subscriptionplaybook.com/industries/gyms/
+  - id: RETAIL-166
+    subdomain: membership_club_capex_debt_trap
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Scaling a capital-intensive, design-heavy private membership club (dues plus in-house F&B/lodging) via debt-financed property commitments.
+    forbid: NEVER equate a massive membership waitlist and positive Adjusted EBITDA with unit self-funding in debt-financed physical social clubs.
+    why: Heavy upfront property build-out CapEx, periodic amenity refreshes, and rising interest service on multi-billion-dollar debt loads consume operating cash flows faster than mature club dues grow, producing persistent net losses and near-zero free cash flow despite waitlist demand.
+    proof: Soho House & Co (SHCO) 10-K disclosures showed ~$2.5B in long-term debt (under $150M cash) and $80M+ annual interest expense alongside heavy new-House and refresh CapEx, keeping free cash flow constrained and net losses persistent despite strong Adjusted EBITDA.
+    src: https://koalagains.com/stocks/NYSE/SHCO
+  - id: RETAIL-167
+    subdomain: medspa_equipment_lease_obsolescence
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Equipping a MedSpa with brand-name energy or body-contouring platforms (e.g., CoolSculpting, RF microneedling, picosecond lasers) using vendor-locked single-use tips.
+    forbid: "NEVER finance $100,000-$300,000 aesthetic laser or body-contouring devices on \"hell or high water\" leases without upgrade clauses and locked consumable caps."
+    why: "\"Hell or high water\" finance leases legally enforce 3-5 years of full monthly debt payments even if next-gen competitors render the hardware obsolete by year three or a unit breaks down, while vendor tip price hikes and minimum monthly quotas erode per-treatment gross margin."
+    proof: "Healthcare equipment-leasing legal analyses document that standard $100K-$300K MedSpa laser and contouring finance leases contain \"hell or high water\" clauses legally mandating full 3-to-5-year payments even if devices break, sit unused, or become obsolete."
+    src: https://www.mbhealthlaw.com/watch-out-for-equipment-leases-your-risk-is-in-the-fine-print/
+  - id: RETAIL-168
+    subdomain: state_arl_breakage_collapse
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Operating recurring-dues gyms or fitness clubs in strict ARL jurisdictions (California, New York, NYC) using online member acquisition.
+    forbid: "DO NOT underwrite gym LTV or debt service on historical \"silent breakage\" retention rates in states enforcing online Auto-Renewal Laws (ARLs)."
+    why: State ARLs and city ordinances eliminate the phone, in-person, or certified-mail friction that previously kept non-attending members paying out of inertia; forcing one-click digital cancellation parity collapses silent breakage retention curves.
+    proof: Compliance analyses confirm that even after federal rulemaking setbacks, strict state ARLs (such as California and New York) and local ordinances (such as NYC) mandate seamless online cancellation parity for digitally acquired gym memberships.
+    src: https://gymdesk.com/blog/click-to-cancel-gym-compliance
+  - id: RETAIL-169
+    subdomain: franchise_territorial_encroachment
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Buying or operating a franchised mark whose unit economics depend on local store catchment areas without explicit radius protections
+    forbid: NEVER assume the implied covenant of good faith and fair dealing protects a franchised location from nearby territorial cannibalization if exclusivity is absent from the contract
+    why: Because franchisors earn top-line royalties on gross system sales rather than individual store profit, corporate incentives favor dense store saturation (including non-traditional venues like military bases), leaving unprotected franchisees unable to block cannibalization in court.
+    proof: "In Burger King Corp. v. Weaver (11th Cir. 1999), the Eleventh Circuit rejected a Montana franchisee's encroachment defense after Burger King licensed a competing store on a nearby military base, narrowing Scheck and holding that implied good faith cannot create territorial exclusivity omitted from the franchise agreement."
+    src: https://www.casemine.com/commentary/us/implied-covenant-requires-breach-of-express-terms%3A-burger-king-corp.-v.-weaver/view
+  - id: RETAIL-173
+    subdomain: franchise_termination_notice_compliance
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When terminating an underperforming beverage wholesaler for cause under a state alcohol franchise statute.
+    forbid: NEVER issue a distributor termination letter with conflicting effective dates or bypass statutory 30-to-90-day good-faith cure windows.
+    why: Courts enforce statutory notice timelines and cure periods strictly; minor date conflicts or skipped cure opportunities defeat summary judgment and expose suppliers to wrongful-termination litigation.
+    proof: In Titan Products v. Compañía Cervecera de Puerto Rico, courts denied summary judgment where a termination notice cited conflicting dates and misread statutory 30-to-90-day cure period interactions under franchise law.
+    src: https://libationlawblog.com/2026/10/20/florida-beer-distributor-termination-titan-franchise-law/
+  - id: RETAIL-176
+    subdomain: tied_house_commercial_bribery_enforcement
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When funding on-premise tap-line equipment, venue sponsorships, or promotional allowances to secure retail alcohol placement.
+    forbid: DO NOT subsidize retailer draft-line installations, free equipment, or venue rebates conditioned on pouring or shelf exclusivity.
+    why: Federal tied-house and commercial bribery provisions (27 U.S.C. § 205) prohibit supplying anything of value to retailers to induce exclusion, resulting in multi-million-dollar TTB penalties and state permit suspensions.
+    proof: Anheuser-Busch paid a $5M TTB Offer in Compromise and accepted Colorado permit suspensions for violating 27 U.S.C. § 205 tied-house and commercial bribery rules via draft-system credit card rebates, free equipment, and third-party sponsorships.
+    src: https://www.ttb.gov/public-information/press/press-release-fy-20-01
+  - id: RETAIL-177
+    subdomain: robinson_patman_chain_pricing_risk
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When beverage distributors or suppliers design tiered case-volume discounts, scan-backs, and chain-specific pricing schedules.
+    forbid: NEVER grant uncost-justified volume discounts or exclusive rebates to national alcohol chains over competing independent retailers.
+    why: Federal antitrust enforcers have revived the long-dormant Robinson-Patman Act specifically in alcohol distribution, exposing suppliers and wholesalers to federal injunctions and multi-year compliance monitorships.
+    proof: "The FTC sued Southern Glazer's Wine and Spirits under the Robinson-Patman Act alleging illegal price discrimination via unearned volume discounts and rebates favoring national chains while freezing out independent retailers."
+    src: https://www.ftc.gov/legal-library/browse/cases-proceedings/2110155-southern-glazers-wine-spirits-llc-ftc-v
+  - id: RETAIL-185
+    subdomain: franchisor_discretion_litigation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "Franchise agreements grant broad unilateral corporate authority (especially alongside 'reasonableness' qualifiers) over approved supplier terms, national menu pricing, or facility conversions"
+    forbid: NEVER exercise open-ended franchisor contractual discretion over mandatory vendor pricing, loss-leader national promotions, or forced store remodels without an objective reasonableness record
+    why: Even when express clauses appear to grant franchisors wide discretion, courts apply the implied duty of good faith to police arbitrary or self-dealing exercises—turning unchecked supplier markups, forced below-cost promos, or ad-fund redirections into surviving system-wide class actions.
+    proof: "Bonnano v. Quizno's Franchise Co., LLC, 2008 U.S. Dist. LEXIS 21678 (D. Colo. Mar. 5, 2008) & Dayan v. McDonald's Corp., 125 Ill. App. 3d 972 (1984), analyzed in Berman Fink Van Horn (2010): arbitrary exercise of reserved franchisor discretion (alongside Burger King $1 cheeseburger below-cost and KFC grilled-chicken ad-fund suits) yields jury-triable bad-faith claims when franchisees' reasonable expectations are frustrated."
+    src: https://www.bfvlaw.com/the-implied-duty-of-good-faith-and-fair-dealing-in-franchise-relationships/
+  - id: RETAIL-043
+    subdomain: restaurant_survival_modeling
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Modeling operating duration and closure risk for right-censored cohorts of newly opened restaurants across heterogeneous urban districts
+    forbid: NEVER use a single pooled Cox proportional-hazards model to rule out neighborhood covariates in early-stage restaurant survival analysis
+    why: A single common regression structure pools distinct latent subpopulations together, washing out neighborhood characteristics that are statistically insignificant overall yet actively drive closure in the highest-failure latent component captured by a SCAD-penalized finite mixture AFT model.
+    proof: Component-specific variable selection in restaurant survival analysis using a penalized finite mixture of accelerated failure-time models (5,773 Busan restaurants opened 2021-2022, followed to June 2025)
+    src: http://arxiv.org/abs/2612.12798v1
+  - id: RETAIL-044
+    subdomain: restaurant_underwriting_sizing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating establishment-level survival factors for early-stage restaurant openings over a multi-year right-censored horizon
+    forbid: DO NOT apply a uniform establishment-size survival premium across all newly opened restaurant cohorts when underwriting closure risk
+    why: "Under a 3-component SCAD-penalized finite mixture AFT model, active variable sets are nested across latent components: business size lengthens operating duration in only two components with markedly different magnitudes, so uniform sizing assumptions misprice risk in the third component."
+    proof: Component-specific variable selection in restaurant survival analysis using a penalized finite mixture of accelerated failure-time models (three-component SCAD finite mixture AFT nested active sets on 5,773 Busan restaurants)
+    src: http://arxiv.org/abs/2612.12798v1
+  - id: RETAIL-045
+    subdomain: retail_distress_forecasting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Building early-warning failure models for large physical retail chains at least one year prior to potential insolvency
+    forbid: NEVER model brick-and-mortar retail chain bankruptcy risk using only internal annual-report ratios while omitting U.S. inflation rates
+    why: External macroeconomic shocks—specifically annual average U.S. inflation rates—jointly predict chain distress alongside internal revenue-based financial ratios; dropping macroeconomic inflation or revenue ratios forfeits nontrivial early-warning lead time of at least one year before collapse.
+    proof: "Prediction of retail chain failure: examples of recent U.S. retail failures (2013-2022 panel covering Bed Bath & Beyond, J.C. Penney, Rite Aid, and Sears Holdings)"
+    src: http://arxiv.org/abs/2403.09899v1
+  - id: RETAIL-047
+    subdomain: retail_genai_kpi_targeting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Measuring short-term sales productivity and post-purchase impact of consumer-facing GenAI integrations in online retail
+    forbid: DO NOT evaluate or optimize online retail GenAI shopping tools around average cart value expansion instead of purchase conversion rate
+    why: Field experiments across millions of users show GenAI lifts sales primarily through higher conversion rates—by reducing search, information, communication, and personalization frictions without raising return rates or hurting ratings—rather than increasing basket sizes.
+    proof: "Generative AI and Sales Productivity: Field Experiments in Online Retail (causal evidence across millions of users and products showing conversion-driven gains without cart-size expansion or return-rate deterioration)"
+    src: http://arxiv.org/abs/2510.12049v6
+  - id: RETAIL-048
+    subdomain: retail_genai_experience_segmentation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Testing or scaling GenAI product-matching and shopping-assistance features across heterogeneous online retail customer bases
+    forbid: NEVER assess online retail GenAI ROI solely on pooled shopper averages without stratifying by consumer shopping experience
+    why: Demand-side heterogeneity concentrates GenAI sales gains disproportionately among less experienced consumers who face steeper search and communication frictions, causing aggregate metrics to mask where value is generated and misallocate personalization spend.
+    proof: "Generative AI and Sales Productivity: Field Experiments in Online Retail (2023-2024 multi-million-user randomized experiments documenting stronger GenAI treatment effects for less experienced consumers)"
+    src: http://arxiv.org/abs/2510.12049v6
+  - id: RETAIL-049
+    subdomain: perishable_markdown_cannibalization
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Jointly setting initial replenishment orders and dynamic discount pricing for perishable food goods under demand uncertainty
+    forbid: NEVER optimize perishable order quantities or dynamic markdown schedules without modeling regular-to-markdown demand cannibalization
+    why: Discounted items cannibalize full-price demand; decoupling ordering from markdowns or ignoring cross-price cannibalization in stochastic dynamic programming miscalibrates both stock levels and discount timing, eroding either margin or spoilage control.
+    proof: "Dynamic Markdown Strategies for Perishable Products: Waste Reduction versus Profitability (stochastic dynamic programming joint ordering-markdown model)"
+    src: http://arxiv.org/abs/2608.23046v1
+  - id: RETAIL-052
+    subdomain: franchise_capital_allocation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Allocating capital across corporate-owned versus franchised outlets in financially well-resourced franchise systems
+    forbid: DO NOT expect abundant corporate financial resources to convert high-brand-equity franchise systems toward company-owned outlet buybacks
+    why: Boundary-condition panel VAR analyses show greater financial resources amplify—rather than offset—the negative effect of brand equity on downstream vertical integration, driving relatively less company ownership as brand equity rises.
+    proof: The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR boundary condition showing financial resources amplify the inverse brand-equity effect)
+    src: http://arxiv.org/abs/2508.06824v1
+  - id: RETAIL-053
+    subdomain: franchise_sector_governance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Setting corporate-ownership governance targets across retail-focused or cross-border international franchise networks
+    forbid: NEVER apply domestic service-franchise vertical-integration rules verbatim to retail-focused or internationally expanding franchises
+    why: "Boundary-condition analyses demonstrate that brand equity's dampening effect on downstream vertical integration is systematically weaker in retail-focused franchises than in service-focused systems and weaker in systems with international presence."
+    proof: The impact of brand equity on vertical integration in franchise systems (Bayesian Panel VAR boundary-condition heterogeneity across retail vs. service and international franchises)
+    src: http://arxiv.org/abs/2508.06824v1
+  - id: RETAIL-066
+    subdomain: restaurant_lease_occupancy_cost
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When negotiating commercial real estate leases and unit economics before opening a new restaurant.
+    forbid: DO NOT sign a brick-and-mortar restaurant lease where rent exceeds 7% to 9% of projected sales.
+    why: Rent is a rigid fixed cost due identically in slow and busy months; exceeding the 7–9% rent-to-sales threshold starves operating cash flow and forces closure when early sales lag.
+    proof: "Hengam Stanfield (Making Dough Restaurant Show, \"5 RESTAURANT STARTUP MISTAKES to AVOID\") identifying 7–9% of sales as the healthy rent ceiling that makes or breaks new restaurants."
+    src: https://www.youtube.com/watch?v=wtq4frAhvVo
+  - id: RETAIL-068
+    subdomain: restaurant_food_cost_procurement
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: During first-year restaurant operations when managing variable food costs with wholesale distributors.
+    forbid: DO NOT leave food supplier pricing static or split orders without consolidating into a prime vendor and renegotiating items monthly or quarterly.
+    why: Unlike rent and insurance, food cost is variable; failing to leverage consolidated purchase volume with a prime vendor and routinely renegotiate items forfeits vital margin needed to offset fixed overhead.
+    proof: Hengam Stanfield (Making Dough Restaurant Show) advising first-year owners to establish a prime vendor relationship and renegotiate specific items every month or quarter.
+    src: https://www.youtube.com/watch?v=wtq4frAhvVo
+  - id: RETAIL-069
+    subdomain: bar_pricing_and_promotions
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When an established restaurant faces falling sales and tries to lure price-sensitive diners with deep drink discounts.
+    forbid: DO NOT run two-for-one alcohol promotions (such as $6 half-price margarita nights on $12 drinks) to chase traffic during a sales slump.
+    why: With restaurant net margins around 10% ($10 profit per $100 sold), discounting a $12 margarita to $6 wipes out beverage margin and cannibalizes guests who would have paid full price.
+    proof: TheRestaurantConsult hidden-camera audit by Kevin Maul at La Estrellita, where two-for-one margarita nights nearly sank the family restaurant amid a $30,000/month sales drop.
+    src: https://www.youtube.com/watch?v=7ma2myDMgFs
+  - id: RETAIL-071
+    subdomain: kitchen_portion_control
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During daily line service and prep plating in any restaurant operating on thin food-service margins.
+    forbid: NEVER allow kitchen staff to eyeball portions or use mismatched scoops instead of calibrated portion tools (such as a standardized 4-ounce scoop).
+    why: At a 10% net margin, every unmeasured $0.25 of over-portioned food or plate waste requires $2.50 in additional gross food sales just to recover the lost profit.
+    proof: TheRestaurantConsult kitchen inspection at La Estrellita, where consultant Kevin Maul pulled out his own 4-oz scoop to expose inconsistent refried bean portioning and showed $0.25 waste equals $2.50 in sales.
+    src: https://www.youtube.com/watch?v=7ma2myDMgFs
+  - id: RETAIL-075
+    subdomain: restaurant_architecture_and_layout
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: During pre-construction architectural design and permitting before pouring the foundation of a new restaurant.
+    forbid: NEVER hire a residential or general-purpose architect who has never designed a restaurant to lay out your kitchen, bar, and dining floor plan.
+    why: Architects without hospitality experience misallocate back-of-house workflow and seat capacity, locking in permanent throughput bottlenecks for kitchen, bar, and guest entry from opening day.
+    proof: "The Restaurant Boss (\"The Tale of Two Mexican Restaurants\") describing an owner who hired a home architect, resulting in an undersized kitchen, undersized bar, crowded entry, and too few dining seats."
+    src: https://www.youtube.com/watch?v=DRJoeW-jeIg
+  - id: RETAIL-076
+    subdomain: buildout_sunk_cost_remediation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When fatal capacity or workflow flaws (undersized kitchen, bar, or dining room) are spotted during foundation or framing work.
+    forbid: DO NOT push forward with a known flawed restaurant layout during early construction out of reluctance to pay for redesign changes.
+    why: Refusing to absorb early remediation costs cements structural capacity limits into concrete; even strong food quality cannot overcome chronic bottlenecks and low seat turnover.
+    proof: The Restaurant Boss inspecting a Mexican restaurant while concrete was drying on the foundation; owners refused to spend money fixing the cramped layout and struggled from day one until closing.
+    src: https://www.youtube.com/watch?v=DRJoeW-jeIg
+  - id: RETAIL-079
+    subdomain: restaurant_cash_flow_accounting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Reviewing end-of-month financial spreadsheets or signing a first-time restaurant lease while dining room covers and guest reviews look strong.
+    forbid: DO NOT treat monthly P&L profitability or booked reservations as proof that your restaurant can cover Friday payroll and supplier invoices.
+    why: Paper profit on a spreadsheet does not equal liquid cash in the bank; restaurants with packed Friday nights and steady Tuesday crowds still run out of cash by month 11 when timing mismatches leave them unable to pay Friday payroll and force owners to juggle which supplier gets deferred.
+    proof: "Why It Costs (\"The Real Reason Most Restaurants Fail Within a Year\") cites profitable bistros with 4.5-star reviews and two-week booking waitlists still shutting down under \"closed for renovations\" signs within 11 months due to profit-versus-cash gaps."
+    src: https://www.youtube.com/watch?v=dcywUs8et14
+  - id: RETAIL-081
+    subdomain: walk_in_inventory_liquidity
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Placing bulk wholesale protein or perishable food orders when bank balances are tight despite busy dining room volume.
+    forbid: DO NOT tie up working capital in excess walk-in food stock such as 15 cases of chicken just because inventory counts as an asset on the books.
+    why: Surplus walk-in stock sits on accounting sheets as an asset rather than cash, masking bank account depletion and locking up working capital needed to meet weekly payroll and supplier invoices.
+    proof: "Why It Costs (\"The Real Reason Most Restaurants Fail Within a Year\") uses \"15 cases of chicken sitting in the walk-in\" as a concrete trap where inventory looks like an asset on the books while draining cash in hand."
+    src: https://www.youtube.com/watch?v=dcywUs8et14
+  - id: RETAIL-082
+    subdomain: bar_inventory_shrinkage_tracking
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Operating daily bar and kitchen service or diagnosing why strong top-line sales still yield unexplained cash losses.
+    forbid: NEVER run a bar or restaurant purely as a hospitality service without systematically measuring and auditing physical liquor and food inventory.
+    why: A bar is fundamentally a retail inventory business buying and selling physical goods; without item-level measurement and follow-up monitoring against benchmarks, overpouring, pricing gaps, food quality drift, and shrinkage bleed cash unseen.
+    proof: Dave Allred (Bar Patrol, Bar/Restaurant Breakthroughs Podcast Ep. 32) reports walking into hundreds of failing bars where owners complained about losing money while doing zero inventory measuring or benchmark monitoring, ignoring that bars are inventory businesses like 7-Eleven or Walmart.
+    src: https://www.youtube.com/watch?v=uj__t_4wfZI
+  - id: RETAIL-083
+    subdomain: draft_beer_pour_calibration
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Onboarding bartenders or spotting draft beers leaving the bar with zero head during service.
+    forbid: "NEVER assume bartenders know how to pour draft beer properly as \"common sense\" without hands-on training across cold versus warm glassware."
+    why: Owners mistake bar craft mechanics for universal common sense; bartenders who do not adjust pour angles and technique for ice-cold versus warm glasses consistently serve headless, flat-looking drafts that degrade guest experience and waste keg yield.
+    proof: Nick Fosberg (Bar/Restaurant Breakthroughs Podcast Ep. 32) caught his bartenders pouring beer with no head and ran a Saturday hands-on training showing how pour technique must change depending on whether the glass is really cold or warmer.
+    src: https://www.youtube.com/watch?v=uj__t_4wfZI
+  - id: RETAIL-088
+    subdomain: post_visit_loyalty_feedback_loop
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Closing out dining tabs or redeeming monthly loyalty promotions where dissatisfied guests might otherwise walk out silently.
+    forbid: DO NOT let guests leave after paying their bill without capturing post-visit feedback via table check-ins or automated 24-hour loyalty follow-ups.
+    why: Unhappy guests rarely volunteer complaints unprompted; without a systematic post-payment manager touchpoint or 24-hour automated follow-up, negative food or service issues go undetected and cause permanent silent customer attrition.
+    proof: "Nick Fosberg (Bar/Restaurant Breakthroughs Podcast Ep. 32) attaches unique IDs to monthly loyalty offers at KC's so redemptions trigger an automated email 24 hours later asking how the food and service were, or recommends owners/managers check tables right after payment."
+    src: https://www.youtube.com/watch?v=uj__t_4wfZI
+  - id: RETAIL-089
+    subdomain: restaurant_marketing_roi_tracking
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Setting restaurant or bar promotion budgets or evaluating outside advertising proposals.
+    forbid: NEVER run generic newspaper or logo-and-price ads with no redemption tracking, nor quit marketing entirely to rely solely on word-of-mouth.
+    why: Untracked logo-and-price blasts burn cash with unknown return, pushing owners to abandon marketing altogether and rely on passive word-of-mouth—starving repeat traffic instead of running trackable, positive-ROI customer offers.
+    proof: Dave Allred and Nick Fosberg (Bar/Restaurant Breakthroughs Podcast Ep. 32) warn against throwing money at unvetted pitches, running generic logo/specials/price ads, or quitting marketing for word-of-mouth instead of treating marketing as a measurable ROI investment like ID-tagged monthly loyalty offers.
+    src: https://www.youtube.com/watch?v=uj__t_4wfZI
+  - id: RETAIL-092
+    subdomain: automated_kitchen_labor_modeling
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Building pro-forma operating margins for an automated or robotic fast-food restaurant deployment
+    forbid: DO NOT model robotic restaurant labor as zero-headcount savings over minimum-wage line staff
+    why: Machines still require humans to clean facilities, maintain and service equipment, stand by for failure recovery, and transport units, and those specialized technicians command higher wages than the cheap line workers they replace.
+    proof: HN veteran gamblor956 in the Mezli (YC W21) Launch HN thread detailing the maintenance, cleaning, standby failure-response, and transport labor still required.
+    src: https://news.ycombinator.com/item?id=26468204
+  - id: RETAIL-093
+    subdomain: central_commissary_food_prep
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Projecting labor reduction for pod, kiosk, or robotic fast-casual concepts fed by a central commissary
+    forbid: NEVER count front-end robotic assembly as end-to-end kitchen automation while ignoring central kitchen prep
+    why: The bulk of actual ingredient preparation still shifts upstream to human workers in a central food kitchen, meaning labor costs are relocated off-site rather than eliminated from unit economics.
+    proof: HN veteran gamblor956 pointing out in the Mezli (YC W21) thread that a central food kitchen with human workers still performs the bulk of actual food prep.
+    src: https://news.ycombinator.com/item?id=26468204
+  - id: RETAIL-095
+    subdomain: kitchen_equipment_automation_roi
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating whether automated fryers, burger flippers, ordering kiosks, or ice cream machines reduce real workload
+    forbid: DO NOT dismiss single-task kitchen machines as ineffective just because remaining staff still perform 19 of 20 tasks
+    why: Humans perform dozens of tasks, and once a machine absorbs an intricate multi-step job—such as an ice cream machine automating five separate human tasks—operators stop counting that eliminated work and falsely conclude human workload did not drop.
+    proof: HN veteran JohnHaugeland in the Mezli (YC W21) Launch HN thread citing automatic fry machines, auto-flipped burgers, ordering kiosks, and ice cream machines.
+    src: https://news.ycombinator.com/item?id=26468204
+  - id: RETAIL-096
+    subdomain: manual_lever_espresso_pressure
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When pulling espresso shots on a manual lever machine equipped with an inline brew-chamber pressure gauge.
+    forbid: "DO NOT target 9 bars on a manual lever espresso machine's pressure gauge (like the Flair 58) expecting it to match a 9-bar commercial pump machine."
+    why: Because the chamber gauge measures both input pressure and what is leaking out of the bottom of the basket, hitting 9 bars on the gauge over-pressurizes the extraction relative to a pump machine; 9 bars on a pump machine corresponds to roughly 8 bars on the lever gauge.
+    proof: "James Hoffmann ('The Flair 58: Frustratingly Close To Outstanding') notes that Flair 58 gauge readings show combined chamber and basket-leak dynamics, so a 9-bar pump equivalent reads ~8 bars."
+    src: https://www.youtube.com/watch?v=3X84AYoNEQw
+  - id: RETAIL-097
+    subdomain: manual_lever_espresso_preinfusion
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When prepping a 58 mm portafilter basket on manual lever units that replaced the fixed upper screen with a removable puck screen.
+    forbid: DO NOT pull espresso shots on an updated Flair 58 (which lacks a fixed dispersion screen) without placing the puck screen atop the tamped coffee bed.
+    why: Without the puck screen sitting between the shower/chamber and coffee, water is not distributed evenly across the bed and the puck expands excessively during pre-infusion, destroying extraction evenness.
+    proof: "James Hoffmann ('The Flair 58: Frustratingly Close To Outstanding') explains that newer Flair 58 units dropped the fixed screen and rely on the puck screen to distribute water and contain puck expansion during pre-infusion."
+    src: https://www.youtube.com/watch?v=3X84AYoNEQw
+  - id: RETAIL-099
+    subdomain: manual_lever_espresso_thermals
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When attempting to pull upper-temperature espresso shots (~90–93°C) on a manual lever machine with a low-wattage electric preheat collar.
+    forbid: DO NOT pour sub-boiling water into the Flair 58 chamber expecting its 85 W preheating sleeve to bring the water up to high-90s extraction temperatures.
+    why: An 85 W heating element only provides modest thermal support for the metal cylinder rather than rapid water heating, so starting below boiling point leaves the brew slurry too cold and causes under-extraction.
+    proof: "James Hoffmann ('The Flair 58: Frustratingly Close To Outstanding') measured the Flair 58 heating element at ~85 W on a voltmeter and required water straight off the boil even on High to peak at ~93°C."
+    src: https://www.youtube.com/watch?v=3X84AYoNEQw
+  - id: RETAIL-101
+    subdomain: manual_lever_espresso_cleanup
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When finishing a manual lever espresso extraction (e.g., after hitting 36 g out and lifting the lever to remove the beverage).
+    forbid: DO NOT skip pressing the remaining residual water out of the brew chamber after pulling the espresso cup away at the end of a manual lever shot.
+    why: Unlocking and removing the portafilter without running the post-shot purge leaves standing water atop the spent puck, creating messy drips over the base and a wet, sloppy basket to clean.
+    proof: "James Hoffmann ('The Flair 58: Frustratingly Close To Outstanding') highlights following Flair's post-shot purge process of pressing through leftover liquid so the spent basket stays relatively dry."
+    src: https://www.youtube.com/watch?v=3X84AYoNEQw
+  - id: RETAIL-102
+    subdomain: espresso_puck_screen_maintenance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When cleaning reusable sintered/mesh puck screens at the end of a day of espresso service or multi-shot home brewing.
+    forbid: DO NOT treat a rinsed metal puck screen as clean based on visual inspection alone after pulling espresso shots.
+    why: Coffee oils and fine particles lodge inside hard-to-access internal pores that look clean to the naked eye; skipping an end-of-day soak in espresso machine cleaner and hot water leaves rancid residue that ruins the taste of future shots.
+    proof: "James Hoffmann ('The Flair 58: Frustratingly Close To Outstanding') warns that visually clean puck screens harbor hidden dirt and must be soaked in espresso machine cleaner and hot water to prevent off-flavors."
+    src: https://www.youtube.com/watch?v=3X84AYoNEQw
+  - id: RETAIL-104
+    subdomain: coffee_scale_equipment_purchasing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When evaluating whether to upgrade a working coffee scale or budgeting equipment for a coffee bar.
+    forbid: DO NOT buy or upgrade to a £250 flagship coffee scale expecting fundamentally different weighing sensor hardware or dramatic accuracy gains over a £15–£40 scale.
+    why: Both £15 budget scales and £250 flagship scales use the same fundamental metal strain-gauge load cell principle, and in 40-repeat 100 g tests almost all models across price points remained within tolerance.
+    proof: "James Hoffmann ('We Spent $1,850 On Coffee Scales. What’s Actually Good?') compares 15 scales from £14.99 to $250 (12.5x spread), showing identical load-cell tech and nearly universal accuracy within tolerance."
+    src: https://www.youtube.com/watch?v=HVec3aAlWkg
+  - id: RETAIL-109
+    subdomain: coffee_scale_display_lag
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Dosing whole beans or pouring brew water toward an exact target gram weight where real-time visual feedback guides when to stop.
+    forbid: DO NOT use slow-calculating, slow-refreshing scales like the Sage Breville coffee scale for time-sensitive pour-over targets or rapid bean dosing.
+    why: When a scale takes too long both to compute the mass change and to refresh the screen, the barista or brewer receives stale weight readings and consistently overshoots the target dose or water yield.
+    proof: "James Hoffmann (\"We Spent $1,850 On Coffee Scales. What’s Actually Good?\") 120 fps high-speed camera responsiveness test placed the Sage Breville scale in the bottom three alongside 0.01 g-mode scales due to severe calculation and display lag."
+    src: https://www.youtube.com/watch?v=HVec3aAlWkg
+  - id: RETAIL-110
+    subdomain: coffee_scale_evaluation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Evaluating or selecting precision coffee scales by watching how quickly digits flicker during a pour or bean drop.
+    forbid: DO NOT assume a coffee scale with a fast screen refresh rate delivers higher final weight accuracy than a slower-updating scale.
+    why: Fast visual refresh often reflects minimal signal smoothing rather than true load-cell accuracy, whereas scales computing cleaner noise-filtered values take longer to resolve yet yield a more reliable final weight.
+    proof: "James Hoffmann (\"We Spent $1,850 On Coffee Scales. What’s Actually Good?\") scale responsiveness testing concluded that rapid display refresh does not equate to a more accurate calculated final number."
+    src: https://www.youtube.com/watch?v=HVec3aAlWkg
+  - id: RETAIL-113
+    subdomain: espresso_portafilter_hardware
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Selecting an entry-level espresso machine with the intention of upgrading grind quality or extraction technique over time.
+    forbid: NEVER purchase an espresso machine whose pressurized back-pressure mechanism is permanently baked into a proprietary portafilter with no swappable standard basket.
+    why: A permanently integrated proprietary portafilter locks the operator out of switching to an unpressurized basket, preventing any future upgrade to true espresso extraction even if a better external grinder is used.
+    proof: "James Hoffmann (\"The Philips Baristina - I'm Not Angry, Just Disappointed\") highlighted that unlike standard machines where a pressurized basket lifts out for a proper basket, the Philips Baristina embeds the single-hole restriction into a custom non-replaceable portafilter."
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-119
+    subdomain: cafe_market_pricing_analytics
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Expanding cafe operations into new countries or choosing between urban, suburban, and rural sites using wage or competition heuristics alone.
+    forbid: DO NOT assume higher barista hourly wages automatically correspond to cheaper cappuccinos per minute worked, or that suburban cafe economics sit cleanly between urban and rural tiers.
+    why: Local cost-of-living, rent, tax, and consumer price ceilings decouple hourly barista pay from menu pricing, while non-linear suburban cost structures and regional anomalies invert naive urban-to-rural or competition-based projections.
+    proof: "James Hoffmann (\"The Surprising Things We Discovered In The Cost Of A Cappuccino\") found Denmark (£17.07/hr, £5.52 drink, 19m24s) lagged Australia (£16.36/hr, 10m05s), UK suburban areas ranked worse than rural ones, and Norway, Denmark, Spain, and Japan all saw indices rise despite growing competition."
+    src: https://www.youtube.com/watch?v=WtlE3BW9Nqs
+  - id: RETAIL-124
+    subdomain: espresso_pressurized_portafilter_limits
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When evaluating or troubleshooting espresso setups that pair a pressurized basket with coarse-grinding grinders.
+    forbid: DO NOT rely on a pressurized portafilter to rescue espresso shots pulled from overly coarse, under-extracting grounds.
+    why: A pressurized basket can generate late crema and make a ~16% extraction yield taste slightly less bad than an unpressurized shot, but it cannot fix low soluble extraction or produce balanced espresso.
+    proof: "James Hoffmann's Baristina refractometer and tasting evaluation noting that ~16% extraction still tastes bad—only \"a little bit less bad\"—when brewed through a pressurized portafilter."
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-125
+    subdomain: espresso_portafilter_thermal_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When cleaning and resetting a portafilter between espresso pulls during regular bar or home service.
+    forbid: DO NOT cool down a portafilter by rinsing it in cold sink water between shots when aiming for optimal espresso extraction.
+    why: Rinsing in cold sink water chills the portafilter assembly, stealing heat from the brew water and slurry during extraction and degrading shot temperature stability.
+    proof: "James Hoffmann's critique of the Philips Baristina sink-rinse cleaning workflow, noting that rinsing in the sink leaves the portafilter \"nice and cold\" before brewing."
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-126
+    subdomain: espresso_sensory_evaluation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When inspecting shot onset visuals and tasting espresso during dial-in or barista quality control.
+    forbid: "DO NOT drink or judge an espresso's flavor balance from the first thick, honeyed drops exiting the spout on their own."
+    why: Even though the initial gooey, heavy, honeyed liquid looks rich and carries intense aroma, tasting that early fraction isolated from the rest of the pull is unbalanced and unpleasant.
+    proof: "James Hoffmann's espresso extraction visual walkthrough: \"that first gooey, heavy, honeyed, thick espresso... full of flavor. Don't drink it on its own. It's not balanced or fun.\""
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-127
+    subdomain: espresso_portafilter_hardware_design
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When designing or selecting espresso portafilters meant to endure repeated daily brewing, water exposure, and puck knock-outs.
+    forbid: DO NOT build mechanical basket-lifting or puck-ejection buttons into a portafilter where a standard knock-out motion works.
+    why: Moving ejector buttons fail to meaningfully ease puck disposal in practice while introducing an unnecessary mechanical point of failure inside a hot, wet, high-impact component.
+    proof: "James Hoffmann's inspection of the Philips Baristina portafilter ejection button, showing it does nothing to help knock out the puck and merely adds a point of failure."
+    src: https://www.youtube.com/watch?v=XcoDb_4s4y8
+  - id: RETAIL-130
+    subdomain: sourdough_starter_feeding_ratio
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Refreshing a starter over the week ahead of a high-hydration sourdough bake at ~25.5°C ambient temperature.
+    forbid: DO NOT maintain your active sourdough starter solely on high-inoculation low-dilution feeds if it smells sharply acidic; feed at a 1:10:10 ratio (1 part starter to 10 parts water to 10 parts flour) to keep it sweet.
+    why: Excessive lactic and acetic acid buildup degrades the gluten network during long bulk and cold-retarded fermentations, turning high-hydration dough slack; a 1:10:10 dilution takes ~4 hours to peak at 25.5°C and suppresses sharp acidity.
+    proof: "Urban Treats Micro Bakery ('90% Hydration Sourdough Experiment') feeds 1:10:10 (90g starter/water/flour) all week specifically so the peaked starter smells sweet with zero acid smell before mixing a 90% hydration dough."
+    src: https://www.youtube.com/watch?v=DvuOEY79AM4
+  - id: RETAIL-131
+    subdomain: sourdough_flour_hydration_testing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Dialing in water percentage for a new bag of organic or seasonal milled bread flour before bulk mixing.
+    forbid: DO NOT commit a full batch of bread dough to a target hydration without first running side-by-side 100g flour test tubs (70ml, 80ml, and 90ml water) with a 30-60 minute autolyse when switching flour lots or seasons.
+    why: Flour water-absorption capacity shifts seasonally and by grain blend (and whole wheat lowers effective softness further); once excess water is poured into a full batch it cannot be removed, turning the entire mix into an unshapeable, slack mass.
+    proof: "Urban Treats Micro Bakery ('Flour Hydration Test For Perfect Sourdough Baking') uses 100g flour tubs at 70%, 80%, and 90% autolysed for 30-60 minutes because 'it's hard to take water out once you add it in,' identifying 83-85% as the flour's sweet spot."
+    src: https://www.youtube.com/watch?v=YGVMhBFzXyU
+  - id: RETAIL-140
+    subdomain: sourdough_scoring_angle_and_depth
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Scoring a cold-proofed sourdough loaf immediately before loading it into the preheated oven or Dutch oven.
+    forbid: DO NOT score sourdough loaves straight down (90°) or too shallowly on wet high-hydration dough; cut confidently at a 45° blade angle slipping slightly beneath the top skin.
+    why: A shallow or vertical cut seals prematurely under oven heat or fails to release internal expansion along a controlled flap, resulting in stunted oven spring, weak height, and no distinct ear.
+    proof: "little more salt ('Sourdough bread Troubleshooting beginner Mistakes') teaches a deep, confident 45° angle under the edge for a belly and ear, while Urban Treats Micro Bakery ('90% Hydration Sourdough Experiment') attributes lack of height/jump directly to 'I scored it not enough' on wet 90% dough."
+    src: https://www.youtube.com/watch?v=GLSjBbIcUKo
+  - id: RETAIL-142
+    subdomain: sourdough_bench_shaping
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When shaping a sourdough loaf on a bench by rotating it 90 degrees and scraping it back toward yourself to build tension.
+    forbid: DO NOT flour your work surface or the bottom of the sourdough loaf when shaping and rotating the dough.
+    why: Flouring the bench or the underside of the dough removes surface friction, causing the loaf to slide instead of gripping the counter and pulling taut as you rotate and scrape it.
+    proof: "The Regular Chef (\"5 WAYS TO GET A BETTER OVEN SPRING | SOURDOUGH BREAD TIPS\", part 2) explicitly advises dusting the top, hands, and bench scraper while leaving the work surface and loaf bottom unfloured so the dough picks up traction when scraped."
+    src: https://www.youtube.com/watch?v=bV3at6kqnWw
+  - id: RETAIL-143
+    subdomain: sourdough_bench_shaping
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During final bench shaping when building outer skin tension on fermented sourdough before proofing or baking.
+    forbid: NEVER over-shape a sourdough loaf past a few turns in pursuit of maximum surface tightness.
+    why: Pulling the outer dough skin too tight tears the surface gluten membrane, which causes the loaf to lose structural tension and collapse instead of holding a tall shape.
+    proof: "The Regular Chef (\"5 WAYS TO GET A BETTER OVEN SPRING | SOURDOUGH BREAD TIPS\", part 2) displays an over-shaped loaf side by side with a well-shaped loaf, showing how excessive tightening tore the surface and ruined its structure."
+    src: https://www.youtube.com/watch?v=bV3at6kqnWw
+  - id: RETAIL-144
+    subdomain: sourdough_bulk_fermentation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: During the bulk rise phase when deciding whether to cut fermentation at 2.5-3 hours or let it run longer.
+    forbid: DO NOT extend sourdough bulk fermentation past 20 to 30 percent volume growth just because the dough feels softer and airier.
+    why: Extending bulk fermentation too long makes the dough wet, sticky, and unable to hold its shape, while causing yeast activity to peak and decline before baking so the loaf fails to rise in the oven.
+    proof: "The Regular Chef (\"5 WAYS TO GET A BETTER OVEN SPRING | SOURDOUGH BREAD TIPS\", part 2) calls over-fermentation his biggest beginner mistake and recommends stopping bulk rise at initial bubbles and 20-30% growth (2.5-3 hours instead of 4 hours)."
+    src: https://www.youtube.com/watch?v=bV3at6kqnWw
+  - id: RETAIL-146
+    subdomain: sourdough_dough_scoring
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When making the expansion slash across the top of a sourdough loaf with a razor blade before baking.
+    forbid: DO NOT score a sourdough loaf perpendicular to the surface or shallower than 0.5 to 1 inch deep.
+    why: Perpendicular or overly shallow cuts fail to vent trapped gases effectively and prevent the upper dough flap from lifting and curling outward into a charred ear during oven spring.
+    proof: "The Regular Chef (\"5 WAYS TO GET A BETTER OVEN SPRING | SOURDOUGH BREAD TIPS\", part 2) specifies cutting 0.5 to 1 inch deep in one smooth, swift motion at a slight angle rather than perpendicular to the loaf."
+    src: https://www.youtube.com/watch?v=bV3at6kqnWw
+  - id: RETAIL-151
+    subdomain: sourdough_gluten_development
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: While performing lift-and-fold rounds to organize gluten strands in hydrated sourdough.
+    forbid: NEVER yank or force sourdough upward during lift-and-folds once the dough begins resisting or lifts off the bowl as a single mass.
+    why: "Forcing a stretch past the dough's extensibility tears the gluten strands apart; without an intact gluten network, the dough cannot trap carbon dioxide gas even when fermented with active yeast."
+    proof: "Sourdough Sister (\"I ruined 8 sourdough loaves [so you don’t have to]\", parts 2-3) demonstrates Mistake #2 by aggressively tearing the dough during lift-and-folds, then shows stopping each fold as soon as the dough resists or lifts whole."
+    src: https://www.youtube.com/watch?v=t08iKiS4T1E
+  - id: RETAIL-152
+    subdomain: sourdough_gluten_development
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: Across consecutive lift-and-fold cycles during early sourdough gluten development.
+    forbid: DO NOT perform lift-and-folds with dry hands or skip the 30-minute rest interval between folding rounds.
+    why: Dry hands adhere to wet dough and snag or rip gluten strands, while folding again before a 30-minute relaxation period works tense dough without enough extensibility, causing the gluten structure to tear.
+    proof: "Sourdough Sister (\"I ruined 8 sourdough loaves [so you don’t have to]\", part 3) uses a wet hand to scoop under the dough and lets the dough rest a full 30 minutes between sets until it visibly relaxes."
+    src: https://www.youtube.com/watch?v=t08iKiS4T1E
+  - id: RETAIL-154
+    subdomain: sourdough_bulk_fermentation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    if: When using the bowl-shake test to check dough structure near the end of bulk fermentation.
+    forbid: NEVER let bulk fermentation run until the dough loses its Jell-O-like set and wobbles loosely when shaken.
+    why: Extended bacterial activity builds up excess acids that chemically break down the gluten network, stripping the dough of the structural strength needed to trap gas and producing a flat, overly sour loaf.
+    proof: "Sourdough Sister (\"I ruined 8 sourdough loaves [so you don’t have to]\", part 4) demonstrates Mistake #4 on severely over-fermented dough, contrasting its excessive loose wobble when shaken against the firm Jell-O-like jiggle of properly fermented dough."
+    src: https://www.youtube.com/watch?v=t08iKiS4T1E
+  - id: RETAIL-156
+    subdomain: marketplace_channel_cannibalization
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: An established restaurant with an existing neighborhood customer base joins aggregator marketplaces without first-party loyalty incentives or price differentiation.
+    forbid: NEVER count third-party delivery gross sales as accretive volume without measuring repeat-customer migration out of zero-commission direct channels.
+    why: Habitual guests migrate from phone, walk-in, or first-party web channels (~3% card cost) to delivery apps for bundled loyalty perks, forcing the restaurant to pay a perpetual 30% acquisition toll on revenue it already owned and collapsing blended EBITDA.
+    proof: Economic modeling of marketplace delivery shows shifting a $30 repeat order from direct web/dine-in ordering to a 30% commission app strips $9.00 of margin immediately, degrading blended net profit unless orders are strictly incremental.
+    src: https://www.tse-fr.eu/sites/default/files/TSE/documents/sem2025/eco_platforms/sullivan.pdf
+  - id: RETAIL-157
+    subdomain: delivery_chargeback_shrinkage
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A restaurant fulfills significant delivery volume via third-party courier apps whose dispute workflows automatically favor consumers to protect platform LTV.
+    forbid: DO NOT model third-party delivery payouts at 100% of gross ticket receipts without reserving for automated customer refund clawbacks on courier-caused errors.
+    why: "When couriers arrive late, drop bags, or steal items, automated refund systems claw back the full order value from the restaurant's settlement payout, leaving the operator bearing unrecovered food and labor costs that wipe out razor-thin net margins."
+    proof: Restaurant delivery financial breakdowns document merchant-absorbed chargebacks and unrecovered ticket voids adding a 1% to 3% hidden shrinkage tax alongside 2.9% + $0.30 processing overhead against thin 1-5% delivery margins.
+    src: https://calisto.ai/en/blog/the-hidden-truth-about-delivery-app-commissions-what-they-really-cost
+  - id: RETAIL-158
+    subdomain: ghost_kitchen_cac_trap
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: An operator launches virtual brands inside windowless commissary hubs or dark kitchens lacking street-front foot traffic and organic signage.
+    forbid: NEVER underwrite a delivery-only ghost kitchen on dining-room rent savings alone without pricing mandatory marketplace ad CAC and facility vacancy risk.
+    why: Removing street-level storefronts eliminates zero-CAC walk-by discovery, forcing brands to buy every order through 30% marketplace commissions plus sponsored listings while commissary operators suffer heavy commercial buildout capex and rapid tenant churn.
+    proof: After raising ~$175M (including a $100M Series C in mid-2022), Kitchen United shut down its Kroger in-store and MIX physical ghost-kitchen spaces in late 2023 to pivot entirely to SaaS amid high buildout costs, vacancy, and thin delivery margins.
+    src: https://www.modernretail.co/operations/ghost-kitchens-are-making-a-post-pandemic-pivot-to-survive/
+  - id: RETAIL-159
+    subdomain: virtual_brand_deplatforming
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A restaurant or ghost kitchen operator runs multiple virtual delivery concepts sharing overlapping SKUs and a single physical fulfillment address.
+    forbid: DO NOT build a multi-brand ghost kitchen portfolio by listing near-identical core menus under separate virtual storefronts at the same kitchen address.
+    why: Duplicate storefronts degrade marketplace conversion and trigger consumer backlash, prompting delivery platforms to unilaterally enforce strict 50-60% menu-uniqueness rules and rating cutoffs that instantaneously delist non-compliant virtual brands and zero out sunk marketing spend.
+    proof: In 2023 Uber Eats purged over 8,000 of ~40,000 virtual restaurants and instituted rules requiring 60% menu differentiation from host kitchens (50% on DoorDash) plus a minimum 4.3-star rating to remain listed.
+    src: https://www.businessinsider.com/uber-eats-cuts-8000-virtual-restaurant-brands-2023-7
+  - id: RETAIL-163
+    subdomain: aggregator_discount_cannibalization
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Operating a high-fixed-cost boutique fitness studio ($150-$250/month direct memberships) using third-party credit marketplaces to fill empty spots.
+    forbid: NEVER list repeatable studio class inventory on credit aggregators like ClassPass without strict monthly per-user visit caps and direct-price parity.
+    why: When aggregators shift from capped trial models to flexible credit tiers with relaxed repeat-visit limits, full-price local members downgrade into the aggregator to book the same classes at wholesale discounts, turning CAC into direct-retention cannibalization.
+    proof: ClassPass analyses documented organic aggregator-to-direct conversion rates lingering below 15% while loyal direct members paying $150-$250/mo churned out to re-book identical studios via discounted aggregator tiers.
+    src: https://www.telomereconsulting.com/fitness-studio-marketing-blog/why-boutique-fitness-studios-are-ditching-classpass-for-better-marketing
+  - id: RETAIL-170
+    subdomain: retail_upspw_delisting_cliff
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Rolling out a packaged food or beverage SKU into major grocery chains (Whole Foods, Sprouts, Kroger) governed by periodic planogram resets.
+    forbid: NEVER expand door count into national conventional grocers before sustaining category-minimum Units Per Store Per Week (UPSPW) in regional test doors.
+    why: "Retail shelf space is zero-sum: once the 6-12 month new-item grace period closes, buyers discontinue SKUs trailing velocity floors, stranding pre-built co-packer MOQ inventory and unamortized slotting fees."
+    proof: Retail category benchmarks indicate Whole Foods flags <2-3 UPSPW regionally (5-10+ nationally), Sprouts cuts under ~3-5 UPSPW, and Kroger expects 4-6+ UPSPW baselines at line reviews.
+    src: https://www.grocerydive.com/news/grocery--will-a-new-buying-strategy-at-whole-foods-limit-the-number-of-products-it-s/535578/
+  - id: RETAIL-174
+    subdomain: taproom_vs_wholesale_margin_inversion
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When a profitable taproom brewery expands packaged cans into regional grocery and multi-state third-party wholesale distribution.
+    forbid: NEVER fund regional wholesale canning expansion assuming volume scale will overcome the 40-percentage-point margin drop from taproom to grocery distribution.
+    why: Wholesale distribution strips away retail and wholesaler markups while adding aluminum, packaging, freight, and expired-SKU destruction costs, inverting high-margin DTC barrels into negative-operating-margin wholesale volume.
+    proof: "Autopsies of Anchor Brewing (liquidated via California Assignment for the Benefit of Creditors after Sapporo's $85M purchase) show 70%-80%+ taproom gross margins inverting to 25%-40% wholesale canning margins eroded by distributor (25%-30%) and retailer (30%-50%) cuts plus stale-beer write-offs."
+    src: https://www.brewbound.com/news/anchor-brewing-to-cease-operations-liquidate-business/
+  - id: RETAIL-178
+    subdomain: wholesaler_state_exit_contagion
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: When appointing a statewide wine or spirits distributor whose warehouse and fleet economics depend on a few national spirits anchors.
+    forbid: "NEVER concentrate a brand's statewide route-to-market in a single wholesaler without contractual exit rights triggered by anchor-supplier defections."
+    why: "If anchor suppliers exit to a rival wholesaler, the distributor's route density collapses and it can abruptly shutter state operations, leaving smaller brands cut off from retail accounts mid-season."
+    proof: "After major supplier terminations shifted lines to rivals like Reyes Beverage Group amid rising costs, #2 US wine/spirits distributor RNDC shut down its California operations, laying off 1,700+ workers and stranding thousands of brands."
+    src: https://www.naw.org/mdm/news/alcohol-distributor-rndc-to-lay-off-over-1700-in-california-exit/
+  - id: RETAIL-179
+    subdomain: erp_master_data_governance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Populating SKU master catalogs across greenfield retail distribution centers before store opening
+    forbid: NEVER launch an automated ERP/WMS replenishment pipeline without blocking invariants on dimensional units, case-pack integers, and barcode schemas
+    why: Automated container-cubing and shelf-allocation algorithms execute literally on corrupt physical fields (entering inches as centimeters shrinks linear dimensions ~2.5x and volume ~16x), causing physical freight to miss computed slots and gridlock DCs while stores sit empty.
+    proof: "Target Canada's 2013 rollout (Data Ikenga / Canadian Business 2016) entered 75,000 SKUs manually without validation, leaving ~30% accuracy (vs. 98-99% in the U.S.) with inches entered as centimeters, forcing automated replenishment shutoffs and a $5.4B write-down across 133 stores."
+    src: https://dataikenga.com/writing/target-canada.html
+  - id: RETAIL-180
+    subdomain: erp_accounting_model_mismatch
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "Scoping an international retail ERP replacement when legacy accounting conventions conflict with the vendor's reference data model"
+    forbid: "NEVER customize a packaged retail ERP's core inventory-valuation primitive (purchase-price vs. retail-price accounting) instead of adapting business processes or switching platforms"
+    why: Valuation basis is wired into every ledger posting, margin calculation, markdown rule, and store transfer; rewriting a retail-price ERP core to operate on purchase prices triggers compounding custom-code complexity, latency regressions, and multi-year technical obsolescence.
+    proof: Lidl canceled its 7-year SAP eLWIS project in 2018 after spending ~€500M (LogiNext, Sept 3, 2018) because Lidl valued stock at purchase prices while SAP for Retail required retail prices, forcing core modifications that crippled performance and forced reversion to legacy Wawi.
+    src: https://www.loginext.nl/en/artikelen/lidl-trekt-stekker-uit-sap-project-van-eu500-miljoen
+  - id: RETAIL-181
+    subdomain: greenfield_demand_forecasting
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: "Deploying historical statistical replenishment software (such as JDA) on Day 1 in a new country after buying an underperforming rival's entire store lease portfolio"
+    forbid: NEVER calibrate greenfield international store-opening buys with domestic historical demand models or back-solve sales forecasts to justify bulk-acquired real estate
+    why: "Without multi-year local POS baselines, statistical engines cannot forecast new-market traffic, while sunk lease commitments pressure planners into assuming mature domestic flagship volumes ('we have to assume sales will be good'), driving simultaneous warehouse gridlock and margin-destroying markdowns."
+    proof: "Target Canada postmortem (2011-2015): JDA Software replenishment lacked multi-year Canadian POS history, so Minneapolis headquarters applied US operational store forecasts across 124 Zellers leases (including weak sites), causing warehouse overflow and massive markdowns contributing to a US$941M FY2013 loss before the 2015 CCAA liquidation."
+    src: https://www.henricodolfing.ch/en/case-study-7-the-2-5-billion-cross-border-expansion-mistake-by-target/
+  - id: RETAIL-183
+    subdomain: labor_codetermination_compliance
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Acquiring retail chains in Germany or continental Europe with statutory works councils (Betriebsrat) while imposing home-country HR manuals and service scripts unmodified
+    forbid: NEVER roll out headquarters-drafted employee ethics codes, internal reporting rules, or mandatory greeting scripts in co-determination countries without prior works council agreement
+    why: Co-determination law treats workplace conduct rules, inter-staff dating bans, and hotline reporting as legally invalid without works council approval, turning unilateral HR rollouts into labor-court defeats while scripted cheerfulness alienates privacy-valuing local shoppers.
+    proof: "Walmart Germany postmortem (1997-2006, 85 stores sold to Metro AG at ~$1B pre-tax loss and 0.9% food market share): in 2005 the Wuppertal Labour Court ruled conduct provisions in Walmart's US-transplanted ethics code legally invalid for lacking works council (Betriebsrat) consent, compounding union backlash and customer alienation over forced smiling and bagging."
+    src: https://expansionlab.si/insights/why-walmart-failed-in-germany/
+  - id: RETAIL-184
+    subdomain: retail_ma_footprint_density
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Entering a mature discount retail market where domestic incumbents already hold ~40% share and available M&A targets are distressed second-tier chains
+    forbid: NEVER acquire multiple geographically scattered, sub-scale hypermarket chains solely to buy instant store count when your unit economics depend on dense DC-to-store logistics
+    why: Buying scattered, weak store locations across split head offices destroys distribution-center economies while trapping the entrant below 1%-5% market share—unable to match incumbent private-label purchasing power and burning capital on annual format pivots without stop criteria.
+    proof: "Walmart Germany (1997-2006): acquiring 21 Wertkauf (1997) and 74 Interspar stores (1998) left Walmart with two separate headquarters (Karlsruhe and Wuppertal) and scattered weak stores facing Aldi/Lidl (~40% discounter share), producing three-figure-million EUR losses on ~EUR 3B turnover before a ~$1B loss exit at 0.9% share in July 2006."
+    src: https://expansionlab.si/insights/why-walmart-failed-in-germany/
+  - id: RETAIL-186
+    subdomain: virtual_brand_discovery_cac
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: A virtual brand lacks street-front signage or organic dine-in awareness and relies 100% on third-party delivery marketplace search.
+    forbid: NEVER launch standalone delivery-only virtual brands assuming zero brick-and-mortar rent eliminates customer acquisition cost
+    why: Without physical foot traffic as free marketing, brands must continuously buy in-app ad placement and promo discounts that acquire transient deal-seekers rather than repeat customers, exploding CAC relative to LTV.
+    proof: "New Market Pitch ghost-kitchen postmortem: storefront-free virtual brands must pay aggregator slotting fees and \"$5 off\" promos, causing volume to crater once discounts pause."
+    src: https://newmarketpitch.com/pages/ghost-kitchen
+  - id: RETAIL-086
+    subdomain: monthly_staff_meeting_compensation
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Managing bar and restaurant teams where drink specs, service habits, and floor alignment drift over consecutive weeks.
+    forbid: DO NOT skip recurring monthly all-staff training meetings or refuse to pay hourly staff to attend just to trim short-term payroll costs.
+    why: Optional unpaid meetings reduce turnout among staff who need calibration most, whereas paid monthly all-staff meetings ensure everyone stays aligned on standards and micro-skills, preventing far costlier guest service errors.
+    proof: Nick Fosberg (Bar/Restaurant Breakthroughs Podcast Ep. 32) initially held non-mandatory meetings with free food and drinks afterward, but explicitly warns that paying employees to attend monthly meetings solves far more problems in the long run.
+    src: https://www.youtube.com/watch?v=uj__t_4wfZI
+  - id: RETAIL-094
+    subdomain: fast_food_shift_management
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Staffing quick-service operations with young workers who lack track records and keep inconsistent schedules
+    forbid: DO NOT build a restaurant operating model on fungible, poorly paid staff without accounting for management burnout
+    why: Coordinating disposable, high-turnover employees turns store management into an overwhelming operational burden while still barely paying managers a living wage, hollowing out retention and career viability.
+    proof: HN veteran jfengel analyzing fast-food labor models built around fungible employees with inconsistent schedules and underpaid, overwhelmed managers.
+    src: https://news.ycombinator.com/item?id=26468204
+  - id: RETAIL-116
+    subdomain: cafe_menu_pricing_ceilings
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Setting or raising daily beverage menu prices in mature, high-density coffee cultures with entrenched consumer price expectations.
+    forbid: NEVER plan cafe unit economics around being the first shop to raise espresso or cappuccino prices above an established cultural or statutory market ceiling.
+    why: Customers anchor strictly to the prevailing psychological or historical price threshold, so the first cafe to breach it risks immediate traffic loss and price backlash while competitors hold the line.
+    proof: "James Hoffmann (\"The Surprising Things We Discovered In The Cost Of A Cappuccino\") cited Italy's historical 1-euro bar espresso price cap and Australian cafe owners' shared refusal to be the first to push prices past the local cultural ceiling."
+    src: https://www.youtube.com/watch?v=WtlE3BW9Nqs
+  - id: RETAIL-118
+    subdomain: barista_compensation_benchmarking
+    tier: B
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    if: Auditing barista pay competitiveness or comparing labor purchasing power across tipping and non-tipping hospitality markets.
+    forbid: DO NOT include customer tips when benchmarking base barista hourly wages or drink-affordability parity across cafes and regions.
+    why: Tip income fluctuates wildly with customer mood, shift timing, and local tipping norms rather than employer pay structure, masking low base wages and invalidating cross-market labor comparisons.
+    proof: "James Hoffmann (\"The Surprising Things We Discovered In The Cost Of A Cappuccino\") deliberately excluded tips from US barista wage data in the Cappuccino Index because tips are erratic and distort comparisons against non-tipping markets like Canada or Europe."
+    src: https://www.youtube.com/watch?v=WtlE3BW9Nqs

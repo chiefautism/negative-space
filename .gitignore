@@ -1,10 +1,6 @@
-# Local raw harvest cache, FTS5 cache & scratch artifacts
+# Local scratch & Python bytecode
 raw/
-.negspace_cache/
 data/raw_mined_*.json
-*.egg-info/
-build/
-dist/
 __pycache__/
 *.pyc
 .DS_Store

@@ -1,26 +1,33 @@
 #!/usr/bin/env python3
 """
-Rebuild all derived pure-data artifacts (data/code_provable.jsonl, data/informal.jsonl,
-data/diamond.jsonl, data/manifest.json, EPISTEMIC_AUDIT.md, README.md, llms.txt)
-from the single canonical source of truth: data/constraints.jsonl + data/oracle_routes.jsonl.
-No redundant 85-file Markdown mirrors — agents grep data/*.jsonl or compile tight YAML slices via `negspace`.
+Rebuild all derived artifacts from the pure-YAML single source of truth:
+  data/domains/*.yaml + data/oracles.yaml
+    -> data/index.yaml          (compact <=170-line always-on agent map)
+    -> trees/*.yaml + README.md (flagship Experience Trees in native YAML)
+    -> EPISTEMIC_AUDIT.md
+    -> README.md
+    -> llms.txt
 """
 from __future__ import annotations
 
 import json
+import re
 import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
-LEGACY_DOMAINS_DIR = ROOT / "domains"
+DOMAINS_YAML_DIR = DATA / "domains"
+TREES_DIR = ROOT / "trees"
 
-# Cumulative purged counts tracked across mining waves
 PURGED_OBVIOUS_COUNT = 6074
 PURGED_WIKIPEDIA_COUNT = 1392
 
 VALID_PROOF_MODES = ("code_provable", "informal_only")
+VALID_STPA_MODES = ("omitted", "wrong_regime", "bad_timing", "overdone")
 
 HARNESS_META = [
     ("exploit_poc_repro", "Exploit / Security / Fuzz PoC", "Executable smart-contract fork exploit, auth/web/memory reproducer, or differential fuzz harness", "`foundry`, `pwntools`, `cargo-fuzz`, `atheris`, `pytest`"),
@@ -48,230 +55,496 @@ PILLARS = [
     ("06-biology-and-human", "Biology, Medicine & Human Dynamics", "Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social"),
 ]
 
-# Maps canonical domain slug -> (pillar_slug, file_slug, title, focus)
-DOMAIN_MAP = {
-    # 01-computing-and-math (15)
-    "math": ("01-computing-and-math", "math", "Mathematics, Statistics & Optimization", "Counterexamples, paradoxes, false-proof obstructions & numerical traps"),
-    "programming": ("01-computing-and-math", "programming", "Programming & Distributed Systems", "Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency"),
-    "databases_storage_internals": ("01-computing-and-math", "databases-storage", "Database Internals & Storage", "Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM"),
-    "cloud_devops_sre_incidents": ("01-computing-and-math", "cloud-sre", "Cloud Infrastructure & SRE Outages", "CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure"),
-    "compilers_pl_formal_verification": ("01-computing-and-math", "compilers-ub", "Compilers, UB & Formal Verification", "Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes"),
-    "gpu_hpc_distributed_ml_infra": ("01-computing-and-math", "gpu-hpc", "GPU Kernels, HPC & ML Infra", "Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption"),
-    "security_opsec": ("01-computing-and-math", "security-opsec", "Cybersecurity, AppSec & OpSec", "OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain"),
-    "cryptography_math_protocols": ("01-computing-and-math", "crypto-protocols", "Cryptographic Protocols, ZK & MPC", "Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs"),
-    "cyber_social_engineering_fraud": ("01-computing-and-math", "fraud-social-eng", "Social Engineering & Corporate Fraud", "BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading"),
-    "defi_web3_smart_contracts": ("01-computing-and-math", "defi-smart-contracts", "DeFi, Smart Contracts & MEV", "Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges"),
-    "ai_ml_data": ("01-computing-and-math", "ai-ml-data", "AI, Machine Learning & Data Science", "Data leakage, reward hacking, benchmark Goodharting, model collapse & drift"),
-    "telecommunications_networking_rf": ("01-computing-and-math", "networking-bgp-rf", "Networking, BGP, DNS, TCP & RF", "BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading"),
-    "semiconductors_vlsi_asic": ("01-computing-and-math", "semiconductors-vlsi", "Semiconductors, VLSI & ASIC Tape-Out", "CDC metastability, hold-time violations, antenna effect, electromigration & yield"),
-    "hardware_embedded_firmware": ("01-computing-and-math", "embedded-firmware", "Embedded Systems, RTOS & IoT", "Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking"),
-    "open_source_communities_governance": ("01-computing-and-math", "open-source-governance", "Open Source & Platform Governance", "Maintainer burnout, XZ-style social engineering, license wars & bus factor"),
-
-    # 02-engineering-and-physical (23)
-    "physics_engineering": ("02-engineering-and-physical", "physics-engineering", "Physics & Hard Engineering", "Aerospace, civil, structural, nuclear, thermal & control-system disasters"),
-    "space_aerospace_orbital": ("02-engineering-and-physical", "space-orbital", "Orbital Mechanics & Spacecraft", "Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics"),
-    "aviation_piloting_atc": ("02-engineering-and-physical", "aviation-piloting", "Piloting, IFR/IMC & ATC", "Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion"),
-    "robotics_control_drones": ("02-engineering-and-physical", "robotics-control", "Robotics, Control & Autonomous Vehicles", "Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real"),
-    "optics_lasers_photonics": ("02-engineering-and-physical", "optics-lasers", "Optics, Lasers & Photonics", "Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing"),
-    "energy_hardware_ee": ("02-engineering-and-physical", "electrical-hardware", "Electrical Engineering & Thermal", "Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout"),
-    "energy_grid_oil_renewables": ("02-engineering-and-physical", "power-grids-dams", "Power Grids, Blackouts & Dams", "Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures"),
-    "oil_gas_offshore_pipelines": ("02-engineering-and-physical", "oil-gas-pipelines", "Oil & Gas, Offshore & Pipelines", "Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates"),
-    "chemistry_lab_industrial_safety": ("02-engineering-and-physical", "chemistry-process-safety", "Chemistry & Industrial Process Safety", "US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities"),
-    "metallurgy_welding_machining_cnc": ("02-engineering-and-physical", "metallurgy-cnc", "Metallurgy, Welding & CNC Machining", "Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter"),
-    "mining_geology_tunneling": ("02-engineering-and-physical", "mining-geotech", "Mining, Tailings Dams & Geotech", "Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence"),
-    "manufacturing": ("02-engineering-and-physical", "manufacturing-devices", "Manufacturing & Medical Devices", "FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps"),
-    "automotive_mechanics_transport": ("02-engineering-and-physical", "automotive-nhtsa", "Automotive Mechanics & NHTSA Recalls", "Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs"),
-    "rail_transit_high_speed": ("02-engineering-and-physical", "rail-transit", "Railways, Signaling & Freight", "Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD"),
-    "maritime_naval_shipping": ("02-engineering-and-physical", "maritime-naval", "Naval Architecture & Shipping", "Free surface effect, parametric rolling, bow-door capsizing & Vasa stability"),
-    "supply_chain_logistics": ("02-engineering-and-physical", "supply-chain-ops", "Supply Chain & Logistics Operations", "Cascading failures, JIT fragility, human factors, CRM & single points of failure"),
-    "supply_procurement_vendor_mgmt": ("02-engineering-and-physical", "procurement-vendors", "Procurement & Vendor Management", "Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits"),
-    "real_estate_construction": ("02-engineering-and-physical", "real-estate-construction", "Real Estate & Construction", "Structural collapses, defective materials, liens, zoning & leveraged busts"),
-    "architecture_acoustics_hvac": ("02-engineering-and-physical", "architecture-hvac", "Building Physics, Acoustics & HVAC", "Thermal bridging, dew-point condensation, Legionella, room modes & fire codes"),
-    "urban_planning_transport": ("02-engineering-and-physical", "urban-planning", "Urban Planning & Civic Transit", "Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects"),
-    "forestry_wildfire_water_resources": ("02-engineering-and-physical", "wildfire-hydrology", "Wildfire, Forestry & Hydrology", "Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence"),
-    "crisis_emergency_disaster_response": ("02-engineering-and-physical", "crisis-emergency", "Emergency Response & Crowd Physics", "Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires"),
-    "real_world_ops_events_venues": ("02-engineering-and-physical", "live-events-venues", "Live Events, Festivals & Venues", "Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability"),
-
-    # 03-business-and-markets (16)
-    "business_bankruptcy": ("03-business-and-markets", "bankruptcy-unit-econ", "Business & Chapter 11 Bankruptcies", "SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths"),
-    "accounting_audit_forensics_tax": ("03-business-and-markets", "accounting-forensics", "Corporate Accounting & Tax Audits", "WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s"),
-    "fundraising_vc_ma": ("03-business-and-markets", "vc-fundraising-ma", "Venture Capital, Boards & M&A", "SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks"),
-    "ecommerce_marketplaces_networks": ("03-business-and-markets", "marketplaces-ecommerce", "E-Commerce & Marketplaces", "Disintermediation, cold-start failure, chargeback/return fraud & commingling"),
-    "sales": ("03-business-and-markets", "sales-pricing", "Sales, Pricing & Negotiations", "Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA"),
-    "marketing": ("03-business-and-markets", "marketing-growth", "Marketing, Branding & Growth", "Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution"),
-    "product_ux_design": ("03-business-and-markets", "product-ux", "Product Design, UX & Human Factors", "Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps"),
-    "hospitality_retail_restaurants": ("03-business-and-markets", "retail-hospitality", "Restaurants, Retail & Franchising", "Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion"),
-    "fashion_textiles_apparel_consumer": ("03-business-and-markets", "apparel-cpg", "Apparel, Textiles & Consumer Goods", "Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking"),
-    "hiring_management": ("03-business-and-markets", "hiring-management", "Hiring, Management & Org Design", "Broken incentives, interview traps, retention killers & org pathologies"),
-    "law_contracts": ("03-business-and-markets", "law-contracts", "Law, Contracts & Corporate Governance", "83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses"),
-    "antitrust_ip_patents_licensing": ("03-business-and-markets", "antitrust-ip-patents", "Antitrust, Patents & Trademarks", "Pre-filing disclosure destroying patents, genericide, naked licensing & GPL"),
-    "investing_trading": ("03-business-and-markets", "investing-trading", "Investing, Trading & Financial Risk", "Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales"),
-    "insurance_actuarial_underwriting": ("03-business-and-markets", "insurance-actuarial", "Insurance & Actuarial Risk", "Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability"),
-    "personal_finance_career": ("03-business-and-markets", "personal-finance-freelance", "Personal Finance, Scams & Freelancing", "Predatory debt, scams, scope creep, non-payment & sequence-of-returns"),
-    "immigration_global_tax_mobility": ("03-business-and-markets", "immigration-global-tax", "Immigration, Visas & Global Taxes", "Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE"),
-
-    # 04-strategy-and-institutions (8)
-    "economics_macro_policy": ("04-strategy-and-institutions", "macroeconomics-policy", "Macroeconomics & Public Policy", "Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique"),
-    "diplomacy_governance_institutions": ("04-strategy-and-institutions", "diplomacy-governance", "Governance, Diplomacy & Institutions", "Emergency-power capture, kleptocracy, sovereign defaults & voting traps"),
-    "intelligence_osint_counterintel": ("04-strategy-and-institutions", "intelligence-osint", "Intelligence, OSINT & Counterintel", "Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse"),
-    "negotiation_game_theory": ("04-strategy-and-institutions", "game-theory-strategy", "Game Theory & Mechanism Design", "Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship"),
-    "poker_betting_decision_under_risk": ("04-strategy-and-institutions", "poker-decision-risk", "Poker, Betting & Tail Risk", "Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting"),
-    "chess_esports_competitive_strategy": ("04-strategy-and-institutions", "chess-esports", "Chess, Esports & Competitive Play", "Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep"),
-    "military_geopolitics": ("04-strategy-and-institutions", "military-geopolitics", "Military Strategy & History", "Victory disease, mission creep, overextension & historical collapses"),
-    "philosophy_epistemology_reasoning": ("04-strategy-and-institutions", "logic-epistemology", "Logic, Epistemology & Reasoning", "Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy"),
-
-    # 05-media-and-craft (10)
-    "public_speaking_persuasion_debate": ("05-media-and-craft", "public-speaking-rhetoric", "Public Speaking & Rhetoric", "Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede"),
-    "pr_crisis_journalism_reputation": ("05-media-and-craft", "pr-crisis-reputation", "PR Crises & Reputation Warfare", "Streisand traps, non-apologies, SLAPP backfires & fabrication scandals"),
-    "publishing_journalism_academic_research": ("05-media-and-craft", "academic-publishing", "Academic Research & Peer Review", "HARKing, predatory journals, salami slicing, paper mills & replication crises"),
-    "gamedev_media_creator": ("05-media-and-craft", "gamedev-film-media", "Game Dev, Film & Virtual Economies", "Netcode cheats, virtual hyperinflation, development hell & box-office flops"),
-    "music_audio_production": ("05-media-and-craft", "music-audio", "Music Production & Audio Mastering", "Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals"),
-    "photography_film_visual_design": ("05-media-and-craft", "film-photography-viz", "Film, Photography & Data Viz", "180-degree rule, rolling shutter, moiré, metamerism & colorblind charts"),
-    "art_writing_craft_creativity": ("05-media-and-craft", "writing-storytelling", "Writing, Storytelling & Craft", "Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees"),
-    "archaeology_museums_archival_preservation": ("05-media-and-craft", "archival-preservation", "Archival Decay & Conservation", "Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot"),
-    "linguistics_translation_cross_culture": ("05-media-and-craft", "localization-culture", "Localization, Unicode & Culture", "Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms"),
-    "philanthropy_nonprofits_effective_aid": ("05-media-and-craft", "philanthropy-aid", "Philanthropy, NGOs & Foreign Aid", "PlayPump, Scared Straight backfire, free-goods market crush & overhead myths"),
-
-    # 06-biology-and-human (13)
-    "bio_medicine": ("06-biology-and-human", "clinical-trials-medicine", "Clinical Trials & Medicine", "Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases"),
-    "surgery_clinical_diagnostics": ("06-biology-and-human", "surgery-diagnostics", "Surgery, Anesthesia & Diagnostics", "Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis"),
-    "dentistry_ophthalmology_derm": ("06-biology-and-human", "dental-ophth-derm", "Dentistry, Ophthalmology & Derm", "Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal"),
-    "pharma_wetlab_bioprocessing": ("06-biology-and-human", "pharma-wetlab", "Pharma Manufacturing & Wet-Lab", "Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain"),
-    "veterinary_animal_husbandry": ("06-biology-and-human", "veterinary-livestock", "Veterinary, Pets & Livestock", "Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity"),
-    "nutrition_metabolism_longevity": ("06-biology-and-human", "nutrition-metabolism", "Nutrition & Drug Interactions", "Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals"),
-    "agriculture_food_ecology": ("06-biology-and-human", "food-agriculture-ecology", "Food Safety, Agriculture & Ecology", "Monoculture collapse, FDA food recalls, botulism & invasive species"),
-    "travel_survival_expeditions": ("06-biology-and-human", "survival-expeditions", "Survival & Extreme Environments", "Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents"),
-    "sports_athletics_biomechanics": ("06-biology-and-human", "sports-biomechanics", "Sports Science & Biomechanics", "ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting"),
-    "mental_health_burnout_habits": ("06-biology-and-human", "burnout-habits", "Burnout, Addiction & Habits", "Allostatic load, variable-ratio loops, hyperbolic discounting & rumination"),
-    "education_performance": ("06-biology-and-human", "learning-cognition", "Learning, Academia & Cognition", "Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy"),
-    "parenting_pedagogy_child_dev": ("06-biology-and-human", "parenting-pedagogy", "Parenting & Child Development", "Whole-language failures, learned helplessness, fixed-mindset praise & SIDS"),
-    "dating_social": ("06-biology-and-human", "dating-social", "Social Dynamics, Dating & Relations", "Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration"),
+# Flagship Experience Trees (auto-emitted to trees/<domain>.yaml whenever walls carry stage mappings)
+TREE_SPECS = {
+    "sales": {
+        "title": "B2B Sales, Pricing & Revenue Architecture",
+        "regime": "Regime A — Metric Exists (Winning by Design Bowtie + David Skok SaaS Unit Economics)",
+        "backbone": "Awareness / ICP -> Outbound -> Discovery -> Demo / POC -> Pricing & Packaging -> Negotiation & Close -> Commit->Onboard Handoff -> Retention & Expansion",
+        "nodes": [
+            ("01_icp_positioning", "1. ICP, Positioning & Category Messaging", "ICP Fit %, Inbound Conversion %, Message-Market Fit"),
+            ("02_outbound_pipeline", "2. Outbound, Cold Calling & Pipeline Generation", "Qualified Pipeline $, Reply Rate %, Outbound CAC"),
+            ("03_discovery_qualification", "3. Discovery, Multi-Threading & Qualification", "SQL->Opp %, Economic-Buyer Access %, Forecast Accuracy"),
+            ("04_demo_poc_product_fit", "4. Demo, POC, Free Trial & Enterprise Product Fit", "POC Win Rate %, Sales Cycle Days, Technical Sign-Off"),
+            ("05_pricing_packaging", "5. Pricing Architecture, Packaging & Unit Economics", "ACV, Gross Margin %, LTV/CAC, Bracket Economics"),
+            ("06_negotiation_closing", "6. Negotiation, Discounting, Procurement & Comp", "Close Rate %, Realized Discount %, Cash Upfront %"),
+            ("07_handoff_onboarding_impact", "7. Sales->CS Handoff (Leaky Knot) & Time-to-Impact", "TTFV Days, First-Value Attainment %, 90-Day Churn"),
+            ("08_retention_expansion_scale", "8. Retention, Churn, Expansion & Cash-Flow Scaling", "NRR %, Logo Retention %, CAC Payback Months"),
+        ],
+    },
+    "fundraising_vc_ma": {
+        "title": "Venture Capital, Cap Tables, Governance & M&A",
+        "regime": "Regime A — Metric Exists (Founder Ownership, Enterprise Value, Cash Survival & Exit Proceeds)",
+        "backbone": "Co-Founder Split -> Seed / SAFEs -> Priced Rounds & Board -> Accounting & Audits -> M&A & Fiduciary Duties -> Distressed / LBO / Ch.11",
+        "nodes": [
+            ("01_cofounder_incorporation", "1. Co-Founder Split, Vesting, IP & Incorporation", "Clean Title, Founder Alignment, Dead-Equity Risk"),
+            ("02_seed_safes_dilution", "2. Seed Rounds, SAFEs, Convertibles & Dilution", "Post-Money Ownership %, Valuation Cap Overhang"),
+            ("03_priced_rounds_governance", "3. Priced Rounds, Liquidation Prefs, Board & Control", "Control Thresholds, Preference Stack, Down-Round Risk"),
+            ("04_accounting_reporting_audits", "4. Financial Accounting, Warrants, Taxes & Restatements", "Audit Cleanliness, Item 4.02 Risk, QSBS Eligibility"),
+            ("05_ma_diligence_structuring", "5. M&A Valuation, Diligence, Earnouts & Delaware Duties", "Net Exit Proceeds, Earnout Realization, Litigation Exposure"),
+            ("06_distressed_lbo_restructuring", "6. Distressed Debt, LBOs, Section 363 & Chapter 11", "Liquidity Runway, Covenant Headroom, Recovery Priority"),
+        ],
+    },
+    "cryptography_math_protocols": {
+        "title": "Cryptographic Protocols, ZK Circuits, FHE & Implementation Security",
+        "regime": "Regime A — Code-Provable Dominant (95%+ Provable via PoC / ZK Witness / ProVerif / SageMath)",
+        "backbone": "Entropy & Keys -> Symmetric/AEAD/Hash -> Curves & Signatures -> Protocols/TLS/MPC -> ZK Circuits & Fiat-Shamir -> FHE/Lattice/PQC -> Side-Channels & Impl",
+        "nodes": [
+            ("01_entropy_keys_lifecycle", "1. Entropy, CSPRNG, Nonces & Key Lifecycle", "Indistinguishability, Zero Nonce Collision, Forward Secrecy"),
+            ("02_symmetric_aead_hash_kdf", "2. Symmetric Ciphers, AEAD, Hashing, MACs & KDFs", "IND-CCA2 / Key Commitment, Forgery Bound"),
+            ("03_asymmetric_curves_signatures", "3. RSA, Elliptic Curves, Pairings & Signatures", "EUF-CMA Security, Subgroup Validity, Zero Malleability"),
+            ("04_protocols_tls_mpc_tss", "4. Network Protocols, TLS/QUIC, X.509, MPC & TSS", "Session Binding, Replay Immunity, Malicious-Majority Safety"),
+            ("05_zk_circuits_fiat_shamir", "5. ZK Arithmetic Circuits, Soundness & Fiat-Shamir", "Zero Under-Constrained Witnesses, Transcript Completeness"),
+            ("06_fhe_lattice_pqc", "6. FHE (CKKS/BFV/TFHE), Lattices & Post-Quantum Crypto", "IND-CPA-D Noise Budget, Lattice Reduction Margin"),
+            ("07_side_channels_impl_perf", "7. Constant-Time Impl, Fault Injection, Hardware & Libs", "Zero Secret-Dependent Timing/Cache/Power Leakage"),
+        ],
+    },
+    "dating_social": {
+        "title": "Social Dynamics, Attraction, Trust & Relationship Calibration",
+        "regime": "Regime B — No Scalar Metric (Minimal Criterion + Authenticity Inside Viable Set; Anti-Cringe / Gottman)",
+        "backbone": "First Impression & Status -> Pacing & Investment -> Attraction & Polarity -> Boundaries & Self-Respect -> Conflict (Four Horsemen) -> Long-Term Trust & Attachment",
+        "nodes": [
+            ("01_first_impression_approach", "1. First Impression, Presence & Status Congruence", "Minimal Criterion: zero try-hard / socially uncalibrated opener"),
+            ("02_texting_pacing_investment", "2. Texting, Pacing & Investment Symmetry", "Minimal Criterion: zero over-pursuit / premature certainty"),
+            ("03_attraction_polarity_calibration", "3. Attraction, Polarity, Framing & Reactance", "Minimal Criterion: zero supplication / validation-chasing / reactance"),
+            ("04_boundaries_self_respect", "4. Personal Boundaries, Ultimatums & Self-Respect", "Minimal Criterion: clear standards without coercive control"),
+            ("05_conflict_communication_gottman", "5. Conflict, Repair & Gottman's Four Horsemen", "Minimal Criterion: zero contempt / defensiveness / pursuer-distancer spiral"),
+            ("06_trust_commitment_longterm", "6. Attachment, Limerence, Equity & Long-Term Trust", "Minimal Criterion: reciprocal investment, reality-testing over fantasy"),
+        ],
+    },
+    "marketing": {
+        "title": "Marketing, Distribution, Brand & Growth Loops",
+        "regime": "Regime A — Metric Exists (CAC, Payback, Incrementality, Organic Share, Conversion)",
+        "backbone": "Positioning & Category -> Channel Selection -> Paid Acquisition & Creative -> Organic/SEO/UGC/Creator -> Conversion & Funnel -> Attribution & Brand Equity",
+        "nodes": [
+            ("01_positioning_category_brand", "1. Positioning, Brand Architecture & Rebrands", "Distinctiveness, Recall, Zero Brand Dilution"),
+            ("02_channel_market_fit", "2. Channel-Product Fit, Platform Risk & Distribution", "Marginal CAC, Channel Concentration Risk"),
+            ("03_paid_ads_creative_unit_econ", "3. Paid Acquisition, Ad Fraud, Creative & ROAS", "Incremental ROAS, 30-Day Payback, Ad-Fraud Loss %"),
+            ("04_organic_seo_content_ugc", "4. Organic, SEO, Influencers, UGC & Build-in-Public", "Qualified Intent %, Viral K-Factor, Cohort Retention"),
+            ("05_funnels_email_conversion", "5. Landing Pages, Email Deliverability, Launches & Scarcity", "Opt-In->Paid %, Inbox Placement, Spam/Phishing Risk"),
+            ("06_attribution_measurement_pr", "6. Attribution, Incrementality & Reputation/PR Backfire", "True Lift vs Last-Click, Streisand/Osborne Risk"),
+        ],
+    },
+    "product_ux_design": {
+        "title": "Product Architecture, UX, Paywalls & Human Factors",
+        "regime": "Regime A/B Hybrid — Activation & Retention Metrics + Minimal Criterion (Zero Mode Error / Dark-Pattern Backlash)",
+        "backbone": "Problem & Scope -> Onboarding & Paywall -> Core Workflow & Mental Models -> Safety/Mode/Alert Design -> Pricing/Retention UX -> Scale & Feature Discipline",
+        "nodes": [
+            ("01_problem_scope_validation", "1. Problem Selection, Feature Creep & Scope Discipline", "Core Job Completion, Zero Premature Complexity"),
+            ("02_onboarding_paywall_activation", "2. Onboarding Flows, Paywalls & Time-to-First-Value", "Activation %, Trial->Paid %, Day-1 Dropoff"),
+            ("03_core_workflow_mental_models", "3. Core UI, Controls, Mental Models & Accessibility", "Task Completion Time, Zero Affordance Confusion"),
+            ("04_safety_mode_errors_alarms", "4. Mode Errors, Alarm Fatigue & Safety-Critical HMI", "Zero Fatal Mode Confusion, Alert Signal-to-Noise"),
+            ("05_dark_patterns_trust_retention", "5. Dark Patterns, Habit Loops, Churn UX & Platform Rules", "Regulatory Compliance, Organic Retention, Zero Trust Collapse"),
+            ("06_platform_mobile_ecosystem", "6. Mobile/Cross-Platform UX, App Store Rules & Speed", "Crash-Free %, Review Rejection Risk, Session Velocity"),
+        ],
+    },
+    "defi_web3_smart_contracts": {
+        "title": "DeFi Protocols, Smart Contracts, Oracles & Bridges",
+        "regime": "Regime A — Code-Provable Dominant (Foundry Fork PoC / Invariant Fuzzing / Formal Spec)",
+        "backbone": "Token & ERC-20 Quirks -> Accounting & Vault Math -> Oracles & Flash Loans -> Control Flow & Reentrancy -> Governance & Upgradeability -> Cross-Chain Bridges & MEV",
+        "nodes": [
+            ("01_token_erc20_quirks", "1. Weird ERC-20s, Fee-on-Transfer, Rebasing & Approvals", "Zero Stuck Funds, Exact Balance Delta Accounting"),
+            ("02_vault_math_rounding_shares", "2. Vault Shares, First-Depositor Inflation & Rounding", "Zero Share Dilution, Protocol-Favoring Rounding"),
+            ("03_oracles_flashloans_liquidity", "3. Price Oracles, Spot AMMs, Flash Loans & Liquidations", "Manipulation Resistance, Bad-Debt Ceiling"),
+            ("04_reentrancy_access_control", "4. Reentrancy, Callbacks, Signatures & Access Control", "Strict CEI, Replay Immunity, Privilege Isolation"),
+            ("05_governance_upgrades_proxies", "5. Governance Flash-Votes, Timelocks & Proxy Storage", "Zero Storage Collision, Quorum Attack Resistance"),
+            ("06_bridges_mev_sequencers", "6. Cross-Chain Bridges, Relayers, MEV & L2 Sequencers", "Proof Soundness, Slippage & Sandwich Bounds"),
+        ],
+    },
+    "databases_storage_internals": {
+        "title": "Database Internals, Transactions, WAL, Replication & Storage",
+        "regime": "Regime A — Code-Provable Dominant (Concurrent SQL / Jepsen / Crash-Recovery Repro)",
+        "backbone": "Schema & Migrations -> Query Planner & Indexes -> Concurrency & Isolation -> Durability/WAL/Storage -> Replication & Consensus -> Backup, Failover & Operations",
+        "nodes": [
+            ("01_schema_migrations_locks", "1. Schema Design, Zero-Downtime Migrations & Lock Queues", "Zero Table-Rewrite Outages, Lock-Wait Timeout"),
+            ("02_indexes_query_planner", "2. Indexes, Statistics, Query Plans & Pagination", "P99 Query Latency, Zero Full-Scan Regressions"),
+            ("03_mvcc_isolation_concurrency", "3. MVCC, Write Skew, Deadlocks & Vacuum/XID Wraparound", "Serializable Invariants, Zero XID Freeze"),
+            ("04_durability_wal_fsync_storage", "4. WAL, fsync Lies, RAID Write Hole, LSM & Filesystems", "Zero Committed-Data Loss on Power Cut"),
+            ("05_replication_consensus_sharding", "5. Replication Lag, Split-Brain, Raft/Paxos & Sharding", "Linearizability, Zero Silent Divergence"),
+            ("06_backups_recovery_capacity", "6. Backups, PITR Restore Testing & Connection Pooling", "Verified RPO/RTO, Zero Connection Exhaustion"),
+        ],
+    },
+    "ai_ml_data": {
+        "title": "AI, Machine Learning, Evals & Production ML Systems",
+        "regime": "Regime A — Metric Exists + Goodhart Hazard (Out-of-Distribution Generalization & Eval Integrity)",
+        "backbone": "Data Sourcing & Splitting -> Labels & Features -> Training & Optimization -> Evals & Benchmarks -> Alignment/Agents/RAG -> Production Drift & Economics",
+        "nodes": [
+            ("01_data_leakage_splits", "1. Data Leakage, Temporal Splits & Contamination", "Zero Train/Test Leakage, Honest OOD Generalization"),
+            ("02_labels_features_bias", "2. Label Noise, Proxy Targets, Spurious Features & Bias", "Construct Validity, Zero Target Leakage"),
+            ("03_training_optimization_collapse", "3. Training Instability, Synthetic Collapse & Finetuning", "Loss Stability, Zero Catastrophic Forgetting"),
+            ("04_evals_goodhart_benchmarks", "4. Eval Design, Benchmark Goodharting & LLM-as-Judge", "Metric-Reality Correlation, Zero Judge Hacking"),
+            ("05_agents_rag_prompt_security", "5. Agents, Tool Loops, Context Rot, RAG & Prompt Injection", "Grounded Precision, Zero Untrusted Tool Execution"),
+            ("06_production_drift_unit_econ", "6. Covariate Shift, Feedback Loops, Latency & Inference Cost", "Calibration Over Time, Gross Margin Per Token"),
+        ],
+    },
+    "security_opsec": {
+        "title": "Cybersecurity, AppSec, Auth, Infra & OpSec",
+        "regime": "Regime A — Exploit-Falsifiable (Attack PoC / Red-Team / Threat Model)",
+        "backbone": "Auth & Identity -> Input/Parser/Injection -> API/SSRF/Business Logic -> Secrets & Supply Chain -> Network/Cloud/IAM -> OpSec, Detection & Incident Response",
+        "nodes": [
+            ("01_authn_authz_sessions", "1. Authentication, Sessions, JWT/OAuth, MFA & IDOR", "Zero Account Takeover, Default-Deny AuthZ"),
+            ("02_injection_parsers_memory", "2. Injection, Deserialization, Parser Differentials & Memory", "Strict Boundary Isolation, Zero RCE"),
+            ("03_ssrf_web_business_logic", "3. SSRF, Race Conditions, Caching, CORS & Logic Flaws", "Zero Cross-Tenant Read, Atomic State Checks"),
+            ("04_secrets_keys_supply_chain", "4. Secrets Management, CI/CD, Dependencies & Signing", "Zero Credential Leak, Reproducible Provenance"),
+            ("05_cloud_iam_lateral_movement", "5. Cloud IAM, Containers, K8s Escape & Network Segmentation", "Least Privilege Blast Radius"),
+            ("06_opsec_metadata_ir", "6. OpSec, Metadata Leaks, Logging & Incident Response", "Zero Forensics Blindness, Clean Containment"),
+        ],
+    },
+    "law_contracts": {
+        "title": "Corporate Law, Contracts, Equity, IP & Liability",
+        "regime": "Regime A — Informal-Only Precedent & Statute (Delaware Chancery, Federal Courts, IRS, FTC)",
+        "backbone": "Entity & Equity -> IP & Employment -> Commercial Contracts -> Liability & Indemnity -> Regulatory & Tax Traps -> Litigation & Veil Piercing",
+        "nodes": [
+            ("01_entity_equity_83b", "1. Incorporation, 83(b), Cap Tables, Vesting & Governance", "Zero Unvested Dead Equity, Clean Tax Elections"),
+            ("02_ip_employment_contractors", "2. IP Assignment, Open Source, Contractors & Non-Competes", "Unencumbered Chain of Title, Zero Misclassification"),
+            ("03_commercial_contracts_clauses", "3. Commercial Agreements, Renewals, Ambiguity & Oral Deals", "Enforceable Terms, Zero Unintended Commitment"),
+            ("04_liability_warranties_indemnity", "4. Liability Caps, Warranties, Indemnities & Consequentials", "Bounded Downside, Valid Carve-Outs"),
+            ("05_fiduciary_veil_piercing", "5. Fiduciary Duties, Personal Guarantees & Veil Piercing", "Zero Personal Asset Exposure"),
+            ("06_regulatory_disputes_evidence", "6. Regulatory Enforcement, Discovery, Privilege & Settlements", "Preserved Privilege, Zero Statutory Strict Liability"),
+        ],
+    },
+    "investing_trading": {
+        "title": "Investing, Trading, Leverage & Tail-Risk Management",
+        "regime": "Regime A — Ergodicity & Survival First (CAGR Subject to Zero Ruin)",
+        "backbone": "Thesis & Edge -> Backtesting & Models -> Position Sizing & Leverage -> Liquidity & Market Microstructure -> Derivatives & Tail Risk -> Taxes, Custody & Psychology",
+        "nodes": [
+            ("01_thesis_valuation_traps", "1. Valuation Traps, Value Traps, Fraud & Narrative Risk", "Fundamental Margin of Safety"),
+            ("02_backtest_overfit_quant", "2. Backtest Overfitting, Lookahead, Survivorship & Regimes", "Out-of-Sample Sharpe, Zero Data Snooping"),
+            ("03_sizing_leverage_margin", "3. Position Sizing, Kelly Overbetting, Margin & Correlation", "Zero Forced Liquidation Under 5-Sigma Correlation"),
+            ("04_liquidity_execution_crowding", "4. Liquidity Cliffs, Crowded Trades, Slippage & Market Impact", "Exit Capacity Under Stress"),
+            ("05_options_vol_tail_risk", "5. Short Volatility, Options Greeks, Pin Risk & Negative Prices", "Bounded Convexity Loss"),
+            ("06_tax_custody_behavioral", "6. Wash Sales, Tax Drag, Counterparty Custody & Tilt", "After-Tax Net Compounding, Zero Counterparty Wipeout"),
+        ],
+    },
+    "business_bankruptcy": {
+        "title": "Business Models, Unit Economics, Cash Flow & Bankruptcy",
+        "regime": "Regime A — Cash Survival & Unit Economics (Contribution Margin, Cash Conversion Cycle, Solvency)",
+        "backbone": "Business Model & Margins -> Working Capital & Cash -> Scaling & Expansion -> Debt & Covenants -> Turnaround & Crisis -> Restructuring & Chapter 11",
+        "nodes": [
+            ("01_unit_economics_margins", "1. Unit Economics, Subsidy Illusions & Negative Gross Margin", "Positive Contribution Margin Before Scale"),
+            ("02_working_capital_cash_crunch", "2. Working Capital, Receivables, Inventory & Cash Conversion", "Minimum 6-12mo Liquidity Runway"),
+            ("03_premature_scaling_expansion", "3. Premature Scaling, Geo/Retail Rollout & Overhead Bloat", "Verified Repeatable Economics Per Cohort/Store"),
+            ("04_debt_covenants_lbo", "4. Leverage, Floating-Rate Debt, Covenants & Personal Guarantees", "Interest Coverage > 3x Under Downside"),
+            ("05_supplier_customer_concentration", "5. Single-Customer, Platform, Supply & Fraud Concentration", "No Single Counterparty > 20% Revenue/Supply"),
+            ("06_insolvency_restructuring_ch11", "6. Insolvency, DIP Financing, Fiduciary Shift & Chapter 11", "Orderly Restructuring, Zero Preference/Clawback Traps"),
+        ],
+    },
+    "hiring_management": {
+        "title": "Hiring, Incentives, Org Design & Executive Management",
+        "regime": "Regime A/B Hybrid — Retention, Velocity & Culture Minimal Criterion (Zero Toxic Incentives)",
+        "backbone": "Role & Hiring -> Onboarding & Ramp -> Incentives & Comp -> Org Structure & Communication -> Performance & Firing -> Scaling & Founder Operations",
+        "nodes": [
+            ("01_hiring_interviews_selection", "1. Hiring Signals, Interviews, References & Executive Hires", "90-Day High-Performer Hit Rate, Zero Mis-Hire Blast Radius"),
+            ("02_incentives_comp_metrics", "2. Incentives, Comp Plans, Goodharting & Cobra Effects", "Aligned Metric-Outcome Incentives"),
+            ("03_org_design_conway_scale", "3. Org Design, Span of Control, Conway's Law & Reorgs", "Decision Latency, Zero Bureaucratic Gridlock"),
+            ("04_management_feedback_trust", "4. Management Operating Cadence, Delegation & Accountability", "Clear Ownership, Zero Micromanagement/Abdication"),
+            ("05_retention_burnout_attrition", "5. Key-Person Retention, Equity Refresh & Toxic High-Performers", "Regrettable Attrition < 5%"),
+            ("06_firing_pip_layoffs", "6. Underperformance, Firing Delays, Layoffs & Legal Hygiene", "Fast Clean Exits, Zero Morale Contagion"),
+        ],
+    },
+    "programming": {
+        "title": "Software Engineering, Distributed Systems & Production Reliability",
+        "regime": "Regime A — Hybrid (TLA+/DST/Fuzz Code-Provable + Postmortem Operational Informal)",
+        "backbone": "Architecture & Boundaries -> Concurrency & State -> Distributed Systems & Time -> APIs, Queues & Retries -> Observability, Deploys & Rollbacks -> Performance & Complexity",
+        "nodes": [
+            ("01_architecture_boundaries_rewrites", "1. Architecture, Big-Bang Rewrites, Abstractions & Coupling", "Change Velocity, Zero Rewrite Death Spirals"),
+            ("02_concurrency_state_idempotency", "2. Concurrency, Race Conditions, State Machines & Idempotency", "Linearizable/Idempotent State Transitions"),
+            ("03_distributed_time_clocks_network", "3. Distributed Systems, Clocks, Partitions, Leases & Consensus", "Partition Safety, Zero Clock-Assumption Bugs"),
+            ("04_queues_retries_backpressure", "4. Retries, Thundering Herds, Queues, Caches & Backpressure", "Bounded Tail Latency Under Dependency Slowdown"),
+            ("05_deploys_migrations_rollbacks", "5. Deploys, Feature Flags, Backward Compatibility & Rollbacks", "Instant Safe Rollback, Zero Config-Push Outages"),
+            ("06_perf_observability_ops", "6. Performance, Memory/Leaks, Observability & On-Call", "Fast MTTR, Zero Silent Degradation"),
+        ],
+    },
 }
+
+_YAML_RESERVED = {"true", "false", "yes", "no", "on", "off", "null", "none", "~", "y", "n"}
+_YAML_NUM_RE = re.compile(r"^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$|^0x[0-9a-fA-F]+$|^0o[0-7]+$")
+_YAML_UNSAFE_SUBSTRS = (": ", " #", "\t", "\n", "\r", "\\", '"', "'", "{", "}", "[", "]", "<!--")
+_YAML_UNSAFE_START = ("-", "?", ":", ",", "&", "*", "!", "|", ">", "%", "@", "`", "#", " ")
+
+
+def ystr(val: object) -> str:
+    s = " ".join(str(val or "").split())
+    if not s:
+        return '""'
+    if (
+        s.lower() in _YAML_RESERVED
+        or _YAML_NUM_RE.match(s)
+        or s.endswith(":")
+        or s.startswith(_YAML_UNSAFE_START)
+        or any(tok in s for tok in _YAML_UNSAFE_SUBSTRS)
+    ):
+        return json.dumps(s, ensure_ascii=False)
+    return s
+
+
+def load_yaml(path: Path) -> dict:
+    loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=loader)
+
+
+def _emit_wall_fields(lines: list[str], x: dict, indent: str = "    ", include_stage: bool = True) -> None:
+    lines.append(f"{indent}subdomain: {ystr(x['subdomain'])}")
+    lines.append(f"{indent}tier: {x['tier']}")
+    lines.append(f"{indent}surprisal: {int(x['surprisal'])}")
+    lines.append(f"{indent}scope: {x['scope']}")
+    lines.append(f"{indent}proof_mode: {x['proof_mode']}")
+    if x["proof_mode"] == "code_provable" and x.get("harness"):
+        lines.append(f"{indent}harness: {x['harness']}")
+    if include_stage and x.get("stage"):
+        lines.append(f"{indent}stage: {x['stage']}")
+    if x.get("stpa"):
+        lines.append(f"{indent}stpa: {x['stpa']}")
+    if x.get("confirmations") and int(x["confirmations"]) > 1:
+        lines.append(f"{indent}confirmations: {int(x['confirmations'])}")
+    lines.append(f"{indent}if: {ystr(x['if'])}")
+    lines.append(f"{indent}forbid: {ystr(x['forbid'])}")
+    if x.get("unless"):
+        lines.append(f"{indent}unless: {ystr(x['unless'])}")
+    if x.get("instead"):
+        lines.append(f"{indent}instead: {ystr(x['instead'])}")
+    lines.append(f"{indent}why: {ystr(x['why'])}")
+    lines.append(f"{indent}proof: {ystr(x['proof'])}")
+    lines.append(f"{indent}src: {ystr(x['src'])}")
+    if x.get("extra_src"):
+        lines.append(f"{indent}extra_src:")
+        for u in x["extra_src"]:
+            lines.append(f"{indent}  - {ystr(u)}")
+
+
+def write_domain_yaml(path: Path, doc: dict) -> None:
+    items = sorted(
+        doc["walls"],
+        key=lambda x: (
+            0 if int(x["surprisal"]) >= 3 else 1,
+            -int(x.get("confirmations", 1)),
+            0 if x["tier"] == "S" else (1 if x["tier"] == "A" else 2),
+            0 if x["proof_mode"] == "code_provable" else 1,
+            x["id"],
+        ),
+    )
+    d_cp = sum(1 for x in items if x["proof_mode"] == "code_provable")
+    d_inf = len(items) - d_cp
+    d_s3 = sum(1 for x in items if int(x["surprisal"]) >= 3)
+    lines = [
+        f"domain: {doc['domain']}",
+        f"pillar: {doc['pillar']}",
+        f"title: {ystr(doc['title'])}",
+        f"focus: {ystr(doc['focus'])}",
+        "stats:",
+        f"  total: {len(items)}",
+        f"  code_provable: {d_cp}",
+        f"  informal_only: {d_inf}",
+        f"  diamond_s3: {d_s3}",
+        "walls:",
+    ]
+    for x in items:
+        lines.append(f"  - id: {x['id']}")
+        _emit_wall_fields(lines, x, indent="    ", include_stage=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def build_trees(domain_docs: dict[str, dict]) -> list[dict]:
+    """Compile flagship Experience Trees into native nested YAML (trees/*.yaml) + trees/README.md."""
+    if TREES_DIR.exists():
+        shutil.rmtree(TREES_DIR)
+    TREES_DIR.mkdir(parents=True, exist_ok=True)
+
+    index_lines = [
+        "# Domain Experience Trees (`Metrics Tree / Minimal Criterion` + `Negative Space` in Native YAML)",
+        "",
+        "> Native nested YAML trees (`stage -> criterion -> walls[]`) — ranked #1 for LLM accuracy on hierarchical structures — hanging every verified wall onto its real decision backbone with STPA failure-mode tags (`omitted`, `wrong_regime`, `bad_timing`, `overdone`), `unless:` regime boundaries, and `instead:` structural escapes. See [`THESIS.md`](../THESIS.md).",
+        "",
+        "| Domain Tree (YAML) | Regime | Walls Mapped | Diamond S3 | Code-Provable | Backbone |",
+        "| :--- | :--- | ---: | ---: | ---: | :--- |",
+    ]
+
+    summary = []
+    for dom, spec in TREE_SPECS.items():
+        if dom not in domain_docs:
+            continue
+        d_rows = domain_docs[dom]["walls"]
+        # Only build a tree when walls in this domain have stage mappings populated
+        mapped_count = sum(1 for r in d_rows if r.get("stage"))
+        if mapped_count < max(1, int(0.5 * len(d_rows))):
+            continue
+        valid_nodes = {n[0] for n in spec["nodes"]}
+        fallback_node = spec["nodes"][0][0]
+        by_node: dict[str, list[dict]] = defaultdict(list)
+        stpa_counts = Counter()
+        for r in d_rows:
+            node = r.get("stage", fallback_node)
+            if node not in valid_nodes:
+                node = fallback_node
+            stpa = r.get("stpa", "wrong_regime")
+            if stpa not in VALID_STPA_MODES:
+                stpa = "wrong_regime"
+            by_node[node].append(r)
+            stpa_counts[stpa] += 1
+
+        d_s3 = sum(1 for r in d_rows if int(r["surprisal"]) >= 3)
+        d_cp = sum(1 for r in d_rows if r["proof_mode"] == "code_provable")
+        index_lines.append(
+            f"| [**{spec['title']}**]({dom}.yaml) (`trees/{dom}.yaml`) | {spec['regime'].split('(')[0].strip()} | **{len(d_rows)}** | {d_s3} | {d_cp} ({round(100*d_cp/max(len(d_rows),1),1)}%) | {spec['backbone']} |"
+        )
+
+        yl = [
+            f"domain: {dom}",
+            f"title: {ystr(spec['title'])}",
+            f"regime: {ystr(spec['regime'])}",
+            f"backbone: {ystr(spec['backbone'])}",
+            "stats:",
+            f"  total: {len(d_rows)}",
+            f"  diamond_s3: {d_s3}",
+            f"  code_provable: {d_cp}",
+            f"  informal_only: {len(d_rows) - d_cp}",
+            f"  stpa: {{omitted: {stpa_counts['omitted']}, wrong_regime: {stpa_counts['wrong_regime']}, bad_timing: {stpa_counts['bad_timing']}, overdone: {stpa_counts['overdone']}}}",
+            "stages:",
+        ]
+        for n_slug, n_title, n_metric in spec["nodes"]:
+            items = sorted(
+                by_node[n_slug],
+                key=lambda r: (
+                    0 if int(r["surprisal"]) >= 3 else 1,
+                    -int(r.get("confirmations", 1)),
+                    0 if r["tier"] == "S" else (1 if r["tier"] == "A" else 2),
+                    r["id"],
+                ),
+            )
+            n_s3 = sum(1 for r in items if int(r["surprisal"]) >= 3)
+            yl.append(f"  - stage: {n_slug}")
+            yl.append(f"    title: {ystr(n_title)}")
+            yl.append(f"    criterion: {ystr(n_metric)}")
+            yl.append(f"    count: {len(items)}")
+            yl.append(f"    diamond_s3: {n_s3}")
+            yl.append("    walls:")
+            for r in items:
+                yl.append(f"      - id: {r['id']}")
+                _emit_wall_fields(yl, r, indent="        ", include_stage=False)
+
+        (TREES_DIR / f"{dom}.yaml").write_text("\n".join(yl) + "\n", encoding="utf-8")
+        summary.append({"domain": dom, "title": spec["title"], "total": len(d_rows), "s3": d_s3, "regime": spec["regime"], "backbone": spec["backbone"]})
+
+    (TREES_DIR / "README.md").write_text("\n".join(index_lines) + "\n", encoding="utf-8")
+    return summary
 
 
 def main() -> None:
-    jsonl_path = DATA / "constraints.jsonl"
-    oracle_path = DATA / "oracle_routes.jsonl"
-    rows = [json.loads(line) for line in jsonl_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    oracles = [json.loads(line) for line in oracle_path.read_text(encoding="utf-8").splitlines() if line.strip()] if oracle_path.exists() else []
+    if not DOMAINS_YAML_DIR.exists():
+        raise SystemExit(f"Missing canonical YAML directory: {DOMAINS_YAML_DIR}")
 
-    enriched = []
+    domain_files = sorted(DOMAINS_YAML_DIR.glob("*.yaml"))
+    domain_docs: dict[str, dict] = {}
+    all_walls: list[dict] = []
     by_pillar: dict[str, list[dict]] = defaultdict(list)
-    by_domain: dict[str, list[dict]] = defaultdict(list)
-    tiers = defaultdict(int)
-    kinds = defaultdict(int)
-    surprisals = defaultdict(int)
-    scopes = defaultdict(int)
-    vers = defaultdict(int)
-    proof_modes = defaultdict(int)
-    harnesses = defaultdict(int)
+    tiers = Counter()
+    surprisals = Counter()
+    scopes = Counter()
+    proof_modes = Counter()
+    harnesses = Counter()
+    unique_urls: set[str] = set()
+    with_unless = 0
+    with_instead = 0
+    multi_confirmed = 0
 
-    for r in rows:
-        dom = r["domain"]
-        if dom not in DOMAIN_MAP:
-            raise SystemExit(f"Unmapped domain: {dom}")
-        pillar_slug = DOMAIN_MAP[dom][0]
-        src_url = r["source_url"]
-        src_kind = "encyclopedia" if "wikipedia.org" in src_url.lower() else "primary_blood"
-        pm = r.get("proof_mode", "informal_only")
-        if pm not in VALID_PROOF_MODES:
-            raise SystemExit(f"Invalid proof_mode on {r['id']}: {pm}")
-        ph = r.get("proof_harness", "") if pm == "code_provable" else ""
-        if pm == "code_provable" and ph not in VALID_HARNESS_SET:
-            raise SystemExit(f"Invalid proof_harness on {r['id']}: {ph}")
-        ver = r.get("verifiability", "partial_sim" if pm == "code_provable" else "non_formal")
-        surp = int(r.get("surprisal", 2))
-        sc = r.get("scope", "spec")
-        rec = {
-            "id": r["id"],
-            "pillar": pillar_slug,
-            "domain": dom,
-            "subdomain": r["subdomain"],
-            "signal_tier": r["signal_tier"],
-            "source_kind": src_kind,
-            "verifiability": ver,
-            "proof_mode": pm,
-            "proof_harness": ph,
-            "surprisal": surp,
-            "scope": sc,
-            "dont": r["dont"],
-            "when": r["when"],
-            "why_it_breaks": r["why_it_breaks"],
-            "proof": r["proof"],
-            "source_url": src_url,
-        }
-        enriched.append(rec)
-        by_pillar[pillar_slug].append(rec)
-        by_domain[dom].append(rec)
-        tiers[rec["signal_tier"]] += 1
-        kinds[src_kind] += 1
-        surprisals[surp] += 1
-        scopes[sc] += 1
-        vers[ver] += 1
-        proof_modes[pm] += 1
-        if ph:
-            harnesses[ph] += 1
+    for p in domain_files:
+        doc = load_yaml(p)
+        dom = doc["domain"]
+        write_domain_yaml(p, doc)
+        domain_docs[dom] = doc
+        for w in doc["walls"]:
+            pm = w["proof_mode"]
+            if pm not in VALID_PROOF_MODES:
+                raise SystemExit(f"Invalid proof_mode on {w['id']}: {pm}")
+            h = w.get("harness", "") if pm == "code_provable" else ""
+            if pm == "code_provable" and h not in VALID_HARNESS_SET:
+                raise SystemExit(f"Invalid harness on {w['id']}: {h}")
+            all_walls.append(w)
+            by_pillar[doc["pillar"]].append(w)
+            tiers[w["tier"]] += 1
+            surprisals[int(w["surprisal"])] += 1
+            scopes[w["scope"]] += 1
+            proof_modes[pm] += 1
+            if h:
+                harnesses[h] += 1
+            if w.get("unless"):
+                with_unless += 1
+            if w.get("instead"):
+                with_instead += 1
+            if int(w.get("confirmations", 1)) > 1:
+                multi_confirmed += 1
+            unique_urls.add(w["src"])
+            for eu in w.get("extra_src") or []:
+                unique_urls.add(eu)
 
-    with jsonl_path.open("w", encoding="utf-8") as f:
-        for rec in enriched:
-            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    oracle_doc = load_yaml(DATA / "oracles.yaml")
+    oracle_tools = oracle_doc["tools"]
+    oracle_count = sum(len(t["rules"]) for t in oracle_tools)
+    oracle_tools_count = len(oracle_tools)
 
-    # Emit compact agent-first JSONL splits
-    diamonds = sorted(
-        [r for r in enriched if r["surprisal"] >= 3],
-        key=lambda x: (x["pillar"], x["domain"], x["id"]),
-    )
-    code_provable_rows = sorted(
-        [r for r in enriched if r["proof_mode"] == "code_provable"],
-        key=lambda x: (x["proof_harness"], x["domain"], x["id"]),
-    )
-    informal_rows = sorted(
-        [r for r in enriched if r["proof_mode"] == "informal_only"],
-        key=lambda x: (x["pillar"], x["domain"], x["id"]),
-    )
+    total = len(all_walls)
+    cp_count = proof_modes["code_provable"]
+    inf_count = proof_modes["informal_only"]
+    s3_count = surprisals[3]
+    cp_pct = round(100.0 * cp_count / max(total, 1), 1)
+    inf_pct = round(100.0 * inf_count / max(total, 1), 1)
 
-    (DATA / "diamond.jsonl").write_text(
-        "\n".join(json.dumps(r, ensure_ascii=False) for r in diamonds) + "\n",
-        encoding="utf-8",
-    )
-    (DATA / "code_provable.jsonl").write_text(
-        "\n".join(json.dumps(r, ensure_ascii=False) for r in code_provable_rows) + "\n",
-        encoding="utf-8",
-    )
-    (DATA / "informal.jsonl").write_text(
-        "\n".join(json.dumps(r, ensure_ascii=False) for r in informal_rows) + "\n",
-        encoding="utf-8",
-    )
+    built_trees = build_trees(domain_docs)
 
-    # Pure-data repo: remove legacy 85-file Markdown mirrors (agents grep data/*.jsonl or run `negspace`)
-    if LEGACY_DOMAINS_DIR.exists():
-        shutil.rmtree(LEGACY_DOMAINS_DIR)
+    by_pillar_doms: dict[str, list[dict]] = defaultdict(list)
+    for dom, doc in sorted(domain_docs.items()):
+        by_pillar_doms[doc["pillar"]].append(doc)
+
+    idx_lines = [
+        "# negative-space — Compact Always-On Domain Index (<170 lines)",
+        "# Pure YAML data repo: grep data/domains/<domain>.yaml or trees/<domain>.yaml directly (zero CLI, zero install).",
+        "version: 4.0.0",
+        "stats:",
+        f"  total_walls: {total}",
+        f"  code_provable: {cp_count}",
+        f"  informal_only: {inf_count}",
+        f"  diamond_s3: {s3_count}",
+        f"  with_unless_boundary: {with_unless}",
+        f"  with_instead_escape: {with_instead}",
+        f"  multi_source_confirmed: {multi_confirmed}",
+        f"  layer0_oracles: {oracle_count}",
+        f"  oracle_tools: {oracle_tools_count}",
+        f"  domains: {len(domain_docs)}",
+        f"  trees: {len(built_trees)}",
+        f"  unique_urls: {len(unique_urls)}",
+        f"  purged_obvious: {PURGED_OBVIOUS_COUNT}",
+        f"  purged_wikipedia: {PURGED_WIKIPEDIA_COUNT}",
+        "trees:",
+    ]
+    for bt in built_trees:
+        idx_lines.append(f"  - trees/{bt['domain']}.yaml  # {bt['total']} walls ({bt['s3']} S3)")
+    idx_lines.append("oracles: data/oracles.yaml")
+    idx_lines.append("pillars:")
 
     manifest_pillars = []
     domain_audit_rows = []
-
     for p_slug, p_title, p_desc in PILLARS:
-        p_domains = [
-            (dom, f_slug, title, focus)
-            for dom, (ps, f_slug, title, focus) in DOMAIN_MAP.items()
-            if ps == p_slug
-        ]
         p_items = by_pillar[p_slug]
-        p_s3 = sum(1 for x in p_items if x["surprisal"] >= 3)
         p_cp = sum(1 for x in p_items if x["proof_mode"] == "code_provable")
         p_inf = len(p_items) - p_cp
+        p_s3 = sum(1 for x in p_items if int(x["surprisal"]) >= 3)
+        idx_lines.append(f"  {p_slug}:  # {p_title} ({len(p_items)} walls | CP:{p_cp} | INF:{p_inf} | S3:{p_s3})")
         dom_entries = []
-        for dom, f_slug, title, focus in p_domains:
-            items = by_domain[dom]
-            d_s3 = sum(1 for x in items if x["surprisal"] >= 3)
+        for doc in sorted(by_pillar_doms[p_slug], key=lambda d: d["domain"]):
+            dom = doc["domain"]
+            items = doc["walls"]
             d_cp = sum(1 for x in items if x["proof_mode"] == "code_provable")
             d_inf = len(items) - d_cp
+            d_s3 = sum(1 for x in items if int(x["surprisal"]) >= 3)
             d_cp_pct = round(100.0 * d_cp / max(len(items), 1), 1)
-            top_h = Counter(x["proof_harness"] for x in items if x["proof_mode"] == "code_provable").most_common(2)
+            rel_path = f"data/domains/{dom}.yaml"
+            idx_lines.append(f"    {dom}: {{file: {rel_path}, n: {len(items)}, cp: {d_cp}, s3: {d_s3}}}")
+            top_h = Counter(x["harness"] for x in items if x["proof_mode"] == "code_provable" and x.get("harness")).most_common(2)
             top_h_str = ", ".join(f"`{h}` ({c})" for h, c in top_h) if top_h else "—"
             domain_audit_rows.append({
                 "domain": dom,
-                "title": title,
+                "title": doc["title"],
+                "path": rel_path,
                 "total": len(items),
                 "code_provable": d_cp,
                 "code_provable_pct": d_cp_pct,
@@ -281,17 +554,18 @@ def main() -> None:
             })
             dom_entries.append({
                 "domain": dom,
-                "title": title,
+                "path": rel_path,
+                "title": doc["title"],
                 "count": len(items),
                 "code_provable": d_cp,
                 "informal_only": d_inf,
                 "diamond_s3": d_s3,
-                "focus": focus,
+                "focus": doc["focus"],
             })
-
         manifest_pillars.append({
             "slug": p_slug,
             "title": p_title,
+            "desc": p_desc,
             "count": len(p_items),
             "code_provable": p_cp,
             "informal_only": p_inf,
@@ -299,51 +573,7 @@ def main() -> None:
             "domains": dom_entries,
         })
 
-    unique_urls = len({r["source_url"] for r in enriched})
-    pb_count = kinds["primary_blood"]
-    enc_count = kinds["encyclopedia"]
-    pb_pct = round(100.0 * pb_count / max(len(enriched), 1), 1)
-    s3_count = surprisals[3]
-    spec_count = scopes["spec"]
-    cp_count = proof_modes["code_provable"]
-    inf_count = proof_modes["informal_only"]
-    cp_pct = round(100.0 * cp_count / max(len(enriched), 1), 1)
-    inf_pct = round(100.0 * inf_count / max(len(enriched), 1), 1)
-    oracle_tools_counts = Counter(o["oracle_tool"] for o in oracles)
-    oracle_tools_count = len(oracle_tools_counts)
-
-    manifest = {
-        "schema_version": "3.4.0",
-        "total_constraints": len(enriched),
-        "primary_blood_count": pb_count,
-        "primary_blood_pct": pb_pct,
-        "encyclopedia_count": enc_count,
-        "epistemic_partition": {
-            "code_provable_count": cp_count,
-            "code_provable_pct": cp_pct,
-            "code_provable_path": "data/code_provable.jsonl",
-            "informal_only_count": inf_count,
-            "informal_only_pct": inf_pct,
-            "informal_only_path": "data/informal.jsonl",
-            "by_proof_harness": {h: harnesses[h] for h, *_ in HARNESS_META},
-        },
-        "diamond_s3_count": s3_count,
-        "diamond_path": "data/diamond.jsonl",
-        "practitioner_s2_count": surprisals[2],
-        "spec_scope_count": spec_count,
-        "craft_scope_count": scopes["craft"],
-        "verifiability": {"non_formal": vers["non_formal"], "partial_sim": vers["partial_sim"]},
-        "oracle_routes_count": len(oracles),
-        "oracle_tools_count": oracle_tools_count,
-        "purged_obvious_count": PURGED_OBVIOUS_COUNT,
-        "purged_wikipedia_count": PURGED_WIKIPEDIA_COUNT,
-        "total_domains": len(DOMAIN_MAP),
-        "total_pillars": len(PILLARS),
-        "unique_source_urls": unique_urls,
-        "tiers": {"S": tiers["S"], "A": tiers["A"], "B": tiers["B"]},
-        "pillars": manifest_pillars,
-    }
-    (DATA / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (DATA / "index.yaml").write_text("\n".join(idx_lines) + "\n", encoding="utf-8")
 
     # Generate EPISTEMIC_AUDIT.md
     code_dom = sorted([d for d in domain_audit_rows if d["code_provable_pct"] >= 60.0], key=lambda x: (-x["code_provable_pct"], -x["total"]))
@@ -353,120 +583,125 @@ def main() -> None:
     ea = [
         "# Epistemic Audit: What Code Can Prove vs. What Must Be Mined From Reality",
         "",
-        "> Every single wall in `negative-space` was audited and partitioned across **3 strict epistemic layers** so neither humans nor coding agents waste tokens debating machine-checkable bugs in prose — or fool themselves into thinking a simulator can replace real-world legal, financial, clinical, and organizational postmortems.",
+        "> Every single wall in `negative-space` is tagged across **3 strict epistemic layers** inside [`data/domains/*.yaml`](data/index.yaml) and [`data/oracles.yaml`](data/oracles.yaml) so neither humans nor agents waste tokens debating linter rules in prose — or fool themselves into thinking a simulator replaces real-world legal, financial, clinical, and organizational postmortems.",
         "",
         "## 1. Three-Layer Epistemic Partition",
         "",
-        "| Layer | File | Count | Share | What Lives Here | Right Action |",
+        "| Layer | Where It Lives | Count | Share | What Lives Here | Right Action |",
         "| :--- | :--- | ---: | ---: | :--- | :--- |",
-        f"| **Layer 0 — Static Tool Oracles** | [`data/oracle_routes.jsonl`](data/oracle_routes.jsonl) | **{len(oracles):,}** | — (offloaded) | Off-the-shelf static-analyzer, linter, sanitizer, and proof-checker rules across `{oracle_tools_count}` tools (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `bandit`, `stockfish`) | **STOP mining these.** Run the free deterministic CLI tool directly. |",
-        f"| **Layer 1A — Code-Provable Negative Space** | [`data/code_provable.jsonl`](data/code_provable.jsonl) | **{cp_count:,}** | **{cp_pct}%** | Deep protocol, math, ZK, crypto, physics, VLSI, DB concurrency, distributed consensus, ML eval, and quant-ruin walls that generic linters miss — **but** a targeted script, formal proof, exploit PoC, or physics/Monte-Carlo model can deterministically prove or falsify | **Prove / reproduce in code.** Tagged `proof_mode: \"code_provable\"` + exact `proof_harness`. |",
-        f"| **Layer 1B — Irreducible Informal-Only** | [`data/informal.jsonl`](data/informal.jsonl) | **{inf_count:,}** | **{inf_pct}%** | Open-world reality: court rulings & contract clauses, SEC Chapter 11 / LBO dockets, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB / NASA / CSB org drift, sales/pricing/board breakups, PR/reputation & human dynamics | **Must be mined from primary texts & postmortems.** No closed-form compiler or simulator exists. |",
+        f"| **Layer 0 — Static Tool Oracles** | [`data/oracles.yaml`](data/oracles.yaml) | **{oracle_count:,}** | — (offloaded) | Off-the-shelf static-analyzer, linter, sanitizer, and proof-checker rules across `{oracle_tools_count}` tools (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `bandit`, `stockfish`) | **STOP mining these.** Run the free deterministic CLI tool directly. |",
+        f"| **Layer 1A — Code-Provable Negative Space** | `proof_mode: code_provable` across [`data/domains/*.yaml`](data/index.yaml) | **{cp_count:,}** | **{cp_pct}%** | Deep protocol, math, ZK, crypto, physics, VLSI, DB concurrency, distributed consensus, ML eval, and quant-ruin walls missed by linters — **but** provable via a targeted PoC, formal proof, or physics/Monte-Carlo sim | **Prove / reproduce in code.** Tagged `proof_mode: code_provable` + exact `harness`. |",
+        f"| **Layer 1B — Irreducible Informal-Only** | `proof_mode: informal_only` across [`data/domains/*.yaml`](data/index.yaml) | **{inf_count:,}** | **{inf_pct}%** | Open-world reality: court rulings & contract clauses, SEC Chapter 11 / LBO dockets, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB / NASA / CSB org drift, sales/pricing/board breakups & human dynamics | **Must be mined from primary texts & postmortems.** No closed-form compiler exists. |",
         "",
-        "## 2. All 13 Executable Proof / Simulation Harnesses (`data/code_provable.jsonl`)",
+        "## 2. All 13 Executable Proof / Simulation Harnesses (`proof_mode: code_provable`)",
         "",
-        "| `proof_harness` | Label | Walls | Diamond S3 | What You Prove / Falsify | Suggested CLI / Sim Stack (`agent-primitives`) |",
+        "| `harness` | Label | Walls | Diamond S3 | What You Prove / Falsify | Suggested CLI / Sim Stack (`agent-primitives`) |",
         "| :--- | :--- | ---: | ---: | :--- | :--- |",
     ]
     for h_slug, h_label, h_desc, h_tools in sorted(HARNESS_META, key=lambda x: -harnesses[x[0]]):
-        h_s3 = sum(1 for r in code_provable_rows if r["proof_harness"] == h_slug and r["surprisal"] >= 3)
+        h_s3 = sum(1 for w in all_walls if w.get("harness") == h_slug and int(w["surprisal"]) >= 3)
         ea.append(f"| `{h_slug}` | **{h_label}** | **{harnesses[h_slug]:,}** | {h_s3:,} | {h_desc} | {h_tools} |")
 
     ea += [
         "",
-        f"## 3. Domain-by-Domain Epistemic Map (All {len(DOMAIN_MAP)} Domains)",
+        f"## 3. Domain-by-Domain Epistemic Map (All {len(domain_docs)} Domains)",
         "",
         f"### A. Code-Provable Dominant Domains (`>= 60% code_provable` — {len(code_dom)} domains)",
         "In these domains, build formal models, exploit PoCs, fuzzers, SMT checks, or physics/circuit simulators first; prose scars tell you *which subtle invariants to test*.",
         "",
-        "| Domain | Slug | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
+        "| Domain | YAML File | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
         "| :--- | :--- | ---: | ---: | ---: | ---: | :--- |",
     ]
     for d in code_dom:
-        ea.append(f"| **{d['title']}** | `{d['domain']}` | {d['total']} | **{d['code_provable']} ({d['code_provable_pct']}%)** | {d['informal_only']} | {d['diamond_s3']} | {d['top_harnesses']} |")
+        ea.append(f"| **{d['title']}** | [`{d['domain']}.yaml`]({d['path']}) | {d['total']} | **{d['code_provable']} ({d['code_provable_pct']}%)** | {d['informal_only']} | {d['diamond_s3']} | {d['top_harnesses']} |")
 
     ea += [
         "",
         f"### B. Hybrid Domains (`15%–59% code_provable` — {len(hybrid_dom)} domains)",
         "Physical/mathematical/protocol mechanisms are code-provable (`code_provable`), while regulatory, maintenance, human-factors, and operational drift live in `informal_only`.",
         "",
-        "| Domain | Slug | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
+        "| Domain | YAML File | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
         "| :--- | :--- | ---: | ---: | ---: | ---: | :--- |",
     ]
     for d in hybrid_dom:
-        ea.append(f"| **{d['title']}** | `{d['domain']}` | {d['total']} | **{d['code_provable']} ({d['code_provable_pct']}%)** | {d['informal_only']} | {d['diamond_s3']} | {d['top_harnesses']} |")
+        ea.append(f"| **{d['title']}** | [`{d['domain']}.yaml`]({d['path']}) | {d['total']} | **{d['code_provable']} ({d['code_provable_pct']}%)** | {d['informal_only']} | {d['diamond_s3']} | {d['top_harnesses']} |")
 
     ea += [
         "",
         f"### C. Irreducible Informal-Only Domains (`< 15% code_provable` — {len(informal_dom)} domains)",
         "No compiler, theorem prover, or closed-form simulator captures these failure modes. Mining primary-blood postmortems, court dockets, filings, and practitioner autopsies is the **only** way to map this negative space.",
         "",
-        "| Domain | Slug | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
+        "| Domain | YAML File | Total | Code-Provable | Informal-Only | Diamond S3 | Dominant Harnesses |",
         "| :--- | :--- | ---: | ---: | ---: | ---: | :--- |",
     ]
     for d in informal_dom:
-        ea.append(f"| **{d['title']}** | `{d['domain']}` | {d['total']} | {d['code_provable']} ({d['code_provable_pct']}%) | **{d['informal_only']}** | {d['diamond_s3']} | {d['top_harnesses']} |")
+        ea.append(f"| **{d['title']}** | [`{d['domain']}.yaml`]({d['path']}) | {d['total']} | {d['code_provable']} ({d['code_provable_pct']}%) | **{d['informal_only']}** | {d['diamond_s3']} | {d['top_harnesses']} |")
 
     ea += [
         "",
-        f"## 4. Layer 0 Static Tool Oracle Registry (`data/oracle_routes.jsonl` — {len(oracles):,} offloaded rules across {oracle_tools_count} tools)",
+        f"## 4. Layer 0 Static Tool Oracle Registry ([`data/oracles.yaml`](data/oracles.yaml) — {oracle_count:,} offloaded rules across {oracle_tools_count} tools)",
         "",
         "| CLI Tool | Offloaded Rules |",
         "| :--- | ---: |",
     ]
-    for tool, cnt in oracle_tools_counts.most_common():
-        ea.append(f"| `{tool}` | {cnt} |")
+    for t in oracle_tools:
+        ea.append(f"| `{t['tool']}` | {len(t['rules'])} |")
 
     (ROOT / "EPISTEMIC_AUDIT.md").write_text("\n".join(ea) + "\n", encoding="utf-8")
 
+    # Generate llms.txt
     llms = [
         "# negative-space",
         "",
-        f"> {len(enriched):,} epistemically partitioned, 100% primary-blood negative constraints (0% Wikipedia; {cp_count:,} code-provable across 13 executable harnesses + {inf_count:,} irreducible informal-only postmortems; {s3_count:,} counter-intuitive Diamond S3; {PURGED_OBVIOUS_COUNT:,} obvious filler & {PURGED_WIKIPEDIA_COUNT:,} Wikipedia rows purged) + {len(oracles):,} offloaded static CLI oracle routes across {oracle_tools_count} tools, spanning {len(DOMAIN_MAP)} domains in {len(PILLARS)} pillars.",
+        f"> Pure-YAML negative-space dataset: {total:,} epistemically partitioned, 100% primary-blood failure walls (0% Wikipedia; {cp_count:,} code-provable across 13 executable harnesses + {inf_count:,} irreducible informal-only postmortems; {s3_count:,} counter-intuitive Diamond S3; {PURGED_OBVIOUS_COUNT:,} obvious filler & {PURGED_WIKIPEDIA_COUNT:,} Wikipedia rows purged) + {oracle_count:,} offloaded static CLI oracle routes across {oracle_tools_count} tools, stored as {len(domain_docs)} clean YAML files + {len(built_trees)} native YAML Experience Trees. Zero custom CLI, zero install.",
         "",
-        "## Agent-First Entry Points (Flat JSONL Built for `rg`, `duckdb` & `jq` — No Embeddings, No MCP Overhead)",
-        f"- [data/diamond.jsonl](data/diamond.jsonl): Compact counter-intuitive concentrate ({len(diamonds):,} Diamond S3 walls only — fastest first scan)",
-        f"- [data/code_provable.jsonl](data/code_provable.jsonl): {len(code_provable_rows):,} code-provable negative-space walls tagged with exact `proof_harness` (build/run PoC, Lean 4/Z3/ProVerif proof, TLA+/SQL repro, FEA/SPICE/Monte-Carlo model)",
-        f"- [data/informal.jsonl](data/informal.jsonl): {len(informal_rows):,} irreducible informal-only real-world postmortem/court/SEC/FDA/NTSB/org walls (cannot be proven by code)",
-        f"- [data/constraints.jsonl](data/constraints.jsonl): Complete unified 100% primary-blood corpus ({len(enriched):,} walls, `surprisal >= 2`)",
-        f"- [data/oracle_routes.jsonl](data/oracle_routes.jsonl): {len(oracles):,} offloaded static-analyzer rules routed to {oracle_tools_count} deterministic CLI verifiers (`slither`, `semgrep`, `squawk`, `shellcheck`, `ubsan`, `tsan`, `miri`, `bandit`, `stockfish`)",
-        "- [THESIS.md](THESIS.md): Full thesis (Metrics Tree + Negative Space, Minimal Criterion for metric-free domains, AlphaEvolve Gap, Active Constraint Acquisition & TRIZ separation)",
-        "- [trees/README.md](trees/README.md): 4 flagship Domain Experience Trees (`sales`, `fundraising_vc_ma`, `cryptography_math_protocols`, `dating_social`) hanging real walls onto decision/metrics backbones + STPA tags",
+        "## Agent-First Entry Points (Pure YAML — Built for `rg`, `yq` & Direct File Reads)",
+        f"- [data/index.yaml](data/index.yaml): Compact always-on map of all {len(domain_docs)} domain YAML files & stats (<170 lines)",
+        f"- [data/oracles.yaml](data/oracles.yaml): {oracle_count:,} offloaded static-analyzer rules grouped by {oracle_tools_count} deterministic CLI tools",
+        f"- [trees/README.md](trees/README.md): {len(built_trees)} flagship Domain Experience Trees in native nested YAML (`trees/*.yaml`)",
+        "- [skill/SKILL.md](skill/SKILL.md): Drop-in pure-YAML Agent Skill for Claude Code / Codex / Cursor / Antigravity",
+        "- [THESIS.md](THESIS.md): Full thesis (Metrics Tree + Negative Space, Minimal Criterion, AlphaEvolve Gap & Active Constraint Acquisition)",
         "- [EPISTEMIC_AUDIT.md](EPISTEMIC_AUDIT.md): Full 3-layer epistemic audit (13 harnesses + 85-domain code-provable vs informal-only breakdown)",
-        "- [data/manifest.json](data/manifest.json): Domain taxonomy, epistemic split & Diamond S3 stats",
-        "- [BENCHMARK.md](BENCHMARK.md): Blind A/B/C + Paired CRN empirical evaluation (falsifying naive Cage-First, validating Draft -> Hybrid Prosecutor -> Repair)",
+        "- [BENCHMARK.md](BENCHMARK.md): Blind A/B/C + Paired CRN empirical evaluation (`Draft -> Hybrid Prosecutor -> Repair`)",
         "- [SOURCES.md](SOURCES.md): Curated open registry of primary-blood failure archives & prior art",
-        "- [skill/SKILL.md](skill/SKILL.md): Drop-in Agent Skill for Claude Code / Codex / Antigravity",
-        "- [src/negspace/cli.py](src/negspace/cli.py): Zero-dependency Spatio-Temporal YAML Compiler & Agent Exporter (`negspace cage --format yaml | export --target claude-rules|cursor-mdc|skill|all | loop | elicit | oracles | search | add --local | stats`)",
         "",
-        "## Pillars, Domain Slugs & Top Failure Subdomains (Query via `rg` or `negspace cage --domain <slug>`)",
+        "## All 85 Domain YAML Files & Top Failure Subdomains",
     ]
     for pm in manifest_pillars:
         llms.append(
             f"\n### {pm['title']} (`{pm['slug']}` · {pm['count']:,} walls · {pm['code_provable']:,} code-provable · {pm['informal_only']:,} informal · {pm['diamond_s3']:,} Diamond S3)"
         )
         for de in pm["domains"]:
-            d_rows = by_domain[de["domain"]]
+            d_rows = domain_docs[de["domain"]]["walls"]
             seen_subs: list[str] = []
-            for r in sorted(d_rows, key=lambda x: (0 if x["surprisal"] >= 3 else 1, x["id"])):
+            for r in d_rows:
                 sub = r["subdomain"]
                 if sub not in seen_subs:
                     seen_subs.append(sub)
                 if len(seen_subs) >= 8:
                     break
-            sub_str = ", ".join(seen_subs)
             llms.append(
-                f"- `{de['domain']}` — **{de['title']}** ({de['count']} | CP:{de['code_provable']} | INF:{de['informal_only']} | S3:{de['diamond_s3']}): {de['focus']} — *top traps:* `{sub_str}`"
+                f"- [{de['title']} (`{de['path']}` · {de['count']} | CP:{de['code_provable']} | INF:{de['informal_only']} | S3:{de['diamond_s3']})]({de['path']}): {de['focus']} — *top traps:* `{', '.join(seen_subs)}`"
             )
     (ROOT / "llms.txt").write_text("\n".join(llms) + "\n", encoding="utf-8")
+
+    # Generate README.md
+    extra_badges = []
+    if multi_confirmed:
+        extra_badges.append(f"**`{multi_confirmed:,}`** multi-source confirmed")
+    if with_unless:
+        extra_badges.append(f"**`{with_unless:,}`** `unless:` regime boundaries")
+    if with_instead:
+        extra_badges.append(f"**`{with_instead:,}`** `instead:` structural escapes")
+    extra_line = (" · " + " · ".join(extra_badges)) if extra_badges else ""
 
     readme = [
         "# negative-space",
         "",
         "> **Experience = Compiled Negative Space** — with a **Metrics Tree** where a metric exists (Constrained Breakthrough Optimization), or **Minimal Criterion + Free Exploration** where no metric exists (taste, dating, art, life).  ",
-        "> Read the full **[`THESIS.md`](THESIS.md)** · **[`EPISTEMIC_AUDIT.md`](EPISTEMIC_AUDIT.md)** · **[`trees/`](trees/README.md)** · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)",
+        "> Read the full **[`THESIS.md`](THESIS.md)** · **[`EPISTEMIC_AUDIT.md`](EPISTEMIC_AUDIT.md)** · **[`trees/`](trees/README.md)** · **[`data/index.yaml`](data/index.yaml)** · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)",
         "",
-        f"**`{len(enriched):,}`** distilled walls (**`100%` primary blood · `0%` Wikipedia**) strictly partitioned into **`{cp_count:,}` code-provable (`{cp_pct}%`, [`data/code_provable.jsonl`](data/code_provable.jsonl))** + **`{inf_count:,}` irreducible informal-only (`{inf_pct}%`, [`data/informal.jsonl`](data/informal.jsonl))** · **`{s3_count:,}` Diamond S3** ([`data/diamond.jsonl`](data/diamond.jsonl)) · **`{len(oracles):,}`** offloaded static CLI oracle routes (**`{oracle_tools_count}`** tools) · **`{PURGED_OBVIOUS_COUNT:,}`** obvious & **`{PURGED_WIKIPEDIA_COUNT:,}`** Wikipedia walls purged · **`{len(DOMAIN_MAP)}`** domains · **`{unique_urls:,}`** verified source URLs · **zero dependencies**.",
+        f"**`{total:,}`** distilled failure walls in **pure, human- and agent-native YAML** (**`100%` primary blood · `0%` Wikipedia**) across **`{len(domain_docs)}` domain YAML files** (`{cp_count:,}` `code_provable` [{cp_pct}%] + `{inf_count:,}` `informal_only` [{inf_pct}%] · **`{s3_count:,}` Diamond S3**{extra_line}) + **`{oracle_count:,}`** offloaded Layer-0 CLI oracle routes ([`data/oracles.yaml`](data/oracles.yaml), `{oracle_tools_count}` tools) · **`{len(built_trees)}`** native YAML Experience Trees · **`{len(unique_urls):,}`** verified source URLs · **zero custom CLI, zero install, zero JSONL bloat**.",
         "",
         "---",
         "",
@@ -474,79 +709,66 @@ def main() -> None:
         "",
         "Every single failure mode in the corpus is classified by **whether code can prove it** — so agents never waste tokens debating linter rules in prose, prove code-provable invariants with executable harnesses, and use mined text exclusively for irreducible real-world blood:",
         "",
-        "| Layer | Dataset | Count | What Breaks | Right Primitive |",
+        "| Layer | Where It Lives | Count | What Breaks | Right Primitive |",
         "| :--- | :--- | ---: | :--- | :--- |",
-        f"| **Layer 0 — Static Tool Oracles** | [`data/oracle_routes.jsonl`](data/oracle_routes.jsonl) | **`{len(oracles):,}`** | Off-the-shelf static-analyzer bugs (SQLi, reentrancy, shell word-splitting, Postgres lock lint, UB sanitizers, chess tactics) | **Never mine or debate in prose.** Run deterministic CLI tools (`slither`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `semgrep`, `bandit`, `stockfish`) from [`agent-primitives`](https://github.com/chiefautism/agent-primitives). |",
-        f"| **Layer 1A — Code-Provable Negative Space** | [`data/code_provable.jsonl`](data/code_provable.jsonl) | **`{cp_count:,}` (`{cp_pct}%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: \"code_provable\"` + exact `proof_harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |",
-        f"| **Layer 1B — Irreducible Informal-Only** | [`data/informal.jsonl`](data/informal.jsonl) | **`{inf_count:,}` (`{inf_pct}%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Tagged `proof_mode: \"informal_only\"`. Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + `.negspace/local.jsonl` CEGIS memory. |",
+        f"| **Layer 0 — Static Tool Oracles** | [`data/oracles.yaml`](data/oracles.yaml) | **`{oracle_count:,}`** | Off-the-shelf static-analyzer bugs (SQLi, reentrancy, shell word-splitting, Postgres lock lint, UB sanitizers, chess tactics) | **Never debate in prose.** Run deterministic CLI tools (`slither`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `semgrep`, `bandit`, `stockfish`) from [`agent-primitives`](https://github.com/chiefautism/agent-primitives). |",
+        f"| **Layer 1A — Code-Provable Negative Space** | `proof_mode: code_provable` in [`data/domains/*.yaml`](data/index.yaml) | **`{cp_count:,}` (`{cp_pct}%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: code_provable` + exact `harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |",
+        f"| **Layer 1B — Irreducible Informal-Only** | `proof_mode: informal_only` in [`data/domains/*.yaml`](data/index.yaml) | **`{inf_count:,}` (`{inf_pct}%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + project-local `.negspace/local.yaml` CEGIS memory. |",
         "",
-        "## Flagship Domain Experience Trees ([Browse `trees/` →](trees/README.md))",
+        f"## {len(built_trees)} Flagship Domain Experience Trees in Native YAML ([Browse `trees/` →](trees/README.md))",
         "",
-        "Instead of flat piles of disconnected `DON'T` rows, flagship domains are also organized into **Experience Trees** hanging every verified wall directly onto its decision/metrics backbone + STPA failure mode (`OMITTED` / `WRONG-REGIME` / `BAD-TIMING` / `OVERDONE`), covering both **Regime A (Metric Exists)** and **Regime B (No Scalar Metric / Minimal Criterion)**:",
+        "Native nested YAML trees (`stage -> criterion -> walls[]`) hanging every verified wall onto its real decision/metrics backbone + STPA failure mode (`omitted` / `wrong_regime` / `bad_timing` / `overdone`), covering both **Regime A (Metric Exists)** and **Regime B (No Scalar Metric / Minimal Criterion)**:",
         "",
-        "- [**B2B Sales, Pricing & Revenue Architecture**](trees/sales.md) — 8-stage Winning-by-Design Bowtie + David Skok SaaS Unit Economics",
-        "- [**Venture Capital, Cap Tables, Governance & M&A**](trees/fundraising_vc_ma.md) — 6-stage Startup Capital & M&A Lifecycle",
-        "- [**Cryptographic Protocols, ZK Circuits, FHE & Impl**](trees/cryptography_math_protocols.md) — 7-layer Code-Provable Crypto Engineering Stack",
-        "- [**Social Dynamics, Attraction, Trust & Calibration**](trees/dating_social.md) — 6-stage Metric-Free Minimal Criterion / Gottman & Calibration Tree",
+    ]
+    for bt in built_trees:
+        readme.append(f"- [**`trees/{bt['domain']}.yaml`**](trees/{bt['domain']}.yaml) (`{bt['total']}` walls · `{bt['s3']}` Diamond S3) — {bt['title']}")
+
+    readme += [
         "",
         "## Empirical Benchmark ([Full Report → `BENCHMARK.md`](BENCHMARK.md))",
         "",
-        "We ran two strictly blind (`pro`-judged, anonymized X/Y/Z, stripped wall IDs) benchmarks across 10 hard non-formalizable design tasks:",
+        "Two strictly blind (`pro`-judged, anonymized X/Y/Z, stripped wall IDs) benchmarks across 10 hard non-formalizable design tasks:",
         "",
-        "- **Experiment 1 falsified Naive \"Cage-First\" prompting (`0/10` wins, `16.5/40` vs Vanilla `21.3/40` vs Self-Critique `32.0/40`):** dumping 10 narrow walls *before* drafting induces **Cage Tunnel Vision** (chasing niche walls while dropping baseline architecture) and **Bounded Prosecutor Blindness** (`0 violations` in 9/10 tasks).",
-        "- **Experiment 2 (Paired CRN, identical Turn-1 draft, equal 3-call compute & ~685-word budget) validated `Draft → Hybrid Negative-Space Prosecutor → Repair`:** recovered **`+9.7 pts` (`16.5 → 26.2`)**, crushed Vanilla (`26.2` vs `21.3`), tied full open Self-Critique **`5–5`** (`26.2` vs `26.4`), **beat Self-Critique on Coherence (`6.3` vs `5.8`) and Deployability (`6.1` vs `5.9`)**, and won by **`+10` / `+5` / `+5`** in high-scar regulatory/financial/pharma regimes (SEC Turnaround, Pharma GMP, Cross-Border Tax/Equity).",
-        "- `negspace loop` and [`skill/SKILL.md`](skill/SKILL.md) implement this proven **Draft → Hybrid Prosecutor → Repair** workflow by default.",
+        "- **Experiment 1 falsified Naive \"Cage-First\" prompting (`0/10` wins, `16.5/40` vs Vanilla `21.3/40` vs Self-Critique `32.0/40`):** dumping narrow walls *before* drafting induces **Cage Tunnel Vision** and **Bounded Prosecutor Blindness**.",
+        "- **Experiment 2 (Paired CRN, identical Turn-1 draft, equal 3-call compute & ~685-word budget) validated `Draft → Hybrid Negative-Space Prosecutor → Repair`:** recovered **`+9.7 pts` (`16.5 → 26.2`)**, crushed Vanilla (`26.2` vs `21.3`), tied full open Self-Critique **`5–5`** (`26.2` vs `26.4`), **beat Self-Critique on Coherence (`6.3` vs `5.8`) and Deployability (`6.1` vs `5.9`)**, and won by **`+10` / `+5` / `+5`** in high-scar regulatory/financial/pharma regimes.",
+        "- [`skill/SKILL.md`](skill/SKILL.md) enforces this proven workflow directly via `rg` / `yq` with zero custom CLI wrappers.",
         "",
-        "## Quickstart: Pure Data (`rg` / `duckdb`) + Spatio-Temporal YAML Compiler & Agent Exporter",
+        "## Quickstart: Pure YAML (`rg` / `yq` — Zero Install, Zero Custom CLI)",
         "",
-        "Pure canonical JSONL data (no 85-file Markdown mirror bloat, no embeddings, no MCP server) + a zero-dependency SQLite FTS5 **Spatio-Temporal Runtime Compiler** (`<15 ms` warm queries) that emits focused **10–15 wall YAML guides wrapped in `<constraints>...</constraints>`** (avoiding IFScale / ETH Zurich context rot) and exports drop-in rule packs for Claude Code, Cursor, and AAIF Skills in one command:",
+        "No custom CLI, no `pip install`, no embeddings, no MCP server, no ugly escaped JSONL blobs. Every domain file is sorted **Diamond S3, multi-source confirmed & Tier S first** so reading the top of a file or grepping `-C 5` returns clean, human- and LLM-native YAML blocks:",
         "",
         "```bash",
         "git clone https://github.com/chiefautism/negative-space.git && cd negative-space",
-        "pip install -e .   # optional (or run `PYTHONPATH=src python3 -m negspace`)",
         "",
-        "# 0. Direct agent grep / duckdb over pure canonical JSONL slices",
-        "rg -i \"fiat-shamir|ckks|halo2|disintermediation|fsync\" data/diamond.jsonl",
-        "duckdb -c \"SELECT proof_harness, count(*) FROM 'data/code_provable.jsonl' GROUP BY 1 ORDER BY 2 DESC;\"",
-        "duckdb -c \"SELECT id, domain, dont FROM 'data/informal.jsonl' WHERE surprisal = 3 AND domain = 'law_contracts' LIMIT 15;\"",
+        "# 0. Orient in <170 lines (fits always-on agent map budget)",
+        "cat data/index.yaml",
         "",
-        "# 1. Spatio-Temporal Runtime Compiler (default: tight YAML wrapped in <constraints>...</constraints>)",
-        "negspace cage \"ZK circuit Fiat-Shamir transcript under-constrained witness\" --proof-mode code_provable --top 12",
-        "negspace cage \"B2B SaaS checkout waitlist and subscription pricing\" --domain sales --stage pricing --compact --top 12",
-        "negspace cage \"Solidity staking vault division rounding and Postgres migration locking\" --format yaml --top 10",
+        "# 1. Check Layer 0 deterministic CLI oracles FIRST",
+        "rg -i -C 3 \"reentrancy|sql|migration|unsafe|shell\" data/oracles.yaml | head -n 45",
         "",
-        "# 2. One-command export to Claude Code (.claude/rules/*.md), Cursor (.cursor/rules/*.mdc), and AAIF SKILL.md",
-        "negspace export --target claude-rules --domain defi_web3_smart_contracts --goal \"vault oracle & ERC20\" --paths \"**/*.sol\" --out-dir .",
-        "negspace export --target cursor-mdc   --domain databases_storage_internals --goal \"Postgres migrations & MVCC\" --globs \"**/*.sql\" --out-dir .",
-        "negspace export --target skill        --domain sales --stage pricing --goal \"B2B SaaS pricing\" --out-dir .",
-        "negspace export --target all          --domain cryptography_math_protocols --stage zk_circuits --out-dir .",
+        "# 2. Grep any domain YAML directly (Diamond S3 walls are sorted to the top of every file)",
+        "rg -i -C 5 \"fiat-shamir|frozen heart|nonce\" data/domains/cryptography_math_protocols.yaml",
+        "rg -i -C 5 \"waitlist|subscription|churn\" data/domains/sales.yaml | head -n 80",
+        "head -n 90 data/domains/defi_web3_smart_contracts.yaml",
         "",
-        "# 3. Proven 3-step Draft -> Hybrid Negative-Space Prosecutor -> Repair loop",
-        "negspace loop \"Design a cloud encrypted medical ML inference API\" --scope spec --top 10 --mode prompt",
-        "negspace loop \"Design a distressed hardware turnaround bridge\" --proof-mode informal_only --scope spec --top 10 --mode claude",
+        "# 3. Read a single Experience Tree stage directly in native YAML",
+        "rg -A 60 \"stage: 05_pricing_packaging\" trees/sales.yaml",
         "",
-        "# 4. Active Constraint Acquisition (QUACQ) + Goldratt/TRIZ breakthrough interrogation pack",
-        "negspace elicit \"Optimize B2B SaaS pricing from $50k to $500k ACV\" --metric \"Net New ARR & NRR\" --domain sales --stage pricing",
-        "negspace elicit \"First-date pacing and attraction calibration\" --no-metric --domain dating_social --stage texting",
-        "",
-        "# 5. Layer-0 CLI oracles & project-local CEGIS memory",
-        "negspace oracles \"Rust unsafe pointer aliasing and shell word splitting\"",
-        "negspace add --local --domain programming --subdomain cache_stampede --tier S --surprisal 3 \\",
-        "  --proof-mode code_provable --harness tla_dst_chaos \\",
-        "  --dont \"...\" --when \"...\" --why \"...\" --proof \"...\" --source-url \"local://postmortem-42\"",
+        "# 4. Optional structured slicing with yq (top 12 Diamond S3 walls only)",
+        "yq '.walls | map(select(.surprisal == 3 and .proof_mode == \"code_provable\")) | .[:12]' data/domains/cryptography_math_protocols.yaml",
         "```",
         "",
-        "Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for automatic **Three-Layer Epistemic Rule** enforcement.",
+        "Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.claude/skills/`, `.agents/skills/`, or Cursor) for automatic **Three-Layer Epistemic Rule** + **Draft → Hybrid Prosecutor → Repair** enforcement.",
         "",
-        f"## All {len(DOMAIN_MAP)} Domains ({len(PILLARS)} Pillars — Query via `rg` or `--domain <slug>`)",
+        f"## All {len(domain_docs)} Domain YAML Files ({len(PILLARS)} Pillars)",
         "",
         "| Pillar | Slug | Domains | Walls | Code-Provable | Informal-Only | Diamond S3 | Scope |",
         "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |",
     ]
-    for pm, (_, _, p_desc) in zip(manifest_pillars, PILLARS):
+    for pm in manifest_pillars:
         p_pct = round(100.0 * pm["code_provable"] / max(pm["count"], 1), 1)
         readme.append(
-            f"| **{pm['title']}** | `{pm['slug']}` | {len(pm['domains'])} | **{pm['count']:,}** | {pm['code_provable']:,} ({p_pct}%) | {pm['informal_only']:,} | {pm['diamond_s3']:,} | {p_desc} |"
+            f"| **{pm['title']}** | `{pm['slug']}` | {len(pm['domains'])} | **{pm['count']:,}** | {pm['code_provable']:,} ({p_pct}%) | {pm['informal_only']:,} | {pm['diamond_s3']:,} | {pm['desc']} |"
         )
     readme.append("")
     for pm in manifest_pillars:
@@ -555,84 +777,75 @@ def main() -> None:
             f"<summary><strong>{pm['title']}</strong> — {len(pm['domains'])} domains · {pm['count']:,} walls ({pm['code_provable']:,} code-provable · {pm['informal_only']:,} informal · {pm['diamond_s3']:,} Diamond S3)</summary>"
         )
         readme.append("")
-        readme.append("| Domain | `--domain` Slug | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |")
+        readme.append("| Domain | YAML File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |")
         readme.append("| --- | --- | ---: | ---: | ---: | ---: | --- |")
         for de in pm["domains"]:
             readme.append(
-                f"| **{de['title']}** | `{de['domain']}` | {de['count']} | {de['code_provable']} | {de['informal_only']} | {de['diamond_s3']} | {de['focus']} |"
+                f"| **{de['title']}** | [`{de['domain']}.yaml`]({de['path']}) | {de['count']} | {de['code_provable']} | {de['informal_only']} | {de['diamond_s3']} | {de['focus']} |"
             )
         readme.append("")
         readme.append("</details>")
         readme.append("")
 
     readme += [
-        "## Repository Layout (Pure Data + Runtime Compiler)",
+        "## Repository Layout (Pure YAML Data Only)",
         "",
         "```text",
         "negative-space/",
         "├── data/",
-        f"│   ├── diamond.jsonl        # {len(diamonds):,} counter-intuitive Diamond S3 walls only (agent fast-scan concentrate)",
-        f"│   ├── code_provable.jsonl  # {len(code_provable_rows):,} code-provable walls tagged with 13 executable proof harnesses",
-        f"│   ├── informal.jsonl       # {len(informal_rows):,} irreducible informal-only postmortem/court/SEC/FDA/org walls",
-        f"│   ├── constraints.jsonl    # {len(enriched):,} unified 100% primary-blood corpus (0% Wikipedia, {PURGED_OBVIOUS_COUNT:,} obvious purged)",
-        f"│   ├── oracle_routes.jsonl  # {len(oracles):,} offloaded static-analyzer rules routed to {oracle_tools_count} deterministic CLI tools",
-        "│   ├── tree_maps.json       # Decision-tree stage & STPA failure-mode mappings for flagship Experience Trees",
-        "│   └── manifest.json        # Compact taxonomy, epistemic split & Diamond S3 stats",
-        "├── trees/                   # Flagship Domain Experience Trees (Metrics Tree / Minimal Criterion + STPA tags)",
-        "├── src/negspace/            # Zero-dependency SQLite FTS5 engine, Spatio-Temporal YAML compiler & agent exporter",
-        "├── skill/SKILL.md           # Drop-in agent skill (Three-Layer Epistemic Rule + Draft -> Hybrid Prosecutor -> Repair)",
+        f"│   ├── domains/*.yaml       # {len(domain_docs)} canonical domain YAML files ({total:,} primary-blood walls, Diamond S3 sorted first)",
+        f"│   ├── oracles.yaml         # {oracle_count:,} offloaded static-analyzer rules grouped by {oracle_tools_count} deterministic CLI tools",
+        "│   └── index.yaml           # Compact always-on map (<170 lines) of every domain, tree & count",
+        f"├── trees/                   # {len(built_trees)} flagship Experience Trees in native nested YAML (stage -> criterion -> walls[])",
+        "├── skill/SKILL.md           # Drop-in pure-YAML agent skill (Three-Layer Epistemic Rule + native rg/yq recipes)",
         "├── scripts/",
-        "│   ├── build.py             # Rebuilds splits, EPISTEMIC_AUDIT.md, manifest.json, README.md & llms.txt",
-        "│   ├── build_trees.py       # Rebuilds flagship Domain Experience Trees from constraints.jsonl + tree_maps.json",
+        "│   ├── build.py             # Rebuilds data/index.yaml, trees/*.yaml, EPISTEMIC_AUDIT.md, README.md & llms.txt",
         "│   ├── harvest_yt.py        # Batch YouTube practitioner harvester (`yt-dlp` + proxy rotation + dedup)",
-        "│   └── verify.py            # Strict CI check (schema, epistemic parity, YAML validity, anti-injection hygiene)",
+        "│   └── verify.py            # Strict CI check (100% YAML syntax via CSafeLoader, schema, epistemic parity, anti-injection)",
         "├── THESIS.md                # Unified thesis: Metrics Tree + Negative Space, Minimal Criterion, AlphaEvolve Gap & QUACQ",
         "├── EPISTEMIC_AUDIT.md       # Full 3-layer epistemic breakdown across 13 harnesses & 85 domains",
         "├── BENCHMARK.md             # Honest blind A/B/C + Paired CRN empirical evaluation",
         "├── SOURCES.md               # Verified open registry of primary-blood failure archives & prior art",
-        "├── llms.txt                 # Agent-ready subdomain-indexed map",
-        "└── pyproject.toml",
+        "└── llms.txt                 # Agent-ready subdomain-indexed map",
         "```",
         "",
-        "## Schema (`data/constraints.jsonl`)",
+        "## Schema (`data/domains/<domain>.yaml`)",
         "",
-        "```json",
-        "{",
-        '  "id": "CRYPTO-041",',
-        '  "pillar": "01-computing-and-math",',
-        '  "domain": "cryptography_math_protocols",',
-        '  "subdomain": "fiat_shamir_frozen_heart",',
-        '  "signal_tier": "S",',
-        '  "source_kind": "primary_blood",',
-        '  "verifiability": "partial_sim",',
-        '  "proof_mode": "code_provable",',
-        '  "proof_harness": "zk_circuit_poc",',
-        '  "surprisal": 3,',
-        '  "scope": "spec",',
-        '  "dont": "NEVER omit public inputs or initial commitment elements from the Fiat-Shamir transcript hash before deriving challenge scalars.",',
-        '  "when": "Compiling an interactive zero-knowledge proof (Bulletproofs, Plonk, Girault) into a non-interactive proof via Fiat-Shamir.",',
-        '  "why_it_breaks": "A malicious prover can compute challenge values first and forge valid-looking proofs for arbitrary false statements without knowing a witness.",',
-        '  "proof": "Trail of Bits Frozen Heart vulnerability disclosure across Bulletproofs, Plonk, and Girault implementations.",',
-        '  "source_url": "https://blog.trailofbits.com/2022/04/13/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/"',
-        "}",
+        "```yaml",
+        "domain: cryptography_math_protocols",
+        "pillar: 01-computing-and-math",
+        "title: Cryptographic Protocols, ZK & MPC",
+        "walls:",
+        "  - id: CRYPTO-041",
+        "    subdomain: fiat_shamir_frozen_heart",
+        "    tier: S",
+        "    surprisal: 3",
+        "    scope: spec",
+        "    proof_mode: code_provable",
+        "    harness: zk_circuit_poc",
+        "    stage: 05_zk_circuits_fiat_shamir",
+        "    stpa: omitted",
+        "    if: Compiling an interactive zero-knowledge proof (Bulletproofs, Plonk, Girault) into a non-interactive proof via Fiat-Shamir.",
+        "    forbid: NEVER omit public inputs or initial commitment elements from the Fiat-Shamir transcript hash before deriving challenge scalars.",
+        "    unless: Protocol runs interactively with a live verifier sending fresh uniform random challenges after receiving all commitments.",
+        "    instead: Bind domain separator, circuit VK, all public inputs, and every round commitment sequentially into a structured transcript (e.g., Merlin/Sponge) before squeezing challenges.",
+        "    why: A malicious prover can compute challenge values first and forge valid-looking proofs for arbitrary false statements without knowing a witness.",
+        "    proof: Trail of Bits Frozen Heart vulnerability disclosure across Bulletproofs, Plonk, and Girault implementations.",
+        "    src: https://blog.trailofbits.com/2022/04/13/part-1-coordinated-disclosure-of-vulnerabilities-affecting-girault-bulletproofs-and-plonk/",
         "```",
         "",
         "## Verification & License",
         "",
-        "Run `python3 scripts/verify.py` to enforce valid `proof_mode` / `proof_harness` tagging, exact row-count parity across `constraints.jsonl`, `code_provable.jsonl`, `informal.jsonl`, `diamond.jsonl`, and `oracle_routes.jsonl`, zero Captain-Obvious (`surprisal=1`) leaks, zero Wikipedia leaks, zero static-oracle leaks, anti-injection Unicode/HTML hygiene, valid YAML compilation, unique IDs, and 100% domain coverage across `EPISTEMIC_AUDIT.md`, `manifest.json`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).",
+        "Run `python3 scripts/verify.py` to enforce 100% valid YAML parsing across all 85 domain files, `data/oracles.yaml`, `data/index.yaml`, and `trees/*.yaml`, strict epistemic `proof_mode` / `harness` tagging, zero Captain-Obvious (`surprisal=1`) leaks, zero Wikipedia leaks, zero static-oracle leaks, anti-injection Unicode/HTML hygiene, unique IDs, and 100% link parity across `EPISTEMIC_AUDIT.md`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).",
     ]
     (ROOT / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
     print(
-        f"REBUILT v3.4.0 PURE-DATA CORPUS: {len(enriched):,} 100% primary-blood walls "
-        f"({cp_count:,} code_provable [{cp_pct}%] + {inf_count:,} informal_only [{inf_pct}%] | {s3_count:,} Diamond S3) + "
-        f"{len(oracles):,} Layer-0 static oracle routes across {oracle_tools_count} tools ({unique_urls:,} unique URLs)"
+        f"REBUILT PURE-YAML CORPUS: {total:,} 100% primary-blood walls across {len(domain_docs)} YAML files "
+        f"({cp_count:,} code_provable [{cp_pct}%] + {inf_count:,} informal_only [{inf_pct}%] | {s3_count:,} Diamond S3 | "
+        f"unless:{with_unless} | instead:{with_instead} | multi:{multi_confirmed}) + "
+        f"{oracle_count:,} Layer-0 oracles across {oracle_tools_count} tools + {len(built_trees)} YAML trees ({len(unique_urls):,} unique URLs)"
     )
-    for pm in manifest_pillars:
-        print(
-            f"  {pm['slug']:30s} : {len(pm['domains']):2d} domains, {pm['count']:4d} walls "
-            f"(code_provable: {pm['code_provable']:4d} | informal: {pm['informal_only']:4d} | S3: {pm['diamond_s3']:3d})"
-        )
 
 
 if __name__ == "__main__":
