@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Strict CI integrity verifier for negative-space v3.0 (3-way epistemic partition)."""
+"""Strict CI integrity verifier for negative-space v3.4.0 (pure data + YAML compiler + anti-injection hygiene)."""
 from __future__ import annotations
 
 import json
@@ -9,6 +9,16 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+
+from negspace.corpus import (  # noqa: E402
+    format_cage_yaml,
+    query_cage,
+    render_claude_rule,
+    render_cursor_mdc,
+    render_skill_md,
+)
+
 DATA_JSONL = ROOT / "data" / "constraints.jsonl"
 CODE_PROVABLE_JSONL = ROOT / "data" / "code_provable.jsonl"
 INFORMAL_JSONL = ROOT / "data" / "informal.jsonl"
@@ -18,6 +28,11 @@ MANIFEST = ROOT / "data" / "manifest.json"
 README = ROOT / "README.md"
 LLMS = ROOT / "llms.txt"
 EPISTEMIC_AUDIT = ROOT / "EPISTEMIC_AUDIT.md"
+
+# Anti-AI-Hulud security gate: reject hidden Unicode tags, BiDi overrides, zero-width smuggling, and HTML comment payloads
+FORBIDDEN_INJECTION_RE = re.compile(
+    r"[\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF\U000E0000-\U000E007F]|<!--"
+)
 
 REQUIRED = {
     "id",
@@ -152,30 +167,98 @@ def main() -> None:
     ltxt = LLMS.read_text(encoding="utf-8")
     etx = EPISTEMIC_AUDIT.read_text(encoding="utf-8") if EPISTEMIC_AUDIT.exists() else ""
 
+    if (ROOT / "domains").exists():
+        errors.append("Redundant domains/ Markdown mirror directory still exists — pure-data repo stores data/*.jsonl only.")
+
     manifest_doms: set[str] = set()
     for pm in manifest.get("pillars", []):
-        p_readme = ROOT / "domains" / pm["slug"] / "README.md"
-        if not p_readme.exists():
-            errors.append(f"Missing {p_readme}")
         for de in pm.get("domains", []):
             dom = de["domain"]
             manifest_doms.add(dom)
-            dp = ROOT / de["path"]
-            if not dp.exists():
-                errors.append(f"Missing {de['path']}")
-                continue
-            found_ids = re.findall(r"^### `([A-Z]+-\d+)`", dp.read_text(encoding="utf-8"), re.M)
-            if len(found_ids) != by_dom[dom]:
-                errors.append(f"{de['path']} has {len(found_ids)} entries, expected {by_dom[dom]}")
-            if de["path"] not in rtxt:
-                errors.append(f"README.md missing link to {de['path']}")
-            if de["path"] not in ltxt:
-                errors.append(f"llms.txt missing link to {de['path']}")
-            if de["path"] not in etx:
-                errors.append(f"EPISTEMIC_AUDIT.md missing link to {de['path']}")
+            if f"`{dom}`" not in rtxt:
+                errors.append(f"README.md missing domain slug `{dom}`")
+            if f"`{dom}`" not in ltxt:
+                errors.append(f"llms.txt missing domain slug `{dom}`")
+            if f"`{dom}`" not in etx:
+                errors.append(f"EPISTEMIC_AUDIT.md missing domain slug `{dom}`")
 
     if manifest_doms != set(by_dom.keys()):
         errors.append(f"Domain set mismatch: manifest={len(manifest_doms)} vs jsonl={len(by_dom)}")
+
+    # Anti-AI-Hulud hygiene check: zero hidden Unicode tags, BiDi overrides, zero-width smuggling, or HTML comments
+    for scan_path in (DATA_JSONL, ORACLE_JSONL, ROOT / "skill" / "SKILL.md"):
+        raw_txt = scan_path.read_text(encoding="utf-8")
+        m = FORBIDDEN_INJECTION_RE.search(raw_txt)
+        if m:
+            errors.append(f"Forbidden hidden Unicode / HTML comment token {m.group(0)!r} found in {scan_path.name}")
+
+    # Spatio-Temporal YAML Compiler & Agent Exporter smoke verification
+    sample_cage = query_cage(
+        goal="SaaS checkout waitlist and subscription pricing",
+        domains=["sales"],
+        stage="pricing",
+        top_k=12,
+        root=ROOT,
+    )
+    if not sample_cage["walls"]:
+        errors.append("Spatio-Temporal query_cage returned 0 walls for sales/pricing")
+    else:
+        y_wrapped = format_cage_yaml(
+            sample_cage["walls"],
+            sample_cage["deterministic_oracles"],
+            goal="SaaS pricing",
+            stage="pricing",
+            wrapped=True,
+        )
+        if not (y_wrapped.startswith("<constraints ") and y_wrapped.endswith("</constraints>")):
+            errors.append("format_cage_yaml missing <constraints>...</constraints> wrapper")
+        y_raw = format_cage_yaml(
+            sample_cage["walls"],
+            sample_cage["deterministic_oracles"],
+            goal="SaaS pricing",
+            stage="pricing",
+            wrapped=False,
+        )
+        try:
+            import yaml  # type: ignore
+
+            loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+            parsed = yaml.load(y_raw, Loader=loader)
+            if not isinstance(parsed, dict) or len(parsed.get("walls") or []) != len(sample_cage["walls"]):
+                errors.append("PyYAML parse mismatch on compiled cage YAML")
+            # Validate YAML serialization across EVERY wall in the corpus (full 12k+ safety check)
+            all_yaml = format_cage_yaml(rows, [], wrapped=False)
+            parsed_all = yaml.load(all_yaml, Loader=loader)
+            if not isinstance(parsed_all, dict) or len(parsed_all.get("walls") or []) != len(rows):
+                errors.append("Full-corpus YAML round-trip count mismatch")
+        except ImportError:
+            pass
+
+        claude_md = render_claude_rule(
+            sample_cage["walls"], sample_cage["deterministic_oracles"], title="sales", paths=["**/*.ts"]
+        )
+        cursor_mdc = render_cursor_mdc(
+            sample_cage["walls"], sample_cage["deterministic_oracles"], title="sales", globs=["**/*.ts"]
+        )
+        skill_md = render_skill_md(
+            sample_cage["walls"], sample_cage["deterministic_oracles"], skill_name="negspace-sales", title="sales", domains=["sales"]
+        )
+        if "paths:" not in claude_md or "<constraints " not in claude_md:
+            errors.append("render_claude_rule missing YAML paths: or <constraints>")
+        if "globs:" not in cursor_mdc or "alwaysApply: false" not in cursor_mdc:
+            errors.append("render_cursor_mdc missing YAML globs: or alwaysApply:")
+        if "name: negspace-sales" not in skill_md or "description:" not in skill_md:
+            errors.append("render_skill_md missing YAML frontmatter name/description")
+        try:
+            import yaml  # type: ignore
+
+            loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+            for label, doc_txt in (("claude-rules", claude_md), ("cursor-mdc", cursor_mdc), ("skill", skill_md)):
+                parts = doc_txt.split("---\n", 2)
+                if len(parts) < 3 or not isinstance(yaml.load(parts[1], Loader=loader), dict):
+                    errors.append(f"Invalid YAML frontmatter in {label}")
+        except ImportError:
+            pass
 
     for required_doc in ("THESIS.md", "SOURCES.md", "BENCHMARK.md", "EPISTEMIC_AUDIT.md", "trees/README.md", "skill/SKILL.md"):
         if not (ROOT / required_doc).exists():
@@ -192,10 +275,10 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"ALL CHECKS PASSED (v3.3.0): {len(rows):,} 100% primary-blood walls "
+        f"ALL CHECKS PASSED (v3.4.0): {len(rows):,} 100% primary-blood walls "
         f"({len(cp_rows):,} code_provable in code_provable.jsonl + {len(inf_rows):,} informal_only in informal.jsonl | "
         f"{len(diamonds):,} Diamond S3 in diamond.jsonl) + {len(oracles):,} Layer-0 CLI oracle routes "
-        f"across {len(by_dom)} domains in {len(manifest['pillars'])} pillars + zero Wikipedia + clean root."
+        f"across {len(by_dom)} domains in {len(manifest['pillars'])} pillars + pure data (no domains/ bloat) + anti-injection & YAML verified."
     )
 
 

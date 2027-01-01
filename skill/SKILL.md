@@ -18,15 +18,15 @@ In blind A/B/C testing, naive Cage-First scored *below* 1-turn Vanilla (`16.5` v
 ## Workflow
 
 ### 1. Check Layer 0 Oracles & Draft Core Architecture
-Run `negspace cage "<goal>" --scope spec --top 8` (or query `data/diamond.jsonl`, `data/code_provable.jsonl`, `data/informal.jsonl` directly with `rg` / `duckdb`):
-- If `deterministic_oracles` returns CLI tools (`slither`, `squawk`, `shellcheck`, `miri`, `tsan`, etc.), commit to running them directly on the implementation.
+Run the Spatio-Temporal YAML Compiler (`negspace cage "<goal>" --scope spec --top 12`, default output is tight YAML wrapped in `<constraints>...</constraints>` — or grep `data/diamond.jsonl`, `data/code_provable.jsonl`, `data/informal.jsonl` directly with `rg` / `duckdb`):
+- If `run_oracles_first` returns CLI tools (`slither`, `squawk`, `shellcheck`, `miri`, `tsan`, etc.), commit to running them directly on the implementation.
 - Draft a complete, coherent, practically deployable core design first without obsessing over narrow scars.
 
 ### 2. Run Hybrid Negative-Space Prosecution (`negspace loop`)
-Run `negspace loop "<goal>" --scope spec --top 8 --mode prompt` and attack the draft on THREE axes simultaneously:
+Run `negspace loop "<goal>" --scope spec --top 12 --mode prompt` and attack the draft on THREE axes simultaneously:
 1. **Unconstrained Open Audit:** Catch every general architectural, legal, security, economic, coherence, and deployability flaw.
-2. **Code-Provable Verification (`CODE-PROVABLE:<harness>`):** When a triggered scar is code-provable (e.g. `lean4_math`, `z3_smt`, `zk_circuit_poc`, `crypto_poc_script`, `tla_dst_chaos`, `physics_fea_sim`, `sql_db_repro`), write and run a minimal executable test/model/PoC to verify the invariant deterministically.
-3. **Informal-Only Blind-Spot Check (`INFORMAL-ONLY`):** Inspect retrieved `primary_blood` scars (plus any project-local `.negspace/local.jsonl` scars). ONLY flag a scar whose `WHEN` regime genuinely triggers on this draft AND whose fix is practically buildable. Ignore inapplicable walls.
+2. **Code-Provable Verification (`code_provable:<harness>`):** When a triggered scar is code-provable (e.g. `lean4_math`, `z3_smt`, `zk_circuit_poc`, `crypto_poc_script`, `tla_dst_chaos`, `physics_fea_sim`, `sql_db_repro`), write and run a minimal executable test/model/PoC to verify the invariant deterministically.
+3. **Informal-Only Blind-Spot Check (`informal_only`):** Inspect retrieved `primary_blood` scars (plus any project-local `.negspace/local.jsonl` scars). ONLY flag a scar whose `if` regime genuinely triggers on this draft AND whose fix is practically buildable. Ignore inapplicable walls.
 
 ### 3. Structural Repair
 Rewrite the design so every real kill is structurally neutralized without dropping baseline fundamentals or introducing contradictions.
@@ -39,8 +39,20 @@ Whenever a real outage, failed experiment, deal rejection, or customer bug revea
 ## Direct CLI / Bash Usage (Zero Dependencies)
 
 ```bash
+# Direct grep over pure canonical JSONL data
 rg -i "fiat-shamir|ckks|disintermediation|fsync" data/diamond.jsonl
-negspace cage "<goal>" --scope spec --top 8
-negspace cage "<goal>" --proof-mode code_provable --top 8
-negspace loop "<goal>" --scope spec --top 8 --mode prompt
+
+# Spatio-Temporal YAML Compiler (default: top 12 walls wrapped in <constraints>...</constraints>)
+negspace cage "<goal>" --scope spec --top 12
+negspace cage "<goal>" --domain sales --stage pricing --compact --top 12
+negspace cage "<goal>" --proof-mode code_provable --top 10
+
+# One-command agent rule/skill export (Claude Code, Cursor, AAIF SKILL.md)
+negspace export --target claude-rules --domain defi_web3_smart_contracts --paths "**/*.sol" --out-dir .
+negspace export --target cursor-mdc   --domain databases_storage_internals --globs "**/*.sql" --out-dir .
+negspace export --target skill        --domain sales --stage pricing --out-dir .
+negspace export --target all          --domain cryptography_math_protocols --stage zk_circuits --out-dir .
+
+# Proven Draft -> Hybrid Prosecutor -> Repair loop
+negspace loop "<goal>" --scope spec --top 10 --mode prompt
 ```

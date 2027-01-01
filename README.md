@@ -34,37 +34,40 @@ We ran two strictly blind (`pro`-judged, anonymized X/Y/Z, stripped wall IDs) be
 - **Experiment 2 (Paired CRN, identical Turn-1 draft, equal 3-call compute & ~685-word budget) validated `Draft → Hybrid Negative-Space Prosecutor → Repair`:** recovered **`+9.7 pts` (`16.5 → 26.2`)**, crushed Vanilla (`26.2` vs `21.3`), tied full open Self-Critique **`5–5`** (`26.2` vs `26.4`), **beat Self-Critique on Coherence (`6.3` vs `5.8`) and Deployability (`6.1` vs `5.9`)**, and won by **`+10` / `+5` / `+5`** in high-scar regulatory/financial/pharma regimes (SEC Turnaround, Pharma GMP, Cross-Border Tax/Equity).
 - `negspace loop` and [`skill/SKILL.md`](skill/SKILL.md) implement this proven **Draft → Hybrid Prosecutor → Repair** workflow by default.
 
-## Quickstart (Direct `rg` / `duckdb` + Zero-Dependency SQLite FTS5 CLI)
+## Quickstart: Pure Data (`rg` / `duckdb`) + Spatio-Temporal YAML Compiler & Agent Exporter
 
-No embeddings, no vector DBs, no MCP server bloat — flat JSONL slices plus a stdlib SQLite FTS5 CLI (`<15 ms` warm queries):
+Pure canonical JSONL data (no 85-file Markdown mirror bloat, no embeddings, no MCP server) + a zero-dependency SQLite FTS5 **Spatio-Temporal Runtime Compiler** (`<15 ms` warm queries) that emits focused **10–15 wall YAML guides wrapped in `<constraints>...</constraints>`** (avoiding IFScale / ETH Zurich context rot) and exports drop-in rule packs for Claude Code, Cursor, and AAIF Skills in one command:
 
 ```bash
 git clone https://github.com/chiefautism/negative-space.git && cd negative-space
 pip install -e .   # optional (or run `PYTHONPATH=src python3 -m negspace`)
 
-# 0. Direct agent bash / rg / duckdb queries over exact epistemic slices
+# 0. Direct agent grep / duckdb over pure canonical JSONL slices
 rg -i "fiat-shamir|ckks|halo2|disintermediation|fsync" data/diamond.jsonl
 duckdb -c "SELECT proof_harness, count(*) FROM 'data/code_provable.jsonl' GROUP BY 1 ORDER BY 2 DESC;"
 duckdb -c "SELECT id, domain, dont FROM 'data/informal.jsonl' WHERE surprisal = 3 AND domain = 'law_contracts' LIMIT 15;"
 
-# 1. Compile a Constraint Cage filtered by epistemic layer (code-provable vs informal-only)
-negspace cage "ZK circuit Fiat-Shamir transcript under-constrained witness" --proof-mode code_provable --top 8
-negspace cage "B2B enterprise SaaS pricing, M&A earnout, and cross-border PE tax" --proof-mode informal_only --scope spec --top 8
-negspace cage "Solidity staking vault division rounding and Postgres migration locking" --top 8
+# 1. Spatio-Temporal Runtime Compiler (default: tight YAML wrapped in <constraints>...</constraints>)
+negspace cage "ZK circuit Fiat-Shamir transcript under-constrained witness" --proof-mode code_provable --top 12
+negspace cage "B2B SaaS checkout waitlist and subscription pricing" --domain sales --stage pricing --compact --top 12
+negspace cage "Solidity staking vault division rounding and Postgres migration locking" --format yaml --top 10
 
-# 2. Generate the proven 3-step Draft -> Hybrid Negative-Space Prosecutor -> Repair pack
-negspace loop "Design a cloud encrypted medical ML inference API" --scope spec --top 8 --mode prompt
-negspace loop "Design a distressed hardware turnaround bridge" --proof-mode informal_only --scope spec --top 8 --mode claude
+# 2. One-command export to Claude Code (.claude/rules/*.md), Cursor (.cursor/rules/*.mdc), and AAIF SKILL.md
+negspace export --target claude-rules --domain defi_web3_smart_contracts --goal "vault oracle & ERC20" --paths "**/*.sol" --out-dir .
+negspace export --target cursor-mdc   --domain databases_storage_internals --goal "Postgres migrations & MVCC" --globs "**/*.sql" --out-dir .
+negspace export --target skill        --domain sales --stage pricing --goal "B2B SaaS pricing" --out-dir .
+negspace export --target all          --domain cryptography_math_protocols --stage zk_circuits --out-dir .
 
-# 2b. Active Constraint Acquisition (QUACQ) + Goldratt/TRIZ breakthrough interrogation pack
-negspace elicit "Optimize B2B SaaS pricing from $50k to $500k ACV" --metric "Net New ARR & NRR" --domain sales
-negspace elicit "First-date pacing and attraction calibration" --no-metric --domain dating_social
+# 3. Proven 3-step Draft -> Hybrid Negative-Space Prosecutor -> Repair loop
+negspace loop "Design a cloud encrypted medical ML inference API" --scope spec --top 10 --mode prompt
+negspace loop "Design a distressed hardware turnaround bridge" --proof-mode informal_only --scope spec --top 10 --mode claude
 
-# 3. Query offloaded Layer 0 CLI oracle routes directly
-negspace oracles
+# 4. Active Constraint Acquisition (QUACQ) + Goldratt/TRIZ breakthrough interrogation pack
+negspace elicit "Optimize B2B SaaS pricing from $50k to $500k ACV" --metric "Net New ARR & NRR" --domain sales --stage pricing
+negspace elicit "First-date pacing and attraction calibration" --no-metric --domain dating_social --stage texting
+
+# 5. Layer-0 CLI oracles & project-local CEGIS memory
 negspace oracles "Rust unsafe pointer aliasing and shell word splitting"
-
-# 4. Project-local CEGIS memory: record an incident your repo hit so agents never repeat it
 negspace add --local --domain programming --subdomain cache_stampede --tier S --surprisal 3 \
   --proof-mode code_provable --harness tla_dst_chaos \
   --dont "..." --when "..." --why "..." --proof "..." --source-url "local://postmortem-42"
@@ -72,151 +75,151 @@ negspace add --local --domain programming --subdomain cache_stampede --tier S --
 
 Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory for automatic **Three-Layer Epistemic Rule** enforcement.
 
-## Browse All 85 Domains (6 Pillars)
+## All 85 Domains (6 Pillars — Query via `rg` or `--domain <slug>`)
 
-| Pillar | Directory | Domains | Walls | Code-Provable | Informal-Only | Diamond S3 | Scope |
+| Pillar | Slug | Domains | Walls | Code-Provable | Informal-Only | Diamond S3 | Scope |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Computing, Math & Security** | [`domains/01-computing-and-math/`](domains/01-computing-and-math/README.md) | 15 | **3,407** | 2,384 (70.0%) | 1,023 | 870 | Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks |
-| **Engineering, Hardware & Physical World** | [`domains/02-engineering-and-physical/`](domains/02-engineering-and-physical/README.md) | 23 | **2,896** | 599 (20.7%) | 2,297 | 630 | Space, aviation, robotics, optics, VLSI, electrical, grids, oil/gas, chemistry, metallurgy, mining, auto, rail, maritime, real estate & crisis physics |
-| **Business, Finance, Sales & Law** | [`domains/03-business-and-markets/`](domains/03-business-and-markets/README.md) | 16 | **2,819** | 191 (6.8%) | 2,628 | 692 | SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes |
-| **Strategy, Game Theory & Institutions** | [`domains/04-strategy-and-institutions/`](domains/04-strategy-and-institutions/README.md) | 8 | **720** | 219 (30.4%) | 501 | 194 | Macroeconomics, governance, intelligence/OSINT, game theory, poker/risk, chess/esports, military strategy & formal logic |
-| **Media, Communication & Craft** | [`domains/05-media-and-craft/`](domains/05-media-and-craft/README.md) | 10 | **934** | 147 (15.7%) | 787 | 159 | Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid |
-| **Biology, Medicine & Human Dynamics** | [`domains/06-biology-and-human/`](domains/06-biology-and-human/README.md) | 13 | **1,617** | 27 (1.7%) | 1,590 | 271 | Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social |
+| **Computing, Math & Security** | `01-computing-and-math` | 15 | **3,407** | 2,384 (70.0%) | 1,023 | 870 | Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks |
+| **Engineering, Hardware & Physical World** | `02-engineering-and-physical` | 23 | **2,896** | 599 (20.7%) | 2,297 | 630 | Space, aviation, robotics, optics, VLSI, electrical, grids, oil/gas, chemistry, metallurgy, mining, auto, rail, maritime, real estate & crisis physics |
+| **Business, Finance, Sales & Law** | `03-business-and-markets` | 16 | **2,819** | 191 (6.8%) | 2,628 | 692 | SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes |
+| **Strategy, Game Theory & Institutions** | `04-strategy-and-institutions` | 8 | **720** | 219 (30.4%) | 501 | 194 | Macroeconomics, governance, intelligence/OSINT, game theory, poker/risk, chess/esports, military strategy & formal logic |
+| **Media, Communication & Craft** | `05-media-and-craft` | 10 | **934** | 147 (15.7%) | 787 | 159 | Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid |
+| **Biology, Medicine & Human Dynamics** | `06-biology-and-human` | 13 | **1,617** | 27 (1.7%) | 1,590 | 271 | Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social |
 
 <details>
 <summary><strong>Computing, Math & Security</strong> — 15 domains · 3,407 walls (2,384 code-provable · 1,023 informal · 870 Diamond S3)</summary>
 
-| Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
-| --- | ---: | ---: | ---: | ---: | --- |
-| [Mathematics, Statistics & Optimization](domains/01-computing-and-math/math.md) | 317 | 302 | 15 | 122 | Counterexamples, paradoxes, false-proof obstructions & numerical traps |
-| [Programming & Distributed Systems](domains/01-computing-and-math/programming.md) | 252 | 123 | 129 | 45 | Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency |
-| [Database Internals & Storage](domains/01-computing-and-math/databases-storage.md) | 335 | 294 | 41 | 94 | Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM |
-| [Cloud Infrastructure & SRE Outages](domains/01-computing-and-math/cloud-sre.md) | 224 | 107 | 117 | 58 | CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure |
-| [Compilers, UB & Formal Verification](domains/01-computing-and-math/compilers-ub.md) | 301 | 212 | 89 | 88 | Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes |
-| [GPU Kernels, HPC & ML Infra](domains/01-computing-and-math/gpu-hpc.md) | 117 | 78 | 39 | 22 | Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption |
-| [Cybersecurity, AppSec & OpSec](domains/01-computing-and-math/security-opsec.md) | 411 | 252 | 159 | 94 | OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain |
-| [Cryptographic Protocols, ZK & MPC](domains/01-computing-and-math/crypto-protocols.md) | 460 | 437 | 23 | 130 | Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs |
-| [Social Engineering & Corporate Fraud](domains/01-computing-and-math/fraud-social-eng.md) | 87 | 11 | 76 | 24 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
-| [DeFi, Smart Contracts & MEV](domains/01-computing-and-math/defi-smart-contracts.md) | 225 | 195 | 30 | 66 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
-| [AI, Machine Learning & Data Science](domains/01-computing-and-math/ai-ml-data.md) | 285 | 183 | 102 | 41 | Data leakage, reward hacking, benchmark Goodharting, model collapse & drift |
-| [Networking, BGP, DNS, TCP & RF](domains/01-computing-and-math/networking-bgp-rf.md) | 105 | 59 | 46 | 32 | BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading |
-| [Semiconductors, VLSI & ASIC Tape-Out](domains/01-computing-and-math/semiconductors-vlsi.md) | 110 | 74 | 36 | 25 | CDC metastability, hold-time violations, antenna effect, electromigration & yield |
-| [Embedded Systems, RTOS & IoT](domains/01-computing-and-math/embedded-firmware.md) | 99 | 53 | 46 | 17 | Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking |
-| [Open Source & Platform Governance](domains/01-computing-and-math/open-source-governance.md) | 79 | 4 | 75 | 12 | Maintainer burnout, XZ-style social engineering, license wars & bus factor |
+| Domain | `--domain` Slug | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Mathematics, Statistics & Optimization** | `math` | 317 | 302 | 15 | 122 | Counterexamples, paradoxes, false-proof obstructions & numerical traps |
+| **Programming & Distributed Systems** | `programming` | 252 | 123 | 129 | 45 | Outage postmortems, K8s, Postgres Don't-Do-This, FHE & concurrency |
+| **Database Internals & Storage** | `databases_storage_internals` | 335 | 294 | 41 | 94 | Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM |
+| **Cloud Infrastructure & SRE Outages** | `cloud_devops_sre_incidents` | 224 | 107 | 117 | 58 | CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure |
+| **Compilers, UB & Formal Verification** | `compilers_pl_formal_verification` | 301 | 212 | 89 | 88 | Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes |
+| **GPU Kernels, HPC & ML Infra** | `gpu_hpc_distributed_ml_infra` | 117 | 78 | 39 | 22 | Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption |
+| **Cybersecurity, AppSec & OpSec** | `security_opsec` | 411 | 252 | 159 | 94 | OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain |
+| **Cryptographic Protocols, ZK & MPC** | `cryptography_math_protocols` | 460 | 437 | 23 | 130 | Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs |
+| **Social Engineering & Corporate Fraud** | `cyber_social_engineering_fraud` | 87 | 11 | 76 | 24 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
+| **DeFi, Smart Contracts & MEV** | `defi_web3_smart_contracts` | 225 | 195 | 30 | 66 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
+| **AI, Machine Learning & Data Science** | `ai_ml_data` | 285 | 183 | 102 | 41 | Data leakage, reward hacking, benchmark Goodharting, model collapse & drift |
+| **Networking, BGP, DNS, TCP & RF** | `telecommunications_networking_rf` | 105 | 59 | 46 | 32 | BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading |
+| **Semiconductors, VLSI & ASIC Tape-Out** | `semiconductors_vlsi_asic` | 110 | 74 | 36 | 25 | CDC metastability, hold-time violations, antenna effect, electromigration & yield |
+| **Embedded Systems, RTOS & IoT** | `hardware_embedded_firmware` | 99 | 53 | 46 | 17 | Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking |
+| **Open Source & Platform Governance** | `open_source_communities_governance` | 79 | 4 | 75 | 12 | Maintainer burnout, XZ-style social engineering, license wars & bus factor |
 
 </details>
 
 <details>
 <summary><strong>Engineering, Hardware & Physical World</strong> — 23 domains · 2,896 walls (599 code-provable · 2,297 informal · 630 Diamond S3)</summary>
 
-| Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
-| --- | ---: | ---: | ---: | ---: | --- |
-| [Physics & Hard Engineering](domains/02-engineering-and-physical/physics-engineering.md) | 103 | 56 | 47 | 40 | Aerospace, civil, structural, nuclear, thermal & control-system disasters |
-| [Orbital Mechanics & Spacecraft](domains/02-engineering-and-physical/space-orbital.md) | 152 | 55 | 97 | 45 | Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics |
-| [Piloting, IFR/IMC & ATC](domains/02-engineering-and-physical/aviation-piloting.md) | 265 | 33 | 232 | 50 | Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion |
-| [Robotics, Control & Autonomous Vehicles](domains/02-engineering-and-physical/robotics-control.md) | 89 | 45 | 44 | 16 | Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real |
-| [Optics, Lasers & Photonics](domains/02-engineering-and-physical/optics-lasers.md) | 72 | 38 | 34 | 19 | Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing |
-| [Electrical Engineering & Thermal](domains/02-engineering-and-physical/electrical-hardware.md) | 103 | 53 | 50 | 21 | Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout |
-| [Power Grids, Blackouts & Dams](domains/02-engineering-and-physical/power-grids-dams.md) | 145 | 71 | 74 | 38 | Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures |
-| [Oil & Gas, Offshore & Pipelines](domains/02-engineering-and-physical/oil-gas-pipelines.md) | 78 | 9 | 69 | 23 | Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates |
-| [Chemistry & Industrial Process Safety](domains/02-engineering-and-physical/chemistry-process-safety.md) | 146 | 6 | 140 | 38 | US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities |
-| [Metallurgy, Welding & CNC Machining](domains/02-engineering-and-physical/metallurgy-cnc.md) | 116 | 16 | 100 | 23 | Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter |
-| [Mining, Tailings Dams & Geotech](domains/02-engineering-and-physical/mining-geotech.md) | 70 | 21 | 49 | 17 | Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence |
-| [Manufacturing & Medical Devices](domains/02-engineering-and-physical/manufacturing-devices.md) | 223 | 6 | 217 | 31 | FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps |
-| [Automotive Mechanics & NHTSA Recalls](domains/02-engineering-and-physical/automotive-nhtsa.md) | 129 | 11 | 118 | 14 | Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs |
-| [Railways, Signaling & Freight](domains/02-engineering-and-physical/rail-transit.md) | 71 | 28 | 43 | 17 | Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD |
-| [Naval Architecture & Shipping](domains/02-engineering-and-physical/maritime-naval.md) | 123 | 18 | 105 | 33 | Free surface effect, parametric rolling, bow-door capsizing & Vasa stability |
-| [Supply Chain & Logistics Operations](domains/02-engineering-and-physical/supply-chain-ops.md) | 161 | 19 | 142 | 38 | Cascading failures, JIT fragility, human factors, CRM & single points of failure |
-| [Procurement & Vendor Management](domains/02-engineering-and-physical/procurement-vendors.md) | 103 | 4 | 99 | 28 | Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits |
-| [Real Estate & Construction](domains/02-engineering-and-physical/real-estate-construction.md) | 235 | 41 | 194 | 41 | Structural collapses, defective materials, liens, zoning & leveraged busts |
-| [Building Physics, Acoustics & HVAC](domains/02-engineering-and-physical/architecture-hvac.md) | 110 | 17 | 93 | 12 | Thermal bridging, dew-point condensation, Legionella, room modes & fire codes |
-| [Urban Planning & Civic Transit](domains/02-engineering-and-physical/urban-planning.md) | 105 | 13 | 92 | 23 | Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects |
-| [Wildfire, Forestry & Hydrology](domains/02-engineering-and-physical/wildfire-hydrology.md) | 89 | 22 | 67 | 22 | Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence |
-| [Emergency Response & Crowd Physics](domains/02-engineering-and-physical/crisis-emergency.md) | 106 | 13 | 93 | 26 | Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires |
-| [Live Events, Festivals & Venues](domains/02-engineering-and-physical/live-events-venues.md) | 102 | 4 | 98 | 15 | Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability |
+| Domain | `--domain` Slug | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Physics & Hard Engineering** | `physics_engineering` | 103 | 56 | 47 | 40 | Aerospace, civil, structural, nuclear, thermal & control-system disasters |
+| **Orbital Mechanics & Spacecraft** | `space_aerospace_orbital` | 152 | 55 | 97 | 45 | Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics |
+| **Piloting, IFR/IMC & ATC** | `aviation_piloting_atc` | 265 | 33 | 232 | 50 | Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion |
+| **Robotics, Control & Autonomous Vehicles** | `robotics_control_drones` | 89 | 45 | 44 | 16 | Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real |
+| **Optics, Lasers & Photonics** | `optics_lasers_photonics` | 72 | 38 | 34 | 19 | Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing |
+| **Electrical Engineering & Thermal** | `energy_hardware_ee` | 103 | 53 | 50 | 21 | Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout |
+| **Power Grids, Blackouts & Dams** | `energy_grid_oil_renewables` | 145 | 71 | 74 | 38 | Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures |
+| **Oil & Gas, Offshore & Pipelines** | `oil_gas_offshore_pipelines` | 78 | 9 | 69 | 23 | Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates |
+| **Chemistry & Industrial Process Safety** | `chemistry_lab_industrial_safety` | 146 | 6 | 140 | 38 | US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities |
+| **Metallurgy, Welding & CNC Machining** | `metallurgy_welding_machining_cnc` | 116 | 16 | 100 | 23 | Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter |
+| **Mining, Tailings Dams & Geotech** | `mining_geology_tunneling` | 70 | 21 | 49 | 17 | Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence |
+| **Manufacturing & Medical Devices** | `manufacturing` | 223 | 6 | 217 | 31 | FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps |
+| **Automotive Mechanics & NHTSA Recalls** | `automotive_mechanics_transport` | 129 | 11 | 118 | 14 | Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs |
+| **Railways, Signaling & Freight** | `rail_transit_high_speed` | 71 | 28 | 43 | 17 | Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD |
+| **Naval Architecture & Shipping** | `maritime_naval_shipping` | 123 | 18 | 105 | 33 | Free surface effect, parametric rolling, bow-door capsizing & Vasa stability |
+| **Supply Chain & Logistics Operations** | `supply_chain_logistics` | 161 | 19 | 142 | 38 | Cascading failures, JIT fragility, human factors, CRM & single points of failure |
+| **Procurement & Vendor Management** | `supply_procurement_vendor_mgmt` | 103 | 4 | 99 | 28 | Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits |
+| **Real Estate & Construction** | `real_estate_construction` | 235 | 41 | 194 | 41 | Structural collapses, defective materials, liens, zoning & leveraged busts |
+| **Building Physics, Acoustics & HVAC** | `architecture_acoustics_hvac` | 110 | 17 | 93 | 12 | Thermal bridging, dew-point condensation, Legionella, room modes & fire codes |
+| **Urban Planning & Civic Transit** | `urban_planning_transport` | 105 | 13 | 92 | 23 | Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects |
+| **Wildfire, Forestry & Hydrology** | `forestry_wildfire_water_resources` | 89 | 22 | 67 | 22 | Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence |
+| **Emergency Response & Crowd Physics** | `crisis_emergency_disaster_response` | 106 | 13 | 93 | 26 | Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires |
+| **Live Events, Festivals & Venues** | `real_world_ops_events_venues` | 102 | 4 | 98 | 15 | Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability |
 
 </details>
 
 <details>
 <summary><strong>Business, Finance, Sales & Law</strong> — 16 domains · 2,819 walls (191 code-provable · 2,628 informal · 692 Diamond S3)</summary>
 
-| Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
-| --- | ---: | ---: | ---: | ---: | --- |
-| [Business & Chapter 11 Bankruptcies](domains/03-business-and-markets/bankruptcy-unit-econ.md) | 289 | 15 | 274 | 66 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
-| [Corporate Accounting & Tax Audits](domains/03-business-and-markets/accounting-forensics.md) | 180 | 4 | 176 | 62 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
-| [Venture Capital, Boards & M&A](domains/03-business-and-markets/vc-fundraising-ma.md) | 190 | 14 | 176 | 48 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
-| [E-Commerce & Marketplaces](domains/03-business-and-markets/marketplaces-ecommerce.md) | 118 | 17 | 101 | 27 | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
-| [Sales, Pricing & Negotiations](domains/03-business-and-markets/sales-pricing.md) | 258 | 13 | 245 | 42 | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
-| [Marketing, Branding & Growth](domains/03-business-and-markets/marketing-growth.md) | 189 | 0 | 189 | 37 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
-| [Product Design, UX & Human Factors](domains/03-business-and-markets/product-ux.md) | 134 | 3 | 131 | 32 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
-| [Restaurants, Retail & Franchising](domains/03-business-and-markets/retail-hospitality.md) | 122 | 1 | 121 | 14 | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
-| [Apparel, Textiles & Consumer Goods](domains/03-business-and-markets/apparel-cpg.md) | 122 | 14 | 108 | 18 | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
-| [Hiring, Management & Org Design](domains/03-business-and-markets/hiring-management.md) | 149 | 4 | 145 | 26 | Broken incentives, interview traps, retention killers & org pathologies |
-| [Law, Contracts & Corporate Governance](domains/03-business-and-markets/law-contracts.md) | 368 | 0 | 368 | 119 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
-| [Antitrust, Patents & Trademarks](domains/03-business-and-markets/antitrust-ip-patents.md) | 136 | 0 | 136 | 50 | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
-| [Investing, Trading & Financial Risk](domains/03-business-and-markets/investing-trading.md) | 203 | 69 | 134 | 56 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
-| [Insurance & Actuarial Risk](domains/03-business-and-markets/insurance-actuarial.md) | 150 | 30 | 120 | 43 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
-| [Personal Finance, Scams & Freelancing](domains/03-business-and-markets/personal-finance-freelance.md) | 118 | 7 | 111 | 17 | Predatory debt, scams, scope creep, non-payment & sequence-of-returns |
-| [Immigration, Visas & Global Taxes](domains/03-business-and-markets/immigration-global-tax.md) | 93 | 0 | 93 | 35 | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |
+| Domain | `--domain` Slug | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Business & Chapter 11 Bankruptcies** | `business_bankruptcy` | 289 | 15 | 274 | 66 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
+| **Corporate Accounting & Tax Audits** | `accounting_audit_forensics_tax` | 180 | 4 | 176 | 62 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
+| **Venture Capital, Boards & M&A** | `fundraising_vc_ma` | 190 | 14 | 176 | 48 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
+| **E-Commerce & Marketplaces** | `ecommerce_marketplaces_networks` | 118 | 17 | 101 | 27 | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
+| **Sales, Pricing & Negotiations** | `sales` | 258 | 13 | 245 | 42 | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
+| **Marketing, Branding & Growth** | `marketing` | 189 | 0 | 189 | 37 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
+| **Product Design, UX & Human Factors** | `product_ux_design` | 134 | 3 | 131 | 32 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
+| **Restaurants, Retail & Franchising** | `hospitality_retail_restaurants` | 122 | 1 | 121 | 14 | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
+| **Apparel, Textiles & Consumer Goods** | `fashion_textiles_apparel_consumer` | 122 | 14 | 108 | 18 | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
+| **Hiring, Management & Org Design** | `hiring_management` | 149 | 4 | 145 | 26 | Broken incentives, interview traps, retention killers & org pathologies |
+| **Law, Contracts & Corporate Governance** | `law_contracts` | 368 | 0 | 368 | 119 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
+| **Antitrust, Patents & Trademarks** | `antitrust_ip_patents_licensing` | 136 | 0 | 136 | 50 | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
+| **Investing, Trading & Financial Risk** | `investing_trading` | 203 | 69 | 134 | 56 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
+| **Insurance & Actuarial Risk** | `insurance_actuarial_underwriting` | 150 | 30 | 120 | 43 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
+| **Personal Finance, Scams & Freelancing** | `personal_finance_career` | 118 | 7 | 111 | 17 | Predatory debt, scams, scope creep, non-payment & sequence-of-returns |
+| **Immigration, Visas & Global Taxes** | `immigration_global_tax_mobility` | 93 | 0 | 93 | 35 | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |
 
 </details>
 
 <details>
 <summary><strong>Strategy, Game Theory & Institutions</strong> — 8 domains · 720 walls (219 code-provable · 501 informal · 194 Diamond S3)</summary>
 
-| Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
-| --- | ---: | ---: | ---: | ---: | --- |
-| [Macroeconomics & Public Policy](domains/04-strategy-and-institutions/macroeconomics-policy.md) | 127 | 32 | 95 | 33 | Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique |
-| [Governance, Diplomacy & Institutions](domains/04-strategy-and-institutions/diplomacy-governance.md) | 80 | 20 | 60 | 22 | Emergency-power capture, kleptocracy, sovereign defaults & voting traps |
-| [Intelligence, OSINT & Counterintel](domains/04-strategy-and-institutions/intelligence-osint.md) | 87 | 29 | 58 | 22 | Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse |
-| [Game Theory & Mechanism Design](domains/04-strategy-and-institutions/game-theory-strategy.md) | 148 | 48 | 100 | 47 | Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship |
-| [Poker, Betting & Tail Risk](domains/04-strategy-and-institutions/poker-decision-risk.md) | 83 | 39 | 44 | 18 | Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting |
-| [Chess, Esports & Competitive Play](domains/04-strategy-and-institutions/chess-esports.md) | 41 | 14 | 27 | 13 | Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep |
-| [Military Strategy & History](domains/04-strategy-and-institutions/military-geopolitics.md) | 89 | 5 | 84 | 17 | Victory disease, mission creep, overextension & historical collapses |
-| [Logic, Epistemology & Reasoning](domains/04-strategy-and-institutions/logic-epistemology.md) | 65 | 32 | 33 | 22 | Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy |
+| Domain | `--domain` Slug | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Macroeconomics & Public Policy** | `economics_macro_policy` | 127 | 32 | 95 | 33 | Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique |
+| **Governance, Diplomacy & Institutions** | `diplomacy_governance_institutions` | 80 | 20 | 60 | 22 | Emergency-power capture, kleptocracy, sovereign defaults & voting traps |
+| **Intelligence, OSINT & Counterintel** | `intelligence_osint_counterintel` | 87 | 29 | 58 | 22 | Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse |
+| **Game Theory & Mechanism Design** | `negotiation_game_theory` | 148 | 48 | 100 | 47 | Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship |
+| **Poker, Betting & Tail Risk** | `poker_betting_decision_under_risk` | 83 | 39 | 44 | 18 | Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting |
+| **Chess, Esports & Competitive Play** | `chess_esports_competitive_strategy` | 41 | 14 | 27 | 13 | Zugzwang, poisoned pawns, back-rank blunders, hope chess & power creep |
+| **Military Strategy & History** | `military_geopolitics` | 89 | 5 | 84 | 17 | Victory disease, mission creep, overextension & historical collapses |
+| **Logic, Epistemology & Reasoning** | `philosophy_epistemology_reasoning` | 65 | 32 | 33 | 22 | Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy |
 
 </details>
 
 <details>
 <summary><strong>Media, Communication & Craft</strong> — 10 domains · 934 walls (147 code-provable · 787 informal · 159 Diamond S3)</summary>
 
-| Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
-| --- | ---: | ---: | ---: | ---: | --- |
-| [Public Speaking & Rhetoric](domains/05-media-and-craft/public-speaking-rhetoric.md) | 59 | 7 | 52 | 11 | Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede |
-| [PR Crises & Reputation Warfare](domains/05-media-and-craft/pr-crisis-reputation.md) | 82 | 2 | 80 | 15 | Streisand traps, non-apologies, SLAPP backfires & fabrication scandals |
-| [Academic Research & Peer Review](domains/05-media-and-craft/academic-publishing.md) | 88 | 16 | 72 | 19 | HARKing, predatory journals, salami slicing, paper mills & replication crises |
-| [Game Dev, Film & Virtual Economies](domains/05-media-and-craft/gamedev-film-media.md) | 129 | 29 | 100 | 26 | Netcode cheats, virtual hyperinflation, development hell & box-office flops |
-| [Music Production & Audio Mastering](domains/05-media-and-craft/music-audio.md) | 90 | 22 | 68 | 18 | Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals |
-| [Film, Photography & Data Viz](domains/05-media-and-craft/film-photography-viz.md) | 163 | 9 | 154 | 16 | 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts |
-| [Writing, Storytelling & Craft](domains/05-media-and-craft/writing-storytelling.md) | 83 | 6 | 77 | 13 | Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees |
-| [Archival Decay & Conservation](domains/05-media-and-craft/archival-preservation.md) | 97 | 12 | 85 | 16 | Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot |
-| [Localization, Unicode & Culture](domains/05-media-and-craft/localization-culture.md) | 72 | 43 | 29 | 8 | Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms |
-| [Philanthropy, NGOs & Foreign Aid](domains/05-media-and-craft/philanthropy-aid.md) | 71 | 1 | 70 | 17 | PlayPump, Scared Straight backfire, free-goods market crush & overhead myths |
+| Domain | `--domain` Slug | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Public Speaking & Rhetoric** | `public_speaking_persuasion_debate` | 59 | 7 | 52 | 11 | Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede |
+| **PR Crises & Reputation Warfare** | `pr_crisis_journalism_reputation` | 82 | 2 | 80 | 15 | Streisand traps, non-apologies, SLAPP backfires & fabrication scandals |
+| **Academic Research & Peer Review** | `publishing_journalism_academic_research` | 88 | 16 | 72 | 19 | HARKing, predatory journals, salami slicing, paper mills & replication crises |
+| **Game Dev, Film & Virtual Economies** | `gamedev_media_creator` | 129 | 29 | 100 | 26 | Netcode cheats, virtual hyperinflation, development hell & box-office flops |
+| **Music Production & Audio Mastering** | `music_audio_production` | 90 | 22 | 68 | 18 | Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals |
+| **Film, Photography & Data Viz** | `photography_film_visual_design` | 163 | 9 | 154 | 16 | 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts |
+| **Writing, Storytelling & Craft** | `art_writing_craft_creativity` | 83 | 6 | 77 | 13 | Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees |
+| **Archival Decay & Conservation** | `archaeology_museums_archival_preservation` | 97 | 12 | 85 | 16 | Acidic paper, vinegar syndrome, nitrate fire, sticky-shed tape & bit rot |
+| **Localization, Unicode & Culture** | `linguistics_translation_cross_culture` | 72 | 43 | 29 | 8 | Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms |
+| **Philanthropy, NGOs & Foreign Aid** | `philanthropy_nonprofits_effective_aid` | 71 | 1 | 70 | 17 | PlayPump, Scared Straight backfire, free-goods market crush & overhead myths |
 
 </details>
 
 <details>
 <summary><strong>Biology, Medicine & Human Dynamics</strong> — 13 domains · 1,617 walls (27 code-provable · 1,590 informal · 271 Diamond S3)</summary>
 
-| Domain | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
-| --- | ---: | ---: | ---: | ---: | --- |
-| [Clinical Trials & Medicine](domains/06-biology-and-human/clinical-trials-medicine.md) | 162 | 16 | 146 | 41 | Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases |
-| [Surgery, Anesthesia & Diagnostics](domains/06-biology-and-human/surgery-diagnostics.md) | 220 | 2 | 218 | 31 | Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis |
-| [Dentistry, Ophthalmology & Derm](domains/06-biology-and-human/dental-ophth-derm.md) | 101 | 0 | 101 | 16 | Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal |
-| [Pharma Manufacturing & Wet-Lab](domains/06-biology-and-human/pharma-wetlab.md) | 108 | 0 | 108 | 25 | Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain |
-| [Veterinary, Pets & Livestock](domains/06-biology-and-human/veterinary-livestock.md) | 117 | 0 | 117 | 14 | Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity |
-| [Nutrition & Drug Interactions](domains/06-biology-and-human/nutrition-metabolism.md) | 78 | 0 | 78 | 17 | Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals |
-| [Food Safety, Agriculture & Ecology](domains/06-biology-and-human/food-agriculture-ecology.md) | 164 | 1 | 163 | 18 | Monoculture collapse, FDA food recalls, botulism & invasive species |
-| [Survival & Extreme Environments](domains/06-biology-and-human/survival-expeditions.md) | 150 | 3 | 147 | 28 | Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents |
-| [Sports Science & Biomechanics](domains/06-biology-and-human/sports-biomechanics.md) | 110 | 2 | 108 | 17 | ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting |
-| [Burnout, Addiction & Habits](domains/06-biology-and-human/burnout-habits.md) | 112 | 0 | 112 | 16 | Allostatic load, variable-ratio loops, hyperbolic discounting & rumination |
-| [Learning, Academia & Cognition](domains/06-biology-and-human/learning-cognition.md) | 85 | 0 | 85 | 21 | Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy |
-| [Parenting & Child Development](domains/06-biology-and-human/parenting-pedagogy.md) | 93 | 3 | 90 | 12 | Whole-language failures, learned helplessness, fixed-mindset praise & SIDS |
-| [Social Dynamics, Dating & Relations](domains/06-biology-and-human/dating-social.md) | 117 | 0 | 117 | 15 | Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration |
+| Domain | `--domain` Slug | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| **Clinical Trials & Medicine** | `bio_medicine` | 162 | 16 | 146 | 41 | Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases |
+| **Surgery, Anesthesia & Diagnostics** | `surgery_clinical_diagnostics` | 220 | 2 | 218 | 31 | Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis |
+| **Dentistry, Ophthalmology & Derm** | `dentistry_ophthalmology_derm` | 101 | 0 | 101 | 16 | Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal |
+| **Pharma Manufacturing & Wet-Lab** | `pharma_wetlab_bioprocessing` | 108 | 0 | 108 | 25 | Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain |
+| **Veterinary, Pets & Livestock** | `veterinary_animal_husbandry` | 117 | 0 | 117 | 14 | Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity |
+| **Nutrition & Drug Interactions** | `nutrition_metabolism_longevity` | 78 | 0 | 78 | 17 | Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals |
+| **Food Safety, Agriculture & Ecology** | `agriculture_food_ecology` | 164 | 1 | 163 | 18 | Monoculture collapse, FDA food recalls, botulism & invasive species |
+| **Survival & Extreme Environments** | `travel_survival_expeditions` | 150 | 3 | 147 | 28 | Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents |
+| **Sports Science & Biomechanics** | `sports_athletics_biomechanics` | 110 | 2 | 108 | 17 | ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting |
+| **Burnout, Addiction & Habits** | `mental_health_burnout_habits` | 112 | 0 | 112 | 16 | Allostatic load, variable-ratio loops, hyperbolic discounting & rumination |
+| **Learning, Academia & Cognition** | `education_performance` | 85 | 0 | 85 | 21 | Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy |
+| **Parenting & Child Development** | `parenting_pedagogy_child_dev` | 93 | 3 | 90 | 12 | Whole-language failures, learned helplessness, fixed-mindset praise & SIDS |
+| **Social Dynamics, Dating & Relations** | `dating_social` | 117 | 0 | 117 | 15 | Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration |
 
 </details>
 
-## Repository Layout
+## Repository Layout (Pure Data + Runtime Compiler)
 
 ```text
 negative-space/
@@ -226,16 +229,16 @@ negative-space/
 │   ├── informal.jsonl       # 8,826 irreducible informal-only postmortem/court/SEC/FDA/org walls
 │   ├── constraints.jsonl    # 12,393 unified 100% primary-blood corpus (0% Wikipedia, 6,074 obvious purged)
 │   ├── oracle_routes.jsonl  # 509 offloaded static-analyzer rules routed to 36 deterministic CLI tools
+│   ├── tree_maps.json       # Decision-tree stage & STPA failure-mode mappings for flagship Experience Trees
 │   └── manifest.json        # Compact taxonomy, epistemic split & Diamond S3 stats
-├── domains/                 # 85 Markdown catalogs grouped into 6 pillars (Diamond S3 + epistemic badges)
 ├── trees/                   # Flagship Domain Experience Trees (Metrics Tree / Minimal Criterion + STPA tags)
-├── src/negspace/            # Zero-dependency SQLite FTS5 engine, oracle router, Active Elicitation & CLI
+├── src/negspace/            # Zero-dependency SQLite FTS5 engine, Spatio-Temporal YAML compiler & agent exporter
 ├── skill/SKILL.md           # Drop-in agent skill (Three-Layer Epistemic Rule + Draft -> Hybrid Prosecutor -> Repair)
 ├── scripts/
-│   ├── build.py             # Rebuilds splits, domains/, EPISTEMIC_AUDIT.md, manifest.json, README.md & llms.txt
+│   ├── build.py             # Rebuilds splits, EPISTEMIC_AUDIT.md, manifest.json, README.md & llms.txt
 │   ├── build_trees.py       # Rebuilds flagship Domain Experience Trees from constraints.jsonl + tree_maps.json
 │   ├── harvest_yt.py        # Batch YouTube practitioner harvester (`yt-dlp` + proxy rotation + dedup)
-│   └── verify.py            # Strict CI check (schema, epistemic parity, zero obvious/wiki/oracle leaks)
+│   └── verify.py            # Strict CI check (schema, epistemic parity, YAML validity, anti-injection hygiene)
 ├── THESIS.md                # Unified thesis: Metrics Tree + Negative Space, Minimal Criterion, AlphaEvolve Gap & QUACQ
 ├── EPISTEMIC_AUDIT.md       # Full 3-layer epistemic breakdown across 13 harnesses & 85 domains
 ├── BENCHMARK.md             # Honest blind A/B/C + Paired CRN empirical evaluation
@@ -269,4 +272,4 @@ negative-space/
 
 ## Verification & License
 
-Run `python3 scripts/verify.py` to enforce valid `proof_mode` / `proof_harness` tagging, exact row-count parity across `constraints.jsonl`, `code_provable.jsonl`, `informal.jsonl`, `diamond.jsonl`, and `oracle_routes.jsonl`, zero Captain-Obvious (`surprisal=1`) leaks, zero Wikipedia leaks, zero static-oracle leaks, unique IDs, and 100% link parity across all 85 domain catalogs, `EPISTEMIC_AUDIT.md`, `manifest.json`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).
+Run `python3 scripts/verify.py` to enforce valid `proof_mode` / `proof_harness` tagging, exact row-count parity across `constraints.jsonl`, `code_provable.jsonl`, `informal.jsonl`, `diamond.jsonl`, and `oracle_routes.jsonl`, zero Captain-Obvious (`surprisal=1`) leaks, zero Wikipedia leaks, zero static-oracle leaks, anti-injection Unicode/HTML hygiene, valid YAML compilation, unique IDs, and 100% domain coverage across `EPISTEMIC_AUDIT.md`, `manifest.json`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).

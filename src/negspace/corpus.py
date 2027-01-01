@@ -1,4 +1,4 @@
-"""Core FTS5-indexed retrieval engine, 3-layer epistemic router, CEGIS scar memory, and Cage formatter (stdlib only)."""
+"""Core FTS5-indexed retrieval engine, 3-layer epistemic router, Spatio-Temporal YAML compiler, and agent exporter (stdlib only)."""
 from __future__ import annotations
 
 import json
@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any
 
 VALID_PROOF_MODES = ("code_provable", "informal_only")
+VALID_STPA_MODES = ("omitted", "wrong_regime", "bad_timing", "overdone")
 
 VALID_PROOF_HARNESSES = (
     "exploit_poc_repro",
@@ -26,6 +27,38 @@ VALID_PROOF_HARNESSES = (
     "z3_smt",
     "proverif_tamarin",
 )
+
+# Sensible default file-path globs for coding domains when exporting .claude/rules or .cursor/rules
+DEFAULT_DOMAIN_PATHS: dict[str, list[str]] = {
+    "defi_web3_smart_contracts": ["**/*.sol", "**/*.vy"],
+    "databases_storage_internals": ["**/*.sql", "**/migrations/**"],
+    "cryptography_math_protocols": ["**/*.circom", "**/*.rs", "**/crypto/**"],
+    "compilers_pl_formal_verification": ["**/*.rs", "**/*.c", "**/*.cpp", "**/*.h", "**/*.lean"],
+    "gpu_hpc_distributed_ml_infra": ["**/*.cu", "**/*.cuh", "**/*.py", "**/kernels/**"],
+    "ai_ml_data": ["**/*.py", "**/*.ipynb"],
+    "security_opsec": ["**/auth/**", "**/api/**", "**/*.py", "**/*.ts", "**/*.go", "**/*.rs"],
+    "cloud_devops_sre_incidents": ["**/*.tf", "**/k8s/**", "**/.github/workflows/**", "**/Dockerfile*"],
+    "hardware_embedded_firmware": ["**/*.c", "**/*.h", "**/*.cpp", "**/firmware/**"],
+    "semiconductors_vlsi_asic": ["**/*.v", "**/*.sv", "**/*.vhd"],
+    "telecommunications_networking_rf": ["**/*.go", "**/*.rs", "**/*.c", "**/net/**"],
+    "programming": ["**/*.py", "**/*.ts", "**/*.go", "**/*.rs", "**/*.java"],
+    "robotics_control_drones": ["**/*.py", "**/*.cpp", "**/*.xml", "**/*.urdf"],
+    "math": ["**/*.py", "**/*.lean", "**/*.jl"],
+}
+
+_TREE_MAP_CACHE: dict[str, dict[str, dict[str, str]]] = {}
+
+
+def load_tree_maps(root: Path | None = None) -> dict[str, dict[str, str]]:
+    """Load data/tree_maps.json mapping wall ID -> {node, stpa}."""
+    r = root or repo_root()
+    key = str(r)
+    if key in _TREE_MAP_CACHE:
+        return _TREE_MAP_CACHE[key]
+    p = r / "data" / "tree_maps.json"
+    data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    _TREE_MAP_CACHE[key] = data
+    return data
 
 
 def repo_root() -> Path:
@@ -432,14 +465,17 @@ def query_cage(
     verifiability: str | None = None,
     proof_mode: str | None = None,
     proof_harness: str | None = None,
+    stage: str | None = None,
+    stpa: str | None = None,
     local_dir: Path | None = None,
     include_oracles: bool = True,
     root: Path | None = None,
 ) -> dict[str, Any]:
-    """Compile a high-surprisal Constraint Cage + deterministic oracle tool routing using SQLite FTS5."""
+    """Compile a Spatio-Temporal Constraint Cage + deterministic oracle routing using SQLite FTS5."""
     terms = query_terms(goal)
     expr = _fts_match_expr(terms)
     conn = ensure_fts_index(root)
+    tree_maps = load_tree_maps(root)
 
     where: list[str] = []
     params: list[Any] = []
@@ -475,6 +511,11 @@ def query_cage(
         where.append("w.proof_harness = ?")
         params.append(proof_harness)
 
+    # Spatio-temporal filter via Experience Tree maps (or subdomain match fallback for non-tree domains)
+    stage_q = (stage or "").strip().lower()
+    stpa_q = (stpa or "").strip().lower()
+    fetch_limit = 600 if (stage_q or stpa_q) else 250
+
     where_sql = ("WHERE " + " AND ".join(where)) if where else ""
     if expr:
         # Weights: id(0), pillar(0.8), domain(2.0), subdomain(3.0), dont(2.6), when(3.0), why(1.4), proof(0.9)
@@ -484,7 +525,7 @@ def query_cage(
             JOIN walls w ON w.rowid = walls_fts.rowid
             {where_sql}
             ORDER BY rank DESC
-            LIMIT 250
+            LIMIT {fetch_limit}
         """
     else:
         sql = f"""
@@ -492,17 +533,32 @@ def query_cage(
             FROM walls w
             {where_sql}
             ORDER BY w.surprisal DESC, w.signal_tier ASC
-            LIMIT {int(top_k)}
+            LIMIT {fetch_limit if (stage_q or stpa_q) else int(top_k)}
         """
 
     rows = conn.execute(sql, params).fetchall()
     scored: list[tuple[float, dict[str, Any]]] = []
     for row in rows:
         rec = json.loads(row["payload"])
+        tm = tree_maps.get(rec["id"])
+        if tm:
+            rec["_stage"] = tm.get("node", "")
+            rec["_stpa"] = tm.get("stpa", "")
+        if stpa_q and rec.get("_stpa", "").lower() != stpa_q:
+            continue
+        if stage_q:
+            node_l = rec.get("_stage", "").lower()
+            sub_l = rec.get("subdomain", "").lower()
+            when_l = rec.get("when", "").lower()
+            if stage_q not in node_l and stage_q not in sub_l and stage_q not in when_l:
+                continue
         base = max(float(row["rank"]), 0.01)
         cov = _term_coverage(rec, terms) if expr else 1.0
         # Multi-term coordination factor defeats single-word homonym traps
         score = base * (0.15 + 0.85 * cov)
+        # Spatio-temporal boost when an exact Experience Tree stage matches
+        if stage_q and stage_q in rec.get("_stage", "").lower():
+            score *= 1.45
         # Surprisal & structural leverage multipliers
         if rec.get("surprisal", 2) >= 3:
             score *= 1.38
@@ -541,9 +597,11 @@ def query_cage(
         if len(chosen) >= top_k:
             break
 
-    oracles = route_oracles(goal, domains=domains, pillars=pillars, root=root) if include_oracles else []
+    oracles = route_oracles(goal, domains=domains, pillars=pillars, root=root) if (include_oracles and goal) else []
     return {
         "goal": goal,
+        "stage": stage_q or None,
+        "stpa": stpa_q or None,
         "deterministic_oracles": oracles,
         "walls": chosen,
     }
@@ -663,3 +721,252 @@ def format_cage(walls: list[dict[str, Any]], oracles: list[dict[str, Any]] | Non
     if walls:
         parts.append("\n\n".join(format_wall(w) for w in walls))
     return "\n\n".join(parts)
+
+
+_YAML_RESERVED = {
+    "true", "false", "yes", "no", "on", "off", "null", "none", "~", "y", "n",
+}
+_YAML_NUM_RE = re.compile(r"^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$|^0x[0-9a-fA-F]+$|^0o[0-7]+$")
+_YAML_UNSAFE_SUBSTRS = (": ", " #", "\t", "\n", "\r", "\\", '"', "'", "{", "}", "[", "]", "<!--")
+_YAML_UNSAFE_START = ("-", "?", ":", ",", "&", "*", "!", "|", ">", "%", "@", "`", "#", " ")
+
+
+def yaml_scalar(value: Any) -> str:
+    """Serialize a scalar to valid, compact YAML 1.2 without external dependencies."""
+    s = " ".join(str(value or "").split())
+    if not s:
+        return '""'
+    low = s.lower()
+    if (
+        low in _YAML_RESERVED
+        or _YAML_NUM_RE.match(s)
+        or s.endswith(":")
+        or s.startswith(_YAML_UNSAFE_START)
+        or any(tok in s for tok in _YAML_UNSAFE_SUBSTRS)
+    ):
+        return json.dumps(s, ensure_ascii=False)
+    return s
+
+
+def _xml_attr(value: str) -> str:
+    return (
+        " ".join(str(value or "").split())
+        .replace("&", "&amp;")
+        .replace('"', "&quot;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
+
+
+def format_wall_yaml(w: dict[str, Any], compact: bool = False) -> str:
+    """Format a single constraint wall as a compact YAML list item."""
+    pm = w.get("proof_mode", "informal_only")
+    ph = w.get("proof_harness", "")
+    mode = f"code_provable:{ph}" if (pm == "code_provable" and ph) else "informal_only"
+    meta_parts = [f"T:{w.get('signal_tier', 'A')}", f"S{w.get('surprisal', 2)}", mode]
+    if w.get("_stage"):
+        meta_parts.append(f"stage:{w['_stage']}")
+    if w.get("_stpa"):
+        meta_parts.append(f"stpa:{w['_stpa']}")
+    if w.get("_local"):
+        meta_parts.append("local")
+
+    lines = [
+        f"  - id: {yaml_scalar(w['id'])}  # {' | '.join(meta_parts)}",
+        f"    domain: {yaml_scalar(w.get('domain', ''))}",
+        f"    if: {yaml_scalar(w.get('when', ''))}",
+        f"    forbid: {yaml_scalar(w.get('dont', ''))}",
+        f"    why: {yaml_scalar(w.get('why_it_breaks', ''))}",
+    ]
+    if not compact:
+        lines.append(f"    proof: {yaml_scalar(w.get('proof', ''))}")
+        lines.append(f"    src: {yaml_scalar(w.get('source_url', ''))}")
+    return "\n".join(lines)
+
+
+def format_cage_yaml(
+    walls: list[dict[str, Any]],
+    oracles: list[dict[str, Any]] | None = None,
+    *,
+    goal: str = "",
+    stage: str | None = None,
+    stpa: str | None = None,
+    compact: bool = False,
+    wrapped: bool = True,
+) -> str:
+    """Render a Spatio-Temporal Constraint Cage in compact YAML, optionally wrapped in <constraints>...</constraints>."""
+    body: list[str] = []
+    if oracles:
+        body.append("run_oracles_first:")
+        for o in oracles:
+            ex = o["examples"][0] if o.get("examples") else {}
+            body.append(f"  - tool: {yaml_scalar(o['tool'])}")
+            body.append(f"    routed_rules: {int(o.get('matched_rules', 1))}")
+            if ex:
+                body.append(f"    example: {yaml_scalar(ex.get('dont', '')[:120])}")
+    else:
+        body.append("run_oracles_first: []")
+
+    if walls:
+        body.append("walls:")
+        for w in walls:
+            body.append(format_wall_yaml(w, compact=compact))
+    else:
+        body.append("walls: []")
+
+    yaml_text = "\n".join(body)
+    if not wrapped:
+        return yaml_text
+
+    attrs = [f'count="{len(walls)}"', 'format="yaml"']
+    if goal:
+        attrs.insert(0, f'goal="{_xml_attr(goal)}"')
+    if stage:
+        attrs.append(f'stage="{_xml_attr(stage)}"')
+    if stpa:
+        attrs.append(f'stpa="{_xml_attr(stpa)}"')
+    return f"<constraints {' '.join(attrs)}>\n{yaml_text}\n</constraints>"
+
+
+def resolve_default_paths(domains: list[str] | None, explicit_paths: list[str] | None) -> list[str]:
+    if explicit_paths:
+        out: list[str] = []
+        for item in explicit_paths:
+            for part in str(item).split(","):
+                p = part.strip()
+                if p and p not in out:
+                    out.append(p)
+        return out
+    if not domains:
+        return []
+    out = []
+    for d in domains:
+        for p in DEFAULT_DOMAIN_PATHS.get(d, []):
+            if p not in out:
+                out.append(p)
+    return out
+
+
+def slugify_name(name: str) -> str:
+    s = re.sub(r"[^a-z0-9]+", "-", (name or "custom").lower()).strip("-")
+    return s[:48] or "custom"
+
+
+def render_claude_rule(
+    walls: list[dict[str, Any]],
+    oracles: list[dict[str, Any]],
+    *,
+    title: str,
+    goal: str = "",
+    stage: str | None = None,
+    stpa: str | None = None,
+    paths: list[str] | None = None,
+    compact: bool = True,
+) -> str:
+    """Render a Claude Code path-scoped rule file (.claude/rules/*.md) with YAML frontmatter."""
+    fm_lines: list[str] = []
+    if paths:
+        fm_lines.append("---")
+        fm_lines.append("paths:")
+        for p in paths:
+            fm_lines.append(f"  - {yaml_scalar(p)}")
+        fm_lines.append("---")
+        fm_lines.append("")
+
+    cage = format_cage_yaml(walls, oracles, goal=goal or title, stage=stage, stpa=stpa, compact=compact, wrapped=True)
+    lines = fm_lines + [
+        f"# Negative Space Rules: {title}",
+        "",
+        "Apply these verified failure walls ONLY when their `if` regime triggers. Run any `run_oracles_first` CLI tools before editing; for `code_provable:*` walls, write and run a minimal reproducer instead of debating in prose.",
+        "",
+        cage,
+        "",
+        "> Drill down on full proof/URL via `rg \"<WALL_ID>\" data/constraints.jsonl` or recompile live via `negspace cage \"<goal>\" --format yaml`.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def render_cursor_mdc(
+    walls: list[dict[str, Any]],
+    oracles: list[dict[str, Any]],
+    *,
+    title: str,
+    goal: str = "",
+    stage: str | None = None,
+    stpa: str | None = None,
+    globs: list[str] | None = None,
+    always_apply: bool = False,
+    compact: bool = True,
+) -> str:
+    """Render a Cursor scoped rule file (.cursor/rules/*.mdc) with YAML frontmatter."""
+    desc = f"Verified negative-space failure walls and deterministic CLI oracles for {goal or title}. Apply when designing, reviewing, or debugging in this scope."
+    fm = [
+        "---",
+        f"description: {yaml_scalar(desc)}",
+    ]
+    if globs:
+        fm.append(f"globs: {yaml_scalar(', '.join(globs))}")
+    fm.append(f"alwaysApply: {'true' if always_apply else 'false'}")
+    fm.append("---")
+    fm.append("")
+
+    cage = format_cage_yaml(walls, oracles, goal=goal or title, stage=stage, stpa=stpa, compact=compact, wrapped=True)
+    lines = fm + [
+        f"# Negative Space Rules: {title}",
+        "",
+        "Apply only walls whose `if` regime genuinely triggers. Run `run_oracles_first` CLI verifiers before hand-checking.",
+        "",
+        cage,
+        "",
+        "> Level-3 drill-down: `rg \"<WALL_ID>\" data/constraints.jsonl` or `negspace cage \"<goal>\" --format yaml`.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def render_skill_md(
+    walls: list[dict[str, Any]],
+    oracles: list[dict[str, Any]],
+    *,
+    skill_name: str,
+    title: str,
+    goal: str = "",
+    domains: list[str] | None = None,
+    stage: str | None = None,
+    stpa: str | None = None,
+    compact: bool = True,
+) -> str:
+    """Render an AAIF progressive-disclosure Agent Skill (SKILL.md) with YAML frontmatter."""
+    desc = (
+        f"Negative-space failure audit and deterministic oracle routing for {goal or title}. "
+        "Use before finalizing architectures, contracts, deals, or code in this scope to catch non-obvious empirical failure walls."
+    )
+    dom_flag = " ".join(f"--domain {d}" for d in (domains or []))
+    stage_flag = f" --stage {stage}" if stage else ""
+    cage = format_cage_yaml(walls, oracles, goal=goal or title, stage=stage, stpa=stpa, compact=compact, wrapped=True)
+    lines = [
+        "---",
+        f"name: {slugify_name(skill_name)}",
+        f"description: {yaml_scalar(desc)}",
+        "---",
+        "",
+        f"# Negative Space Skill — {title}",
+        "",
+        "## Protocol (Draft -> Hybrid Prosecutor -> Repair)",
+        "1. **Draft complete core solution first** (never obsess over narrow walls before establishing sound baseline fundamentals).",
+        "2. **Run Layer-0 CLI oracles first** (`run_oracles_first` below) whenever a deterministic checker exists.",
+        "3. **Prove `code_provable:*` walls in code** (minimal PoC / simulation / SMT / SQL repro) instead of debating in prose.",
+        "4. **Prosecute against triggered walls below** (only fire when `if` genuinely matches; ignore inapplicable walls) alongside a full open adversarial audit.",
+        "5. **Repair structurally** without breaking baseline coherence.",
+        "",
+        cage,
+        "",
+        "## Level-3 Drill-Down (Full Corpus Without Context Bloat)",
+        "```bash",
+        f'negspace cage "<specific sub-problem>" {dom_flag}{stage_flag} --format yaml --top 12'.replace("  ", " "),
+        'rg -i "<WALL_ID or keyword>" data/constraints.jsonl',
+        "```",
+        "",
+    ]
+    return "\n".join(lines)

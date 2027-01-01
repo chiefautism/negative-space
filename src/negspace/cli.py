@@ -1,4 +1,4 @@
-"""Unified CLI for negative-space: cage, loop, elicit, search, oracles, add, domains, stats, export."""
+"""Unified CLI for negative-space: Spatio-Temporal YAML cage, loop, elicit, export (claude-rules / cursor-mdc / skill), search, oracles, add, domains, stats."""
 from __future__ import annotations
 
 import argparse
@@ -12,15 +12,23 @@ from pathlib import Path
 from .corpus import (
     VALID_PROOF_HARNESSES,
     VALID_PROOF_MODES,
+    VALID_STPA_MODES,
     append_constraint,
     classify_source_kind,
     format_cage,
+    format_cage_yaml,
     format_oracles,
     format_wall,
     load_constraints,
     load_oracle_routes,
+    load_tree_maps,
     query_cage,
+    render_claude_rule,
+    render_cursor_mdc,
+    render_skill_md,
+    resolve_default_paths,
     route_oracles,
+    slugify_name,
 )
 
 
@@ -35,6 +43,8 @@ def _filter(
     verifiability=None,
     proof_mode=None,
     proof_harness=None,
+    stage=None,
+    stpa=None,
 ):
     if pillar:
         p = set(pillar)
@@ -56,6 +66,28 @@ def _filter(
         docs = [d for d in docs if d.get("proof_mode", "informal_only") == proof_mode]
     if proof_harness:
         docs = [d for d in docs if d.get("proof_harness", "") == proof_harness]
+    if stage or stpa:
+        tmaps = load_tree_maps()
+        stage_q = (stage or "").strip().lower()
+        stpa_q = (stpa or "").strip().lower()
+        filtered = []
+        for d in docs:
+            tm = tmaps.get(d["id"])
+            if tm:
+                d = dict(d)
+                d["_stage"] = tm.get("node", "")
+                d["_stpa"] = tm.get("stpa", "")
+            if stpa_q and d.get("_stpa", "").lower() != stpa_q:
+                continue
+            if stage_q:
+                if (
+                    stage_q not in d.get("_stage", "").lower()
+                    and stage_q not in d.get("subdomain", "").lower()
+                    and stage_q not in d.get("when", "").lower()
+                ):
+                    continue
+            filtered.append(d)
+        docs = filtered
     return docs
 
 
@@ -142,13 +174,29 @@ def cmd_search(args) -> None:
         verifiability=args.verifiability,
         proof_mode=args.proof_mode,
         proof_harness=args.harness,
+        stage=args.stage,
+        stpa=args.stpa,
     )
     if args.query:
         q = args.query.lower()
         docs = [d for d in docs if q in json.dumps(d).lower()]
     hits = docs[: args.limit]
-    if args.json:
+    fmt = "json" if args.json else args.format
+    if fmt == "json":
         print(json.dumps(hits, indent=2, ensure_ascii=False))
+        return
+    if fmt == "yaml":
+        print(
+            format_cage_yaml(
+                hits,
+                [],
+                goal=args.query or (",".join(args.domain) if args.domain else "search"),
+                stage=args.stage,
+                stpa=args.stpa,
+                compact=args.compact,
+                wrapped=not args.no_wrap,
+            )
+        )
         return
     print(f"Showing {len(hits)} of {len(docs)} matching constraints:\n")
     for h in hits:
@@ -170,11 +218,27 @@ def cmd_cage(args) -> None:
         verifiability=args.verifiability,
         proof_mode=args.proof_mode,
         proof_harness=args.harness,
+        stage=args.stage,
+        stpa=args.stpa,
         local_dir=local_dir,
         include_oracles=not args.no_oracles,
     )
-    if args.json:
+    fmt = "json" if args.json else args.format
+    if fmt == "json":
         print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+    if fmt == "yaml":
+        print(
+            format_cage_yaml(
+                res["walls"],
+                res["deterministic_oracles"],
+                goal=args.goal,
+                stage=args.stage,
+                stpa=args.stpa,
+                compact=args.compact,
+                wrapped=not args.no_wrap,
+            )
+        )
         return
     tags = ["primary-blood" if not args.include_encyclopedia else "all-sources"]
     if args.min_surprisal >= 3:
@@ -185,6 +249,10 @@ def cmd_cage(args) -> None:
         tags.append(f"proof_mode={args.proof_mode}")
     if args.harness:
         tags.append(f"harness={args.harness}")
+    if args.stage:
+        tags.append(f"stage={args.stage}")
+    if args.stpa:
+        tags.append(f"stpa={args.stpa}")
     print(f"# CONSTRAINT CAGE FOR: {args.goal} [{', '.join(tags)}]")
     print(f"# Matched {len(res['walls'])} walls + {len(res['deterministic_oracles'])} CLI oracle tool route(s).\n")
     print(format_cage(res["walls"], res["deterministic_oracles"]))
@@ -203,6 +271,8 @@ def cmd_loop(args) -> None:
         scope=args.scope,
         proof_mode=args.proof_mode,
         proof_harness=args.harness,
+        stage=args.stage,
+        stpa=args.stpa,
         local_dir=local_dir,
         include_oracles=True,
     )
@@ -210,7 +280,15 @@ def cmd_loop(args) -> None:
     oracles = res["deterministic_oracles"]
     if not walls:
         sys.exit("No matching constraints found. Broaden --goal or filters.")
-    cage_text = format_cage(walls, oracles)
+    cage_text = format_cage_yaml(
+        walls,
+        oracles,
+        goal=args.goal,
+        stage=args.stage,
+        stpa=args.stpa,
+        compact=args.compact,
+        wrapped=True,
+    )
     oracles_text = format_oracles(oracles)
 
     if args.mode == "prompt":
@@ -319,10 +397,20 @@ def cmd_elicit(args) -> None:
         scope=args.scope,
         proof_mode=args.proof_mode,
         proof_harness=args.harness,
+        stage=args.stage,
+        stpa=args.stpa,
         local_dir=local_dir,
         include_oracles=True,
     )
-    cage_text = format_cage(res["walls"], res["deterministic_oracles"])
+    cage_text = format_cage_yaml(
+        res["walls"],
+        res["deterministic_oracles"],
+        goal=args.goal,
+        stage=args.stage,
+        stpa=args.stpa,
+        compact=args.compact,
+        wrapped=True,
+    )
     print(_elicit_prompt(args.goal, cage_text, metric=args.metric or "", no_metric=args.no_metric))
 
 
@@ -447,23 +535,147 @@ def cmd_domains(args) -> None:
 
 
 def cmd_export(args) -> None:
-    docs = _filter(
-        load_constraints(),
-        args.pillar,
-        args.domain,
-        args.tier,
-        args.primary_only,
-        args.min_surprisal,
-        args.scope,
+    target = args.target
+    if target == "jsonl":
+        docs = _filter(
+            load_constraints(),
+            args.pillar,
+            args.domain,
+            args.tier,
+            args.primary_only,
+            args.min_surprisal,
+            args.scope,
+            proof_mode=args.proof_mode,
+            proof_harness=args.harness,
+            stage=args.stage,
+            stpa=args.stpa,
+        )
+        if args.top:
+            docs = docs[: args.top]
+        payload = "\n".join(json.dumps(d, ensure_ascii=False) for d in docs) + ("\n" if docs else "")
+        if args.out:
+            Path(args.out).write_text(payload, encoding="utf-8")
+            print(f"Exported {len(docs):,} constraints to {args.out}")
+        else:
+            sys.stdout.write(payload)
+        return
+
+    # Compiled Spatio-Temporal Agent / YAML targets (strictly bounded top-K to avoid IFScale / ETH Zurich context rot)
+    top_k = args.top if args.top is not None else 12
+    goal_str = (args.goal or "").strip()
+    local_dir = Path(args.local_dir) if args.local_dir else Path.cwd()
+    res = query_cage(
+        goal=goal_str,
+        top_k=top_k,
+        pillars=args.pillar,
+        domains=args.domain,
+        tier=args.tier,
+        primary_only=True,
+        min_surprisal=args.min_surprisal,
+        scope=args.scope,
         proof_mode=args.proof_mode,
         proof_harness=args.harness,
+        stage=args.stage,
+        stpa=args.stpa,
+        local_dir=local_dir,
+        include_oracles=not args.no_oracles,
     )
-    payload = "\n".join(json.dumps(d, ensure_ascii=False) for d in docs) + "\n"
-    if args.out:
-        Path(args.out).write_text(payload, encoding="utf-8")
-        print(f"Exported {len(docs):,} constraints to {args.out}")
-    else:
-        sys.stdout.write(payload)
+    walls = res["walls"]
+    oracles = res["deterministic_oracles"]
+    if not walls:
+        sys.exit("No matching constraints found for export. Broaden --goal, --domain, or --stage.")
+
+    dom_list = args.domain or sorted({w["domain"] for w in walls})[:3]
+    raw_name = args.name or (
+        f"{'-'.join(args.domain)}-{args.stage}" if (args.domain and args.stage) else
+        ("-".join(args.domain) if args.domain else (args.stage or (goal_str[:36] if goal_str else "rules")))
+    )
+    slug = slugify_name(raw_name)
+    title = args.name or (goal_str or ", ".join(dom_list))
+    paths = resolve_default_paths(args.domain, args.paths)
+    globs = resolve_default_paths(args.domain, args.globs or args.paths)
+    compact = not args.full
+
+    if target == "yaml":
+        payload = format_cage_yaml(
+            walls,
+            oracles,
+            goal=goal_str or title,
+            stage=args.stage,
+            stpa=args.stpa,
+            compact=compact,
+            wrapped=not args.no_wrap,
+        ) + "\n"
+        if args.out:
+            p = Path(args.out)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(payload, encoding="utf-8")
+            print(f"Exported {len(walls)} compiled YAML walls to {p}")
+        else:
+            sys.stdout.write(payload)
+        return
+
+    targets = ["claude-rules", "cursor-mdc", "skill"] if target == "all" else [target]
+    if len(targets) > 1 and args.out:
+        sys.exit("Use --out-dir (not --out) when exporting --target all.")
+
+    written: list[Path] = []
+    for t in targets:
+        if t == "claude-rules":
+            content = render_claude_rule(
+                walls, oracles, title=title, goal=goal_str, stage=args.stage, stpa=args.stpa, paths=paths, compact=compact
+            )
+            rel = Path(".claude") / "rules" / f"negspace-{slug}.md"
+        elif t == "cursor-mdc":
+            content = render_cursor_mdc(
+                walls,
+                oracles,
+                title=title,
+                goal=goal_str,
+                stage=args.stage,
+                stpa=args.stpa,
+                globs=globs,
+                always_apply=args.always_apply,
+                compact=compact,
+            )
+            rel = Path(".cursor") / "rules" / f"negspace-{slug}.mdc"
+        elif t == "skill":
+            content = render_skill_md(
+                walls,
+                oracles,
+                skill_name=f"negspace-{slug}",
+                title=title,
+                goal=goal_str,
+                domains=args.domain,
+                stage=args.stage,
+                stpa=args.stpa,
+                compact=compact,
+            )
+            rel = Path(".claude") / "skills" / f"negspace-{slug}" / "SKILL.md"
+        else:
+            sys.exit(f"Unsupported export target: {t}")
+
+        if args.out:
+            dest = Path(args.out)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(content, encoding="utf-8")
+            written.append(dest)
+        elif args.out_dir:
+            dest = Path(args.out_dir) / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(content, encoding="utf-8")
+            written.append(dest)
+        else:
+            if len(targets) > 1:
+                sys.stdout.write(f"=== {rel} ===\n")
+            sys.stdout.write(content)
+            if len(targets) > 1:
+                sys.stdout.write("\n")
+
+    if written:
+        for p in written:
+            lines = len(p.read_text(encoding="utf-8").splitlines())
+            print(f"Exported {len(walls)} walls ({lines} lines) -> {p}")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -484,12 +696,17 @@ def main(argv: list[str] | None = None) -> None:
     p_s.add_argument("--verifiability", choices=["non_formal", "partial_sim"])
     p_s.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES), help="Filter to code_provable or informal_only")
     p_s.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES), help="Filter to a specific code-provable harness")
+    p_s.add_argument("--stage", help="Filter by Experience Tree stage slug or substring (e.g. pricing, zk_circuits)")
+    p_s.add_argument("--stpa", choices=list(VALID_STPA_MODES), help="Filter by STPA failure mode")
     p_s.add_argument("--local-dir", help="Project directory containing .negspace/local.jsonl")
     p_s.add_argument("--limit", type=int, default=15)
-    p_s.add_argument("--json", action="store_true")
+    p_s.add_argument("--format", choices=["text", "yaml", "json"], default="text")
+    p_s.add_argument("--compact", action="store_true", help="Omit proof/src in YAML output for tight prompt budgets")
+    p_s.add_argument("--no-wrap", action="store_true", help="Omit <constraints>...</constraints> XML wrapper in YAML output")
+    p_s.add_argument("--json", action="store_true", help="Alias for --format json")
     p_s.set_defaults(fn=cmd_search)
 
-    p_c = sub.add_parser("cage", help="Compile an FTS5-ranked Constraint Cage + deterministic oracle routing")
+    p_c = sub.add_parser("cage", help="Spatio-Temporal Runtime Compiler: emit focused YAML <constraints> guide (top 10-15) + CLI oracle routing")
     p_c.add_argument("goal", help="Problem, architecture, contract, deal, or plan")
     p_c.add_argument("--pillar", action="append")
     p_c.add_argument("--domain", action="append")
@@ -501,10 +718,15 @@ def main(argv: list[str] | None = None) -> None:
     p_c.add_argument("--verifiability", choices=["non_formal", "partial_sim"])
     p_c.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES), help="Filter to code_provable or informal_only")
     p_c.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES), help="Filter to a specific code-provable harness")
+    p_c.add_argument("--stage", help="Filter/boost by Experience Tree stage or lifecycle phase (e.g. pricing, outbound, zk_circuits)")
+    p_c.add_argument("--stpa", choices=list(VALID_STPA_MODES), help="Filter by STPA failure mode (omitted|wrong_regime|bad_timing|overdone)")
     p_c.add_argument("--no-oracles", action="store_true", help="Suppress deterministic CLI oracle recommendations")
     p_c.add_argument("--local-dir", help="Project directory containing .negspace/local.jsonl")
-    p_c.add_argument("--top", type=int, default=12)
-    p_c.add_argument("--json", action="store_true")
+    p_c.add_argument("--top", type=int, default=12, help="Max walls to compile (default 12; stay within 10-15 to avoid IFScale degradation)")
+    p_c.add_argument("--format", choices=["yaml", "text", "json"], default="yaml", help="Output format (default: yaml wrapped in <constraints>)")
+    p_c.add_argument("--compact", action="store_true", help="Compact prompt YAML (id/domain/if/forbid/why without proof/src — ~53% smaller)")
+    p_c.add_argument("--no-wrap", action="store_true", help="Emit raw YAML without <constraints>...</constraints> wrapper")
+    p_c.add_argument("--json", action="store_true", help="Alias for --format json")
     p_c.set_defaults(fn=cmd_cage)
 
     p_l = sub.add_parser("loop", help="Generate or run Draft -> Hybrid Negative-Space Prosecutor -> Repair loop")
@@ -518,6 +740,9 @@ def main(argv: list[str] | None = None) -> None:
     p_l.add_argument("--scope", choices=["spec", "craft"])
     p_l.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES))
     p_l.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES))
+    p_l.add_argument("--stage", help="Experience Tree stage filter/boost")
+    p_l.add_argument("--stpa", choices=list(VALID_STPA_MODES))
+    p_l.add_argument("--compact", action="store_true", help="Use compact YAML walls inside prosecutor prompt")
     p_l.add_argument("--local-dir")
     p_l.add_argument("--top", type=int, default=12)
     p_l.add_argument("--mode", choices=["prompt", "claude"], default="prompt")
@@ -537,6 +762,9 @@ def main(argv: list[str] | None = None) -> None:
     p_el.add_argument("--scope", choices=["spec", "craft"])
     p_el.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES))
     p_el.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES))
+    p_el.add_argument("--stage", help="Experience Tree stage filter/boost")
+    p_el.add_argument("--stpa", choices=list(VALID_STPA_MODES))
+    p_el.add_argument("--compact", action="store_true")
     p_el.add_argument("--local-dir")
     p_el.add_argument("--top", type=int, default=10)
     p_el.set_defaults(fn=cmd_elicit)
@@ -581,7 +809,18 @@ def main(argv: list[str] | None = None) -> None:
     p_d.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES))
     p_d.set_defaults(fn=cmd_domains)
 
-    p_e = sub.add_parser("export", help="Export filtered JSONL slice (e.g. --proof-mode code_provable --min-surprisal 3)")
+    p_e = sub.add_parser(
+        "export",
+        help="Export compiled constraints to .claude/rules/*.md, .cursor/rules/*.mdc, SKILL.md, YAML, or raw JSONL",
+    )
+    p_e.add_argument(
+        "--target",
+        choices=["jsonl", "yaml", "claude-rules", "cursor-mdc", "skill", "all"],
+        default="jsonl",
+        help="Export target (default: jsonl; use claude-rules, cursor-mdc, skill, or all for drop-in agent packs)",
+    )
+    p_e.add_argument("--goal", help="Focus goal/problem to rank top walls via FTS5 (recommended for agent exports)")
+    p_e.add_argument("--name", help="Custom rule/skill slug & title (auto-derived from domain/stage/goal if omitted)")
     p_e.add_argument("--pillar", action="append")
     p_e.add_argument("--domain", action="append")
     p_e.add_argument("--tier", choices=["S", "A", "B"])
@@ -590,7 +829,18 @@ def main(argv: list[str] | None = None) -> None:
     p_e.add_argument("--scope", choices=["spec", "craft"])
     p_e.add_argument("--proof-mode", choices=list(VALID_PROOF_MODES))
     p_e.add_argument("--harness", choices=list(VALID_PROOF_HARNESSES))
-    p_e.add_argument("--out", help="Output .jsonl path (stdout if omitted)")
+    p_e.add_argument("--stage", help="Experience Tree stage filter/boost (e.g. pricing, zk_circuits, outbound)")
+    p_e.add_argument("--stpa", choices=list(VALID_STPA_MODES))
+    p_e.add_argument("--top", type=int, help="Max walls to export (defaults to 12 for yaml/claude-rules/cursor-mdc/skill/all; unlimited for jsonl)")
+    p_e.add_argument("--paths", action="append", help="YAML paths: globs for .claude/rules/*.md (comma-separated or repeated)")
+    p_e.add_argument("--globs", action="append", help="YAML globs: pattern for .cursor/rules/*.mdc (comma-separated or repeated)")
+    p_e.add_argument("--always-apply", action="store_true", help="Set alwaysApply: true in Cursor .mdc (default: false for progressive disclosure)")
+    p_e.add_argument("--full", action="store_true", help="Include full proof/src lines in YAML/agent exports (default: compact to stay <200 lines)")
+    p_e.add_argument("--no-wrap", action="store_true", help="Omit <constraints> wrapper for --target yaml")
+    p_e.add_argument("--no-oracles", action="store_true", help="Suppress Layer-0 CLI oracle suggestions")
+    p_e.add_argument("--local-dir", help="Include project-local .negspace/local.jsonl scars")
+    p_e.add_argument("--out", help="Write single-target export to exact file path (stdout if omitted)")
+    p_e.add_argument("--out-dir", help="Project root to write .claude/rules/, .cursor/rules/, or .claude/skills/ into")
     p_e.set_defaults(fn=cmd_export)
 
     args = ap.parse_args(argv)

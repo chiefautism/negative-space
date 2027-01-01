@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "negative-space"
-version = "3.3.0"
+version = "3.4.0"
 description = "Epistemically partitioned, 100% primary-blood negative-space corpus across 85 domains: code-provable harnesses (code_provable.jsonl), irreducible informal postmortems (informal.jsonl), Diamond S3 concentrate (diamond.jsonl), static CLI oracle routing & SQLite FTS5 CLI."
 readme = "README.md"
 license = {text = "CC0-1.0"}
