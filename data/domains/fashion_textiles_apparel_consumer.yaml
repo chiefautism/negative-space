@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Apparel, Textiles & Consumer Goods
 focus: Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking
 stats:
-  total: 130
+  total: 148
   code_provable: 16
-  informal_only: 114
-  diamond_s3: 22
+  informal_only: 132
+  diamond_s3: 28
 walls:
   - id: CPG-201
     subdomain: apparel_merchandising_planning
@@ -214,6 +214,21 @@ walls:
     why: "When buyers call their bank for \"fraud\" instead of a refund, VAMP aggregates both TC40 and TC15 incidents against a sub-1% ceiling, triggering processor account termination and MATCH-list blacklisting that locks principals out of mainstream acquiring for up to 5 years."
     proof: "Visa's VAMP consolidates TC40 fraud reports and TC15 disputes into one ratio ((TC40+TC15)/TC05) with a 0.9% excessive threshold, $10+ per-dispute acquirer fines, 180-day rolling reserve freezes, and 5-year MATCH (TMF) blacklisting."
     src: https://www.chargemate.tech/articles/visa-vamp-exit-requirements
+  - id: CPG-225
+    subdomain: bespoke_tailoring
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tailor
+    if: Hand pad-stitching horsehair chest canvas to the undercollar and lapel of a bespoke jacket
+    forbid: NEVER pull lapel pad-stitches taut flat against the worktable or drive the needle deep enough to dimple the outer wool face.
+    unless: Heat-fused mass-market interlinings that bond flat without hand-stitched floating horsehair canvas.
+    instead: "Roll the lapel over your supporting fingers toward the wearer's chest while placing diagonal stitches, catching just 1-2 underside wool threads with gentle tension that locks a permanent 3D roll."
+    why: Flat tight pad-stitching eliminates differential canvas slack and turns a tailored lapel into a stiff, puckered board that fights the chest; rolling over the hand builds natural length disparity so the lapel springs back gracefully.
+    proof: SewShare Tailoring Techniques Guide on finger-rolled differential canvas tension and underside-only stitch bite.
+    src: https://sewshare.com/education/tailoring-techniques/
   - id: CPG-081
     subdomain: conic_recourse_approximation
     tier: A
@@ -251,6 +266,81 @@ walls:
     why: Standard footwear size charts only measure length, ignoring the dominant failure mode—forefoot width and instep volume—which forces 40-60% of online footwear buyers to bracket multiple sizes.
     proof: Eightx (Matt Putra, 2026) reports median online footwear returns at 18-19% for single-brand DTC and 25-30% for multi-brand (2-3x the ~5% in-store median), citing Buldt et al. (2018) showing 58% of wearers are in shoes too narrow vs 38% too long, while sizing tools cut returns 15-30%.
     src: https://eightx.co/blog/average-footwear-return-rate-benchmarks
+  - id: CPG-211
+    subdomain: hair_coloring
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hair_colorist
+    if: Executing a global scalp bleach or full-head lightening service across varied hair densities
+    forbid: NEVER start global lightener application at the fine front hairline or temple wisps before saturating the denser crown and nape quadrants.
+    unless: Isolated face-framing money-piece foiling where the perimeter is formulated with lower-volume developer and rinsed early.
+    instead: Begin lightener application at the coarser, denser back and crown quadrants and leave the fragile front hairline and temple perimeter for last, checking elasticity every 5 minutes.
+    why: Perimeter hairline strands have finer diameter, fewer cuticle layers, and greater sun/heat exposure; painting them first gives them 15 to 25 extra minutes under bleach, causing frontal breakage before the crown reaches pale yellow.
+    proof: Sozo Hair scalp-bleach zoning protocol documenting differential processing rates between fine perimeter hairlines and coarse crown sections.
+    src: https://sozohair.net/overlapping-bleach-on-hair/
+  - id: CPG-213
+    subdomain: hair_coloring
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hair_colorist
+    if: Toning freshly lifted blonde hair that shows blown-open cuticles or uneven porosity at the ends
+    forbid: NEVER apply full-strength ash, blue, or violet demi-permanent toner directly onto unprimed, unevenly porous bleached ends for the full box timer.
+    unless: Healthy, low-porosity lifted virgin hair where cuticle scales remain compact and uniform from root to tip.
+    instead: Mist porous ends with a porosity equalizer or dilute the toner with clear gloss, apply at the basin on damp hair, and judge pigment grab visually—rinsing within 2 to 5 minutes rather than waiting 20.
+    why: Blown-open cuticles on over-processed ends act like a dry sponge that grabs cool blue and violet pigment molecules disproportionately fast, turning pale blonde into a muddy slate-grey or swampy green band.
+    proof: Blendsor Colorist Toning Guide on differential porosity absorption and muddy/drab grey-green over-toning on compromised blonde ends.
+    src: https://blendsor.com/en/blog/toning-mistakes-hair/
+  - id: CPG-215
+    subdomain: barbering_cutting
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: barber
+    if: Shaping short crops, tapers, or fades over an active cowlick or reverse-growth whorl
+    forbid: NEVER cut a stubborn crown cowlick, nape whirl, or front hairline swirl down to a uniform wet guide while combed flat.
+    unless: "All-over clipper buzz shorter than a #1 guard (3 mm) where strands lack enough length to lift away from the follicle vector."
+    instead: Inspect dry growth spirals before wetting, leave cowlick zones 1/4 to 1/2 inch longer during the wet foundation cut, and execute final weight removal and point-cutting strictly after blow-drying to natural fall.
+    why: Water weight temporarily glues cowlicks flat and conceals upward/sideways follicle growth angles; shearing them level wet causes the freed whorl to spring upright once dry, creating a sticking-out tuft or bald-looking gap.
+    proof: MacKay Hair Scissors Wet-vs-Dry Cutting Guide on hydrogen-bond masking of cowlick tension points and dry recoil distortion.
+    src: https://mackayhairscissors.com/blog/is-it-better-to-cut-hair-wet-or-dry/
+  - id: CPG-220
+    subdomain: tattoo_lining
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tattoo_artist
+    if: Outlining across soft, concave, or highly elastic skin areas such as stomach, inner bicep, or throat
+    forbid: "NEVER mash the cartridge tube flat into soft elastic skin (\"riding the tube\") expecting a 2 mm needle hang to cap depth safely."
+    unless: Micro-stabilized single-needle stippling on firm bone-backed areas where feather-light tube graze does not compress tissue.
+    instead: Float the needle slightly with the cartridge tip hovering just clear of the skin (or skimming at a light 45-60 degree trail) while controlling depth via skin vibration and needle-tip sightlines.
+    why: Soft elastic tissue compresses and domes upward into the cartridge opening under tube pressure; even a conservative 2 mm needle hang plunges far deeper than 2 mm into compressed dermis while blocking visibility of the line.
+    proof: Tattooing101 Riding the Tube vs. Floating the Needle technical guide on elastic tissue doming inside cartridge nozzles.
+    src: https://tattooing101.com/learn/tattoo-equipment/riding-the-tube-vs-floating-the-needle/
+  - id: CPG-224
+    subdomain: garment_pressing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tailor
+    if: Pressing shaped darts, shoulder caps, and chest contours on structured wool garments
+    forbid: NEVER press curved bespoke wool darts, chest pieces, or shoulder caps flat on a hard board with heavy direct iron weight.
+    unless: Straight flat trouser outseams or hems pressed open on a flat board and set under a hardwood clapper.
+    instead: "Mold curved seams over a contoured tailor's ham using a press cloth and regulated steam, lifting the iron early and letting the curved surface set the 3D wool shape as it cools."
+    why: "Pressing 3D tailored curves on a flat board flattens intentional chest volume into sharp rigid \"bullet dart\" peaks while heavy direct iron heat crushes wool fibers into permanent glossy shine marks."
+    proof: "Patterns by PatternCos Tailor's Ham Pressing Guide (3D anatomical molding of wool darts and shoulder caps without bullet-tip peaks or iron shine)."
+    src: https://patternsbypatterncos.com/how-to-make-a-tailors-ham-for-pressing-your-clothes/
   - id: CPG-207
     subdomain: agile_apparel_supply_chain
     tier: B
@@ -862,6 +952,81 @@ walls:
     why: Different garment silhouettes attract physically different customer distributions; forcing a uniform bell curve simultaneously creates broken core sizes within weeks and dead fringe inventory that drains gross margin via 60-70% clearances.
     proof: Acturica 10-season apparel study across skewed DTC catalogs (contemporary dresses skewing 0-4, streetwear tees skewing L-XXL, slim denim skewing 28-31 waist) showed statistical fit-block curves generated +$95,477 more gross profit per season (+24.1%, $491,048 vs textbook bell curve), cut lost full-price sales by 44.8% ($313,862 to $173,249), and freed 43.6% ($70,307) of cash trapped in leftover sizes.
     src: https://acturica.com/research/apparel-size-curve-study
+  - id: CPG-209
+    subdomain: hair_coloring
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hair_colorist
+    if: Lightening hair when client has any past box dye, herbal treatment, or grey-cover tint
+    forbid: NEVER apply full-head persulfate lightener or high-volume peroxide over hair with undisclosed dye or henna history without running an isolated foil strand test first.
+    unless: Virgin, completely uncolored hair verified by full consultation with zero prior box dye, progressive tint, or herbal coating.
+    instead: Clip a hidden nape strand, saturate it with the exact target bleach-and-developer mix inside foil, and monitor foil heat and strand elasticity for 10 to 15 minutes before mixing the full bowl.
+    why: Compound hennas and progressive grey-cover dyes leave metallic salts (lead acetate, copper, silver nitrate, bismuth) inside the cuticle that catalyze violent exothermic hydrogen peroxide decomposition, overheating the foil and melting hair protein into gummy mush within minutes.
+    proof: AskMags Metallic Salt Test protocol & Luma by Lia technical guide (5-15 min foil heat/smoke/disintegration test; abort lightening immediately on heat spike).
+    src: https://askmags.com/test-for-metallic-salts/
+  - id: CPG-214
+    subdomain: curly_hair_cutting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: barber
+    if: Cutting curly or coily hair (Type 3 or Type 4) while saturated with water
+    forbid: NEVER pull Type 3 curly or Type 4 coily hair taut under heavy comb or finger tension while cutting length or layers wet.
+    unless: Client wears their hair exclusively blown out and flat-ironed straight and explicitly requests a straight-wear perimeter.
+    instead: Cut curls dry in their natural styled clump formation, or if cutting wet, hold sections at zero tension and preserve a 40-50% length buffer for Type 3 curls (60-80% for Type 4 coils) before dry refinement.
+    why: Water breaks temporary hydrogen bonds and weighs curls to maximum elongation while comb tension stretches elastic fibers further; once dry, hydrogen bonds reform and spring upward 40 to 80%, leaving unexpected holes and choppy shelf layers.
+    proof: Salon San Carlos Curl Shrinkage Guide documenting 40-50% wet-to-dry recoil in Type 3 curls and 60-80% recoil in Type 4 coily hair.
+    src: https://salonsancarlos.com/what-is-curl-shrinkage/
+  - id: CPG-218
+    subdomain: tattoo_lining
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tattoo_artist
+    if: Pulling crisp outlines on thin-skinned zones such as inner wrists, ankles, ditch, fingers, or ribs
+    forbid: NEVER drive tattoo needles deeper than the 1-2 mm dermal layer or lean heavy hand pressure onto thin-skinned anatomical zones.
+    unless: Thick hyperkeratotic palms, soles, or elbow caps where dermal thickness increases slightly and requires calibrated single-pass adjustment.
+    instead: Verify needle hang visually, lower voltage slightly for thin skin, keep hand pressure light, and tune into the subtle dermal buzz rather than pushing into underlying fat.
+    why: Just beneath the fibrous 1-2 mm dermis sits loose subcutaneous fat lacking collagen structure; ink deposited past that boundary spreads laterally through adipose tissue within days, leaving a permanent blurry blue-grey blowout halo.
+    proof: Tattooing101 Lining Depth Guide (1-2 mm dermal target depth; subcutaneous adipose dispersion mechanics causing irreversible blue-grey blowouts).
+    src: https://tattooing101.com/learn/techniques/lining-depth/
+  - id: CPG-222
+    subdomain: bespoke_tailoring
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tailor
+    if: Preparing freshly unrolled bolts of worsted wool, tweed, or pure linen before pattern chalking and shearing
+    forbid: NEVER chalk and cut bespoke patterns straight off an unrelaxed bolt of fine suiting wool or pure linen without pre-shrinking first.
+    unless: Cloth explicitly certified by a finishing mill as already London Shrunk and tension-rested prior to delivery.
+    instead: Relax wool via London shrinking (alternating damp blankets and tension-free slow drying) or calibrated steam-sponging, and pre-shrink linen completely before laying a single pattern piece.
+    why: Weaving and finishing lock latent tension into natural wool and linen fibers; cutting unrelaxed cloth leaves 2 to 5% residual contraction that causes puckered seams, shortened sleeves, and tight jacket fronts after the first rain or steam press.
+    proof: W.T. Johnson & Sons Savile Row London Shrunk finishing specification (tension-free damp relaxation releasing 2-5% residual mill weave stress).
+    src: https://wtjohnson.co.uk/specialist-finishing/london-shrunk/
+  - id: CPG-223
+    subdomain: bespoke_tailoring
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tailor
+    if: Laying bespoke trouser legs, jacket fronts, or linen panels onto the cutting table
+    forbid: NEVER eyeball pattern grainlines or cut across skewed wool or linen ends without squaring warp and weft at 90 degrees first.
+    unless: Deliberate true-bias cuts at 45 degrees (such as neckties or bias bindings) engineered to stretch symmetrically.
+    instead: Snip the selvedge and pull a crosswise weft thread (on linen) to square raw ends, steam-pull diagonal corners if skewed until warp and weft sit at 90 degrees, and measure both ends of every grainline arrow to the selvedge.
+    why: Linen possesses near-zero elastic recovery and even minor off-grain skew induces permanent rotational torque—making trouser creases spiral around the shin and side seams twist around the torso after pressing or damp wear.
+    proof: Fabrics-store.com Linen Grainline Protocol (pulled-weft thread squaring and dual-point selvedge distance calibration).
+    src: https://support.fabrics-store.com/hc/en-us/articles/4414492600333-How-to-Cut-Your-Linen-Straight-and-On-Grain
   - id: CPG-059
     subdomain: digital_textile_tileability
     tier: A
@@ -1442,6 +1607,36 @@ walls:
     why: Every new colorway fragments forecast accuracy across the entire size curve, locking liquid marketing cash inside slow-moving warehouse pallets that incur 20-30% annual carrying fees before deep markdowns.
     proof: Demand Planning (Patrick Bower) and Shopify apparel inventory analyses show adding 5 colors across 6 sizes multiplies a single style to 30 SKUs while carrying costs eat 20-30% of inventory value annually; fractionalized demand across bloated catalogs drove historic post-IPO inventory write-downs and margin collapse at DTC pioneers like Allbirds.
     src: https://demand-planning.com/2020/11/05/solving-the-sku-proliferation-problem/
+  - id: CPG-210
+    subdomain: hair_coloring
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hair_colorist
+    if: Applying global virgin or corrective color from scalp roots through mid-lengths and ends
+    forbid: NEVER apply permanent color or lightener onto the first 1/2 inch at the scalp at the same time and developer strength as the cooler mid-lengths and ends.
+    unless: Root-only regrowth retouch where mid-lengths are untouched, or deliberate shadow-root melts using low-volume demi-permanent gloss.
+    instead: Apply color or lightener to mid-lengths and ends first starting 1/2 inch off the scalp, let them process halfway, and paint the root zone last—or formulate the root bowl 10 volumes lower.
+    why: Scalp body heat (~98.6°F / 37°C) acts as a thermal catalyst that accelerates oxidation and lift in the first half-inch next to the skin while cooler mid-lengths process slower, leaving glowing orange or brassy hot roots.
+    proof: Kristina Russell salon color troubleshooting guide on hot roots (98.6°F / 37°C scalp heat acceleration zone across the first 0.5 inch).
+    src: https://kristinarussell.com.au/hot-roots-equals-hot-mess-learn-how-to-fix-them-fast/
+  - id: CPG-221
+    subdomain: tattoo_lining
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tattoo_artist
+    if: Applying glide ointment and pulling saturated lines during long tattoo sessions
+    forbid: NEVER slather thick petroleum jelly over working lines or linger slowly at high voltage when pigment flow stalls in the tip.
+    unless: Final protective ointment layer applied strictly after tattooing is finished and skin is wiped clean.
+    instead: Apply a nearly invisible thin sheen of glide, match hand travel speed smoothly to machine stroke voltage, and flush the needle tip in distilled water the instant ink capillary flow thickens.
+    why: "Excess petroleum jelly mixes with plasma, dead epidermis, and ink inside the cartridge nozzle to choke needle movement and ink feed, tempting the artist to slow down and press harder until high-frequency strokes shred (\"chew\") the dermis into scarring."
+    proof: Tattooing101 Hand Speed & Machine Voltage Guide detailing voltage-speed mismatch chewing and grease-emulsion needle clogging.
+    src: https://tattooing101.com/learn/techniques/hand-speed-and-machine-voltage/
   - id: CPG-149
     subdomain: apparel_tech_pack_ownership
     tier: B
@@ -1464,6 +1659,66 @@ walls:
     why: "The 'Made in the US' claim carries negligible weight compared to actual garment quality, air freight is available from overseas factories when speed matters, and domestic factory-to-warehouse shipping still incurs freight fees that erase most perceived savings."
     proof: "Marshall Crews (\"How to Find the Best Manufacturer for your Clothing Brand in 2027\") noting that 'Made in the US' carries zero weight over build quality, air freight works from overseas, and domestic factory shipping still costs money."
     src: https://www.youtube.com/watch?v=aNZ3iJltgqQ
+  - id: CPG-212
+    subdomain: hair_coloring
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: hair_colorist
+    if: Retouching virgin root regrowth adjacent to previously lightened Level 9-10 blonde hair
+    forbid: NEVER overlap fresh persulfate lightener past the line of demarcation onto previously bleached blonde hair shafts during a root retouch.
+    unless: Controlled 3-to-5-minute low-volume soap cap strictly for lifting surface toner stain without swelling the cortex.
+    instead: Take clean 1/8-inch subsections and stop lightener strictly 1 to 2 mm shy of the prior blonde line—using a barrier cream or bond-builder boundary—so natural product swell bridges the gap safely.
+    why: Repeated persulfate oxidation strips residual cortex lipids and ruptures already compromised disulfide bonds right along the demarcation band, triggering delayed breakage weeks later during normal brushing.
+    proof: Sozo Hair bleach-overlap postmortem documenting mid-shaft snapping and chemical haircuts along double-processed demarcation bands.
+    src: https://sozohair.net/overlapping-bleach-on-hair/
+  - id: CPG-217
+    subdomain: barbering_shaving
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: barber
+    if: Detailing necklines, sideburns, or beard cheeks with an open straight razor or shavette
+    forbid: NEVER hold an exposed straight razor or shavette steeper than 30 degrees against the skin or pass it over unstretched folds and raised moles.
+    unless: Skin regions with active cystic acne, keloids, or anticoagulant fragility where open-blade work is replaced by electric foil finishing.
+    instead: Maintain a shallow <=30-degree blade glide with firm two-finger opposite-direction skin stretch, pivot immediately to a shielded foil shaver or trimmer around raised blemishes, and apply single-use styptic if a nick occurs.
+    why: Angles steeper than 30 degrees cause the exposed edge to dig vertically into elastic dermis rather than skimming stubble, slicing micro-folds or raised moles cleanly off and triggering bloodborne biohazard cleanup.
+    proof: MarkCutIt Barber Shave Safety Protocol (<=30-degree shallow blade angle, lesion bypass to shielded trimmer, single-use styptic response).
+    src: https://markcutit.com/answers/what-if-your-barber-nicks-you/
+  - id: CPG-219
+    subdomain: tattoo_prep
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tattoo_artist
+    if: Lining a detailed stenciled design immediately after stencil application on skin
+    forbid: NEVER begin outlining from the top of a fresh stencil or wipe aggressively side-to-side over unworked hectograph transfer lines.
+    unless: Freehand marker layouts or touch-up sessions where healed existing linework anchors the geometry.
+    instead: Let the transfer dry for 10 to 15 minutes until set, start outlining from the bottom-right corner (for right-handed artists) working upward, and dab-and-lift pooling ink gently away from untouched stencil lines.
+    why: Working top-to-bottom drags your wrist, green soap runoff, and paper towel across unworked purple hectograph dye like wet sandpaper, erasing your roadmap mid-session and forcing guesswork or misaligned re-stenciling.
+    proof: Tattooing101 Stencil Retention Protocol (10-15 min drying cure, bottom-to-top lining progression, dab-not-swipe green soap mechanics).
+    src: https://tattooing101.com/learn/tips-advice/how-to-keep-a-tattoo-stencil-from-wiping-off/
+  - id: CPG-226
+    subdomain: bespoke_tailoring
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: tailor
+    if: Cutting pattern panels from corduroy, velvet, brushed cashmere, or directional pile cloths
+    forbid: NEVER fold napped fabrics wrong-side-to-wrong-side or flip pattern pieces head-to-toe to save yardage on the cutting table.
+    unless: Flat-woven, non-directional plain or balanced twill worsteds with zero surface pile or directional brush.
+    instead: "Run your palm over the pile to pick one uniform \"with-nap\" orientation (typically running up for deeper matte color), chalk directional arrows on the back of every pattern, and cut all pieces single-layer facing the same direction."
+    why: Reversing pile direction on even one sleeve or pocket welt shifts specular light reflection by a full shade step, making panels from the exact same dye lot look like mismatched fabric under daylight.
+    proof: Patronia Corduroy Cutting Guide (unidirectional single-layer nap layout preventing panel-to-panel light-reflection shade mismatch).
+    src: https://patronia.fr/en/blog/sewing-corduroy-tips
   - id: CPG-208
     subdomain: returns_governance
     tier: B
@@ -1478,3 +1733,18 @@ walls:
     why: Customer Service optimizes for fast refunds rather than margin preservation, hiding the few toxic-fit SKUs that quietly consume 40% of reverse-logistics labor and burn paid acquisition dollars.
     proof: Retail Ops Toolkit (KB Prakash, 2026) documents that moving returns out of Customer Service into cross-functional P&L governance typically uncovers 30-50% overspending on returns handling and 2-4 percentage points of hidden category margin erosion, with the worst 5% of SKUs driving up to 40% of return volume.
     src: https://www.retailopstoolkit.com/blog/retail-returns-and-reverse-logistics
+  - id: CPG-216
+    subdomain: barbering_cutting
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: barber
+    if: Running steel-blade clippers or detail trimmers through back-to-back fades or dense bulk removal
+    forbid: NEVER press a continuously running steel clipper or zero-gapped trimmer onto sensitive neck or behind-the-ear skin without checking blade heat first.
+    unless: "Ceramic-cutter blades fitted with plastic #1+ guards that physically insulate heated steel teeth away from direct skin contact."
+    instead: Touch the back of the steel blade to your inner wrist or knuckle every few minutes, rotate in a cool backup clipper, and apply clipper oil plus cooling spray instead of pressing harder.
+    why: Metal-on-metal friction rapidly drives steel cutter teeth hot enough to inflict erythema and superficial thermal burns on thin nape and retroauricular skin—worsened when barbers press down harder on dull or dry blades.
+    proof: Master barber blade-heat troubleshooting protocol (inner-wrist thermal check, dual-clipper rotation, and oil lubrication to prevent neck burns).
+    src: https://www.youtube.com/watch?v=A3tUtw3uRfM

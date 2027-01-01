@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Electrical Engineering & Thermal
 focus: Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout
 stats:
-  total: 104
-  code_provable: 53
-  informal_only: 51
-  diamond_s3: 21
+  total: 121
+  code_provable: 63
+  informal_only: 58
+  diamond_s3: 28
 walls:
   - id: EE-006
     subdomain: emi_shielding_usb
@@ -140,6 +140,70 @@ walls:
     why: "Ferroelectric polarisation is nonlinear and hysteretic: C_diff(V) = dq/dV measured with a small AC signal after a 60 s bias dwell does not equal total charge delivered over a large voltage swing, drops further under small (<100 mV) AC operating ripple, and relaxes past short sweep dwells—in a worked 5 V rail example, a nominal 10 uF 6.3 V X5R 0805 capacitor delivers ~2.9 uF after operating derating and ~2.33 uF after -20% tolerance."
     proof: EPCI Passive Components Blog Sections 2.4, 2.7 & 3.1 (citing Murata Sept 2022 SimSurfing 60 s bias-dwell protocol, Novak et al. 2011 500 mV RMS vs. 10 mV AC divergence, and worked 5 V rail 10 uF 6.3 V X5R 0805 -> 2.33 uF worst-case calculation).
     src: https://passive-components.eu/high-cv-mlcc-dc-bias-and-ageing-capacitance-loss-explained-2/
+  - id: EE-182
+    subdomain: branch_circuits_mwbc
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: US
+    role: electrician
+    if: Swapping panel breakers, adding a tandem (twin) breaker in a full panelboard, or landing two hots of a 3-wire cable onto adjacent stabs.
+    forbid: NEVER land both hot conductors of a multi-wire branch circuit onto the same bus phase or onto a single-space tandem breaker without verifying phase-to-phase voltage.
+    unless: Two-wire circuits pulling dedicated individual neutrals back to the neutral bar or installations with an engineered double-sized neutral.
+    instead: Probe across the two hot lugs before energizing to verify 240V split-phase (or 208V three-phase) rather than 0V, ensuring return currents subtract on the shared neutral instead of adding.
+    why: When both hots sit on the same phase, their sine waves align instead of opposing, dumping the sum of both branch currents continuously onto one neutral wire—roasting neutral insulation inside walls while both 15A or 20A breakers stay cool and never trip.
+    proof: "EC&M \"Multiwire Branch Circuits Can Be Dangerous\" confirms landing both MWBC hots on the same phase causes neutral current to equal the arithmetic sum of both circuits (e.g., 15A + 15A = 30A on a 14 AWG neutral) without tripping either breaker."
+    src: https://www.ecmweb.com/content/article/20886177/multiwire-branch-circuits-can-be-dangerous
+  - id: EE-190
+    subdomain: switchgear_and_metering
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: electrician
+    if: Replacing or calibrating an ammeter, kWh submeter, power monitor, or protective relay connected to switchgear CTs while the main bus remains live.
+    forbid: NEVER open, disconnect, lift terminal links, or install a fuse in an energized Current Transformer (CT) secondary circuit while primary current flows.
+    unless: Voltage-output Rogowski coils or split-core CTs equipped with factory-integrated internal burden resistors and clamping protection (verify datasheet first).
+    instead: Close the CT shorting block or test switch across the secondary terminals FIRST (verifying continuity across the shorting bar), or fully de-energize and LOTO the primary conductor before lifting any CT secondary wire.
+    why: A CT acts as a constant-current source whose secondary current normally cancels primary magnetizing flux; opening the loop removes that counter-flux, slamming the iron core into hard saturation every half-cycle and generating thousands of volts across the open gap.
+    proof: "Megger \"Current Transformers\" technical guide documents that opening a loaded CT secondary drives the iron core into saturation, inducing lethal multi-kilovolt peak voltage spikes that flash over terminal blocks and destroy insulation."
+    src: https://www.megger.com/en/et-online/july-2009/current-transformers
+  - id: EE-191
+    subdomain: industrial_drives_vfd
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: electrician
+    if: Opening a 240V or 480V VFD enclosure to swap motor leads, inspect DC bus fuses, or service drive electronics immediately after throwing and locking out the upstream breaker.
+    forbid: "NEVER touch Variable Frequency Drive (VFD) DC bus bars, IGBTs, or output leads right after opening the disconnect—and never trust the \"Bus Charged\" LED as proof of zero voltage."
+    unless: Low-voltage micro-drives only after direct CAT-rated multimeter confirmation across DC+ to DC- and chassis ground shows zero stored energy.
+    instead: Apply LOTO, wait the full manufacturer bleed period (typically 5-15 minutes depending on drive kVA), then measure DC+ to DC- and both DC rails to ground with a CAT III/IV multimeter to verify <42V DC before touching anything.
+    why: Electrolytic bus capacitors on a 480V drive store lethal ~650V-800V DC long after AC input is cut; aged bleed resistors can open-circuit, and indicator LEDs commonly extinguish around 50V-100V DC or burn out while deadly voltage sits quietly on the busbars.
+    proof: "Fluke \"Troubleshooting Variable Frequency Drives with a Multimeter\" warns VFD DC bus capacitors hold ~650V+ DC on 480V drives for minutes after shutoff, LED indicators can fail while lethal charge remains, and direct DC+ to DC- verification is mandatory."
+    src: https://www.fluke.com/en-us/learn/blog/digital-multimeters/how-to-use-a-multimeter-to-troubleshoot-variable-frequency-drives
+  - id: EE-196
+    subdomain: grounding_and_bonding
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: US
+    role: electrician
+    if: Upgrading an electrical service, replacing a corroded ground clamp on a copper water main, or cutting out metallic plumbing in an occupied building.
+    forbid: NEVER unbolt a grounding electrode conductor (GEC) water-pipe clamp or cut a metal water main without first clamping an ammeter on the GEC and installing a temporary jumper.
+    unless: De-energized new construction before utility meter installation where zero electrical load exists on the premises or adjacent shared metallic mains.
+    instead: Clamp an AC ammeter around the GEC and water pipe first; if measurable current (>0.5A) is present, install a heavy-gauge bonding jumper across the work zone and inspect the utility service neutral for an open/corroded splice before unbolting anything.
+    why: "When a utility service neutral corrodes or opens under load, the building's entire 120V return current diverts through the GEC and metallic water main to earth/neighboring services; breaking that clamp bare-handed puts full 120V load voltage directly across the gap in your hands."
+    proof: "Mike Holt technical analyses (\"Current on GEC\") and NIOSH open-neutral plumbing shock cases document severe shock and arc hazards when technicians opened GEC clamps or cut metal water pipes carrying full service neutral return current."
+    src: https://forums.mikeholt.com/threads/current-on-gec.2589829/
   - id: EE-088
     subdomain: conductor_ampacity_termination
     tier: S
@@ -217,6 +281,21 @@ walls:
     why: Terrestrial neutron Single-Event Burnout (SEB) in the SiC drift region has a negative temperature coefficient—colder junction temperatures raise carrier impact ionization and abrupt FIT failure rates without prior parametric drift—and scales directly with die area and VDS/Vaval independently of gate voltage VGS.
     proof: Wolfspeed neutron beam data (Lichtenwalner et al., IRPS 2018 / ECSRCM 2021 in PowerAmerica 2021, slides 38-44) fits lambda proportional to exp((T0 - T)/C6), proving colder TJ increases FIT/cm^2, drift-region breakdown dominates (0/6 fails <=850 V for 1200 V SiC), and VGS has zero effect.
     src: https://poweramericainstitute.org/wp-content/uploads/2021/11/5.-SiC-Reliability-DGajewski-20211116.pdf
+  - id: EE-197
+    subdomain: industrial_controls_transformers
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electrician
+    if: Servicing an industrial MCC bucket, HVAC control cabinet, generator transfer gear, or UPS enclosure containing control or isolation transformers.
+    forbid: NEVER touch the primary terminals of a step-down or control transformer after opening only its primary disconnect without verifying secondary backfeed isolation.
+    unless: Standalone single-source transformers whose secondary leads are physically disconnected, capped, and verified open before servicing the primary side.
+    instead: Trace, isolate, and LOTO all secondary feeds—including external 120V control power, UPS outputs, and interlocked PLC circuits—and perform Live-Dead-Live testing on both primary and secondary windings before touching any terminal.
+    why: "Transformers operate symmetrically in reverse: 120V accidentally fed into the secondary winding from an external control bus, test cord, or UPS steps right back up through the turns ratio to lethal 480V on the supposedly \"dead\" primary lugs."
+    proof: "EC&M \"Guidelines for installing transformers, part 1\" and industrial LOTO safety advisories emphasize bidirectional step-up backfeed hazards where 120V secondary auxiliary or UPS power re-energizes disconnected 480V primary terminals."
+    src: https://www.ecmweb.com/content/article/20888440/guidelines-for-installing-transformers-part-1
   - id: EE-101
     subdomain: mixed_signal_pcb_grounding
     tier: A
@@ -253,6 +332,37 @@ walls:
     why: "If an AC voltage dip strikes after valve commutation has already started, advancing subsequent firing pulses cannot restore the active valve's lost voltage-time area. Worse, in weak networks (SCR = 3), advancing the inverter firing angle spikes reactive power consumption, depressing the AC bus voltage further into multi-valve collapse."
     proof: Oketch (Chalmers Univ. / ABB Ludvika, 2016) point-of-wave scans (100-118 ms, 2 ms steps) show both existing and improved CFPREV fail at 104, 106, 108, and 114 ms on 1-phase faults (SCR = 5) and fail on all 3-phase faults (83-92% voltage), while SCR = 3 fails at 85% 1-phase voltage where SCR = 5 rides through.
     src: https://publications.lib.chalmers.se/records/fulltext/242743/242743.pdf
+  - id: EE-194
+    subdomain: grounding_and_bonding
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: US
+    role: electrician
+    if: Wiring a 4-wire subpanel, transfer-switch load center, or detached outbuilding panel fed from an upstream main service disconnect.
+    forbid: NEVER leave the green bonding screw or neutral-to-ground strap installed in a subpanel, or mix neutrals and grounds under one bar downstream of the main disconnect.
+    unless: The main service disconnecting means (first point of disconnect) or the secondary of a separately derived system (e.g., isolation transformer) where a single system bonding jumper is required.
+    instead: Remove and discard the green bonding screw/strap, keep the neutral bus floating on insulated standoffs, bolt a separate ground bar directly to bare steel enclosure metal, and ohm out neutral-to-ground isolation before landing the feeder neutral.
+    why: A second neutral-to-ground bond puts the equipment ground, EMT conduit, and building water pipes directly in parallel with the feeder neutral—so ordinary 120V appliance current continuously rides on metal pipes and shocks anyone who breaks a pipe or ground clamp.
+    proof: "Mike Holt field diagnostics (\"Current on GEC\" / \"Bonding from subpanel\") document downstream neutral-to-ground bonds diverting normal return current onto EGCs, metallic conduits, and copper water piping, energizing plumbing and tripping GFCIs."
+    src: https://forums.mikeholt.com/threads/current-on-gec.2589829/
+  - id: EE-189
+    subdomain: conduit_and_pulling
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electrician
+    if: Running out of pulling gel mid-job on a wire pull and considering dish soap or grease from a truck toolbox to finish the conduit run.
+    forbid: NEVER use household dishwashing liquid, laundry soap, or petroleum grease as a makeshift wire-pulling lubricant inside electrical conduit.
+    unless: None—only listed electrical pulling lubricants compatible with the installed conductor jacket are acceptable inside raceways.
+    instead: Stop and fetch UL-listed polymer or water-based electrical pulling lubricant (e.g., Polywater or Ideal Aqua-Gel/Yellow 77) verified chemically compatible with the specific cable jacket.
+    why: Dish soaps contain salts and harsh surfactants that chemically attack and embrittle PVC/nylon insulation over time, and once the water evaporates inside warm conduit, the residue cures into concrete-hard glue that makes future wire replacement impossible.
+    proof: "Veteran electricians on Mike Holt's Technical Forum (\"Whats your favorite type of wire lube?\") document conduits welded shut and cracked PVC/THHN jackets years after dish-soap pulls due to surfactant attack and hardened dried residue."
+    src: https://forums.mikeholt.com/threads/whats-your-favorite-type-of-wire-lube.12655/
   - id: EE-007
     subdomain: esd_ground_loops
     tier: S
@@ -601,6 +711,54 @@ walls:
     why: During a sending-end (rectifier) AC fault, the rectifier clamps to min-alpha (5 deg). Upon fault clearance, low alpha_R drives a rapid DC current surge IdI into the inverter, either depressing inverter commutation voltage UI via reactive draw (Control Mode 1) or collapsing CCC advance angle beta_CC (Control Mode 2), cutting extinction angle gamma below the 7.2 deg thyristor deionization limit.
     proof: Liang et al. (CSEE JPES, +-800 kV / 8000 MW Hypersim HIL & CIGRE benchmark) show 100 ms rectifier AC faults cause inverter CF at UI = 0.9859 p.u. / IdI = 1.13 p.u. (Mode 1) and via beta_CC dropping from 55.4 to 40 deg (Mode 2); dynamic alpha_lim (21.88-29 deg) + 0.03 s inertia prevents CF.
     src: https://www.sciopen.com/local/article_pdf/10.17775/CSEEJPES.2022.04900.pdf
+  - id: EE-181
+    subdomain: branch_circuits_mwbc
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: US
+    role: electrician
+    if: Servicing or troubleshooting a shared-neutral multi-wire branch circuit (MWBC) where one breaker is off or a device neutral is about to be unhooked.
+    forbid: NEVER open a shared neutral wire nut or switch off only one breaker of an MWBC while the companion phase stays energized under load.
+    unless: Dedicated two-wire branch circuit home runs where each ungrounded conductor has its own isolated neutral conductor.
+    instead: Kill and lock out all handle-tied or multi-pole breakers feeding that shared neutral together, verify zero amps on the neutral with a clamp meter, and pigtail all device neutrals.
+    why: "Opening a loaded MWBC neutral puts both phases' loads in series across 240V, elevating the floating neutral wire to full phase potential so touching it shocks your body through the active companion load while sending up to 200V+ through low-wattage appliances."
+    proof: "EC&M \"Multiwire Branch Circuits Can Be Dangerous\" documents that opening a loaded MWBC neutral turns two 120V parallel circuits into one 240V series divider across phase-to-phase potential."
+    src: https://www.ecmweb.com/content/article/20886177/multiwire-branch-circuits-can-be-dangerous
+  - id: EE-187
+    subdomain: feeder_terminations
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: physics_fea_sim
+    geo: global
+    role: electrician
+    if: Landing copper or aluminum feeder conductors onto main panel lugs, subpanel breakers, transfer switches, or dry-type transformer terminals.
+    forbid: "NEVER tighten main service lugs, feeder breakers, or transformer bus terminations \"by feel\" with a standard hex key instead of a calibrated torque tool."
+    unless: Irreversible hydraulic compression lugs crimped with factory-matched dies where the stamped die-index embossing verifies full mechanical compression.
+    instead: Prep conductor ends cleanly, tighten every lug with a calibrated torque wrench or torque screwdriver to the exact in-lb/ft-lb spec stamped on the equipment, and scan joints under load with an IR camera at commissioning.
+    why: Under-torquing leaves point-contact resistance that heats, expands, and loosens further in thermal runaway; over-torquing shears outer conductor strands and stretches aluminum lug threads, reducing ampacity and triggering the exact same meltdown.
+    proof: "EC&M \"Guidelines for installing transformers, part 1\" and Fluke IR thermal imaging bulletins show both under-torqued joints (high contact resistance) and over-torqued lugs (sheared strands/deformed threads) generate I2R thermal runaway hot spots."
+    src: https://www.ecmweb.com/content/article/20888440/guidelines-for-installing-transformers-part-1
+  - id: EE-192
+    subdomain: testing_and_loto
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: electrician
+    if: Switching from inline milliamp/amp testing on a control circuit back to measuring 120V/277V/480V AC voltage at a panelboard, disconnect, or MCC bucket.
+    forbid: NEVER probe line voltage on panels or switchgear without visually checking that test leads are in COM and V/Ohm jacks—never the A/mA jacks—on a CAT III/IV meter.
+    unless: Current-limited Class 2 low-voltage control circuits (<30V) where available short-circuit fault energy cannot sustain an arc blast.
+    instead: Park leads permanently in COM and V, use a non-invasive clamp meter for current checks whenever possible, and physically verify jack placement plus CAT III 600V / CAT IV rating before touching probes to any bus above 50V.
+    why: The Amps jack places a near-zero-ohm shunt directly between your probes; touching a 480V bus with a lead left in Amps turns your multimeter into a bolted short circuit that can blow off cheap glass fuses and detonate the plastic meter casing in your face.
+    proof: "Fluke \"Multimeter safety guide\" explains probing live power while plugged into the A/mA jack creates a dead short across the internal shunt; only CAT III/IV meters with high-energy ceramic HRC fuses (up to 50 kA+ interrupting) contain internal arc blasts."
+    src: https://www.fluke.com/en-us/learn/blog/safety/multimeter-guide
   - id: EE-011
     subdomain: evse_thermal_protection
     tier: S
@@ -942,6 +1100,51 @@ walls:
     why: Dielectric liquid breakdown strength increases with hydrostatic pressure, making 1-bar surface operation—not 300-bar depth—the worst-case electrical breakdown regime, while stripping gel exposes bare dies to particulate flashover. Simultaneously, RTV-2 silicone gel is permeable to water and gases; diffused seawater deposits ionic salts along the PCB surface, collapsing partial-discharge inception voltage by nearly an order of magnitude.
     proof: Pittini & Hernes (SPE 154399) establish 1 bar—not 300 bar—as the critical liquid voltage-breakdown regime (while warning gel-stripped dies flash over from oil contaminants); Univ. of Rostock (MDPI Energies 16(14):5353, 2023) measured 5 mm FR-4 PD inception plunging from ~31 kV to 3.884 kV after 26 d in 90 C water and 16.70 pC bipolar PD at 8.260 kV in seawater.
     src: https://www.mdpi.com/1996-1073/16/14/5353
+  - id: EE-186
+    subdomain: aluminum_remediation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: electrician
+    if: Servicing, adding devices, or remodeling 1965-1973 residential or light-commercial branch circuits wired with legacy AA-1350 solid aluminum conductors.
+    forbid: NEVER twist solid aluminum branch wiring directly to copper pigtails under standard wire nuts or land aluminum on standard brass-screw devices.
+    unless: Large-gauge modern AA-8000 series aluminum feeders terminated into dual-rated AL/CU mechanical lugs torqued to specification with manufacturer-listed anti-oxidant compound.
+    instead: Lightly abrade oxide, apply listed anti-oxidant where specified, and terminate exclusively with CPSC-approved COPALUM cold-crimp sleeves, torque-calibrated barriered AlumiConn lug blocks, or CO/ALR-rated devices.
+    why: "Legacy AA-1350 aluminum expands far more than copper and cold-flows (\"creeps\") away from spring/screw tension while moisture drives galvanic corrosion and insulating aluminum oxide at the copper interface—turning ordinary wire-nut splices into hidden junction-box fires."
+    proof: "U.S. CPSC Publication 516 (\"Repairing Aluminum Wiring\") documents severe overheating and fire incidence in 1965-1973 AA-1350 aluminum branch circuits and approves only COPALUM crimps, AlumiConn set-screw blocks, or CO/ALR devices as permanent repairs."
+    src: https://www.cpsc.gov/s3fs-public/516.pdf
+  - id: EE-193
+    subdomain: conduit_and_pulling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electrician
+    if: Routing or fishing new branch wires into an occupied commercial panelboard, mechanical room pull box, or light-pole handhole while adjacent circuits stay live.
+    forbid: NEVER push a bare spring-steel fish tape blindly into an energized panelboard, meter base, or junction box containing live conductors or busbars.
+    unless: Completely de-energized, locked-out, and zero-energy-verified new construction raceways with zero energized feeders anywhere in the enclosure.
+    instead: De-energize and LOTO the panel before fishing; if live proximity cannot be avoided, switch to a non-conductive fiberglass or nylon fish tape, station a spotter at the receiving end, and cover live busbars with rated insulating blankets.
+    why: Curved spring-steel tape stores whip tension inside bends and springs sideways unpredictably as it exits a conduit bushing, instantly bridging live 277V/480V busbars to the grounded metal enclosure and turning the steel reel in your hands into an arc-flash electrode.
+    proof: "EC&M \"The Case of the Fish Tape Fiasco\" and NIOSH FACE electrocution investigations document fatal shocks and arc-flash blasts when spring-steel fish tapes exited conduit throats and whipped directly across energized panel busbars."
+    src: https://www.ecmweb.com/safety/shock-electrocution/article/20896422/the-case-of-the-fish-tape-fiasco
+  - id: EE-195
+    subdomain: commercial_lighting_277v
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: electrician
+    if: Swapping commercial troffers, LED drivers, emergency battery packs, or occupancy sensors in a drop ceiling fed by 480Y/277V lighting systems.
+    forbid: NEVER assume a 277V commercial lighting junction box or fixture neutral is dead just because the wall switch is off and room lights went dark.
+    unless: Low-voltage 0-10V Class 2 dimming leads inside isolated control compartments only after mains supply to all drivers in the luminaire is locked out and verified zero volts.
+    instead: Trace and LOTO every 277V lighting breaker—including separate unswitched emergency/night-light feeds—then Live-Dead-Live test both hot-to-ground AND neutral-to-ground before opening any wire nut or disconnect plug.
+    why: Commercial ceilings routinely bundle unswitched emergency circuits and 3-phase shared neutrals inside the same fixture box; 277V punches through dry skin resistance far more easily than 120V, and opening a shared neutral while standing on a ceiling T-bar grid puts lethal phase potential across your hands.
+    proof: "NIOSH FACE 277V commercial lighting electrocution reports (e.g., NJ9006, MD94022, GA87-34 in CDC stacks) document fatal worker electrocutions on ladders and lifts from unswitched 277V feeds and live shared neutrals in \"switched-off\" ceiling boxes."
+    src: https://stacks.cdc.gov/view/cdc/164499
   - id: EE-102
     subdomain: mixed_signal_pcb_layout_partitioning
     tier: A
@@ -1062,6 +1265,22 @@ walls:
     why: Surging DC current after the first commutation failure saturates converter transformers, injecting 2nd-15th order harmonics into the inverter bus. Even after fundamental voltage and current appear recovered, harmonic distortion shrinks the available commutation voltage-time area and shifts line-voltage zero crossings by Δφ, triggering secondary commutation failures.
     proof: MDPI Processes 10(10):2073 (CIGRE PSCAD, 200 ms 3-phase fault) measured 42.4% 2nd-15th harmonic distortion during fault and a 26.1% post-fault saturation peak at 2.24 s; harmonic area + zero-crossing offset modeling prevented CF up to 23.8% 3-phase and 67.28% 1-phase fault severity vs 17.9% for standard CFPREV.
     src: https://www.mdpi.com/2227-9717/10/10/2073
+  - id: EE-185
+    subdomain: diagnostics_and_metering
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: electrician
+    if: Troubleshooting an open or switched conductor inside a long EMT conduit or crowded cable tray that reads 40V to 110V on a standard 10 MOhm DMM despite the breaker being off.
+    forbid: NEVER treat a 40V-110V reading on a standard high-impedance digital multimeter as real circuit power or leave an open wire unverified on long conduit runs.
+    unless: Delicate low-energy electronic control boards or PLC inputs where a ~3 kOhm LoZ input load could damage components or falsely actuate sensitive relays.
+    instead: Switch to a low-impedance (LoZ) multimeter mode or a solenoid Wiggy tester to drain stray capacitive charge and confirm whether voltage collapses to ~0V (phantom voltage) or holds steady under load (real backfeed).
+    why: High-impedance 10 MOhm DMMs draw microamps, so capacitive coupling between a dead wire and adjacent live conductors in parallel conduit registers frighteningly high voltages with zero current capacity—leading techs to chase phantom faults or miss genuine crossed feeds.
+    proof: "Fluke \"Dual Impedance Digital Multimeters\" documents 10 MOhm DMMs displaying 50V-120V capacitive coupling from adjacent live conductors in shared raceways, whereas LoZ mode (~3 kOhm input impedance) collapses ghost voltage to zero."
+    src: https://www.fluke.com/en-us/learn/blog/digital-multimeters/dual-impedance-digital-multimeters
   - id: EE-058
     subdomain: pcb-design
     tier: A
@@ -1194,6 +1413,52 @@ walls:
     why: Water permeating silicone gel accumulates preferentially along the continuous gel-to-FR-4 boundary, forming an interfacial conductive moisture film that bridges even wide 5-10 mm planar clearances. Physically milling a narrow slit through the FR-4 laminate interrupts this continuous moisture-collection plane and redistributes tangential electric stress, outperforming double the unslotted creepage distance.
     proof: Univ. of Rostock (MDPI Energies 16(14):5353, 2023, Fig. 9-10) demonstrated that milling a 4 mm x 1 mm intermediate slit in a 5 mm FR-4 gap raised 90 C water-aged PD inception from 3.884 kV to 12.91 kV (3.3x) and raised near-failure withstand from 26.08 kV to 36.35 kV—outperforming an unslotted 10 mm gap (31.32 kV).
     src: https://www.mdpi.com/1996-1073/16/14/5353
+  - id: EE-184
+    subdomain: testing_and_loto
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: electrician
+    if: Preparing to strip, splice, cut, or terminate any conductor inside an electrical box, conduit, MC cable, or panelboard.
+    forbid: NEVER trust a silent non-contact voltage tester (NCVT / tic tracer) as proof that a conductor is dead before cutting cable or touching bare copper.
+    unless: Preliminary non-invasive screening to identify likely live cables in a bundle prior to formal contact absence-of-voltage testing.
+    instead: "Run the strict Live-Dead-Live verification with a CAT III/IV contact multimeter: prove the meter on a known live source, test phase-to-phase and phase-to-ground at the exact work point, and re-prove the meter on the known live source."
+    why: An NCVT stays deceptively silent on live conductors if its battery sags, its capacitive tip cracks, the wire carries DC, or metal shielding/damp gloves block the electric field—turning one blind cut or bare-hand grab into an immediate electrocution.
+    proof: "Fluke electrical testing safety guidelines (\"Preparing for absence of voltage testing\" and \"Non-contact voltage detector basics\") explicitly prohibit NCVTs for absence-of-voltage proof and mandate three-step Live-Dead-Live contact testing per NFPA 70E."
+    src: https://www.fluke.com/en-us/learn/blog/electrical/part-1-electrical-testing-safety-preparing-for-absence-of-voltage-testing
+  - id: EE-188
+    subdomain: conduit_and_pulling
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: electrician
+    if: Laying out EMT, PVC, or rigid conduit runs with offsets, saddles, and 90-degree sweeps or preparing a long multi-conductor THHN/XHHW wire pull.
+    forbid: NEVER stack more than 360 degrees of cumulative bends (including small box offsets and kicks) between pull points or pull long heavy feeders dry.
+    unless: "Short straight stub-ups or low-fill pulls where calculated capstan tension and sidewall bearing pressure remain well below the cable manufacturer's rating."
+    instead: Add up every offset, saddle, kick, and 90-degree elbow before strapping conduit, insert an accessible C/LB condulet or pull box to stay well below 360 degrees, deburr pipe ends, and apply compatible pulling lube continuously during the pull.
+    why: Friction around bends scales exponentially via the capstan equation (T_out = T_in * e^(mu*theta)); exceeding 360 degrees or pulling dry spikes sidewall crushing force, thinning or tearing nylon/PVC jackets inside buried sweeps where delayed ground faults appear months later.
+    proof: "EC&M \"The Apprentice's Guide to Electrical Metallic Tubing\" and Mike Holt field analyses confirm pulling tension multiplies exponentially past four 90-degree bends (360 degrees), driving sidewall pressure beyond jacket limits and gouging dry THHN insulation."
+    src: https://www.ecmweb.com/training/article/21177704/the-apprentices-guide-to-electrical-metallic-tubing
+  - id: EE-183
+    subdomain: residential_terminations
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: electrician
+    if: Wiring 15A or 20A residential receptacles or daisy-chaining outlet strings that will serve space heaters, hair dryers, microwaves, or window AC units.
+    forbid: NEVER push solid copper into rear backstab spring holes on standard receptacles or pass downstream heavy loads through device terminals instead of splicing.
+    unless: "Commercial or specification-grade receptacles equipped with screw-tightened pressure-plate clamps (\"back-wire\" terminals, not spring-blade push-in backstabs)."
+    instead: Pigtail all line and neutral conductors inside the box with listed wire nuts or lever connectors and wrap solid copper clockwise around side binding screws (or use screw-clamped brass pressure-plate back-wire terminals) torqued cleanly.
+    why: Push-in backstabs grip copper on a razor-thin spring-steel edge that fatigues from plug tugging and thermal expansion cycles; the shrinking contact patch drives high watt-density Joule heating into a glowing copper-oxide bridge that melts boxes without tripping the breaker.
+    proof: "EC&M \"The Basics of Electrical Overheating\" cites NBS Meese & Beausoliel (\"Exploratory Study of Glowing Electrical Connections\") and NFPA data (20,900 electrical distribution fires, 500 deaths, $862M damage) showing tiny loose contacts form glowing oxide bridges below 15A-20A breaker trip curves."
+    src: https://www.ecmweb.com/maintenance-repair-operations/article/20890352/the-basics-of-electrical-overheating
   - id: EE-180
     subdomain: bom_part_spec_discipline
     tier: B

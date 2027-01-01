@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Burnout, Addiction & Habits
 focus: Allostatic load, variable-ratio loops, hyperbolic discounting & rumination
 stats:
-  total: 114
+  total: 130
   code_provable: 0
-  informal_only: 114
-  diamond_s3: 16
+  informal_only: 130
+  diamond_s3: 21
 walls:
   - id: MIND-072
     subdomain: suicide_superseding_cause_defense
@@ -129,6 +129,81 @@ walls:
     why: Amphetamines trigger 4x higher presynaptic dopamine release than methylphenidate; crossing 30 mg/day creates a steep dose-response cliff that multiplies first-episode mania and psychosis hospitalization odds more than fivefold, collapsing executive risk judgment.
     proof: In Moran et al., Am J Psychiatry (Sept. 12, 2024; 181(10):901-909; McLean Hospital EHR study of 1,374 cases vs. 2,748 controls, 2005-2019), past-month prescription amphetamines carried aOR = 2.68 (95% CI 1.90-3.77) for incident psychosis or mania hospitalization (vs. methylphenidate aOR = 0.91), escalating sharply to aOR = 5.28 (95% CI 3.06-9.13; 81.0% attributable risk) above 30 mg dextroamphetamine equivalents/day, and aOR = 4.10 in adults >22 years old.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11905971/
+  - id: MIND-229
+    subdomain: therapeutic_alliance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Client arrives in acute emotional distress, grief, or shame during Sessions 1 to 3
+    forbid: "DO NOT jump into cognitive reframing, Socratic challenging, or problem-solving advice before explicitly validating the client's emotional reality"
+    unless: Client explicitly requests rapid tactical coaching for an immediate practical decision after confirming they feel heard
+    instead: Mirror and validate why their emotional response makes complete sense given their context (Linehan Levels 1-5) and ask permission before shifting to perspective-taking or change tools
+    why: Premature reframing registers to a dysregulated nervous system as emotional dismissal and fix-it invalidation, triggering defensiveness, alliance rupture, and silent Session-2 dropout
+    proof: Swift & Greenberg (2012) meta-analysis of 146 studies (>21,000 clients) documented a 34.8% premature dropout rate concentrated after Sessions 1-2; early client-rated validation strongly predicts retention while therapist self-ratings poorly correlate
+    src: https://pubmed.ncbi.nlm.nih.gov/31303185/
+  - id: MIND-230
+    subdomain: trauma_stabilization
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Client narrates severe trauma calmly and analytically with detached affect and clinical insight
+    forbid: DO NOT mistake calm, articulate verbal fluency or psychological jargon for nervous-system readiness for trauma reprocessing
+    unless: Client has already completed stabilization and demonstrates verifiable dual awareness with somatic anchoring during recall
+    instead: Slow the narrative pace, track micro-physiological cues (breath holds, fixed gaze, vocal flattening), and check in on present somatic sensations before proceeding
+    why: Calm analytical storytelling during trauma recall is often functional freeze or dissociation; praising the insight colludes with avoidance while the body remains locked in threat activation
+    proof: Embody Lab and Siegel Window of Tolerance clinical frameworks show high-functioning freeze/hypoarousal masks cortical detachment; processing trauma while dissociated deepens numbing rather than integrating threat memory
+    src: https://theembodylab.com/blogs/articles/how-to-work-with-the-window-of-tolerance-in-trauma-therapy
+  - id: MIND-231
+    subdomain: ocd_exposure_craft
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Client with OCD asks repetitive certainty-seeking questions such as whether they harmed someone or contaminated a surface
+    forbid: "DO NOT offer comforting verbal reassurance, probability arguments, or certainty guarantees to lower an OCD client's anxiety"
+    unless: Initial diagnostic psychoeducation before ERP begins, where expectations are explained once without repeating answers to intrusive doubts
+    instead: Name the reassurance bid warmly without answering it, pivot to Inhibitory Learning expectancy-violation exercises, and coach tolerating doubt without safety rituals
+    why: Therapist reassurance acts as a short-term anxiety relief ritual that reinforces the OCD loop by teaching the brain certainty is required for safety, causing obsessions to rebound stronger
+    proof: Jonathan Abramowitz and IOCDF Inhibitory Learning / ERP clinical literature identify clinician-provided reassurance as an externalized compulsion that blocks expectancy violation and drives OCD relapse
+    src: https://www.scienceworkshealth.com/post/reassurance-ocd-why-you-still-don-t-feel-better-and-what-therapy-does-instead
+  - id: MIND-232
+    subdomain: outcome_monitoring
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Ongoing outpatient therapy reaches Session 3 and beyond and sessions feel subjectively cordial or routine
+    forbid: DO NOT rely solely on clinical gut instinct or subjective session warmth to detect treatment failure, stagnation, or impending dropout
+    unless: Single-session crisis triage or emergency medical stabilization where longitudinal tracking is not applicable
+    instead: Administer a 2-minute Routine Outcome Monitoring scale (such as OQ-45 or ORS/SRS) every session and act immediately on not-on-track signal alarms
+    why: Clinicians systematically overestimate client improvement and miss polite withdrawal ruptures; clients who worsen or disengage rarely confront the therapist verbally before dropping out
+    proof: "Hannan et al. (2005), cited by Michael Lambert & Maria Kleinstäuber: even after being told their clinic's 8% deterioration base rate, clinicians predicted failure for only 3 of 550 clients; ROM feedback cuts client deterioration nearly in half (Lambert, 2013)"
+    src: https://societyforpsychotherapy.org/why-psychotherapists-should-measure-and-monitor-client-treatment-response/
+  - id: MIND-233
+    subdomain: diagnostic_screening
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Client presents in an acute depressive crash requesting psychotherapy or psychiatric medication referral
+    forbid: DO NOT assume unipolar Major Depressive Disorder or endorse SSRI monotherapy without mapping multi-year lifetime hypomania history
+    unless: Verified longitudinal medical record already rules out lifetime hypomanic/manic episodes and bipolar family history
+    instead: Conduct a structured longitudinal timeline review probing past unusually energized, low-sleep, high-output stretches and administer the Mood Disorder Questionnaire (MDQ)
+    why: Clients seek care during depressive lows and rarely volunteer past hypomania because elevated productivity felt good; missing subtle Bipolar II risks severe iatrogenic destabilization if treated as unipolar depression
+    proof: Clinical diagnostic reviews report Bipolar II disorder is initially missed or misdiagnosed as unipolar depression in roughly 40% of cases, exposing patients to rapid cycling or manic switches on unopposed antidepressants
+    src: https://drgabbyfarkas.com/bipolar-ii-disorder-most-misdiagnosed-mood-disorder/
   - id: MIND-133
     subdomain: bipolar_ii_ssri_misdiagnosis
     tier: A
@@ -712,6 +787,66 @@ walls:
     why: Pop-psychology labels obscure that the exact structural conditions forging a trauma bond (power asymmetry plus intermittent reward) statistically co-occur with lethal-risk physical escalation such as non-fatal strangulation.
     proof: "An Equal Psychology clinical synthesis citing Dutton & Painter (1981), Stark (2007), and Boxall & Morgan's (2021) Australian Institute of Criminology survey of 1,023 coercively controlled women found 54% also suffered physical abuse, 30% experienced sexual violence, and 27% endured non-fatal strangulation."
     src: https://equalpsychology.com.au/resources/trauma/trauma-bonding-is-not-love
+  - id: MIND-234
+    subdomain: trauma_stabilization
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Trauma client wants to unload every traumatic detail early in treatment or clinician schedules EMDR/exposure processing
+    forbid: DO NOT initiate graphic trauma narrative recounting or intensive memory reprocessing before verifying somatic containment and regulation brakes
+    unless: Single-incident adult trauma with intact baseline regulation where brief stabilization checks confirm dual awareness
+    instead: Build and test reliable autonomic brakes first (orienting, grounding, containment, pendulation) and titrate exposure in small doses inside the Window of Tolerance
+    why: Catharsis without autonomic regulation does not integrate traumatic memory; pushing past the Window of Tolerance causes sensitization and kindling, triggering flashbacks, shutdown, or self-harm between sessions
+    proof: "Judith Herman's triphasic trauma model and NICABM Window of Tolerance clinical protocols establish Phase 1 safety and stabilization as prerequisite to prevent hyperarousal flooding and post-session decompensation"
+    src: https://www.nicabm.com/trauma-how-to-help-your-clients-understand-their-window-of-tolerance/
+  - id: MIND-235
+    subdomain: diagnostic_screening
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Client reports atypical vegetative exhaustion, sudden-onset panic, brain fog, or non-response to months of talk therapy
+    forbid: DO NOT attribute persistent fatigue, sudden panic attacks, or treatment-resistant depression solely to psychological trauma or cognitive patterns
+    unless: Comprehensive physical exam and targeted lab/sleep workup completed within the past 6 months already ruled out organic contributors
+    instead: Coordinate PCP medical clearance specifically flagging TSH/Free T4, serum Vitamin B12/folate, iron/ferritin, medication side effects (steroids, stimulants), and sleep-apnea screening
+    why: Diagnostic overshadowing traps therapists into treating endocrine, sleep-airway, nutritional, or medication-induced physiological symptoms exclusively with talk therapy while the underlying medical condition worsens
+    proof: Differential diagnostic reviews (PMC6007536; Dr. Lewis medical clearance guides) document hypothyroidism, obstructive sleep apnea, and B12 deficiency as top missed organic mimics of refractory depression and anxiety
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC6007536/
+  - id: MIND-236
+    subdomain: couples_intake_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Couple books joint counseling citing communication breakdown, frequent escalation, or growing apart
+    forbid: DO NOT start conjoint couples therapy sessions before conducting private 1-on-1 screening with each partner for coercive control or violence
+    unless: Confirmed absence of physical intimidation, coercive financial/social control, and fear of retaliation across separate individual intakes
+    instead: Interview each partner separately during intake using structured IPV safety questions; if active violence or coercive control exists, decline conjoint work and arrange safe individual referrals
+    why: Standard couples work assumes equal relational power and mutual safety; placing an abused partner in a room to practice vulnerability directly endangers them outside the office
+    proof: APA and clinical social-work standards warn that conjoint couples therapy is contraindicated in active intimate terrorism because joint disclosures trigger post-session retaliation and let abusers weaponize therapy language
+    src: https://www.continued.com/social-work/ask-the-experts/why-couples-therapy-contraindicated-when
+  - id: MIND-237
+    subdomain: suicide_risk_management
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Client discloses active suicidal ideation, hopelessness, or recent self-harm urge during a session
+    forbid: DO NOT ask a suicidal client to sign or verbally agree to a no-suicide contract and rely on it as clinical safety mitigation
+    unless: Acute imminent intent requiring immediate emergency medical transport or inpatient stabilization alongside safety planning
+    instead: Collaboratively complete a written Stanley-Brown Safety Planning Intervention (warning signs, internal coping, contacts, means restriction) paired with scheduled follow-up outreach
+    why: No-suicide contracts have zero empirical efficacy, alienate distressed clients by framing care as liability-shielding compliance, and lull clinicians into under-responding to acute lethal risk
+    proof: Stanley, Brown et al. (2018, JAMA Psychiatry) found the Safety Planning Intervention with structured follow-up yielded 45% fewer suicidal behaviors over 6 months (OR = 0.56, p = .03) and doubled outpatient engagement (OR = 2.06)
+    src: https://pubmed.ncbi.nlm.nih.gov/29998307/
   - id: MIND-058
     subdomain: habit_adherence_under_fatigue
     tier: A
@@ -932,6 +1067,66 @@ walls:
     why: Even intermittent high-reward exposure spikes dopamine and triggers the competitive pain-side compensatory overshoot, halting endogenous dopamine regeneration and keeping the pleasure-pain balance tilted toward craving.
     proof: "Andrew Huberman and Dr. Anna Lembke (\"Essentials: Understanding & Treating Addiction\", part 4), specifying 30 days of zero interaction with the target substance or person to allow the balance to re-equilibrate."
     src: https://www.youtube.com/watch?v=i4gvIeA3RcI
+  - id: MIND-238
+    subdomain: clinical_boundaries
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Client texts distressing updates, relationship vents, or non-emergent processing questions late at night between weekly sessions
+    forbid: DO NOT conduct emotional processing over late-night text messages or leave between-session messaging boundaries ambiguous after intake
+    unless: Structured DBT phone-coaching protocol with explicit skills-only timing, duration limits, and 24-hour rule parameters agreed upfront
+    instead: Establish Day-1 written policies restricting texts to scheduling logistics with defined business-hour response windows and crisis-line routing, then bring emotional themes back into the session container
+    why: Informal off-hours texting dissolves the therapeutic container, trains crisis-contingent availability, risks unencrypted PHI leaks, and quietly drives therapist burnout and resentment
+    proof: Gutheil & Gabbard boundary literature and clinical boundary reviews tie unexamined out-of-hours communication drift to frame erosion, role confusion, and accelerated clinician emotional exhaustion
+    src: https://janzssa.scholasticahq.com/article/1339-to-cross-or-not-to-cross-ethical-boundaries-in-psychological-practice
+  - id: MIND-239
+    subdomain: clinical_boundaries
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Therapist experiences sudden anxiety, helplessness, or a strong urge to share a personal story to bond with or calm a struggling client
+    forbid: DO NOT impulsively disclose personal trauma, active life problems, or me-too anecdotes to soothe your own discomfort or rescue a client
+    unless: "Brief, deliberate, clinically vetted disclosure strictly serving the client's stated goal with zero expectation of reciprocity"
+    instead: Pause silently, assess whose need the disclosure serves, maintain the reflective frame, and process the countertransference urge in consultation before ever sharing personal material
+    why: Countertransference-driven self-disclosure subtly reverses the caregiving relationship, pressuring the client to validate or protect the therapist while eroding clinical objectivity
+    proof: APA Monitor (2025) countertransference guidance notes that impulsive therapist self-disclosure commonly stems from unmanaged countertransference and shifts emotional caretaking onto the client
+    src: https://www.apa.org/monitor/2025/09/managing-countertransference
+  - id: MIND-240
+    subdomain: clinical_boundaries
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: A friend, relative, or overlapping acquaintance asks for short-term counseling or an existing client asks you to treat their close friend individually
+    forbid: "DO NOT accept friends, relatives, employees, or close social contacts of existing clients for \"just a few supportive sessions\""
+    unless: Unavoidable remote/rural or specialized-community overlap where no alternative qualified clinician exists and structured boundary safeguards are documented
+    instead: Warmly decline the dual clinical role on objectivity grounds and provide 2 to 3 vetted external colleague referrals while documenting the boundary referral
+    why: Prior social knowledge and shared social networks distort clinical neutrality, compromise confidentiality under social pressure, and leave both the therapy and the personal relationship damaged if conflict arises
+    proof: Gutheil & Gabbard and national ethics codes reviewed in JANZSSA (article 1339) establish that avoidable multiple relationships impair fiduciary objectivity and create foreseeable conflict-of-interest harm
+    src: https://janzssa.scholasticahq.com/article/1339-to-cross-or-not-to-cross-ethical-boundaries-in-psychological-practice
+  - id: MIND-241
+    subdomain: therapeutic_alliance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Client becomes abruptly quiet, overly compliant, irritable toward an intervention, or cancels repeatedly without clear logistical cause
+    forbid: "DO NOT dismiss client pushback, sudden silence, or missed homework as \"client resistance\" or double down defensively on your technique"
+    unless: Acute medical or safety emergency requiring immediate stabilization prior to relational reflection
+    instead: Pause the session agenda, invite feedback non-defensively by owning your possible misattunement, and work through the relational strain before resuming clinical tasks
+    why: Unaddressed micro-ruptures fester into silent withdrawal and premature dropout; modeling non-defensive repair strengthens trust and transforms interpersonal friction into corrective clinical data
+    proof: Eubanks, Muran, & Safran (2018) meta-analysis of 11 studies (1,314 patients) found successful alliance rupture resolution significantly improved psychotherapy outcomes (r = .29, d = .62, p = .003)
+    src: https://pubmed.ncbi.nlm.nih.gov/30335462/
   - id: MIND-045
     subdomain: bayesian_rationality_order_effects
     tier: B
@@ -1268,3 +1463,48 @@ walls:
     why: "When next month's rent depends on this week's algorithm click-through rate, creators over-upload, take bad sponsors, and panic-pivot formats—accelerating financial anxiety and career exit."
     proof: "Billion Dollar Boy's July 2025 survey (n=1,000 US/UK creators) found 52% experienced burnout and 55% ranked financial instability as the #1 severity driver (while C4MH/Lupiani 2025, n=500+, recorded 62%-69% burnout and 9 in 10 lacking specialized support)."
     src: https://www.billiondollarboy.com/news/over-half-of-creators-face-burnout
+  - id: MIND-242
+    subdomain: clinician_burnout_supervision
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Clinician carries intense trauma or high-risk cases for consecutive weeks and starts feeling chronic dread, numbness, or urge to bend rules
+    forbid: DO NOT isolate with heavy, high-acuity caseloads and skip recurring peer consultation or senior clinical supervision
+    unless: Emergency acute response where consultation follows immediately post-session rather than delaying urgent triage
+    instead: Keep a protected biweekly peer consultation group or supervision hour and proactively present cases evoking strong somatic activation or boundary exceptions
+    why: "Burnout degrades a clinician's executive judgment and internal emotional radar, making countertransference blind spots, boundary crossings, and compassion fatigue invisible from the inside"
+    proof: APA practitioner surveys reported 45% psychologist burnout in 2022 and 52% seeing increased patient symptom severity in 2023 (56% with no new openings), while boundary research identifies supervision as a core buffer against slips
+    src: https://www.apa.org/monitor/2023/04/psychologists-covid-burnout
+  - id: MIND-243
+    subdomain: therapeutic_alliance
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: therapist_psychologist
+    if: Conducting an initial intake session loaded with standardized forms, symptom inventories, and administrative screening items
+    forbid: DO NOT spend the entire Session-1 intake mechanically reading diagnostic checklists without forging relational safety and shared task agreement
+    unless: Mandated forensic or disability evaluations where the examiner role explicitly precludes therapeutic alliance building
+    instead: Reserve at least half of Session 1 for empathic reflection of what hurts most, explicit goal alignment, and a clear collaborative preview of how therapy will work together
+    why: Clients who feel processed like a clipboard rather than understood in Session 1 rarely return for Session 2, forfeiting the chance to ever use downstream diagnostic data
+    proof: Alliance trajectory studies (PMC9732893) and therapy attrition reviews (35-40% overall premature dropout) show the Session-1 therapeutic bond anchors ongoing alliance and strongly predicts retention
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC9732893/
+  - id: MIND-244
+    subdomain: telehealth_crisis_ops
+    tier: B
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: therapist_psychologist
+    if: Starting a remote video or phone psychotherapy appointment with a new or established client
+    forbid: "DO NOT begin clinical content in a telehealth session without confirming the client's exact current street address and callback number"
+    unless: In-person clinical office sessions where physical location is directly known and local emergency dispatch applies automatically
+    instead: Verify their physical address and direct callback number in the first 60 seconds of every call and keep a consented local emergency contact and jurisdiction dispatch number ready
+    why: "Clients frequently log in from parked cars, hotels, or relatives' homes; dialing 911 from the clinician's office during a dropped-call crisis routes dispatch to the wrong city without a verified street address"
+    proof: American Psychiatric Association and APA Telepsychiatry Patient Safety toolkits mandate session-start physical location verification, local emergency numbers, and dropped-call crisis protocols
+    src: https://www.psychiatry.org/psychiatrists/practice/telepsychiatry/toolkit/patient-safety-and-emergency-management/

@@ -3,11 +3,11 @@ title: Investing, Trading, Leverage & Tail-Risk Management
 regime: Regime A — Ergodicity & Survival First (CAGR Subject to Zero Ruin)
 backbone: Thesis & Edge -> Backtesting & Models -> Position Sizing & Leverage -> Liquidity & Market Microstructure -> Derivatives & Tail Risk -> Taxes, Custody & Psychology
 stats:
-  total: 212
-  diamond_s3: 59
-  code_provable: 72
-  informal_only: 140
-  stpa: {omitted: 95, wrong_regime: 83, bad_timing: 15, overdone: 19}
+  total: 228
+  diamond_s3: 65
+  code_provable: 80
+  informal_only: 148
+  stpa: {omitted: 99, wrong_regime: 88, bad_timing: 19, overdone: 22}
 stages:
   - stage: 01_thesis_valuation_traps
     title: 1. Valuation Traps, Value Traps, Fraud & Narrative Risk
@@ -560,8 +560,8 @@ stages:
   - stage: 02_backtest_overfit_quant
     title: 2. Backtest Overfitting, Lookahead, Survivorship & Regimes
     criterion: Out-of-Sample Sharpe, Zero Data Snooping
-    count: 32
-    diamond_s3: 5
+    count: 36
+    diamond_s3: 6
     walls:
       - id: FIN-002
         subdomain: backtest_overfitting_mean_reversion
@@ -623,6 +623,23 @@ stages:
         why: With 5 years of daily data, testing just ~45 completely uninformed coin-toss variants is mathematically enough for the best survivor to climb like a genuine alpha signal, causing honest researchers who only inspect the winner to fund pure noise.
         proof: "Ancient Alpha ('Why Your Perfect Backtest May Fail') citing mathematical proof that trying ~45 random coin-toss strategies over 5 years of daily data yields one winner that looks professionally impressive by luck alone."
         src: https://www.youtube.com/watch?v=A5ALW6dFmjA
+      - id: FIN-278
+        subdomain: backtesting_research
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: ml_eval_repro
+        stpa: wrong_regime
+        geo: global
+        role: quant_researcher
+        if: Iterating through dozens or hundreds of signal rules, feature sets, or parameter sweeps while inspecting backtest curves to select the best variant.
+        forbid: NEVER promote a backtested strategy using a raw t-stat of 2.0 or unadjusted Sharpe after running multiple parameter trials or inspecting curves.
+        unless: Pre-registered single-hypothesis economic risk-premia evaluations with N = 1 trial and zero parameter tuning.
+        instead: Pre-specify hypotheses before running the simulator, track total trial count N, run purged and embargoed cross-validation, and require Deflated Sharpe Ratio (DSR) plus a multiple-testing t-stat >= 3.0.
+        why: "Inspecting backtest curves leaks human intuition across iterations ('researching under the influence of a backtest'), guaranteeing selection of noise that fails immediately out-of-sample."
+        proof: Bailey, Borwein, López de Prado & Zhu (Notices of the AMS, 2014) prove multiple-testing produces high in-sample Sharpe ratios on random walks, while Harvey, Liu & Zhu (2016) raise the multiple-testing significance hurdle from t = 2.0 to t >= 3.0.
+        src: https://escholarship.org/content/qt9tq3327h/qt9tq3327h.pdf?v=lg
       - id: FIN-103
         subdomain: queue_reactive_vs_future_price_sim
         tier: A
@@ -795,6 +812,23 @@ stages:
         why: Bundling capital gains and dividends into one market factor lets capital-gains volatility (up to 1,000x larger) silence dividend-yield variance; when isolated, exposure to aggregate dividend-yield innovations carries a significant negative return premium even for non-dividend stocks.
         proof: Di Carlo, Mondria & Tsiakas (Sept 2024) show market capital-gains variance is up to 1,000x market dividend-yield variance, drowning out dividend-yield betas in standard CAPM; sorting post-1978 stocks on dividend-yield innovation beta yields a High-minus-Low spread of -0.28%/month (t = -2.04) across payers and non-payers.
         src: https://jordimondria.com/assets/papers/DividendYield.pdf
+      - id: FIN-277
+        subdomain: backtesting_research
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: code_provable
+        harness: sql_db_repro
+        stpa: bad_timing
+        geo: global
+        role: quant_researcher
+        if: Aligning quarterly accounting fundamentals or macroeconomic indicators to daily trading bars using period-end dates rather than vendor filing timestamps.
+        forbid: NEVER join fundamental earnings or macro series in a backtest by fiscal period-end effective date instead of publication assertion time.
+        unless: Pure price-volume technical strategies relying strictly on exchange-timestamped market ticks with zero fundamental or macro inputs.
+        instead: Maintain a bitemporal database indexing both effective_time and assertion_time (with restatement revisions) and enforce assertion_time <= decision_timestamp on every historical bar.
+        why: Corporate reports are filed weeks after quarter-end and macro series are restated months later; joining on fiscal end-date silently grants the backtest future knowledge that never existed on the trade date.
+        proof: López de Prado (Advances in Financial Machine Learning; The Quant Hackers) notes that non-point-in-time fundamentals leak filing data weeks or months before actual SEC publication, causing simulated alpha to vanish completely in live trading.
+        src: https://thequanthackers.com/quant-research
       - id: FIN-094
         subdomain: short_horizon_sample_size
         tier: A
@@ -985,11 +1019,45 @@ stages:
         why: "Secrecy prevents researchers from learning from peers' failed experiments, causing teams to repeatedly waste compute and talent pushing doomed intuition-led ideas uphill like Sisyphus without generating live profit."
         proof: "A Human in the Loop summary of Marcos Lopez de Prado's 'Advances in Financial Machine Learning' describing the 'Sisyphus paradigm' where isolated PhDs push strategies alone in secret and nobody learns from others' mistakes."
         src: https://www.youtube.com/watch?v=BrVwYJ8oo4Q
+      - id: FIN-276
+        subdomain: backtesting_research
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: code_provable
+        harness: sql_db_repro
+        stpa: omitted
+        geo: global
+        role: quant_researcher
+        if: Testing cross-sectional factor screens or dip-buying mean-reversion strategies over current index constituents or active-only ticker lists.
+        forbid: NEVER run historical equity factor or mean-reversion backtests on active-only universes that omit delisted, bankrupt, or merged tickers.
+        unless: Single-instrument intraday studies over a fixed recent sample where zero constituent additions, deletions, or delistings occurred.
+        instead: Query point-in-time survivorship-bias-free constituent tables that preserve historical membership snapshots, bankruptcy stubs, and terminal delisting returns on every rebalance date.
+        why: Bankrupt and delisted companies suffer severe downward spirals before vanishing from active lists; ignoring them lets a simulated strategy buy falling knives that appear in hindsight to always recover.
+        proof: Marcos López de Prado (The Three Types of Backtests, Hillsdale) documents that omitting delisted and bankrupt issuers systematically inflates historical returns and masks left-tail wipeouts in mean-reversion and value backtests.
+        src: https://www.hillsdaleinv.com/uploads/The_Three_Types_of_Backtests.pdf
+      - id: FIN-279
+        subdomain: backtesting_research
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: omitted
+        geo: global
+        role: quant_researcher
+        if: Validating short-horizon or high-turnover signals in a simulator that fills every simulated rebalance at exact bar close or midpoint price.
+        forbid: NEVER evaluate a backtest assuming exact closing or mid-price fills without dynamic bid-ask spread and market-impact slippage modeling.
+        unless: Ultra-low-turnover institutional allocations (<10% annual turnover) trading deep sovereign futures at <0.1% of ADV.
+        instead: Simulate microstructure-aware execution incorporating historical spread width, order-book queue depth, latency delay, and square-root temporary/permanent market impact scaled to participation vs. ADV.
+        why: Paper backtests treat liquidity as infinite at zero spread; in production, high-turnover signals cross spreads and push prices against themselves, turning small gross edge into persistent net losses.
+        proof: Portfolio optimization and quant execution benchmarks (López de Prado; Portfolio Optimization Ch. 8.3) demonstrate that high-turnover strategies showing positive paper gross returns turn net-negative once realistic spread and market-impact slippage are charged.
+        src: https://portfoliooptimizationbook.com/book/8.3-dangers-backtesting.html
   - stage: 03_sizing_leverage_margin
     title: 3. Position Sizing, Kelly Overbetting, Margin & Correlation
     criterion: Zero Forced Liquidation Under 5-Sigma Correlation
-    count: 39
-    diamond_s3: 10
+    count: 43
+    diamond_s3: 14
     walls:
       - id: FIN-214
         subdomain: synthetic_prime_brokerage
@@ -1111,6 +1179,73 @@ stages:
         why: "When extreme one-sided retail equity and call buying overwhelms T+2 settlement, clearinghouses levy punitive Excess Capital Premiums on clearing members' excess-risk-to-capital ratios—forcing brokers to freeze buy orders—while persistent retail inflows can keep pushing prices higher long after short sellers have exited."
         proof: "SEC Staff Report (Oct 2021): on January 27, 2021, NSCC issued $6.9B in intraday margin calls ($2.1B mark-to-market plus $4.8B special ECP charges on 18 members, raising total required margin to $25.5B), forcing retail broker buying halts, while SEC data showed late-January GME surges were driven predominantly by sustained retail buying rather than short covering alone."
         src: https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf
+      - id: FIN-274
+        subdomain: leverage_volatility_sizing
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: code_provable
+        harness: monte_carlo_quant
+        stpa: wrong_regime
+        geo: global
+        role: trader_portfolio_manager
+        if: Sizing a leveraged multi-asset or market-neutral portfolio solely off trailing 6-month realized volatility and calm-period correlations.
+        forbid: NEVER scale leveraged book exposure up off a trailing 6-month calm volatility window without multi-regime stress caps.
+        unless: Fully unlevered cash-only mandates with zero margin financing or mechanical volatility-targeted leverage scaling.
+        instead: Floor volatility inputs with multi-year crisis-regime covariance matrices, cap gross leverage independently of recent calm vol, and stress-test margin consumption at correlation -> 1.0.
+        why: Low-volatility regimes mask crowded positioning; when an exogenous shock hits, vol-targeted peers mechanically unwind together, collapsing liquidity and forcing correlations to 1.0 right before margin calls hit.
+        proof: During the August 2007 Quant Quake (Khandani & Lo, NY Fed 2010), market-neutral stat-arb books levered 6x to 12x off low standalone volatility suffered 20% to 30% capital wipeouts in 48 hours when forced unwinding drove factor correlations toward 1.0.
+        src: https://www.newyorkfed.org/medialibrary/media/research/conference/2010/cb/Lo1.pdf
+      - id: FIN-275
+        subdomain: leverage_volatility_sizing
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: code_provable
+        harness: monte_carlo_quant
+        stpa: wrong_regime
+        geo: global
+        role: trader_portfolio_manager
+        if: Operating daily-rebalanced leveraged or inverse volatility books whose end-of-day hedge flow is material relative to futures closing depth.
+        forbid: NEVER assume daily mechanical volatility-target rebalancing is price-neutral or immune to endogenous close-auction feedback loops.
+        unless: Multi-week or monthly rebalanced unlevered portfolios whose maximum single-day rebalance flow stays under 1% of closing depth.
+        instead: Measure projected daily rebalance notional against closing auction and futures depth, widen rebalance bands or stagger execution, and hard-cap book participation before the close.
+        why: Constant-leverage daily rebalancing formulas force a fund to buy into spikes and sell into drops at the close regardless of price, creating a reflexive feedback loop that accelerates losses into liquidation.
+        proof: On February 5, 2018 (Volmageddon; CFA Institute Financial Analysts Journal 2021), a +115.6% single-day VIX spike forced inverse VIX ETPs into mechanical end-of-day VIX futures buying, driving XIV down over 90% to 95% overnight and triggering early termination.
+        src: https://rpc.cfainstitute.org/research/financial-analysts-journal/2021/volmageddon-failure-short-volatility-products
+      - id: FIN-283
+        subdomain: portfolio_construction_factors
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: omitted
+        geo: global
+        role: trader_portfolio_manager
+        if: Building a multi-stock or multi-manager portfolio and relying on nominal line-item count or sector labels to judge risk diversification.
+        forbid: NEVER mistake holding dozens of tickers, sleeves, or external managers for true diversification without measuring orthogonal risk bets.
+        unless: Portfolios explicitly constructed and constrained in orthogonal factor space with verified ENB matched to independent risk limits.
+        instead: "Decompose portfolio covariance via PCA or Minimum Torsion into orthogonal risk drivers (Meucci's Effective Number of Bets) and audit shared factor crowding across value, momentum, rates, and liquidity weekly."
+        why: Nominal asset diversity conceals concentrated exposure to one or two macro or style factors; when crowded peers liquidate those shared factors, every sleeve loses money in lockstep.
+        proof: Attilio Meucci (Risk, 2009; PortfolioOptimizer) demonstrated that a nominal 100-stock portfolio can collapse to an Effective Number of Bets of just 1 or 2 independent drivers, explaining why seemingly diversified quant books suffered simultaneous multi-sigma drawdowns in August 2007 while the S&P 500 was flat.
+        src: https://www.risk.net/derivatives/structured-products/1500233/managing-diversification
+      - id: FIN-289
+        subdomain: prime_brokerage_liquidity
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: trader_portfolio_manager
+        if: Accumulating concentrated single-name equity leverage via bilateral Total Return Swaps across multiple prime brokers with static haircuts and siloed reporting.
+        forbid: NEVER split concentrated leveraged Total Return Swap books across multiple prime brokers assuming static margin terms prevent simultaneous fire sales.
+        unless: Centrally cleared listed derivatives margined transparently on-exchange within strict exchange-wide position accountability limits.
+        instead: Aggregate gross street-wide concentration across all swap counterparties, stress-test simultaneous cross-dealer margin calls against stressed ADV, and hold unencumbered liquidity outside prime credit lines.
+        why: When a single concentrated name drops, uninformed prime brokers issue margin calls simultaneously and race to dump identical blocks into the same thin market, turning routine drawdowns into total insolvency.
+        proof: In March 2021, Archegos Capital Management defaulted on concentrated TRSs split across Credit Suisse, Nomura, and peer prime brokers (SEC / Credit Suisse Special Committee Report, 2021), triggering over $10 billion in forced liquidation bank losses.
+        src: https://www.sec.gov/Archives/edgar/data/1053092/000137036821000064/a210729-ex992.htm
       - id: FIN-250
         subdomain: currency_peg_defense
         tier: A
@@ -1515,8 +1650,8 @@ stages:
   - stage: 04_liquidity_execution_crowding
     title: 4. Liquidity Cliffs, Crowded Trades, Slippage & Market Impact
     criterion: Exit Capacity Under Stress
-    count: 28
-    diamond_s3: 7
+    count: 32
+    diamond_s3: 8
     walls:
       - id: FIN-180
         subdomain: exchange_trade_cancellation_risk
@@ -1611,6 +1746,23 @@ stages:
         why: US Section 13(d) ownership thresholds omit cash-settled TRSs, family-office exemptions bypass Form PF/FSOC oversight, and fragmented trade-repository reporting leaves both regulators and lending banks blind to multi-dealer leverage build-up.
         proof: "Archegos Capital Management (2021, ESMA Report 50-165-2096): As a family office, Archegos was exempt from SEC/FSOC reporting, avoided US 5% share-ownership disclosures by using synthetic TRSs instead of cash shares, and defaulted in March 2021—seven months before SEC Regulation SBSR security-based swap reporting took effect in November 2021."
         src: https://www.esma.europa.eu/sites/default/files/library/esma50-165-2096_leverage_and_derivatives_the_case_of_archegos.pdf
+      - id: FIN-286
+        subdomain: execution_microstructure
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: wrong_regime
+        geo: global
+        role: trader_portfolio_manager
+        if: Splitting an institutional block order into deterministic equal-sized child slices fired on a fixed clock schedule (e.g., every 60 seconds) on lit exchanges.
+        forbid: NEVER route large institutional parent orders via rigid fixed-interval TWAP slices across lit books without timing and size randomization.
+        unless: Small orders under 0.5% of 5-minute volume executed in a single passive or marketable limit clip inside top-of-book depth.
+        instead: Inject stochastic jitter into slice intervals and sizes, adapt participation to real-time book depth via Almgren-Chriss scheduling, use midpoint dark pools/icebergs, and audit venue fill markouts.
+        why: Predictable periodic child orders signal persistent one-sided institutional demand; predatory algorithms step ahead of every scheduled tick and sell liquidity back at inflated prices.
+        proof: Institutional execution research (Almgren-Chriss optimal execution; MLQ execution benchmarks) shows deterministic TWAP schedules leave detectable recurring volume footprints that low-latency HFT snipers front-run, increasing implementation shortfall via adverse markouts.
+        src: https://mlq.ai/academy/how-stock-markets-and-order-books-work/execution-algorithms-vwap-twap-and-implementation-shortfall/
       - id: FIN-071
         subdomain: short_selling
         tier: A
@@ -1814,6 +1966,38 @@ stages:
         why: "When a producer's physical inventory cannot be delivered to settle an exchange short contract, the economic hedge breaks during a supply squeeze: cash variation margin is demanded daily on the soaring exchange contract while physical Class 2 revenue cannot be monetized fast enough to meet calls."
         proof: "Oliver Wyman Independent Review of the Nickel Market (Jan 2023): Tsingshan and peers held huge short hedges against Class 2 Indonesian nickel production on LME Class 1 contracts; basis mismatch and illiquidity drove LME nickel above $100,000/t on March 8, 2022, triggering ~$16B in LME Clear margin calls (March 4–7) and $19.75B in fresh morning mark-to-market losses before the 08:15 suspension."
         src: https://www.lme.com/-/media/Files/Trading/New-initiatives/Nickel-independent-review/Independent-Review-of-Events-in-the-Nickel-Market-in-March-2022---Final-Report.pdf
+      - id: FIN-284
+        subdomain: prime_brokerage_liquidity
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: trader_portfolio_manager
+        if: Scaling relative-value or calendar-spread positions until book holdings dominate local futures open interest or exceed multiple days of normal market volume.
+        forbid: NEVER allow a leveraged book to accumulate a double-digit share of contract open interest or multi-day ADV in a curve or spread.
+        unless: Fully funded unlevered private investments with investor lockups matched to asset maturity and zero mark-to-market margin calls.
+        instead: Hard-cap every leg by stressed days-to-liquidate (assuming 50% depth contraction), cap total street open-interest share below 5%–10%, and stress exit slippage against counterparty predation.
+        why: Historical spread volatility stops applying once your position exceeds exitable market depth; market makers widen quotes aggressively when they spot a trapped whale forced to liquidate.
+        proof: Amaranth Advisors (The Hedge Fund Journal, 2006) accumulated 40% to over 80% of open interest in winter NYMEX natural gas contracts and lost $6.6 billion (~65% of assets) in under two weeks when the market realized a single trapped whale could not exit.
+        src: https://thehedgefundjournal.com/amaranth-advisors/
+      - id: FIN-288
+        subdomain: trading_systems_ops
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: US
+        role: trader_portfolio_manager
+        if: Updating production order-routing binaries across multi-server clusters without immutable CI/CD hash verification, dead-code removal, and gateway notional caps.
+        forbid: NEVER deploy execution code manually across trading servers, leave dead test flags in production, or rely on human reaction as a kill switch.
+        unless: Offline research backtesting environments physically disconnected from live exchange FIX and binary order-entry gateways.
+        instead: Enforce immutable CI/CD artifact deployment with cryptographic node verification, strip deprecated test code before release, and install independent gateway-level circuit breakers on order rate, loops, and cumulative notional.
+        why: Machine-speed routing bugs execute thousands of unintended fills per second; waiting for humans to distinguish an internal flag collision from an exchange glitch guarantees catastrophic balance-sheet destruction.
+        proof: "On August 1, 2012, Knight Capital failed to deploy new software to 1 of 8 SMARS servers, reactivating dormant 'Power Peg' code that bought ~$7B and sold ~$3.5B across 154 stocks in 45 minutes for a $440M–$460M loss and $12M SEC Rule 15c3-5 fine."
+        src: https://www.henricodolfing.ch/en/case-study-4-the-440-million-software-error-at-knight-capital/
       - id: FIN-149
         subdomain: sovereign_bond_repo_liquidity
         tier: A
@@ -1881,10 +2065,26 @@ stages:
         why: Because prime brokers can re-lend previously borrowed shares sequentially, total short interest can exceed 100% of shares outstanding; when coordinated buying or share recalls hit an over-borrowed float, short sellers face infinite theoretical loss and compete for fewer physical shares than total short obligations.
         proof: "SEC Staff Report on Equity and Options Market Structure Conditions in Early 2021 (Oct 2021): GameStop (GME) was the only stock in the SEC dataset with short interest exceeding 100% of shares outstanding, peaking at 109.26% on December 31, 2020 prior to its January 2021 short squeeze."
         src: https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf
+      - id: FIN-287
+        subdomain: execution_microstructure
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: prop_trader
+        if: Holding tight intraday stop-loss orders or entering directional market orders during the 60 seconds prior to and initial 5 minutes after FOMC or CPI prints.
+        forbid: NEVER leave tight resting stop-market orders or fire uncollared market orders across scheduled Tier-1 macro releases like FOMC or CPI.
+        unless: Automated news-feed event arbitrage algorithms submitting strictly limit-collared IOC orders calibrated for wide announcement spreads.
+        instead: Flatten short-term intraday risk or hedge via defined-risk options prior to the timestamp, and wait 5 to 15 minutes post-release until market-maker quotes and book depth normalize before entering.
+        why: Market makers withdraw top-of-book liquidity seconds before major macro prints to avoid adverse selection; resting stops trigger inside an empty book and fill far outside planned risk-reward boundaries.
+        proof: Prop desk event-execution playbooks (FXNX) document severe bid-ask spread widening and multi-level stop-loss slippage in the initial 5-minute post-CPI/FOMC price-discovery window as liquidity providers pull quotes against toxic flow.
+        src: https://fxnx.com/en/blog/news-trading-strategy-step-step-guide-forex
   - stage: 05_options_vol_tail_risk
     title: 5. Short Volatility, Options Greeks, Pin Risk & Negative Prices
     criterion: Bounded Convexity Loss
-    count: 29
+    count: 32
     diamond_s3: 15
     walls:
       - id: FIN-225
@@ -2156,6 +2356,22 @@ stages:
         why: Physical settlement obligates every open long contract at expiry to take delivery of 1,000 barrels at the landlocked hub; once uncommitted tanks fill, natural physical buyers vanish and clearing longs must pay takers to lift the oil, driving prices deeply negative.
         proof: On April 20, 2020 (one day before May 2020 NYMEX WTI expiry), with Cushing inventories at ~76% of working capacity (up from ~50% in mid-March) and retail funds such as USO holding up to 25% of front-month open interest without storage, May WTI opened at $17.73/bbl, broke $0 at 2:08 p.m. ET, hit -$40.32/bbl intraday, and settled at -$37.63/bbl while June WTI remained above $20/bbl.
         src: https://commoditieshistory.com/events/2020-negative-wti-crude-shock
+      - id: FIN-281
+        subdomain: options_expiration_assignment
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: prop_trader
+        if: "Carrying short American-style equity options or 'defined-risk' vertical spreads whose short strike is near the underlying price into expiration Friday afternoon."
+        forbid: NEVER hold short near-the-money US equity options or vertical spreads past Friday 3:45 PM ET assuming a 4:00 PM OTM close ends risk.
+        unless: Cash-settled European-style index options (such as SPX or NDX) with no physical share delivery and no post-close discretionary exercise window.
+        instead: Close the entire spread manually before 3:45 PM ET on expiration Friday—foregoing the final pennies of premium—so you are never left naked against after-hours exercise up to 5:30 PM ET.
+        why: "Long protective legs expire off the 4:00 PM ET close while OCC accepts holder exercise instructions until 5:30 PM ET; a post-close tick turns a 'defined-risk' spread into an unhedged weekend stock position exposed to Monday gap risk."
+        proof: Expiration postmortems (Trader Faculty; FINRA Rule 2360) document spreads closing $0.02 out-of-the-money at 4:00 PM ET—where the long protective leg expired worthless—getting assigned 100 unhedged shares per contract after a 4:15–5:30 PM ET move triggered OCC contrary exercise notices.
+        src: https://www.traderfaculty.com/guides/pin-risk
       - id: FIN-067
         subdomain: options_spreads
         tier: A
@@ -2273,6 +2489,22 @@ stages:
         why: Classic 1970s Black-Scholes-Merton models were engineered for financial shares, bonds, and currencies, whereas physical gas and power exhibit daily delivery windows, physical scheduling quirks, and contract structures that break unmodified financial-asset formulas.
         proof: "Durga Analytics (\"What a Front-Office Quant Actually Does | Price a Gas Option in Python | Ch 1\") explains that energy borrowed finance's core pricing seed after European gas and power markets opened in the 1990s–2000s, then had to rebuild much of the toolkit because physical energy breaks textbook finance."
         src: https://www.youtube.com/watch?v=ZZotfE6ap38
+      - id: FIN-282
+        subdomain: options_expiration_assignment
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: prop_trader
+        if: Carrying short in-the-money American-style call options or short call verticals on a dividend-paying stock on the afternoon prior to its ex-dividend date.
+        forbid: NEVER hold short in-the-money American equity calls overnight into an ex-dividend date when remaining extrinsic value is below the cash dividend.
+        unless: European-style options or short calls whose remaining put/extrinsic time value comfortably exceeds the dividend plus borrow and financing costs.
+        instead: Audit every short ITM call in the afternoon pre-ex-dividend check and roll, close, or exercise offsetting long calls before the close whenever remaining extrinsic/put value approaches the dividend payout.
+        why: Arbitrageurs capture risk-free dividends by exercising deep-ITM calls right before ex-date; ignoring the extrinsic-vs-dividend check surprises traders with unexpected short stock, borrow fees, and dividend cash debits.
+        proof: Options desk risk manuals (InsiderFinance) show call holders systematically exercise deep-ITM American calls before ex-dividend whenever remaining extrinsic value drops below the cash dividend, leaving unhedged short sellers short stock and liable for the full dividend debit at open.
+        src: https://www.insiderfinance.io/finance-glossary/ex-dividend-assignment-risk
       - id: FIN-267
         subdomain: volatility_etn_mechanics
         tier: S
@@ -2288,10 +2520,26 @@ stages:
         why: A -1x daily-resetting inverse VIX ETN must buy VIX futures at the daily close whenever volatility rises to re-establish -1x leverage on a smaller NAV; during a >100% volatility surge, compulsory rebalancing amplifies losses past 80-95% in one session and locks in permanent termination via the prospectus acceleration clause.
         proof: "Credit Suisse AG EDGAR Event Acceleration Release (Feb 6, 2018) and SEC Release 2021-84: on February 5, 2018, a 115% VIX spike collapsed XIV's indicative value from its $108.3681 Feb 2 close below the 20% acceleration threshold, triggering permanent termination of CUSIP 22542D795."
         src: https://www.sec.gov/Archives/edgar/data/1053092/000095010318001572/dp86358_ex9901.htm
+      - id: FIN-285
+        subdomain: options_expiration_assignment
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: trader_portfolio_manager
+        if: Running short-premium commodity or index option strategies that collect steady monthly yield with uncovered upside calls or unhedged downside puts.
+        forbid: NEVER sell naked unhedged options on commodities or leveraged underlyings relying solely on margin buffers for tail protection.
+        unless: 1:1 physically covered calls backed by unencumbered spot inventory or 100% T-bill cash-secured puts with zero margin leverage.
+        instead: Cap tail exposure with purchased protective wings (verticals/condors), size notional to survive 20%+ single-day gap and limit-move shocks, and maintain deep unencumbered excess margin reserves.
+        why: Short naked optionality produces smooth equity curves in calm regimes, then suffers explosive convex gamma losses during weather or supply shocks where clearinghouses liquidate into thin books below zero equity.
+        proof: "On November 14, 2018, a 20% intraday natural gas surge triggered clearinghouse forced liquidations on OptionSellers.com's naked short calls, wiping out over $150 million and leaving client accounts with deeply negative balances."
+        src: https://waylandz.com/quant-book-en/Famous-Quant-Disasters/
   - stage: 06_tax_custody_behavioral
     title: 6. Wash Sales, Tax Drag, Counterparty Custody & Tilt
     criterion: After-Tax Net Compounding, Zero Counterparty Wipeout
-    count: 41
+    count: 42
     diamond_s3: 8
     walls:
       - id: FIN-163
@@ -2799,3 +3047,19 @@ stages:
         why: A market-neutral trader hedged across a CCP and an uncleared bilateral leg must still pay 100% variation margin on the losing outside leg while its winning CCP leg is haircutted, turning a hedged book into cash-flow insolvency. Moreover, in an NDL event the CCP itself can be insolvent while all members are solvent, so VMGH neither restores CCP solvency nor matches loss allocation to operational risk controllers.
         proof: ISDA (CCP Loss Allocation at the End of the Waterfall, Aug 2013, Sec. II.B & Sec. VIII) proves VMGH creates acute hedge-break liquidity mismatch when a participant must pay 100% on an external hedge leg while receiving haircutted CCP gains, and rejects VMGH for NDL because NDL losses must fall on CCP equity and debt holders rather than solvent clearing participants.
         src: https://www.isda.org/a/jTDDE/ccp-loss-allocation-waterfall-0807.pdf
+      - id: FIN-280
+        subdomain: intraday_prop_risk
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: prop_trader
+        if: Sitting in an intraday drawdown after a losing trade and feeling tempted to add size at worse prices or double risk to finish green before session reset.
+        forbid: NEVER average down impulsively into an unhedged losing intraday trade or double size on tilt to make back losses before the close.
+        unless: Pre-planned systematic grid entries whose total worst-case aggregate stop loss is mathematically capped below 25% of the daily equity limit prior to order entry.
+        instead: Respect initial hard stop-losses unconditionally, risk only 0.5% to 1% per idea, only scale into profitable trades with fresh confirmation, and enforce a 1-to-2-hour lockout after 3 consecutive losses or at 50% of the daily loss cap.
+        why: Desks track daily loss limits continuously on floating equity rather than closed balance; adding to a losing trade accelerates unrealized equity bleed until automated risk engines flatten the entire book at the bottom.
+        proof: Prop desk risk rules (Lux Trading Firm; ClearEdge) enforce 3% to 5% daily drawdown limits measured on real-time floating equity (realized + unrealized P&L), making impulsive averaging down and revenge sizing the primary trigger of instant account liquidation.
+        src: https://luxtradingfirm.com/prop-firm-drawdown-recovery-rules-explained/

@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Film, Photography & Data Viz
 focus: 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts
 stats:
-  total: 163
-  code_provable: 9
-  informal_only: 154
-  diamond_s3: 16
+  total: 186
+  code_provable: 12
+  informal_only: 174
+  diamond_s3: 24
 walls:
   - id: VIS-080
     subdomain: copyright_claim_assignment_standing
@@ -63,6 +63,51 @@ walls:
     why: Reviewers with power trigger defensive territoriality in creators and turn candid diagnosis into political compliance or committee averaging; stripping all authority frees peers to give brutal honesty while preserving singular creative ownership.
     proof: "Ed Catmull's September 2008 Harvard Business Review paper (Reprint R0809D) reports that Pixar's Braintrust (John Lasseter plus 8 directors in 2-hour sessions with zero mandatory notes) failed when exported to Pixar's technical departments until review-group authority was removed."
     src: https://stem.elearning.unipd.it/pluginfile.php/197858/mod_folder/content/0/Catmull%20(2008)%20how%20Pixar%20fosters%20collective%20creativity.pdf
+  - id: VIS-261
+    subdomain: optics_filtration
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Cutting 3+ stops of bright outdoor sunlight (ND 0.9, 1.2, 1.5, or heavy variable ND) to shoot at wide apertures and 180-degree shutter angles
+    forbid: NEVER stack standard non-IR Neutral Density filters of 0.9 (3 stops) or heavier in bright daylight on digital cinema or mirrorless sensors without adding IR-cut filtration.
+    unless: "The camera's built-in internal motorized ND system or OLPF already incorporates calibrated IR-cut attenuation verified on dark synthetic fabrics at high ND."
+    instead: Use true Full-Spectrum IRND filters (e.g., Firecrest, Tiffen Full Spectrum IRND, NiSi) or pair standard NDs with a dedicated Hot Mirror / IR-cut filter in front of the lens or behind the internal OLPF.
+    why: Standard dye-based NDs transmit 700–1000nm infrared light almost unattenuated while cutting visible light by 8x–64x; silicon sensors record that leaked IR primarily in the red and blue channels, creating selective magenta contamination on black fabrics that destroys skin tones if corrected globally.
+    proof: DFI Rentals and ProVideo Coalition IR filter tests show synthetic black polyester, nylon, and dark hair reflect near-infrared (700–1000nm) strongly while standard NDs block only visible light—skewing the IR-to-visible ratio and turning black suits and shadows muddy magenta/maroon.
+    src: https://www.dfirentals.com/news/ir-pollution-nd-filter-magenta-blacks-irnd-guide
+  - id: VIS-270
+    subdomain: commercial_print_prepress
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: designer
+    if: Inverting dark typography, icons, or vector marks to white on top of a colored CMYK or spot-ink background for commercial offset or packaging print.
+    forbid: NEVER recolor an existing black vector logo or body text block to white in InDesign or Illustrator without verifying that Overprint Fill and Overprint Stroke are unchecked.
+    unless: Packaging jobs explicitly using a dedicated Spot White ink plate over clear film or metallic substrate where white overprint/knockout is engineered with the press house.
+    instead: "Enable View > Overprint Preview, inspect Attributes to uncheck Overprint Fill/Stroke on all white elements, enable 'Discard White Overprint' in Document Setup, and preflight for white overprints."
+    why: White looks crisp and opaque on RGB monitors even when set to overprint, so inherited overprint flags silently erase headlines and logos on press plates with zero visual warning until thousands of sheets are ruined.
+    proof: Silentt Design and Adobe InDesign prepress guides document how copied 100K black text retains hidden Overprint attributes; since white has 0% ink, RIP plates print background ink straight over it.
+    src: https://silenttdesign.com/fix/white-overprint/
+  - id: VIS-273
+    subdomain: commercial_print_prepress
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: designer
+    if: Setting typography, thin borders, and large dark background floods in a four-color CMYK offset print document.
+    forbid: "DO NOT apply multi-channel Rich Black to small body text (<=12 pt) or hairline rules, and NEVER assign the [Registration] swatch (400% ink) to any design artwork."
+    unless: Single-color black-only press runs or knocked-out white type on dark rich-black floods where pure 100K is absent from the type itself.
+    instead: Set all small text and thin rules to pure 100% K (C0 M0 Y0 K100) with Overprint enabled, and use a press-safe Rich Black (such as C60 M40 Y40 K100) strictly for large solid fills.
+    why: Press plates misregister by tenths of a millimeter across 4 units, fringing small Rich Black type in cyan/magenta halos, while 400% Registration Black dumps maximum ink onto all four plates and smears in the delivery stack.
+    proof: VSL Print and Printing.org prepress guides show multi-plate Rich Black creates colored registration halos around fine type while 400% Registration Black causes wet-ink smudging and sheet sticking.
+    src: https://www.vslprint.com/blog/what-are-common-offset-printing-mistakes-8-expert-tips-to-avoid
   - id: VIS-123
     subdomain: color_management
     tier: A
@@ -75,6 +120,22 @@ walls:
     why: "Without DaVinci YRGB Color Managed and an accurate source input color space, the RGB Mixer matrix operates in a non-linear encoding rather than linear light, while leaving \"Preserve Luminance\" checked distorts the simulated dichromat output."
     proof: "DaVinci Resolve protanopia simulation (`R=0.5,G=0.5,B=0.0` for R and G outputs) required DaVinci YRGB Color Managed (Rec.709 output, sRGB input for JPEG) and unchecking \"Preserve Luminance\" to match reference protanopia images."
     src: https://video.stackexchange.com/questions/33793/change-color-to-look-as-how-a-color-blind-person-sees
+  - id: VIS-265
+    subdomain: power_distribution
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    role: photographer_cinematographer
+    if: Powering an 1800W electronic-ballast HMI (e.g., ARRI M18) on a North American 120V location circuit over extension stingers
+    forbid: NEVER plug an 1800W HMI into a 15A household circuit or feed it through a 100-ft 14 AWG stinger expecting voltage drop to lower amperage draw like tungsten.
+    unless: Operating on a 230V–240V European/international circuit where an 1800W ballast draws ~7.8–8.5A well within 13A–16A branch limits.
+    instead: Run a dedicated 20A circuit (16A continuous NEC 80% limit) or generator/distro tie-in using short 12 AWG or 10 AWG stingers, keeping runs under 50–75 ft to avoid ballast under-voltage shutdown and overheating.
+    why: Unlike resistive tungsten lamps whose current falls when voltage drops, active Power-Factor-Corrected HMI ballasts draw constant wattage (I = P/V), creating a runaway loop of rising current, cable heating, and breaker trips on undersized 14 AWG stingers.
+    proof: "ScreenLight & Grip (Guy Holt) and Ohm's law simulation prove a 100-ft 14 AWG stinger (0.505 ohm round-trip) drops a 120V line by 8.13V (6.8%) to 111.87V, forcing a constant-power 1800W PFC ballast to escalate current draw to 16.09A—exceeding a 15A breaker rating and NEC's 12A continuous limit."
+    src: https://www.screenlightandgrip.com/html/emailnewsletter_generators.html
   - id: VIS-042
     subdomain: lunar_telephoto_exposure_blur
     tier: A
@@ -174,6 +235,66 @@ walls:
     why: "When a category envelope is opened from one wing, its identical duplicate remains physically indistinguishable in the opposite wing's active pile; any distraction during back-to-back handoffs causes presenters to receive the already-awarded category's backup envelope on live television."
     proof: At the 89th Academy Awards on Feb 26, 2017, PwC stationed two accountants (Martha Ruiz and Brian Cullinan) on opposite stage wings with duplicate envelope sets; after Ruiz handed out Best Actress (Emma Stone, La La Land) from stage right, Cullinan drew the unretired Best Actress backup envelope from his stage-left pile for Best Picture, causing La La Land to be announced live before Moonlight was corrected on air (Time, Feb 27, 2017).
     src: https://time.com/4684973/oscars-wrong-best-picture-explanation/
+  - id: VIS-262
+    subdomain: exposure_monitoring
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Dialing ISO/EI on Log or Dual Native ISO cinema cameras (Sony S-Log3, ARRI LogC, RED Log3G10) in high-contrast scenes
+    forbid: NEVER raise single-gain EI/ISO expecting lower highlight clipping headroom without checking middle-gray remapping, and DO NOT underexpose compressed 10-bit Log curves like S-Log3 expecting clean shadow lift.
+    unless: The camera uses a true hardware Dual Native ISO / dual conversion gain step where switching to the second native base physically reconfigures the readout capacitor circuit.
+    instead: Anchor exposure to physical base circuits (Dual Native ISO low/high base), protect highlights physically with lighting/ND rather than EI tweaks, and expose S-Log3 +1 to +1.7 stops over nominal gray (ETTR without clipping) when shadow cleanliness is critical.
+    why: Shooting Log tricks operators into treating EI like film speed; on single-gain sensors, changing EI leaves physical photosite saturation untouched and merely redistributes bit allocation between shadows and highlights, starving compressed dark tones of bits if underexposed.
+    proof: CineD lab tests and No Film School Dual Native ISO analyses demonstrate the physical photosite saturation ceiling never moves with metadata EI; raising EI only shifts middle gray lower on the curve, while underexposing S-Log3 crushes deep shadows into sparse 10-bit code values that band and noise up when lifted.
+    src: https://www.cined.com/8-steps-to-perfect-exposure/
+  - id: VIS-263
+    subdomain: optics_focus
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Shooting portraits, products, or close-focus shots at f/2.8–f/5.6 using classic or high-speed f/1.2–f/1.4 prime lenses whose aperture stops down only at shutter release or via manual iris
+    forbid: NEVER focus a fast wide-aperture prime lens (f/1.2–f/1.4) wide open and then stop down to f/2.8–f/5.6 for the capture without re-focusing at the shooting aperture.
+    unless: Using a modern apochromatic/aspherical prime verified free of residual spherical aberration focus shift, or focusing with the iris physically stopped down to the capture aperture.
+    instead: Enable live-view / EVF focus-at-taking-aperture (depth-of-field preview during AF/MF) or run an empirical focus-shift test chart at f/2.0, f/2.8, and f/4.0 so you focus at the exact working stop.
+    why: Cameras with open-aperture autofocus or optical viewfinders focus using full-aperture marginal rays; when the iris closes to f/2.8–f/4 for exposure, blocking those outer rays shifts the plane of sharpest focus backward, leaving subjects soft even though focus confirmation beeped.
+    proof: "Photography Life's optical analysis of spherical aberration focus shift shows marginal rays on fast primes (e.g., 50mm f/1.2 or 85mm f/1.4) focus closer than central paraxial rays; stopping down to f/2.8–f/4 cuts the outer rays and shifts the focal plane rearward behind the eye focused wide open."
+    src: https://photographylife.com/what-is-focus-shift
+  - id: VIS-264
+    subdomain: optics_focus
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Mounting a cinema zoom lens on a digital cinema body (PL, EF, E, or RF mount) at camera prep or after temperature/mount swaps on location
+    forbid: NEVER assume a cinema zoom is parfocal across its focal range after swapping camera bodies or mounts without checking and shimming backfocus at the telephoto end.
+    unless: Using a non-parfocal electronic photo zoom where the camera re-focuses after every focal-length change rather than holding a pre-marked witness mark during a zoom shot.
+    instead: "Check backfocus at prep using a Siemens star chart: zoom all the way in (telephoto) to nail focus, zoom all the way wide, and adjust the lens backfocus ring or mount shims until wide and telephoto focus distances match identically."
+    why: Depth of field scales inversely with focal length squared; a tiny flange-distance mismatch looks acceptably sharp at the wide end of a zoom and then collapses into blur during a live push-in or when pulling focus off witness marks.
+    proof: "Fujinon's official cinema backfocus guide explains that flange focal distance (FFD) errors are hidden by deep depth-of-field at wide focal lengths; a lens dialed sharp at 24mm can drift completely out of focus when zoomed to 100mm unless FFD is shimmed within thousandths of an inch."
+    src: https://stage.fujinon.com/case-studies/how-to-back-focus-a-lens/
+  - id: VIS-276
+    subdomain: editorial_and_publication_prepress
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: designer
+    if: Designing or imposing a thick saddle-stitched (stapled) catalog, zine, or manual of 24+ pages or heavy text stock.
+    forbid: NEVER lay out a multi-signature saddle-stitched booklet with identical outer margins on every spread without applying imposition creep (push-out) compensation.
+    unless: Perfect-bound (PUR/EVA glue) or spiral-bound books where signatures are milled flat at the spine rather than nested inside one another.
+    instead: Calculate total creep via ((Total Pages / 4) - 1) × paper caliper (e.g., 11 × 0.005 in = 0.055 in on a 48-page booklet) and enable progressive inward Creep compensation in Print Booklet or imposition RIP.
+    why: Paper thickness stacks cumulatively at the folded spine, shoving center spreads outward so the guillotine trims innermost pages narrower and shears off page numbers or bleeds designed with uniform margins.
+    proof: Smartpress and Adobe InDesign booklet guidelines show a 48-page booklet on 70# offset stock (0.005 in caliper) pushes inner spreads outward by 0.055 in, clipping outer folios and borders at trim.
+    src: https://smartpress.com/support/printing-basics/page-creep
   - id: VIS-131
     subdomain: perceptual_color
     tier: B
@@ -209,6 +330,22 @@ walls:
     why: Completely distinct data geometries—including non-linear curves or flat distributions driven by a single extreme outlier—produce identical summary metrics and regression equations, causing analysts to treat fundamentally different phenomena as equivalent.
     proof: "Dr. Ashish Katyal (Module 1: Visual Analytics Foundations) demonstrating Francis Anscombe's 1973 quartet, where four 11-point datasets share identical X mean (9), Y mean (7.5), r (~0.82), and regression line (Y = 3 + 0.5X) despite being a noisy line, a smooth curve, an outlier-skewed line, and an uncorrelated vertical stack with one extreme point."
     src: https://www.youtube.com/watch?v=VDbj70P3XWg
+  - id: VIS-267
+    subdomain: audio_timecode_sync
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: photographer_cinematographer
+    if: Running multi-camera, dual-system sound, or smart-slate timecode workflows on scripted, documentary, or live-event shoots
+    forbid: NEVER jam-sync cameras, timecode boxes, and audio recorders without verifying exact decimal frame-rate parity between 23.976 fps (24000/1001) and true 24.000 fps across every device.
+    unless: Intentionally shooting off-speed slow-motion B-roll (e.g., 48/60/120 fps) where sync audio is excluded and logged separately.
+    instead: Confirm every camera, field recorder, and sync box (Tentacle/Ambient) is locked to the identical decimal rate (all 23.976 or all 24.000) before jam-syncing, and re-jam internal quartz clocks at lunch or run continuous wireless sync/genlock.
+    why: A 0.1% clock mismatch is invisible during a 5-second camera test and passes the initial slate clap cleanly, silently ruining long interviews, performances, and multi-cam edits before anyone notices in post.
+    proof: "WePostProd's sync-drift guide and exact frame-rate math show 23.976 vs 24.000 fps differs by 1/1001 (0.1%): a 23.976 camera and 24.000 recorder match on the opening clap but drift apart by 59.94 ms (1.439 frames) every minute—reaching 3.596 seconds (86.31 frames) of lip-sync error in a single 60-minute take."
+    src: https://wepostprod.com/resources/24-vs-23976-fps
   - id: VIS-076
     subdomain: pre_release_film_copyright_collateral
     tier: S
@@ -407,6 +544,51 @@ walls:
     why: Tearaway garments, fasteners, and finale choreography changes interact physically with scripted cues only under full costumed blocking; inspecting un-costumed rehearsals leaves producers blind to wardrobe failure modes until live air.
     proof: "Ahead of the Feb 1, 2004 Super Bowl XXXVIII Halftime Show, CBS/MTV/NFL reviewed two Jan 29 run-throughs where Janet Jackson was not in costume, and MTV learned only on game morning of dancers' tearaway cheerleading outfits for \"I wanna take my clothes off\"—missing the post-rehearsal Jackson/Timberlake \"costume reveal\" stunt (FCC 06-19, ¶ 21 & fn 84, 2006)."
     src: https://docs.fcc.gov/public/attachments/FCC-06-19A1.pdf
+  - id: VIS-256
+    subdomain: lighting_color
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Lighting skin tones under mixed practicals, daylight windows, or multi-brand LED fixtures, especially when dimming panels below 50% output
+    forbid: NEVER mix LED, fluorescent, tungsten, and daylight fixtures by matching Kelvin readouts or CRI/TLCI ratings alone without measuring or compensating green/magenta DuV shift across dimming levels.
+    unless: Shooting monochrome or intentionally stylized colored-gel scenes where neutral skin-tone fidelity is not required.
+    instead: Measure exact CCT and DuV (distance from the Planckian locus) with a spectrometer (e.g., Sekonic C-800) or camera vectorscope + gray card at the operating dim level, and match fixtures using electronic +/- Green tint or Minus-Green/Plus-Green gels.
+    why: CRI and TLCI average across limited color samples and obscure narrow spectral spikes on the green-magenta axis; opposing green key and magenta fill casts bake conflicting tint vectors into human subsurface skin scatter that global white balance cannot fix.
+    proof: Datacolor and Ulanzi field guides show LEDs rated at CRI 95+ / TLCI 98 and set to identical 5600K/3200K readouts exhibit diverging +DuV (green) and -DuV (magenta) spikes—often shifting further during PWM dimming at 20% output—that cannot be cleanly separated in post when opposing casts hit skin and background simultaneously.
+    src: https://www.datacolor.com/spyder/colormanagementtip/insights-in-color-temperatue-and-color-shift-measurement-of-the-lightcolor-meter/
+  - id: VIS-257
+    subdomain: exposure_monitoring
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Exposing Log video (S-Log3, LogC3/C4, Log3G10, V-Log) or shooting outdoors/in dark interiors on an uncalibrated field monitor
+    forbid: NEVER judge exposure by camera LCD or field monitor brightness, and DO NOT read false color off raw un-LUTted Log footage as if it were Rec.709.
+    unless: "The monitor's false-color tool is explicitly calibrated in stop-based EL Zone mode or camera-native Log-to-IRE tables rather than Rec.709 IRE thresholds."
+    instead: Lock monitor brightness to a fixed reference, enable a Rec.709 viewing LUT (or stop-calibrated EL Zone false color), and expose skin/18% gray via waveform IRE targets (e.g., ~41% IRE in S-Log3, ~38–39.1% IRE in LogC) or an incident light meter.
+    why: Human eyes adapt to ambient sun or dark rooms while monitor backlight tweaks alter perceived brightness without changing a single recorded sensor value; reading raw Log IREs on Rec.709 false-color scales misleads the operator by 1.5–2 stops.
+    proof: Filmmakers Academy (EL Zone guide) and Production Apprentice show un-LUTted Log compresses middle gray down to ~38–41% IRE, making false color read flat gray/dark and causing shooters who brighten LCD backlights in sunlight to underexpose shadows by 1–2 stops into irreversible 10-bit noise.
+    src: https://www.filmmakersacademy.com/blog-cinematography-el-zone-guide/
+  - id: VIS-260
+    subdomain: camera_protection
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Shooting live events, concerts, clubs, or wedding receptions where high-powered laser projectors are active near eye or lens level
+    forbid: NEVER point an unprotected camera lens into DJ/club laser sweep zones or reflective surfaces where show lasers scan during weddings, concerts, or live events.
+    unless: "Shooting behind certified ILDA-compliant beam-attenuated barriers with the laser programmer locking out the camera's angular sector."
+    instead: Coordinate with the DJ/LD in advance (including a contract clause) to keep lasers turned off or pitched strictly above camera angles during key moments, and shield or cap lenses whenever beam sweeps cross your line of sight.
+    why: Unlike human eyes with blink reflexes and MPE limits, camera lenses focus coherent laser energy directly onto silicon photodiodes, vaporizing Bayer filters and readout traces permanently in microseconds—including during mirrorless live-view readout when no shutter is even pressed.
+    proof: Fstoppers and PetaPixel (May 2023) documented photographers and Sony warnings where a single momentary direct or reflected laser hit permanently burned purple/white dead pixel lines across CMOS sensors—requiring hours of manual retouching per wedding photo and full sensor replacement.
+    src: https://fstoppers.com/social-media/photographer-forced-spend-hours-photoshopping-lines-wedding-photos-issues-425923
   - id: VIS-059
     subdomain: vlm_misleader_detection
     tier: A
@@ -479,6 +661,22 @@ walls:
     why: A bare mean conceals skewness, long tails, bimodal splits, and extreme outliers (such as mostly small orders alongside a long tail of large ones), causing teams to misjudge typical performance and tail risk.
     proof: "Dr. Ashish Katyal (Module 1: Visual Analytics Foundations, Chapter 5) issuing the explicit rule \"Never show an average without its spread,\" illustrating skewed 300-order distributions and 15-point box-and-whisker quartiles (Q1 to Q3)."
     src: https://www.youtube.com/watch?v=VDbj70P3XWg
+  - id: VIS-266
+    subdomain: flash_strobe
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: photographer_cinematographer
+    if: Balancing portable strobes/speedlights against bright midday sun at f/1.4–f/2.0 while needing subject-to-light distance >2 m or fast recycle times
+    forbid: NEVER rely on High-Speed Sync (HSS) as a default substitute for an ND filter when shooting outdoor portraits at wide apertures where strobe reach or battery endurance is tight.
+    unless: Freezing high-speed sports motion faster than 1/1000s ambient blur or working with rapid sun-to-shade shifts where switching physical NDs costs missed action.
+    instead: Mount a 3-stop or 6-stop ND filter on the lens so shutter speed stays at normal mechanical sync speed (1/200s–1/250s), unlocking full single-pulse strobe output, maximum range, and faster recycle.
+    why: "HSS forces a strobe to fire rapid micro-pulses across the entire focal-plane shutter curtain travel time, wasting most of the capacitor's light behind the moving slit and slashing effective working range by more than half."
+    proof: "Geekoto's outdoor HSS vs. ND breakdown and inverse-square simulation show HSS multi-pulsing forfeits 1.5–3.0 stops of effective power; a 2.5-stop HSS loss shrinks usable flash-to-subject working distance to 0.420x (e.g., collapsing a 4.0 m reach down to 1.68 m) while spiking battery drain."
+    src: https://shop.geekoto.com/blogs/news/hss-vs-nd-filter-outdoor-flash-portraits
   - id: VIS-041
     subdomain: snow_flash_background_contrast
     tier: A
@@ -1700,6 +1898,51 @@ walls:
     why: Death-spiral financing arrangements let institutional lenders accelerate debt and force an expedited bankruptcy auction once equity collapses, wiping out public shareholders and facility jobs within months of a clean audit.
     proof: Six months after auditor SingerLewak delivered a clean audit opinion (following unqualified opinions in 2009–2011) and 10 months after its Nov 2011 NYSE IPO at $8.50/share, Digital Domain Media Group fell to $0.55, defaulted on a $35M Tenor Capital-led loan, filed Chapter 11 in Sept 2012 ($205M assets vs $214M liabilities), and sold core assets for $15M–$30.2M (LA Times / Courthouse News / AWN, 2012–2014).
     src: https://www.latimes.com/business/la-xpm-2012-sep-12-la-fi-ct-digital-domain-20120912-story.html
+  - id: VIS-268
+    subdomain: camera_protection
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Moving camera bodies, cinema primes, or zooms from cold winter exteriors into warm, humid indoor venues (e.g., wedding receptions, studios, greenhouses)
+    forbid: NEVER bring sub-freezing camera gear directly into a warm humid indoor room and open the camera bag or swap lenses before thermal acclimation completes.
+    unless: The camera remains outdoors at ambient temperature for the duration of the shoot and only cards/batteries are brought inside.
+    instead: Remove memory cards and batteries outdoors, seal the cold body and lenses inside airtight Ziploc/dry bags with excess air squeezed out while still outside, and leave them sealed indoors for 30–60 minutes until glass reaches room temperature.
+    why: Warm humid air hitting freezing glass drops immediately below its dew point; if you seal the rig outdoors, moisture condenses harmlessly on the outside of the plastic bag instead of on internal elements, PCB contacts, and the sensor glass.
+    proof: "Martin Bailey Photography's cold-weather field protocol documents instant condensation forming inside unsealed zoom barrels and directly on sensor filters when sub-zero gear meets warm indoor humidity—locking out shoots for hours and seeding internal optical fungus."
+    src: https://martinbaileyphotography.com/2013/12/23/fighting-condensation-with-reasonable-methods-podcast-401/
+  - id: VIS-269
+    subdomain: camera_protection
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: "Shooting surf, boat wakes, heavy rain, Color Runs, or dusty off-road exteriors with pro-tier 'weather-sealed' mirrorless bodies and lenses"
+    forbid: "NEVER expose 'weather-sealed' or 'weather-resistant' cameras and lenses to ocean salt spray, heavy rain, or airborne chalk dust without an external rain cover or sealed optical sleeve."
+    unless: Operating inside a rated underwater/splash housing (IPX8/IP68) pressure-tested prior to immersion.
+    instead: Fit an external waterproof rain cover/housing (e.g., Think Tank Hydrophobia, AquaTech, or taped poly sleeve) with a front clear protective filter before entering spray or particulate environments.
+    why: "Camera 'weather sealing' is an unstandardized marketing term without an IP rating; gaskets only slow light drizzle while zoom-barrel pumping draws conductive salt mist and abrasive dust straight onto unsealed ribbon cables and internal helicoids."
+    proof: "Roger Cicala's Lensrentals teardown of a 'weather-sealed' Sony a7S II ruined by ocean spray (Oct 2017) proved manufacturer warranties universally exclude liquid damage, salt water bridged main-board corrosion past perimeter gaskets, and fine Color Run chalk dust infiltrated zoom helicoids on day one."
+    src: https://www.lensrentals.com/blog/2017/10/about-getting-your-camera-wet-teardown-of-a-salty-sony-a7sii/
+  - id: VIS-275
+    subdomain: brand_print_and_packaging
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: designer
+    if: Selecting Pantone spot inks or converting brand guidelines across glossy/coated and porous uncoated paper substrates.
+    forbid: DO NOT specify Pantone Coated (C) swatches for uncoated stationery, matte kraft packaging, or porous paper stocks assuming the printed color will match the Coated swatch book.
+    unless: Jobs printed exclusively on clay- or polymer-coated stocks using the exact Pantone Coated library specified in the brand manual.
+    instead: Verify and specify separate Pantone Uncoated (U) targets using physical Coated and Uncoated fan decks under D50 lighting, adjusting ink formulas per substrate to preserve perceived brand hue.
+    why: Pantone C and U chips represent identical ink pigments on radically different paper surfaces; quoting a Coated swatch for an uncoated carton leads to jarring brand color drift between packaging and stationery.
+    proof: Pantone official graphics guidance explains porous uncoated fibers absorb ink and expand halftone dot gain, shifting bright Coated reds and blues noticeably darker, flatter, and muddier on Uncoated stock.
+    src: https://support.pantone.com/en/what-does-the-terms-coated-and-uncoated-mean-in-the-pantone-graphics-system
   - id: VIS-061
     subdomain: chart_multilingual_localization
     tier: B
@@ -1810,3 +2053,108 @@ walls:
     why: Once an audience can predict the next cut, brightness, or music beat, passive viewing sets in and people tune out; well-placed story-relevant surprises—such as freezing a frame with unexpected text or dropping abruptly to silence—trigger spikes in focus.
     proof: "Tim Runia (15+ years editing experience) in \"The ONLY 5 Editing Secrets You Need to Tell Any Story\": froze the frame and dropped text unexpectedly in the first 3 seconds of his hook, and later cut abruptly to silence at an empty desk to spike viewer focus."
     src: https://www.youtube.com/watch?v=dhpazqW_OaU
+  - id: VIS-254
+    subdomain: data_integrity
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: photographer_cinematographer
+    if: Photographing or filming an unrepeatable event (wedding ceremony, first kiss, live keynote, one-take stunt) on a dual-slot or multi-slot camera body
+    forbid: NEVER shoot unrepeatable weddings or live commercial events on a single memory card slot or with dual slots set to overflow mode instead of simultaneous redundancy.
+    unless: The camera body physically has only one card slot and a tethered live backup or second synchronized camera covers every critical moment.
+    instead: Configure dual card slots to simultaneous mirror mode (RAW to Slot 1 and RAW to Slot 2) and keep Slot 2 quarantined until full 3-2-1 backup is verified.
+    why: Flash memory controllers and NAND blocks fail silently without mechanical warning; overflow mode leaves zero copy when the active card corrupts mid-ceremony, turning a recoverable hardware glitch into a total loss of unrepeatable moments.
+    proof: PetaPixel (Apr 28, 2015) documented a wedding photographer ordered by a court to pay $8,800 to the couple after losing the entire wedding when a single card failed without redundant backup; industry consensus mandates 100% refunds plus cleanroom recovery costs when single-slot failure occurs.
+    src: https://petapixel.com/2015/04/28/wedding-photographer-ordered-to-pay-couple-8800-after-losing-photos/
+  - id: VIS-255
+    subdomain: data_integrity
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Offloading camera cards (CFexpress, SD, SxS, MINI-MAG) on set or post-shoot before reusing or wiping media
+    forbid: NEVER format camera cards after a Finder/Explorer drag-and-drop copy or a visual file-count check without checksum-verified 3-2-1 offloading.
+    unless: Emergency mid-shoot card reuse where a verified checksum offload to at least two physically separate destination drives has already passed green.
+    instead: Ingest via dedicated checksum software (ShotPut Pro, Hedge, Silverstack, or DaVinci Resolve Clone Tool) using xxHash/MD5/SHA-256 to at least two distinct local drives plus one offsite/cloud copy (3-2-1 rule), and quarantine cards until final delivery.
+    why: Operating-system file managers only confirm directory metadata and transfer completion, not bit-for-bit integrity; thermal throttling in card readers or loose USB connectors silently corrupt binary frames without throwing an OS error.
+    proof: Frame.io Insider and SLR Lounge media-management postmortems document silent bit-rot and truncated packet transfers over faulty USB-C cables/hot readers where OS file counts and byte sizes match while frames inside are grayed out or unreadable after cards are wiped.
+    src: https://blog.frame.io/2018/10/08/media-management-any-budget/
+  - id: VIS-258
+    subdomain: grip_rigging_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Setting any C-stand with a gobo arm, flag, net, scrim, or fixture mounted on set or in studio
+    forbid: NEVER rig a C-stand with the grip knuckle on the left (load loosening counter-clockwise), the arm pointing between legs, or a sandbag hanging by its handle or resting on the floor.
+    unless: Using a symmetrically centered vertical load on a turtle base with no cantilevered gobo arm, though the big-leg sandbag ballast rule still applies.
+    instead: "Apply the Right-Hand Rule (knuckle handle on the right of the riser so gravity tightens clockwise), align the tallest 'big leg' directly beneath the extended load, and drape saddle sandbags fully suspended over the big leg off the floor."
+    why: Standard grip heads tighten clockwise; placing the load on the left side creates downward torque that unscrews the friction disc over minutes of set vibration until a flag or light drops onto talent or crew.
+    proof: Matthews Studio Equipment (MSE Grip) and IATSE/CSATF grip safety standards confirm backward knuckles unscrew under vibration/cantilever torque, misaligned loads tip between the two shorter legs, and floor-resting sandbags contribute zero downward ballast to the stand base.
+    src: https://www.msegrip.com/blogs/learn/how-to-set-up-a-c-stand
+  - id: VIS-259
+    subdomain: grip_rigging_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: photographer_cinematographer
+    if: Mounting lighting fixtures, C-clamps, Cardellini/Mafer clamps, or overhead diffusion frames on trusses, speed-rail grids, high rollers, or studio walls above cast or crew
+    forbid: NEVER fly or rig any light fixture, softbox, or grip modifier overhead above head height without an independent, WLL-rated steel safety cable looped to structural pipe or grid.
+    unless: Low-boy floor-mounted units below waist height that are physically sandbagged and outside traffic lanes.
+    instead: "Attach a rated steel safety cable (with legible WLL tag and tight wrap to minimize shock-loading drop distance) directly around the fixture's structural yoke/handle and an independent load-bearing grid pipe—never to the same clamp or pin carrying the light."
+    why: Clamps and set screws fail from thermal expansion cycles, vibration, or over-torqued cast aluminum; looping a safety cable to the same pin or yoke offers zero protection if that primary mount shears or slips.
+    proof: IATSE/CSATF and HowToFilmSchool set safety standards mandate dual-redundant independent steel safety bonds on every overhead unit because a single loosened yoke bolt, cracked aluminum C-clamp, or slipped baby-pin set screw turns a 10–30 kg fixture into a lethal drop hazard.
+    src: https://howtofilmschool.com/101-grip-electric-tips-to-live-by/
+  - id: VIS-271
+    subdomain: print_color_management
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: designer
+    if: Creating brochures, packaging, posters, or brand collateral destined for four-color CMYK offset lithography or calibrated commercial print runs.
+    forbid: DO NOT build commercial offset print layouts in RGB or drop unproofed RGB stock photography directly into export PDFs expecting press software to match screen vibrancy.
+    unless: Digital inkjet/wide-format workflows where the print vendor explicitly requests an sRGB/Adobe RGB PDF to leverage expanded 8-to-12-ink gamuts.
+    instead: "Author in CMYK using the printer's target ICC profile (e.g., GRACoL 2013 or FOGRA39), manually convert and retouch out-of-gamut RGB photos, and verify with Soft Proofing before PDF/X export."
+    why: Additive screen light displays neon blues, oranges, and greens physically impossible with subtractive cyan-magenta-yellow inks; unguided RIP auto-conversion ruins brand colors without a chance to compensate curves.
+    proof: VSL Print and commercial offset prepress standards warn that automatic RIP conversion of luminous RGB blues and greens collapses out-of-gamut colors into dull, muddy CMYK on press.
+    src: https://www.vslprint.com/blog/what-are-common-offset-printing-mistakes-8-expert-tips-to-avoid
+  - id: VIS-272
+    subdomain: commercial_print_prepress
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: designer
+    if: Preparing flyers, book covers, packaging sleeves, or cards where background colors, borders, or photos touch any trimmed edge of the finished piece.
+    forbid: NEVER export full-bleed commercial print files trimmed to exact finished dimensions without extending artwork into bleed and holding critical copy inside a safety margin.
+    unless: Designs with pure white unprinted outer margins on all four sides where slight guillotine shift produces no visible edge contrast.
+    instead: Extend all edge-touching fills and images at least 0.125 in (3 mm) past the trim box on all four sides and keep critical logos and text at least 0.25 in (6 mm) inside the trim line.
+    why: Even a 0.3 mm mechanical drift at the guillotine cutter leaves an unmistakable white paper sliver along dark full-bleed edges or clips headlines placed too close to the trim line.
+    proof: Linemark and VSL Print commercial prepress specifications require 0.125 in (3 mm) bleed and 0.25 in (6 mm) safe zones because high-speed press sheet bounce and guillotine blade tolerance shift cuts by fractions of a millimeter.
+    src: https://www.linemark.com/common-commercial-printing-errors-to-check-before-sending-files/
+  - id: VIS-274
+    subdomain: print_color_management
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: designer
+    if: Preparing photographic dark shadows, heavy ink floods, or custom dark swatches for coated, uncoated, or newsprint offset printing.
+    forbid: "NEVER exceed the paper stock's Total Area Coverage (TAC) ink limit in dark CMYK shadows or rich-black backgrounds without running a preflight ink-density check."
+    unless: Low-coverage editorial layouts on heavy coated stock where automated PDF/X-4 ICC profiles already clamp shadow TAC below 300%.
+    instead: "Cap combined C+M+Y+K percentages at the vendor's TAC ceiling (typically ~300% for coated stock, ~240–260% for uncoated/newsprint) using ICC profile conversion and Acrobat Output Preview ink-limit warnings."
+    why: Uncalibrated eyedropper blacks or stacked transparency shadows easily hit 340–380% ink, flooding paper fibers faster than spray powder or IR dryers can cure and ruining the backs of every sheet in the pile.
+    proof: "Printing.org's ink-limit engineering guidance (April 2024) documents that exceeding 240–300% TAC saturates paper fibers, triggering wet-ink offsetting onto stacked sheets, smearing, and drying failures."
+    src: https://www.printing.org/content/2024/04/23/adjustinginklimits.april2024

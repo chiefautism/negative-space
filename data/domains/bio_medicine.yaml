@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Clinical Trials & Medicine
 focus: Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases
 stats:
-  total: 162
+  total: 180
   code_provable: 16
-  informal_only: 146
-  diamond_s3: 41
+  informal_only: 164
+  diamond_s3: 46
 walls:
   - id: BIO-005
     subdomain: clinical_trial_covariate_adjustment
@@ -400,6 +400,66 @@ walls:
     why: Free-living soil amebae (Balamuthia mandrillaris) disseminate hematogenously from chronic skin lesions into brain and solid organs, mimicking stroke in the donor and causing nearly universally fatal granulomatous amebic encephalitis in immunosuppressed recipients.
     proof: CDC MMWR (Sep 17, 2010; mm5936a1) reported a 27-year-old Arizona landscaper who died July 21, 2010 of presumed stroke with a 6-month back skin lesion attributed to an insect bite; his liver (age 56) and kidney-pancreas (age 24) recipients developed Balamuthia encephalitis with MRI ring-enhancing lesions.
     src: https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5936a1.htm
+  - id: BIO-233
+    subdomain: renal_dosing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Dosing vancomycin, aminoglycosides, enoxaparin, or DOACs in an acute sepsis patient or a frail, muscle-wasted elder whose morning SCr reads 0.6 to 0.9 mg/dL
+    forbid: "NEVER trust a single 'normal' serum creatinine or automated EHR CrCl readout in acute kidney injury or frail sarcopenic elderly patients without checking urine output and SCr trajectory."
+    unless: Confirmed stable chronic kidney disease with steady-state creatinine over multiple days and normal muscle mass
+    instead: Trend 24 to 48 hours of serum creatinine alongside urine output to detect evolving AKI, and avoid trusting automated CrCl in severe sarcopenia without cystatin C or clinical dose capping.
+    why: Serum creatinine lags real-time GFR collapse by 24 to 48 hours after an acute renal insult, while depleted muscle mass in cachectic elders produces artificially low SCr that masks severe renal impairment and drives massive overdosing.
+    proof: UK NHS Specialist Pharmacy Service (SPS) kidney function guidance warns that Cockcroft-Gault and eGFR require steady-state SCr and overestimate true GFR during acute AKI lag or severe muscle wasting.
+    src: https://sps.nhs.uk/articles/calculating-kidney-function/
+  - id: BIO-238
+    subdomain: high_alert_dispensing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying emergent IV calcium orders for hyperkalemia, hypocalcemia, or calcium-channel blocker toxicity, or substituting products during a calcium gluconate shortage
+    forbid: NEVER treat calcium chloride 10% and calcium gluconate 10% as 1:1 milligram-for-milligram or ampule-for-ampule interchangeable products during verification or code-cart replenishment.
+    unless: Immediate life-threatening cardiac arrest with only peripheral IV access where CaCl2 is explicitly ordered and dose-adjusted for elemental calcium
+    instead: Verify exact salt and elemental calcium load (1 g CaCl2 = 272 mg / 13.6 mEq elemental Ca vs. 1 g Ca gluconate = 93 mg / 4.65 mEq), and flag CaCl2 for central line administration whenever peripheral access is non-emergent.
+    why: Calcium chloride carries roughly three times the elemental calcium per gram of calcium gluconate and is strongly vesicant; a 1:1 swap causes a 3-fold hypercalcemic surge and catastrophic tissue necrosis if peripheral extravasation occurs.
+    proof: "AHRQ PSNet WebM&M case report 'The Danger of 10% Intravenous Calcium Chloride Extravasation' documents severe soft-tissue necrosis and the 3-fold elemental calcium discrepancy between CaCl2 and Ca gluconate."
+    src: https://psnet.ahrq.gov/web-mm/danger-10-intravenous-calcium-chloride-extravasation
+  - id: BIO-240
+    subdomain: enteral_formulations
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Processing dabigatran (Pradaxa) for a patient with dysphagia, an enteral feeding tube, or a long-term care facility requesting multi-dose blister packaging
+    forbid: NEVER allow dabigatran capsules to be opened, emptied into food or a PEG tube, or repackaged into standard retail amber vials or weekly compliance blister packs.
+    unless: None; dabigatran capsules must never be opened or repackaged out of original manufacturer blister/bottle packaging
+    instead: Dispense dabigatran strictly in its original desiccant-sealed manufacturer bottle (discarding 4 months after opening) and recommend switching tube-fed or blister-pack patients to apixaban or rivaroxaban.
+    why: Opening dabigatran strips the tartaric-acid pellet barrier and spikes systemic absorption by up to 75% (risking catastrophic GI or intracranial bleeding), while humidity in pillboxes hydrolyzes the drug into subtherapeutic failure.
+    proof: ModifyMeds/RAC crushing guidelines and FDA labeling report that opening dabigatran capsules increases bioavailability by up to 75% (raising major hemorrhage risk) while ambient moisture rapidly degrades exposed capsules.
+    src: https://www.modifymeds.ca/wp-content/uploads/2024/09/RAC_crushing_guide.pdf
+  - id: BIO-247
+    subdomain: iv_compatibility
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: "Verifying IV ceftriaxone for an ICU, ED, surgical, or neonatal patient receiving maintenance Lactated Ringer's, parenteral nutrition, or IV calcium supplementation"
+    forbid: "NEVER clear IV ceftriaxone to co-infuse or share a Y-site or infusion line with any calcium-containing IV fluid, including Lactated Ringer's, Hartmann's, TPN, or IV calcium salts."
+    unless: Patients > 28 days old when ceftriaxone and calcium fluids are administered sequentially with thorough compatible-fluid line flushing between infusions
+    instead: Verify separate dedicated IV lumens or strict sequential flushing between infusions in patients > 28 days old, and enforce an absolute contraindication against ceftriaxone plus IV calcium in neonates <= 28 days old.
+    why: Ceftriaxone binds calcium ions to form insoluble crystalline precipitates in tubing and the bloodstream, embolizing pulmonary and renal microvasculature and causing acute respiratory collapse or neonatal death.
+    proof: PMC2826919 and FDA ceftriaxone labeling warn of fatal pulmonary and renal ceftriaxone-calcium crystalline precipitates when co-administered in the same line or sequentially in neonates <= 28 days.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC2826919/
   - id: BIO-048
     subdomain: erratum_to_retraction_escalation
     tier: A
@@ -466,6 +526,21 @@ walls:
     why: Pre-existing humoral immunity against natural viral serotypes does not prevent acute bolus capsid toxicity and may amplify innate immune activation in humans, exposing stable adult partial-deficiency volunteers to catastrophic mortality risk absent in preclinical animal models.
     proof: "Wilson (Mol Genet Metab 2009) documents that in cohort 6 of Penn's OTCD trial, subject OTC018 (19F) had neutralizing antibody (NAB) titer at the 1/20 detection limit and experienced transient fever, whereas OTC019 (18M Jesse Gelsinger, mild adult OTCD) had a 4-fold higher NAB titer (1/80) yet suffered fatal SIRS 98 h post-vector—a disparity NHP and mouse pre-immunization models failed to reproduce."
     src: https://genetics.ucsd.edu/_files/WIlsonOTC.pdf
+  - id: BIO-248
+    subdomain: enteral_formulations
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying enteral phenytoin (or divalent-cation-chelating agents such as fluoroquinolones or levothyroxine) for a patient receiving continuous enteral nutrition via NG or PEG tube
+    forbid: NEVER verify enteral phenytoin suspension or capsules for a patient on continuous tube feeds without scheduling a mandatory pre- and post-dose feeding hold.
+    unless: Bolus-fed patients whose enteral phenytoin dose is explicitly timed >= 2 hours away from feeding boluses with confirmed therapeutic trough monitoring
+    instead: Build a MAR hold protocol stopping tube feeds for 1 to 2 hours before and after enteral phenytoin with vigorous water flushes before and after, or convert to IV fosphenytoin/alternative antiepileptic when continuous feeds cannot pause.
+    why: Enteral formulas and PVC tube walls bind phenytoin and divalent-cation-sensitive drugs in the GI lumen, cutting absorbed bioavailability by half to three-quarters and silently causing breakthrough status epilepticus.
+    proof: PMC1026700 documents that continuous enteral tube feedings slash phenytoin absorption by 50% to 75% via protein/tube binding, precipitating subtherapeutic serum levels and breakthrough seizures.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC1026700/
   - id: BIO-007
     subdomain: clinical_trial_inference
     tier: S
@@ -1421,6 +1496,66 @@ walls:
     why: Rabies patients frequently remain seronegative in serum at brain death while presenting with hallucinations, dysphagia, or cardiac arrest; routine rapid donor screening omits rabies RNA, transmitting fatal silver-haired bat variant rabies to recipients and exposing hundreds of contacts.
     proof: CDC MMWR (Dec 4, 2025; mm7439a1) documented an Idaho donor scratched by a skunk ~6 weeks before death whose DRAI noted the scratch and whose day-3 serum was rabies-antibody negative; an Ohio kidney recipient died 51 days post-transplant, 3 cornea grafts were removed, and 46/357 contacts needed PEP.
     src: https://www.cdc.gov/mmwr/volumes/74/wr/mm7439a1.htm
+  - id: BIO-235
+    subdomain: high_alert_dispensing
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying or dispensing concentrated regular insulin U-500 (500 units/mL) for an insulin-resistant inpatient or outpatient accustomed to standard U-100 insulin
+    forbid: "NEVER dispense U-500 insulin vials alongside standard U-100 insulin syringes or verify a U-500 order written in 'mL' or 'syringe markings' without an explicit unit dose."
+    unless: Dedicated institutional U-500 insulin pen or U-500-specific syringe protocols with verified barcode and unit-only ordering
+    instead: Dispense U-500 prefilled pens or dedicated U-500 syringes exclusively, reconcile total daily units against prior U-100 requirements, and complete an independent double-check plus patient teach-back on concentration.
+    why: "U-500 is five times more concentrated than U-100; drawing to the '40-unit' mark on a U-100 syringe delivers 200 units instead of 40, causing rapid, prolonged, life-threatening hypoglycemia and coma."
+    proof: ISMP High-Alert Medications in Acute Care Settings (2018) flags U-500 insulin (5x concentration of U-100) for special emphasis due to recurring 5-fold hypoglycemia overdoses when drawn in U-100 syringes.
+    src: https://www.ismp.org/sites/default/files/attachments/2018-08/highAlert2018-Acute-Final.pdf
+  - id: BIO-239
+    subdomain: enteral_formulations
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying oral medication profiles for a patient with a new nasogastric (NG) or percutaneous endoscopic gastrostomy (PEG) feeding tube carrying a nursing or prescriber crush directive
+    forbid: "NEVER approve an order with a blanket 'crush all meds per PEG/NG tube' instruction for extended-release (ER/XR/SR/LA), enteric-coated, or sublingual tablets and capsules."
+    unless: Specific micro-pellet capsules whose manufacturer labeling explicitly permits opening and flushing intact pellets without crushing through a large-bore gastric tube
+    instead: "Screen every oral solid against the ISMP 'Do Not Crush' list, convert ER products to divided immediate-release, liquid, transdermal, or IV equivalents, and confirm gastric versus jejunal tube-tip placement."
+    why: Crushing extended-release matrices destroys rate-controlling polymers and dumps the entire 12-to-24-hour payload immediately (causing lethal opioid or antihypertensive toxicity), while insoluble binders cement inside narrow tube lumens.
+    proof: "PMC3875244 and ISMP Long-Term Care safety bulletins document fatal 'dose dumping' overdoses and cemented PEG/NG tube occlusions when extended-release or wax-matrix tablets are crushed per blanket tube orders."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3875244/
+  - id: BIO-243
+    subdomain: transdermal_opioids
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying a new fentanyl transdermal patch order in hospital discharge or community pharmacy, especially after orthopedic surgery or emergency visits
+    forbid: NEVER dispense a transdermal fentanyl patch for acute pain or to an opioid-naive patient, and never skip counseling on old-patch removal and external heat avoidance.
+    unless: Verified chronic opioid-tolerant oncology or palliative patients transitioned carefully from documented >= 60 mg/day oral morphine equivalents
+    instead: Confirm >= 60 mg/day oral morphine equivalents for >= 7 days in the MAR or PDMP before release, require patient/caregiver teach-back on removing and folding the old patch before placing the new one, and warn against heating pads or fever-accelerated absorption.
+    why: Transdermal fentanyl creates a slow subcutaneous depot peaking at 12 to 24 hours; opioid-naive dosing, overlapping an unremoved patch, or warming the skin rapidly dumps lethal fentanyl levels into systemic circulation.
+    proof: ConsumerMedSafety and ISMP high-alert fentanyl bulletins report fatal respiratory arrests from opioid-naive patch starts, failure to remove prior patches (double-dosing), and heat-accelerated transdermal release.
+    src: https://www.consumermedsafety.org/high-alert-medications
+  - id: BIO-246
+    subdomain: oncology_cytotoxics
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Preparing or verifying vincristine, vinblastine, or vinorelbine in a hospital or oncology infusion pharmacy, particularly on days a patient also has intrathecal chemotherapy scheduled
+    forbid: NEVER compound, label, or dispense vincristine or any vinca alkaloid in a syringe, even for small-volume pediatric or peripheral IV push orders.
+    unless: None; syringe dispensing of vinca alkaloids is universally prohibited by ISMP best practices
+    instead: "Dilute every vinca alkaloid exclusively into a compatible IV minibag with a bold 'FOR INTRAVENOUS USE ONLY — FATAL IF GIVEN BY OTHER ROUTES' warning and separate intrathecal deliveries by time or courier."
+    why: Because syringes physically mate with spinal needles, any vinca alkaloid dispensed in a syringe can be accidentally injected intrathecally alongside methotrexate or cytarabine, causing agonizing ascending paralysis and near-universal death.
+    proof: ISMP Targeted Medication Safety Best Practices for Hospitals (#1) mandates dispensing vinca alkaloids exclusively in minibags rather than syringes to engineer out fatal wrong-route intrathecal injections.
+    src: https://www.ismp.org/system/files/resources/2024-02/ISMP_TargetedMedicationSafetyBestPractices_Hospitals_021524_MS5818%20%281%29.pdf
   - id: BIO-030
     subdomain: clinical_trial_design
     tier: A
@@ -1773,6 +1908,36 @@ walls:
     why: Unlike cold-stored red cells, 20-24C platelet storage permits exponential proliferation of skin commensals introduced at venipuncture, turning trace initial contamination into lethal septic shock upon infusion.
     proof: Bolton-Maggs & Cohen (2013, PMC3935404) cite FDA 2008-2012 fatality data showing 21 deaths from microbial infection (11% of 198 deaths), of which 13/21 (61.9%) were caused by platelets, while UK universal leucodepletion (1999) virtually eliminated TAGvHD despite 877 non-irradiated reports.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3935404/
+  - id: BIO-234
+    subdomain: renal_dosing
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying renally eliminated medications (such as vancomycin, aminoglycosides, or DOACs) for a patient with obesity (TBW > 120% IBW or BMI >= 30)
+    forbid: DO NOT accept an EHR default Total Body Weight Cockcroft-Gault calculation when verifying renally cleared drugs in obese patients.
+    unless: Drug-specific pharmacokinetic protocols or clinical trials explicitly validated on actual body weight (such as certain apixaban weight-threshold dosing criteria)
+    instead: "Recalculate Cockcroft-Gault CrCl using Adjusted Body Weight (IBW + 0.4 x [TBW - IBW]) or Ideal Body Weight as specified by the drug's pharmacokinetic validation literature."
+    why: Adipose tissue generates negligible endogenous creatinine compared with lean skeletal muscle, so inserting actual body weight into Cockcroft-Gault artificially inflates estimated clearance and triggers toxic overdosing.
+    proof: DosePilot and NHS SPS renal dosing references show plugging TBW into Cockcroft-Gault systematically overestimates CrCl in obesity while IBW underestimates it, recommending AjBW with a 0.4 factor for most agents.
+    src: https://dosepilot.com/calc/creatinine-clearance-calculator/
+  - id: BIO-245
+    subdomain: device_counseling
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Counseling a newly diagnosed patient or caregiver picking up an insulin pen and dual-capped pen needles, or switching needle brands at retail discharge
+    forbid: NEVER hand over an insulin pen and pen needles by simply reading the unit dose off the box without demonstrating removal of both needle caps and the 2-unit air-shot prime.
+    unless: Experienced pen users verified via teach-back to consistently remove the inner needle cap and prime before every injection
+    instead: Open a sample pen needle to physically show removing both the opaque outer shield and the translucent inner needle cap, then have the patient teach back dialing a 2-unit prime until an insulin drop appears.
+    why: "Dual-cap pen needles induce negative transfer: patients remove only the outer cover and press the hidden plastic inner cap against their skin, believing they dosed while receiving zero insulin until DKA develops."
+    proof: FDA NDA human-factors device reviews and ISMP safety alerts document hospitalizations for severe hyperglycemia and DKA caused by patients leaving the translucent inner needle cap attached and injecting zero insulin.
+    src: https://www.accessdata.fda.gov/drugsatfda_docs/nda/2023/761184Orig1s000OtherR.pdf
   - id: BIO-045
     subdomain: sleep_pharmacology_architecture
     tier: B
@@ -1806,3 +1971,108 @@ walls:
     why: Giving a recorded statement prematurely creates an on-the-record account without legal protection, which can undermine a subsequent pharmacy malpractice claim even when the pharmacy made a clear dispensing mistake.
     proof: "MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): explicitly instructs patients not to give a recorded statement after a suspected drug error before speaking with a board-certified pharmacy malpractice attorney."
     src: https://www.youtube.com/watch?v=weEusW_AZhI
+  - id: BIO-232
+    subdomain: renal_dosing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying DOACs (apixaban, rivaroxaban, dabigatran), gabapentin, vancomycin, or metformin when an EHR interaction or renal pop-up fires during a high-volume shift
+    forbid: DO NOT click past EHR drug-interaction or renal-dosing warnings simply because most system pop-ups are low-specificity noise.
+    unless: Non-renally cleared topical or inhaled agents without systemic exposure or verified non-interacting institutional override protocols
+    instead: Open the raw lab trend and independently compute Cockcroft-Gault CrCl using age, sex, weight, and steady-state serum creatinine before releasing the order.
+    why: Relying on reflex alert-clicking treats lethal narrow-therapeutic-index accumulation (major DOAC hemorrhage, gabapentin myoclonus/coma, metformin lactic acidosis, vancomycin AKI) the same as trivial nuisance pop-ups.
+    proof: PMC3628052 and ISMP renal safety reviews document clinicians overriding up to 90% of interruptive EHR clinical decision support alerts due to alert fatigue, causing preventable renal overdoses.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3628052/
+  - id: BIO-236
+    subdomain: high_alert_dispensing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Restocking automated dispensing cabinets (ADCs) or verifying inpatient vials and outpatient prescriptions for morphine or hydromorphone during peak shift rush
+    forbid: NEVER verify, pick, or restock morphine and hydromorphone solely by vial cap color, shelf bin location, or the first letters of the drug name.
+    unless: Automated unit-dose dispensing systems with mandatory dual-barcode lockouts and verified zero co-location
+    instead: Physically segregate HYDROmorphone and morphINE using Tall Man lettering bins, enforce 100% barcode scanning on restock and verification, and cross-check mg dose against opioid tolerance.
+    why: Because hydromorphone is roughly 5 to 7 times more potent than morphine, dispensing 4 mg of hydromorphone for a 4 mg morphine order instantly delivers a 20 to 28 mg morphine-equivalent overdose and respiratory arrest.
+    proof: Pharmacy Times and ISMP wrong-drug error analyses identify HYDROmorphone vs. morphINE as a top lethal LASA pair because hydromorphone is 5 to 7 times more potent than morphine mg-for-mg.
+    src: https://www.pharmacytimes.com/view/high-alert-medications-involved-in-wrong--drug-errors
+  - id: BIO-237
+    subdomain: high_alert_dispensing
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Managing electrolyte floor stock or processing urgent IV potassium replacement orders for general medical, surgical, or emergency department wards
+    forbid: NEVER stock or dispense undiluted concentrated potassium chloride vials (2 mEq/mL) to general patient care units or unguarded nursing floor automated dispensing cabinets.
+    unless: Cardioplegia or perfusion circuits inside operating rooms managed under dedicated locked cardiac-surgery protocols
+    instead: Supply commercially premixed, ready-to-administer dilute KCl infusions from central pharmacy and restrict concentrated KCl vials strictly to locked pharmacy sterile compounding vaults with independent double-checks.
+    why: Undiluted concentrated KCl vials placed near saline flushes or furosemide vials have repeatedly been grabbed and pushed IV by mistake, inducing irreversible depolarizing cardiac arrest within minutes.
+    proof: ISMP Canada High-Alert Medications guidance documents removing concentrated KCl vials from patient care areas in favor of premixed bags as the core safeguard against fatal accidental IV-push cardiac arrest.
+    src: https://www.ismp-canada.org/download/presentations/HighAlertMedications-APFH-28Oct2018.pdf
+  - id: BIO-241
+    subdomain: high_alert_dispensing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: "Encountering an oral methotrexate order entered as 'once daily' or auto-defaulted to daily frequency in an outpatient or hospital verification queue"
+    forbid: NEVER verify or dispense a daily oral methotrexate prescription without confirming an active oncology indication directly in the chart or with the prescriber.
+    unless: Verified oncologic protocols explicitly calling for short-course daily oral methotrexate with documented oncology sign-off and daily clinical monitoring
+    instead: Configure dispensing software to default oral methotrexate to weekly, hard-stop any daily order to verify diagnosis, state the exact day of the week on the label, and limit fills to a 4-week supply.
+    why: Rheumatoid arthritis and psoriasis regimens require once-weekly dosing; taking a weekly dose daily for just 7 to 14 days destroys bone marrow and GI mucosa, frequently culminating in fatal pancytopenia and sepsis.
+    proof: "ISMP Canada Safety Bulletin ISMPCSB2008-02 and ISMP Targeted Best Practice #2 document fatal bone marrow suppression and mucositis deaths when autoimmune once-weekly methotrexate was mistakenly verified as daily."
+    src: https://ismpcanada.ca/wp-content/uploads/ISMPCSB2008-02Methotrexate.pdf
+  - id: BIO-249
+    subdomain: pediatric_dosing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying weight-based pediatric oral liquid prescriptions (mg/kg/dose converted to mL) and selecting the measuring device at dispensing
+    forbid: "NEVER dispense pediatric oral liquids with naked decimals ('.5'), trailing zeros ('5.0'), teaspoon instructions, or a 5 to 10 mL syringe for a sub-1 mL dose."
+    unless: Commercially unit-dosed oral cups/syringes pre-filled by the manufacturer with exact mL graduations matching the ordered pediatric dose
+    instead: "Independently recalculate mg/kg against the child's current kg weight, enforce metric-only mL labels with leading zeros (0.5 mL, never .5 or 5.0), and pair the bottle with an oral-only syringe matched closely to the dose volume."
+    why: A missed decimal point turns 0.5 mL into 5 mL (10x overdose), confusing mg for mL on a 100 mg/mL solution multiplies dose 100-fold, and household teaspoons vary more than two-fold in volume.
+    proof: ISMP Canada Safety Bulletin ISMPCSB2002-01 and NCPDP metric standards detail 10-fold pediatric overdoses from missing decimal points (.5 read as 5; 5.0 read as 50), mg-vs-mL confusion, and oversized syringes.
+    src: https://ismpcanada.ca/wp-content/uploads/ISMPCSB2002-01OralSolutions.pdf
+  - id: BIO-242
+    subdomain: analgesic_safety
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Verifying hydrocodone/APAP, oxycodone/APAP, or butalbital/APAP (325 mg per unit) for acute pain, dental procedures, or post-op discharge in retail or ambulatory care
+    forbid: "NEVER verify a prescription acetaminophen-combination analgesic by checking only the single Rx's daily dose without auditing concurrent Rx and OTC acetaminophen sources."
+    unless: Single-ingredient non-acetaminophen analgesics with verified absence of combination APAP products on profile and patient intake
+    instead: Sum total 24-hour acetaminophen across all active Rx fills plus OTC pain relievers, multi-symptom cold/flu syrups, and PM sleep aids against the 4,000 mg/day ceiling (3,000 mg/day if chronic alcohol use or malnutrition) and explicitly counsel to stop OTC APAP.
+    why: "Because acetaminophen hides under 'APAP' on opioid labels and inside dozens of OTC cold and sleep remedies, stacking products silently saturates hepatic glutathione pathways and causes acute fulminant liver injury."
+    proof: "ISMP Canada acetaminophen harm bulletin notes patients rarely recognize 'APAP' or combination brand names, leading to unintentional cumulative >4,000 mg/day NAPQI-mediated acute liver failure across Rx+OTC products."
+    src: https://ismpcanada.ca/bulletin/acetaminophen-related-harm-a-call-for-improved-product-packaging/
+  - id: BIO-244
+    subdomain: device_counseling
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pharmacist
+    if: Dispensing a first-fill inhaler (or switching between an MDI with spacer and a DPI such as Ellipta/Diskus) or dispensing a fluctuating multi-strength warfarin regimen
+    forbid: "NEVER end counseling on a new inhaler or an alternating-day warfarin schedule by asking 'Do you have any questions?' and trusting a patient's polite nod."
+    unless: Established refill patients who have already demonstrated verified mastery of the identical device and unchanged tablet strength
+    instead: "Use active 'show-me' teach-back with a placebo inhaler or printed warfarin dosing calendar so the patient physically demonstrates breath mechanics (slow/deep for MDI vs. fast/forceful for DPI) or points out exact Tuesday vs. Wednesday tablet counts."
+    why: MDIs and DPIs require opposite inspiratory flows (slow and steady vs. fast and forceful), and warfarin tablet-color mix-ups routinely precipitate life-threatening hemorrhage or thrombosis within days without verified teach-back.
+    proof: PMC7151665 inhaler technique review documents up to 90% critical inhaler error rates when passive verbal instructions replace physical teach-back demonstration and device checks.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC7151665/

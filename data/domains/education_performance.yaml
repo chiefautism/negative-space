@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Learning, Academia & Cognition
 focus: Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy
 stats:
-  total: 85
+  total: 102
   code_provable: 0
-  informal_only: 85
-  diamond_s3: 21
+  informal_only: 102
+  diamond_s3: 26
 walls:
   - id: PERF-063
     subdomain: title_iv_fund_misapplication
@@ -206,6 +206,51 @@ walls:
     why: Technical knowledge without forced decision gates expands terrain mobility into higher-consequence zones while leaving heuristic vulnerability intact; among victims, the correlation between FACETS cues and hazard exposure nearly doubles with advanced training.
     proof: McCammon (Avalanche News No. 68, 2004, N=715 US accidents, 1972-2003) reported Spearman correlations between FACETS cue counts and hazard exposure rising monotonically from r=0.29 (None, N=164) and r=0.35 (Basic, N=134) to r=0.56 (Advanced, N=72, p<0.001).
     src: https://canyonguidesinternational.org/wp-content/uploads/2026/03/heuristic-traps.pdf
+  - id: PERF-149
+    subdomain: active_learning
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: teacher_professor
+    if: Evaluating whether an active-learning or problem-based class session succeeded based on end-of-class student impressions
+    forbid: NEVER abandon active learning or revert to passive lecturing just because students rate a struggling session lower on immediate surveys
+    unless: When poor ratings stem from disorganized logistics, missing prerequisites, or unclear instructions rather than productive mental effort
+    instead: Judge instructional effectiveness with delayed conceptual assessments and explicitly brief students that cognitive friction signals durable learning
+    why: Smooth, fluent lectures feel effortless and mislead students into rating comprehension high, whereas active problem-solving triggers real-time mental strain that students misread as poor teaching
+    proof: "Deslauriers et al. (2019, PNAS) crossover trial of 149 Harvard physics students on a 12-question test showed active-learning students scored significantly higher yet reported a lower 'feeling of learning' than passive-lecture peers"
+    src: https://www.pnas.org/doi/10.1073/pnas.1821936116
+  - id: PERF-156
+    subdomain: assessment_grading
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Returning formative assignments, essays, or practice tasks where students are expected to read feedback and revise their thinking
+    forbid: DO NOT attach numerical grades alongside formative written comments on drafts or practice assignments intended to drive revision
+    unless: Final end-of-term summative transcripts where no further revision opportunity exists
+    instead: Withhold the numerical score initially and return task-specific diagnostic comments only, requiring students to act on feedback before revealing or finalizing a grade
+    why: "The moment students see a numerical grade, ego-comparison overrides task focus: top scorers stop reading feedback because they won, and struggling students shut down without processing how to improve"
+    proof: "Ruth Butler's (1988) experiment with 132 fifth- and sixth-grade students showed comments-only lifted performance and interest while adding grades (40–99) alongside comments wiped out comment gains, hurting bottom-25% learners most"
+    src: https://www.edweek.org/education/opinion-grades-versus-comments-what-does-the-research-really-tell-us/2019/06
+  - id: PERF-159
+    subdomain: instructional_design
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Designing homework or practice sets after teaching two or more related formulas, procedures, or diagnostic categories
+    forbid: NEVER assign blocked single-type problem sets and assume high in-class worksheet accuracy means students mastered the skill
+    unless: Initial 2–3 minute guided orientation where a novice needs to see the basic mechanical steps of a brand-new procedure once before mixing
+    instead: Interleave problem types within practice sets so students must identify which strategy applies to each problem before executing the steps
+    why: "Blocking lets students run on autopilot by copying the day's single template without ever practicing strategy discrimination—the exact bottleneck that fails on cumulative exams"
+    proof: Rohrer and Taylor (2007, Experiment 2) showed blocked math students scored 89% vs. 60% for interleaved during practice, yet on a test 1 week later interleaved students scored 63% while blocked collapsed to 20%
+    src: https://digitalcommons.usf.edu/psy_facpub/1767/
   - id: PERF-053
     subdomain: grant_compliance_liability
     tier: A
@@ -228,6 +273,36 @@ walls:
     why: Self-reported modality preferences do not generate the disordinal interaction required for meshing; matching presentation to content structure (e.g., spatial diagrams for geometry) and prior knowledge drives learning, while modality-matching misallocates instructional resources.
     proof: "Pashler, McDaniel, Rohrer, & Bjork (2008), Psychological Science in the Public Interest (PMID 26162104): systematic review of studies testing the meshing hypothesis with crossover assignment found virtually zero supporting evidence, with multiple properly controlled experiments flatly contradicting learning-style matching."
     src: https://pubmed.ncbi.nlm.nih.gov/26162104/
+  - id: PERF-160
+    subdomain: curriculum_sequencing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Planning an introductory lesson on a quantitative, scientific, or formal domain where experts think fluently in symbols
+    forbid: DO NOT sequence abstract symbolic equations before concrete verbal scenarios assuming formal notation is simpler for novices
+    unless: Advanced upper-division cohorts who already hold automatized fluency in the underlying symbolic grammar
+    instead: Anchor new concepts in grounded verbal stories or concrete cases first, then bridge students from intuitive reasoning to formal symbolic notation
+    why: Deep subject expertise masks how opaque bare variables and notation feel to novices, causing experts to skip the everyday situational reasoning bridges learners rely on
+    proof: "Nathan, Koedinger, and Alibali (2000/2001) found high school math teachers falsely ranked symbolic equations easier than equivalent story problems ('expert blind spot'), whereas novices solved grounded word problems more accurately"
+    src: https://website.education.wisc.edu/~mnathan/Publications_files/2000_Nathan&Koedinger_JRME_HSTeacherBeliefs_2000-03-168a.pdf
+  - id: PERF-162
+    subdomain: cognitive_load
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Students have mastered basic worked steps and are transitioning from guided practice toward autonomous problem-solving
+    forbid: DO NOT keep step-by-step worked examples or instant teacher rescue hints in place once learners gain initial procedural fluency
+    unless: Students with documented working-memory accommodations or acute performance regression below ~70% guided accuracy
+    instead: Systematically fade scaffolding—drop final steps first, withhold immediate rescue hints for 60 seconds, and shift to independent problem generation
+    why: Rescuing students at the first sign of frustration or leaving full crutches in place causes the expertise reversal effect and trains learners to wait passively for teacher prompts
+    proof: Cognitive load research on the Expertise Reversal Effect (Sweller/Kalyuga) demonstrates that redundant worked examples and over-scaffolding increase extraneous load for advancing learners and breed learned helplessness
+    src: https://arc.educationapps.vic.gov.au/learning/sites/evidence-to-action/10375/Worked-examples-in-the-classroom
   - id: PERF-016
     subdomain: anti_doping_policy
     tier: B
@@ -415,6 +490,36 @@ walls:
     why: Six years of platform R&D and course optimization failed to move completion rates upward because passive self-service content lacks the social commitment, timely human feedback, and institutional scaffolding needed to convert learner time into labor-market credentials.
     proof: "In their January 2019 Science study of 6 years of HarvardX and MITx edX courses (2012–2018; 5.63 million learners, 12.67 million registrations), Justin Reich and José A. Ruipérez-Valiente documented that overall completion rates failed to improve and dropped from ~6% (2014–15) to 3.13% (2017–18), while even fee-paying 'verified' track completion fell from 56% (2016–17) to 46% (2017–18)."
     src: https://www.insidehighered.com/digital-learning/article/2019/01/16/study-offers-data-show-moocs-didnt-achieve-their-goals
+  - id: PERF-153
+    subdomain: assessment_grading
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Evaluating open-ended essays, lab reports, or qualitative exams where prior impressions could sway judgment
+    forbid: NEVER grade subjective essays, projects, or short-answer exams with student names or prior performance visible
+    unless: Oral defenses, live clinical skill observations, or individualized portfolio conferences where identity is inherent to the assessment
+    instead: Enable anonymous LMS masking or cover student names on paper stacks and score strictly against a pre-anchored rubric before revealing identities
+    why: "Even experienced instructors unconsciously inflate mediocre work from 'star' students and penalize struggling students via halo and horn effects when student identifiers remain visible"
+    proof: "Malouff and Thorsteinsson's (2016) meta-analysis of 23 analyses across 1,935 graders found statistically significant halo/background grading bias (Hedges' g = 0.36) equally across primary school and university"
+    src: https://researchers.une.edu.au/en/publications/bias-in-grading-a-meta-analysis-of-experimental-research-findings-6/
+  - id: PERF-158
+    subdomain: formative_assessment
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Deciding at a pivotal mid-lesson checkpoint whether to advance to complex material or reteach a foundational concept
+    forbid: "DO NOT ask 'Are there any questions?' or call on two raised hands as your proof that the room understood before moving on"
+    unless: "Small tutoring sessions of 1–3 students where every learner's reasoning is already heard aloud"
+    instead: Deploy a 1-to-2-minute whole-class hinge question with misconception-mapped distractors and read simultaneous mini-whiteboard or poll responses in 30 seconds
+    why: Confused students rarely admit ignorance in public and often lack enough mental model to formulate a question, while raised-hand volunteers fatally bias your sample toward the top 10% of the room
+    proof: "Dylan Wiliam's formative assessment research shows 'Are there any questions?' yields silent compliance from lost learners, whereas simultaneous hinge questions expose exact class misconceptions in ~30 seconds"
+    src: https://newsletter.jamieleeclark.com/p/hinge-questions
   - id: PERF-002
     subdomain: academia:peer-review
     tier: A
@@ -690,6 +795,81 @@ walls:
     why: "Self-service online instruction presupposes independent college-level study habits and broadband/credential infrastructure; without institutional funding and human support, new EdTech modalities are 'domesticated by existing systems' and reinforce affluent credential advantages."
     proof: "Analyzing 2017–18 MITx and HarvardX edX demographics, Reich and Ruipérez-Valiente (Science, Jan 2019) showed 68.7% of learners (954,426) lived in countries with 'very high' human development while only 1.43% (~55,000) came from 'low' human development countries, demonstrating MOOCs functioned primarily as a complementary asset for already-college-educated learners in affluent nations."
     src: https://www.insidehighered.com/digital-learning/article/2019/01/16/study-offers-data-show-moocs-didnt-achieve-their-goals
+  - id: PERF-154
+    subdomain: assessment_grading
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: teacher_professor
+    if: Scoring dozens of written assignments or exams inside an LMS like Canvas or on paper across a full class roster
+    forbid: DO NOT grade LMS submissions in default alphabetical A-to-Z order or power through massive unshuffled stacks in one marathon sitting
+    unless: Objective auto-graded multiple-choice items or tiny cohorts under 10 submissions completed within 15 minutes
+    instead: Randomize submission order before starting, grade in short 10-to-15-paper blocks, and re-check anchor papers mid-stack to prevent fatigue drift
+    why: Cognitive depletion across sequential grading causes late-pile graders to lose patience, score more strictly, and write shorter, more negative comments—systematically penalizing students at the end of the roster
+    proof: A University of Michigan study of >30 million Canvas grading records (2014–2022) found A–E surnames scored ~0.3 points higher and late-alphabet surnames ~0.3 points lower (a 0.6-point gap) with harsher comments later in the stack
+    src: https://michiganross.umich.edu/news/new-study-explores-alphabetical-ordering-last-names-and-grading-fairness
+  - id: PERF-155
+    subdomain: assessment_grading
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Grading multi-part exams, problem sets, or structured essays containing several distinct questions across a class
+    forbid: NEVER grade an entire multi-question exam packet start-to-finish for one student before moving to the next student
+    unless: Holistic capstone theses or single-prompt essays evaluated under one unified global rubric
+    instead: Grade horizontally—score Question 1 across every student in the class before advancing to Question 2, shuffling order between questions
+    why: "Vertical packet grading forces constant mental context switching across rubrics and lets a student's strong or weak answer on Question 1 anchor your expectations for Question 2"
+    proof: Assessment research synthesized by Crowdmark shows horizontal question-by-question grading eliminates cross-question rubric drift, prevents carry-over halo from Question 1 to Question 2, and speeds scoring
+    src: https://www.crowdmark.com/blog/grading-one-question-vs-entire-assessment/
+  - id: PERF-157
+    subdomain: classroom_questioning
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Posing an open-ended or conceptual question during whole-class discussion or after a student offers an initial response
+    forbid: NEVER jump in, rephrase, or call on a volunteer within one second of asking a question or right after a student stops speaking
+    unless: Rapid-fire retrieval fluency drills for automatized facts like times tables or vocabulary flash recall
+    instead: Hold a deliberate 3-to-5-second silent pause both after asking the question (Wait Time 1) and after a student finishes speaking (Wait Time 2)
+    why: Sub-second pacing turns class discussion into a speed contest won only by the fastest two volunteers, forcing reflective learners to check out cognitively and act out behaviorally
+    proof: "Mary Budd Rowe's classroom studies measured typical teacher wait times under 1 second; expanding both Wait Time 1 and Wait Time 2 to 3+ seconds lengthened student answers, cut 'I don't know' replies, and raised higher-order reasoning"
+    src: https://www.effectiveteaching.com/userfiles/kcfinder/files/25_Wait_Time.pdf
+  - id: PERF-161
+    subdomain: cognitive_load
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Introducing complex multi-step procedures to learners who have zero prior schema for the problem class
+    forbid: NEVER throw true novices into unguided discovery problem-solving before walking through annotated worked examples first
+    unless: Intermediate or advanced learners who have mastered foundational schemas and now benefit from productive struggle or open inquiry
+    instead: Model fully worked examples paired with faded completion steps during guided practice until students clear ~80% success before independent solving
+    why: Without prior schemas, novices burn entire working memory capacity guessing backward from the goal state, leaving zero cognitive bandwidth to store the underlying solution pattern
+    proof: "Barak Rosenshine's Principles of Instruction and Sweller's worked-example research show unguided novices choke working memory with means-ends search, while guided practice targeting ~80% success prevents encoding errors"
+    src: https://www.aft.org/sites/default/files/Rosenshine.pdf
+  - id: PERF-163
+    subdomain: collaborative_learning
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Organizing small-group projects, lab teams, or collaborative problem-solving sessions across mixed-ability students
+    forbid: "NEVER turn students loose with 'get into groups and complete this' without building individual accountability into the team grade"
+    unless: Ungraded social icebreakers or pure brainstorming warm-ups where equitable mastery is not an outcome
+    instead: Pair a shared team goal with individual accountability—such as individual quizzes, random cold-call reporters, or individually scored artifacts contributing to team points
+    why: Without individual accountability, high-achieving students do all the thinking to protect their grade while struggling peers coast silently and learn nothing
+    proof: "Robert Slavin's Cooperative Learning reviews (ASCD) show unstructured group work breeds free-riding and dominators, raising achievement only when group goals combine with individual learning accountability"
+    src: https://files.ascd.org/staticfiles/ascd/pdf/journals/ed_lead/el_198810_slavin.pdf
   - id: PERF-013
     subdomain: advisor
     tier: B
@@ -943,3 +1123,78 @@ walls:
     why: Confusion is the cognitive symptom of your brain actively trying to organize, place, and connect incoming data; feeling zero confusion indicates your brain is not doing the connective synthesis required for learning.
     proof: "Justin Sung in 'How to Learn So Fast People Assume You're Naturally Gifted' (part 1), explaining that confusion is the symptom of learning and comparing it to a detective trying to connect clues on an evidence board."
     src: https://www.youtube.com/watch?v=nIABz0Z4IRA
+  - id: PERF-148
+    subdomain: active_learning
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Delivering a 45-to-60-minute class or university lecture covering dense new concepts
+    forbid: NEVER lecture nonstop for 45 to 60 minutes without inserting forced-retrieval checks for every student
+    unless: Purely inspirational keynote addresses or live artistic demonstrations where conceptual mastery is not an instructional goal
+    instead: Chunk exposition into 10-to-15-minute blocks punctuated by low-stakes retrieval prompts, blank-page brain dumps, or mini-whiteboard checks before advancing
+    why: Quiet nodding and uninterrupted note-taking create an illusion of comprehension while working memory overflows and fragile auditory traces decay within minutes without active retrieval
+    proof: Freeman et al. (2014, PNAS) meta-analysis of 225 STEM studies found students in traditional passive lectures were 1.5x more likely to fail and scored ~0.47 SD (~6%) lower on exams than active-learning peers
+    src: https://pubmed.ncbi.nlm.nih.gov/24821756/
+  - id: PERF-150
+    subdomain: classroom_management
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: teacher_professor
+    if: Opening the first week of a new K-12 term or high-energy seminar before behavioral norms have solidified
+    forbid: DO NOT start Week 1 ultra-relaxed or skip rehearsing classroom routines assuming you can tighten discipline later once rapport builds
+    unless: Small, self-selected graduate seminars where participants already share established institutional norms
+    instead: Script, model, and physically rehearse entry, transition, materials, and attention procedures on Day 1 before launching heavy curriculum content
+    why: Students lock in behavioral baselines within the first days; attempting to impose strict boundaries mid-semester after permissive habits form feels arbitrary and triggers sustained pushback
+    proof: "Harry and Rosemary Wong's First Days of School framework shows achievement tracks Week 1 procedural mastery, because unscripted transitions force reactive discipline once chaotic habits cement"
+    src: https://www.effectiveteaching.com/userfiles/uploads/Guides/Implementation_Guide_for_THE_First_Days_of_School_5th_Edition.pdf
+  - id: PERF-151
+    subdomain: classroom_management
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: A student whispers, slouches, checks a phone, or refuses a minor task while the rest of the class watches
+    forbid: NEVER confront a defiant or off-task student loudly in front of peers over minor non-safety misbehavior
+    unless: Immediate physical safety threats, harassment, or dangerous lab violations requiring instant whole-room stop commands
+    instead: "Step up Lemov's Least Invasive Intervention ladder—use eye contact, desk proximity, anonymous group reminders, or a quiet whispered correction at their desk"
+    why: Public reprimands corner adolescents and undergraduates in front of their social peer group, turning a minor compliance slip into a high-stakes face-saving power struggle that consumes instructional time
+    proof: "Doug Lemov's Teach Like a Champion (Technique 55) documents that public call-outs spark peer-audience status defense and lesson derailment, whereas private individual corrections preserve dignity and flow"
+    src: https://www.structural-learning.com/post/least-invasive-intervention
+  - id: PERF-152
+    subdomain: cognitive_load
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Designing presentation slides to accompany live spoken explanation of processes, charts, or systems
+    forbid: NEVER pack lecture slides with dense prose paragraphs and read them aloud word-for-word while displaying complex visuals
+    unless: Verbatim accessibility accommodations, exact primary-source legal quotes, or asynchronous slide decks distributed without audio narration
+    instead: Keep slides visual with sparse keyword anchors, integrate labels directly onto diagrams, and let spoken narration carry the explanatory prose
+    why: Learners cannot read dense paragraphs, decode separated legends, and listen to spoken explanation simultaneously without extraneous cognitive load crowding out schema construction
+    proof: "Sweller and Mayer's Cognitive Load Theory (Redundancy and Split-Attention principles) shows simultaneous reading of on-screen text and identical narration clogs both visual and auditory working memory channels"
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11852728/
+  - id: PERF-164
+    subdomain: active_learning
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: teacher_professor
+    if: Watching students smoothly repeat definitions, highlight notes, or answer immediate recall questions minutes after instruction
+    forbid: NEVER treat effortless immediate recall right after an explanation as evidence that students have formed durable long-term memory
+    unless: Immediate safety checklists where in-the-moment procedural compliance is the sole objective
+    instead: Schedule spaced, closed-book retrieval practice days or weeks later and explicitly normalize struggle as the mechanism of memory consolidation
+    why: Information sitting in short-term working memory feels effortlessly familiar right after a lecture, tricking both instructor and student into skipping the spaced retrieval effort required for long-term retention
+    proof: Retrieval practice research (Roediger, Karpicke, and Agarwal) demonstrates immediate rereading and short-term fluency create an illusion of competence that fades rapidly without delayed effortful recall
+    src: https://www.retrievalpractice.org/why-it-works

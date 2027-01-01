@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Supply Chain & Logistics Operations
 focus: Cascading failures, JIT fragility, human factors, CRM & single points of failure
 stats:
-  total: 200
+  total: 216
   code_provable: 21
-  informal_only: 179
-  diamond_s3: 53
+  informal_only: 195
+  diamond_s3: 59
 walls:
   - id: OPS-005
     subdomain: aviation_accidents
@@ -369,6 +369,65 @@ walls:
     why: Paper-rate routing guides designed for soft markets collapse simultaneously across primary and secondary tiers once spot rates exceed contract rates, dumping late-day freight into the open spot market at maximum emergency premiums
     proof: FreightWaves SONAR OTRI benchmarks show balanced markets sit at 5%-7%, crossing 7%-8% signals spot inflection, and Q4 squeezes drive OTRI to 13%-18%+ (primary compliance <88%-90%) alongside ~19% short-window spot rate spikes as carriers chase spot freight
     src: https://www.freightwaves.com/news/2025s-peak-retail-season-the-best-for-trucking-in-years
+  - id: OPS-248
+    subdomain: coupling_and_fifth_wheel
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Coupling a tractor to any semi-trailer during drop-and-hook or yard pick-up operations
+    forbid: NEVER rely solely on a cab tug test or audible clunk to confirm fifth-wheel coupling before pulling a trailer onto the road.
+    instead: Set tractor and trailer brakes after the tug test, grab a flashlight, crawl under the apron, and visually verify zero daylight gap between upper coupler and fifth-wheel plate, locking jaws wrapped cleanly around the kingpin shank, and the release handle seated flush with safety latch engaged.
+    why: A high hook occurs when the trailer apron sits slightly high and the kingpin rides over closed fifth-wheel jaws, creating enough friction to pass a low-gear tug test while remaining completely unlocked and ready to drop at highway speed.
+    proof: CPC Logistics Fifth Wheel Securement Bulletin & JOST Coupling Guide document that a high-hooked kingpin resting atop closed jaws passes a forward cab tug test before dropping the trailer over the first bridge joint or railroad crossing.
+    src: http://cpclogistics.com/wp-content/uploads/2020/11/5th-Wheel-Securement.pdf
+  - id: OPS-250
+    subdomain: reefer_temperature_control
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Hauling temperature-sensitive fresh produce (leafy greens, berries, cucumbers, or soft fruit) in a refrigerated trailer
+    forbid: NEVER run a fresh produce load in Start-Stop (Cycle-Sentry) reefer mode to save diesel fuel, even when the digital setpoint is above 32°F.
+    unless: Unless hauling hard-frozen freight (-10°F to 0°F) where shipper rate confirmation explicitly specifies Start-Stop operation.
+    instead: Lock the reefer controller into Continuous Run mode so the evaporator fan circulates supply air constantly within roughly ±0.5°F of the setpoint, maintaining uniform humidity and preventing thermal layering.
+    why: In Start-Stop mode, box temperatures drift upward while the engine sleeps, forcing the unit on restart to blast intensely sub-freezing air over the top rows to pull down box average—freezing and desiccating high-water-content produce closest to the chute.
+    proof: "Xan Systems Reefer Handling Guide & Astel reefer ops manuals document that Cycle-Sentry/Start-Stop restarts dump sub-freezing discharge air onto top pallet layers, causing ice-crystal cell rupture ('top freeze') and dehydration burn."
+    src: https://xansystems.com/comprehensive-guide-to-handling-temperature-controlled-loads-in-reefer-trailers/
+  - id: OPS-251
+    subdomain: winter_brake_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Driving a loaded or empty tractor-trailer across black ice, packed snow, or wet-slick winter curves
+    forbid: DO NOT engage maximum-stage Jake (engine) braking on glare ice, packed snow, or slick curves to avoid touching the service brake pedal.
+    unless: Unless the rig is aligned dead straight on dry pavement or solid cleared tire ruts with confirmed traction on low stage 1.
+    instead: Switch the engine brake completely off before entering slick or curved pavement, maintain gentle throttle/gear control, and use Jake stage 1 only when the tractor and trailer are dead straight on dry or solid-traction wheel tracks.
+    why: Unlike coordinated tractor-trailer service brakes, an engine retarder brakes only the tractor drive wheels with sudden driveline drag; on low-mu ice that asymmetry locks or slips the drives while the heavy trailer keeps pushing forward.
+    proof: "Smart Trucking's Jake Brake winter safety guide and veteran heavy-haul protocols warn that high-setting engine retarders apply abrupt negative torque strictly to the drive axles, breaking rear traction and initiating an instant tractor jackknife."
+    src: https://www.smart-trucking.com/jake-brake/
+  - id: OPS-253
+    subdomain: navigation_and_clearance
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: "Approaching any bridge or overpass marked between 13'6\" and 14'0\" on city streets, industrial corridors, or secondary highways"
+    forbid: "DO NOT trust a posted bridge clearance sign at face value when piloting a 13'6\" trailer over freshly repaved urban or secondary roads."
+    unless: Unless running a lower-profile flatbed or tanker with verified measured height well below the reduced asphalt-to-girder gap.
+    instead: Verify clearance with commercial truck routing plus physical approach checks, watch for fresh blacktop overlays or snowpack that steal 2–6 inches of headroom, maintain at least a 6-inch buffer above exact rig height, and stop with hazards on before committed if clearance looks tight.
+    why: Road crews routinely lay 2 to 4 inches of new asphalt directly over old pavement without re-surveying or re-signing the overpass above, and suspension bounce or crowned road dips reduce effective vertical clearance even further.
+    proof: "FleetWorks bridge clearance analysis explains that posted signs reflect original as-built heights and rarely update after asphalt repaving overlays, turning nominal '13'8\\\"' clearances into fatal roof-peel strikes for 13'6\\\" vans."
+    src: https://www.fleetworks.ai/resources/bridge-height-clearance
   - id: OPS-072
     subdomain: bullwhip_network_topology
     tier: A
@@ -628,6 +687,36 @@ walls:
     why: A clean POD establishes a legal presumption of good-order delivery, and SLC notations let carriers deny internal piece or condition liability; once the 5-business-day NMFC clock expires or boxes are thrown away, recovering concealed damage claims becomes nearly impossible
     proof: Dayton Freight and Transportation & Logistics Council (TLC) NMFC Item 300135 guidance confirms missing the 5-business-day notice and inspection window shifts the legal burden onto the consignee to prove transit causation, and discarding cartons causes automatic claim denial
     src: https://daytonfreight.com/national-motor-freight-classification-for-claims/
+  - id: OPS-249
+    subdomain: winter_brake_ops
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Parking a tractor-trailer overnight in sub-freezing temperatures while staying hooked to the trailer after running through snow, slush, or rain
+    forbid: DO NOT pull the red trailer parking brake knob when parking overnight on level ground after driving through freezing slush or wet snow.
+    unless: Unless dropping the trailer, parking on a grade, or operating under strict fleet yard rules requiring both spring brakes set (in which case dry drums thoroughly and inspect before rolling).
+    instead: Lightly fan the brakes during the last quarter-mile to boil moisture off the drums, park on flat ground, leave the trailer air supply pushed in (brakes released) while setting only the tractor brakes and chocking wheels, and if a shoe still freezes, tap the drum perimeter with a hammer after chocking rather than dragging flat-spotted tires.
+    why: Clamping wet brake shoes tightly against hot drums as temperatures plunge below freezing welds the lining directly to the iron drum surface, locking the trailer tandems solid by morning and flat-spotting expensive duals if forced.
+    proof: Liquid Trucking & veteran TruckersReport winter ops threads detail how hot slush-soaked drums freeze-weld to clamped shoes overnight, turning a free drum ring into a dull thud and shearing tire tread if dragged.
+    src: https://liquidtrucking.com/3747-2/
+  - id: OPS-252
+    subdomain: reefer_temperature_control
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Picking up fresh produce or chilled freight in warm ambient weather at a shipper dock
+    forbid: NEVER back into a produce dock with a heat-soaked trailer or accept warm pallets without pulping product and noting the temperature on the BOL.
+    unless: "Unless loading sealed pre-staged containers where dock access is prohibited, in which case note 'shipper load/count, unable to pulp' and document box return-air logs on the BOL."
+    instead: Pre-cool the empty trailer at the rate-con setpoint for 2–3 hours until walls and floor are cold, run a manual defrost right before backing in, insert a calibrated stem thermometer into pallet pulp, and record any above-spec pulp reading on the signed Bill of Lading before departing.
+    why: A trailer reefer unit lacks the BTU capacity to remove latent field heat from 40,000 lbs of warm freight or radiant 85°F aluminum walls, causing violent cycling, frozen top boxes, and warm core decay that receivers automatically bill to the carrier.
+    proof: Astel Corp reefer ops & White and Williams refrigerated cargo claim postmortems show reefers only maintain heat equilibrium and cannot pull down 40,000 lbs of field-hot produce; without BOL pulp exceptions, carriers absorb full spoilage rejections.
+    src: https://astelcorp.com/how-to-run-a-reefer-unit/
   - id: OPS-045
     subdomain: aviation_human_factors
     tier: B
@@ -1397,6 +1486,36 @@ walls:
     why: Strategic theft rings hijack dormant or legitimate MC numbers and spoof dispatch emails after onboarding passes; treating sudden carrier contact swaps or truck-delay excuses as routine hands high-value loads directly to fictitious pickups and triggers negligent-selection liability
     proof: Verisk CargoNet reports ~$725M in annual US/Canadian cargo theft losses (>$300M/quarter, averaging $340,000-$500,000+ per stolen load), driven by chameleon carriers, hijacked MC/DOT numbers, double-brokering, and fictitious pickups slipping past static onboarding checks
     src: https://www.cargonet.com/news-and-events/cargonet-in-the-media/2026-q2-theft-trends/
+  - id: OPS-254
+    subdomain: freight_dispatch_pricing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Evaluating spot-market freight paying $3.00+/loaded mile into freight-deficit markets (e.g., Miami/Orlando FL, mountain states, or remote ports)
+    forbid: NEVER book a high-RPM inbound load into a dead-zone market like South Florida without pricing the outbound backhaul and deadhead miles first.
+    unless: Unless seasonal Florida winter/spring produce surges flip outbound reefer spot rates above operating cost per mile.
+    instead: Calculate True All-In RPM as (Inbound Gross + Realistic Outbound Gross) / (Inbound Miles + Empty Deadhead + Outbound Miles), verify outbound lane availability into Georgia/Carolinas before committing, or demand an inbound rate high enough to subsidize the empty escape deadhead.
+    why: "Consumer-heavy dead zones import vastly more freight than they ship out, stranding trucks for days of unpaid dwell or forcing sub-cost backhauls that turn headline 'loaded RPM' winners into net round-trip cash losses."
+    proof: DAT deadhead avoidance and Datatruck freight margin breakdowns show a $3.00/mi ($3,000/1,000 mi) inbound load to Miami paired with 100 mi deadhead and a $1.50/mi ($1,050/700 mi) exit collapses True All-In RPM to $2.25/mi—below a $2.35/mi cost floor.
+    src: https://www.datatruck.io/blog/deadhead-miles
+  - id: OPS-257
+    subdomain: freight_fraud_prevention
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Booking spot-market freight with an unfamiliar broker or discovering discrepant company names on the Bill of Lading at pickup
+    forbid: DO NOT dispatch a truck or pull a loaded trailer off a shipper dock when the BOL broker/shipper name or pickup number mismatches the rate confirmation.
+    unless: Unless the shipper explicitly confirms a documented third-party logistics (3PL) parent/subsidiary relationship directly with the contracted broker of record.
+    instead: "Verify the broker's MC number, active bond, and verified phone number directly against FMCSA/DAT directory records (never the email signature alone), confirm dispatch identity with the shipper's traffic desk, and hold at the dock if names mismatch to prevent double-brokering theft."
+    why: Double-brokering rings spoof legitimate carrier/broker MC numbers and alter pickup details; once a truck signs the BOL and rolls under a fraudulent rate con, the carrier loses legal recourse to collect from the actual shipper or master broker.
+    proof: DAT Fraud & Double-Brokering bulletins document how identity-hijacked scammers re-broker spot loads using spoofed rate confirmations, leaving the hauling carrier unpaid while the legitimate broker pays the thief.
+    src: https://www.dat.com/blog/fighting-together-our-mission-to-end-fraud-in-transportation-and-logistics
   - id: OPS-068
     subdomain: multi_tier_material_consolidation
     tier: A
@@ -2161,6 +2280,66 @@ walls:
     why: Reefer cooling depends on a continuous front-to-back ceiling loop returning under the floor; blocking airflow starves the rear and bottom layers of chilled air while fooling the front return thermostat into thinking the entire trailer is on setpoint
     proof: Dispatch Republic reefer loading manuals explain that blocking the ceiling chute, front return bulkhead, or aluminum T-floor channels short-circuits cold air back to the front return sensor, causing silent hot spots and rear-pallet spoilage while dashboard telemetry reads normal
     src: https://dispatchrepublic.com/reefer-trailers-101-everything-you-need-to-know/
+  - id: OPS-255
+    subdomain: weight_and_tandem_balance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Adjusting trailer tandem axle position after receiving an overweight drive or trailer axle reading on a CAT scale
+    forbid: DO NOT slide trailer tandems blindly without calculating weight-transfer direction, state 41-ft KPRA bridge limits, and visually checking every locking pin.
+    unless: Unless the load weight cannot satisfy both 34,000-lb axle caps and state KPRA length simultaneously, in which case return to the shipper to rework or offload freight immediately.
+    instead: Remember that sliding tandems forward shifts ~250–300 lbs per hole onto the trailer (relieving drives), keep the kingpin-to-rear-axle distance within state bridge laws (typically 40–41 ft), visually inspect all four pins popped completely through rail holes, tug-test, and re-weigh.
+    why: Intuition often reverses tandem leverage—sliding toward the heavy axle relieves it—while rushing pin engagement without a full walk-around inspection risks shearing half-engaged pins and detaching the tandem bogie at highway speed.
+    proof: Consulics Bridge Formula Guide and Patriot CDL tandem protocols note rookies routinely slide backwards (worsening heavy drives), exceed 41-ft KPRA limits, or miss half-seated pins—an automatic 49 CFR § 393.207(b) out-of-service violation.
+    src: https://www.consulics.com/blog/sliding-tandems-axle-weight-balance-bridge-formula-guide
+  - id: OPS-256
+    subdomain: reefer_airflow_and_claims
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Loading palletized temperature-controlled freight into a refrigerated trailer
+    forbid: NEVER let warehouse loaders stack pallets flush against the front return-air bulkhead or run a trailer with a torn overhead air chute.
+    unless: Unless hauling dry, non-temperature-controlled general freight with the reefer unit powered off.
+    instead: Inspect the ceiling air chute for rips before backing in, enforce a clear gap at the front return-air bulkhead, keep freight stacked below the red ceiling load line, and verify T-bar floor channels are clean so supply air sweeps all the way to the rear doors and returns underneath.
+    why: "Refrigeration relies on a closed loop: supply air travels down the ceiling chute to the rear doors and returns along the T-floor to the lower bulkhead intake; blocking either path traps heat at the tail and confuses the return-air thermostat."
+    proof: "Hansatic's Reefer Loading Guide and WG Law cargo claim analyses demonstrate that a blocked front bulkhead or ripped chute short-circuits airflow, freezing front pallets solid while starving rear pallets into spoilage."
+    src: https://hansatic.com/en/guides/reefer-trailer-loading-guide
+  - id: OPS-258
+    subdomain: tire_and_wheel_inspection
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Performing pre-trip or post-trip wheel and tire inspections on dual-wheel tractor drives or trailer tandems
+    forbid: NEVER treat wooden tire-thumping as a substitute for gauging inner and outer dual tires with a calibrated dual-foot pressure gauge.
+    unless: Unless performing a rapid mid-route rest-stop triage check where hot tires cannot be bled for cold PSI (in which case use the thumper/IR temp gun only as a screen and gauge cold at next stop).
+    instead: Use a long-reach dual-foot truck tire gauge on cold tires to read actual PSI on both outer and deeply recessed inner dual valve stems, and physically inspect inner sidewalls for separations or hidden flats.
+    why: A tire thumper only flags near-zero-PSI failures by sound and cannot distinguish 75 PSI from 105 PSI; meanwhile, an adjacent healthy dual supports a flat inner tire off the ground, hiding catastrophic heat buildup until the pair explodes.
+    proof: Commercial dual-tire safety analyses show an inflated outer dual holds the axle up and masks a completely flat or 20-PSI-low inner dual—which a thumper misses until sidewall flexing overheats the overloaded survivor into a blowout or wheel fire.
+    src: https://www.shippingcontainertool.com/how-to-thump-tires-to-check-if-they-are-properly-inflated/
+  - id: OPS-259
+    subdomain: cargo_securement
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Hauling open-deck flatbed, step-deck, or coil/lumber loads secured with straps, chains, and lever or ratchet binders
+    forbid: DO NOT skip pulling over within the first 50 miles of rolling to physically re-tension flatbed chains, binders, and nylon straps.
+    unless: Unless the load is sealed inside a locked dry van or intermodal container inaccessible to inspection.
+    instead: Plan an early pull-off within the first 25–50 miles (and every 150 miles or 3 hours thereafter) to kick-check every binder, pull slack out of stretched polyester straps, verify edge protectors stayed seated, and re-tighten before highway speeds build.
+    why: Timber dunnage compresses, steel bundles nest deeper, and webbing stretches immediately once exposed to suspension bounce and 65 mph wind buffeting; dock-tight tie-downs routinely turn dangerously slack within 30 minutes of leaving the yard.
+    proof: GhostDog Trucker field guides and 49 CFR § 392.9 load-securement rules confirm initial road vibration settles dunnage and stretches straps within miles, making the 50-mile stop essential to catch slack chains before a hard brake shifts cargo into the cab.
+    src: https://www.ghostdogtrucker.com/post/first-50-miles-load-check
   - id: OPS-044
     subdomain: aviation_human_factors
     tier: B
@@ -2248,6 +2427,51 @@ walls:
     why: Even with the reefer running, ambient heat soak during prolonged open-door dock dwell overwhelms TRU capacity, and passive post-trip USB loggers only prove the load is ruined after arrival rather than enabling mid-route intervention
     proof: East Coast Warehouse and Tive cold-chain failure guides identify the loading dock as the top thermal break point, showing unsealed dock dwell >30 minutes drives silent cumulative drift while active 15-minute IoT alerts enable rescue before passive USB loggers reveal total spoilage at destination
     src: https://eastcoastwarehouse.com/silent-failures-cold-chain-handling/
+  - id: OPS-260
+    subdomain: navigation_and_clearance
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: "Planning or driving any route in a 13'6\" tractor-trailer, especially urban last-mile deliveries or Northeast/parkway corridors"
+    forbid: NEVER navigate a commercial semi-truck using consumer Google Maps, Apple Maps, or standard passenger-car GPS routing.
+    unless: Unless cross-referencing aerial satellite imagery of a known truck-legal industrial park driveway while keeping truck-specific routing active.
+    instead: "Run a dedicated commercial truck GPS configured with exact trailer height, length, axle weight, and hazmat class, cross-checked against a Motor Carriers' Road Atlas and satellite street-view inspection of the shipper's actual truck entrance."
+    why: Consumer navigation optimizes purely for passenger-car travel time, routing 80,000-lb, 70-ft combinations onto weight-restricted bridges, narrow residential cul-de-sacs with no backing room, and low stone parkway arches.
+    proof: "LowClearanceMap commercial routing documentation highlights that consumer apps ignore vehicle height, weight limits, and truck-restricted parkways, regularly funneling 13'6\\\" rigs into 11'8\\\"–12'6\\\" bridges and zero-turnaround residential dead-ends."
+    src: https://lowclearancemap.com/blog/does-google-maps-avoid-low-bridges
+  - id: OPS-261
+    subdomain: mountain_grade_braking
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Cresting a sustained 6%+ mountain downgrade with a heavy commercial truck (e.g., Cabbage Hill, Monteagle, Eisenhower, or Grapevine)
+    forbid: DO NOT start down a steep 6%+ mountain grade in a high cruising gear and try to control speed by riding or fanning the service brake pedal.
+    unless: Unless an emergency runaway failure occurs, in which case steer immediately for an escape ramp rather than attempting to ride out a blind curve.
+    instead: "Select the appropriate low descent gear before passing the crest, let engine compression and retarders hold target speed, and use firm 3–4 second 'snub braking' cycles to drop 5 mph below target speed before releasing completely so drums cool between snubs."
+    why: Once heavy drums heat past critical thresholds, thermal expansion pushes the drum away from the shoe linings and glazes friction material—and trying to downshift mid-grade fails because road speed outpaces synchronized transmission RPMs.
+    proof: "NTSB Heavy Vehicle Airbrake Safety Study (SS-92/01) and Prime Inc. mountain protocols establish that continuous pedal riding overheats and expands brake drums until friction collapses ('brake fade') at speeds too fast to ever recover a downshift."
+    src: https://www.ntsb.gov/safety/safety-studies/Documents/SS9201.pdf
+  - id: OPS-263
+    subdomain: backing_and_dock_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Positioned at a warehouse loading bay after loading or unloading appears finished
+    forbid: DO NOT release brakes and pull away from a loading dock before confirming the dock lock is disengaged, the indicator light is green, and wheel chocks are cleared.
+    unless: Unless working a self-unloading drop-lot yard with zero dock personnel and confirmed empty trailer interior visually verified by the driver.
+    instead: Wait until you physically receive signed bills or explicit green-light release from the dock office, check the driver-side mirror for green dock-lock status, and walk the rear tires to confirm wheel chocks and dock plates are fully clear before moving.
+    why: Drivers inside a noisy cab feel forklift impacts that mimic a final dock-plate drop; pulling forward even three feet while a 9,000-lb forklift crosses the lip sends machine and operator plunging into the dock pit.
+    proof: "Dockstar Industrial and Pentalift loading-dock safety studies document fatal premature pull-away crashes where drivers misread dock thumps as 'all clear' while a forklift operator was still bridging the dock leveler."
+    src: https://dockstarindustrial.com/glossary/truck-trailer-chock/
   - id: OPS-222
     subdomain: amazon_fba_replenishment_lead_time
     tier: A
@@ -2332,3 +2556,18 @@ walls:
     why: Without spare finished goods on hand, every DOA or shipping-damaged unit becomes a refund and lost customer, and hidden component reel excess turns into surprise invoices or gray-market clones.
     proof: "Andrew \"bunnie\" Huang (The Factory Floor Part 4) explains the \"hot-dogs-and-buns\" reel trap (10,000-unit build using 3,000-piece reels leaves 2,000 excess parts across 4 reels); ordering 1,000 units for 1,000 backers forces cash refunds on damaged units because restarting a factory line for 12 replacements is impossible, while un-itemized excess feeds gray markets or surprise end-of-run invoices."
     src: https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/the-factory-floor-part-4-of-4picking-and-maintaining-a-partner/
+  - id: OPS-262
+    subdomain: backing_and_dock_safety
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: trucker_dispatcher
+    if: Reversing a tractor-trailer into any parking slot, tight alley dock, or blind-side space where the rear trailer corner or adjacent obstacles leave mirror blind spots
+    forbid: NEVER back a 53-foot trailer into a tight dock, blind-side spot, or unfamiliar yard relying purely on mirrors without performing GOAL.
+    unless: Unless guided continuously by a trusted, trained spotter standing in clear mirror view with pre-agreed hand signals and immediate stop authority.
+    instead: Stop the rig, set tractor/trailer parking brakes, physically Get Out And Look (GOAL) around the blind side, rear overhang, and overhead eaves/wires—and repeat GOAL whenever sightlines shift or doubt arises before moving another foot.
+    why: Convex mirrors distort depth perception and leave an entire 53-foot blind-side shadow behind the trailer box; skipping a 30-second walk-around regularly turns minor tight backs into torn-off fairings, crushed utility poles, or ripped trailer roofs.
+    proof: FleetTrained backing safety analyses show mirror-only blind-side maneuvers hide low yellow bollards, concrete curb corners, and overhang awnings that cause the highest frequency of preventable fleet property claims.
+    src: https://fleettrained.com/topics/backing-parking/

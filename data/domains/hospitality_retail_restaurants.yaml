@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Restaurants, Retail & Franchising
 focus: Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion
 stats:
-  total: 155
+  total: 190
   code_provable: 3
-  informal_only: 152
-  diamond_s3: 26
+  informal_only: 187
+  diamond_s3: 37
 walls:
   - id: RETAIL-030
     subdomain: bankruptcy_executory_noncompete_rejection
@@ -242,6 +242,21 @@ walls:
     why: Full-price $150-$250/mo members discover cheaper aggregator credits and migrate off direct billing, displacing profitable peak-hour capacity with negative-margin traffic and platform lock-in
     proof: "Gymdesk & Quick Elements studio analyses + Wodify benchmarks (Erik Evans, Top Gun Fitness, 89% 90-day retention): ClassPass pays confidential floors \"often lower\" (~40-50% of direct rates) plus free trial spots; a 10-yr HIIT/Pilates studio became locked into aggregators for $3,500/mo (20-30% of revenue) unable to switch POS, while \"Grouponers\" fuel the 45% 90-day gym churn spike"
     src: https://gymdesk.com/blog/classpass-for-business
+  - id: RETAIL-225
+    subdomain: artisan_bread_fermentation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: baker
+    if: Mixing yeasted or sourdough batches across shifting seasonal kitchen or flour temperatures
+    forbid: NEVER run bulk bread fermentation purely by wall-clock hours without controlling Desired Dough Temperature (DDT).
+    unless: Operating inside a fully climate-controlled dough room with jacketed temperature-regulated spiral mixers
+    instead: Measure room and flour temperatures before mixing and adjust water temperature using Water Temp = (DDT × 3) - (Room Temp + Flour Temp + Friction Factor) to hit a 75°F–78°F (24°C–26°C) dough target.
+    why: Fermentation speed scales sharply with internal dough temperature; relying on recipe clock times when ambient or flour temps swing causes chronic under-proofed bricks in winter and collapsed dough in summer.
+    proof: "King Arthur Baking DDT guide: targeting 75°F–78°F (24°C–26°C) right out of the mixer keeps yeast and lactic acid bacteria kinetics uniform across winter and summer shifts instead of swinging from 4h over-proofing to 8h under-proofing."
+    src: https://www.kingarthurbaking.com/blog/2018/05/29/desired-dough-temperature
   - id: RETAIL-050
     subdomain: perishable_markdown_cadence
     tier: A
@@ -319,6 +334,111 @@ walls:
     why: "Operators assume plate waste is the culprit, when two-thirds of binned money is over-prepped batches and expired walk-in stock; a wastage sheet filed without asking 'why did we prep 4kg and sell 1.5kg?' is pointless paper theater."
     proof: "Clarity by DH (citing WRAP's Guardians of Grub) reports UK hospitality wastes £3.2B/year (~£10,000/outlet, 2-4% of revenue in a 4-7% net-margin sector), with 66% occurring BEFORE food reaches the customer: 45% in prep, 21% in spoilage, and only 34% on guest plates."
     src: https://www.claritybydh.com/post/food-waste-in-uk-hospitality-an-operational-problem-that-s-fixed-by-data
+  - id: RETAIL-223
+    subdomain: sauce_emulsions
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chef
+    if: Executing monter au beurre to finish a reduced pan sauce or wine reduction with glossy, velvety body
+    forbid: NEVER whisk butter into a pan sauce while the pan remains over an active burner or at a rolling boil.
+    unless: Using a stabilized hydrocolloid or high-lecithin reduction maintained strictly below 160°F in a controlled water bath
+    instead: Pull the pan completely off the heat (below ~160°F–170°F / 71°C–77°C) and swirl in ice-cold cubed butter incrementally; if the emulsion breaks from over-reduction, whisk in 1 tbsp warm water off-heat to rebuild the aqueous phase.
+    why: "Monter au beurre relies on a fragile oil-in-water emulsion suspended by butter's milk solids and lecithin; active burner heat melts fat faster than it disperses, shattering the emulsion into separated grease."
+    proof: "Shop Crush Kitchen culinary emulsion breakdown: butter is ~80% fat and ~16% water; above 160°F–170°F (71°C–77°C) or with insufficient aqueous phase, milk proteins tighten and butterfat separates into a greasy oil slick."
+    src: https://shopcrushkitchen.com/tips/monter-au-beurre-pan-sauce/
+  - id: RETAIL-228
+    subdomain: oven_deck_baking
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: baker
+    if: Pulling baked loaves off the deck or sheet pan before service, bread-basket plating, or retail bagging
+    forbid: NEVER slice fresh artisan bread or sandwich loaves straight out of the oven while the core is steaming hot.
+    unless: Serving thin flatbreads or focaccia meant to be torn immediately at table service without clean structural slicing
+    instead: Rest loaves on elevated wire racks for 45 minutes to 2 hours until internal moisture redistributes and starch retrogradation sets the crumb structure before cutting.
+    why: Bread continues setting internally after leaving the oven; slicing prematurely collapses unset gelatinized starch into wet gum and strips out moisture needed to keep the crumb supple.
+    proof: "Food52 baking science breakdown: cutting a hot loaf vents trapped steam abruptly and smears unset gelatinized starches under the blade, producing a gummy, pasty crumb while accelerating staling of the remaining loaf."
+    src: https://food52.com/story/14727-why-you-should-resist-the-urge-to-tear-into-hot-bread
+  - id: RETAIL-229
+    subdomain: pastry_emulsion_aeration
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pastry_chef
+    if: Tempering butter ahead of creaming with granulated sugar for cakes, pound cakes, or drop cookies
+    forbid: NEVER cream butter that has softened past 70°F (21°C) to a shiny, greasy paste when making cakes or cookies.
+    unless: Preparing melted-butter batters, browned-butter financiers, or reverse-creaming formulas where fat coats flour directly
+    instead: Pull butter from the walk-in only until it reaches 65°F–68°F (18°C–20°C)—still cool to the touch and yielding like soft clay without gloss—so sugar crystals punch and hold stable air pockets.
+    why: Over-warmed butter (>70°F) cannot trap mechanical air cells during creaming; without those microscopic air pockets, chemical leaveners have nowhere to expand and bake up heavy and flat.
+    proof: "King Arthur Baking creaming temperature benchmark: butter above 70°F loses solid fat crystal rigidity, letting sugar slide through without trapping air bubbles and yielding flat, greasy cookies or dense cakes."
+    src: https://www.kingarthurbaking.com/blog/2015/04/27/creaming-butter-sugar
+  - id: RETAIL-234
+    subdomain: knife_station_safety
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chef_baker
+    if: Breaking down dense root vegetables, winter squash, slick tomatoes, or boneless proteins on a high-volume prep shift
+    forbid: DO NOT force prep work through a dull knife edge instead of pausing to hone or sharpen the blade.
+    unless: Scraping dough or icing with a dedicated blunt bench scraper or offset spatula designed without a cutting bevel
+    instead: Hone the edge lightly on a steel before and mid-shift, rotate to a sharp backup blade, and whetstone-sharpen regularly so the blade bites skin cleanly under minimal downward pressure.
+    why: Rookies fear sharp edges, but a dull edge skids off glossy skins like tomato or onion under high arm force, driving the blade straight into the guiding claw hand.
+    proof: "University of Rochester Medical Center safety guidance: dull blades fail to bite food skin and require heavy downward force, causing sudden violent slips across guiding fingers—making dull knives the top driver of kitchen cuts."
+    src: https://www.urmc.rochester.edu/encyclopedia/content?contenttypeid=1&contentid=263
+  - id: RETAIL-246
+    subdomain: draught_beer_systems
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: bartender
+    if: Troubleshooting foamy or slow pours on a long-draw glycol-chilled draught beer system
+    forbid: NEVER crank up CO2 regulator pressure to fix slow pours without checking glycol trunk-line temperature and system resistance balance
+    unless: Direct-draw kegerator where walk-in cooler temperature directly controls line temperature
+    instead: Verify glycol bath sits at 27-32F (-2.8 to 0C) delivering 38F beer at the faucet, then balance applied gas pressure against exact line elevation and tubing resistance
+    why: Turning up pressure masks a cooling or restriction fault for minutes while steadily over-carbonating the keg, worsening foam and flattening kegs by the next shift
+    proof: "Brewers Association Draught Beer Quality Manual: excessive CO2 pressure over-carbonates kegs overnight, while warm trunk spots (>38F) break CO2 out of solution into foam"
+    src: https://cdn.brewersassociation.org/wp-content/uploads/2019/03/13094643/Draught-Beer-Quality-Manual-2019.pdf
+  - id: RETAIL-251
+    subdomain: espresso_thermodynamics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: barista
+    if: Brewing espresso on a heat-exchanger machine that has sat idle for several minutes between orders
+    forbid: DO NOT lock a freshly prepped portafilter into an idle Heat-Exchanger (HX) espresso group and pull a shot without a cooling flush
+    unless: Machine is a PID-regulated dual-boiler or saturated-group espresso machine without an idle HX thermosiphon overheat loop
+    instead: Run a cooling flush through the group head until superheated flash-steam sputtering stops and water flows cleanly at stable brew temperature before locking in the portafilter
+    why: Superheated brew water above 100C flashes to steam across the coffee puck, channeling the bed and scorching grounds into hollow, ashy bitterness
+    proof: "Whole Latte Love & Limini Coffee HX thermal stability guides: stagnant water in the HX tube equilibrates near the 120-125C steam boiler and flash-boils above 100C unless flushed to 90-96C"
+    src: https://www.wholelattelove.com/blogs/tech-tips/temperature-stability-on-a-heat-exchange-espresso-machine
+  - id: RETAIL-252
+    subdomain: wine_service_temperature
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sommelier
+    if: Preparing still red wines for tableside or by-the-glass wine service in a climate-controlled dining room
+    forbid: "NEVER serve red wines at modern 20-24C (68-75F) dining-room temperature under the mistaken 'room temperature' rule"
+    unless: Guest explicitly insists on ambient dining-room temperature after being informed
+    instead: Serve light reds (Pinot Noir, Gamay) at 12-14C, medium reds at 14-16C, and full-bodied reds (Cabernet, Barolo) at 16-18C—chilling warm bottles 15-30 min before opening
+    why: Above 18-20C ethanol vapor overwhelms delicate aromatics, making structured reds taste hot, flabby, and soupy within minutes in a warm glass
+    proof: "Decanter red wine serving temperature guide: historical 'room temp' (chambre) meant 15-18C unheated European stone rooms; above 18C alcohol volatilizes aggressively and masks fruit acidity"
+    src: https://www.decanter.com/learn/red-wine-serving-temperature-420885/
   - id: RETAIL-070
     subdomain: menu_engineering_and_guest_perception
     tier: B
@@ -330,6 +450,51 @@ walls:
     why: "Removing expected free table items makes diners feel shortchanged and erodes goodwill, whereas placing high-margin items in the menu's four primary eye-scan zones boosts profit invisibly."
     proof: TheRestaurantConsult turnaround audit by Kevin Maul at La Estrellita, showing how guest eyes track menu zones 1–4 while warning against cutting chips and salsa.
     src: https://www.youtube.com/watch?v=7ma2myDMgFs
+  - id: RETAIL-227
+    subdomain: artisan_bread_fermentation
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: baker
+    if: Performing a 30-to-60-minute autolyse rest to develop extensibility and hydration in lean artisan bread dough
+    forbid: NEVER add salt together with flour and water when attempting a true enzymatic autolyse rest.
+    unless: Deliberately running a fermentolyse (flour + water + levain without salt) on a compressed bakery production schedule
+    instead: Mix only flour and water for the autolyse rest, then sprinkle in salt (and yeast/levain if excluded) afterward so protease and amylase enzymes work unimpeded before gluten tightens.
+    why: Early salt dehydrates and tightens gluten networks during the rest phase, reducing dough extensibility and forcing extra mechanical mixing that oxidizes flavor and tightens crumb.
+    proof: "ChainBaker autolyse analysis: salt is hygroscopic and tightens gluten bonds prematurely, fighting full starch/protein hydration, while yeast initiates gas and acid buildup before natural extensibility forms."
+    src: https://www.chainbaker.com/adding-salt-and-yeast-to-autolyse/
+  - id: RETAIL-242
+    subdomain: cocktail_technique
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bartender
+    if: Building egg-white cocktails (Whiskey Sour, Pisco Sour, Clover Club) where a tall, silky foam cap is required
+    forbid: NEVER shake an egg-white sour with wet melting ice first and expect maximum, stable meringue foam without a dry-shake phase
+    unless: Using aquafaba or commercial foaming bitters formulated to foam without mechanical dry aeration
+    instead: Use a Reverse Dry Shake (12s shake with solid ice first, strain out ice, then re-shake without ice) or traditional dry shake before icing
+    why: Unfolded albumin proteins cannot hold a tall foam matrix while heavy ice cubes smash through the liquid or surface meltwater dilutes protein concentration
+    proof: "Dave Arnold (Liquid Intelligence) & craft bar testing: ice physically shears developing protein bubbles; shaking without ice post-dilution prevents bubble beat-down and preserves foam height"
+    src: https://medium.com/listen-hard/practical-guide-to-dry-shakes-fa87e4f23f77
+  - id: RETAIL-253
+    subdomain: wine_decanting_and_sediment
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sommelier
+    if: Preparing mature vintage red wines with heavy bottle sediment for dining-room service
+    forbid: DO NOT splash-decant fragile aged vintage reds (15+ years) hours before service as if aerating a young tannic Cabernet
+    unless: Bottle shows heavy reductive sulfur funk at opening that requires brief controlled aeration
+    instead: Stand the bottle upright 24 hours to settle sediment, then pour slowly over a light source right before serving and stop when sediment reaches the neck shoulder
+    why: Old wines have minimal remaining antioxidant phenolics; aggressive early decanting strips away fleeting tertiary bouquet before the guest takes a second sip
+    proof: "Decanter decanting science guide: aged wines decant strictly for sediment separation because prolonged oxygen exposure quickly fades delicate tertiary aromatics into flat oxidation"
+    src: https://www.decanter.com/premium/how-does-decanting-affect-wine-397931/
   - id: RETAIL-004
     subdomain: multi_entity_insolvency_contagion
     tier: S
@@ -873,6 +1038,79 @@ walls:
     why: A host-initiated cancellation triggers immediate payout forfeiture plus a sliding penalty fee (10% over 30 days out, 25% between 48 hours and 30 days, 50% inside 48 hours, minimum $50), permanently locks those calendar dates from rebooking, strips Superhost status, and suppresses search rank.
     proof: "Airbnb official host cancellation policy & Haven 2026 cost breakdown: 10%/25%/50% sliding fee ($50 min), full payout loss, automatic calendar block on canceled dates, and Superhost 0%-cancellation breach."
     src: https://www.bookwithhaven.com/blog/airbnb-host-cancellation-fees-what-it-actually-costs-to-cancel-a-guest
+  - id: RETAIL-220
+    subdomain: food_safety_cooling
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: chef
+    if: Cooling a large batch of hot stock, soup, or braising liquid (>135°F / 57°C) at the end of prep or service
+    forbid: NEVER place a deep stockpot of hot stock or soup directly into a walk-in cooler to chill down.
+    unless: Using a commercial blast chiller engineered and rated to pull full-depth hot pans through the danger zone within the 2-hour/4-hour limits
+    instead: Divide the stock into shallow 2-to-4-inch metal hotel pans, stir with sanitized frozen ice paddles or set the pot in an agitated ice-water bath until below 70°F (21°C) within 2 hours, then transfer loosely covered to top walk-in shelves to reach ≤41°F (5°C) within 4 more hours.
+    why: A deep stockpot insulates its core so the center lingers in the 41°F–135°F Danger Zone for hours and sours, while its thermal load acts like a space heater that pushes the entire walk-in above 41°F and spoils surrounding cold-chain prep.
+    proof: FDA Food Code 2-stage cooling rule (135°F to 70°F in 2h, 70°F to 41°F in 4h, 6h total); in the 41°F–135°F Danger Zone, pathogens like Clostridium perfringens can double every ~20 minutes while large thermal mass spikes ambient walk-in air above 41°F.
+    src: https://www.transact-tech.com/resources/blog/temperature-danger-zone
+  - id: RETAIL-235
+    subdomain: mise_en_place_discipline
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: line_cook
+    if: Checking seasoning, viscosity, and temperature of sauces, purées, and soups across a live dinner service
+    forbid: NEVER double-dip a tasting spoon or run a line station without resetting clean-vs-soiled tasting utensils and mise en place.
+    unless: Disposing of single-use biodegradable tasting spoons directly into trash after one taste
+    instead: Maintain two clearly separated bains (clean tasting spoons and soiled spoon dump) or transfer from a ladle onto a clean personal spoon each taste, wiping down and resetting the station between ticket waves.
+    why: Double-dipping contaminates an entire service batch with oral pathogens and starch-digesting amylase enzymes, while failing to reset tasting spoons and station mise causes seasoning drift under rush.
+    proof: "FoodSafetyHQ pass-plating & FDA Food Code cross-contamination rules: re-dipping a tasted spoon introduces oral bacteria and salivary amylase—which actively liquefies starch-thickened sauces—while cluttered, untasted stations ship inconsistent dishes."
+    src: https://foodsafetyhq.com.au/food-safety-guides/preventing-cross-contamination-pass-plating
+  - id: RETAIL-236
+    subdomain: fryer_thermal_control
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: line_cook
+    if: Operating a commercial deep fryer, rendering fat in a pan, or responding to an active oil flare-up on the range
+    forbid: NEVER put water on a grease fire or plunge dripping-wet tongs, baskets, or un-drained food into a 350°F+ deep fryer.
+    unless: Cleaning a fully cooled, drained, and turned-off fryer vat during scheduled deep-clean boil-out procedures
+    instead: Dry baskets and tongs thoroughly before dipping, shake off excess wet batter/ice crystals away from the vat, and smother oil fires by killing heat and sliding a tight metal lid or Class K extinguisher discharge—never water.
+    why: Because water is denser than hot oil and boils violently on contact, even small amounts sink under the oil surface and explode into steam, spraying boiling grease or aerosolized flame across the station.
+    proof: "CWS Fire Safety & OSHA kitchen thermodynamics: water sinks beneath less-dense oil (>350°F / 177°C) and flashes instantly from 1 liter of liquid into ~1,700 liters of steam, hurling atomized burning oil droplets into an explosive fireball."
+    src: https://cws-fire-safety.com/en/news/how-does-grease-fire-start
+  - id: RETAIL-244
+    subdomain: sanitation_and_ice_ops
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: bartender
+    if: Maintaining commercial ice makers and bar ice bins in daily hospitality operations
+    forbid: NEVER leave the ice scoop buried inside the ice bin or skip quarterly commercial ice-machine descaling and sanitization
+    instead: Hang the ice scoop in a clean, dry holder outside the bin between uses and clean/sanitize machine evaporators and bins every 3-6 months
+    why: Ice does not kill pathogens—cold only preserves bacteria, mold biofilm, and hand contaminants transferred from scoop handles resting in the ice supply
+    proof: "Food Safety Magazine ice sanitation guidance: FDA classifies ice as food; damp machine interiors grow mold/yeast biofilm slime and scoop handles transfer hand pathogens directly onto ice"
+    src: https://www.food-safety.com/articles/4343-the-sanitation-of-ice-making-equipment
+  - id: RETAIL-250
+    subdomain: milk_texturing_and_hygiene
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: barista
+    if: Texturing milk on a pressurized espresso machine steam wand during drink service
+    forbid: NEVER skip purging the steam wand immediately before inserting it into cold milk and immediately after lifting it out of the pitcher
+    instead: Blast steam briefly before submerging to clear condensed water, then immediately wipe with a dedicated damp cloth and purge again after removing the pitcher
+    why: Residual condensation dilutes microfoam while post-steam vacuum suck-back draws raw milk inside the wand and boiler, breeding rancid bacteria and blocking steam jets
+    proof: "Pantechnicon Design & Clive Coffee steam wand maintenance: closing the valve inside cooling milk creates a vacuum that sucks milk back into the steam boiler and clogs tip holes with baked casein"
+    src: https://www.pantechnicondesign.com/blogs/news/how-to-maintain-your-espresso-machine-steam-wands
   - id: RETAIL-043
     subdomain: restaurant_survival_modeling
     tier: A
@@ -1655,6 +1893,126 @@ walls:
     why: Prospective patients and broken-crown emergencies hang up without leaving voicemails and book the next Google listing, destroying sunk ad spend and multi-year family LTV
     proof: "Dental Economics & Clockwork benchmarks: dental clinics miss 30-38% of business-hours calls (40-60% during peak/lunch); for a 3-6 operatory clinic receiving 300-500 calls/mo, a 35% miss rate = 105-175 missed calls/mo (60-65% new-patient), losing $63,000-$105,000/mo in year-1 production ($850-$1,300/pt; $8,000-$10,000+ LTV)"
     src: https://www.dentaleconomics.com/practice/article/55385634/the-economics-of-missed-calls-quantifying-revenue-loss-in-dental-practices
+  - id: RETAIL-226
+    subdomain: artisan_bread_fermentation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: baker
+    if: Tracking percentage volume rise during bulk fermentation of sourdough or high-hydration artisan loaves
+    forbid: DO NOT judge bulk fermentation completion solely by eyeballing surface dome height in a large sloped tub.
+    unless: Using dedicated straight-walled, calibrated cylindrical fermentation buckets with tight volume graduations
+    instead: Pinch off a 30g–50g control sample right after mixing, press it flat into a small straight-sided aliquot jar marked at baseline and target rise (e.g., 50%–75%), and keep it beside the main tub.
+    why: Sloped tub walls make a 75% volume expansion look deceptively flat, tricking bakers into fermenting past peak gluten strength until the dough collapses on the shaping bench.
+    proof: "Sourdough Archive aliquot method: straight vertical walls eliminate the visual distortion of tapered or oversized Lexan tubs, letting the baker read exact 50%–75% volumetric expansion under identical ambient heat."
+    src: https://sourdougharchive.com/aliquot-method-sourdough-percentage-rise/
+  - id: RETAIL-230
+    subdomain: pastry_lamination
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pastry_chef
+    if: Rolling and folding croissants, puff pastry, or danish dough during lamination turns in a busy bakery
+    forbid: NEVER force a fold or lock-in on laminated pastry dough when the butter block is noticeably harder or softer than the dough.
+    unless: Working in a dedicated temperature-controlled pastry room (≤60°F / 15°C) with high-melt-point tourage butter engineered for continuous rolling
+    instead: Match butter plasticity to dough extensibility (cool and pliable, bending without cracking or greasing) and immediately return the dough to the retarder/chiller for 20–30 minutes whenever butter starts softening or resisting.
+    why: Laminated lift depends on hundreds of unbroken microscopic butter sheets steaming in the oven; either shattering cold butter or smearing warm butter destroys layer separation irreversibly.
+    proof: "King Arthur Baking lamination mechanics: cold brittle butter shatters into chunks that pierce dough layers, while warm melting butter smears into flour, collapsing discrete fat-dough sheets into dense, bready, greasy pastry."
+    src: https://www.kingarthurbaking.com/blog/2014/07/29/flaky-buttery-fabulous
+  - id: RETAIL-231
+    subdomain: oven_deck_baking
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: baker
+    if: Baking lean hearth loaves (baguettes, boules, batards) in a steam-injected deck or convection oven
+    forbid: NEVER leave deck-oven steam vents closed past the initial oven-spring window of an artisan bread bake.
+    unless: Baking soft, un-crisped steamed buns or specialty loaves requiring a moist, pale skin throughout
+    instead: Inject steam immediately upon loading to keep the dough skin extensible during the first 10–15 minutes of oven spring, then open the steam vents/damper to evacuate humidity and crisp the crust.
+    why: Trapped chamber humidity past oven spring blocks surface dehydration above 212°F, halting Maillard browning and leaving an otherwise well-fermented loaf rubbery and dull.
+    proof: "Brod & Taylor crust-formation guide: initial steam condensation delays crust setting for full oven spring, whereas venting after ~10–15 min restores dry radiant heat needed to caramelize sugars and avoid a pale, leathery crust."
+    src: https://hk.brodandtaylor.com/blogs/recipes/importance-of-steam-for-crust-formation
+  - id: RETAIL-237
+    subdomain: hot_line_resting_carryover
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: line_cook
+    if: Roasting or searing thick cuts of meat (steaks, pork chops, poultry breasts, prime rib) on the grill or oven station
+    forbid: NEVER cook thick steaks, chops, or roasts on the grill or range all the way to their final serving internal temperature before pulling.
+    unless: Using low-temperature sous-vide water baths equilibrated exactly at the target serving temperature with zero external thermal gradient
+    instead: Pull the protein 5°F–15°F below target serving temperature (accounting for thickness and cooking intensity) and rest it on a warm rack so carryover heat equilibrates cleanly to target doneness.
+    why: Residual heat trapped in the outer crust keeps migrating inward long after the meat hits the resting rack; pulling at exact target temperature guarantees overcooked protein by the time it reaches the pass.
+    proof: "Misen culinary carryover analysis: steep thermal gradients between hot exterior crust and cooler center keep driving core temperature upward by 5°F to 15°F after removal from heat, pushing cuts pulled at target temperature into overcooked gray bands."
+    src: https://misen.com/blogs/news/steak-in-the-oven-reverse-sear-vs-traditional-baking-techniques
+  - id: RETAIL-240
+    subdomain: beverage_inventory_preservation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bartender
+    if: Storing opened sweet, dry, or blanc vermouth (14.5-22% ABV) between shifts
+    forbid: NEVER store opened bottles of vermouth or wine-based aperitifs warm on the speed rail or back bar
+    unless: High-volume bar turning over an opened bottle completely within 24-48 hours
+    instead: Date the bottle at opening, refrigerate immediately after service, and replace or taste-check opened bottles every 3-6 weeks
+    why: Unlike distilled spirits, vermouth is wine-based and oxidizes once uncorked; warm storage flattens aromatics and turns Manhattans and Martinis stale and sour
+    proof: "Difford's Guide vermouth storage guidance: fortified wine oxidizes rapidly at room temp, losing vibrant botanicals within 3-6 weeks even when refrigerated"
+    src: https://www.diffordsguide.com/bws/1252/vermouth/storing-and-serving
+  - id: RETAIL-241
+    subdomain: prep_and_perishables
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bartender
+    if: Juicing fresh citrus ahead of cocktail service for sours, Daiquiris, and Margaritas
+    forbid: DO NOT batch and hold unpasteurized fresh lemon or lime juice more than 24 hours in containers with air headspace
+    unless: Juice is clarified, acid-adjusted, or flash-pasteurized for multi-day shelf stability
+    instead: Juice daily per service volume, or vacuum-seal/fill airtight bottles to zero headspace under refrigeration and discard past 24-72 hours
+    why: Oxygen strips bright volatile aromatics while bitter limonin compounds develop, throwing off sweet-sour cocktail balance and dulling finish
+    proof: "Tom Macy & Twisted Alchemy citrus oxidation testing: volatile citrus oils degrade within 24h at air exposure, yielding flat, bitter, metallic 'pennies-like' notes"
+    src: https://www.tommacy.com/juicing
+  - id: RETAIL-245
+    subdomain: draught_beer_systems
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: bartender
+    if: Operating direct-draw or long-draw glycol draught beer dispensing systems
+    forbid: DO NOT stretch draught beer line cleanings beyond 14 days or skip periodic acid cleans for beer stone
+    unless: System uses a verified single-use disposable liner system cleared by brewer specs
+    instead: Flush and soak every beer line with 2-3% caustic alkaline cleaner every 2 weeks, rinse to tap-water pH, and run an acid clean every 3 months
+    why: Yeast, proteins, and beer stone build rough microscopic deposits inside lines and faucets, creating CO2 nucleation sites that pour wild foam and buttery off-flavors
+    proof: "Brewers Association Draught Beer Quality Manual & Micro Matic protocol: 14-day caustic cycle prevents diacetyl/sour biofilm; quarterly acid strips calcium oxalate beer stone"
+    src: https://cdn.brewersassociation.org/wp-content/uploads/2019/03/13094643/Draught-Beer-Quality-Manual-2019.pdf
+  - id: RETAIL-248
+    subdomain: espresso_calibration
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: barista
+    if: Dialing in espresso at start of shift or immediately after adjusting grind setting on a commercial hopper grinder
+    forbid: NEVER pull your morning calibration espresso shot or dial in after a burr adjustment without purging retained chute grounds first
+    unless: Using a verified near-zero-retention single-dose grinder purged with bellows between doses
+    instead: "Purge the grinder's retention volume (typically several grams of stale or previous-setting grounds) before weighing and pulling the test shot"
+    why: Skipping the purge mixes stale oxidized coffee or old grind sizes into the test puck, causing false choke/gush readings that lead baristas to chase phantom grind settings
+    proof: "Barista Hustle Grind Retention glossary & troubleshooting guide: stale or old-setting grounds trapped between burrs and exit chute skew particle size and shot times unpredictably"
+    src: https://www.baristahustle.com/glossary/grind-retention/
   - id: RETAIL-086
     subdomain: monthly_staff_meeting_compensation
     tier: B
@@ -1699,6 +2057,35 @@ walls:
     why: Tip income fluctuates wildly with customer mood, shift timing, and local tipping norms rather than employer pay structure, masking low base wages and invalidating cross-market labor comparisons.
     proof: "James Hoffmann (\"The Surprising Things We Discovered In The Cost Of A Cappuccino\") deliberately excluded tips from US barista wage data in the Cappuccino Index because tips are erratic and distort comparisons against non-tipping markets like Canada or Europe."
     src: https://www.youtube.com/watch?v=WtlE3BW9Nqs
+  - id: RETAIL-247
+    subdomain: draught_beer_systems
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bartender
+    if: Washing, sanitizing, and drying glassware dedicated to draught beer service
+    forbid: DO NOT wash beer glassware with fat-based kitchen dish soap, leave quat sanitizer film, or towel-dry glasses before pouring draught beer
+    instead: Wash with non-oil/low-suds beer-glass detergent, rinse thoroughly, air-dry upside down on corrugated racks, and inspect for uniform water sheeting without clinging bubbles
+    why: "Microscopic detergent or lipid residue breaks surface tension, collapsing the beer's protective foam collar within seconds and muting hop aroma release"
+    proof: "CraftBeer.com & Brewers Association 'beer clean' standard: invisible oils, soap films, and towel lint form nucleation sites that collapse foam heads and stick bubbles to glass walls"
+    src: https://www.craftbeer.com/editors-picks/the-importance-of-beer-clean-glassware
+  - id: RETAIL-254
+    subdomain: sparkling_wine_service
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sommelier
+    if: Chilling and opening sparkling wine or Champagne for tableside service
+    forbid: NEVER open or serve Champagne and traditional-method sparkling wine warm (>12C) or ice-cold near 0C
+    unless: Ice-cold quick chill is briefly needed for a heavily agitated bottle before opening safely
+    instead: Chill bottles evenly to 7-10C (45-50F), hold the cork firmly while twisting the bottle base quietly, and pour gently down a tilted glass wall
+    why: Warm sparkling wine spikes internal bottle pressure causing explosive cork pop and CO2 foam-over, leaving the poured glass flat and clumsy on the palate
+    proof: "SevenFifty Daily bubble science & Decanter service standards: warmer bottles hold less dissolved CO2 and gush violently on opening, while <4C locks away autolytic brioche and citrus aromatics"
+    src: https://daily.sevenfifty.com/the-science-of-bubbles-in-wine/
   - id: RETAIL-213
     subdomain: hvac_plumbing_dispatch_routing
     tier: S
@@ -1784,6 +2171,110 @@ walls:
     why: Members rarely quit overnight; once a 14-day absence breaks their training habit loop, apathy hardens into embarrassment and quiet attrition before the next billing cycle
     proof: "Wodify data across 5,000+ gyms & Two-Brain Business (Chris Cooper): 45% of new clients cancel within 90 days (53% of survivors stay 1+ year); extending retention by 3 months on 150 clients at $150/mo adds $40,000/yr net owner benefit, and class attendance drops steepest Thursday-Sunday requiring proactive coach intervention"
     src: https://www.wodify.com/blog/behind-the-numbers-90-day-client-retention
+  - id: RETAIL-221
+    subdomain: hot_line_searing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: line_cook
+    if: Searing steaks, scallops, mushrooms, or cubed meats to build brown fond and crisp Maillard crust on the hot line
+    forbid: NEVER overcrowd a sauté pan or sear cold proteins edge-to-edge in a single jammed batch.
+    unless: Sweating aromatics gently under low heat with a lid specifically to extract moisture without browning
+    instead: Leave generous air gaps between pieces so steam escapes vertically, work in batches or across two heavy pans, and wait for surface moisture to evaporate and oil to shimmer before laying the next batch.
+    why: "Excess protein mass crashes the pan's thermal capacity below browning temperature and traps escaping steam between tight pieces, stewing the meat gray and robbing the pan of usable fond."
+    proof: "Culinary heat-transfer mechanics documented by Kaizen Cookware: overloading pan heat capacity drops pan surface temperature below Maillard thresholds while trapping expelled water vapor, steaming meat gray instead of browning."
+    src: https://kaizencookware.com/blogs/news/maillard-reaction-explained-why-your-sear-isnt-your-fault
+  - id: RETAIL-222
+    subdomain: sauce_reduction_seasoning
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chef
+    if: Simmering down a pan sauce, glaze, braising liquid, or reduction by 50% or more on the range
+    forbid: DO NOT season a stock, jus, demi-glace, or pan sauce to full taste before reducing the liquid.
+    unless: Adding a fixed measured salt percentage to a non-evaporating sous-vide bag or sealed pressure-cooker batch
+    instead: Leave stocks unsalted and season lightly only in late stages, reserving final salt adjustment until reduction is complete and tested on a clean tasting spoon.
+    why: Water boils away as steam while sodium stays behind in solution, so salting to final palate before a 50–75% reduction multiplies salinity into an irreversible, inedible salt lick.
+    proof: "Harvard Nutrition Source / culinary seasoning-in-stages guidance: evaporating water concentrates dissolved sodium linearly—a 50% volume reduction doubles saltiness, turning an early balanced seasoning into an unpalatable salt bomb."
+    src: https://nutritionsource.hsph.harvard.edu/wp-content/uploads/2012/10/tasting-success-with-cutting-salt-042110.pdf
+  - id: RETAIL-224
+    subdomain: bakery_scaling_math
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: baker
+    if: Mixing artisan bread, pastry dough, or scaling bakery formulas across different batch sizes
+    forbid: NEVER measure flour or bread dough ingredients by volume cups when scaling or running production bakes.
+    unless: Measuring pure water or neutral liquids in calibrated graduated cylinders when a scale is temporarily down
+    instead: "Weigh every ingredient in grams on a digital scale and write all formulas in baker's percentages anchored to total flour = 100% (e.g., 75% water, 2% salt)."
+    why: Compressible dry goods like flour vary by up to 25% per scoop, silently lowering hydration and turning predictable high-hydration doughs stiff, dense, and unworkable.
+    proof: "The Perfect Loaf & King Arthur Baking weight standards: 1 fluffed US cup of flour is standardized at 120g, whereas scooping straight from a bag compresses flour up to 140g–150g (~25% error), silently crashing dough hydration."
+    src: https://www.theperfectloaf.com/reference/introduction-to-bakers-percentages/
+  - id: RETAIL-232
+    subdomain: knife_station_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: chef_baker
+    if: A knife begins falling anywhere on a prep station, pass, or dish line
+    forbid: "NEVER reach out reflexively to catch a chef's knife or cleaver that slips off a prep table or out of your hand."
+    unless: None—zero exceptions apply once a blade is in free fall
+    instead: "Step back immediately with hands pulled up and clear, shout \"Falling knife!\" to alert nearby cooks, let it hit the floor, then wash and sanitize it before returning to prep."
+    why: A spinning blade offers no safe grip mid-air; trying to catch it converts a harmless floor drop into an ER-grade tendon laceration and service shutdown.
+    proof: "Online Culinary School & OSHA knife-safety standard: \"A falling knife has no handle\"—reflexively grabbing a spinning blade causes severe flexor tendon and nerve lacerations before human reaction can orient the handle."
+    src: https://onlineculinaryschool.net/learn/lesson/knife-safety-measures/
+  - id: RETAIL-233
+    subdomain: knife_station_safety
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: chef_baker
+    if: Clearing dirty prep knives, deli slicer parts, or pastry lames to the dish pit during or after shift
+    forbid: NEVER drop or soak chef knives, slicers, or mandoline blades inside an opaque soapy dish sink.
+    unless: None—blades must remain visible and never submerged in opaque water
+    instead: Hand-wash, rinse, and sanitize knives immediately yourself—or place them flat in a clearly visible, dry designated blade-landing tray beside the sink, never submerged.
+    why: Opaque suds hide razor edges at the bottom of deep three-compartment sinks, turning routine dishwashing into severe hand lacerations and bloodborne contamination events.
+    proof: "US Foods commercial knife-safety bulletin: blades hidden under cloudy dish foam act as concealed booby traps that slice dishwashers reaching blindly into sinks for plates or glassware."
+    src: https://www.usfoods.com/content/dam/usf/pdf/National_Sales/imprints/knife-safety/Imprints_Knife_Safety.pdf
+  - id: RETAIL-238
+    subdomain: cocktail_bar_operations
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bartender
+    if: Transferring ice from a bar ice well into glassware or shakers during service
+    forbid: NEVER scoop ice from an ice well directly with a drinking glass, even during a heavy bar rush
+    instead: Use a dedicated metal or heavy-duty polycarbonate ice scoop and hold the glass clear of the well rim so broken glass cannot drop in
+    why: Glassware suffers invisible micro-fractures and shatters against dense ice, scattering clear shards indistinguishable from ice cubes and contaminating the entire well
+    proof: "BevSpot & bar operations safety protocol: one chipped glass forces immediate 'burning the ice' (melting down the entire bin) and halts bar service"
+    src: https://bevspot.com/blog/6-common-preventable-rookie-bartender-mistakes/
+  - id: RETAIL-243
+    subdomain: bar_safety_hazards
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: bartender
+    if: Using dry ice (solid CO2 at -78.5C / -109.3F) for theatrical fog effects in beverage service
+    forbid: "DO NOT serve a cocktail containing un-sublimated solid dry ice pellets directly in a guest's open glass"
+    unless: Dry ice is used strictly in back-of-house preparation and 100% sublimated before service
+    instead: Confine dry ice inside a sealed double-walled vessel or locked infuser cage that makes physical ingestion or lip contact impossible
+    why: Dry ice sinks out of sight in dense liquids and remains at -78.5C; swallowing even a pea-sized shard freezes tissue and expands violently into gas inside the stomach
+    proof: "AFDO 2016 Resolution 8 & documented bar injury cases: solid dry ice at -78.5C causes instant cryogenic mucosal burns and rapid CO2 expansion gastric perforation if swallowed"
+    src: https://www.afdo.org/resolutions/2016-resolution-8-liquid-nitrogen-and-dry-ice-use-as-food-and-beverage-ingredients/
   - id: RETAIL-205
     subdomain: str_dynamic_pricing
     tier: A
@@ -1812,3 +2303,33 @@ walls:
     why: Unbooked guests stretch 6-week maintenance cycles into 10-12 weeks or drift to competitors, creating unpredictable chair gaps that cannot be filled retroactively
     proof: "Professional Beauty Association (PBA) 2025 survey & Regulr 2026 operator benchmarks: average salons rebook 30-40% vs 65%+ at elite salons; every 10-point rebooking lift drives 12-18% higher annual revenue (a $500k salon at 30% reaches $650k-$700k at 60%)"
     src: https://regulr.ai/blog/salon-rebooking-rate
+  - id: RETAIL-239
+    subdomain: cocktail_technique
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: bartender
+    if: Preparing spirit-forward cocktails without citrus juice, dairy, eggs, or heavy opaque mixers
+    forbid: DO NOT shake spirit-forward cocktails made only of spirits, vermouth, and bitters (e.g., Martini, Manhattan, Negroni)
+    unless: Guest explicitly requests a bruised/shaken Martini or ice-shard texture
+    instead: Stir gently with a bar spoon over plenty of cold solid ice for 20-30 seconds to chill and dilute cleanly without fracturing ice
+    why: Shaking traps micro-bubbles that turn clear drinks cloudy, fractures ice into shards that over-dilute the drink, and destroys the dense, velvety texture
+    proof: "Difford's Guide stirring vs. shaking mechanics: stirring preserves crystal clarity and silky mouthfeel, whereas 10-15s shaking injects air bubbles and excess meltwater"
+    src: https://www.diffordsguide.com/encyclopedia/315/cocktails/stirring-vs-shaking-a-cocktail
+  - id: RETAIL-249
+    subdomain: espresso_calibration
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: barista
+    if: Dialing in or monitoring espresso consistency during specialty coffee bar service
+    forbid: DO NOT dial espresso purely by shot volume or a rigid 25-second clock without weighing dry dose and liquid yield in grams
+    unless: Automated gravimetric espresso machine is actively calibrated and cutting by weight on every group
+    instead: Weigh both dry dose and final liquid espresso yield on a scale to lock a target brew ratio (e.g., 1:2, 18g in to 36g out) and adjust grind from taste and time
+    why: Eyeballing shot glasses mistakes fluffy crema volume for liquid yield, masking under-extracted sour shots or over-extracted bitter shots when roast age shifts
+    proof: "Barista Hustle brew ratio standard: volumetric crema varies wildly with roast freshness, whereas mass-based Dose:Yield ratio (1:1.5 ristretto to 1:2.5+ light roast) governs extraction balance"
+    src: https://baristahustle.discourse.group/t/brew-ratio-pour-over-v-espresso/3181

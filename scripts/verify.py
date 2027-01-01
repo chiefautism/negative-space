@@ -136,6 +136,8 @@ def main() -> None:
                 errors.append(f"{cid}: invalid stpa {w['stpa']}")
             if "geo" in w and (not isinstance(w["geo"], str) or not w["geo"].strip()):
                 errors.append(f"{cid}: invalid geo {w['geo']!r}")
+            if "role" in w and (not isinstance(w["role"], str) or not w["role"].strip()):
+                errors.append(f"{cid}: invalid role {w['role']!r}")
             if int(w["surprisal"]) == 3:
                 d_s3 += 1
             src = str(w["src"])

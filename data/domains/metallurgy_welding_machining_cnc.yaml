@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Metallurgy, Welding & CNC Machining
 focus: Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter
 stats:
-  total: 116
+  total: 134
   code_provable: 16
-  informal_only: 100
-  diamond_s3: 23
+  informal_only: 118
+  diamond_s3: 29
 walls:
   - id: METAL-013
     subdomain: sulfidation_corrosion_metallurgy
@@ -107,6 +107,51 @@ walls:
     why: Baking only outgasses mobile atomic hydrogen before crack nucleation and cannot heal existing intergranular flakes, while swapping to a higher-strength/higher-hardness property class drastically lowers the critical hydrogen threshold unless replaced by non-electrolytic zinc-flake coatings.
     proof: "Dr. Arman Sedghi failure-analysis protocol & ASM International technical consensus (AMS2759/9, ASTM F519/F1624): SEM reveals intergranular facets at thread/fillet origins without necking; hydrogen microcracks (\"flakes\") cannot fuse shut without >40% forging reduction, and upgrading to harder classes (e.g., 10.9 to 12.9) accelerates HE failure."
     src: https://armansedghi.com/insights/what-causes-hydrogen-embrittlement-in-high-strength-bolts
+  - id: METAL-175
+    subdomain: stray_welding_current
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist_welder
+    if: TIG, MIG, or Stick welding on an assembled shaft, rotary fixture, machine bed, or vehicle/equipment frame containing rolling-element bearings
+    forbid: NEVER attach the welding ground clamp across machine bearings, lathe/mill spindles, gearboxes, or linear rails from the actual weldment.
+    unless: Unless the bearing housing is bridged with a dedicated low-resistance copper shunt strap rated for the full welding amperage.
+    instead: Clamp the work lead directly to clean bare metal on the exact workpiece being welded on the same side of any bearing, pivot, or linear guide, isolating sensitive electronics and shafts.
+    why: High-amperage welding return current ionizes the thin oil/grease film inside precision bearings, melting microscopic craters into hardened raceways that cause noise, vibration, and rapid seizure.
+    proof: "SKF Technical Bulletin 'Prevention of electric erosion in bearings' & Lincoln Electric grounding guides: welding current arcing across microscopic lubricant films causes micro-EDM craters and washboard fluting."
+    src: https://www.skf.com/binaries/pub12/Images/0901d1968033aa12-Prevention_of_electric_erosion_in_bearings_2001_E2_EN_tcm_12-161871.pdf
+  - id: METAL-176
+    subdomain: manual_milling_backlash
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Milling steel, aluminum, or stainless on a manual Bridgeport-style knee mill equipped with standard acme lead screws and nuts
+    forbid: NEVER climb-mill on a worn manual Bridgeport or acme lead-screw knee mill with uncompensated table backlash.
+    unless: Unless the machine has preloaded zero-backlash ballscrews or you are taking a sub-0.005 in spring finish pass with gibs and opposing axis locks tightened.
+    instead: Conventional-mill (up-mill) so cutting force pushes against table feed to keep lead-screw threads loaded, and take a heavy enough initial bite (>0.010 in) in 304 stainless to avoid entry rubbing.
+    why: In climb milling, tooth entry pulls the table in the feed direction; any lead-screw slack snaps shut instantaneously, slamming the cutter into an uncontrolled full-width bite and risking handwheel kickback.
+    proof: "Harvey Performance 'Conventional vs. Climb Milling' technical guide: manual acme screws carry 0.010–0.030 in backlash that lets climb-milling forces violently pull the workpiece into the cutter, snapping end mills."
+    src: https://www.harveyperformance.com/in-the-loupe/conventional-vs-climb-milling/
+  - id: METAL-178
+    subdomain: abrasive_wheel_loading
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist_welder
+    if: Deburring, beveling, or surface-grinding aluminum or soft non-ferrous alloy brackets on a pedestal or surface grinder
+    forbid: NEVER grind aluminum, brass, or soft non-ferrous metals on a closed-structure vitrified aluminum-oxide grinding wheel meant for steel.
+    unless: Unless grinding with a specialized open-porosity non-ferrous wheel under continuous flood coolant and frequent diamond dressing before pore glazing occurs.
+    instead: Use a dedicated belt grinder, carbide rotary burr, or coarse open-structure silicon-carbide wheel dressed and lubricated with wax/stearic stick to prevent chip smearing.
+    why: Loaded aluminum turns the abrasive face into a solid metal-on-metal friction disk; localized thermal expansion plus uneven mass distribution inside a brittle vitrified bond causes explosive wheel failure at 3,600+ RPM.
+    proof: "Norton Abrasives & Whitby Abrasives compliance guides: gummy aluminum smears into vitrified wheel pores ('loading'), spiking friction heat and asymmetric imbalance until centrifugal force shatters the wheel."
+    src: https://whitbyabrasives.ca/blogs/news/abrasive-safety-and-compliance-speed-ratings-inspection-storage-and-ppe-requirements
   - id: METAL-044
     subdomain: co2_laser_back_reflection_resonator
     tier: A
@@ -266,6 +311,51 @@ walls:
     why: "Hydrostatic compression ahead of the contact suppresses alpha'-martensite nucleation and favors the gamma -> epsilon transformation; alpha' only forms after lateral sliding relieves hydrostatic constraint and introduces shear strain to drive epsilon -> alpha'."
     proof: "\"Spatially resolved in-situ characterisation of competing martensitic transformation pathways during nanoscratch in 316H Stainless Steel\" (arXiv:2607.19239v1): in-situ synchrotron X-ray nanodiffraction and FEM show hydrostatic compression retains epsilon-martensite while lateral sliding drives sequential gamma -> epsilon -> alpha'."
     src: http://arxiv.org/abs/2607.19239v1
+  - id: METAL-173
+    subdomain: cnc_workholding
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Machining custom soft jaws on a CNC hydraulic or manual scroll chuck for tight-concentricity or thin-wall turning operations
+    forbid: NEVER bore CNC lathe soft jaws in an unloaded free state or preload ID-clamping jaws on an OD ring before machining the grip step.
+    unless: Unless using a zero-backlash collet chuck or precision diaphragm chuck that holds radially without jaw-lift play.
+    instead: Clamp a rigid boring ring or internal plug in the jaws at the exact operating hydraulic pressure and in the exact radial clamping direction (OD vs ID) before boring the step.
+    why: Hydraulic wedge chucks tilt forward slightly under clamping load; boring jaws unloaded machines a parallel step that becomes tapered and pinches only at the front edge under pressure.
+    proof: "Taiki Jaws & Sandvik Coromant Turning Troubleshooting Guide: chuck jaw lift and scroll backlash create 0.003–0.010 in bellmouth taper when bored unloaded, causing point contact and chatter once pressurized."
+    src: https://www.taiki-jaws.com/en-US/p140-soft-jaw-boring-rings
+  - id: METAL-174
+    subdomain: carbide_thermal_shock
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Rough milling or performing interrupted turning cuts in steel, alloy steel, or cast iron using coated carbide inserts
+    forbid: NEVER splash intermittent flood coolant onto a carbide insert during interrupted milling or rough interrupted turning of steels and cast iron.
+    unless: Unless cutting gummy aluminum (requiring constant flood/mist to stop built-up edge) or superalloys with uninterrupted high-pressure thru-spindle coolant.
+    instead: Machine dry with compressed air blast or MQL to keep carbide temperature steady, or switch to a tough PVD grade with continuous high-volume flood aimed directly at the cut zone.
+    why: Carbide tolerates high steady-state heat far better than rapid delta-T thermal cycling; intermittent coolant quenching contracts the hot surface skin against the hotter substrate and propagates comb cracks.
+    proof: "Sandvik Coromant Troubleshooting Turning & Milling Guide: cyclic heating in cut and coolant quenching outside cut causes perpendicular thermal-fatigue comb cracks that chip and shatter carbide edges."
+    src: https://www.sandvik.coromant.com/en-us/knowledge/general-turning/troubleshooting-turning
+  - id: METAL-177
+    subdomain: work_hardening_alloys
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Drilling, milling, or turning austenitic stainless steels (304/316) or nickel superalloys (Inconel 718/625) when tool heat or squeal appears
+    forbid: NEVER drop feed rate below minimum chip thickness, dwell at hole bottom, or take <0.010 in rubbing skim passes in 304/316 stainless or Inconel.
+    unless: Unless performing dedicated high-speed micro-finishing with a razor-sharp positive-rake uncoated/PVD ground insert whose edge hone is smaller than the programmed chip load.
+    instead: Reduce spindle RPM (surface feet per minute) to lower cutting temperature while maintaining or increasing positive chip-load feed per tooth, eliminate bottom dwells, and keep finish DOC >= 0.010–0.015 in.
+    why: Austenitic stainless and Inconel have low thermal conductivity and steep strain-hardening exponents; slowing feed instead of RPM forces the rounded edge to burnish rather than shear, forging an armor-hard glaze.
+    proof: "JCCNC 304 Stainless Machining & Xometry engineering guides: rubbing below chip-load threshold instantaneously strain-hardens austenitic surface layers to roughly double baseline hardness, shattering the next flute."
+    src: https://www.jccncmachining.com/blog/304-stainless-steel-machining-solving-the-work-hardening-puzzle-in-cnc-manufacturing/
   - id: METAL-147
     subdomain: bladesmithing_pre_quench_geometry
     tier: S
@@ -764,6 +854,51 @@ walls:
     why: Machining removes the inspected rough skin and exposes buried hard-alpha zones at the finished bore ID, where high-energy shot-peening shatters the embrittled alpha phase into a microcracked surface cavity that eliminates crack-initiation life.
     proof: "NTSB AAR-90/06 (UA232, July 19, 1989): GEAE macroetched disk MPO 00385 in its 1971 RMF shape before final machining and bore shot peening; shot peening fractured out the brittle hard-alpha core to form a 0.055 × 0.015 in cavity with parallel subsurface microcracks, initiating fatigue on flight cycle 1 (15,503 major striations = 15,503 cycles)."
     src: https://www.ntsb.gov/investigations/accidentreports/reports/aar-90-06.pdf
+  - id: METAL-179
+    subdomain: cnc_program_prove_out
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Proving out a new CAM toolpath, changed fixture offset (G54), or edited tool length offset (H-code) on a CNC mill or lathe
+    forbid: NEVER run an unproven or newly edited CNC G-code program at 100% rapid override or plunge in Z without checking Distance-to-Go.
+    unless: Unless re-running an already first-article-proven production program where zero G-code lines, tools, or work offsets were modified.
+    instead: Shift work Z positive for a dry air-cut or set Rapid Override to 5–25% with Single Block ON, one hand hovering over Feed Hold, and read Z Distance-to-Go before every rapid approach finishes.
+    why: Watching absolute position instead of Distance-to-Go hides sign flips or wrong H-offsets until the tool slams into the part or vise; throttling rapids and verifying remaining travel catches offset errors inches above steel.
+    proof: "CNC Concepts (CNCCI) & CNC Code prove-out procedures: 1,000 IPM rapids cover 16.7 in/sec (faster than ~250 ms human reaction), making Distance-to-Go verification the only reliable pre-crash intercept for missing G43/wrong Z signs."
+    src: https://www.cncci.com/post/the-safe-approach-procedure
+  - id: METAL-180
+    subdomain: chemical_arc_decomposition
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: welder
+    if: Prepping oily steel, cast iron, or automotive/hydraulic parts prior to TIG, MIG, Stick welding, or oxy-fuel heating
+    forbid: NEVER degrease weldments with chlorinated brake cleaner (tetrachloroethylene) or leave chlorinated solvent residue anywhere near a welding arc.
+    unless: There is no safe exception for chlorinated solvents near open arcs or UV welding radiation; replace the chemical entirely.
+    instead: Read the chemical SDS, ban chlorinated solvents from welding bays, and clean weld joints strictly with acetone, non-chlorinated cleaner, or aqueous degreasers dried completely before striking an arc.
+    why: "Trace solvent trapped in lap seams or blind holes looks dry on the surface yet photolyzes under arc UV into phosgene, whose 'mown hay' odor gives little immediate pain before drowning lungs 4–24 hours later."
+    proof: "CDC/NIOSH IDLH 127-18-4 & Hackaday documented machinist case: arc UV and >315°C heat decompose trace tetrachloroethylene trapped in pores into lethal phosgene gas (COCl2), causing delayed fatal pulmonary edema hours later."
+    src: https://hackaday.com/2025/12/17/the-lethal-danger-of-combining-welding-and-brake-cleaner/
+  - id: METAL-183
+    subdomain: hydrogen_cold_cracking
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: welder
+    if: Welding thick carbon/Cr-Mo alloy steels (e.g., 4140, A514), heavy restraint joints, or gray/ductile cast iron castings
+    forbid: NEVER skip preheat, interpass temperature monitoring, and low-hydrogen consumable storage on thick alloy steel (>1 in / high CE) or cast iron.
+    unless: Unless performing cold-weld short-bead peening repairs on non-structural cast iron with high-nickel rods (ENiFe-CI) kept strictly under ~150°F interpass between passes.
+    instead: Preheat evenly to spec verified by contact pyrometer/Tempilstik, hold minimum/maximum interpass temperature, store E7018/nickel rods in a 250–300°F rod oven, and slow-cool under thermal blanket.
+    why: Hydrogen cold cracking is silent and delayed; welds pass hot visual inspection, then fracture hours or days later as martensite transformation stresses exceed the hydrogen-embrittled grain boundary strength.
+    proof: "TWI Global Job Knowledge #46 & Monoscope cast iron welding guide: rapid cooling traps diffusible hydrogen in brittle martensite/white-iron HAZ under tensile stress, causing delayed cold cracks hours after welding."
+    src: https://www.twi-global.com/technical-knowledge/job-knowledge/defects-hydrogen-cracks-in-steels-prevention-and-best-practice-046
   - id: METAL-045
     subdomain: laser_cutting_aluminum_oxygen_assist
     tier: A
@@ -1300,3 +1435,138 @@ walls:
     why: Applying a chromate/passivation layer before baking or delaying baking beyond 1–4 hours seals mobile atomic hydrogen inside the steel lattice, where it migrates to triaxial stress zones at the first engaged thread or under-head fillet and triggers sudden brittle snap hours after assembly.
     proof: "ASTM F1941 / ISO 4042 fastener standards and Würth Industry analysis (APISA): fasteners >39 HRC / 390 HV (Class 12.9, case-hardened screws, and high-end Grade 8 / Class 10.9) snap via delayed intergranular fracture 1–48 hours after tightening unless baked 2–24 h (typically 8 h) at 190–230 °C before conversion coating."
     src: https://apisaf.com.mx/en/blog/hydrogen-embrittlement-fasteners/
+  - id: METAL-181
+    subdomain: thin_wall_distortion
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Turning or boring thin-wall cylindrical rings, tubes, or housings (wall thickness <10% of diameter) on a lathe chuck
+    forbid: NEVER clamp thin-wall sleeves, rings, or tubing at full 3-jaw hard-chuck pressure and finish-bore in a single setup pass.
+    unless: Unless clamping axially against a face plate or backing shoulder where radial jaw pressure is zero.
+    instead: Switch to full-wrap bored soft jaws, collets, or expanding mandrels, reduce hydraulic pressure to minimum safe hold, rough to relieve stress, unclamp/re-clamp lightly, and finish in light DOC passes.
+    why: The cutter turns a perfectly circular bore inside an elastically crushed triangle; the instant chuck jaws release, residual hoop stress and jaw deflection snap the bore into a three-lobed out-of-tolerance oval.
+    proof: "Rapid-Model & Sandvik Coromant thin-wall turning guides: point loads from 3 hard jaws elastically distort rings into a triangular 'cloverleaf' during cutting that springs 0.005–0.020 in out of round upon unclamping."
+    src: https://www.rapid-model.com/cnc-industry/thin-wall-cnc-turning-preventing-distortion-in-steel-and-plastic-parts.html
+  - id: METAL-182
+    subdomain: hole_making_tapping
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Rigid-tapping or hand-tapping a blind threaded hole whose bottom has limited chip clearance
+    forbid: NEVER drive a spiral-point (gun) tap into a blind hole, especially in tough alloys like 304 stainless or 4140 steel.
+    unless: Unless using a roll-form (chipless) tap with proper pre-drill size and vent groove, or tapping a shallow blind hole drilled >= 3x thread pitch deeper than tap bottom.
+    instead: Use a spiral-flute tap to auger chips upward out of the hole (or a thread mill in tough/expensive parts), and drill extra bottom chip clearance beyond full thread depth.
+    why: Spiral-point taps have an angled shear face engineered to shoot chips forward ahead of the tap; in a blind cavity, compacted chips fill the bottom, bottom out the tap, and shear the brittle shank flush in the part.
+    proof: "MisolTap & Yamawa Industrial Tapping Guides: spiral-point gun taps push chips forward ahead of the cutting edge, packing blind hole bottoms until the tap bottoms out and shears flush inside the workpiece."
+    src: https://misoltap.com/spiral-point-vs-spiral-flute-taps-the-definitive-industrial-guide-for-2026.html
+  - id: METAL-184
+    subdomain: stainless_back_purging
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: welder
+    if: GTAW (TIG) root-pass welding of austenitic/duplex stainless steel sanitary piping, exhaust headers, or titanium assemblies
+    forbid: NEVER TIG-weld the root pass of stainless steel or titanium piping/tubing without internal argon back-purging to displace oxygen.
+    unless: Unless using specialized flux-cored TIG backing paste/flux-coated stainless TIG rod explicitly qualified for single-sided open-root structural non-sanitary work.
+    instead: Seal ends with purge dams/tape and a small exhaust vent, purge 4–6 internal volumes with argon until O2 reads <0.1% (<50 ppm for titanium), and maintain low flow until root cools below ~300°C.
+    why: "Torch cup shielding only protects the weld face; the molten underside pulls chromium out of the alloy matrix to form brittle, porous cauliflower-like oxide ('sugaring') that ruins fatigue life and sanitary cleanability."
+    proof: "ArcLabs technical guide & TWI Global metallurgy references: unpurged hot stainless root reacts with atmospheric O2 to grow porous chromium-oxide 'sugaring' that depletes chromium and triggers corrosion cracking."
+    src: https://arclabs.edu/back-purging-stainless-steel-titanium/
+  - id: METAL-185
+    subdomain: rotating_spindle_entanglement
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Operating, clearing chips from, or polishing a rotating shaft on a manual engine lathe, vertical turret lathe, or drill press
+    forbid: NEVER wear gloves, loose sleeves, rings, watches, or wrap emery cloth by hand around a spinning engine lathe or drill press spindle.
+    unless: Unless the machine is completely stopped and locked out, or fully enclosed inside an interlocked CNC sliding door with spindle at zero RPM.
+    instead: Remove all gloves, rings, and watches, roll sleeves above elbows, tie hair back, stop the spindle completely before using hooked chip rakes/pliers for swarf, and hold emery cloth on a rigid backing file/holder.
+    why: Unlike a hand cut, fabric or leather gloves do not tear before pulling fingers and wrists around a high-torque chuck or rotating bar; wrapping fingers with emery cloth converts a minor snag into instant fatal entanglement.
+    proof: NIOSH FACE Reports OR 2012-18-1 (30-year journeyman killed when sleeve caught while holding emery cloth), 95WI024 (glove entanglement fatality), and 21KY002 (glove grab on rotating spindle).
+    src: https://stacks.cdc.gov/view/cdc/165107/cdc_165107_DS1.pdf
+  - id: METAL-186
+    subdomain: hot_work_sealed_vessels
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: welder
+    if: Welding end-caps onto hollow structural sections (HSS), hydraulic reservoirs, or performing hot work on used drums and tanks
+    forbid: "NEVER weld, torch-cut, or grind on sealed hollow structural tubing, closed cavities, or unpurged drums/tanks regardless of how 'empty' they appear."
+    unless: Unless using cold mechanical cutting/bolting methods or verified zero-LEL inerted purging continuously monitored by a qualified hot-work permit watch.
+    instead: Drill a pressure-relief vent hole in any closed hollow section before final weld closure, and triple-clean, purge with inert gas/fill with water, and LEL-meter verify used containers before hot work.
+    why: Even a rinsed drum retains flammable residue in seam crevices and rust pits that vaporizes into an explosive fuel-air mix at arc temperatures, while sealed hollow tubes pressurize violently as trapped air/moisture heats.
+    proof: "USCSB Hot Work Safety Bulletins & OSHA 1910.252: trapped air, moisture, or trace hydrocarbon vapors trapped in seams expand and ignite inside sealed containers, turning drums and hollow tubes into lethal shrapnel bombs."
+    src: https://www.csb.gov/recommendations/hot-work/
+  - id: METAL-188
+    subdomain: abrasive_wheel_inspection
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist_welder
+    if: Installing a new or previously stored vitrified grinding wheel on a surface grinder, cylindrical grinder, or pedestal grinder
+    forbid: NEVER mount a vitrified grinding wheel without performing an acoustic ring test, checking spindle RPM rating, fitting clean paper blotters, and standing clear at startup.
+    unless: Unless mounting small organic/resin-bonded wheels (<4 in) or diamond/CBN metal-core wheels that do not emit a vitrified bell ring (inspect visually and check RPM/flanges instead).
+    instead: Suspend the clean dry wheel, tap 45° each side of vertical with a wooden screwdriver handle (discard any dull thud), verify wheel RPM >= spindle RPM, fit fresh blotters, and stand off-plane for a 1-minute run-up.
+    why: Vitrified wheels are brittle ceramic bonds; shipping drops create invisible internal micro-fractures that sound dead under a wooden tap and fail catastrophically the moment spindle speed reaches operating RPM.
+    proof: "OSHA 29 CFR 1910.215(d)(1) & Norton Abrasives Ring Test Standard: hairline handling cracks undetectable by eye propagate under centrifugal load and shatter vitrified wheels if skipped."
+    src: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.215
+  - id: METAL-190
+    subdomain: lathe_chuck_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: cnc_machinist
+    if: Tightening or loosening a 3-jaw, 4-jaw, or collet chuck on a manual engine lathe prior to spindle startup
+    forbid: NEVER take your hand off a lathe chuck key while it remains seated in the chuck socket before energizing the spindle.
+    unless: Unless the lathe is equipped with an electrical chuck-key interlock switch that physically prevents spindle motor engagement while the key is out of its dock.
+    instead: "Enforce the 'hand-never-leaves-the-key' rule until the T-key sits in its dedicated rack/holster, use spring-loaded or interlocked keys where available, and rotate the chuck one full turn by hand before power-on."
+    why: Walking away or reaching for gears while a T-key rests in the chuck relies on memory under distraction; spring-loaded keys help, but muscle-memory discipline of never releasing the key until racked eliminates the projectile hazard.
+    proof: "Hobby-Machinist safety documentation & OSHA 1910.212 machine-guarding standards: a forgotten 1–3 lb steel T-key turns into a ballistic projectile or rotating flail on spindle start, causing severe facial and chest trauma."
+    src: https://www.hobby-machinist.com/threads/dont-leave-the-key-in-the-lathe-chuck.65163/page-7
+  - id: METAL-187
+    subdomain: metallurgical_cross_contamination
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: welder
+    if: Prepping weld bevels, removing heat tint, or brushing oxide off stainless steel or aluminum weldments
+    forbid: NEVER use a carbon-steel wire brush, flap disc, or grinding wheel previously used on mild steel to prep stainless steel or aluminum.
+    unless: Unless the stainless surface will be fully acid-pickled and passivated afterward to dissolve all embedded free iron particles.
+    instead: Strictly color-code and segregate dedicated stainless-steel wire brushes, flap discs, and aluminum-only abrasives, cleaning aluminum immediately prior to TIG welding with acetone and a dedicated stainless brush.
+    why: High-speed wire wheels and abrasives smear microscopic mild-steel iron fragments directly into softer stainless and aluminum surfaces; those embedded particles oxidize rapidly, ruining corrosion resistance and weld integrity.
+    proof: "The Fabricator & Miller Welds stainless fabrication guidelines: embedded carbon-steel iron smears break stainless passivity (causing rust/tea-staining) and introduce inclusions and porosity in aluminum welds."
+    src: https://www.thefabricator.com/thewelder/article/arcwelding/welding-fume-compounds-and-their-associated-health-risks
+  - id: METAL-189
+    subdomain: zinc_fume_control
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: welder
+    if: Tacking, MIG-welding, or cutting zinc-coated galvanized sheet, pipe, or structural steel
+    forbid: NEVER weld galvanized steel without grinding the zinc coating off the weld zone and deploying source-capture fume extraction or a fume respirator.
+    unless: Unless welding outdoors in strong crosswinds with verified breathing-zone air clearance while wearing a properly fit-tested P100/PAPR respirator.
+    instead: Grind away the zinc layer 1–2 inches back on all sides of the joint before striking an arc, position local exhaust extraction right at the plume, and wear a fitted P100/welding fume respirator.
+    why: Steel melts near 1,500°C while zinc vaporizes at 907°C, instantly aerosolizing ultrafine zinc-oxide smoke that penetrates deep alveoli and triggers severe systemic flu-like inflammation hours after leaving the shop.
+    proof: "Canadian Metalworking & OSHA fume control guides: zinc boils at 907°C under the arc, generating dense zinc-oxide fumes that cause acute Metal Fume Fever ('galvie flu'—fever, chills, nausea 4–12 hours post-exposure)."
+    src: https://www.canadianmetalworking.com/canadianfabricatingandwelding/article/welding/getting-the-fumes-out

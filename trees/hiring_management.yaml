@@ -3,17 +3,17 @@ title: Hiring, Incentives, Org Design & Executive Management
 regime: Regime A/B Hybrid — Retention, Velocity & Culture Minimal Criterion (Zero Toxic Incentives)
 backbone: Role & Hiring -> Onboarding & Ramp -> Incentives & Comp -> Org Structure & Communication -> Performance & Firing -> Scaling & Founder Operations
 stats:
-  total: 203
-  diamond_s3: 41
+  total: 219
+  diamond_s3: 47
   code_provable: 5
-  informal_only: 198
-  stpa: {omitted: 69, wrong_regime: 70, bad_timing: 41, overdone: 23}
+  informal_only: 214
+  stpa: {omitted: 73, wrong_regime: 77, bad_timing: 45, overdone: 24}
 stages:
   - stage: 01_hiring_interviews_selection
     title: 1. Hiring Signals, Interviews, References & Executive Hires
     criterion: 90-Day High-Performer Hit Rate, Zero Mis-Hire Blast Radius
-    count: 49
-    diamond_s3: 7
+    count: 62
+    diamond_s3: 12
     walls:
       - id: ORG-216
         subdomain: screening_and_assessments
@@ -72,6 +72,54 @@ stages:
         why: "Recruiters lose huge chunks of billed margin to preventable Week-1 fall-offs and counteroffers; without pre-closing resignation prep and explicit void clauses, a client's manager change or comp cut can still stick the agency with a free re-search"
         proof: "RevenueBench (citing Top Echelon survey: 44.9% of recruiters carry 90-day guarantees, 20.0% 60-day, 20.3% 30-day) documents how mid-window fall-offs force unpaid replacement searches or fee refunds unless void conditions and pre-close prep protect the desk"
         src: https://revenuebench.io/guides/placement-guarantees-explained
+      - id: ORG-285
+        subdomain: interview_design
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiter_hrbp
+        if: Filtering engineering or product candidates through high-variance single-round coding screens or pedigree-based resume screens.
+        forbid: DO NOT treat a single unstructured technical screen or resume brand pedigree (FAANG or elite school) as deterministic hiring signal.
+        unless: Unless the role legally requires a specific accredited license or verified regulatory credential.
+        instead: Strip pedigree proxies from initial evaluation, score job-representative work samples against calibrated multi-dimension rubrics, and design second-look or multi-signal gates knowing single-interview noise is high.
+        why: Interview performance fluctuates sharply round-to-round regardless of employer or university pedigree, so rigid single-gate cutoffs systematically create false negatives on capable builders.
+        proof: "Aline Lerner's interviewing.io study of 1,316 technical interviews across 259 interviewees found only ~20% performed consistently (down from 25%); 12% had score SD >= 1.0 on a 1-4 scale, split ~50/50 at top companies and ~60/40 at top schools."
+        src: https://blog.interviewing.io/after-a-lot-more-data-technical-interview-performance-really-is-kind-of-arbitrary/
+      - id: ORG-292
+        subdomain: reference_verification
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiter_hrbp
+        if: A hiring manager, executive, or investor wants to quietly text mutual contacts to check on a finalist without telling the candidate.
+        forbid: "NEVER run unconsented back-channel reference checks touching a candidate's current employer or treat off-the-record hearsay as a secret veto."
+        unless: Unless the candidate explicitly authorizes outreach to specific former colleagues from prior employers during late-stage mutual diligence.
+        instead: Obtain explicit candidate permission before contacting any shared acquaintance outside their reference list, strictly exclude current-employer contacts, and cross-check any negative signal transparently with the candidate against structured scorecard evidence.
+        why: "Secret back-channels can blow up a passive candidate's current job and let an unaccountable acquaintance with zero role context override weeks of calibrated panel evidence."
+        proof: "On-Ramps' executive recruiting guidance and Bain Capital Ventures' field guide document that unconsented back-channels risk exposing a confidential job search to the current employer, introduce uncalibrated hearsay bias, and destroy candidate trust."
+        src: https://www.on-ramps.com/blog/back-channel-references-why-to-avoid-them-and-what-to-do-instead
+      - id: ORG-294
+        subdomain: offer_closing
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: recruiter_hrbp
+        if: Closing an employed finalist whose current company has underpaid them or relies heavily on their institutional knowledge.
+        forbid: DO NOT wait for a Monday-morning counteroffer call to address retention bids; inoculate the candidate two weeks pre-offer.
+        unless: Unless the finalist is unemployed, between contracts, or exiting an office or business unit undergoing shutdown.
+        instead: "Uncover what specifically changed in the last 90 days (scope erosion, manager friction, stalled growth), ask explicitly 'When they match our base and offer a promotion on resignation day, how will you respond?', and rehearse their resignation script before offer paper goes out."
+        why: "Incumbent employers find panic-matching budget overnight because replacement is costlier; candidates who haven't pre-committed to their non-monetary exit drivers fold to the path of least resistance."
+        proof: "Rework's Counter-Offer & Closing Playbooks cite a 31-study review putting median turnover cost at 23.5% of annual wage (2% to ~150%), making a $15k panic raise cheaper than ~$23.5k replacement cost on a $100k role unless recruiters pre-empt the counter pre-offer."
+        src: https://resources.rework.com/guides/hiring-playbooks/counter-offer-playbook
       - id: ORG-075
         subdomain: hiring_fairness_metrics
         tier: A
@@ -101,6 +149,38 @@ stages:
         why: Eliminating entry-level cohorts severs the internal apprenticeship funnel that builds domain-literate senior engineers and architectural reviewers, leaving the organization unable to staff edge-case judgment roles once senior attrition occurs 2-4 years later.
         proof: "After IBM's HR bot cleared 94% of routine requests but stalled on the 6% requiring ethical judgment, CHRO Nickle LaMoreaux warned that skipping entry-level hiring dries up the talent pipeline and IBM tripled US entry-level hiring for 2026; Gartner projects 50% of AI-cut companies will rehire similar functions by 2027."
         src: https://hooman.com/blogs/why-companies-rehire-engineers-after-ai-layoffs
+      - id: ORG-284
+        subdomain: intake_calibration
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: recruiter_hrbp
+        if: Scoping an executive or first-time functional head role (e.g., first VP Finance or VP People) that the hiring leader has never managed before.
+        forbid: NEVER draft the job description or retain an external search firm for a brand-new function before running 2-3 operator calibration calls.
+        unless: Unless the hiring leader has previously built, scaled, and managed that exact function at a comparable company stage.
+        instead: Run 30-minute calibration calls with 2-3 proven practitioners currently excelling in that exact seat (sourced via investors or peer leaders) to map their actual weekly time split and strategic vs. executional scope before writing the spec.
+        why: First-time buyers confuse title prestige with operational scope, locking a multi-month search onto the wrong archetype before discovering what the business actually needs day to day.
+        proof: "First Round Review's role-calibration playbook recommends 30-minute calls with 2-3 vetted operators before writing a JD or hiring a search firm to define real daily scope (e.g., strategic vs. executional VP Finance, or recruiting vs. HRBP VP People)."
+        src: https://review.firstround.com/hiring-for-a-new-role-function-for-your-first-time-do-this-first/
+      - id: ORG-288
+        subdomain: debrief_governance
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiter_hrbp
+        if: "A hiring manager facing delivery pressure pushes to approve an offer despite a panelist's hard 'no' vote or lukewarm loop."
+        forbid: "DO NOT let an urgent hiring manager unilaterally override a dissenting 'no' scorecard flag or waive the team hiring bar."
+        unless: Unless an executive sponsor invokes a documented formal escalation override and explicitly owns onboarding remediation risk.
+        instead: "Assign an independent Bar Raiser outside the hiring team's reporting chain to co-own the debrief, require explicit reconciliation of every 'no' flag (via evidence, follow-up call, or targeted reference), and track 1-year washouts by interviewer."
+        why: Managers under immediate headcount pain systematically rationalize red flags to fill a seat quickly, importing 6-month mis-hires that drag team velocity and force costly exits.
+        proof: "Amazon's Bar Raiser system (First Round Review) requires candidates to exceed the 50th percentile of current role peers with both HM and external Bar Raiser aligned; Gusto blocks offers until every hard 'no' scorecard flag is resolved."
+        src: https://review.firstround.com/how-gusto-built-scalable-hiring-practices-rooted-in-tradition/
       - id: ORG-147
         subdomain: hiring_bar_calibration
         tier: B
@@ -209,6 +289,54 @@ stages:
         why: "Without a safe non-evaluating peer for \"stupid questions\" and concrete 30-60-90 proof points, hires silently stall for months and churn before reaching full productivity."
         proof: "Microsoft's internal onboarding study found 97% of new hires meeting their buddy >8 times in 90 days felt productive quickly vs 56% meeting once (73% for 2-3, 86% for 4-8); Gallup finds only 12% of employees strongly agree their org does great onboarding."
         src: https://techcommunity.microsoft.com/blog/viva_insights_blog/every-new-employee-needs-an-onboarding-buddy/3862435
+      - id: ORG-283
+        subdomain: intake_calibration
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: recruiter_hrbp
+        if: Launching a technical or leadership search after a hiring manager hands over a wish-list job description.
+        forbid: NEVER start outbound sourcing or resume screening before calibrating the hiring manager against 3 real candidate profiles.
+        unless: Unless it is an evergreen high-volume role whose calibration bar was validated on multiple hires within the past 60 days.
+        instead: Bring 3 real candidate profiles (stretch, target baseline, and fast-but-flawed contrast) to the intake session and force explicit must-have vs. nice-to-have trade-offs via the Speed-Quality-Cost triangle before opening outbound.
+        why: "Unanchored job descriptions hide contradictory 'purple squirrel' requirements (e.g., hyper-niche experience at below-market pay), causing weeks of rejected slates and eroding recruiter credibility."
+        proof: "John Vlastelica's Recruiting Toolbox Talent Advisor methodology documents that calibrating against 3 real resumes and Speed-Quality-Cost trade-offs at intake eliminates early slate churn and aligns the bar before sourcing begins."
+        src: https://blog.recruitingtoolbox.com/blog/4-steps-for-influencing-hiring-managers-and-becoming-an-indispensable-advisor
+      - id: ORG-291
+        subdomain: reference_verification
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: recruiter_hrbp
+        if: Completing reference checks on a finalist right before issuing an offer under time pressure.
+        forbid: NEVER delegate final reference checks as a 10-minute checkbox call or accept a reference list without direct past managers.
+        unless: Unless the candidate has only one career employer and is still actively employed there, requiring confidentiality until written offer acceptance.
+        instead: "Have the hiring manager lead structured 30-minute 'composite referencing' calls requiring at least the past two direct managers (plus a peer or report), verify each referee's own bar on LinkedIn, and probe first-year obstacles, coaching receptivity, and exact rehire context."
+        why: Delegating a 10-minute call with candidate-picked cheerleaders merely rubber-stamps confirmation bias, missing critical coaching blind spots and losing the chance to turn credible referees into offer closers.
+        proof: "Bain Capital Ventures' Last-Mile Reference Guide and First Round Review's composite referencing playbook document that requiring past 2 managers and probing 'curious vs. critical' and 'biggest first-year obstacle' turns 10-minute softball calls into high-signal vetting and onboarding intel."
+        src: https://baincapitalventures.com/insight/bcv-field-guide-reference-checks-and-backchannels-to-navigate-the-last-mile-of-hiring/
+      - id: ORG-293
+        subdomain: offer_closing
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: recruiter_hrbp
+        if: Preparing to extend a final offer after an enthusiastic debrief without a dedicated pre-close discovery conversation.
+        forbid: NEVER draft or deliver a formal verbal or written offer before pre-closing comp, equity cliffs, partner buy-in, and >=9/10 readiness.
+        unless: Unless compensation and terms are strictly standardized and non-negotiable under a public-sector pay grade or collective bargaining scale.
+        instead: "Run a 20-30 minute candidate-only pre-close call before drafting paper: verify exact base/equity/bonus targets, unvested vesting or bonus forfeiture dates, partner/family alignment, and ask 'On a 1-10 scale, how ready are you to accept?'—resolving any score under 9 first."
+        why: Once formal compensation numbers are tabled, collaborative discovery freezes into positional negotiation and unaddressed 6/10 doubts turn into silent weekend declines.
+        proof: "Gem's Startup Hiring 101 closing guide reports that moving straight to offer on 'encouraging 6s and 7s' produced zero acceptances, whereas gating offers on >=9/10 readiness protects conversion toward the 81% Ashby / 82% Gem OAR benchmarks."
+        src: https://www.gem.com/blog/startup-hiring-101-a-founders-guide-part-20-selling-and-closing-part-two
       - id: ORG-005
         subdomain: cofounder_matching_vetting
         tier: A
@@ -572,6 +700,38 @@ stages:
         why: "In a contingency race, working a \"ghost req\" with 4 competitors cuts expected value per recruiter hour by 80%+; top-billing desks treat order qualification—not sourcing volume—as their primary profit filter"
         proof: TalentPrism and Bullhorn GRID benchmarks show top staffing desks exceed 75-85% fill rates by declining bad reqs, whereas unvetted multi-agency orders drag fill rates below 60% and burn recruiter hours on roles already at offer stage elsewhere
         src: https://blog.talentprism.ai/posts/staffing-agency-kpis-metrics/
+      - id: ORG-286
+        subdomain: interview_design
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: recruiter_hrbp
+        if: "A hiring team keeps adding extra rounds (6 to 8+ interviews) 'just to be sure' on a competitive technical or cross-functional hire."
+        forbid: NEVER allow standard interview loops to bloat past 4 substantive interviews without documented incremental predictive signal.
+        unless: Unless a C-suite or board-level search requires separate investor, board, or cross-business-unit stakeholder alignment sessions.
+        instead: Cap the core loop at 4 structured interviews, each assigned non-overlapping competencies and behavioral rubrics, and escalate unresolved edge cases to targeted follow-ups rather than blanket extra rounds.
+        why: Rounds beyond four add negligible predictive accuracy while compounding scheduling lead time, interviewer fatigue, and finalist drop-off to faster competitors.
+        proof: Google People Operations data reported by SVP Laszlo Bock in Work Rules! found 4 interviews predicted hiring decisions with 86% confidence, while each additional interview beyond the fourth added only ~1% incremental predictive power.
+        src: https://resources.rework.com/libraries/business-books/work-rules-bock
+      - id: ORG-289
+        subdomain: recops_pipeline
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiter_hrbp
+        if: Diagnosing why competitive engineering or GTM candidates keep dropping out mid-funnel due to multi-week hiring cycles.
+        forbid: NEVER chase a single perceived bottleneck for slow time-to-hire while ignoring compounding scheduling lead time and offer-approval delays.
+        unless: Unless a single mandatory external security clearance or regulatory background check explicitly gates all downstream stages.
+        instead: Instrument all four RecOps delay components—application review lag, interviewer pool schedule lead time, post-interview decision lag, and offer-approval turnaround—and automate scheduling plus pre-approved offer templates.
+        why: Constrained interviewer pools push schedule lead times out by days and manual offer approvals stall finalists at the goal line, silently bleeding top candidates to faster teams.
+        proof: "Ashby's Talent Trends analysis of 54M applications across 93K jobs (Jan 2021-Mar 2026) found time-to-hire is driven by compounding multi-stage delays rather than one bottleneck, and automated scheduling runs 26% faster than manual coordination."
+        src: https://www.ashbyhq.com/talent-trends-report/reports/recruiting-operations-benchmarks-talent-trends
       - id: ORG-052
         subdomain: hiring
         tier: B
@@ -644,6 +804,54 @@ stages:
         why: Personal or wordy justifications trigger suspicion that you are moving goalposts arbitrarily; grounding the revision in objective market salary data and demand observed in parallel interviews preserves high-value credibility.
         proof: Madeline Mann (Self Made Millennial) cites an example of a candidate who successfully renegotiated upward and still got hired by framing the change strictly around market rates observed while interviewing elsewhere.
         src: https://www.youtube.com/watch?v=JtlcMy3PnbU
+      - id: ORG-290
+        subdomain: recops_pipeline
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiter_hrbp
+        if: Triaging a high-volume technical or commercial requisition where hundreds of inbound applicants sit alongside warm employee referrals.
+        forbid: DO NOT allocate identical recruiter screening SLAs and review bandwidth to raw inbound applicants and employee referrals.
+        unless: Unless internal referral data shows uncalibrated network homogeneity requiring blind portfolio or work-sample screening first.
+        instead: Enforce a 24-48 hour fast-track screen SLA for calibrated employee referrals and warm outbound prospects while applying structured rubric criteria or automated triage to high-volume inbound queues.
+        why: Treating 0.5%-yield inbound queues and 85%-offer-conversion referrals in the same FIFO queue starves warm talent of timely touchpoints and causes high-intent candidates to accept rival offers.
+        proof: "Ashby's benchmarks show referred candidates convert at ~52% at recruiter screen vs. ~35% overall, ~36% at onsite vs. ~24% overall, and ~85% at offer vs. ~81% overall, while Gem reports only ~8% of inbound applicants pass initial screen (0.5% overall yield)."
+        src: https://www.gem.com/compare-your-recruiting-benchmarks
+      - id: ORG-287
+        subdomain: debrief_governance
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: recruiter_hrbp
+        if: Running a post-loop interview debrief where panelists have not logged independent scores or the hiring manager speaks first.
+        forbid: NEVER convene a hiring debrief or unhide peer feedback before every interviewer submits an independent written scorecard.
+        unless: Unless the role is a solo-founder hire evaluated by a single decision-maker with no interview panel.
+        instead: Enforce ATS blind-scorecard lockouts until all panelists submit timestamped behavioral evidence, and run the debrief bottom-up so junior or dissenting panelists speak before the hiring manager or VP (HiPPO).
+        why: When scores are unwritten or the highest-paid person speaks first, HiPPO anchoring and social conformity overwrite raw interview evidence, collapsing five signals into one echoed opinion.
+        proof: "Amazon GM Anurag Gupta (First Round Review) and Gusto enforce independent pre-written scorecards before debriefs; Ashby's 54M-application analysis also shows structured notetaking lifts 24-hour scorecard submission from 66% to 70% (+~9% within 5 hours)."
+        src: https://review.firstround.com/mechanize-your-hiring-process-to-make-better-decisions/
+      - id: ORG-295
+        subdomain: offer_closing
+        tier: A
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: recruiter_hrbp
+        if: A finalist signs an offer with a 3-to-6 week notice period, relocation, or bonus-payout wait before their start date.
+        forbid: "NEVER go silent between signed offer acceptance and Day 1 start date ('the dead zone') assuming the hire is secure."
+        unless: Unless the candidate starts within 5 business days with daily active onboarding coordination already underway.
+        instead: Maintain a structured pre-boarding cadence across the notice gap—weekly manager/peer coffee chats, onboarding buddy pairing, 90-day ramp preview, and pre-staged IT logistics—while keeping offer turnaround tight.
+        why: "Buyer's remorse, lingering rival interviews, and incumbent retention pressure peak during unengaged multi-week notice periods, converting signed acceptances into pre-Day-1 reneges."
+        proof: "Ashby's Offer Acceptance Rate report (230K applications, ~2.5-3 day offer stage turnaround, 81% OAR) and Rework's Closing Playbook identify post-acceptance 'dead zone' drift and slow offer execution as top avoidable drivers of reneges and counteroffer reversals."
+        src: https://www.ashbyhq.com/talent-trends-report/reports/2023-trends-report-offer-acceptance-rates
   - stage: 02_incentives_comp_metrics
     title: 2. Incentives, Comp Plans, Goodharting & Cobra Effects
     criterion: Aligned Metric-Outcome Incentives
@@ -2080,8 +2288,8 @@ stages:
   - stage: 05_retention_burnout_attrition
     title: 5. Key-Person Retention, Equity Refresh & Toxic High-Performers
     criterion: Regrettable Attrition < 5%
-    count: 20
-    diamond_s3: 5
+    count: 22
+    diamond_s3: 6
     walls:
       - id: ORG-198
         subdomain: rto_mandates
@@ -2125,6 +2333,22 @@ stages:
         why: Toxic performers impose asymmetric negative externalities—driving quiet quitting and high-performer departures across neighboring teammates—that outweigh their solo output by more than 2-to-1 before legal or PR liabilities even hit
         proof: "Housman & Minor (HBS, 2015) studied 50,000–60,000 workers across 11 firms: avoiding/removing 1 toxic worker saves $12,489 vs. $5,303 gained from hiring a top-1% superstar (>2.3x asymmetry, excluding lawsuits)"
         src: https://news.harvard.edu/gazette/story/2015/11/those-toxic-co-workers/
+      - id: ORG-296
+        subdomain: performance_management
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiter_hrbp
+        if: "A business unit's leadership and HRBP spend most weekly 1:1 cycles managing recurring underperformers while treating reliable top performers as 'low maintenance.'"
+        forbid: NEVER spend 80% of HRBP and manager energy rescuing chronic low performers while starving top performers of capacity and recognition.
+        unless: "Unless an employee's dip stems from a documented temporary medical accommodation or a recent internal role transfer under 60 days."
+        instead: "Time-box underperformance diagnosis (skill vs. role-fit vs. 'won't-do') with decisive exits when missed, and skew manager coaching, workload protection, stretch visibility, and finite merit/recognition budgets toward top performers."
+        why: "Tolerating chronic underperformance levies a silent 'high-performer tax'—stars backfill missed work, lose trust in fairness, and quietly burn out or leave, triggering contagious team attrition."
+        proof: "Thomas International cites research showing in 42% of organizations the lowest contributors were more engaged than top performers; Gallup estimates replacing leaders costs ~200% of salary (80% technical, 40% frontline), while Culture Amp flags managing low performers as leadership's weakest capability."
+        src: https://www.thomas.co/resources/type/hr-blog/managing-high-vs-under-performers-have-you-got-balance-right
       - id: ORG-079
         subdomain: engineering_retention
         tier: A
@@ -2207,6 +2431,22 @@ stages:
         why: "Financial statements only record historical transactions; employee interviews expose forward-looking bombs—unpaid commissions, imminent competing startups, and whether clients actually buy from the owner's personal technical brain rather than company systems."
         proof: "Edgar Galindo accepted the Dallas seller's refusal of pre-close employee access and immediately discovered an undisclosed $100K commission owed to the rep driving 60–70% of revenue ($350K implied overpayment at 3.5x); similarly, Scott Duncan's 'golfing' seller fielded continuous technical calls at lunch, proving F&M Tool was relationship-dependent before its March 2024 bankruptcy."
         src: https://acquiringminds.co/articles/edgar-galindo-structure-landscapes
+      - id: ORG-297
+        subdomain: retention_burnout
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: US
+        role: recruiter_hrbp
+        if: Critical performers carry heavier workloads as manager spans expand, while leadership only diagnoses flight risk after a resignation notice.
+        forbid: NEVER wait for reactive exit interviews or prescribe generic PTO/counteroffers to retain stretched high performers.
+        unless: Unless a unit is undergoing a formal wind-down or announced restructuring where retention assurances would be disingenuous.
+        instead: "Train managers to run structured quarterly 'stay interviews' separate from performance reviews, rebalance team capacity, and deploy personalized multi-pillar recognition before burnout pushes top talent into active search."
+        why: Roughly half of voluntary exits are preventable earlier, yet once an employee begins interviewing elsewhere, reactive counteroffers rarely resolve the underlying workload, growth, or manager friction.
+        proof: Gallup-Workhuman longitudinal tracking of ~3,500 employees (2022-2024) found well-recognized employees were 45% less likely to leave over 2 years (65% less likely to job-hunt at 4+ pillars, while 51% of U.S. workers in May 2024 were watching/seeking and only 22% felt adequately recognized); Lattice found manager spans grew ~21% from 4.3 to 5.2 reports.
+        src: https://www.gallup.com/workplace/650174/employee-retention-depends-getting-recognition-right.aspx
       - id: ORG-040
         subdomain: resignation
         tier: A
@@ -2353,7 +2593,7 @@ stages:
   - stage: 06_firing_pip_layoffs
     title: 6. Underperformance, Firing Delays, Layoffs & Legal Hygiene
     criterion: Fast Clean Exits, Zero Morale Contagion
-    count: 27
+    count: 28
     diamond_s3: 7
     walls:
       - id: ORG-194
@@ -2651,6 +2891,22 @@ stages:
         why: "At the executive tier, abrasive \"bites\" carry organizational authority; peers stop surfacing bad news or cross-functional dependencies to avoid conflict, silently fracturing execution across entire departments"
         proof: "Ben Horowitz (Opsware/a16z) documented how a single \"big dog\" executive jerk paralyzed cross-exec communication across the leadership staff, forcing Opsware through multiple VP replacements before stabilizing with Mark Cranney"
         src: https://a16z.com/when-smart-people-are-bad-employees/
+      - id: ORG-298
+        subdomain: hrbp_advisory
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: recruiter_hrbp
+        if: A senior leader demands a boilerplate PIP for a struggling report or pushes flat 3% merit raises across a team with external-hire pay compression.
+        forbid: "DO NOT operate as a reactive 'order-taker' who drafts compliance-shield PIPs or blanket merit splits without auditing manager clarity and pay compression."
+        unless: Unless immediate gross misconduct, harassment, or safety violations require summary HR-led disciplinary action.
+        instead: "Challenge leadership privately with data: verify the manager set clear goals and delivered candid feedback first, audit manager span overload, flag tenured top performers sitting within 2-5% of new-hire pay (compression), and enforce manager ownership of the PIP."
+        why: Using PIPs as bureaucratic termination paperwork and spreading merit evenly over compressed bands masks broken management and signals to top tenured performers that loyalty is penalized.
+        proof: "SHRM's HRBP performance guidance warns that HR-owned PIPs fail when managers abdicate coaching accountability, while Lattice (span growth 4.3 to 5.1-5.2) and Gallup (managers account for 70% of engagement variance) show unchallenged manager overload and flat pay differentiation drive star attrition."
+        src: https://www.shrm.org/topics-tools/how-hr-can-empower-managers-to-lead-performance-improvement
       - id: ORG-258
         subdomain: keeper_test_anxiety
         tier: B

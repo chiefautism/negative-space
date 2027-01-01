@@ -3,9 +3,9 @@ pillar: 01-computing-and-math
 title: Social Engineering & Corporate Fraud
 focus: BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading
 stats:
-  total: 91
+  total: 93
   code_provable: 11
-  informal_only: 80
+  informal_only: 82
   diamond_s3: 24
 walls:
   - id: FRAUD-171
@@ -626,6 +626,21 @@ walls:
     why: Because fine art lacks a universal title registry, a dealer holding physical custody and forged invoices can sell overlapping fractional shares totaling well over 100% of a single painting and pledge the same piece to lenders simultaneously.
     proof: "United States v. Inigo Philbrick (SDNY May 2022 sentencing: 84 months prison, $86M fraud scheme): London/Miami dealer sold overlapping shares exceeding 100% ownership in single contemporary artworks and falsified provenance/ownership documents before fleeing to Vanuatu."
     src: https://www.justice.gov/usao-sdny/pr/former-art-dealer-sentenced-7-years-86-million-fraud-scheme
+  - id: FRAUD-177
+    subdomain: check_fraud_controls
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: controller_cfo
+    if: Administering corporate checking accounts that issue even occasional vendor/tax paper checks or allow electronic ACH debits
+    forbid: NEVER skip bank Positive Pay (including Payee Positive Pay) and ACH debit blocks on operating accounts on the assumption that check volume is low
+    unless: Locked zero-balance sweep or dedicated disbursement account configured at the bank level as electronic wire/ACH-credit-only with paper check clearing and ACH debits hard-disabled
+    instead: Enroll every disbursement account in Payee Positive Pay (uploading check number, date, dollar amount, and payee name per check run) and enforce strict ACH Positive Pay debit filters blocking all unauthorized originators
+    why: Even a single mailed check stolen from USPS collection boxes can be washed, payee-altered, and cashed for multiples of its face value, and banks routinely shift fraud liability back onto companies that declined available Positive Pay controls
+    proof: 2025 AFP Payments Fraud and Control Survey (covering 2024 activity) reported 63% of organizations experienced attempted or actual check fraud (driven by mail theft and check washing), while 97% of organizations using Payee Positive Pay rated it exceptionally effective
+    src: https://www.truist.com/content/dam/truist-bank/us/en/documents/info/cci/2025-afp-payments-fraud-control-survey-report-key-highlights.pdf
   - id: FRAUD-048
     subdomain: microblog_phishing_classification
     tier: A
@@ -1025,3 +1040,18 @@ walls:
     why: Fabricated real-world settlement utility creates a false fundamental floor under speculative token demand, concealing zero organic fee velocity until litigation or forensic chain analysis exposes the database-only facade.
     proof: "SEC v. Terraform Labs (SDNY fraud verdict & $4.5B settlement, April 2024): Do Kwon and Terraform repeatedly told investors that South Korean payment app Chai processed real-world transactions on the Terra blockchain, whereas SEC and South Korean probes established Chai transactions did not settle on Terra."
     src: https://www.skadden.com/insights/publications/2024/01/the-distributed-ledger
+  - id: FRAUD-176
+    subdomain: bec_wire_controls
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: controller_cfo
+    if: Receiving an emailed vendor bank-change notice, hijacked invoice reply, or confidential executive/counsel wire instruction
+    forbid: NEVER update vendor ACH/wire routing details or release an urgent executive wire by calling the phone number inside the requesting email thread
+    unless: Pre-authenticated EDI/API bank-account validation portals (e.g., micro-deposit + verified entity ownership check) completed independently of email
+    instead: Mandate out-of-band voice verification by dialing a pre-existing phone number stored in the verified vendor master file or internal directory, paired with maker-checker dual release in the bank portal
+    why: Attackers hijack real supplier mailboxes or spoof domains inside live invoice threads and plant their own burner phone numbers in the email signature, turning naive callback checks into attacker-confirmed wire authorizations that cannot be recalled after international settlement
+    proof: FBI IC3 2024 Internet Crime Report logged $2.77B in BEC losses across 21,442 complaints (second-costliest cybercrime); Ubiquiti Networks lost $46.7M across 14 wires in 17 days in 2015 via spoofed CEO/counsel emails, and Toyota Boshoku lost ~$37M (4B yen) in a 2019 European subsidiary BEC wire diversion
+    src: https://krebsonsecurity.com/2015/08/tech-firm-ubiquiti-suffers-46m-cyberheist/

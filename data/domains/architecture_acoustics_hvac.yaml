@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Building Physics, Acoustics & HVAC
 focus: Thermal bridging, dew-point condensation, Legionella, room modes & fire codes
 stats:
-  total: 110
+  total: 123
   code_provable: 17
-  informal_only: 93
-  diamond_s3: 12
+  informal_only: 106
+  diamond_s3: 17
 walls:
   - id: ARCH-157
     subdomain: partition_sound_transmission
@@ -97,6 +97,66 @@ walls:
     why: Eliminating steady HVAC background hum while simultaneously damping reverberation drops the ambient noise floor and clears away acoustic smear, raising the speech signal-to-noise ratio so quiet private conversations remain clearly intelligible 30 feet away instead of fading out at 15 feet.
     proof: ASHRAE HVAC Applications noise criteria and commercial acoustic engineering data show lowering HVAC noise below NC-25 to NC-30 without ~45-48 dBA electronic sound masking doubles speech intelligibility range (to ~30 feet vs ~15 feet masked), causing confidential buildings to fail GSA speech-privacy requirements.
     src: https://blog.priceindustries.com/optimizing-acoustic-environment
+  - id: ARCH-163
+    subdomain: slab_moisture_control
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Detailing a concrete slab-on-grade assembly scheduled to receive resilient flooring, wood, or epoxy coatings
+    forbid: DO NOT place a 2-to-3-inch sand blotter layer on top of a polyethylene vapor retarder beneath an interior slab-on-grade.
+    unless: Exterior unconditioned slabs or slabs with no moisture-sensitive floor coverings or adhesive coatings.
+    instead: Place a >=10-mil ASTM E1745 vapor retarder in direct contact with the underside of the concrete slab and control curling via a low water-to-cement ratio (<0.45-0.50) and top-surface wet curing.
+    why: Rain, wet-curing, or bleed water saturates the sand before the pour and becomes trapped between the plastic sheet below and the dense concrete above, creating a permanent pressurized moisture reservoir that blisters adhesives and causes alkaline hydrolysis months after occupancy.
+    proof: Dr. Joseph Lstiburek (BSI-003, Building Science Corp.) documented that desert California suffers far more moisture-driven floor covering failures than swampy Florida precisely because California slabs traditionally used sand blotter layers over poly vapor barriers.
+    src: https://buildingscience.com/documents/insights/bsi-003-concrete-floor-problems
+  - id: ARCH-164
+    subdomain: building_envelope_roofing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: architect_structural_eng
+    if: Designing a compact low-slope roof assembly in cold or mixed climates where roof insulation sits above or below the deck
+    forbid: DO NOT install an interior Class I polyethylene vapor retarder beneath the structural deck of a low-slope roof topped with an impermeable TPO or EPDM membrane.
+    unless: High-humidity natatoriums or cold-storage roofs specifically engineered with outboard-dominant R-value ratios per BSI-092 hygrothermal analysis.
+    instead: "Shift the primary rigid thermal insulation outboard above the structural deck (\"Perfect Roof\" / Protected Membrane Roof) to keep the deck warm above dew point, and detail a continuous air barrier without creating an interior vapor trap."
+    why: Air leakage transports hundreds of times more moisture than vapor diffusion; two vapor-impermeable layers trap any incidental water or initial construction moisture inside the structural cavity with neither upward nor downward drying potential.
+    proof: Dr. Joseph Lstiburek (BSI-001 & BSI-092, Building Science Corp.) showed that sandwiching wood or steel roof decks between an interior poly sheet and an exterior membrane traps construction and leak moisture with zero drying path, driving hidden decking rot.
+    src: https://www.buildingscience.com/documents/insights/bsi-001-the-perfect-wall
+  - id: ARCH-165
+    subdomain: floor_vibration_serviceability
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Sizing open-plan steel floor framing where structural members easily satisfy static AISC/IBC deflection limits
+    forbid: NEVER rely on passing a static code deflection check like L/360 alone to sign off on long-span steel or composite floor bays in offices or residences.
+    unless: Heavy-industrial, mechanical-only, or short-span bays with dense full-height partitions that inherently provide high structural damping and stiffness.
+    instead: Run a dynamic AISC Design Guide 11 floor vibration check for natural frequency (>=3 Hz combined beam-girder mode) and peak walking acceleration (<=0.5% g for offices/residences) before locking in slab thickness and girder depth.
+    why: Static deflection ignores mass, damping, and harmonic resonance with human footsteps (1.6-2.2 Hz pacing, harmonics up to 6 Hz); fixing a bouncy completed steel floor with tuned mass dampers or welded cover plates is vastly costlier than stiffening girders in design.
+    proof: AISC Design Guide 11 benchmarks show composite steel office bays that pass L/360 static deflection with room to spare still reach 0.53% g peak acceleration under a single walker (exceeding the 0.5% g comfort threshold) and feel perceptibly bouncy.
+    src: https://calcsteel.com/docs/standards/aisc/floor-vibration
+  - id: ARCH-166
+    subdomain: roof_drainage_ponding
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Detailing low-slope roof framing or tapered insulation plans over wide-span steel joists, beams, or concrete slabs with perimeter parapets
+    forbid: NEVER assume a nominal 1/4-inch-per-foot roof slope on drawings guarantees positive drainage without subtracting framing dead-load deflection, camber loss, and erection tolerances.
+    unless: Steep-slope roofs (>2:12) or open-eave roofs draining freely over perimeter edges without parapets.
+    instead: Verify net post-deflection slope under dead load plus long-term creep, specify structural camber >1/4 inch where needed, and run ponding-instability checks per ASCE 7 / FM Global criteria across every susceptible mid-span bay.
+    why: A 1/4-in/ft nominal slope loses pitch as beams deflect downward at mid-span and as minor camber tolerances vanish in field erection, creating flat basins where ponding water induces extra sag that holds still more water in a runaway collapse loop.
+    proof: Dr. Stephen Patterson and Dr. Madan Mehta (IIBEC, 2018) documented several dozen roof collapses over 40 years; STRUCTURE Magazine notes cambers under 1/4 in. fall inside field tolerances and water adds 5.2 psf per inch (39.0 psf at 7.5 in. depth), triggering progressive collapse.
+    src: https://www.structuremag.org/article/%C2%BC-in-12-design-slope-and-water-drainage/
   - id: ARCH-048
     subdomain: hvac_split_phase_leg_backfeed
     tier: A
@@ -144,6 +204,21 @@ walls:
     why: Pulling the permit triggers a municipal map check; if the water service line is flagged as unknown or galvanized, the city can refuse to sign off on the remodel until the entire service line is excavated and replaced, turning a $500 valve fix into an unplanned $5,000 excavation job.
     proof: "Roger Wakefield Plumbing Education (\"The 2026 Plumbing Code Trap Is Here\"): warns that under EPA Lead and Copper Rule service-line inventories, pulling a kitchen remodel permit in an older neighborhood triggers forced full-line replacement when records show unknown or galvanized pipe."
     src: https://www.youtube.com/watch?v=lx_RAHKIeKA
+  - id: ARCH-167
+    subdomain: acoustic_flanking_isolation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: architect_structural_eng
+    if: Terminating conference-room, hotel, medical, or multi-tenant demising walls against an exterior unitized or stick-built glass curtain wall
+    forbid: DO NOT butt an STC-50+ interior demising partition straight into a continuous hollow aluminum curtain-wall mullion without an internal acoustic baffle and split-mullion isolation detail.
+    unless: Open-plan office zones or demountable glass fronts with no speech-privacy or STC separation requirement.
+    instead: Detail a custom mullion adapter with mineral-wool/heavy-mass internal acoustic packing, a split or thermally/acoustically decoupled extrusion profile, and dual continuous acoustic sealant beads at the partition jamb.
+    why: Hollow aluminum mullions act as rigid acoustic wave-guides across the partition line; even a 1-inch unsealed gap or unstuffed mullion cavity flanking a glass facade bypasses the entire gypsum wall mass and fails occupant speech privacy tests.
+    proof: Field acoustic diagnostics (Acous Plan & MCS Consulting) show unbaffled hollow curtain-wall mullions transmit flanking sound laterally and vertically past high-STC drywall partitions, dragging field ASTM E336 ratings down from lab STC 50-55 to ASTC 38-45.
+    src: https://acousplan.com/blog/what-is-flanking-transmission
   - id: ARCH-160
     subdomain: thermal_bridging_and_condensation
     tier: S
@@ -486,6 +561,66 @@ walls:
     why: "Warm recirculated cooling tower water amplifies Legionella bacteria and ejects contaminated aerosol drift droplets; nearby HVAC fresh-air intakes or prevailing wind plumes draw infectious aerosols directly into mechanical ventilation streams, exposing occupants and surrounding blocks to Legionnaires' disease."
     proof: "The July-August 2015 South Bronx Opera House Hotel cooling tower outbreak caused 124 to 138 confirmed Legionnaires' disease cases and 12 to 16 deaths (verified by whole-genome sequencing matching patient and tower isolates), prompting mandatory quarterly cooling tower testing and disinfection laws in New York City."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5466019/
+  - id: ARCH-168
+    subdomain: building_envelope_roofing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: architect_structural_eng
+    if: Detailing low-slope roof-to-wall intersections at parapets in commercial or multi-family buildings
+    forbid: DO NOT detail roof parapet walls by letting wall framing, sheathing, or uninsulated concrete/steel rise past the roof deck without wrapping all four control layers continuously over the parapet.
+    unless: Unconditioned exterior screen walls completely isolated structurally and thermally outside the building air/thermal enclosure.
+    instead: Tie the exterior wall water and air barriers continuously over the top of the parapet blocking to the roof membrane, wrap the parapet interior and top in rigid insulation, slope metal/stone copings inward with front-and-back drip edges, and lay a full waterproof membrane beneath the coping.
+    why: Parapets are exposed to outdoor freezing air on three sides; any air-barrier gap at the roof-to-wall junction lets warm humid indoor air rush up partition cavities into sub-dew-point framing, while unmembraned coping joints funnel rainwater directly into the parapet core.
+    proof: "Dr. Joseph Lstiburek (BSI-050: Parapets—Where Roofs Meet Walls) coined the failure mode \"parapetitus,\" warning that unlined metal/stone coping joints always leak and stack-effect indoor air migrating into three-sided cold parapet cavities causes severe concealed condensation and facade staining."
+    src: https://buildingscience.com/documents/insights/bsi-050-parapets-where-roofs-meet-walls
+  - id: ARCH-169
+    subdomain: thermal_bridging_moisture
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: architect_structural_eng
+    if: Designing multi-family or commercial concrete-frame facades with cantilevered balconies or masonry shelf angles penetrating continuous exterior insulation
+    forbid: DO NOT extend structural concrete slabs continuously outdoors as cantilevered balconies or bolt continuous steel brick shelf angles straight to slab edges without thermal breaks.
+    unless: Hot-only climates with minimal indoor-outdoor winter delta-T and verified hygrothermal modeling showing interior slab surfaces remain safely above indoor dew point year-round.
+    instead: Specify structural thermal break connectors (stainless tension/compression bars in rigid structural insulation) at slab cantilevers and thermally isolated standoff brackets or FRP shims behind brick shelf angles.
+    why: Concrete and steel conduct heat far faster than exterior insulation, turning cantilevered slabs into radiator fins that chill interior perimeter floors below indoor dew point and drive hidden fungal growth beneath carpets, hardwood, and drywall base.
+    proof: RDH Building Science 3D thermal modeling and IIBEC technical primers show unmitigated concrete balcony and slab-edge thermal bridges drastically slash effective wall R-values (cutting high-R walls by over half in severe cases) and chill interior floor edges below winter dew point, triggering baseboard mold.
+    src: https://www.rdh.com/resource/the-importance-of-balcony-and-slab-edge-thermal-bridges-in-concrete-construction/
+  - id: ARCH-170
+    subdomain: masonry_differential_movement
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Detailing multi-story clay brick veneer supported on shelf angles anchored to a cast-in-place concrete frame
+    forbid: NEVER detail clay brick veneer tight underneath steel shelf angles or without vertical expansion joints on concrete-framed buildings.
+    unless: Single-story concrete masonry unit (CMU) walls, which shrink like concrete and require control joints rather than clay expansion allowances.
+    instead: Detail compressible 3/8-to-1/2-inch horizontal soft joints (backer rod and elastomeric sealant with zero mortar droppings) beneath every shelf angle and space open vertical expansion joints at <=20-25 feet (<=10-12 feet from corners).
+    why: Brick veneer grows upward and outward over decades while the concrete frame shrinks and creeps downward; without clean soft joints and unbridged expansion gaps, upper shelf angles crush the veneer courses below and shear corners off the facade.
+    proof: Construction Specifier and STRUCTURE Magazine highlight that while concrete frames shorten elastically plus ~1/8 in. per 10-ft floor from long-term creep and shrinkage, fired clay brick irreversibly expands from moisture absorption—causing severe spalling and out-of-plane bowing when joints are omitted or mortar-bridged.
+    src: https://www.constructionspecifier.com/designing-brick-veneer-loadbearing-exterior-walls/2/
+  - id: ARCH-171
+    subdomain: facade_structural_tolerances
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Coordinating unitized curtain walls or floor-to-floor window walls against cast-in-place concrete or structural steel spandrel frames
+    forbid: "DO NOT model curtain walls or window walls in Revit locked tightly to theoretical 1/16-inch slab edges with a generic \"contractor shall verify ACI 117 tolerances\" plan note."
+    unless: Light-framed storefront glazing in low-rise single-story openings decoupled from multi-story structural creep and drift.
+    instead: Model explicit 3D adjustment zones (+-1 inch / +-25 mm three-way anchor brackets) and publish numerical structural movement tables separating pre-glazing deflection, curtain-wall dead-load deflection, long-term concrete creep, and inter-story drift.
+    why: Revit models render zero-tolerance geometry that hides field formwork drift, camber scatter, and multi-stage slab deflections; window walls wedged between slabs without pre-calculated head/sill movement clearances crush mullions and void glazing warranties.
+    proof: "STRUCTURE Magazine (\"Structure and Facade Coordination\" & high-rise deformation studies) documents that machine-fabricated curtain walls (+-1-2 mm) routinely buckle or shatter glass against field-poured concrete slabs drifting +-3/4 in. and columns shortening up to 1/8 in. per floor when vague ACI 117/AISC 303 notes replace explicit joint stack heights."
+    src: https://www.structuremag.org/article/structure-and-facade-coordination/
   - id: ARCH-040
     subdomain: building_solar_gain_envelope
     tier: A
@@ -1224,6 +1359,21 @@ walls:
     why: Door undercuts fail to provide sufficient cross-sectional area once carpets are installed, pressurizing rooms and starving supply airflow; conversely, cutting unbaffled transfer grilles or sharing an open ceiling return plenum creates an open air highway that flanks over STC-rated walls, neutralizing acoustic isolation.
     proof: PNNL / Building America return-air pressure guidance and ASHRAE HVAC Applications standards establish that closing doors without <=3-5 Pa relief chokes HVAC airflow (especially over carpets blocking 1/2-3/4 inch undercuts), while unbaffled transfer grilles or shared return plenums destroy speech privacy unless baffled crosstalk silencers or ducted returns are used.
     src: https://basc.pnnl.gov/resource-guides/undercut-doors
+  - id: ARCH-172
+    subdomain: mep_plenum_coordination
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: architect_structural_eng
+    if: Establishing floor-to-floor heights, structural bay depths, and shaft footprints during Schematic Design and Design Development
+    forbid: NEVER size vertical MEP shafts and ceiling plenums around bare duct or pipe dimensions from early schematic layouts without adding gravity-pipe slope, beam depth, VAV clearance, and fireproofing envelopes.
+    unless: Single-story exposed-structure warehouses with high clear heights and no suspended ceilings or multi-floor riser stacks.
+    instead: Lock dedicated horizontal MEP distribution zones below deepest structural steel/concrete girders (or pre-engineer beam web penetrations early), allocate sanitary slope (1/8-1/4 in./ft), include VAV service/insulation clearances, and freeze shaft sizes after multidisciplinary clash verification.
+    why: Gravity sanitary/storm pipes cannot bend around steel beams, and high-aspect-ratio ductwork forced under beams steals ceiling height or pushes pressure drop above fan limits; uncoordinated risers force late slab coring and disruptive soffit drops.
+    proof: MEP coordination postmortems (Seinzen & AISC/structural coordination guides) document that deferring duct-vs-beam depth and slope checks until field shop drawings triggers structural web-opening RFIs, low dropped drywall soffits that cut window heads, and expensive change orders.
+    src: https://www.seinzen.com/expertise/mep-coordination
   - id: ARCH-143
     subdomain: plumbing_client_expectations
     tier: B
@@ -1235,3 +1385,48 @@ walls:
     why: If the municipality freezes sign-off and forces an unbudgeted $5,000 service-line excavation over a $500 valve repair, an unbriefed homeowner will blame the plumber when the backhoe arrives, destroying trust and creating payment disputes.
     proof: "Roger Wakefield Plumbing Education (\"The 2026 Plumbing Code Trap Is Here\"): advises plumbers to educate clients on EPA service-line inventory triggers before pulling the permit so clients do not blame the plumber when excavation becomes mandatory."
     src: https://www.youtube.com/watch?v=lx_RAHKIeKA
+  - id: ARCH-173
+    subdomain: roof_drainage_ponding
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Detailing flat or low-slope parapet roofs with internal drains or enclosed perimeter scuppers, including reroofing projects on existing buildings
+    forbid: NEVER rely on a single primary roof drain or undersized parapet scupper without an independent secondary overflow drain or scupper sized for 100% primary blockage.
+    unless: Free-draining roofs without parapets or curbs that shed water directly off perimeter eaves.
+    instead: Install independent secondary overflow drains or visible exterior overflow scuppers set at the code-prescribed relief elevation above the primary drain low point, sized for 100% of design rainfall intensity assuming total primary blockage, and never treat legacy missing overflows as safely grandfathered.
+    why: Leaves, ice, tennis balls, or construction debris routinely plug primary drains during peak storms; without an unobstructed secondary overflow below parapet flashing height, water accumulates rapidly until structural framing collapses.
+    proof: Dr. Stephen Patterson and Dr. Madan Mehta (IIBEC, 2018) and FM Global Data Sheet 1-54 attribute dozens of parapet roof collapses to clogged primary drains or reroofed/elevated scuppers where ponding water at 5.2 psf/in quickly exceeds roof structural capacity.
+    src: https://iibec.org/publication-post/2018-cts-patterson-mehta/
+  - id: ARCH-174
+    subdomain: acoustic_flanking_isolation
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: architect_structural_eng
+    if: Detailing or inspecting drywall acoustic partitions around multi-family units, conference rooms, clinics, or studio suites
+    forbid: DO NOT allow back-to-back electrical outlets, data boxes, or unsealed duct and pipe penetrations inside sound-rated demising partitions.
+    unless: Non-acoustic interior partitions where speech privacy or noise separation is not required.
+    instead: Mandate staggering electrical/low-voltage boxes horizontally by at least one full stud bay (16-24 inches), wrap box backs with acoustic/intumescent putty pads, and detail resilient backing plus continuous acoustical sealant around every duct and conduit penetration.
+    why: "Sound obeys the weakest path (\"the flanking law\"): cutting two holes in the same stud bay leaves only air and plastic between rooms, turning expensive multi-layer drywall and acoustic batt insulation into wasted material."
+    proof: Field acoustic investigations (Acous Plan & MCS Consulting) show back-to-back boxes and uncaulked penetrations collapse wall isolation by 5 to 10+ dB, dragging an STC 50-52 partition down to ASTC 38-45 in ASTM E336 field tests.
+    src: https://mcsconsultingusa.com/articles/stc-rating-explained/
+  - id: ARCH-175
+    subdomain: concrete_construction_craft
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Detailing heavily reinforced concrete columns, transfer girders, or seismic beam-column joints in 2D CAD or Revit
+    forbid: NEVER pack multi-layer heavy rebar and lap splices into beam-column joints or shear wall boundary elements without verifying 3D physical bar diameters and aggregate clear spacing.
+    unless: Lightly reinforced flat slabs or footings with wide bar spacing (>6 inches) and no overlapping splice zones.
+    instead: Draw congested intersections to true outer-rib bar scale (including coupler sleeves and lap splices), verify clear spacing exceeds specified coarse aggregate size (e.g., 3/4 in.) plus vibrator clearance, and substitute mechanical couplers or Grade 80 HSR where lap bars choke the cage.
+    why: "2D lines have zero thickness, whereas actual deformed #11 bars, hooks, and double lap splices take up substantial volume; concrete that cannot flow through the steel cage traps air pockets that destroy bond strength and invite corrosion."
+    proof: STRUCTURE Magazine rebar constructability and high-strength reinforcement guides warn that 2D zero-thickness CAD drafting routinely hides congestion that blocks 3/4-in. aggregate consolidation, causing hidden voids, honeycombing, and lost concrete cover when forms strip.
+    src: https://www.structuremag.org/article/a-practical-guide-to-reviewing-rebar-shop-drawings/

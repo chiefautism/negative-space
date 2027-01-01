@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Business & Chapter 11 Bankruptcies
 focus: SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths
 stats:
-  total: 355
-  code_provable: 32
-  informal_only: 323
-  diamond_s3: 84
+  total: 357
+  code_provable: 33
+  informal_only: 324
+  diamond_s3: 85
 walls:
   - id: BIZ-135
     subdomain: startup_corp_dev_ma
@@ -1064,6 +1064,23 @@ walls:
     why: "Construction inflows lag front-loaded labor and material outflows (56 days average DSO vs. 30 days assumed), so plugging Project A's hole with Project B's cash masks a bleeding job on paper until one delayed draw triggers cascading insolvency across all active sites."
     proof: "Billd's 2025 National Subcontractor Market Report (800+ construction pros) found GCs assume 30-day pay while subs wait 56 days on average, 43% lack working capital for delays, and 35% pick and choose which invoices to pay; commercial roofer James McVeigh (Construction Liberation) documented how flying blind forces firms to rob Peter to pay Paul."
     src: https://www.constructiondive.com/news/subcontractors-cash-flow-profit-payment/746232/
+  - id: BIZ-435
+    subdomain: saas_revenue_recognition
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 02_working_capital_cash_crunch
+    stpa: wrong_regime
+    geo: global
+    role: controller_cfo
+    if: Evaluating cash balance spikes, CAC payback, and hiring capacity after closing upfront annual or multi-year subscription contracts
+    forbid: NEVER treat cash collected from annual or multi-year customer prepayments as earned run-rate revenue or expand fixed headcount burn against deferred revenue cash balances
+    unless: Zero-delivery-cost non-refundable transactional fees earned instantaneously at point of payment with zero ongoing service obligation
+    instead: Track Bookings, Cash Collections, Deferred Revenue liability burn-off, and ASC 606 GAAP Recognized Revenue on separate reconciled schedules, and gate fixed OpEx commitments to earned gross-margin run-rate and net retention rather than upfront cash spikes
+    why: Upfront prepayments are a cash loan from customers to fund 12 months of hosting, support, and delivery; mistaking liability cash for earned growth hides rising churn and forces an abrupt insolvency crunch when the deferred revenue pool drains
+    proof: "a16z and DualEntry SaaS finance analyses demonstrate that a $120,000 upfront annual contract creates a $120,000 balance-sheet liability with only $10,000/month recognized revenue; spending upfront cash as growth revenue triggers a 'deferred revenue cliff' when renewals or new bookings slow"
+    src: https://a16z.com/understanding-saas-why-the-pundits-have-it-wrong/
   - id: BIZ-140
     subdomain: startup_cash_flow_contingency
     tier: A
@@ -1528,6 +1545,24 @@ walls:
     why: Rapid hardware scaling creates a working-capital trap where cash is locked in factories and retail channel inventory months before sell-through settles; a single bank credit call forces an immediate fire-sale of IP below debt obligations
     proof: "Despite raising $10.3M and $20.3M on Kickstarter, Pebble relied on bank loans to bridge inventory and new product lines; when banks lost confidence and called in loans in late 2016, Fitbit bought only Pebble's software/IP for $23M—leaving debt and inventory behind, laying off ~60% of staff, and wiping out employee stock"
     src: https://www.businessinsider.com/fitbit-bought-pebble-for-23-million-2017-2
+  - id: BIZ-434
+    subdomain: cash_flow_forecasting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    stage: 02_working_capital_cash_crunch
+    stpa: omitted
+    geo: global
+    role: controller_cfo
+    if: Operating a fast-growing business with biweekly payroll/AP outflows and 30-to-60+ day customer payment terms
+    forbid: NEVER run hiring, inventory buys, or owner draws off the spot checking balance and monthly accrual P&L without a weekly updated 13-week direct cash-flow forecast
+    unless: Pure point-of-sale cash/card business with zero AR lag, minimal inventory, and >6 months unrestricted cash reserve
+    instead: Maintain a rolling 13-week direct cash-flow model anchored every Monday morning to cleared bank cash, realistic customer collection dates from the AR aging, scheduled payroll/AP runs, and a hard minimum cash floor
+    why: Accrual P&L books revenue at invoicing while growth inflates AR and payroll/vendor bills clear immediately; rapid revenue expansion mathematically consumes working capital faster than margins replenish it, bankrupting profitable companies before an accrual report flags trouble
+    proof: Python working-capital simulation (starting $100k cash, 15%/mo revenue growth from $100k/mo at 20% accrual margin, 80% in-month payroll/AP vs 60-day AR collection lag) shows -$72,000 cash in Month 2 despite $43,000 cumulative accrual profit, plunging to -$100,962 cash by Month 6 despite $175,074 cumulative accrual profit; Accordion 13-week cash-flow methodology
+    src: https://www.accordion.com/our-insights/knowledge/13-week-cash-flow-forecasting-guide/
   - id: BIZ-002
     subdomain: ar_hardware_unit_economics
     tier: S

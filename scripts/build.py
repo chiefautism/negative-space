@@ -297,6 +297,8 @@ def _emit_wall_fields(lines: list[str], x: dict, indent: str = "    ", include_s
         lines.append(f"{indent}stpa: {x['stpa']}")
     if x.get("geo"):
         lines.append(f"{indent}geo: {ystr(x['geo'])}")
+    if x.get("role"):
+        lines.append(f"{indent}role: {ystr(x['role'])}")
     if x.get("confirmations") and int(x["confirmations"]) > 1:
         lines.append(f"{indent}confirmations: {int(x['confirmations'])}")
     lines.append(f"{indent}if: {ystr(x['if'])}")
@@ -448,6 +450,8 @@ def main() -> None:
     with_unless = 0
     with_instead = 0
     with_geo = 0
+    with_role = 0
+    unique_roles: set[str] = set()
     multi_confirmed = 0
 
     for p in domain_files:
@@ -476,6 +480,9 @@ def main() -> None:
                 with_instead += 1
             if w.get("geo"):
                 with_geo += 1
+            if w.get("role"):
+                with_role += 1
+                unique_roles.add(str(w["role"]))
             if int(w.get("confirmations", 1)) > 1:
                 multi_confirmed += 1
             unique_urls.add(w["src"])
@@ -503,7 +510,7 @@ def main() -> None:
     idx_lines = [
         "# negative-space — Compact Always-On Domain Index (<170 lines)",
         "# Pure YAML data repo: grep data/domains/<domain>.yaml or trees/<domain>.yaml directly (zero CLI, zero install).",
-        "version: 5.2.0",
+        "version: 5.3.0",
         "stats:",
         f"  total_walls: {total}",
         f"  code_provable: {cp_count}",
@@ -514,6 +521,8 @@ def main() -> None:
         f"  with_unless_boundary: {with_unless}",
         f"  with_instead_escape: {with_instead}",
         f"  with_geo_tag: {with_geo}",
+        f"  with_role_tag: {with_role}",
+        f"  unique_roles: {len(unique_roles)}",
         f"  multi_source_confirmed: {multi_confirmed}",
         f"  layer0_oracles: {oracle_count}",
         f"  oracle_tools: {oracle_tools_count}",
@@ -703,6 +712,8 @@ def main() -> None:
         extra_badges.append(f"**`{with_instead:,}`** `instead:` structural escapes")
     if with_geo:
         extra_badges.append(f"**`{with_geo:,}`** `geo:` regional/market daily-ops tags")
+    if with_role:
+        extra_badges.append(f"**`{with_role:,}`** `role:` profession craft tags ({len(unique_roles)} roles)")
     extra_line = (" · " + " · ".join(extra_badges)) if extra_badges else ""
 
     readme = [
@@ -756,8 +767,9 @@ def main() -> None:
         "# 1. Check Layer 0 deterministic CLI oracles FIRST",
         "rg -i -C 3 \"reentrancy|sql|migration|unsafe|shell\" data/oracles.yaml | head -n 45",
         "",
-        "# 2. Grep any domain YAML directly (or filter by market/region via geo: CN / JP / KR / DE / EU / BR / IN / SEA / UAE / KSA / US)",
+        "# 2. Grep any domain YAML directly (or filter by profession via role: or market/region via geo:)",
         "rg -i -C 5 \"fiat-shamir|frozen heart|nonce\" data/domains/cryptography_math_protocols.yaml",
+        "rg -i -C 5 \"role: (electrician|plumber|cnc_machinist|chef|er_nurse|trucker|trial_lawyer|sre)\" data/domains/ | head -n 90",
         "rg -i -C 5 \"geo: (CN|JP|KR|DE|EU|BR|IN|SEA|UAE|KSA)\" data/domains/ | head -n 90",
         "rg -i -C 5 \"waitlist|subscription|churn\" data/domains/sales.yaml | head -n 80",
         "head -n 90 data/domains/defi_web3_smart_contracts.yaml",
@@ -847,14 +859,14 @@ def main() -> None:
         "",
         "## Verification & License",
         "",
-        "Run `python3 scripts/verify.py` to enforce 100% valid YAML parsing across all 85 domain files, `data/oracles.yaml`, `data/index.yaml`, and `trees/*.yaml`, strict epistemic `proof_mode` / `harness` tagging, zero Captain-Obvious (`surprisal=1`) leaks, zero Wikipedia leaks, zero static-oracle leaks, anti-injection Unicode/HTML hygiene, unique IDs, and 100% link parity across `EPISTEMIC_AUDIT.md`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).",
+        "Run `python3 scripts/verify.py` to enforce 100% valid YAML parsing across all 85 domain files, `data/oracles.yaml`, `data/index.yaml`, and `trees/*.yaml`, strict epistemic `proof_mode` / `harness` tagging, sorted surprisal tiers (`S3 -> S2 -> S1`), zero Wikipedia leaks, zero static-oracle leaks, anti-injection Unicode/HTML hygiene, unique IDs, and 100% link parity across `EPISTEMIC_AUDIT.md`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).",
     ]
     (ROOT / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
 
     print(
         f"REBUILT PURE-YAML CORPUS: {total:,} 100% primary-blood walls across {len(domain_docs)} YAML files "
         f"({cp_count:,} code_provable [{cp_pct}%] + {inf_count:,} informal_only [{inf_pct}%] | {s3_count:,} Diamond S3 | "
-        f"unless:{with_unless} | instead:{with_instead} | geo:{with_geo} | multi:{multi_confirmed}) + "
+        f"unless:{with_unless} | instead:{with_instead} | geo:{with_geo} | role:{with_role} ({len(unique_roles)} roles) | multi:{multi_confirmed}) + "
         f"{oracle_count:,} Layer-0 oracles across {oracle_tools_count} tools + {len(built_trees)} YAML trees ({len(unique_urls):,} unique URLs)"
     )
 

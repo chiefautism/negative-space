@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Food Safety, Agriculture & Ecology
 focus: Monoculture collapse, FDA food recalls, botulism & invasive species
 stats:
-  total: 164
+  total: 182
   code_provable: 1
-  informal_only: 163
-  diamond_s3: 18
+  informal_only: 181
+  diamond_s3: 24
 walls:
   - id: AGRI-252
     subdomain: fisheries_stock_assessment
@@ -163,6 +163,66 @@ walls:
     why: Rapid host mortality penalizes hyper-virulent viral strains in vector-borne transmission; natural selection simultaneously favors attenuated viral variants that keep hosts infectious longer and selects for host genetic resistance, eroding control efficacy and forcing sequential introductions of new agents.
     proof: "1950 CSIRO release of myxoma virus against European rabbits (Oryctolagus cuniculus) in Australia: initial ~99.8% mortality eroded rapidly via co-evolution of rabbit genetic resistance and attenuated field virus strains that prolonged host survival for vector spread, forcing later releases of Rabbit Haemorrhagic Disease Virus (RHDV) (CSIRO / PestSmart)."
     src: https://www.csiro.au/en/research/animals/pests/biological-control-of-rabbits
+  - id: AGRI-263
+    subdomain: crop_protection_spraying
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: Spraying herbicides or volatile growth-regulator formulations near dawn, dusk, or clear calm nights when surface wind is dead calm (0-3 mph)
+    forbid: NEVER spray when wind is dead calm (0-3 mph) under the rookie assumption that zero wind means zero spray drift
+    unless: Verified vertical atmospheric mixing (confirmed by smoke/dust rising and dispersing upward with steady >=3 mph wind) or non-volatile soil-incorporated granules
+    instead: Wait until morning thermal mixing breaks the surface inversion (smoke rises vertically rather than hanging flat) and spray in a steady 3-10 mph crosswind blowing away from sensitive crops
+    why: "Dead-calm clear evenings and early mornings trap a cold dense air layer under warmer air above, halting vertical dispersion so fine <100-micron droplets and volatilized herbicide vapors float intact horizontally for miles before settling onto neighbors' fields."
+    proof: NDSU Extension (AE1705) and UNL CropWatch document that <100-micron spray droplets and volatilized vapors trapped in nocturnal/early-morning temperature inversions travel thousands of feet to miles off-target under 0-3 mph winds.
+    src: https://www.ndsu.edu/agriculture/extension/publications/understanding-air-temperature-inversions-relating-pesticide-drift
+  - id: AGRI-269
+    subdomain: bottling_stabilization
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: winemaker
+    if: Stabilizing an off-dry or back-sweetened wine for bottling that previously underwent malolactic fermentation (MLF) or lacks sterile filtration
+    forbid: NEVER add potassium sorbate to any wine that has undergone malolactic fermentation or still contains viable lactic acid bacteria
+    unless: Never in MLF-positive wines; sorbate is restricted strictly to non-MLF wines maintained with sufficient molecular SO2 to keep all lactic bacteria completely dormant
+    instead: Verify MLF status and use sterile membrane filtration (<=0.45 micron), Velcorin, or lysozyme + adequate molecular SO2 to stabilize residual sugar without sorbate
+    why: Sorbic acid inhibits yeast only and does not kill lactic acid bacteria like Oenococcus or Lactobacillus, which metabolize sorbate and react with ethanol to form 2-ethoxyhexa-3,5-diene—an irreversible, intensely pungent crushed-geranium-leaf taint.
+    proof: "AWRI pre-packaging microbiological stabilisation guidelines document that lactic acid bacteria convert sorbic acid into 2-ethoxyhexa-3,5-diene ('geranium taint'), rendering the bottled wine unsaleable."
+    src: https://www.awri.com.au/industry_support/winemaking_resources/storage-and-packaging/pre-packaging-preparation/microbiological-stabilisation/
+  - id: AGRI-272
+    subdomain: orchard_frost_protection
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: Running overhead sprinklers to coat orchard blossoms or vineyard buds in protective ice during a spring radiation frost as the sun rises and air reaches 32 F (0 C)
+    forbid: NEVER turn off overhead frost sprinklers as soon as sunrise pushes air temperature above 32 F while solid ice still encases the buds
+    unless: Wet-bulb temperature has risen safely above the critical bud-kill threshold AND ice is already actively sloughing off in liquid meltwater
+    instead: Keep sprinklers running continuously until clear water is dripping freely and all structural ice on the buds and trellis wires has visibly melted naturally
+    why: Stopping water flow while ice remains triggers rapid evaporation and sublimation in dry morning air, pulling latent heat out of the tissue and plunging bud temperatures 5-10 F below ambient air—killing the crop worse than running no water at all.
+    proof: Rutgers Cooperative Extension (E363) documents that shutting off overhead frost irrigation before ice melts causes evaporative cooling that drops plant tissue temperatures 5-10 F below air temperature, destroying buds.
+    src: https://extension.rutgers.edu/e363
+  - id: AGRI-275
+    subdomain: livestock_manure_safety
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: Agitating or pumping an enclosed or under-barn livestock manure pit, or seeing a coworker collapse near a pit opening
+    forbid: NEVER rely on the rotten-egg smell to judge H2S safety during manure agitation, and NEVER climb into a pit unprotected to rescue a fallen coworker
+    unless: Open outdoor lagoons with zero enclosed headspaces and personnel staying strictly upwind with continuous gas monitoring
+    instead: Run full mechanical barn ventilation and evacuate livestock/workers during agitation, wear a calibrated 4-gas monitor, and call emergency services or use SCBA + winch retrieval from outside for any rescue
+    why: Agitation releases massive bursts of heavier-than-air hydrogen sulfide (H2S) that paralyzes the human olfactory nerve above ~100 ppm—making the rotten-egg odor vanish right before instant respiratory collapse—and turning unequipped rescuers into multiple-fatality victims.
+    proof: CDC/NIOSH Alert (93-114) and Ohio State Ag Safety bulletins report H2S >100 ppm causes instant olfactory paralysis and rapid unconsciousness, with most manure-pit fatalities involving multiple would-be rescuers overcome in seconds.
+    src: https://agsafety.osu.edu/newsletter/ag-safety-stat/safety-through-seasons-2021/manure-pit-safety
   - id: AGRI-097
     subdomain: detritivore_bed_management
     tier: A
@@ -207,6 +267,36 @@ walls:
     why: Margin-stressed suppliers can run unregistered satellite plants completely invisible to state and federal inspection schedules while state regulators and corporate executives ignore internal whistleblower warnings until an interstate outbreak forces external intervention.
     proof: "PCA 10-Year Sentencing Retrospective (Food Safety News, Sept 22, 2025; 2008–2009 outbreak): whistleblower Kenneth Kendrick reported rat infestations and water leaks at PCA's Plainview, TX facility in 2006, revealing a second unregistered PCA plant operating outside regulatory oversight until STOP Foodborne Illness routed him to FDA investigators in 2009 after 714 confirmed illnesses and 9 deaths."
     src: https://www.foodsafetynews.com/2025/09/ten-years-later-how-the-pca-sentencing-changed-food-safety-justice-or-didnt/
+  - id: AGRI-268
+    subdomain: wine_chemistry_sulfites
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: winemaker
+    if: Managing antimicrobial sulfite protection in aging or pre-bottling wine across lots with different pH values (e.g., pH 3.2 vs. pH 3.8)
+    forbid: "NEVER dose or trust a fixed blanket Free SO2 target (like '30 ppm Free SO2 across all reds') without adjusting for wine pH"
+    unless: Active malolactic fermentation in progress where high molecular SO2 is deliberately withheld until MLF completes
+    instead: Measure exact pH alongside Free SO2 and calculate target additions using the Henderson-Hasselbalch equilibrium (pKa 1.81) to hit ~0.5 mg/L molecular SO2 for reds and ~0.8 mg/L for whites
+    why: Only the tiny uncharged molecular SO2 fraction kills microbes, and its share drops tenfold per pH unit rise—so 30 ppm Free SO2 gives strong protection at pH 3.3 but leaves a pH 3.8 wine practically unprotected at <0.3 mg/L molecular SO2.
+    proof: AWRI molecular SO2 reference tables (s1886) show 0.5 mg/L molecular SO2 requires only 14 mg/L Free SO2 at pH 3.30 versus 44 mg/L at pH 3.80 and 69 mg/L at pH 4.00 using Molecular SO2 = Free SO2 / (1 + 10^(pH - 1.81)).
+    src: https://www.awri.com.au/s1886/
+  - id: AGRI-270
+    subdomain: sulfide_remediation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: winemaker
+    if: A wine shows reductive onion, garlic, rubber, or cabbage aromas rather than pure rotten-egg H2S
+    forbid: "DO NOT blindly splash-rack to 'air out' reductive thiols or dump copper sulfate into the tank without first running a diagnostic trial"
+    unless: Verified pure H2S early in active fermentation where timely aeration or nitrogen feeding strips volatile H2S before mercaptans or disulfides form
+    instead: Run a Cu/Cd sensory bench diagnostic first; if disulfides are present, treat with ascorbic acid plus SO2 to reduce disulfides back to reactive mercaptans before running minimal bench trials of copper sulfate
+    why: Oxygen converts reactive -SH mercaptans into disulfides that will NOT react with copper sulfate, so blind aeration locks in the fault while blind copper overdosing leaves residual copper that triggers metallic haze, oxidation, and light-struck off-flavors.
+    proof: AWRI sensory diagnostic protocols explain that aerating mercaptans forms copper-unreactive disulfides, requiring ascorbic acid + SO2 reduction back to R-SH before controlled CuSO4 bench fining to avoid copper casse and premature oxidation.
+    src: https://www.awri.com.au/industry_support/winemaking_resources/sensory_assessment/diagnostic_test/
   - id: AGRI-003
     subdomain: baking-chemistry
     tier: S
@@ -856,6 +946,66 @@ walls:
     why: Sparrows shift to insects like locusts and rice borers during the summer growing season; wiping out the avian predator unleashes explosive herbivorous insect swarms just as planners confiscate extra grain on the false assumption that fewer birds equal larger surpluses, compounding ecological crop failure into mass famine.
     proof: "1958-1960 Chinese Four Pests campaign (Eyal Frank et al., UChicago EPIC / NBER 2025): ~2 billion sparrows were killed; resulting locust and rice-borer outbreaks plus procurement feedback accounted for ~20% of the Great Famine's crop-output drop, ~2 million deaths, and ~400,000 lost births, forcing Mao to drop sparrows for bedbugs in 1960 and import 250,000 sparrows from the Soviet Union."
     src: https://climate.uchicago.edu/news/how-the-persecution-of-sparrows-killed-2m-people/
+  - id: AGRI-262
+    subdomain: soil_tillage_agronomy
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: Clay or silty-clay soil at tillage or planting depth is at or above field capacity and rolls into a continuous ribbon or slicks under hand pressure
+    forbid: DO NOT pull heavy tillage implements, grain carts, or planters onto wet clay fields just to hit a calendar planting window
+    unless: Sandy or coarse-textured soils, or frozen ground thick enough to carry full axle loads without rutting
+    instead: Check subsoil moisture at 6 to 12 inches with a spade or probe (ribbon test), stay off until pore air returns, and lower tire pressure or confine traffic to tramlines if urgent
+    why: Water is incompressible and lubricates clay platelets so heavy axle loads collapse macropores on the very first pass, creating smeared furrow sidewalls and a dense subsurface plow-pan that chokes root penetration and drainage for years.
+    proof: Iowa State University Extension and Purdue Extension (AY-221) document that ~80% of total soil compaction occurs on the first wheel pass over wet soil at or above field capacity, and deep tillage on wet clay creates worse secondary compaction pans.
+    src: https://crops.extension.iastate.edu/encyclopedia/wet-soils-vulnerable-compaction
+  - id: AGRI-267
+    subdomain: barrel_sanitation_microbiology
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: winemaker
+    if: An oak barrel previously held wine with elevated volatile phenols (4-EP/4-EG) or confirmed Brettanomyces bruxellensis contamination
+    forbid: DO NOT rinse a Brett-history barrel with cold water and a light SO2 gas/solution and refill it with clean wine
+    unless: Barrel is permanently dedicated to an isolated Brett-tolerant program or culled out of the clean winery
+    instead: Quarantine Brett-positive barrels out of clean lots, or strip tartrates and heat-penetrate the wood with >80-82 C hot water/steam cycles (or validated ozone/microwave treatment) and verify before any reuse
+    why: Wine and Brettanomyces cells penetrate up to 8 mm deep into porous oak staves and behind tartrate deposits, completely shielded from cold rinses and brief surface SO2, allowing surviving cells to inoculate every subsequent vintage with barnyard/medicinal 4-EP taint.
+    proof: AWRI barrel sanitation technical bulletins (s2117) report that wine and spoilage microbes soak up to 8 mm into oak stave wood, requiring 60-82 C hot water/steam to dissolve tartrates and achieve thermal kill rather than cold rinsing alone.
+    src: https://www.awri.com.au/s2117/
+  - id: AGRI-273
+    subdomain: forage_hay_storage
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: Hay is baled above 18-20% moisture or a stored stack reaches 150-190 F internal core temperature during the first 4-6 weeks
+    forbid: DO NOT bale large hay bales above 18% moisture without preservative, and NEVER pull apart or disturb a >190 F heating stack without fire suppression on standby
+    unless: Validated propionic-acid preservative applied accurately for slightly damp hay (20-25% moisture) or small square bales stored loosely with open airflow under 20% moisture
+    instead: Probe bale core moisture before baling (<15-18% for large bales), monitor core temps daily for 6 weeks, call the fire department at 175-190 F, and soak hot pockets before moving any bales
+    why: Plant respiration and thermophilic bacteria push core heat past 130-140 F where exothermic Maillard/carbonization reactions take over and form glowing charcoal pockets; tearing open a >190 F stack floods trapped embers and flammable gases with oxygen, causing instant flash ignition.
+    proof: University of Minnesota Extension and Purdue Pest & Crop guides state large bales must be <=15-18% moisture, 175-190 F signals imminent fire requiring the fire department, and disturbing >190 F bales causes instant open flaming.
+    src: https://extension.umn.edu/agriculture/animals-and-livestock/horse/preventing-hay-fires
+  - id: AGRI-274
+    subdomain: forage_silo_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: A forage silo has been filled with fresh silage within the past 4 to 6 weeks, especially during the first 12 to 60 hours
+    forbid: NEVER enter a freshly filled silo, chute, or adjacent feed room without running blowers and testing air during the first 4-6 weeks after filling
+    unless: Entry strictly required for mechanical failure after running high-volume silo blower 15-45 minutes, verifying multi-gas/NO2 meter zeroing, and wearing SCBA with external observer
+    instead: Keep everyone out during the first 4-6 weeks (especially hours 12-60), run the silo blower for 15-45 minutes before and during any mandatory entry, test gas levels, and wear SCBA with lifeline
+    why: Forage fermentation releases heavier-than-air nitrogen dioxide (NO2) peaking at 12-60 hours that pools on the silage and spills down chutes; inhaled NO2 reacts with lung moisture to form nitric acid, causing fatal delayed pulmonary edema hours after exposure.
+    proof: CDC/NIOSH Alert (93-114) documents nitrogen dioxide silo gas peaking within 12-60 hours and remaining hazardous for weeks, forming nitric acid in the lungs and causing lethal delayed pulmonary edema.
+    src: https://archive.cdc.gov/www_cdc_gov/niosh/updates/93-114.html
   - id: AGRI-029
     subdomain: cookware-maintenance
     tier: A
@@ -1758,6 +1908,51 @@ walls:
     why: Acidic chemical rumenitis destroys the mucosal barrier and enriches thiaminase-producing bacteria, so cattle that survive the initial shock often suffer delayed thiamine-deficiency polioencephalomalacia, fatal fungal rumen wall invasion at days 3–5, or portal Fusobacterium translocation producing lethal liver abscesses weeks later.
     proof: Constable (Merck Veterinary Manual 2022/2026) reports that unadapted cattle can die from 10 kg of ground grain, notes ruminal thiaminase overproduction requires 5–10 mg/kg IM/IV thiamine q3h, and warns of fatal mycotic rumenitis relapse in 3–5 days; Bowen (OSU Small Ruminant Team, 2021) documents delayed Fusobacterium necrophorum hepatic abscesses and chronic laminitis weeks to months later.
     src: https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants
+  - id: AGRI-265
+    subdomain: viticulture_harvest_decisions
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: winemaker
+    if: Scheduling red winegrape harvest during warm seasons when refractometer Brix hits target sugar (e.g., 24-25 Brix) while berry acidity is dropping or seeds remain green
+    forbid: DO NOT call the pick strictly off a Brix refractometer reading without chewing skins and seeds and checking pH/TA balance
+    unless: Sparkling base or neutral bulk white lots harvested early strictly for low potential alcohol and high natural malic acidity
+    instead: Walk blocks to taste berry pulp, chew seeds for nutty brown lignification and soft skin tannins, and track pH/TA alongside Brix (and tannin assays where available) to balance flavor maturity against rising pH
+    why: Sugar accumulation decouples from phenolic ripeness in warm vintages, so picking strictly on Brix either locks in bitter green seed tannins or—if left hanging blindly—spikes alcohol and pH above 3.8 where color destabilizes and spoilage microbes thrive.
+    proof: UC Davis RAVE / Wine Business Monthly (article 48466) and IVES Technical Reviews (article 8079) document sugar-phenolic decoupling and the need to pair sensory berry/seed assessment and Adams-Harbertson phenolic assays with pH/TA rather than relying on Brix alone.
+    src: https://www.winebusiness.com/wbm/article/48466
+  - id: AGRI-271
+    subdomain: fermentation_management
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: winemaker
+    if: Alcoholic fermentation stalls or turns sluggish past halfway through sugar depletion (<5 Brix or >8-10% ABV)
+    forbid: NEVER dump diammonium phosphate (DAP) into a stuck or late-stage fermentation (>8-10% ABV) hoping to wake up exhausted yeast
+    unless: Early fermentation (from inoculation up to 1/3 sugar depletion) when yeast cells are actively dividing and YAN testing confirms a nitrogen deficit
+    instead: Check YAN early and split DAP additions before 1/3 sugar depletion; for a late stuck ferment, rack off toxic lees, use organic yeast hulls/complex nutrients, and re-inoculate with an alcohol-acclimated rescue starter
+    why: Once ethanol exceeds ~8-10%, Saccharomyces cerevisiae can no longer transport inorganic ammonium across its membrane, so late DAP sits unused in the wine where it feeds spoilage bacteria, Brettanomyces, and urea/ethyl carbamate precursors.
+    proof: AWRI fermentation management guidance (s1466) and UC Davis Problem Fermentations guides warn that late-stage DAP cannot be assimilated by stressed yeast and instead fuels microbial spoilage while increasing residual nitrogen hazards.
+    src: https://www.awri.com.au/s1466/
+  - id: AGRI-278
+    subdomain: viticulture_orchard_pruning
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: Dormant-pruning grapevines or stone-fruit orchards while rain is falling or forecast within 24-48 hours
+    forbid: DO NOT make final pruning cuts on grapevines or susceptible orchard trees during rain or immediately ahead of incoming winter rainstorms
+    unless: Early mechanical pre-pruning (leaving long sacrificial canes/stubs for later dry-weather hand finish) or immediate certified wound sealant/fungicide application on every cut
+    instead: Watch the 48-hour forecast, delay final hand pruning until dry late-dormant weather (or double-prune leaving sacrificial stubs early), and apply registered wound protectants immediately if rain cannot be avoided
+    why: Rain triggers Eutypa lata and trunk-canker fruiting bodies to eject airborne ascospores that land directly on fresh xylem pruning wounds and get drawn into vascular tissue, killing spurs and cordons progressively over years.
+    proof: UC ANR / UC IPM Eutypa Dieback guidelines document that rain releases airborne spores that infect fresh pruning wounds (most vulnerable immediately after cutting, declining over 2-4 weeks) and recommend late pruning or double pruning.
+    src: https://ipm.ucanr.edu/agriculture/grape/eutypa-dieback/
   - id: AGRI-056
     subdomain: ground_meat_color_vs_temp
     tier: B
@@ -1813,3 +2008,78 @@ walls:
     why: "A 3-week window is too short to finish or market livestock (which requires ~5 months) yet legally disqualifies farmers from Livestock Welfare Disposal compensation, while recommending high-fibre ruminant feeds like brewers' grain for monogastric pigs creates nutritional failure and bank-credit paralysis."
     proof: "UK Parliamentary Ombudsman HC 165 (2007): Defra's 3 May 2001 swill ban (effective 24 May 2001, 3-week phase-in) excluded ~93 swill feeders (82,000-130,000 pigs) from the Livestock (Welfare) Disposal Scheme while suggesting ruminant-only brewers' grain; by mid-2002, 42 of 92 tracked operators had exited pig keeping."
     src: https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/250386/0165.pdf
+  - id: AGRI-264
+    subdomain: grain_storage_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: A grain bin stops flowing during unloading or shows crusted, moldy, or clumped grain along the surface or walls
+    forbid: "NEVER enter a grain bin while an unloading auger is running or step onto a suspected crusted grain bridge to 'walk it down'"
+    unless: Never—zero exceptions for entering on top of flowing grain or unsupported bridged crusts; external mechanical probing or locked-out vacuum extraction must be used
+    instead: Shut off and lock out/tag out (LOTO) all unloading augers first, break crusted bridges from outside the hatch with a long pole, and only enter with a harness, lifeline, observer, and atmosphere check
+    why: Flowing grain acts like quicksand pulling a person waist-deep in 11-15 seconds and generating over 1,000-2,000 lb of side friction, while bridged crust looks solid overhead yet hides a hollow void underneath that collapses instantly.
+    proof: NIOSH Alert and Purdue University Agricultural Confined Spaces reports (2025 Summary) document engulfment to waist depth in 11-15 seconds and full submersion in under 60 seconds, requiring >1,000-2,000 lb pull force once buried.
+    src: https://www.purdue.edu/engineering/abe/agconfinespaces/wp-content/uploads/2026/07/2025-Summary-of-Confined-Spaces.pdf
+  - id: AGRI-277
+    subdomain: fertilizer_nh3_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: Hitching, transferring, bleeding hoses, or applying pressurized anhydrous ammonia (NH3) nurse tanks in the field
+    forbid: "NEVER crack an NH3 valve or hitch a nurse tank without checking that the tank's 5-gallon emergency water supply is full, clean, and unfrozen and carrying personal eyewash"
+    unless: Dry granular/urea or liquid UAN nitrogen applications that do not involve pressurized anhydrous ammonia
+    instead: Inspect hoses/relief valves, stand upwind wearing unvented chemical goggles and gauntlet gloves, verify 5 gallons of fresh liquid water on both nurse tank and applicator plus pocket squeeze-bottle eyewash, and flush 15+ minutes on contact
+    why: Liquid NH3 boils at -28 F and is violently hygroscopic, instantly ripping moisture from eyes, skin, and respiratory mucosa to cause simultaneous deep caustic liquefaction burns and cryogenic freeze injury within seconds.
+    proof: Iowa State University Extension and NDSU Extension anhydrous ammonia safety guides require at least 5 gallons of clean unfrozen water mounted on nurse tanks and immediate 15-minute continuous flushing to stop hygroscopic caustic burns.
+    src: https://crops.extension.iastate.edu/post/staying-safe-during-anhydrous-ammonia-season
+  - id: AGRI-279
+    subdomain: cellar_co2_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: winemaker
+    if: Working around active alcoholic fermentations in enclosed cellars, tank pits, sumps, or leaning over open-top fermenters during punch-downs
+    forbid: NEVER enter an unventilated fermentation room, sump pit, or recently emptied tank—or lean head-first over an actively fermenting open-top tank—without verifying CO2 clearance
+    unless: Outdoor crush pads with unrestricted cross-breeze above tank rims and confirmed safe oxygen/CO2 monitor readings prior to any vessel entry
+    instead: Run low-level floor exhaust fans continuously during crush, rely on low-mounted calibrated CO2 alarms, blow fresh air to the bottom of tanks/pits, and test atmosphere with a gas meter before any entry
+    why: Each liter of fermenting must produces dozens of liters of odorless, heavier-than-air CO2 that pools silently in low cellars, sumps, and tank bottoms, displacing oxygen and causing sudden unconsciousness in under a minute without warning.
+    proof: Ontario Ministry of Labour hazard alert on wine-making establishments warns that odorless, heavier-than-air fermentation CO2 accumulates in low cellars and tank pits, causing rapid asphyxiation above the 5,000 ppm TWA / high short-term limits and fatal rescue chains.
+    src: https://www.ontario.ca/page/alert-brew-premise-wine-making-establishments-hazardous-carbon-dioxide-concentrations
+  - id: AGRI-266
+    subdomain: cellar_aging_management
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: winemaker
+    if: Wine barrels or storage tanks develop headspace (ullage) from evaporation, temperature contraction, or partial racking during aging
+    forbid: NEVER leave wine barrels or variable-capacity tanks untopped with air headspace for weeks between cellar checks
+    unless: Intentional flor-sherry biological veil aging or deliberate oxidative madeira/rancio styles where controlled ullage is the target process
+    instead: Top barrels on a strict schedule (weekly to biweekly depending on cellar humidity) with sound, sulfited topping wine, or transfer remaining partial volumes into right-sized topped vessels purged with inert gas
+    why: Even a thin air interface at the bung feeds aerobic Acetobacter and film yeasts, rapidly oxidizing ethanol into acetic acid (volatile acidity) and ethyl acetate while stripping free SO2 and opening the door to Brettanomyces blooms.
+    proof: Australian Wine Research Institute (AWRI) barrel management guidance (s2117) notes that oxygen ingress across ullage headspace depletes free SO2 buffering and directly drives Acetobacter acetic acid (VA) spikes and Brettanomyces proliferation.
+    src: https://www.awri.com.au/s2117/
+  - id: AGRI-276
+    subdomain: spray_tank_chemistry
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: farmer
+    if: Tank-mixing multiple herbicides, fungicides, liquid fertilizers, or adjuvants for a field spray pass
+    forbid: DO NOT pour emulsifiable concentrates, oils, or surfactants into a spray tank before dry wettable powders/granules or skip a quart jar test on unfamiliar mixes
+    unless: Single-product tank fills or explicit product-label mixing orders that supersede the generic WALES sequence
+    instead: Fill the tank half full, start agitation, perform a proportional quart jar test first on new combinations, and follow the label or WALES order (Wettable/dry powders -> Agitate -> Liquid flowables -> Emulsifiable concentrates -> Surfactants)
+    why: Adding oils or surfactants before dry powders coats granules in hydrophobic film or reacts with concentrated fertilizers, turning a full 1,000-gallon spray load into cottage-cheese sludge that plugs every nozzle and ruins the batch.
+    proof: Virginia Cooperative Extension (BSE-351) details how skipping proportional quart jar tests and violating WALES mixing sequence causes physical curdling, precipitates, oily layering, and clogged spray booms.
+    src: https://www.pubs.ext.vt.edu/BSE/bse-351/bse-351.html

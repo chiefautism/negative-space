@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Naval Architecture & Shipping
 focus: Free surface effect, parametric rolling, bow-door capsizing & Vasa stability
 stats:
-  total: 147
-  code_provable: 30
-  informal_only: 117
-  diamond_s3: 41
+  total: 164
+  code_provable: 33
+  informal_only: 131
+  diamond_s3: 46
 walls:
   - id: SHIP-097
     subdomain: fixed_ballast_freeboard_erosion
@@ -140,6 +140,38 @@ walls:
     why: As wave crests and troughs pass amidships on flared hulls, waterplane area and GM oscillate dramatically twice per roll cycle; this Mathieu-type parametric excitation pumps tiny roll angles into 20-40 degree violent rolls within five cycles even in dead-ahead seas.
     proof: "APL China (Oct 1998, C11 post-Panamax): while hove-to in head seas, 4-degree pitch plus a small rudder excitation grew to >30-degree rolls in 5 cycles (reaching 35-40 degrees) with 35-80% higher cross-deck accelerations; CMA CGM G. Washington (MAIB 2020, 20 Jan 2018): 20-degree parametric rolls collapsed 3 bays and lost 137 containers overboard (+85 damaged) while the bridge team was unaware of Octopus tool predictions."
     src: https://www.steamshipmutual.com/publications/articles/paramet_roll
+  - id: SHIP-218
+    subdomain: bridge_navigation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: mariner
+    if: Pushing normal sea speed through shallow approaches, dredged channels, or confined waterways where static depth looks slightly above draft
+    forbid: NEVER rely on static draft and charted depth alone in shallow or confined channels without cutting speed to curb V-squared hydrodynamic squat
+    unless: Deep-water transits where water depth exceeds 2.5 times maximum static draft and channel width exceeds 8 times vessel beam.
+    instead: Calculate dynamic UKC using Barrass squat (Cb*V^2/100 open shallow, Cb*V^2/50 confined canal) and drop speed early before entering shallow bars so bodily sinkage and bow/stern trim drop quadratically
+    why: Accelerated Bernoulli flow under the hull drops bottom pressure so squat scales with speed squared (doubling speed quadruples squat) and doubles again in narrow channels, erasing seemingly safe static clearances within seconds.
+    proof: Dr. C. B. Barrass empirical squat formulas and MAIB MV Seatruck Performance (2019), where 14.5 kt in Carlingford Lough produced ~1.4 m squat on a 5.5 m static draft, cutting dynamic UKC to 0.1 m and grounding the vessel; MAIB QE2 (1992) grounded with >=2.7 ft bow squat at high speed.
+    src: https://maritime-executive.com/article/maib-shallow-water-effects-contributed-to-ro-ro-s-grounding
+  - id: SHIP-221
+    subdomain: vessel_stability
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: mariner
+    if: Managing fuel, ballast, fish holds, or deck water across wide double-bottom tanks or unpartitioned compartments during heavy weather or lifting
+    forbid: NEVER leave wide unbaffled fuel/ballast tanks partially slack simultaneously or allow trapped meltwater/seawater to pool across an unpartitioned deck or hold
+    unless: "Dedicated anti-roll flume tanks engineered specifically into the vessel's approved intact stability booklet."
+    instead: Keep tanks either 100% pressed up or stripped dry one pair at a time, maintain centerline longitudinal divisions/baffles intact, and keep scuppers and hold bilge strums clear so free water drains immediately
+    why: Free-surface metacentric height loss scales with tank length times beam cubed (L*B^3/12); a single wide slack tank or flooded cargo deck shifts the virtual center of gravity laterally on every roll, whereas halving tank beam with one centerline baffle cuts free-surface loss by 75% (factor of 4).
+    proof: WorkSafeBC marine stability physics and NTSB SS El Faro investigation (33 fatalities, 2015), where progressive seawater flooding across cargo decks created massive free-surface effect that destroyed righting levers (GZ) and accelerated capsize.
+    src: https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf
   - id: SHIP-043
     subdomain: maritime_wrongful_death_preemption
     tier: S
@@ -463,6 +495,51 @@ walls:
     why: "Water entering an open deck scuttle floats and breaks loose wheeled cargo inside the hold, which batters and shears unarmored pressurized fire-main pipes—converting the ship's own firefighting pumps into high-rate internal flooding pumps."
     proof: "SS El Faro (October 1, 2015; NTSB/MAR-17/01): green water pooled on the second deck, poured through an open scuttle into Cargo Hold No. 3, and floated poorly lashed vehicles that broke free and ruptured the fire main, accelerating internal flooding (all 33 crew lost)."
     src: https://professionalmariner.com/ntsbs-el-faro-findings-emphasize-captains-errors-as-risk-increased/
+  - id: SHIP-219
+    subdomain: mooring_deck_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: Working near tensioned synthetic or jacketed HMPE/UHMPE mooring lines with elastic tails during berthing, surging, or 50+ knot gusts
+    forbid: NEVER step into a line bight, stand inside deck-painted safe zones beside tensioned HMPE lines with tails, or trust intact outer jackets as proof of core strength
+    unless: Lines are completely slack on deck with zero winch brake load and no vessel surge or tug wash acting on the berth.
+    instead: Treat the entire mooring deck around tensioned lines with tails as live snap-back territory, clear crew behind shielded bulkheads once load comes on, and track bend D:d ratios and cyclic hours for internal axial compression fatigue
+    why: Adding long synthetic tails to low-stretch HMPE stores massive elastic energy that whips snapped bights vertically and sideways outside straight-line zones, while tight drum/bitt bends crush inner HMPE fibers into kink bands invisible beneath an intact braided jacket.
+    proof: MAIB Report 13/2017 (LNG carrier Zarga) documented a deck officer severely injured inside a marked safe area when a jacketed UHMPE line with synthetic tail parted far below MBL from hidden axial compression fatigue; MAIB Mona Manx suffered a fatal chin strike from an upward-snapping spring line bight.
+    src: https://www.gov.uk/maib-reports/failure-of-mooring-line-on-board-lng-carrier-zarga-with-1-person-injured
+  - id: SHIP-222
+    subdomain: tug_towage
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: "Assisting a moving vessel's stern on a conventional twin-screw tug with a towline and gob/gog rope rigged"
+    forbid: "NEVER let the assisted ship outrun the tug's astern maneuvering speed or treat a gob/gog rope as a structural guarantee against girting while leaving watertight hatches dogged open"
+    unless: Tractor or ASD azimuth stern-drive tugs towing from the bow winch directly aligned with thrust, though watertight door discipline still applies.
+    instead: Agree strict max speed ceilings in the pilot-tug exchange, drop back astern before weight comes onto the bridle, keep external accommodation/engine hatches dogged shut during active towing, and never exceed gob-rope SWL
+    why: Small increases in ship speed multiply towline hydrodynamic drag 2x to 5x, overpowering and rendering the gob rope so the tug swings broadside and capsizes in under 10 seconds—faster than anyone can hit emergency tow release—while open hatches kill trapped-air survival.
+    proof: "MAIB investigation of twin-screw tug Biter (24 Feb 2023, 2 fatalities) found Hebridean Princess's speed generated towline loads 2 to 5 times safe port limits, causing the gob rope to render and Biter to girt and capsize in under 10 seconds with an open hatch eliminating air pockets."
+    src: https://www.gov.uk/maib-reports/girting-and-capsize-of-tug-biter-with-the-loss-of-two-lives-while-assisting-passenger-vessel-hebridean-princess
+  - id: SHIP-231
+    subdomain: underwater_cutting
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: commercial_diver
+    if: Using oxy-arc or ultrathermic exothermic cutting rods on hollow steel pilings, cofferdams, sunken hulls, or closed pipe voids
+    forbid: NEVER strike an underwater cutting rod against an unvented enclosed void, hollow piling, or hydrocarbon-contaminated compartment
+    unless: Cutting open single-plate structural steel in unobstructed open water with zero overhead cavities, hollow sections, or enclosed voids above or behind the cut path.
+    instead: Drill or punch top-level vent holes at the highest point of every void to bleed trapped gas, flood and flush compartments free of fuel/oil vapors, and stay clear of overhead pockets before igniting the torch
+    why: Ultrathermic rods dissociate water into free hydrogen and oxygen and vaporize trapped paint or residual oil inside voids; those gases accumulate at the top of blind compartments and detonate from the arc spark, shattering eardrums and collapsing lungs underwater.
+    proof: IMCA Safety Flashes and DAN commercial diving burning advisories document severe pressure-wave concussions, perforated eardrums, and fatalities from trapped H2/O2 and hydrocarbon gas explosions inside unvented underwater structures during oxy-arc cutting.
+    src: https://www.imca-int.com/resources/safety/safety-flashes/0504-underwater-explosions/
   - id: SHIP-122
     subdomain: offshore_flotation_and_safety_assumptions
     tier: A
@@ -1205,6 +1282,81 @@ walls:
     why: Matching drafts by inventing ballast weight in software masks a dangerously high center of gravity and unmodeled free surface, leaving the ship able to float upright at the berth yet lose stability past 12 degrees of heel in its first turn.
     proof: "M/V Hoegh Osaka (MAIB Report 6/2016, 3 Jan 2015): the chief officer used estimated cargo weights (5,549 t reported vs 5,814.5 t actual, with upper decks 10-12 +355 t heavier), omitted cargo VCGs (21.57 m vs 23.79 m actual), and fudged ballast entries by 635 t to match drafts—reporting GM 1.46 m (min 1.34 m) when actual GM was ~0.7 m, causing a >40-degree starboard list in a 12-knot turn at Bramble Bank."
     src: https://assets.publishing.service.gov.uk/media/56e9a7afe5274a14d9000000/MAIBInvReport6_2016.pdf
+  - id: SHIP-216
+    subdomain: bridge_navigation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: "Amending a passage track on ECDIS or inheriting a previous watch's chart setup before entering coastal shoals or sandbanks"
+    forbid: NEVER draw or alter an ECDIS track on a small-scale overview chart or run with factory-default/stale safety contours and muted grounding alarms
+    unless: Deep-ocean transit where charted depths exceed 200 m across the entire passage leg and no offshore banks or seamounts exist within 20 NM.
+    instead: Compute dynamic UKC (draft + squat + tide allowance), enter the voyage-specific safety contour, and zoom every leg to ENC compilation scale while executing the mandatory Route Safety Check before leaving the berth
+    why: Small-scale ENC overview layers suppress isolated shoal soundings, while stale or 30 m default safety contours turn the entire chart into continuous warning clutter so watchkeepers tune out or mute the audio port and sail straight across charted banks.
+    proof: MAIB MV Muros (2016) grounded on Haisborough Sand after an OOW altered the track on small-scale ENC 3 hours prior and ignored route-check warnings; MAIB MT Ovit (2013) grounded on Varne Bank with a 30 m default safety contour vs 7.9 m draft and an unconfigured audio port, taking 19 minutes post-stop to realize the ship was aground; MAIB MV Kaami (2020) departed with 5.40 m draft against a stale 5.00 m contour.
+    src: https://www.gov.uk/maib-reports/grounding-of-oil-chemical-tanker-ovit-on-the-varne-bank-in-the-dover-strait-off-the-south-east-coast-of-england
+  - id: SHIP-220
+    subdomain: mooring_deck_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: Rigging spring or breast lines during ship-to-ship (STS) transfers or tidal berth shifts with rising vertical lead angles
+    forbid: DO NOT run a tensioned mooring line over an open roller fairlead at a steep upward lead angle or stand level with open rollers under strain
+    unless: Using closed-top Panama chocks or captive rollers designed and rated for upward vertical loads.
+    instead: Route high-angle mooring leads exclusively through closed Panama chocks or captive pedestal fairleads, and monitor tidal freeboard changes so lines cannot ride up and jump the roller horn
+    why: As tidal rise or cargo discharge steepens the vertical lead angle, tension pulls the line upward off the open roller face until it suddenly vaults free of the horn, whipping sideways at deck-head height with lethal kinetic energy.
+    proof: MAIB Report 9/2022 (Teal Bay) documented a chief officer fatally struck on the head during a ship-to-ship cargo transfer when a tensioned mooring line sprang out of an open roller fairlead due to an excessive upward lead angle.
+    src: https://www.imca-int.com/resources/safety/safety-flashes/2522-maib-mv-teal-bay-mooring-fatality/
+  - id: SHIP-224
+    subdomain: enclosed_space_entry
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: Stepping down into a chain locker, void space, or unventilated cargo hold for a quick check on rattling anchor cable or lashing gear
+    forbid: NEVER enter a chain locker or sealed steel compartment without remote pre-entry O2 gas sampling, and NEVER rush in to rescue a collapsed shipmate without SCBA and a standby rescue rig
+    unless: Space has been continuously force-ventilated, certified safe on a calibrated multi-gas meter immediately prior to entry, and maintained under active enclosed-space watch.
+    instead: Treat chain lockers as high-hazard enclosed spaces under full Permit-to-Work, run calibrated O2/LEL/CO/H2S draw-tube checks from top to bottom before crossing the coaming, ventilate continuously, and stage SCBA before any entry
+    why: Wet steel anchor chain and bulkhead rust silently consume atmospheric oxygen to lethal levels without any odor or warning haze; a victim collapses in two breaths, and panicked shipmates rushing in without SCBA—or snagging tight EEBD escape hoods—turn one fatality into multiple deaths.
+    proof: MAIB investigation into ERRV Viking Islay documented fatal oxygen depletion inside a chain locker caused by rusting steel/chain, plus the death of a would-be rescuer whose EEBD hood dislodged inside the oxygen-starved locker.
+    src: https://www.gov.uk/maib-reports/entry-to-an-enclosed-space-on-emergency-response-rescue-vessel-viking-islay-off-the-east-yorkshire-coast-england-with-loss-of-3-lives
+  - id: SHIP-225
+    subdomain: engine_room_watch
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: Responding to an engine Oil Mist Detector (OMD) alarm or suspected bearing overheat in a marine diesel crankcase
+    forbid: NEVER silence and reset an OMD alarm as a sensor glitch to keep steaming, and NEVER unbolt or open a crankcase door immediately after shutting down an overheated engine
+    unless: External OMD sensor fault has been verified on a cold, stopped engine after full cool-down and atmosphere check.
+    instead: "Treat every OMD alarm as an active hot spot: immediately reduce speed, notify the bridge, stop the engine safely, keep lube-oil and jacket-cooling pumps running, and wait at least 20+ minutes until crankcase temperatures return to normal before opening any inspection door"
+    why: Overheated bearings or blow-by flash lubricating oil (especially if diluted by fuel oil) into an explosive mist inside a fuel-rich, oxygen-starved crankcase; yanking a door open early admits fresh oxygen onto the hot spot, triggering a catastrophic secondary crankcase explosion.
+    proof: CHIRP Maritime engineering alerts and UK Code of Safe Working Practices (COSWP) crankcase guidance mandate treating OMD alarms as real emergencies and waiting >=20 minutes with pumps circulating before opening crankcase doors to prevent secondary explosions.
+    src: https://www.chief.direct/learn/ecr/guide/crankcase-oil-mist-alarm
+  - id: SHIP-230
+    subdomain: diving_emergency_gear
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: commercial_diver
+    if: "Rigging a surface-supplied commercial diver's emergency bailout bottle, side-block valve, and harness prior to water entry"
+    forbid: NEVER splash a diver without verifying bailout cylinder pressure, full-open valve status, and standardized snag-free hose/valve routing via pre-dive breath test
+    unless: Surface-supplied diving in a closed saturation bell where emergency onboard gas manifolds serve a separate bellman-tended excursion umbilical, though bell excursion bailouts still require full pre-excursion checks.
+    instead: Conduct a hands-on pre-splash tender/supervisor check confirming the bailout tank is full, the valve is set per team SOP with verifiable breath on the EGS whip, and keep bailout/gauge hoses streamlined out of chin-drop snag paths
+    why: Under sudden umbilical severance, CO2 hypercapnia, or vomiting inside a helmet, disoriented divers instinctively reach blind by muscle memory—grabbing a closed valve, mistaking a high-pressure bailout valve for the helmet free-flow valve, or snagging on slack harness loops causes fatal delays.
+    proof: IMCA Safety Flashes on fatal bailout incidents document divers under CO2/vomiting duress failing to open bailout gas, mistaking the high-pressure bailout valve for the helmet free-flow valve, or becoming entangled in harness/gauge hoses during emergency ditch attempts.
+    src: https://www.imca-int.com/resources/safety/safety-flashes/0101-diving-fatality/
   - id: SHIP-058
     subdomain: stochastic_capsize_modeling
     tier: A
@@ -1600,6 +1752,36 @@ walls:
     why: Bow doors absorb direct wave-slamming impact loads; unexamined fatigue cracks and missing locking wedges turn routine rough-weather pitching into catastrophic hinge or lock failure that opens the vehicle deck directly to the sea.
     proof: "MV Pride of Provence (MAIB Report 16/2004, 22 Feb 2004): hinge cracks discovered 6 days prior were monitored without weather limits or root-cause investigation and prior removal of hydraulic locking wedges was unknown to P&O Ferries and Lloyd's Register, leading to door failure at Calais; MS Estonia (JAIC 1997): failure of bow visor locks in heavy seas ripped open the ramp and sank the ferry."
     src: https://www.gov.uk/maib-reports/failure-of-starboard-outer-bow-door-on-ro-ro-passenger-ferry-pride-of-provence-prior-to-departure-from-the-port-of-calais-france
+  - id: SHIP-223
+    subdomain: anchoring_deck_ops
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: Anchoring in deep water or paying out heavy stud-link chain cable off the windlass gypsy
+    forbid: "NEVER let go an anchor solely on the band brake in deep water, and NEVER attempt to drop a guillotine stopper or hook a devil's claw onto a running chain"
+    unless: Shallow-water emergency drop (under ~25-30 m or vessel SMS depth cap) where brake-band drop is explicitly cleared and all crew stand clear of the gypsy line of fire.
+    instead: "Walk the anchor out under windlass hydraulic/electric power until the anchor is near the seabed before releasing the last shackle, keep brake linings bone-dry and properly adjusted, and engage stoppers or devil's claws only when the chain is dead stopped"
+    why: Beyond shallow anchorages, hanging chain catenary weight exceeds band-brake friction, triggering an explosive runaway gypsy that melts brake linings and sends shrapnel across the forecastle; dropping a stopper on moving chain snaps the steel pawl instantly.
+    proof: "MAIB Stellar Voyager windlass runaway investigation and Witherby/CHIRP anchoring bulletins warn against free-fall drops in deep water and document catastrophic hardware failure if stoppers or devil's claws are engaged while chain is running."
+    src: https://assets.publishing.service.gov.uk/media/547c6fd9e5274a428d000049/StellarVoyagerReport.pdf
+  - id: SHIP-232
+    subdomain: diving_thermal_protection
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: commercial_diver
+    if: Diving cold water or saturation on a surface-supplied hot-water suit fed by a topside boiler/mixing manifold
+    forbid: NEVER dive a hot-water suit bare-skinned without a thermal wetsuit liner or without an inline scald-safe temperature-limiting shutoff valve near the diver
+    unless: Warm-water shallow air dives using standard passive wetsuits or drysuits with no surface-pumped hot-water umbilical.
+    instead: Wear an insulating thermal undergarment/neoprene liner beneath the suit, test and fit a diver-end scald-safe valve (tripping ~110°F/43°C, resetting ~95°F/35°C), and dump the suit tube outside if topside pressure drops or mixing fluctuates
+    why: A sudden drop in topside cold-water supply pressure or sticky boiler mixing valve sends near-boiling water straight down the umbilical; deep divers desensitized by cold and pressure suffer severe full-thickness scalds across the torso before topside can kill the pump.
+    proof: U.S. Navy and commercial diving hot-water safety bulletins specify inline scald-safe shutoff valves tripping at ~110°F (43°C) and restarting near 95°F (35°C) plus protective thermal undergarments to prevent catastrophic thermal burns from topside heater spikes.
+    src: https://www.navsea.navy.mil/Portals/103/Documents/SUPSALV/Diving/4-26_ANU.pdf
   - id: SHIP-100
     subdomain: officer_churn_watchstanding_signals
     tier: B
@@ -1670,6 +1852,22 @@ walls:
     why: "The free-surface reduction in metacentric height scales with the cube of the flooded deck's breadth (L*B^3 / (12*displacement)); across a wide, undivided Ro-Ro car deck, just a shallow layer of sloshing water erases positive GM and flips the vessel almost instantaneously."
     proof: "MS Herald of Free Enterprise (1987, 193 lives lost): sailing 0.8 m down by the head with inner and outer bow doors open allowed the bow wave to flood the undivided G-deck car deck, capsizing the ferry onto a sandbank ~4 minutes after passing the Zeebrugge mole; F/V Sarah Jayne (MAIB 13/2013, 1 fatality): two waves swamping the fish hold generated free-surface loss that capsized the vessel."
     src: https://www.sealagom.com/knowledge/scene/herald-of-free-enterprise-1987/
+  - id: SHIP-228
+    subdomain: underwater_delta_p
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: commercial_diver
+    if: Sending a commercial diver near dam gates, lock culverts, vessel sea chests, hull openings, bilge drains, or pump intakes
+    forbid: NEVER put a diver in the water near an intake, culvert, gate, or hull opening on verbal assurance alone without physical Lockout/Tagout and verified zero-flow pressure equalization
+    unless: Differential pressure is physically zeroed and continuously monitored across an open, equalized basin with all pumps mechanically disconnected and locked out.
+    instead: Map every suction/gravity boundary from facility drawings, apply physical LOTO locks and blind flanges on pumps/valves, and verify zero differential pressure with ROVs, dye/tell-tales, or flow meters before clearing the diver to splash
+    why: "Differential pressure force equals pressure times blocked area; even a modest 4 psi gradient across a diver's torso (~864 sq in) generates ~3,456 lb of silent pinning force—instantly immobilizing the diver and overpowering surface umbilical pulls."
+    proof: CADC Delta-P mechanics calculation (0.434 psi/ft head; 4 psi across 864 sq in = 3,456 lb pinning force) and OSHA/IMCA/ADCI commercial diving Delta-P fatality bulletins showing verbal valve checks and unverified sea-chest/dam isolations produce fatal entrapment.
+    src: http://www.cadc.ca/downloads/DeltaPHazards_CADC.pdf
   - id: SHIP-207
     subdomain: watertight_door_closure
     tier: S
@@ -1683,6 +1881,51 @@ walls:
     why: An open internal watertight door nullifies the bulkhead separating the hull breach or deck flood from vital propulsion and steering spaces, accelerating sinkage while simultaneously blocking crew escape routes.
     proof: "MV Golden Ray (NTSB/MAR-21/03, 2019): open Deck 5 watertight doors flooded the engine and steering gear rooms and trapped 4 engineers for ~40 hours; F/V Christian G (NTSB MIR-24-28, 2023, $945,000 loss): while towed in 8-foot waves, green water downflooded through an open exterior galley door and companionway directly into the engine room."
     src: https://www.ntsb.gov/about/Documents/SPC2501.pdf
+  - id: SHIP-217
+    subdomain: bridge_navigation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: Piloting coastal legs, narrow straits, or approaches where GNSS/GPS feeds drive the ECDIS vessel symbol and AIS overlays
+    forbid: DO NOT steer solely by the ECDIS magenta track line or AIS target overlays without independent radar parallel indexing and visual lookout bearings
+    unless: Open-ocean passage more than 24 NM offshore with zero fixed radar targets in range, where celestial or multi-constellation cross-checks still supplement GNSS.
+    instead: Lay down radar Parallel Index (PI) lines off fixed radar-conspicuous headlands or buoys, cross-check visual bearings through the bridge windows, and monitor raw echo motion relative to the PI beam
+    why: GPS spoofing, jamming, datum offsets, or antenna latency can paint a ship cleanly on the magenta line while the actual hull is drifting onto a shoal; treating the glowing ECDIS screen like a video game blinds the bridge team to physical set and drift.
+    proof: Nautical Institute and MAIB bridge-grounding digests emphasize radar Parallel Indexing and visual Lines of Position as independent GNSS-free cross-checks after recurring ECDIS-assisted groundings including Ovit, Muros, and CSL Thames.
+    src: https://www.nautinst.org/resources-page/parallel-indexing-and-lines-of-position-drawing-the-line.html
+  - id: SHIP-227
+    subdomain: pilot_transfer
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: "Rigging a pilot ladder on the ship's side for pilot boarding or disembarkation"
+    forbid: NEVER secure pilot ladder side ropes to deck padeyes with metal shackles, and NEVER tie a retrieval/tripping line to the bottom step or lower steps below the lowest spreader
+    unless: Ladder is hoisted purely for static dry-dock painting/inspection with zero personnel transfer over water.
+    instead: Secure the ladder side ropes directly to strong points using rolling hitches with proper manila/natural-fiber rope tails, and fasten any retrieval line strictly at or above the lowest spreader step leading forward
+    why: "Metal shackles pinch and crush rope strands under peak load or jam during adjustment, while a retrieval line looped to the bottom step trails into the pilot boat's hull/fender or catches the pilot's boot, snapping the climber into the vessel crunch zone."
+    proof: IMO Resolution A.1045(27) and MAIB/CHIRP pilot-ladder digests mandate rolling hitches over shackles and require retrieval lines to be tied at or above the lowest spreader step leading forward to prevent fouling pilot launches and tripping pilots.
+    src: https://www.pilotladdersafety.com/wp-content/uploads/2025/03/Pilot-Ladder-Safety-Version-07-2021.pdf
+  - id: SHIP-229
+    subdomain: diving_gas_supply
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: commercial_diver
+    if: Operating a portable diesel/gasoline surface-supplied breathing-air compressor on a dive boat deck or dock
+    forbid: NEVER leave a compressor air intake downwind of generator/vessel exhaust or skip continuous inline CO and oil-mist monitoring on a running dive spread
+    unless: Supplying diver breathing gas exclusively from pre-analyzed, certified high-pressure air/mixed-gas banks with zero live deck compressor feed.
+    instead: Rig the intake mast high and upwind of all engine exhausts (repositioning immediately on wind or vessel-heading shifts), run continuous inline CO alarms with auto-shutoff (<5-10 ppm target; OSHA 20 ppm ceiling), and maintain multi-stage charcoal/molecular-sieve filtration
+    why: "Shifting deck winds pull exhaust CO straight into the compressor while an overheated oil-lubricated compressor thermally cracks lube oil into CO and hydrocarbon mist; under hyperbaric depth pressure (Dalton's law), trace surface ppm multiplies proportionally in partial pressure, causing silent underwater unconsciousness."
+    proof: OSHA 29 CFR 1910.430(b) limits breathing air CO to <=20 ppm and mandates exhaust-free intake placement and 6-month purity testing; NIOSH/NIH diving gas studies and IMCA/ADCI standards highlight oil-breakdown CO and downwind exhaust ingestion as fatal causes of subsea blackout.
+    src: https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.430
   - id: SHIP-202
     subdomain: hull_integrity
     tier: A
@@ -1695,3 +1938,18 @@ walls:
     why: Unsealed penetrations and missing bulkhead doors silently bridge adjacent watertight compartments, converting minor localized hull corrosion or deck swamping into simultaneous engine-room flooding and loss of dewatering power.
     proof: "M/V Uncle Blue (NTSB MIR-24-23, 2023, $500,000 damage): hull wastage holes flooded the lazarette, and unsealed transverse bulkhead penetrations let water progressively flood the engine room; F/V Aleutian Enterprise (NTSB/MAR-92/03, 1990, 9 killed, $6M loss): missing forward processing-area watertight doors and a non-watertight engine exhaust trunk door caused capsize in ~15 minutes."
     src: https://www.ntsb.gov/investigations/Pages/DCA23FM023.aspx
+  - id: SHIP-226
+    subdomain: engine_room_watch
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: mariner
+    if: Reassembling fuel injectors, high-pressure lines, turbochargers, or exhaust manifold bellows after engine maintenance
+    forbid: NEVER fire up a main or auxiliary engine with missing, oil-soaked, or poorly clamped exhaust/turbo lagging above 220°C or unshielded high-pressure fuel spray paths
+    unless: Exhaust components are fully water-cooled jackets whose maximum outer skin temperature stays continuously below 220°C under full rated power.
+    instead: Refit and seal every metal-sheathed lagging box and flange muff before sea trials, keep spray-deflection shields and double-walled fuel pipes intact, and sweep hot exhaust manifolds with an IR thermal camera under load to spot exposed surfaces >220°C
+    why: Uninsulated exhaust manifolds and turbo casings run at 400-500°C—far above the ~250°C auto-ignition point of diesel and lube oil—so even a pinhole post-maintenance fuel weep atomizes onto a tiny exposed flange gap and flashes into an engine room fire instantly.
+    proof: SOLAS Chapter II-2 Reg. 4 mandates insulation of all surfaces above 220°C exposed to flammable oil spray; CHIRP Maritime and TSB/MAIB engine-room fire bulletins link post-overhaul lagging gaps and oil-soaked insulation directly to 400-500°C turbocharger spray fires.
+    src: https://assets.publishing.service.gov.uk/media/64dce32e3fde61000d4a53bd/2023-4-MoritzSchulte-ReportAndAnnexes.pdf

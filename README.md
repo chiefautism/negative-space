@@ -3,7 +3,7 @@
 > **Experience = Compiled Negative Space** — with a **Metrics Tree** where a metric exists (Constrained Breakthrough Optimization), or **Minimal Criterion + Free Exploration** where no metric exists (taste, dating, art, life).  
 > Read the full **[`THESIS.md`](THESIS.md)** · **[`EPISTEMIC_AUDIT.md`](EPISTEMIC_AUDIT.md)** · **[`trees/`](trees/README.md)** · **[`data/index.yaml`](data/index.yaml)** · Companion to [`chiefautism/agent-primitives`](https://github.com/chiefautism/agent-primitives)
 
-**`13,410`** distilled failure walls in **pure, human- and agent-native YAML** (**`100%` primary blood · `0%` Wikipedia**) across **`85` domain YAML files** (`3,695` `code_provable` [27.6%] + `9,715` `informal_only` [72.4%] · **`3,209` Diamond S3** · **`182`** multi-source confirmed · **`1,741`** `unless:` regime boundaries · **`1,912`** `instead:` structural escapes · **`309`** `geo:` regional/market daily-ops tags) + **`509`** offloaded Layer-0 CLI oracle routes ([`data/oracles.yaml`](data/oracles.yaml), `36` tools) · **`15`** native YAML Experience Trees · **`7,902`** verified source URLs · **zero custom CLI, zero install, zero JSONL bloat**.
+**`14,019`** distilled failure walls in **pure, human- and agent-native YAML** (**`100%` primary blood · `0%` Wikipedia**) across **`85` domain YAML files** (`3,737` `code_provable` [26.7%] + `10,282` `informal_only` [73.3%] · **`3,411` Diamond S3** · **`182`** multi-source confirmed · **`2,345`** `unless:` regime boundaries · **`2,521`** `instead:` structural escapes · **`918`** `geo:` regional/market daily-ops tags · **`609`** `role:` profession craft tags (67 roles)) + **`509`** offloaded Layer-0 CLI oracle routes ([`data/oracles.yaml`](data/oracles.yaml), `36` tools) · **`15`** native YAML Experience Trees · **`8,473`** verified source URLs · **zero custom CLI, zero install, zero JSONL bloat**.
 
 ---
 
@@ -14,8 +14,8 @@ Every single failure mode in the corpus is classified by **whether code can prov
 | Layer | Where It Lives | Count | What Breaks | Right Primitive |
 | :--- | :--- | ---: | :--- | :--- |
 | **Layer 0 — Static Tool Oracles** | [`data/oracles.yaml`](data/oracles.yaml) | **`509`** | Off-the-shelf static-analyzer bugs (SQLi, reentrancy, shell word-splitting, Postgres lock lint, UB sanitizers, chess tactics) | **Never debate in prose.** Run deterministic CLI tools (`slither`, `squawk`, `shellcheck`, `tsan`, `ubsan`, `miri`, `semgrep`, `bandit`, `stockfish`) from [`agent-primitives`](https://github.com/chiefautism/agent-primitives). |
-| **Layer 1A — Code-Provable Negative Space** | `proof_mode: code_provable` in [`data/domains/*.yaml`](data/index.yaml) | **`3,695` (`27.6%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: code_provable` + exact `harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |
-| **Layer 1B — Irreducible Informal-Only** | `proof_mode: informal_only` in [`data/domains/*.yaml`](data/index.yaml) | **`9,715` (`72.4%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + project-local `.negspace/local.yaml` CEGIS memory. |
+| **Layer 1A — Code-Provable Negative Space** | `proof_mode: code_provable` in [`data/domains/*.yaml`](data/index.yaml) | **`3,737` (`26.7%`)** | Deep protocol, math, ZK circuit, crypto attack, TLA+/DST consensus, SQL concurrency, SPICE/VLSI, FEA/physics, ML eval & quant-ruin traps missed by linters | **Tagged `proof_mode: code_provable` + exact `harness`** (13 harnesses). Agents write and execute a minimal PoC, Lean 4 / Z3 / ProVerif proof, or physics/Monte-Carlo sim. |
+| **Layer 1B — Irreducible Informal-Only** | `proof_mode: informal_only` in [`data/domains/*.yaml`](data/index.yaml) | **`10,282` (`73.3%`)** | Court rulings & contract clauses, SEC Ch.11/LBO bankruptcies, M&A collapses, FDA 483 / clinical / surgical sentinel events, NTSB/NASA/CSB org drift, sales/pricing/board & human dynamics | **No compiler exists.** Mine primary postmortems and run **Draft → Hybrid Prosecutor → Repair** + project-local `.negspace/local.yaml` CEGIS memory. |
 
 ## 15 Flagship Domain Experience Trees in Native YAML ([Browse `trees/` →](trees/README.md))
 
@@ -26,15 +26,15 @@ Native nested YAML trees (`stage -> criterion -> walls[]`) hanging every verifie
 - [**`trees/cryptography_math_protocols.yaml`**](trees/cryptography_math_protocols.yaml) (`444` walls · `127` Diamond S3) — Cryptographic Protocols, ZK Circuits, FHE & Implementation Security
 - [**`trees/dating_social.yaml`**](trees/dating_social.yaml) (`112` walls · `15` Diamond S3) — Social Dynamics, Attraction, Trust & Relationship Calibration
 - [**`trees/marketing.yaml`**](trees/marketing.yaml) (`228` walls · `48` Diamond S3) — Marketing, Distribution, Brand & Growth Loops
-- [**`trees/product_ux_design.yaml`**](trees/product_ux_design.yaml) (`171` walls · `49` Diamond S3) — Product Architecture, UX, Paywalls & Human Factors
+- [**`trees/product_ux_design.yaml`**](trees/product_ux_design.yaml) (`197` walls · `60` Diamond S3) — Product Architecture, UX, Paywalls & Human Factors
 - [**`trees/defi_web3_smart_contracts.yaml`**](trees/defi_web3_smart_contracts.yaml) (`230` walls · `72` Diamond S3) — DeFi Protocols, Smart Contracts, Oracles & Bridges
-- [**`trees/databases_storage_internals.yaml`**](trees/databases_storage_internals.yaml) (`322` walls · `100` Diamond S3) — Database Internals, Transactions, WAL, Replication & Storage
+- [**`trees/databases_storage_internals.yaml`**](trees/databases_storage_internals.yaml) (`328` walls · `104` Diamond S3) — Database Internals, Transactions, WAL, Replication & Storage
 - [**`trees/ai_ml_data.yaml`**](trees/ai_ml_data.yaml) (`276` walls · `40` Diamond S3) — AI, Machine Learning, Evals & Production ML Systems
 - [**`trees/security_opsec.yaml`**](trees/security_opsec.yaml) (`387` walls · `89` Diamond S3) — Cybersecurity, AppSec, Auth, Infra & OpSec
-- [**`trees/law_contracts.yaml`**](trees/law_contracts.yaml) (`437` walls · `154` Diamond S3) — Corporate Law, Contracts, Equity, IP & Liability
-- [**`trees/investing_trading.yaml`**](trees/investing_trading.yaml) (`212` walls · `59` Diamond S3) — Investing, Trading, Leverage & Tail-Risk Management
-- [**`trees/business_bankruptcy.yaml`**](trees/business_bankruptcy.yaml) (`355` walls · `84` Diamond S3) — Business Models, Unit Economics, Cash Flow & Bankruptcy
-- [**`trees/hiring_management.yaml`**](trees/hiring_management.yaml) (`203` walls · `41` Diamond S3) — Hiring, Incentives, Org Design & Executive Management
+- [**`trees/law_contracts.yaml`**](trees/law_contracts.yaml) (`455` walls · `159` Diamond S3) — Corporate Law, Contracts, Equity, IP & Liability
+- [**`trees/investing_trading.yaml`**](trees/investing_trading.yaml) (`228` walls · `65` Diamond S3) — Investing, Trading, Leverage & Tail-Risk Management
+- [**`trees/business_bankruptcy.yaml`**](trees/business_bankruptcy.yaml) (`357` walls · `85` Diamond S3) — Business Models, Unit Economics, Cash Flow & Bankruptcy
+- [**`trees/hiring_management.yaml`**](trees/hiring_management.yaml) (`219` walls · `47` Diamond S3) — Hiring, Incentives, Org Design & Executive Management
 - [**`trees/programming.yaml`**](trees/programming.yaml) (`250` walls · `47` Diamond S3) — Software Engineering, Distributed Systems & Production Reliability
 
 ## Empirical Benchmark ([Full Report → `BENCHMARK.md`](BENCHMARK.md))
@@ -58,8 +58,9 @@ cat data/index.yaml
 # 1. Check Layer 0 deterministic CLI oracles FIRST
 rg -i -C 3 "reentrancy|sql|migration|unsafe|shell" data/oracles.yaml | head -n 45
 
-# 2. Grep any domain YAML directly (or filter by market/region via geo: CN / JP / KR / DE / EU / BR / IN / SEA / UAE / KSA / US)
+# 2. Grep any domain YAML directly (or filter by profession via role: or market/region via geo:)
 rg -i -C 5 "fiat-shamir|frozen heart|nonce" data/domains/cryptography_math_protocols.yaml
+rg -i -C 5 "role: (electrician|plumber|cnc_machinist|chef|er_nurse|trucker|trial_lawyer|sre)" data/domains/ | head -n 90
 rg -i -C 5 "geo: (CN|JP|KR|DE|EU|BR|IN|SEA|UAE|KSA)" data/domains/ | head -n 90
 rg -i -C 5 "waitlist|subscription|churn" data/domains/sales.yaml | head -n 80
 head -n 90 data/domains/defi_web3_smart_contracts.yaml
@@ -77,24 +78,24 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 
 | Pillar | Slug | Domains | Walls | Code-Provable | Informal-Only | Diamond S3 | Scope |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| **Computing, Math & Security** | `01-computing-and-math` | 15 | **3,359** | 2,333 (69.5%) | 1,026 | 879 | Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks |
-| **Engineering, Hardware & Physical World** | `02-engineering-and-physical` | 23 | **3,076** | 631 (20.5%) | 2,445 | 686 | Space, aviation, robotics, optics, VLSI, electrical, grids, oil/gas, chemistry, metallurgy, mining, auto, rail, maritime, real estate & crisis physics |
-| **Business, Finance, Sales & Law** | `03-business-and-markets` | 16 | **3,673** | 336 (9.1%) | 3,337 | 1,009 | SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes |
+| **Computing, Math & Security** | `01-computing-and-math` | 15 | **3,377** | 2,333 (69.1%) | 1,044 | 885 | Mathematics, distributed systems, compilers/UB, databases, GPU/HPC, cryptography, AppSec, DeFi, ML & networks |
+| **Engineering, Hardware & Physical World** | `02-engineering-and-physical` | 23 | **3,287** | 652 (19.8%) | 2,635 | 755 | Space, aviation, robotics, optics, VLSI, electrical, grids, oil/gas, chemistry, metallurgy, mining, auto, rail, maritime, real estate & crisis physics |
+| **Business, Finance, Sales & Law** | `03-business-and-markets` | 16 | **3,832** | 350 (9.1%) | 3,482 | 1,066 | SEC bankruptcies, accounting forensics, VC/M&A, marketplaces, sales, marketing, UX, retail, hiring, contracts, IP/antitrust, investing, insurance & global taxes |
 | **Strategy, Game Theory & Institutions** | `04-strategy-and-institutions` | 8 | **720** | 219 (30.4%) | 501 | 194 | Macroeconomics, governance, intelligence/OSINT, game theory, poker/risk, chess/esports, military strategy & formal logic |
-| **Media, Communication & Craft** | `05-media-and-craft` | 10 | **968** | 149 (15.4%) | 819 | 170 | Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid |
-| **Biology, Medicine & Human Dynamics** | `06-biology-and-human` | 13 | **1,614** | 27 (1.7%) | 1,587 | 271 | Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social |
+| **Media, Communication & Craft** | `05-media-and-craft` | 10 | **1,021** | 155 (15.2%) | 866 | 188 | Public speaking, PR crises, academic publishing, game dev, audio/music, film/visuals, writing, archival decay, localization & effective aid |
+| **Biology, Medicine & Human Dynamics** | `06-biology-and-human` | 13 | **1,782** | 28 (1.6%) | 1,754 | 323 | Clinical trials, surgery, clinical specialties, pharma/wet-lab, veterinary, nutrition, food/agriculture, survival, athletics, burnout, learning, parenting & dating/social |
 
 <details>
-<summary><strong>Computing, Math & Security</strong> — 15 domains · 3,359 walls (2,333 code-provable · 1,026 informal · 879 Diamond S3)</summary>
+<summary><strong>Computing, Math & Security</strong> — 15 domains · 3,377 walls (2,333 code-provable · 1,044 informal · 885 Diamond S3)</summary>
 
 | Domain | YAML File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
 | **AI, Machine Learning & Data Science** | [`ai_ml_data.yaml`](data/domains/ai_ml_data.yaml) | 276 | 175 | 101 | 40 | Data leakage, reward hacking, benchmark Goodharting, model collapse & drift |
-| **Cloud Infrastructure & SRE Outages** | [`cloud_devops_sre_incidents.yaml`](data/domains/cloud_devops_sre_incidents.yaml) | 231 | 107 | 124 | 62 | CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure |
+| **Cloud Infrastructure & SRE Outages** | [`cloud_devops_sre_incidents.yaml`](data/domains/cloud_devops_sre_incidents.yaml) | 241 | 107 | 134 | 64 | CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure |
 | **Compilers, UB & Formal Verification** | [`compilers_pl_formal_verification.yaml`](data/domains/compilers_pl_formal_verification.yaml) | 301 | 212 | 89 | 88 | Strict aliasing, Rustonomicon UB, memory ordering & SMT/spec loopholes |
 | **Cryptographic Protocols, ZK & MPC** | [`cryptography_math_protocols.yaml`](data/domains/cryptography_math_protocols.yaml) | 444 | 424 | 20 | 127 | Bleichenbacher, CRIME/POODLE/ROBOT, Fiat-Shamir, invalid-curve & RNG bugs |
-| **Social Engineering & Corporate Fraud** | [`cyber_social_engineering_fraud.yaml`](data/domains/cyber_social_engineering_fraud.yaml) | 91 | 11 | 80 | 24 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
-| **Database Internals & Storage** | [`databases_storage_internals.yaml`](data/domains/databases_storage_internals.yaml) | 322 | 277 | 45 | 100 | Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM |
+| **Social Engineering & Corporate Fraud** | [`cyber_social_engineering_fraud.yaml`](data/domains/cyber_social_engineering_fraud.yaml) | 93 | 11 | 82 | 24 | BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading |
+| **Database Internals & Storage** | [`databases_storage_internals.yaml`](data/domains/databases_storage_internals.yaml) | 328 | 277 | 51 | 104 | Write skew, RAID write hole, XID wraparound, fsync lies, Raft/Paxos & LSM |
 | **DeFi, Smart Contracts & MEV** | [`defi_web3_smart_contracts.yaml`](data/domains/defi_web3_smart_contracts.yaml) | 230 | 194 | 36 | 72 | Reentrancy, oracle manipulation, flash-loan exploits, weird ERC-20s & bridges |
 | **GPU Kernels, HPC & ML Infra** | [`gpu_hpc_distributed_ml_infra.yaml`](data/domains/gpu_hpc_distributed_ml_infra.yaml) | 117 | 78 | 39 | 22 | Warp divergence, bank conflicts, NUMA/false sharing & silent data corruption |
 | **Embedded Systems, RTOS & IoT** | [`hardware_embedded_firmware.yaml`](data/domains/hardware_embedded_firmware.yaml) | 99 | 53 | 46 | 17 | Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking |
@@ -108,56 +109,56 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 </details>
 
 <details>
-<summary><strong>Engineering, Hardware & Physical World</strong> — 23 domains · 3,076 walls (631 code-provable · 2,445 informal · 686 Diamond S3)</summary>
+<summary><strong>Engineering, Hardware & Physical World</strong> — 23 domains · 3,287 walls (652 code-provable · 2,635 informal · 755 Diamond S3)</summary>
 
 | Domain | YAML File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| **Building Physics, Acoustics & HVAC** | [`architecture_acoustics_hvac.yaml`](data/domains/architecture_acoustics_hvac.yaml) | 110 | 17 | 93 | 12 | Thermal bridging, dew-point condensation, Legionella, room modes & fire codes |
-| **Automotive Mechanics & NHTSA Recalls** | [`automotive_mechanics_transport.yaml`](data/domains/automotive_mechanics_transport.yaml) | 129 | 11 | 118 | 14 | Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs |
-| **Piloting, IFR/IMC & ATC** | [`aviation_piloting_atc.yaml`](data/domains/aviation_piloting_atc.yaml) | 283 | 37 | 246 | 54 | Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion |
-| **Chemistry & Industrial Process Safety** | [`chemistry_lab_industrial_safety.yaml`](data/domains/chemistry_lab_industrial_safety.yaml) | 158 | 7 | 151 | 42 | US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities |
-| **Emergency Response & Crowd Physics** | [`crisis_emergency_disaster_response.yaml`](data/domains/crisis_emergency_disaster_response.yaml) | 106 | 13 | 93 | 26 | Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires |
+| **Building Physics, Acoustics & HVAC** | [`architecture_acoustics_hvac.yaml`](data/domains/architecture_acoustics_hvac.yaml) | 123 | 17 | 106 | 17 | Thermal bridging, dew-point condensation, Legionella, room modes & fire codes |
+| **Automotive Mechanics & NHTSA Recalls** | [`automotive_mechanics_transport.yaml`](data/domains/automotive_mechanics_transport.yaml) | 145 | 14 | 131 | 20 | Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs |
+| **Piloting, IFR/IMC & ATC** | [`aviation_piloting_atc.yaml`](data/domains/aviation_piloting_atc.yaml) | 300 | 38 | 262 | 59 | Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion |
+| **Chemistry & Industrial Process Safety** | [`chemistry_lab_industrial_safety.yaml`](data/domains/chemistry_lab_industrial_safety.yaml) | 162 | 8 | 154 | 44 | US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities |
+| **Emergency Response & Crowd Physics** | [`crisis_emergency_disaster_response.yaml`](data/domains/crisis_emergency_disaster_response.yaml) | 127 | 13 | 114 | 33 | Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires |
 | **Power Grids, Blackouts & Dams** | [`energy_grid_oil_renewables.yaml`](data/domains/energy_grid_oil_renewables.yaml) | 145 | 71 | 74 | 38 | Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures |
-| **Electrical Engineering & Thermal** | [`energy_hardware_ee.yaml`](data/domains/energy_hardware_ee.yaml) | 104 | 53 | 51 | 21 | Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout |
+| **Electrical Engineering & Thermal** | [`energy_hardware_ee.yaml`](data/domains/energy_hardware_ee.yaml) | 121 | 63 | 58 | 28 | Thermal runaway, ESD, latch-up, electromigration, corrosion, fatigue & PCB layout |
 | **Wildfire, Forestry & Hydrology** | [`forestry_wildfire_water_resources.yaml`](data/domains/forestry_wildfire_water_resources.yaml) | 89 | 22 | 67 | 22 | Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence |
 | **Manufacturing & Medical Devices** | [`manufacturing.yaml`](data/domains/manufacturing.yaml) | 271 | 10 | 261 | 47 | FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps |
-| **Naval Architecture & Shipping** | [`maritime_naval_shipping.yaml`](data/domains/maritime_naval_shipping.yaml) | 147 | 30 | 117 | 41 | Free surface effect, parametric rolling, bow-door capsizing & Vasa stability |
-| **Metallurgy, Welding & CNC Machining** | [`metallurgy_welding_machining_cnc.yaml`](data/domains/metallurgy_welding_machining_cnc.yaml) | 116 | 16 | 100 | 23 | Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter |
+| **Naval Architecture & Shipping** | [`maritime_naval_shipping.yaml`](data/domains/maritime_naval_shipping.yaml) | 164 | 33 | 131 | 46 | Free surface effect, parametric rolling, bow-door capsizing & Vasa stability |
+| **Metallurgy, Welding & CNC Machining** | [`metallurgy_welding_machining_cnc.yaml`](data/domains/metallurgy_welding_machining_cnc.yaml) | 134 | 16 | 118 | 29 | Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter |
 | **Mining, Tailings Dams & Geotech** | [`mining_geology_tunneling.yaml`](data/domains/mining_geology_tunneling.yaml) | 70 | 21 | 49 | 17 | Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence |
 | **Oil & Gas, Offshore & Pipelines** | [`oil_gas_offshore_pipelines.yaml`](data/domains/oil_gas_offshore_pipelines.yaml) | 78 | 9 | 69 | 23 | Well blowouts, H2S olfactory fatigue, CUI corrosion, water hammer & hydrates |
 | **Optics, Lasers & Photonics** | [`optics_lasers_photonics.yaml`](data/domains/optics_lasers_photonics.yaml) | 72 | 38 | 34 | 19 | Invisible IR retinal burns, back-reflection diode kill, fiber fuse & thermal lensing |
 | **Physics & Hard Engineering** | [`physics_engineering.yaml`](data/domains/physics_engineering.yaml) | 109 | 61 | 48 | 43 | Aerospace, civil, structural, nuclear, thermal & control-system disasters |
 | **Railways, Signaling & Freight** | [`rail_transit_high_speed.yaml`](data/domains/rail_transit_high_speed.yaml) | 71 | 28 | 43 | 17 | Sun kink buckling, Lac-Mégantic runaway, hot-box derailments & SPAD |
-| **Real Estate & Construction** | [`real_estate_construction.yaml`](data/domains/real_estate_construction.yaml) | 261 | 45 | 216 | 46 | Structural collapses, defective materials, liens, zoning & leveraged busts |
-| **Live Events, Festivals & Venues** | [`real_world_ops_events_venues.yaml`](data/domains/real_world_ops_events_venues.yaml) | 102 | 4 | 98 | 15 | Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability |
+| **Real Estate & Construction** | [`real_estate_construction.yaml`](data/domains/real_estate_construction.yaml) | 316 | 45 | 271 | 62 | Structural collapses, defective materials, liens, zoning & leveraged busts |
+| **Live Events, Festivals & Venues** | [`real_world_ops_events_venues.yaml`](data/domains/real_world_ops_events_venues.yaml) | 119 | 7 | 112 | 19 | Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability |
 | **Robotics, Control & Autonomous Vehicles** | [`robotics_control_drones.yaml`](data/domains/robotics_control_drones.yaml) | 89 | 45 | 44 | 16 | Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real |
 | **Orbital Mechanics & Spacecraft** | [`space_aerospace_orbital.yaml`](data/domains/space_aerospace_orbital.yaml) | 152 | 55 | 97 | 45 | Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics |
-| **Supply Chain & Logistics Operations** | [`supply_chain_logistics.yaml`](data/domains/supply_chain_logistics.yaml) | 200 | 21 | 179 | 53 | Cascading failures, JIT fragility, human factors, CRM & single points of failure |
+| **Supply Chain & Logistics Operations** | [`supply_chain_logistics.yaml`](data/domains/supply_chain_logistics.yaml) | 216 | 21 | 195 | 59 | Cascading failures, JIT fragility, human factors, CRM & single points of failure |
 | **Procurement & Vendor Management** | [`supply_procurement_vendor_mgmt.yaml`](data/domains/supply_procurement_vendor_mgmt.yaml) | 109 | 4 | 105 | 29 | Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits |
 | **Urban Planning & Civic Transit** | [`urban_planning_transport.yaml`](data/domains/urban_planning_transport.yaml) | 105 | 13 | 92 | 23 | Induced demand, Braess/Downs-Thomson paradoxes, bus bunching & megaprojects |
 
 </details>
 
 <details>
-<summary><strong>Business, Finance, Sales & Law</strong> — 16 domains · 3,673 walls (336 code-provable · 3,337 informal · 1,009 Diamond S3)</summary>
+<summary><strong>Business, Finance, Sales & Law</strong> — 16 domains · 3,832 walls (350 code-provable · 3,482 informal · 1,066 Diamond S3)</summary>
 
 | Domain | YAML File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| **Corporate Accounting & Tax Audits** | [`accounting_audit_forensics_tax.yaml`](data/domains/accounting_audit_forensics_tax.yaml) | 227 | 15 | 212 | 80 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
+| **Corporate Accounting & Tax Audits** | [`accounting_audit_forensics_tax.yaml`](data/domains/accounting_audit_forensics_tax.yaml) | 239 | 15 | 224 | 85 | WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s |
 | **Antitrust, Patents & Trademarks** | [`antitrust_ip_patents_licensing.yaml`](data/domains/antitrust_ip_patents_licensing.yaml) | 144 | 0 | 144 | 54 | Pre-filing disclosure destroying patents, genericide, naked licensing & GPL |
-| **Business & Chapter 11 Bankruptcies** | [`business_bankruptcy.yaml`](data/domains/business_bankruptcy.yaml) | 355 | 32 | 323 | 84 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
+| **Business & Chapter 11 Bankruptcies** | [`business_bankruptcy.yaml`](data/domains/business_bankruptcy.yaml) | 357 | 33 | 324 | 85 | SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths |
 | **E-Commerce & Marketplaces** | [`ecommerce_marketplaces_networks.yaml`](data/domains/ecommerce_marketplaces_networks.yaml) | 171 | 29 | 142 | 45 | Disintermediation, cold-start failure, chargeback/return fraud & commingling |
-| **Apparel, Textiles & Consumer Goods** | [`fashion_textiles_apparel_consumer.yaml`](data/domains/fashion_textiles_apparel_consumer.yaml) | 130 | 16 | 114 | 22 | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
+| **Apparel, Textiles & Consumer Goods** | [`fashion_textiles_apparel_consumer.yaml`](data/domains/fashion_textiles_apparel_consumer.yaml) | 148 | 16 | 132 | 28 | Vanity-sizing returns, sole hydrolysis, MOQ cash traps, CPSIA & crocking |
 | **Venture Capital, Boards & M&A** | [`fundraising_vc_ma.yaml`](data/domains/fundraising_vc_ma.yaml) | 490 | 93 | 397 | 163 | SAFE dilution, liquidation preferences, bad megamergers, earnouts & deadlocks |
-| **Hiring, Management & Org Design** | [`hiring_management.yaml`](data/domains/hiring_management.yaml) | 203 | 5 | 198 | 41 | Broken incentives, interview traps, retention killers & org pathologies |
-| **Restaurants, Retail & Franchising** | [`hospitality_retail_restaurants.yaml`](data/domains/hospitality_retail_restaurants.yaml) | 155 | 3 | 152 | 26 | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
+| **Hiring, Management & Org Design** | [`hiring_management.yaml`](data/domains/hiring_management.yaml) | 219 | 5 | 214 | 47 | Broken incentives, interview traps, retention killers & org pathologies |
+| **Restaurants, Retail & Franchising** | [`hospitality_retail_restaurants.yaml`](data/domains/hospitality_retail_restaurants.yaml) | 190 | 3 | 187 | 37 | Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion |
 | **Immigration, Visas & Global Taxes** | [`immigration_global_tax_mobility.yaml`](data/domains/immigration_global_tax_mobility.yaml) | 106 | 0 | 106 | 44 | Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE |
-| **Insurance & Actuarial Risk** | [`insurance_actuarial_underwriting.yaml`](data/domains/insurance_actuarial_underwriting.yaml) | 150 | 30 | 120 | 43 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
-| **Investing, Trading & Financial Risk** | [`investing_trading.yaml`](data/domains/investing_trading.yaml) | 212 | 72 | 140 | 59 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
-| **Law, Contracts & Corporate Governance** | [`law_contracts.yaml`](data/domains/law_contracts.yaml) | 437 | 5 | 432 | 154 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
+| **Insurance & Actuarial Risk** | [`insurance_actuarial_underwriting.yaml`](data/domains/insurance_actuarial_underwriting.yaml) | 166 | 32 | 134 | 49 | Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability |
+| **Investing, Trading & Financial Risk** | [`investing_trading.yaml`](data/domains/investing_trading.yaml) | 228 | 80 | 148 | 65 | Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales |
+| **Law, Contracts & Corporate Governance** | [`law_contracts.yaml`](data/domains/law_contracts.yaml) | 455 | 5 | 450 | 159 | 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses |
 | **Marketing, Branding & Growth** | [`marketing.yaml`](data/domains/marketing.yaml) | 228 | 4 | 224 | 48 | Rebrand collapses, ad fraud, brand dilution, Osborne/Streisand & attribution |
 | **Personal Finance, Scams & Freelancing** | [`personal_finance_career.yaml`](data/domains/personal_finance_career.yaml) | 129 | 9 | 120 | 21 | Predatory debt, scams, scope creep, non-payment & sequence-of-returns |
-| **Product Design, UX & Human Factors** | [`product_ux_design.yaml`](data/domains/product_ux_design.yaml) | 171 | 4 | 167 | 49 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
+| **Product Design, UX & Human Factors** | [`product_ux_design.yaml`](data/domains/product_ux_design.yaml) | 197 | 7 | 190 | 60 | Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps |
 | **Sales, Pricing & Negotiations** | [`sales.yaml`](data/domains/sales.yaml) | 365 | 19 | 346 | 76 | Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA |
 
 </details>
@@ -179,7 +180,7 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 </details>
 
 <details>
-<summary><strong>Media, Communication & Craft</strong> — 10 domains · 968 walls (149 code-provable · 819 informal · 170 Diamond S3)</summary>
+<summary><strong>Media, Communication & Craft</strong> — 10 domains · 1,021 walls (155 code-provable · 866 informal · 188 Diamond S3)</summary>
 
 | Domain | YAML File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
@@ -187,33 +188,33 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 | **Writing, Storytelling & Craft** | [`art_writing_craft_creativity.yaml`](data/domains/art_writing_craft_creativity.yaml) | 83 | 6 | 77 | 13 | Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees |
 | **Game Dev, Film & Virtual Economies** | [`gamedev_media_creator.yaml`](data/domains/gamedev_media_creator.yaml) | 153 | 31 | 122 | 34 | Netcode cheats, virtual hyperinflation, development hell & box-office flops |
 | **Localization, Unicode & Culture** | [`linguistics_translation_cross_culture.yaml`](data/domains/linguistics_translation_cross_culture.yaml) | 82 | 43 | 39 | 11 | Turkish İ/ı crash, mojibake, RTL/LTR bugs, MM/DD dates & face-loss norms |
-| **Music Production & Audio Mastering** | [`music_audio_production.yaml`](data/domains/music_audio_production.yaml) | 90 | 22 | 68 | 18 | Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals |
+| **Music Production & Audio Mastering** | [`music_audio_production.yaml`](data/domains/music_audio_production.yaml) | 104 | 25 | 79 | 23 | Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals |
 | **Philanthropy, NGOs & Foreign Aid** | [`philanthropy_nonprofits_effective_aid.yaml`](data/domains/philanthropy_nonprofits_effective_aid.yaml) | 71 | 1 | 70 | 17 | PlayPump, Scared Straight backfire, free-goods market crush & overhead myths |
-| **Film, Photography & Data Viz** | [`photography_film_visual_design.yaml`](data/domains/photography_film_visual_design.yaml) | 163 | 9 | 154 | 16 | 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts |
-| **PR Crises & Reputation Warfare** | [`pr_crisis_journalism_reputation.yaml`](data/domains/pr_crisis_journalism_reputation.yaml) | 82 | 2 | 80 | 15 | Streisand traps, non-apologies, SLAPP backfires & fabrication scandals |
+| **Film, Photography & Data Viz** | [`photography_film_visual_design.yaml`](data/domains/photography_film_visual_design.yaml) | 186 | 12 | 174 | 24 | 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts |
+| **PR Crises & Reputation Warfare** | [`pr_crisis_journalism_reputation.yaml`](data/domains/pr_crisis_journalism_reputation.yaml) | 95 | 2 | 93 | 18 | Streisand traps, non-apologies, SLAPP backfires & fabrication scandals |
 | **Public Speaking & Rhetoric** | [`public_speaking_persuasion_debate.yaml`](data/domains/public_speaking_persuasion_debate.yaml) | 59 | 7 | 52 | 11 | Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede |
-| **Academic Research & Peer Review** | [`publishing_journalism_academic_research.yaml`](data/domains/publishing_journalism_academic_research.yaml) | 88 | 16 | 72 | 19 | HARKing, predatory journals, salami slicing, paper mills & replication crises |
+| **Academic Research & Peer Review** | [`publishing_journalism_academic_research.yaml`](data/domains/publishing_journalism_academic_research.yaml) | 91 | 16 | 75 | 21 | HARKing, predatory journals, salami slicing, paper mills & replication crises |
 
 </details>
 
 <details>
-<summary><strong>Biology, Medicine & Human Dynamics</strong> — 13 domains · 1,614 walls (27 code-provable · 1,587 informal · 271 Diamond S3)</summary>
+<summary><strong>Biology, Medicine & Human Dynamics</strong> — 13 domains · 1,782 walls (28 code-provable · 1,754 informal · 323 Diamond S3)</summary>
 
 | Domain | YAML File | Walls | Code-Provable | Informal-Only | Diamond S3 | Focus |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| **Food Safety, Agriculture & Ecology** | [`agriculture_food_ecology.yaml`](data/domains/agriculture_food_ecology.yaml) | 164 | 1 | 163 | 18 | Monoculture collapse, FDA food recalls, botulism & invasive species |
-| **Clinical Trials & Medicine** | [`bio_medicine.yaml`](data/domains/bio_medicine.yaml) | 162 | 16 | 146 | 41 | Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases |
+| **Food Safety, Agriculture & Ecology** | [`agriculture_food_ecology.yaml`](data/domains/agriculture_food_ecology.yaml) | 182 | 1 | 181 | 24 | Monoculture collapse, FDA food recalls, botulism & invasive species |
+| **Clinical Trials & Medicine** | [`bio_medicine.yaml`](data/domains/bio_medicine.yaml) | 180 | 16 | 164 | 46 | Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases |
 | **Social Dynamics, Dating & Relations** | [`dating_social.yaml`](data/domains/dating_social.yaml) | 112 | 0 | 112 | 15 | Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration |
-| **Dentistry, Ophthalmology & Derm** | [`dentistry_ophthalmology_derm.yaml`](data/domains/dentistry_ophthalmology_derm.yaml) | 101 | 0 | 101 | 16 | Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal |
-| **Learning, Academia & Cognition** | [`education_performance.yaml`](data/domains/education_performance.yaml) | 85 | 0 | 85 | 21 | Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy |
-| **Burnout, Addiction & Habits** | [`mental_health_burnout_habits.yaml`](data/domains/mental_health_burnout_habits.yaml) | 114 | 0 | 114 | 16 | Allostatic load, variable-ratio loops, hyperbolic discounting & rumination |
-| **Nutrition & Drug Interactions** | [`nutrition_metabolism_longevity.yaml`](data/domains/nutrition_metabolism_longevity.yaml) | 78 | 0 | 78 | 17 | Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals |
+| **Dentistry, Ophthalmology & Derm** | [`dentistry_ophthalmology_derm.yaml`](data/domains/dentistry_ophthalmology_derm.yaml) | 119 | 0 | 119 | 21 | Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal |
+| **Learning, Academia & Cognition** | [`education_performance.yaml`](data/domains/education_performance.yaml) | 102 | 0 | 102 | 26 | Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy |
+| **Burnout, Addiction & Habits** | [`mental_health_burnout_habits.yaml`](data/domains/mental_health_burnout_habits.yaml) | 130 | 0 | 130 | 21 | Allostatic load, variable-ratio loops, hyperbolic discounting & rumination |
+| **Nutrition & Drug Interactions** | [`nutrition_metabolism_longevity.yaml`](data/domains/nutrition_metabolism_longevity.yaml) | 79 | 0 | 79 | 17 | Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals |
 | **Parenting & Child Development** | [`parenting_pedagogy_child_dev.yaml`](data/domains/parenting_pedagogy_child_dev.yaml) | 93 | 3 | 90 | 12 | Whole-language failures, learned helplessness, fixed-mindset praise & SIDS |
-| **Pharma Manufacturing & Wet-Lab** | [`pharma_wetlab_bioprocessing.yaml`](data/domains/pharma_wetlab_bioprocessing.yaml) | 108 | 0 | 108 | 25 | Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain |
-| **Sports Science & Biomechanics** | [`sports_athletics_biomechanics.yaml`](data/domains/sports_athletics_biomechanics.yaml) | 110 | 2 | 108 | 17 | ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting |
-| **Surgery, Anesthesia & Diagnostics** | [`surgery_clinical_diagnostics.yaml`](data/domains/surgery_clinical_diagnostics.yaml) | 220 | 2 | 218 | 31 | Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis |
+| **Pharma Manufacturing & Wet-Lab** | [`pharma_wetlab_bioprocessing.yaml`](data/domains/pharma_wetlab_bioprocessing.yaml) | 121 | 1 | 120 | 28 | Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain |
+| **Sports Science & Biomechanics** | [`sports_athletics_biomechanics.yaml`](data/domains/sports_athletics_biomechanics.yaml) | 125 | 2 | 123 | 22 | ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting |
+| **Surgery, Anesthesia & Diagnostics** | [`surgery_clinical_diagnostics.yaml`](data/domains/surgery_clinical_diagnostics.yaml) | 256 | 2 | 254 | 43 | Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis |
 | **Survival & Extreme Environments** | [`travel_survival_expeditions.yaml`](data/domains/travel_survival_expeditions.yaml) | 150 | 3 | 147 | 28 | Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents |
-| **Veterinary, Pets & Livestock** | [`veterinary_animal_husbandry.yaml`](data/domains/veterinary_animal_husbandry.yaml) | 117 | 0 | 117 | 14 | Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity |
+| **Veterinary, Pets & Livestock** | [`veterinary_animal_husbandry.yaml`](data/domains/veterinary_animal_husbandry.yaml) | 133 | 0 | 133 | 20 | Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity |
 
 </details>
 
@@ -222,7 +223,7 @@ Drop [`skill/SKILL.md`](skill/SKILL.md) into your agent's skills directory (`.cl
 ```text
 negative-space/
 ├── data/
-│   ├── domains/*.yaml       # 85 canonical domain YAML files (13,410 primary-blood walls, Diamond S3 sorted first)
+│   ├── domains/*.yaml       # 85 canonical domain YAML files (14,019 primary-blood walls, Diamond S3 sorted first)
 │   ├── oracles.yaml         # 509 offloaded static-analyzer rules grouped by 36 deterministic CLI tools
 │   └── index.yaml           # Compact always-on map (<170 lines) of every domain, tree & count
 ├── trees/                   # 15 flagship Experience Trees in native nested YAML (stage -> criterion -> walls[])
@@ -265,4 +266,4 @@ walls:
 
 ## Verification & License
 
-Run `python3 scripts/verify.py` to enforce 100% valid YAML parsing across all 85 domain files, `data/oracles.yaml`, `data/index.yaml`, and `trees/*.yaml`, strict epistemic `proof_mode` / `harness` tagging, zero Captain-Obvious (`surprisal=1`) leaks, zero Wikipedia leaks, zero static-oracle leaks, anti-injection Unicode/HTML hygiene, unique IDs, and 100% link parity across `EPISTEMIC_AUDIT.md`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).
+Run `python3 scripts/verify.py` to enforce 100% valid YAML parsing across all 85 domain files, `data/oracles.yaml`, `data/index.yaml`, and `trees/*.yaml`, strict epistemic `proof_mode` / `harness` tagging, sorted surprisal tiers (`S3 -> S2 -> S1`), zero Wikipedia leaks, zero static-oracle leaks, anti-injection Unicode/HTML hygiene, unique IDs, and 100% link parity across `EPISTEMIC_AUDIT.md`, `README.md`, and `llms.txt`. Released under **CC0 1.0 Universal** (public domain).

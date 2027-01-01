@@ -3,11 +3,11 @@ title: Business Models, Unit Economics, Cash Flow & Bankruptcy
 regime: Regime A — Cash Survival & Unit Economics (Contribution Margin, Cash Conversion Cycle, Solvency)
 backbone: Business Model & Margins -> Working Capital & Cash -> Scaling & Expansion -> Debt & Covenants -> Turnaround & Crisis -> Restructuring & Chapter 11
 stats:
-  total: 355
-  diamond_s3: 84
-  code_provable: 32
-  informal_only: 323
-  stpa: {omitted: 112, wrong_regime: 153, bad_timing: 63, overdone: 27}
+  total: 357
+  diamond_s3: 85
+  code_provable: 33
+  informal_only: 324
+  stpa: {omitted: 113, wrong_regime: 154, bad_timing: 63, overdone: 27}
 stages:
   - stage: 01_unit_economics_margins
     title: 1. Unit Economics, Subsidy Illusions & Negative Gross Margin
@@ -801,8 +801,8 @@ stages:
   - stage: 02_working_capital_cash_crunch
     title: 2. Working Capital, Receivables, Inventory & Cash Conversion
     criterion: Minimum 6-12mo Liquidity Runway
-    count: 73
-    diamond_s3: 19
+    count: 75
+    diamond_s3: 20
     walls:
       - id: BIZ-196
         subdomain: baas_fbo_ledger_commingling
@@ -1026,6 +1026,22 @@ stages:
         why: Annual prepayments convert predictable monthly recurring revenue into a front-loaded liability; spending the lump sum early leaves full coaching and rent obligations due in Q3/Q4 with zero incoming cash from those members
         proof: "Chris Cooper & Kaleda Connell (Two-Brain Business): 20% PIF discounts give loyal members >2 months free and starve Q4 MRR; 12-month cash simulation of a 150-member gym ($19,500/mo opex) selling 70 PIFs ($100,800 cash) and spending $70k in Q1 hits negative cash (-$700) by Month 7 on a -$4,500/mo structural burn, whereas escrowing 1/12th monthly yields +$3,900/mo positive cashflow all year"
         src: https://twobrainbusiness.com/beat-black-friday-2023/
+      - id: BIZ-435
+        subdomain: saas_revenue_recognition
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: controller_cfo
+        if: Evaluating cash balance spikes, CAC payback, and hiring capacity after closing upfront annual or multi-year subscription contracts
+        forbid: NEVER treat cash collected from annual or multi-year customer prepayments as earned run-rate revenue or expand fixed headcount burn against deferred revenue cash balances
+        unless: Zero-delivery-cost non-refundable transactional fees earned instantaneously at point of payment with zero ongoing service obligation
+        instead: Track Bookings, Cash Collections, Deferred Revenue liability burn-off, and ASC 606 GAAP Recognized Revenue on separate reconciled schedules, and gate fixed OpEx commitments to earned gross-margin run-rate and net retention rather than upfront cash spikes
+        why: Upfront prepayments are a cash loan from customers to fund 12 months of hosting, support, and delivery; mistaking liability cash for earned growth hides rising churn and forces an abrupt insolvency crunch when the deferred revenue pool drains
+        proof: "a16z and DualEntry SaaS finance analyses demonstrate that a $120,000 upfront annual contract creates a $120,000 balance-sheet liability with only $10,000/month recognized revenue; spending upfront cash as growth revenue triggers a 'deferred revenue cliff' when renewals or new bookings slow"
+        src: https://a16z.com/understanding-saas-why-the-pundits-have-it-wrong/
       - id: BIZ-140
         subdomain: startup_cash_flow_contingency
         tier: A
@@ -1447,6 +1463,23 @@ stages:
         why: Physical manufacturing and regulatory certification schedules are inherently lumpy; a single 60-day supplier or engineering delay freezes the next cash tranche while fixed factory payroll and tooling burn continue unabated.
         proof: Fisker Automotive was approved for a $529M DOE ATVM loan, drew $192M, and collapsed into 2013 Chapter 11 after the DOE froze remaining tranches in June 2011 over missed production milestones; Veev similarly collapsed in Nov 2023 after raising $600M when the second tranche of its $400M round fell through.
         src: https://publicintegrity.org/environment/energy-department-bet-on-fisker-automotive-ends-in-bankruptcy/
+      - id: BIZ-434
+        subdomain: cash_flow_forecasting
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: omitted
+        geo: global
+        role: controller_cfo
+        if: Operating a fast-growing business with biweekly payroll/AP outflows and 30-to-60+ day customer payment terms
+        forbid: NEVER run hiring, inventory buys, or owner draws off the spot checking balance and monthly accrual P&L without a weekly updated 13-week direct cash-flow forecast
+        unless: Pure point-of-sale cash/card business with zero AR lag, minimal inventory, and >6 months unrestricted cash reserve
+        instead: Maintain a rolling 13-week direct cash-flow model anchored every Monday morning to cleared bank cash, realistic customer collection dates from the AR aging, scheduled payroll/AP runs, and a hard minimum cash floor
+        why: Accrual P&L books revenue at invoicing while growth inflates AR and payroll/vendor bills clear immediately; rapid revenue expansion mathematically consumes working capital faster than margins replenish it, bankrupting profitable companies before an accrual report flags trouble
+        proof: Python working-capital simulation (starting $100k cash, 15%/mo revenue growth from $100k/mo at 20% accrual margin, 80% in-month payroll/AP vs 60-day AR collection lag) shows -$72,000 cash in Month 2 despite $43,000 cumulative accrual profit, plunging to -$100,962 cash by Month 6 despite $175,074 cumulative accrual profit; Accordion 13-week cash-flow methodology
+        src: https://www.accordion.com/our-insights/knowledge/13-week-cash-flow-forecasting-guide/
       - id: BIZ-056
         subdomain: capex_working_capital_death_spiral
         tier: A

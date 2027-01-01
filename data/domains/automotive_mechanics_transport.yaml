@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Automotive Mechanics & NHTSA Recalls
 focus: Live NHTSA federal recalls, brake fade, hydrolock, lift-off oversteer & EVs
 stats:
-  total: 129
-  code_provable: 11
-  informal_only: 118
-  diamond_s3: 14
+  total: 145
+  code_provable: 14
+  informal_only: 131
+  diamond_s3: 20
 walls:
   - id: AUTO-203
     subdomain: can_bus_off_faults
@@ -44,6 +44,22 @@ walls:
     why: High perception frame rates let an adversary step spoofed point clusters incrementally across 5-10 consecutive frames within the chi-squared innovation ellipsoid, either spawning a high-certainty phantom collision track or dragging an established lead-vehicle track forward so ACC accelerates into the real car.
     proof: "Hallyburton et al. (USENIX Security '22, Sec. 6.1): Injecting 10 sequential 65-point spoofs over 2 s passed 8/10 updates through the chi-squared gate to create an adversarial crash track (TTI ~1 s); 5 sequential 60-point spoofs over 1 s shifted a high-confidence highway lead-car track away, inducing dangerous ACC acceleration."
     src: https://files.usenix.org/s3fs-public/cdn/sec22fall_hallyburton.pdf
+  - id: AUTO-218
+    subdomain: electrical_diagnostics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: auto_mechanic
+    if: Hunting a parasitic battery drain on a multiplexed CAN-bus vehicle after key-off
+    forbid: NEVER yank and reinsert fuses one by one with a series ammeter before waiting out module sleep-cycle timers.
+    unless: Pre-network analog vehicles with no timed sleep modules, or after fuse mV-drop already identifies the single live circuit requiring isolation.
+    instead: Latch all door and hood switches closed, lock the vehicle, wait 20 to 60 minutes for full CAN sleep (normal <= 50 mA on a low-amp DC clamp), and probe millivolts across fuse top test pads without pulling fuses.
+    why: Breaking and restoring power by pulling a fuse wakes dormant gateway, BCM, and telematics modules (spiking draw back to 300-850 mA for up to an hour), whereas fuse mV drop (V = I * R) reveals live current without disturbing sleep state.
+    proof: "Vehicle Service Pros / Snap-on Diagnostics Parasitic Draw Diagnosis & AA1Car Battery Drain Guide: documents 300 to 850 mA module wake-up spikes lasting up to 60 minutes (normal sleep <= 50 mA) and recommends non-intrusive fuse mV-drop charts."
+    src: https://www.vehicleservicepros.com/service-repair/diagnostics-and-drivability/article/21289056/snap-on-diagnostics-parasitic-draw-diagnosis-from-a-vehicle-battery
   - id: AUTO-081
     subdomain: seatbelt_nonuse_evidentiary_bar
     tier: S
@@ -154,6 +170,67 @@ walls:
     why: Impact-localization heuristics can misclassify a frontal pedestrian run-over as a minor side swipe; coupled with perception trained only on upright pedestrians, an unconfirmed pullover drives over or drags an entrapped victim until secondary wheel-slip faults halt the vehicle.
     proof: "Quinn Emanuel Report (Jan 2024, p. 1-10) & Koopman (arXiv:2406.05281): 0.05s after stopping (1.78s post-impact), the Cruise AV misclassified a frontal run-over as a side impact, initiated an MRC pullover up to 7.7 mph without awaiting CRAC confirmation, and dragged the pedestrian 20 ft until excessive wheel slip stopped it—despite legs visible in a side camera."
     src: https://assets.ctfassets.net/95kuvdv8zn1v/1mb55pLYkkXVn0nXxEXz7w/9fb0e4938a89dc5cc09bf39e86ce5b9c/2024.01.24_Quinn_Emanuel_Report_re_Cruise.pdf
+  - id: AUTO-225
+    subdomain: suspension_geometry
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Tightening pivot bolts on rubber-bushed control arms, strut mounts, or trailing arms after suspension replacement
+    forbid: NEVER final-torque bonded rubber control arm or trailing arm bushing bolts while the suspension hangs at full droop on a lift.
+    unless: Unbonded spherical bearings, heim joints, or free-floating two-piece polyurethane sleeves that rotate freely around the inner steel crush sleeve.
+    instead: Leave bushing pivot bolts finger-snug during assembly, support the hub/knuckle with a screw jack to normal curb ride height (or set wheels on alignment turnplates), and torque to spec under static weight.
+    why: Bonded rubber bushings absorb suspension travel by twisting their elastomer core; clamping the inner sleeve at full lift droop pre-twists the rubber by 20-35 degrees on touchdown, tearing the bushing apart within months and throwing off static camber and ride height.
+    proof: "Vehicle Service Pros 'Shock & Strut Service Tips' & AA1Car Control Arm Bushing/Ride Height guides: notes bound or preloaded bushings distort ride height and camber and tear prematurely unless tightened at static curb ride height."
+    src: https://www.vehicleservicepros.com/service-repair/article/53084072/shock-strut-service-tips-2021-01-27
+  - id: AUTO-230
+    subdomain: common_rail_diesel
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Troubleshooting a fuel leak, air-in-fuel no-start, or rail-pressure fault on a common-rail (HPCR) diesel engine
+    forbid: NEVER touch high-pressure common-rail diesel lines with bare hands to feel for leaks or crack open rail/injector fittings while cranking or running.
+    unless: Legacy low-pressure mechanical rotary or inline diesel injection systems (<3,000 PSI) where OEM manuals explicitly allow cracking injector union nuts while wearing eye protection.
+    instead: Confirm rail pressure has bled down to 0 PSI on a scan tool before loosening any high-pressure fitting, use a strip of cardboard or white paper at safe standoff to spot pinhole jets, and prime strictly via the low-pressure lift pump or filter bleed port.
+    why: Common-rail lines carry 30,000-36,000+ PSI; a microscopic pinhole sprays an invisible supersonic jet that pierces leather gloves and skin, injecting diesel into tissue and causing rapid chemical necrosis requiring emergency surgery or amputation.
+    proof: "Diesel Hub Common Rail Tech Guide & JS Parts HPCR Feed Pipe Guide: documents 2,000 to 2,500+ bar (30,000 to 36,000+ PSI) rail pressures, lethal hydraulic skin-injection toxicity, and strict prohibition against cracking HPCR lines."
+    src: https://www.dieselhub.com/tech/common-rail.html
+  - id: AUTO-231
+    subdomain: common_rail_diesel
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: "Replacing a common-rail diesel injector or diagnosing rhythmic chuffing and 'black death' tar buildup in the injector bore"
+    forbid: NEVER reuse a crushed diesel injector copper washer or drop a new washer onto an eroded, carbon-caked cylinder head seat without resurfacing it.
+    unless: Borescope inspection verifies a completely smooth, unpitted OEM seat after light nylon-brush carbon cleaning.
+    instead: Clear all carbon tar, inspect the bore floor with a borescope, cut/reface the injector seat to bright flat metal with a dedicated seat-cutter tool, vacuum debris, fit a new copper washer of exact thickness, and torque the hold-down clamp to spec.
+    why: Copper fire rings work-harden on initial crush so reused washers never seal; worse, 2,000+ PSI combustion blow-by flame-cuts channels into the head seat so a new washer leaks immediately, baking the new injector solid in carbon tar and ruining nozzle protrusion.
+    proof: "RemanufacturedInjector Injector Copper Washer Workshop Guide: details single-use copper work-hardening, 'black death' tar seizure, nozzle protrusion/heat-transfer role, and mandatory seat re-cutting before installing a fresh washer."
+    src: https://remanufacturedinjector.com/knowledge/workshop-guides/injector-copper-washer-guide
+  - id: AUTO-220
+    subdomain: ignition_service
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: auto_mechanic
+    if: Installing new spark plugs into an aluminum cylinder head during a tune-up
+    forbid: NEVER torque spark plugs into a hot aluminum cylinder head or coat plated threads with anti-seize at full dry torque specs.
+    unless: OEM or spark plug manufacturer TSB explicitly mandates a specific anti-seize compound and adjusted lubricated torque value.
+    instead: Wait until the aluminum head is completely cold, check for factory nickel/trivalent plating (install dry if plated), and if anti-seize is explicitly mandated, use a minimal film while reducing tightening torque by ~20%.
+    why: Hot aluminum expands differently than steel plug shells and galls soft threads; adding unapproved anti-seize drops the thread nut factor K in T = K * D * F, converting standard dry torque into excessive axial tension that shears shells or pulls aluminum threads.
+    proof: "AA1Car Spark Plug Installation Guide & Vehicle Service Pros Bosch Back-to-Basics: warns that anti-seize cuts thread friction so applying standard dry torque over-tightens by ~20%, risking stripped aluminum threads or sheared plug shells."
+    src: https://www.aa1car.com/library/sprkplg2.htm
   - id: AUTO-185
     subdomain: motorcycle_body_position_counterlean
     tier: A
@@ -165,6 +242,21 @@ walls:
     why: "Moving a rider's heavy torso from one extreme side to the other is slow and destabilizing, slowing direction changes and upsetting slow-speed balance compared to keeping the torso upright while leaning the bike underneath."
     proof: FortNine analysis of supermoto/dirt pivots and retired police instructor/crash investigator demonstration showing counterbalance keeps the torso stationary for rapid V-shaped direction changes and tight low-speed equilibrium.
     src: https://www.youtube.com/watch?v=U1mSavQ_DXs
+  - id: AUTO-226
+    subdomain: brake_hydraulics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Retracting caliper pistons during a disc brake pad replacement on an ABS/ESC-equipped vehicle
+    forbid: NEVER force disc brake caliper pistons backward into an ABS/ESC hydraulic system without opening the caliper bleeder screw.
+    unless: Legacy non-ABS hydraulic systems after verifying clean fluid and monitoring master cylinder reservoir level against overflow.
+    instead: Connect a clear drain hose to the caliper bleeder screw, crack it open before compressing the piston with a flat-faced compression or wind-back tool (and scan-tool EPB service mode if equipped), then close the bleeder before releasing tool pressure.
+    why: Brake fluid inside the hot caliper bore collects rust particles, seal debris, and absorbed moisture; shoving it backward up the line jams microscopic check balls and solenoid valves inside a $1,500+ ABS hydraulic control unit, causing brake pull or a sinking pedal.
+    proof: "Vehicle Service Pros 'The Complete Brake Job' & AA1Car ABS Bleeding Guide: warns against forcing contaminated fluid backward into sensitive ABS/ESC solenoid valves and notes trapped debris or air in the HCU requires scan-tool solenoid cycling."
+    src: https://www.vehicleservicepros.com/service-repair/article/53089731/the-complete-brake-job-2021-04-05
   - id: AUTO-180
     subdomain: motorcycle_countersteering_dynamics
     tier: S
@@ -225,6 +317,22 @@ walls:
     why: Vehicle acceleration and high-speed cruising degrade system-matrix condition number and alter state observability, driving up the ESKF Kalman gain on GPS position measurements so brief GPS spoofing during transients pulls fused localization off-road despite intact LiDAR and IMU.
     proof: "Zhang et al. (\"The Ghost Navigator\", USENIX Security '25): Dynamics-aware MSAF GPS spoofing against Apollo_MSF and Shenlan_MSF achieved 98%-100% off-road (0.895 m) and 92.7%-100% wrong-way (2.405 m) attack success during acceleration, and ~4.6-5.2 m lateral deviation during 0.5-4.5 m/s cruising."
     src: https://www.usenix.org/conference/usenixsecurity25/presentation/zhang-junqi
+  - id: AUTO-216
+    subdomain: electrical_diagnostics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: code_provable
+    harness: spice_ee_sim
+    geo: global
+    role: auto_mechanic
+    if: Diagnosing a slow starter, dim headlamp, or low-fuel-pressure pump fault with a digital multimeter
+    forbid: DO NOT condemn the component or rely on an unpowered continuity/ohmmeter check to clear the wiring harness.
+    unless: Circuit is dead open or shorted to ground where load current cannot safely flow without blowing protection fuses.
+    instead: Measure DC voltage drop across both the power feed and ground path while the circuit is carrying full operating load; verify <= 0.4 V total (<= 0.1 V per connection and <= 0.1 V on computer/sensor circuits).
+    why: A single remaining copper strand inside a corroded cable still reads 0.1 ohm and 12.6 V open-circuit on a 10-megaohm DVM, then drops 4+ V under 15 to 150 A operating load and starves the component.
+    proof: "AA1Car Voltage Drop Testing guide & ScannerDanner diagnostic rule ('ohmmeters will lie to you' under load): specifies <= 0.4 V max on high-amperage circuits (<= 0.1 V per connection) and <= 0.1 V (100 mV) on ECM/sensor circuits under active load."
+    src: https://www.aa1car.com/library/voltage_drop_testing.htm
   - id: AUTO-002
     subdomain: adas_longitudinal_control
     tier: S
@@ -1061,6 +1169,66 @@ walls:
     why: "Smooth specular surfaces obey v_ref = v_in - 2(v_in·n)n and d_measured = d_LM + d_MS: a tilted mirror either bounces beams onto the ground so ground segmentation erases a real obstacle as drivable road, or reflects distant surfaces back to hallucinate a phantom vehicle at virtual depth."
     proof: "Yahia et al. (USENIX VehicleSec '26): Against Autoware with commercial LiDAR, a 60x40 cm mirror at 0-45 deg tilt erased a 50 cm cone at 4 m across ~100 frames via valid ground-plane returns, while six 30x30 cm mirror tiles (0.54 m^2, ~$60) triggered 74% confidence phantom \"CAR\" classifications and emergency braking."
     src: https://www.usenix.org/system/files/vehiclesec26-yahia.pdf
+  - id: AUTO-217
+    subdomain: fuel_trim_diagnostics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: A P0171 or P0174 lean trouble code sets on a fuel-injected gasoline engine
+    forbid: NEVER fire the parts cannon by replacing oxygen sensors or mass airflow sensors based solely on the DTC description.
+    unless: An upstream O2 heater circuit or sensor bias fault is independently confirmed dead via oscilloscope or propane enrichment test.
+    instead: Graph Short-Term (STFT) and Long-Term (LTFT) fuel trims at hot idle versus steady 2,500 RPM under no load, then smoke-test the intake or measure fuel pressure under load based on the trim trend.
+    why: High positive trims (+15% to +25%) that drop back near 0% at 2,500 RPM prove an unmetered vacuum leak (highest manifold vacuum at idle), whereas trims that stay elevated or climb under load point to low fuel delivery or a skewed MAF.
+    proof: "Vehicle Service Pros / Motor Age 'Fuel Trim: How It Works and How to Make It Work for You' & ScannerDanner Engine Performance Diagnostics: uses STFT+LTFT delta from idle to 2,500 RPM around 14.6:1 stoichiometry to separate vacuum leaks from fuel starvation."
+    src: https://www.vehicleservicepros.com/industry-news/article/53089900/fuel-trim-how-it-works-and-how-to-make-it-work-for-you-2015-02-11
+  - id: AUTO-219
+    subdomain: engine_assembly
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Reassembling a cylinder head, main bearing cap, flywheel, or critical subframe joint that uses torque-plus-angle TTY fasteners
+    forbid: NEVER reuse old torque-to-yield bolts or apply unapproved oil or anti-seize to threads specified for dry installation.
+    unless: Conventional reusable Grade 8 or 10.9 fasteners where the OEM factory manual explicitly defines a reusable free-length gauge limit.
+    instead: Install brand-new OEM TTY bolts, blow blind block bolt holes completely dry of oil and coolant, and follow the exact multi-step torque-plus-angle criss-cross sequence.
+    why: TTY bolts are engineered to stretch past their elastic yield point into plastic deformation to hold 4-5 tons of uniform clamping load; reused TTY bolts neck down and snap on final 90-degree turns, while fluid trapped in blind holes hydro-locks or cracks castings.
+    proof: "AA1Car 'Torque-to-Yield (TTY) Head Bolt Tips': documents 4 to 5 tons clamping load per bolt, permanent plastic-zone stretch, dry-thread friction sensitivity, and mandatory replacement to prevent bolt necking or shearing on MLS head gaskets."
+    src: https://www.aa1car.com/library/torque_to_yield_tty_head_bolt_tips.htm
+  - id: AUTO-223
+    subdomain: cooling_system_chemistry
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Topping off or refilling a cooling system on a Dex-Cool or OAT-specified vehicle
+    forbid: NEVER mix conventional green silicate (IAT) coolant into an Organic Acid Technology (OAT / Dex-Cool) cooling system.
+    unless: Full triple-flush chemistry conversion performed per manufacturer flush specification with zero residual old coolant.
+    instead: Verify exact OEM coolant chemistry before adding fluid, perform a thorough chemical + distilled-water flush if cross-contaminated, and vacuum-fill the system to purge all trapped air pockets.
+    why: Silicates and phosphates in traditional green IAT react with organic-acid Dex-Cool (and air-entrained Dex-Cool oxidizes), precipitating thick brown gel sludge that plugs narrow heater core passages, chokes radiators, and abrades water pump mechanical seals.
+    proof: "Mishimoto Engineering Coolant Mixing Technical Guide & AA1Car Coolant Chemistry Guide: contrasts silicate-free 5-yr/150k-mi OAT vs 2-3 yr/30k-mi silicate IAT and documents brown gel sludge that clogs heater cores and scores water pump seals."
+    src: https://www.mishimoto.eu/engineering/2021/06/coolant-mixing-technical
+  - id: AUTO-224
+    subdomain: timing_drive_service
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Servicing a timing belt at interval on an overhead-cam interference engine
+    forbid: NEVER replace only the rubber timing belt while leaving the old timing-driven water pump, tensioner, and idler pulleys in place.
+    unless: The water pump is driven externally by the serpentine accessory belt rather than the timing belt (though all timing idlers and tensioners still require full kit replacement).
+    instead: Install a complete timing kit—belt, hydraulic/spring tensioner, all idler pulleys, timing-driven water pump, and single-use pivot hardware—and verify any high-pressure fuel pump phase marks on GDI/diesel drives.
+    why: A brand-new belt applies full operating tension onto worn 90,000-mile pump and idler bearings; when an old bearing seizes shortly after a belt-only job, it strips belt teeth and slams valves into pistons, costing the shop an entire engine rebuild.
+    proof: "Vehicle Service Pros 'Timing Chain and Belt Systems' & Repxpert PSA HPFP timing guide: documents premature failure of aged water pumps/idlers under fresh belt tension and abnormal tensile stress from mistimed driven pumps."
+    src: https://www.vehicleservicepros.com/industry-news/article/53089710/timing-chain-and-belt-systems
   - id: AUTO-072
     subdomain: compressed_air_rail_induction_limit
     tier: A
@@ -1438,3 +1606,78 @@ walls:
     why: Dealers often accept zero or negative front-end metal margin assuming F&I interest markups and GAP/warranty attach will recover profit. Because consumer auto loans lack prepayment penalties, rate-shocked buyers immediately refinance at credit unions within 90 days, triggering 100% reserve clawbacks that retroactively turn closed deals into cash losses.
     proof: "Dealership F&I lender participation structures (Dealership FI Bootcamp): when borrowers pay off or refinance a retail installment loan within the typical 90-day / 3-payment window, lenders claw back 100% of the dealer finance reserve and trigger pro-rata GAP/service-contract commission chargebacks."
     src: https://dealershipfibootcamp.com/fi-chargebacks/
+  - id: AUTO-227
+    subdomain: brake_hydraulics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Installing a new or remanufactured hydraulic brake master cylinder
+    forbid: NEVER bolt a dry replacement brake master cylinder onto the booster and attempt to bleed air directly through the wheel calipers.
+    unless: Factory pre-filled, pre-bled sealed master cylinder assemblies whose OEM instructions explicitly forbid uncapping before line connection.
+    instead: Level the master cylinder in a bench vise, connect recirculation bleed tubes back into the fluid reservoir, and stroke the piston smoothly until zero air bubbles emerge before bolting it into the vehicle.
+    why: "Air pockets trapped inside the master cylinder's primary and secondary chambers compress elastically instead of pushing fluid down long chassis lines, resulting in a permanently spongy pedal that endless wheel bleeding cannot clear."
+    proof: "AA1Car Brake Master Cylinder Service Guide: mandates bench-bleeding internal primary and secondary bores with short recirculation tubes prior to installation so the master cylinder can generate hydraulic line pressure."
+    src: https://www.aa1car.com/library/brake_master_cylinder.htm
+  - id: AUTO-229
+    subdomain: shop_lifting_safety
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: auto_mechanic
+    if: Positioning a unibody passenger car or EV on a floor jack or two-post automotive lift
+    forbid: NEVER lift directly against unreinforced floorpan sheet metal or bare pinch welds without slotted adapters, and NEVER work under an unlatched two-post lift.
+    unless: Body-on-frame trucks lifted squarely on boxed steel frame rails using certified frame-cradle lift adapters.
+    instead: Use slotted rubber/polyurethane pinch-weld pads at OEM lift notches, verify arm restraint gears engage, perform a 3-inch bumper bounce check, and lower the lift onto mechanical safety locks before walking underneath.
+    why: Bare steel saddles fold unibody pinch welds flat and crack factory seam sealer so rockers rust out—or slip off angled rails; ignoring lift locks or center-of-gravity shifts when pulling heavy transmissions can tip the entire vehicle off the lift arms.
+    proof: "OSHA Automotive Lift Standard Interpretation (ANSI/ALI ALOIM) & Vehicle Service Pros lifting equipment guides: enforces ANSI/ALI lifting-point compliance, slotted pinch-weld protectors, and mechanical safety-lock engagement."
+    src: https://www.osha.gov/laws-regs/standardinterpretations/2014-11-19
+  - id: AUTO-221
+    subdomain: aluminum_thread_fasteners
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Installing an oil drain plug into a cast aluminum oil pan or threading spark plugs during routine service
+    forbid: NEVER use an impact wrench or high-torque power ratchet to start or seat aluminum oil pan drain plugs or spark plugs.
+    unless: Disassembly removal of seized steel fasteners only, never during installation.
+    instead: Start and run threads down several turns strictly by hand to confirm clean engagement, fit a new crush washer, and finish with a calibrated hand torque wrench to factory spec.
+    why: Aluminum castings have far lower thread shear strength than steel plugs; power impacts blow straight past yield before a technician can feel cross-threading or bottoming, turning a routine oil change into a pan replacement or thread-insert repair.
+    proof: "Vehicle Service Pros / Bosch Diagnostics & CTA Tools Drain Plug Service Coverage: documents stripped aluminum oil pan threads and cracked/sheared plugs caused by power-tool seating and reused crush washers."
+    src: https://www.vehicleservicepros.com/training-and-resources/guest-blogs/blog/55140157/bosch-diagnostics-back-to-basics-spark-plug-replacement
+  - id: AUTO-222
+    subdomain: wheel_service
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: auto_mechanic
+    if: Reinstalling road wheels after brake, suspension, or tire service
+    forbid: NEVER hammer wheel lug nuts home with an unfiltered impact gun as the final tightening step.
+    unless: Removal disassembly of lug nuts only.
+    instead: Run lug nuts snug in a star pattern with a low-torque setting or calibrated torque-limiting stick, lower the tires to contact the floor, and final-torque every lug nut with a calibrated torque wrench.
+    why: Unfiltered impact guns routinely deliver 200+ ft-lbs onto 80-100 ft-lb studs, unevenly clamping hub hats to warp brake rotors into pedal-pulsation comebacks, necking studs until they shear on the highway, and stranding drivers with frozen lugs.
+    proof: "Vehicle Service Pros 'The Complete Brake Job': links uncontrolled impact-gun lug tightening directly to warped brake rotors (lateral runout), stretched wheel studs, and damaged wheel finishes, requiring calibrated star-pattern final torque."
+    src: https://www.vehicleservicepros.com/service-repair/article/53089731/the-complete-brake-job-2021-04-05
+  - id: AUTO-228
+    subdomain: shop_lifting_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: auto_mechanic
+    if: Raising any car, pickup, or commercial truck for underbody inspection, exhaust, oil, or drivetrain repair
+    forbid: NEVER crawl underneath or place limbs under a vehicle supported solely by a hydraulic floor jack, bottle jack, or scissor jack.
+    unless: Zero exceptions—never enter the crush zone beneath an unpinned hydraulic jack under any circumstance.
+    instead: Chock grounded wheels front and rear, lift only at structural frame or pinch-weld points, lower the chassis firmly onto rated ANSI/ALI jack stands on level concrete, and shake-test stability before entering under the vehicle.
+    why: Hydraulic seals and check valves fail or bleed down silently without warning, and loosening rusted chassis bolts shifts vehicle center of gravity—turning an unpinned floor jack into a fatal crush trap within fractions of a second.
+    proof: "NIOSH / New York State FACE Vehicle Repair Facts & CDC Stacks FACE Investigations (98IA071, 99CA006): documents recurring fatal mechanic crush injuries caused by hydraulic jack bleed-down/slippage, missing wheel chocks, and unrated shop-made stands."
+    src: https://www.health.ny.gov/environmental/investigations/face/facts/docs/vehicle_repair.pdf

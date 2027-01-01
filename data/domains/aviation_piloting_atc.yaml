@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Piloting, IFR/IMC & ATC
 focus: Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion
 stats:
-  total: 283
-  code_provable: 37
-  informal_only: 246
-  diamond_s3: 54
+  total: 300
+  code_provable: 38
+  informal_only: 262
+  diamond_s3: 59
 walls:
   - id: AVIA-300
     subdomain: helicopter_ground_resonance_recovery
@@ -558,6 +558,66 @@ walls:
     why: Pulling/resetting Flight Augmentation Computer breakers removes flight-envelope protections and injects transient actuator deflections while transitioning from Normal Law to Alternate Law, turning a minor dispatchable fault into high-altitude loss of control.
     proof: "Indonesia AirAsia Flight 8501 (KNKT, 28 Dec 2014): A320 rudder travel limiter cracked solder joint faulted 4 times; resetting FAC circuit breakers dropped Normal Law to Alternate Law with a 2 deg rudder deflection and 54 deg bank roll, killing all 162 onboard."
     src: https://www.jetspec.io/incidents/indonesia-airasia-8501-2014
+  - id: AVIA-414
+    subdomain: automation_mode_awareness
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pilot
+    if: Adjusting altitude, speed, or vertical mode on the Mode Control Panel during descent or visual/instrument approach
+    forbid: DO NOT assume an automation button press (especially FLCH or V/S changes on approach) engaged the expected thrust or pitch mode without physically reading and verbally calling out the Flight Mode Annunciator (FMA) boxes.
+    unless: Raw manual flight with both Flight Directors, Autopilot, and Autothrottle disconnected
+    instead: Read the active (top) and armed (bottom) FMA columns aloud—Thrust, Roll, Pitch—after every MCP change and verify throttle movement with one hand on the levers during visual/low-altitude transitions.
+    why: In FLCH or V/S transitions, autothrottles on modern jets can enter dormant HOLD mode rather than speed protection; staring at the MCP knob instead of the FMA leaves pilots blind to uncommanded thrust idle until low-energy stall.
+    proof: "NTSB/SKYbrary Asiana Flight 214 report (Boeing 777, SFO, 2013): selecting FLCH with MCP altitude above aircraft put autothrottle into HOLD (dormant), letting airspeed decay 34 kt below target before impact."
+    src: https://skybrary.aero/sites/default/files/bookshelf/3855.pdf
+  - id: AVIA-419
+    subdomain: mountain_and_bush_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pilot
+    if: Entering a narrowing mountain valley or box canyon in a piston or turboprop aircraft with rising terrain ahead
+    forbid: NEVER attempt a 180-degree canyon turnaround by banking gently to keep the nose flat or holding a constant ground-reference radius when flying up-canyon toward rising terrain.
+    unless: High-power twin/turbine aircraft operating strictly above surrounding ridge elevations with documented climb gradient margin
+    instead: Commit to an escape turnaround early while valley width exceeds 2x turn diameter, hug the windward wall on entry for maximum turning room, drop to Vy/Vx (or partial flap canyon-turn config), and pull a coordinated 45-degree bank turn.
+    why: At high density altitude, true airspeed is far higher than indicated airspeed, widening the turn radius exponentially; meanwhile, pilots instinctively slow down or shallow the bank near canyon walls, causing either a stall-spin or wall impact.
+    proof: "AOPA Air Safety Institute Mountain Flying Safety Spotlight: turn radius scales with V_TAS^2 / tan(bank); high density altitude raises TAS for the same IAS, expanding turn radius dramatically and catching pilots who bank shallowly."
+    src: https://www.aopa.org/training-and-safety/online-learning/safety-spotlights/mountain-flying/mountain-performance
+  - id: AVIA-428
+    subdomain: oxygen_systems
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: aircraft_mechanic
+    if: Servicing, leak-testing, or assembling gaseous/liquid aircraft oxygen cylinders, lines, or regulator fittings
+    forbid: DO NOT touch high-pressure aircraft oxygen fittings, valves, or filler ports with standard shop grease, oily hands, hand lotion, or unapproved thread sealants.
+    unless: Low-pressure cabin breathing air / masks downstream of cabin-pressure regulators (though oil-free cleanliness still applies to all oxygen components)
+    instead: Use dedicated oxygen-clean tools kept separate from hydraulic/oil tooling, degrease parts to oxygen-clean standard, wear lint-free clean gloves, and apply only OEM-approved fluorinated (e.g., Krytox/PTFE) oxygen-compatible lubricant and tape.
+    why: High-pressure oxygen acts as a violent oxidizer; even a fingerprint of hydraulic fluid, shop grease, or Vaseline inside a 1,800-psi fitting can auto-ignite from rapid compression heating when the service valve cracks open, causing a flash explosion.
+    proof: FAA AC 43.13-1B specifically warns that petroleum oils, greases, or hydrocarbon residues in high-pressure oxygen systems ignite explosively via adiabatic compression or friction when opening a cylinder valve.
+    src: https://www.faa.gov/documentlibrary/media/advisory_circular/ac_43.13-1b_w-chg1.pdf
+  - id: AVIA-429
+    subdomain: lubrication_compatibility
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aircraft_mechanic
+    if: Relubricating horizontal stabilizer jackscrews, landing gear wheel bearings, or actuator pivots when switching grease specs or encountering unknown existing grease
+    forbid: NEVER top off wheel bearings, jackscrews, or flight-control actuators with a different grease specification (e.g., mixing clay-thickened MIL-PRF-81322 with lithium-complex MIL-PRF-23827) without completely purging and solvent-cleaning the old grease.
+    unless: Topping off with the exact same verified OEM-listed grease batch/spec already confirmed in the assembly log
+    instead: Check the AMM/CMM exact MIL/AMS grease spec; if switching thickener families (clay vs lithium-complex vs polyurea), completely disassemble, wash away 100% of old grease with approved solvent, dry, and repack fresh compatible grease.
+    why: "Incompatible grease thickeners chemically attack each other's soap/gel sponge network: the mixture either liquefies and slings out of high-speed wheel bearings or turns into a hard wax plug that starves heavily loaded jackscrews of oil."
+    proof: NTSB DCA00MA023 (Alaska Airlines 261, 2000) exposed fatal stabilizer jackscrew thread wear from lubrication failure; FAA/OEM bulletins warn mixing incompatible clay and lithium-complex greases breaks down thickener matrices, causing oil bleed-out or caked starvation.
+    src: https://www.ntsb.gov/investigations/Pages/DCA00MA023.aspx
   - id: AVIA-331
     subdomain: pilot_induced_oscillation
     tier: A
@@ -594,6 +654,22 @@ walls:
     why: "High forward speed at slow rotor RPM excites a 6 Hz airframe-bending \"scissors mode\" (±3 g at the seat) that oscillates the pilot's arm into feeding matching 6 Hz collective commands while AHRS sensors mistake structural flex for attitude motion and amplify it until tail-boom strike."
     proof: "NTSB investigation of Bell 525 Relentless prototype crash (July 6, 2016, Arlington, TX, 2 test pilots killed): at 213 mph redline and 91–92% rotor RPM, a 6 Hz scissors-mode vibration hit ±3 g (~40x normal), coupling via pilot arm and AHRS into collective until main rotor severed the tail boom at 21 s."
     src: https://www.aerospacetestinginternational.com/news/structural-testing/the-debrief-how-a-6hz-rotor-vibration-destroyed-the-bell-525-relentless.html
+  - id: AVIA-423
+    subdomain: torque_and_fasteners
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: aircraft_mechanic
+    if: Torquing hydraulic B-nuts, engine mounts, or tight-access bolts using a crowsfoot or offset torque adapter at any angle other than 90 degrees
+    forbid: NEVER dial a torque wrench to the bare manual spec when using an inline crowsfoot or offset extension adapter without recalculating the effective lever-arm setting.
+    unless: Adapter mounted strictly perpendicular (90 degrees) to the torque wrench centerline, where cos(90) = 0 and dial reading equals applied torque
+    instead: Measure torque-wrench center-of-grip length L and adapter extension E, and set the wrench dial to T_set = T_spec * L / (L + E) when inline (0 deg), or mount the crowsfoot exactly 90 deg to the handle so effective length remains L.
+    why: Even a modest 2-to-4-inch inline crowsfoot on a short 3/8-inch torque wrench quietly over-stresses AN/MS tube flares and studs by 20-35%, leading to delayed fatigue cracks or weeping hydraulic fittings under vibration.
+    proof: "FAA AC 43.13-1B Ch 7 ('Torque Wrench with Various Adapters'): an inline extension adds lever arm E, multiplying actual fastener torque by (L + E)/L; e.g., a 3-inch crowsfoot on a 12-inch wrench over-torques a 100 in-lb B-nut to 125 in-lb (+25%), cracking aluminum/steel flares."
+    src: https://www.faa.gov/sites/faa.gov/files/2023-08/AC_43.13-1B_Ch7.pdf
   - id: AVIA-280
     subdomain: state_mismatch_sanity_check
     tier: A
@@ -2800,6 +2876,81 @@ walls:
     why: Sharing one identical horn across mutually exclusive flight regimes primes crews to dismiss an in-flight hypoxia emergency as a nuisance config switch fault until insidious cognitive impairment eliminates self-rescue.
     proof: "Helios Airways Flight 522 (14 Aug 2005): Engineer left 737-300 pressurization in MANUAL; crew missed it on 3 checks and mistook the 12,040 ft cabin altitude horn for a ground takeoff-config warning sharing the same tone, leading to hypoxia and 121 deaths."
     src: https://tailstrike.com/database/14-august-2005-helios-522/
+  - id: AVIA-417
+    subdomain: weight_and_balance
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pilot
+    if: Loading passengers, cargo, or baggage into rear cabin or aft baggage compartments on commuter or charter flights
+    forbid: NEVER accept passenger-declared or estimated bag/passenger weights on charter loads near aft center-of-gravity (CG) limits without physically weighing luggage and verifying actual station arms.
+    unless: Ferry/reposition flights operating well inside mid-envelope CG at empty cabin payload
+    instead: Weigh every bag on a calibrated scale, use standard or actual passenger weights per operator spec, compute both takeoff and landing CG (accounting for fuel burn shift), and place heavy bags forward first.
+    why: Aft CG reduces longitudinal static stability and elevator nose-down authority while making stick forces deceptively light; when combined with takeoff trim or rigging bias, pitch-up at rotation becomes unrecoverable.
+    proof: "NTSB DCA03MA022 (Air Midwest Flight 5481, Beech 1900D, 2003): actual passenger/bag weights pushed the aircraft ~5% beyond its aft CG limit, compounding misrigged elevator cables into an unrecoverable takeoff pitch-up."
+    src: https://www.ntsb.gov/investigations/Pages/DCA03MA022.aspx
+  - id: AVIA-418
+    subdomain: fuel_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pilot
+    if: "Accepting an aircraft after a quick-turn fuel load or flying a leg where payload forces partial-fuel ('tabs') loading"
+    forbid: DO NOT trust cockpit fuel gauges or line-crew top-off receipts on charter or GA turnarounds without visually dipping tanks and verifying usable fuel against burn-plus-reserve endurance.
+    unless: Transport-category aircraft equipped with certified dual-channel digital fuel-quantity indicating systems (FQIS) cross-checked against fuel-uplift drip/totalizer reconciliation
+    instead: Visually inspect fuel level with a calibrated dipstick matched to the tail number, confirm filler cap seating/seals, calculate flight time in hours and minutes at realistic cruise burn, and lock a hard bingo reserve.
+    why: Float-type wing senders stick or misread on sloped ramps, and partial-fuel caps/tabs look full from a glance; shaving reserves to fit charter payload leaves zero margin for unexpected headwinds or ATC vectors.
+    proof: "AOPA ASI 'Faulty Assumptions' safety analyses document dozens of preventable fuel-exhaustion/starvation accidents yearly driven by partial-fuel misreads, unverified FBO receipts, and shaving fuel to make gross weight."
+    src: https://www.aopa.org/news-and-media/all-news/2021/august/flight-training-magazine/asi-tip-faulty-assumptions
+  - id: AVIA-420
+    subdomain: mountain_and_bush_ops
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pilot
+    if: Taking off from a high-elevation or hot summer runway where density altitude reduces normally aspirated engine power and propeller thrust
+    forbid: DO NOT launch from a short, hot, high-elevation strip assuming standard sea-level acceleration or full-rich mixture climb performance when density altitude exceeds field elevation by thousands of feet.
+    unless: Turbocharged or flat-rated turbine engines operating below their critical altitude and within AFM WAT limits
+    instead: Lean mixture for max RPM/EGT during static run-up (for non-turbocharged engines), compute actual ground roll with temperature/slope/surface factors, and mark a 50%-runway abort point requiring >= 70% of rotation speed.
+    why: Full-rich mixture at high density altitude chokes combustion and steals scarce horsepower, while thinner air requires higher true groundspeed to reach lift-off IAS; without an abort marker, pilots lift off in ground effect and mush into trees beyond the departure end.
+    proof: AOPA ASI Safety Notice on Density Altitude notes high-hot conditions can double or triple takeoff roll and slash climb rate by 50-70% in normally aspirated aircraft, making midpoint abort markers essential.
+    src: https://www.aopa.org/training-and-safety/air-safety-institute/safety-notices/safety-notice-density-altitude
+  - id: AVIA-426
+    subdomain: flight_control_rigging
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: aircraft_mechanic
+    if: Reconnecting, replacing, or re-rigging primary flight controls, elevator/rudder trim tabs, or stabilizer actuators
+    forbid: DO NOT sign off flight-control cable tensioning, turnbuckle safetying, or push-pull rod rigging on your own visual check alone without an independent Required Inspection Item (RII) / duplicate inspector check.
+    unless: Minor fairing or non-flight-control cabin door latch adjustment outside primary/secondary control paths
+    instead: Measure cable tension with a temperature-compensated tensiometer, cycle controls full stop-to-stop while an independent qualified inspector watches actual surface direction (not just cockpit indicator) and verifies every turnbuckle clip/cotter pin.
+    why: Tunnel vision during repetitive turnbuckle adjustment makes a mechanic blind to crossed cables or backward trim-tab travel; a second set of uninvolved eyes checking surface deflection against cockpit stick direction catches reversals immediately.
+    proof: "NTSB DCA03MA022 (Air Midwest 5481): flawed elevator turnbuckle rigging plus QA inspector failure to catch reduced nose-down authority caused pitch loss at rotation. FAA AC 43.13-1B Ch 7 covers control-cable rigging & turnbuckle verification."
+    src: https://www.ntsb.gov/investigations/Pages/DCA03MA022.aspx
+  - id: AVIA-427
+    subdomain: pitot_static_systems
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aircraft_mechanic
+    if: Masking or plugging static ports, pitot tubes, or angle-of-attack vanes for exterior aircraft washing, waxing, painting, or Part 43 Appendix E pitot-static leak checks
+    forbid: "NEVER use plain masking tape, clear tape, or unflagged plugs to seal static ports or pitot probes during washing, painting, or leak testing without oversized bright-red 'REMOVE BEFORE FLIGHT' streamers."
+    unless: Dedicated certified pitot-static test-set adapters currently attended in-hand during an active bench/ramp test session
+    instead: Use only purpose-built high-visibility red/orange covers or brightly flagged high-contrast tape with long trailing streamers, log their installation on the aircraft status board/logbook, and verify removal by physical count on sign-off.
+    why: Low-contrast masking tape blends seamlessly into silver or white fuselage skins at night or from the ramp, causing both mechanics and walk-around pilots to miss a tiny port blockage that invalidates every primary air-data instrument after liftoff.
+    proof: Aeroperú Flight 603 (Boeing 757, 1996, 70 fatalities) crashed after silver/masking tape left over static ports crippled airspeed and altitude readouts; FAA AC 43-6D & safety bulletins mandate bright flagged devices.
+    src: https://www.faa.gov/documentlibrary/media/advisory_circular/ac_43.13-1b_w-chg1.pdf
   - id: AVIA-304
     subdomain: helicopter_landing_site_selection
     tier: A
@@ -3083,6 +3234,36 @@ walls:
     why: Somatogravic illusion fools inner-ear otoliths during forward go-around acceleration into feeling an extreme nose-up pitch, causing fatigued pilots in IMC to trim violently nose-down at low altitude while the PM misses silent incapacitation cues.
     proof: "Flydubai Flight 981 (MAK Final Report, 19 Mar 2016): After >5 hr night duty and a windshear go-around at Rostov-on-Don, somatogravic illusion led PF to apply 12 seconds of nose-down trim, diving the 737-800 into the ground."
     src: https://mentourpilot.com/the-final-report-of-fly-dubai-fs981-rostov-on-don-disaster/
+  - id: AVIA-421
+    subdomain: post_maintenance_preflight
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pilot
+    if: Performing preflight inspection on an aircraft returning from scheduled maintenance, rigging, or unscheduled squawk repair
+    forbid: NEVER treat the first flight after maintenance (especially flight controls, rigging, or engine cowling work) as a routine passenger-carrying trip without an eyes-on hardware and full control-travel check.
+    unless: Line-replaceable cabin/avionics swap with zero disturbance to flight controls, fuel/oil lines, or primary structure
+    instead: Walk the work order line by line with the mechanic, physically verify safety wire/cotter pins/torque stripes on every disturbed bolt, run full-stop control-surface deflection checks verifying direction of travel, and fly a daylight VFR shakedown first.
+    why: Maintenance-induced defects—reversed trim/aileron cables, loose B-nuts, or untorqued cowling latches—most commonly manifest on the very first flight after work; catching them on the ramp avoids an emergency in the departure climb.
+    proof: "FAA Fly Safe campaign ('Pilot and Mechanic Roles and Responsibilities') warns pilots to verify disturbed areas, cotter pins, and safety wire post-maintenance, as return-to-service flights carry elevated mechanical-error exposure."
+    src: https://www.faa.gov/newsroom/fly-safe-focus-pilot-and-mechanic-roles-and-responsibilities
+  - id: AVIA-424
+    subdomain: torque_and_fasteners
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aircraft_mechanic
+    if: Torquing structural bolts, wheel tie-bolts, or engine hardware where lubricants, anti-seize, or corrosion-inhibiting compounds are present—or marking fasteners with torque stripe
+    forbid: "DO NOT apply a 'dry' torque table value to threads lubricated with anti-seize, engine oil, molybdenum grease, or wet primer, and DO NOT apply torque-seal witness paint before the final torque click."
+    unless: Self-locking fiber/all-metal nuts where AC 43.13-1B explicitly requires adding measured running drag torque to the specification torque
+    instead: Verify in the AMM/CMM whether the spec is dry or wet (reducing dry torque per OEM wet-factor rules only when approved, or degreasing threads dry), pull cleanly to final click with a calibrated wrench, and only then apply torque stripe across nut and washer/housing.
+    why: Roughly 85-90% of applied wrench torque overcomes thread and under-head friction; halving friction with grease or oil at the same wrench setting doubles bolt tension, snapping studs or crushing composite/aluminum collars.
+    proof: "FAA AC 43.13-1B Ch 7 & AC 43-4B: thread lubrication cuts thread friction drastically so dry torque on wet threads stretches bolts toward yield/snap; pre-painting torque-seal destroys its purpose as a post-torque slip indicator."
+    src: https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43-4B.pdf
   - id: AVIA-296
     subdomain: maintenance_parts_authority_bias
     tier: B
@@ -3194,3 +3375,78 @@ walls:
     why: Task fixation collapses peripheral time perception and suppresses hierarchical crew warnings; without hard bingo-fuel gates and structured CRM assertiveness, routine secondary troubleshooting silently exhausts all propulsion.
     proof: "United Airlines Flight 173 (NTSB AAR-79-07, 28 Dec 1978): Crew orbited Portland ~1 hour troubleshooting a landing gear indicator; Captain failed to act on crew fuel advisories until all 4 DC-8-61 engines flamed out 6 nmi out, killing 10 and seriously injuring 23."
     src: https://www.ntsb.gov/investigations/Pages/DCA79AA005.aspx
+  - id: AVIA-415
+    subdomain: approach_and_landing
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pilot
+    if: Passing 1,000 ft AGL in IMC or 500 ft AGL in VMC while off target airspeed, glidepath, configuration, or sink rate
+    forbid: NEVER salvage a fast, high, or unconfigured landing below the stabilized approach gate (1,000 ft AGL IMC / 500 ft AGL VMC) by chopping power, diving, or banking sharply to align on short final.
+    unless: Circulating or circling-to-land maneuvers where company SOP defines a specific visual final stabilization gate (still >= 300 ft AGL)
+    instead: "Call 'Go-Around' immediately on the first broken gate criterion, apply TOGA thrust, pitch to go-around attitude, verify FMA transition, and clean up flaps/gear on schedule."
+    why: "'Get-there-itis' and sunk-cost bias tempt crews to force unstable approaches onto the runway, compressing energy-dissipation margin and turning a routine missed approach into a hard landing, tailstrike, or runway overrun."
+    proof: Flight Safety Foundation ALAR Briefing Note 6.2 notes crews fail to execute go-arounds on the vast majority of unstabilized approaches; approach-and-landing accidents remain the leading commercial fatal phase.
+    src: https://flightsafety.org/wp-content/uploads/2016/09/alar_bn6-2-mangoaround.pdf
+  - id: AVIA-416
+    subdomain: weather_decision_making
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pilot
+    if: Encountering lowering cloud bases, rising terrain, or visibility dropping toward marginal VFR during a VFR flight
+    forbid: "DO NOT press a VFR departure or cruise below lowering ceilings ('scud running') in deteriorating visibility hoping to break out on the other side of terrain or weather."
+    unless: IFR-rated pilot in an IFR-equipped aircraft obtaining an ATC IFR clearance before entering IMC and above Minimum Enroute Altitude
+    instead: Commit to a pre-briefed hard weather abort gate (e.g., 1,000 ft AGL ceiling or 3 SM visibility), execute a level 180-degree standard-rate turn before losing horizon, or divert/land early.
+    why: Gradual loss of outside visual cues triggers somatogravic and graveyard-spiral vestibular illusions within 60-180 seconds; by the time forward visibility disappears, terrain clearance and attitude orientation are already compromised.
+    proof: AOPA Air Safety Institute VFR-into-IMC analyses consistently show VFR-into-IMC flights suffer over 70-80% lethality once visual horizon is lost due to spatial disorientation within minutes.
+    src: https://www.aopa.org/training-and-safety/air-safety-institute/vfr-into-imc-avoidance-and-escape
+  - id: AVIA-422
+    subdomain: shift_handover
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aircraft_mechanic
+    if: Changing shifts or stepping away mid-repair on structural panels, flight controls, or engine assemblies before final torque and sign-off
+    forbid: DO NOT walk off shift mid-task leaving un-torqued, finger-tight, or partially disassembled fasteners without a physical red tag, open work-card flag, and face-to-face handover briefing.
+    unless: Single-mechanic continuous job completed, torqued, torque-striped, and signed off before leaving the stand
+    instead: "Tag every un-torqued or open zone with a high-visibility red 'INCOMPLETE / UNTORQUED' streamer, log exact fastener status in the written shift turnover log, and brief the incoming mechanic at the aircraft before clocking out."
+    why: Finger-tight screws or temporarily fitted bolts look visually complete to an incoming shift under hangar lighting; without explicit physical tags and turnover logs, both shifts assume the other verified torque.
+    proof: "NTSB/AAR-92/04 (Continental Express Flight 2574, 1991): night-shift mechanics removed 47 upper horizontal-stabilizer leading-edge screws without written turnover; incoming shift missed them, causing in-flight breakup (14 fatalities). Also FAA AC 120-72 MRM guidance."
+    src: https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR9204.pdf
+  - id: AVIA-425
+    subdomain: fod_and_tool_control
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aircraft_mechanic
+    if: Completing work inside engine nacelles, avionics bays, control cavities, or wing inspection panels prior to panel closure
+    forbid: NEVER close an engine cowling, flight-control bay, wheel well, or fuel cell access panel without performing a physical shadow-board tool count and rag/hardware reconciliation.
+    unless: External airframe wash or tire-pressure check where zero tools, rags, or panels are opened
+    instead: Work strictly from a foam-cut shadow-board toolbox, count every socket, bit, flashlight, safety-wire snip, and shop rag back into its silhouette before installing the first panel screw, and perform a clean-sweep borescope/mirror check of blind cavities.
+    why: Dark, recessed airframe bays swallow black sockets, flashlights, and stainless wire clippings easily; once a panel is buttoned up, vibration migrates loose items directly into bellcranks, control cables, or intake ducts.
+    proof: FAA AC 150/5380-5B & SKYbrary Maintenance FOD human-factors bulletins document left-behind tools, rags, and clipped safety-wire ends jamming flight-control pulleys and causing catastrophic turbine FOD ingestion.
+    src: https://skybrary.aero/sites/default/files/bookshelf/2473.pdf
+  - id: AVIA-430
+    subdomain: hardware_locking
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: aircraft_mechanic
+    if: Safety-wiring plugs, B-nuts, or castle-nut cotter-pinning landing gear and flight-control bolts after maintenance
+    forbid: DO NOT reuse old safety wire or cotter pins, and NEVER route lockwire so that loosening rotation slacks the wire instead of pulling it tighter.
+    unless: Approved safety cables (e.g., Safe-T-Cable) installed with calibrated tensioner and verified crimp ferrule per OEM spec
+    instead: Always install fresh stainless/Inconel wire or new cotter pins, route every hole in the positive-tightening pull direction, maintain 6-10 twists per inch without nicks, and bend pigtails tightly inward away from hands and FOD snag points.
+    why: "Work-hardened reused wire or backward-routed lockwire snaps silently under engine/airframe vibration or lets a bolt back out instead of arresting it, while untucked pigtails slice mechanics' forearms and shed sharp wire tips into bays."
+    proof: FAA AC 43.13-1B Ch 7 specifies single/double-twist safety wire positive-pull routing, exact twists-per-inch limits, and strict prohibition against reusing safety wire or cotter pins due to work-hardening fatigue fracture.
+    src: https://www.faa.gov/sites/faa.gov/files/2023-08/AC_43.13-1B_Ch7.pdf

@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Sports Science & Biomechanics
 focus: ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting
 stats:
-  total: 110
+  total: 125
   code_provable: 2
-  informal_only: 108
-  diamond_s3: 17
+  informal_only: 123
+  diamond_s3: 22
 walls:
   - id: SPORT-051
     subdomain: sideline_staff_liability
@@ -140,6 +140,21 @@ walls:
     why: Shortened inter-pitch rest cumulatively fatigues the flexor-pronator mass that actively stabilizes medial elbow rotation, surfacing first in Year 2 as flexor tendon/forearm tears before full UCL rupture occurs.
     proof: "Puga et al. (Arthrosc Sports Med Rehabil, May 21, 2025; PMC12447164) showed 2 years after MLB's 2023 pitch clock (15s/20s), overall injuries fell (366 in 2024 vs 467 in 2021, P<.001) and UCL ops stayed flat (34 vs 20/30/27), but flexor tendon/forearm injuries jumped to 62 in 2024 vs 37 (2021, P=.01), 33 (2022, P=.005), and 36 (2023, P=.02)."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC12447164/
+  - id: SPORT-164
+    subdomain: acl_rehabilitation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Evaluating late-stage ACLR return-to-sport readiness using single-leg horizontal hop distance tests.
+    forbid: NEVER clear an ACL-reconstructed athlete solely because their single-leg horizontal hop distance reaches >=90% limb symmetry index (LSI).
+    unless: Dual force plates or isokinetic dynamometry are unavailable, in which case combine triple-crossover/vertical hop height testing with handheld dynamometry knee-extension peak force.
+    instead: Test unilateral and bilateral vertical jumps and drop jumps on dual force plates (or measure concentric/eccentric impulse, RSI, and knee-extension torque) to confirm true knee contribution.
+    why: Athletes unconsciously shift propulsion and braking loads upstream to their hip extensors and ankle plantarflexors to hit symmetric horizontal hop distances while their reconstructed quadriceps remains severely underloaded.
+    proof: Kotsifaki et al. (BJSM, 2022) demonstrated that during horizontal hop propulsion the knee contributes only ~10-15% of total work while the hip and ankle absorb ~85-90%, whereas vertical jumps demand ~30-34% knee work and unmask persistent quadriceps avoidance at discharge.
+    src: https://doi.org/10.1136/bjsports-2020-103677
   - id: SPORT-039
     subdomain: concussion_injury_risk_modeling
     tier: A
@@ -195,6 +210,66 @@ walls:
     why: Binary stuff models punish pitchers for pacing at 92-94 mph to survive six innings, forcing every starter to throw at reliever max-effort intensity on pitch one and exhausting elbow ligament fatigue life.
     proof: "MLB's Report on Pitcher Injuries (Dec 17, 2024, advised by ASMI's Dr. Glenn Fleisig) found consensus among 200+ industry experts that chasing max-effort velocity and pitch-shape stuff grades every pitch since 2008 tracking drove UCL tears in aces including deGrom, Strider, Bieber, McClanahan, and Ohtani."
     src: https://www.mlb.com/news/mlb-releases-report-on-pitcher-injuries-2024
+  - id: SPORT-165
+    subdomain: acl_rehabilitation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Calculating Limb Symmetry Index (LSI) at 6+ months post-ACL reconstruction for an athlete whose contralateral leg also deconditioned during rehab.
+    forbid: "NEVER use the uninjured leg's detrained 6-month post-op strength or hop score as the sole 100% benchmark for >=90% limb symmetry clearance."
+    unless: Contralateral limb strength was tracked continuously and maintained or improved above pre-injury normative values throughout rehabilitation.
+    instead: Anchor clearance targets to pre-injury baseline measurements (Estimated Preinjury Capacity, EPIC) or sport-specific normative bodyweight-normalized torque thresholds alongside LSI.
+    why: Months of reduced post-operative activity cause bilateral neural inhibition and detraining in the uninjured limb, shrinking the denominator so a weak surgical knee artificially clears 90% symmetry.
+    proof: Wellsandt et al. (JOSPT, 2017; n=70) found 57.1% of ACLR patients passed traditional >=90% LSI at 6 months, yet only 28.6% met >=90% of their Estimated Preinjury Capacity—meaning 34.3% (24/70) passed a false-positive LSI due to contralateral limb atrophy.
+    src: https://doi.org/10.2519/jospt.2017.7285
+  - id: SPORT-166
+    subdomain: hamstring_rehabilitation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Managing weekly sprint exposures for field-sport athletes (soccer, rugby, Gaelic football, track) during in-season maintenance or late hamstring return-to-play.
+    forbid: NEVER shelter field-sport athletes from maximal-velocity sprinting (>95% max speed) for consecutive weeks in an effort to protect their hamstrings.
+    unless: The athlete is in the acute stage (<7-10 days) of a hamstring strain or lacks baseline isometric/eccentric tolerance for high-speed mechanics.
+    instead: Dose 1-2 controlled maximal-velocity exposures (>95% max speed) per week within a progressive chronic high-speed running base before unrestricted match play.
+    why: High-velocity sprinting creates unique late-swing eccentric biceps femoris loads that submaximal jogging and gym lifts cannot replicate, so avoiding top speed leaves the muscle unconditioned for the first match-day breakaway.
+    proof: Malone et al. (J Sci Med Sport, 2018) showed players who reached >95% maximal velocity at least once weekly had an odds ratio of 0.12 for subsequent lower-limb injury compared with players capped at <=85% maximal velocity.
+    src: https://doi.org/10.1016/j.jsams.2017.05.016
+  - id: SPORT-168
+    subdomain: acl_rehabilitation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Reviewing return-to-sport readiness for young competitive ACLR athletes who report high confidence and eagerness to return on the ACL-RSI scale.
+    forbid: NEVER treat a high psychological readiness score (ACL-RSI >=65-70) as a substitute for objective strength and hop symmetry when clearing young pivoting athletes.
+    unless: All objective neuromuscular, hop, and time-based criteria (>=9 months) are already satisfied, in which case low ACL-RSI separately flags fear-avoidance needing graded exposure.
+    instead: Pair psychological readiness screening with mandatory >=90% objective strength, jump-impulse, and agility benchmarks before clearing unrestricted contact/pivoting exposure.
+    why: Overconfident young athletes without restored neuromuscular capacity immediately play at full game speed and cutting intensity, overloading an under-prepared graft or contralateral knee.
+    proof: Webster et al. (Am J Sports Med, 2019) documented a readiness paradox in young ACLR athletes where high ACL-RSI scores (>=65-70/100) accelerated return to aggressive pivoting exposure and were associated with higher risk of second ACL injury when physical readiness lagged.
+    src: https://doi.org/10.1177/0363546518825258
+  - id: SPORT-167
+    subdomain: hamstring_rehabilitation
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Rehabilitating a grade I-II acute hamstring strain during the subacute strengthening phase when the athlete reports mild discomfort (<=4/10) during lengthening exercises.
+    forbid: NEVER force acute hamstring strain rehabilitation to remain strictly 0/10 pain-free when progressive eccentric loading is tolerated within mild pain limits.
+    unless: Pain escalates above 4-5/10 during sets, alters gait/sprint mechanics, or worsens progressively across 24-hour check-ins.
+    instead: Progress eccentric knee-flexor loading (such as Askling L-protocol or Nordic progressions) up to an acceptable pain threshold (<=4/10 that settles post-session) while monitoring next-day soreness.
+    why: Avoiding all discomfort prematurely limits eccentric mechanical tension at long muscle lengths, leaving healed scar tissue with shortened fascicles that fail early under high-speed stretch.
+    proof: Hickey et al. (JOSPT, 2020 RCT) demonstrated that pain-threshold hamstring rehab yielded 0.91 cm greater biceps femoris long head fascicle length recovery and superior isometric strength at 2 months without prolonging return-to-play (median 17 vs 15 days) or raising reinjury.
+    src: https://doi.org/10.2519/jospt.2020.8895
   - id: SPORT-052
     subdomain: concussion_mdl_litigation
     tier: S
@@ -415,6 +490,36 @@ walls:
     why: Two-seam/sinker acceleration places disproportionately higher medial valgus load on the UCL than breaking-ball velocity, nearly tripling marginal Tommy John odds per mph added.
     proof: UAB / Momaya et al. (Arthroscopy, July 28, 2025; Baseball Savant 2017-2024, 132 UCLR vs 6,001 healthy MLB pitchers) found +1 mph sinker velocity raised UCLR odds by 30% versus 11.1% per +1 mph on curveballs.
     src: https://www.uab.edu/reporter/research-innovation/which-pitches-are-tearing-up-major-league-arms-this-researcher-surgeon-has-answers-and-advice-for-young-pitchers
+  - id: SPORT-170
+    subdomain: load_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Planning week-to-week progression after a training camp, post-injury return, holiday break, or pre-season ramp-up.
+    forbid: NEVER spike weekly running, jumping, or lifting volume/intensity above an Acute:Chronic Workload Ratio of 1.5—nor rely on a blind 10% rule for unconditioned athletes.
+    unless: The athlete has near-zero chronic load (first 2 weeks back from total rest), where ratio denominators distort and absolute floor caps must govern progression.
+    instead: Track rolling 1-week acute vs 4-week chronic external and internal load (session-RPE x duration, high-speed meters) to stay within the 0.8-1.3 sweet spot while systematically building chronic capacity.
+    why: Bone remodeling and tendon collagen synthesis lag behind cardiovascular fitness gains, so sudden acute load jumps outpace structural tissue adaptation and trigger stress reactions or tendinopathy.
+    proof: Gabbett (BJSM, 2016) showed an ACWR of 0.8-1.3 minimizes non-contact soft-tissue and bone injury risk while spikes >1.5 sharply elevate injury rates, yet high chronic workloads protect athletes whereas a rigid 10% rule can still overload unconditioned beginners.
+    src: https://doi.org/10.1136/bjsports-2015-095788
+  - id: SPORT-172
+    subdomain: bone_stress_injury
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: "Triaging a distance runner or court athlete presenting with focal groin/hip pain, midfoot \"Dancer's point\" soreness, or focal anterior tibial crest pain."
+    forbid: NEVER keep a runner training through localized bone tenderness—or clear them on an early normal X-ray—when pain sits at high-risk tension or hypovascular sites.
+    unless: MRI rules out bony edema/fracture line or confirms a low-risk compression-side site (such as posteromedial tibial cortex) cleared for progressive modified loading.
+    instead: Immediately halt running and impact loading, order MRI imaging, and refer for medical immobilization/non-weight-bearing triage when superior femoral neck, tarsal navicular, proximal 5th metatarsal, or anterior tibial cortex BSI is suspected.
+    why: High-risk tension-side bone stress injuries worsen silently under continued impact and can progress abruptly to catastrophic displaced fracture or avascular necrosis.
+    proof: "Warden et al. (JOSPT, 2014) classify femoral neck, navicular, and anterior tibial (\"dreaded black line\") injuries as high-risk tension/hypovascular BSIs prone to nonunion or complete displaced fracture, while early plain X-rays miss up to ~85% of early stress injuries."
+    src: https://doi.org/10.2519/jospt.2014.5334
   - id: SPORT-047
     subdomain: impact_biomechanics_instrumentation_audit
     tier: A
@@ -1198,6 +1303,51 @@ walls:
     why: Neuromuscular timing and kinetic-chain confidence lag ligament graft healing; pushing for pre-injury velocity during Year-1 return-to-play underperforms and risks acute re-injury prior to the 1.5-to-2-year maturation window.
     proof: Cinque et al. (Stanford / AJSM May 26, 2022, via Orthopedics This Week; n=36 MLB pitchers 2016-2019, 31 returning) measured a significant Year-1 post-UCLR 2-seam velocity drop (92.9 vs 93.7 mph, p=.045) that only normalized in Year 2 (93.0 mph, p=.629), while slider spin increased by Year 2 (2,245.1 vs 2,406 rpm, p=.016).
     src: https://www.orthotw.com/2022/06/spin-rate-another-benefit-from-tommy-john-surgery
+  - id: SPORT-169
+    subdomain: tendon_rehabilitation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: "Treating an athlete complaining of stiff, painful Achilles/patellar insertions or chronic \"tight hamstrings\" that resist repeated stretching."
+    forbid: NEVER prescribe aggressive end-range calf, quad, or standing toe-touch stretching for insertional tendinopathy or perceived hamstring tightness accompanied by back/leg irritation.
+    unless: True muscular range-of-motion deficit is confirmed without insertional compression pain or positive neural tension signs.
+    instead: Remove compressive end-range tendon stretches (e.g., off-step heel drops for insertional Achilles), screen for sciatic neural tension via slump/straight-leg raise, and load via mid-range isometrics or neutral-spine hip hinges.
+    why: End-range stretching compresses the tendon enthesis against adjacent bone or pulls an already sensitized sciatic nerve across an irritated lumbar disc, aggravating symptoms instead of releasing tension.
+    proof: "Prof. Jill Cook's tendon continuum model (BJSM, 2016) shows compressive wrapping of tendons against bone under end-range stretch provokes reactive tendinopathy, while Dr. Stuart McGill notes perceived hamstring tightness is frequently protective guarding against sciatic nerve root irritation exacerbated by lumbar flexion."
+    src: https://doi.org/10.1136/bjsports-2015-095422
+  - id: SPORT-171
+    subdomain: overhead_shoulder
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Evaluating a baseball pitcher or overhead thrower who exhibits reduced internal rotation on the throwing shoulder compared to the non-throwing side.
+    forbid: "NEVER force aggressive sleeper stretches on a throwing athlete's Glenohumeral Internal Rotation Deficit (GIRD) without measuring bilateral Total Arc of Motion first."
+    unless: The athlete demonstrates an asymmetric loss of >=5-10 degrees of Total Rotational Motion combined with confirmed posterior muscular/capsular restriction on clinical exam.
+    instead: Compare bilateral Total Motion (internal + external rotation), test for true posterior rotator cuff stiffness, and favor controlled cross-body horizontal adduction or soft-tissue work only when total motion is genuinely lost.
+    why: You cannot stretch away structural humeral retroversion; applying forced internal-rotation leverage against a bony stop compresses anterior labral and rotator cuff structures.
+    proof: Mike Reinold and Eric Cressey document that adolescent throwing creates osseous humeral retroversion (backward bony twist) shifting the arc toward external rotation; cranking the sleeper stretch against bony retroversion shears the anterior capsule and subacromial space without fixing tissue tightness.
+    src: https://mikereinold.com/5-reasons-why-i-dont-use-the-sleeper-stretch-and-why-you-shouldnt-either/
+  - id: SPORT-174
+    subdomain: tendon_rehabilitation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Rehabilitating reactive or degenerative Achilles or patellar tendinopathy in an athlete whose pain drops quickly after initial deloading.
+    forbid: NEVER rely on complete rest, passive scraping/ultrasound, or jump straight to high-velocity plyometrics after 2 weeks of tendon pain relief.
+    unless: Acute peritendinitis or partial structural rupture is present, requiring short-term mechanical offloading prior to staged loading.
+    instead: "Follow a 3-6 month staged tendon loading continuum: pain-modulating mid-range isometrics -> Heavy Slow Resistance (HSR) -> progressive energy-storage/plyometric drills dosed every 48-72 hours."
+    why: Pain subsides weeks before tendon collagen stiffens and remodels, so premature rest deconditions the tendon while premature plyometrics exceed its unadapted energy-storage capacity.
+    proof: Cook et al. (BJSM, 2016) establish that structural tendon matrix remodeling requires 3-6 months due to low vascular turnover, pain does not correlate linearly with imaging pathology, and complete rest rapidly reduces tendon load capacity.
+    src: https://doi.org/10.1136/bjsports-2015-095422
   - id: SPORT-103
     subdomain: intermediate_program_adherence
     tier: B
@@ -1220,3 +1370,78 @@ walls:
     why: Distance targets create a subconscious psychological urge to speed up so you cover the miles faster and finish sooner, pushing effort above the aerobic ceiling and turning base miles into anaerobic carb-burning work.
     proof: Nigel Unfiltered explains that brains process time (e.g., 60 minutes) far better than distance (7–8 miles), preventing pace creep and letting him safely scale base volume up to 8 hours (~57 miles/week).
     src: https://www.youtube.com/watch?v=Zw3ybSQJ5Ds
+  - id: SPORT-173
+    subdomain: spine_biomechanics
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Scheduling early-morning strength, core, or mobility sessions for athletes with current or prior lumbar disc sensitivity.
+    forbid: NEVER program loaded lumbar flexion, sit-ups, or aggressive morning toe-touch mobility within the first 30-60 minutes after an athlete wakes up.
+    unless: The athlete has been upright and mobile for >=60 minutes and is asymptomatic in controlled unloaded spine kinematics.
+    instead: "Allow 45-60 minutes of upright walking/activity for spinal discs to desaturate before loading, and warm up with neutral-spine stiffness drills (McGill Big 3: modified curl-up, side plank, bird-dog)."
+    why: Fully hydrated morning discs sit at peak stiffness and hydraulic pressure, magnifying shear and posterior annular strain under end-range flexion loads.
+    proof: "Dr. Stuart McGill's spine biomechanics research shows intervertebral discs absorb fluid osmotically overnight, increasing disc volume and internal hydraulic pressure on waking so early-morning flexion exerts dramatically higher posterior annular delamination stress."
+    src: https://doi.org/10.1097/BPO.0000000000000151
+  - id: SPORT-175
+    subdomain: acl_rehabilitation
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Making final return-to-pivoting-sport clearance decisions for soccer, basketball, skiing, or handball athletes at 6-9+ months post-ACL reconstruction.
+    forbid: NEVER clear an ACL-reconstructed athlete back to Level I pivoting sports strictly by calendar months post-op without >=90% objective strength and hop symmetry.
+    unless: The athlete is returning only to non-pivoting linear activities (straight-line cycling or swimming) cleared by the surgeon and PT.
+    instead: Enforce both a minimum 9-month timeline AND >=90% Limb Symmetry Index across quadriceps/hamstring strength testing and single-leg hop batteries before unrestricted pivoting return.
+    why: Calendar time alone neither guarantees graft ligamentization nor restores quadriceps and neuromuscular deceleration symmetry under unpredictable cutting forces.
+    proof: Grindem et al. (BJSM, 2016) showed reinjury risk dropped 51% per month delayed up to 9 months and failing discharge criteria led to a 38.2% reinjury rate vs 5.6% for passers, while Kyritsis et al. (BJSM, 2016) found pro soccer players failing RTS criteria had ~4x higher graft rupture risk.
+    src: https://doi.org/10.1136/bjsports-2016-096031
+  - id: SPORT-176
+    subdomain: concussion_management
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Managing an athlete on the sideline or in clinic after a head impact or whiplash event with acute headache, dizziness, confusion, or visual symptoms.
+    forbid: NEVER allow same-day return to practice or competition after suspected concussion—nor confine concussed athletes to strict dark-room rest beyond 48 hours.
+    unless: Red-flag signs (worsening headache, repeated vomiting, neck pain, focal neurological deficit, or declining consciousness) require immediate emergency hospital transfer.
+    instead: "Remove the athlete immediately from same-day play (\"recognize and remove\"), prescribe 24-48 hours of relative rest, then initiate symptom-limited light aerobic exercise and a medically supervised stepwise return-to-sport progression."
+    why: Same-day re-exposure risks catastrophic secondary trauma during acute neurometabolic vulnerability, while prolonged isolation beyond 48 hours delays autonomic and vestibular recovery.
+    proof: Patricios et al. (2023 Amsterdam Consensus Statement, BJSM) mandates zero same-day return after suspected concussion, limits relative rest to 24-48 hours because prolonged strict rest worsens deconditioning and symptoms, and endorses early sub-symptom aerobic exercise.
+    src: https://doi.org/10.1136/bjsports-2023-106898
+  - id: SPORT-177
+    subdomain: recovery_monitoring
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Monitoring adolescent, collegiate, or travel-heavy athletes during exam weeks, early-morning practices, or congested tournament schedules.
+    forbid: NEVER run full high-intensity training or competition loads on athletes chronically averaging less than 8 hours of sleep without autoadjusting volume.
+    unless: An isolated single night of poor sleep occurs before low-skill aerobic work and the athlete reports normal neuromuscular readiness.
+    instead: Collect brief daily sleep-duration and readiness logs alongside RPE, and trim high-CNS/high-impact volume or replace late sessions with recovery when sleep drops below 8 hours persistently.
+    why: Chronic sleep debt blunts reaction time, landing kinematics, growth-hormone tissue repair, and glycogen restoration, turning routine training doses into injury catalysts.
+    proof: Milewski et al. (J Pediatr Orthop, 2014; n=112) found adolescent athletes averaging <8 hours of sleep per night were 1.7 times more likely to sustain a sports injury—outpredicting weekly training hours in multivariate analysis.
+    src: https://doi.org/10.1097/BPO.0000000000000151
+  - id: SPORT-178
+    subdomain: youth_athlete_development
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Designing annual training calendars and club-plus-school schedules for youth athletes aged 7-18.
+    forbid: NEVER allow pre-adolescent or adolescent athletes to train more organized sport hours per week than their age in years—or specialize year-round in a single sport early.
+    unless: Late-adolescent elite pathway athletes (typically >=16 years) have mature skeletal growth plates and carefully periodized load/recovery monitoring.
+    instead: "Cap weekly organized sport hours <= the athlete's age in years, mandate >=3-4 months off from any single sport annually, and preserve multi-sport movement variability until late adolescence."
+    why: "Repetitive single-plane loading on open apophyses and immature growth plates without cross-sport neuromuscular variety causes Osgood-Schlatter, Sever's, spondylolysis, and burnout."
+    proof: Jayanthi et al. (Am J Sports Med, 2015) found youth athletes training more hours per week than their age had an odds ratio of 1.59 for any injury and 2.07 for serious overuse injury, while single-sport specialization independently elevated overuse risk.
+    src: https://doi.org/10.1177/1941738115598747

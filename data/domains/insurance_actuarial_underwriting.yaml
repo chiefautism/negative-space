@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Insurance & Actuarial Risk
 focus: Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability
 stats:
-  total: 150
-  code_provable: 30
-  informal_only: 120
-  diamond_s3: 43
+  total: 166
+  code_provable: 32
+  informal_only: 134
+  diamond_s3: 49
 walls:
   - id: INS-145
     subdomain: mga_reinsurance_loss_corridor
@@ -56,6 +56,38 @@ walls:
     why: Between outside-reinsurer exhaustion (R0) and first-tier insider exhaustion (R1), every claim passes upward in full with zero deductible erosion, flattening attachment probability across upper layers and rendering cheap top-layer pricing actuarially bankrupt
     proof: "Andrew Bain (University of Glasgow) & Gooda Walker / Feltrim judgments (Phillips J 1994/1995): Lloyd's LMX upper layers were \"grossly underrated\" as virtually risk-free, letting informed underwriters arbitrage cheap high layers against dear lower layers while spiral claims wiped out Gooda Walker and Feltrim syndicates"
     src: https://www.gla.ac.uk/media/Media_219037_smxx.pdf
+  - id: INS-204
+    subdomain: casualty_reserving
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: US
+    role: insurance_underwriter_adjuster
+    if: Evaluating casualty, commercial auto, excess/umbrella, or cyber rate adequacy from recent accident years (0-36 months maturity).
+    forbid: NEVER price or expand a long-tail commercial liability or cyber line off 2-3 years of calm early loss ratios using unadjusted historical Chain-Ladder development factors.
+    unless: Short-tail physical damage lines with >95% claims settled within 12 months and capped sublimits.
+    instead: Apply severity-trend and social-inflation overlays to 12-to-60-month LDFs, decompose frequency from litigation-driven severity drift, and track Calendar Year development acceleration before cutting rates.
+    why: Early accident-year loss ratios look artificially clean because long-tail bodily injury and litigation claims take 3-5+ years to mature; social inflation steepens the tail after initial pricing is locked in, turning apparent underwriting profit into severe prior-year adverse reserve development.
+    proof: CAS & Triple-I (2023) Schedule P analysis found social inflation added over $30B to US commercial auto liability losses (2012-2021); Swiss Re sigma 2024-04 measured up to 7 percentage points/year extra casualty claims growth; python_math_sim shows shifting 12m-to-ultimate LDF from 2.10 to 2.85 leaves a 40.5% IBNR shortfall ($33.0M vs $55.5M on $10M reported).
+    src: https://www.iii.org/sites/default/files/docs/pdf/cas_social_inflation_03062023.pdf
+  - id: INS-205
+    subdomain: cyber_aggregation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: code_provable
+    harness: monte_carlo_quant
+    geo: global
+    role: insurance_underwriter
+    if: Binding new cyber, tech E&O, D&O, or contingent business interruption policies across multiple corporate accounts sharing cloud, EDR, or vertical SaaS stacks.
+    forbid: NEVER underwrite commercial cyber or property-catastrophe portfolios as independent risks or assume geographic spread eliminates single-vendor aggregation clash.
+    unless: Fully isolated single-tenant air-gapped risks with explicit systemic-vendor sublimits and aggregate clash reinsurance already attaching below tolerance.
+    instead: "Map each insured's core OS, cloud region, EDR agent, and critical SaaS vendors against portfolio-wide accumulation caps and stress-test 24-to-48-hour non-malicious outage clash scenarios across all triggered lines."
+    why: "Cyber aggregation is topological rather than geographical: non-malicious software patches or hyperscaler outages hit thousands of unrelated insureds simultaneously and trigger clash losses across Cyber, E&O, D&O, and CBI concurrently, blowing past per-risk limits and reinsurance retentions."
+    proof: July 2024 CrowdStrike faulty update hit ~8.5M Windows devices causing $400M-$1.5B in affirmative cyber insured losses, and CyberCube models show 1-in-200 cyber cat loss ratios exceeding 234%; monte_carlo_quant (20k trials, 1000 policies) shows a 1% systemic shock hitting 15% of book jumps 1-in-200 aggregate loss 12.9x ($6.0M independent vs $77.5M correlated).
+    src: https://www.cybcube.com/press/
   - id: INS-070
     subdomain: reinsurance_late_notice_prejudice
     tier: S
@@ -320,6 +352,36 @@ walls:
     why: "Courts strictly construe policy exclusions narrowly in favor of coverage, holding that \"hostile or warlike action\" requires traditional armed-force military combat rather than commercial collateral damage from sovereign-linked malware spread across non-military software"
     proof: "Merck & Co., Inc. v. ACE American Ins. Co., 475 N.J. Super. 420 (N.J. App. Div. May 1, 2023): Appellate panel affirmed summary judgment for Merck on nearly $700M in disputed coverage after NotPetya infected 40,000+ Merck computers via M.E.Doc tax software, ruling \"hostile or warlike action\" requires military action, not mere sovereign ill will"
     src: https://www.appellatelaw-nj.com/a-hostile-warlike-exclusion-in-an-insurance-policy-does-not-bar-coverage-for-a-cyberattack
+  - id: INS-209
+    subdomain: casualty_reserving
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: insurance_underwriter_adjuster
+    if: "Setting initial and interim case reserves on catastrophic auto, premises, or commercial general liability claims, or reviewing incurred loss triangles built from adjusters' case estimates."
+    forbid: "NEVER suppress early case reserves on severe bodily-injury files or \"stair-step\" reserves upward in small reactive increments ($50k -> $100k -> $250k -> $500k) as litigation drags on."
+    unless: High-frequency attritional small-claims books with statutory fixed-benefit schedules where ultimate severity is known within days of FNOL.
+    instead: Reserve to full probable ultimate exposure at first credible severity indicator (surgical recommendation, brain/spine trauma, high-exposure venue) and audit claim-level reserve velocity so actuaries adjust LDFs for historical stair-stepping lag.
+    why: Slow incremental case reserving creates an illusion of stability in early development diagonals; actuarial pricing models ingest those artificially flat triangles, under-select tail LDFs, and systematically underprice both primary and excess casualty books.
+    proof: "Cognalysis individual-claim development research (2021) demonstrates that incremental \"stair-stepping\" of case reserves depresses early incurred triangles (3-12 months), biasing Chain-Ladder LDFs downward and hiding true ultimate severity until sudden late-stage jumps hit excess layers."
+    src: https://cognalysis.com/wp-content/uploads/2022/07/Individual-Claim-Development-Models-and-Detailed-Actuarial-Reserves-in-Property-Casualty-Insurance-2021-04-06-1.pdf
+  - id: INS-218
+    subdomain: catastrophe_claims
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: insurance_underwriter_adjuster
+    if: Adjusting widespread hurricane, convective-storm, hail, or flood claims—or aggregating catastrophe loss occurrences for treaty reinsurance recovery.
+    forbid: "NEVER settle post-catastrophe commercial property scopes off pre-catastrophe local unit-cost sheets, nor lump multi-day weather losses into reinsurance bordereaux without verifying the treaty's exact hours clause."
+    unless: Single isolated localized losses occurring outside declared catastrophe footprints with normal regional contractor availability.
+    instead: "Apply localized post-catastrophe demand-surge pricing and supply-chain lead-time adjustments to repair estimates, and audit meteorological timestamps of every claim against the treaty's exact hours window (e.g., 72, 168, or 504 hours) before coding event IDs."
+    why: Using pre-catastrophe unit pricing triggers immediate appraisal disputes and supplemental claim waves, while mis-coding multi-day storm timestamps across an hours clause can split one catastrophe into multiple retentions or invalidate reinsurance recovery.
+    proof: "Milliman catastrophe inflation research (\"A Tale of Two Catastrophes\") and Chubb cat-underwriting analyses show localized demand surge, contractor scarcity, and permitting loss amplification drive rebuild costs far above pre-cat pricing databases and extend restoration timelines beyond modeled PMLs."
+    src: https://www.milliman.com/en/insight/a-tale-of-two-catastrophes-demand-surge-and-inflation-put-property-insurers-in-a-bind
   - id: INS-047
     subdomain: parisian_ruin_hjb_control
     tier: A
@@ -494,6 +556,36 @@ walls:
     why: Mandatory discounts further depress already inadequate unit margins on correlated WUI exposures, accelerating full-zip-code carrier withdrawals that push even mitigated homeowners into the undercapitalized residual pool
     proof: "UC Berkeley Haas / Brookings (2026) citing Sproul (2025) & Taylor et al. (2025): California's \"Safer From Wildfires\" mandatory discount regulations created perverse incentives for carriers to pull out of high-risk zip codes completely, while post-moratorium shedding immediately resumed FAIR Plan adverse selection"
     src: https://haas.berkeley.edu/wp-content/uploads/Brookings__California_FAIR_Plan-11.pdf
+  - id: INS-210
+    subdomain: excess_umbrella_pricing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: insurance_underwriter
+    if: Pricing excess casualty or commercial umbrella layers above primary auto, GL, or professional liability policies with exposure to catastrophic injury or commercial fleet operations.
+    forbid: DO NOT price high-attachment commercial excess or umbrella layers ($5M xs $5M and above) by applying static primary severity averages and flat historical Increased Limit Factors (ILFs).
+    unless: Captive or fronting layers 100% collateralized by the insured with zero net risk retention by the carrier.
+    instead: "Model \"jumper\" claim velocity—the rate at which modest primary BI files breach attachment points under venue inflation—and re-steepen ILF severity tails for non-economic verdict acceleration rather than relying on sparse layer experience."
+    why: "Excess layers have sparse direct claim counts, so relying on historical attachment-point frequency or under-trended primary ILFs misses the leverage effect: a moderate shift in ground-up severity multiplies the probability and size of attachment breaches exponentially."
+    proof: "Hyperexponential excess/umbrella pricing analysis and Swiss Re sigma 2024-04 document how social inflation drives \"jumper\" claims across attachment points (turning $50k-$100k primary files into multi-million excess hits) while flattening historical ILF curves when primary stair-stepping masks tail growth."
+    src: https://www.hyperexponential.com/lob-pricing-factors/excess-umbrella
+  - id: INS-215
+    subdomain: commercial_property_claims
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: insurance_underwriter_adjuster
+    if: Underwriting sprinklered/alarmed commercial properties or adjusting fire, kitchen-hood, or burglary claims on policies carrying a Protective Safeguards Endorsement.
+    forbid: NEVER assume a commercial fire-protection credit or Protective Safeguards Endorsement (ISO CP 04 11) is satisfied at bind or loss without checking central-station monitoring contracts, inspection tags, and temporary impairment shutoff logs.
+    unless: Policies without a Protective Safeguards Endorsement where safety-system maintenance is only an underwriting risk-control recommendation rather than a condition precedent.
+    instead: "Require current UL/NFPA inspection tags and active central-station monitoring proof before applying protective credits, and verify at claim intake whether any sprinkler valve or alarm was shut off for maintenance beyond the endorsement's notice window (typically 48 hours)."
+    why: Protective Safeguards operate as strict conditions of coverage rather than causation-based exclusions; underwriters who grant credits without verifying monitoring give away rate on unprotected risks, while adjusters who overlook shutoff logs miss total coverage defenses or trigger bad-faith disputes.
+    proof: JustClaims analysis of ISO CP 04 11 confirms that a non-functional or unnotified shut-off sprinkler, kitchen hood suppression system, or burglar alarm voids multi-million-dollar fire/theft coverage completely—even when the impairment did not cause the loss.
+    src: https://justclaims.ai/blog/protective-safeguards-endorsement/
   - id: INS-151
     subdomain: catastrophe_retention_accumulation
     tier: S
@@ -1070,6 +1162,51 @@ walls:
     why: Admitted carriers shed worst-tail WUI risks into the last-resort pool, concentrating high replacement values and spatially correlated conflagration exposure into a single underpriced portfolio whose tail losses grow nonlinearly faster than collected premiums
     proof: "California FAIR Plan & Prop 103 regime (2021–2025, UC Berkeley Haas / Brookings 2026): Banning forward-looking wildfire models and reinsurance cost recovery drove voluntary nonrenewals, surging FAIR Plan exposure 304% (Sept 2021–Sept 2025) to ~$696B (645,987 policies, 6.2% market share) clustered in high-value WUI zip codes while premiums lagged tail risk"
     src: https://haas.berkeley.edu/wp-content/uploads/Brookings__California_FAIR_Plan-11.pdf
+  - id: INS-206
+    subdomain: submission_underwriting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: insurance_underwriter
+    if: Reviewing a new-business or renewal submission whose prior-carrier loss runs list open claims with $0 reserves, placeholder figures, or a stale valuation date.
+    forbid: "DO NOT treat $0 or \"not yet valued\" open bodily-injury or liability claims on a broker's summary loss run as zero-cost incidents, nor bind off loss runs valued older than 60-90 days."
+    unless: Small guaranteed-cost package policies where prior-carrier experience modification is statutorily excluded and open incidents are verified closed without payment.
+    instead: Freeze quoting until receiving currently valued (<=60-day) loss runs plus written adjuster status narratives and litigation posture on every open or unreserved file, or load worst-case limit reserves into the pricing model.
+    why: Summary loss runs are a lagged snapshot; treating an unreserved open file as $0 bakes blind severity into the rate right before the claim matures, while stale valuation dates hide mid-litigation reserve jumps and adverse loss trends from the binding underwriter.
+    proof: "P1 Environmental and Archipelago commercial underwriting field analyses document that newly reported prior-carrier claims routinely sit at $0/\"not yet valued\" for weeks before adjuster assignment and can jump into six- or seven-figure severity between a 90-day-old valuation date and policy inception."
+    src: https://p1enviro.com/recent-activity/c-a-b-l-e-analysis-of-loss-runs-key-questions-why-the-answers-matter/
+  - id: INS-212
+    subdomain: liability_claims_handling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: claims_adjuster
+    if: Handling a third-party commercial liability tender where late notice, excluded operations, or disputed policy triggers exist alongside a broad duty to defend.
+    forbid: NEVER appoint defense counsel or assume control of a commercial liability lawsuit with questionable coverage without issuing a timely, policy-specific Reservation of Rights (ROR) letter—and never let verbal field assurances contradict it.
+    unless: Claims where full indemnity and defense coverage is unambiguously confirmed on all pleaded counts at intake.
+    instead: Issue an unequivocal, specific ROR citing exact policy provisions and factual grounds at initial tender before directing defense strategy, keep coverage investigation firewalled from defense counsel, and document every coverage update in writing.
+    why: Assuming defense without a timely, specific ROR triggers equitable estoppel or waiver of known policy defenses and creates an acute conflict of interest, turning a defendable coverage boundary into uncapped bad-faith liability.
+    proof: "Primerus commercial coverage guidance on waiver and estoppel shows that controlling a defense for months without a specific ROR—or using boilerplate letters while assuring an insured \"you're covered\"—prejudices independent defense rights and can estop the carrier from asserting exclusions."
+    src: https://www.primerus.com/legacy-files/wp-content/uploads/2011/09/8.-Waiver-Estoppel-and-Proper-Reservation-of-Rights-Letters.pdf
+  - id: INS-213
+    subdomain: liability_claims_handling
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: claims_adjuster
+    if: "Receiving a plaintiff's time-limited settlement demand (e.g., Stowers demand) within commercial auto, GL, or professional liability policy limits with a tight expiration window."
+    forbid: NEVER let a time-limited policy-limits demand sit uncalendared, reject it on gut trial optimism, or respond with unilateral release modifications without documented equal-consideration valuation and insured notice.
+    unless: Invalid demands lacking a clear unconditional release of the insured or missing essential medical/liability verification despite prompt written request for extension.
+    instead: Timestamp and escalate the demand on day zero, notify the commercial insured in writing of any excess exposure, build an objective liability/damages file before the deadline, and accept unconditionally within limits when excess judgment risk is probable.
+    why: "Plaintiff counsel weaponize tight time-limited demands to manufacture bad-faith setups; altering a single release term operates as a legal rejection, stripping away the policy cap and transferring the entire multi-million-dollar excess judgment onto the carrier's balance sheet."
+    proof: Texas Stowers doctrine (G.A. Stowers Furniture Co. v. American Indemnity Co.) and DMC Law / J. Wright Law analyses show that missing a deadline, altering release terms (treated as a counteroffer/rejection), or gambling on trial exposes the carrier to the entire uncapped excess verdict above a $1M policy limit.
+    src: https://www.dmclaw.com/events-media/the-fine-art-of-deciding-not-to-settle-within-policy-limits-part-two/
   - id: INS-050
     subdomain: life_catastrophe_reinsurance_pricing
     tier: A
@@ -1677,6 +1814,51 @@ walls:
     why: Wind damage cascades from the weakest structural component (roof decking, shutters, connectors); when local permitting booms outstrip inspector capacity, unenforced shortcuts turn moderate design-level gusts into total structural losses
     proof: "Dade County Grand Jury Final Report (Dec 14, 1992, cited in III Hurricane Andrew 2012): Rapid South Florida construction overwhelmed building inspectors, enabling outdated codes, questionable materials, and corner-cutting that amplified Andrew's wind losses and forced statewide ASCE 7 wind adoption and BCEGS enforcement grading"
     src: https://www.iii.org/sites/default/files/paper_HurricaneAndrew_final.pdf
+  - id: INS-211
+    subdomain: equipment_breakdown_claims
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: claims_adjuster
+    if: "Adjusting an industrial chiller, turbine, boiler, compressor, or switchgear failure where coverage turns on \"sudden and accidental\" breakdown versus excluded wear, tear, or deferred maintenance."
+    forbid: "NEVER accept a policyholder's \"sudden breakdown\" narrative on a Boiler & Machinery or Equipment Breakdown claim without pulling 2-3 years of lubrication/vibration logs, sump oil samples, and metallurgical fracture signatures during teardown."
+    unless: Small packaged commercial equipment claims below the forensic inspection threshold where OEM replacement cost is less than engineering teardown fees.
+    instead: Audit purchase invoices, OEM service intervals, and 24-36 months of maintenance/oil-analysis logs before teardown, then log sump debris (fine wear silt vs. sheared metal chunks) and fracture faces (fatigue beach marks vs. bright crystalline overload) with a forensic engineer.
+    why: Once a failed machine is repaired or scrapped without documenting oil contamination, bearing spalling, or fatigue beach marks, the adjuster has zero technical foundation to sustain a wear-and-tear denial—or conversely risks a bad-faith denial on a genuinely sudden electrical arc.
+    proof: IRM Creative Solutions teardown protocols and Munich Re/HSB Equipment Breakdown guides show fatigue beach marks across a shaft cross-section plus neglected lubrication intervals establish excluded gradual wear-and-tear, whereas localized carbon tracking or crystalline shear establishes sudden covered failure.
+    src: https://www.irmcreativesolutions.com/insights/machinery-breakdown-claim-site-inspection/
+  - id: INS-216
+    subdomain: commercial_property_claims
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: insurance_underwriter_adjuster
+    if: Evaluating commercial landlord properties between tenants, buildings under renovation, or loss notices for vandalism, sprinkler leakage, glass breakage, or water damage.
+    forbid: "DO NOT equate \"furnished\" with \"occupied\" when underwriting or adjusting commercial buildings undergoing tenant turnover, prolonged remodeling, or seasonal shutdowns beyond 60 consecutive days."
+    unless: "Buildings explicitly classified as \"under construction\" or endorsed with a valid Vacancy Permit covering the exact loss period."
+    instead: Verify active customary business operations and utility/occupancy logs at renewal and loss; if operations have ceased for >30-60 days even with furniture or equipment inside, bind a Vacancy Permit Endorsement or apply the vacancy exclusion/15% peril reduction accurately.
+    why: "Rookies regularly confuse an empty-of-people (\"unoccupied\") building with a building lacking active business operations (\"vacant\"), leaving insureds unknowingly stripped of water, vandalism, and sprinkler-leakage coverage during routine 2-month tenant build-outs."
+    proof: "Adjusters International (Adjusting Today) guidance documents that standard commercial property forms distinguish \"vacant\" (lacking contents/operations needed for customary business) from \"unoccupied,\" stripping 100% of vandalism, sprinkler leakage, glass, theft, and water coverage and cutting fire/wind payouts by 15% after 60 consecutive days."
+    src: https://www.adjustersinternational.com/pubs/adjusting-today/vacancy-occupancy-clauses-protective-safeguards-endorsements/
+  - id: INS-217
+    subdomain: business_interruption_claims
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: claims_adjuster
+    if: Opening or auditing a commercial Business Income and Extra Expense claim following property damage, machinery breakdown, or supply-chain disruption.
+    forbid: NEVER adjust a commercial Business Interruption (BI) claim solely off annual tax returns or cut off the Period of Restoration based on physical construction speed alone without tracking Extra Expense mitigation and municipal permitting delays.
+    unless: Simple small-business policies with fixed per-diem business income limits or flat parametric revenue triggers.
+    instead: Collect 24-36 months of monthly P&Ls, production/sales budgets, and seasonal revenue curves on day one, engage a forensic accountant early on complex operations, and evaluate Extra Expense (temporary space, expedited parts) that compresses total BI payout.
+    why: Tax returns flatten seasonal spikes and hide post-loss operational bottlenecks; failing to fund smart Extra Expenses actually increases the net BI loss by prolonging downtime, while arbitrary restoration cutoffs ignore real-world permitting and equipment lead times.
+    proof: BCH Insurance commercial BI claims guidance shows that relying solely on annual tax returns misses seasonality and operational recovery curves, while overlooking Extra Expense mitigation or municipal permitting delays causes premature restoration cutoffs and regulatory delay penalties.
+    src: https://bch-insurance.com/commercial-property-loss/
   - id: INS-093
     subdomain: ucr_fee_schedule_disclosure
     tier: B
@@ -1688,3 +1870,63 @@ walls:
     why: Providers immediately treat any disclosed percentile ceiling as a pricing anchor and raise their billed charges up to that exact threshold even when they would otherwise charge less, systematically inflating out-of-network claim payouts.
     proof: "HN practitioner bhupy on insurer UCR pricing (HN item 35887281): notes actuaries peg UCR around the 75th (or 50th-90th) ZIP-code percentile and payers deliberately hide the exact percentile so providers cannot anchor bills to it."
     src: https://news.ycombinator.com/item?id=35887281
+  - id: INS-207
+    subdomain: commercial_property_claims
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: claims_adjuster
+    if: Arriving at a commercial property, fire, water-escape, or machinery loss where a third-party product, contractor, or appliance is a plausible ignition or failure source.
+    forbid: NEVER allow insureds or emergency remediation crews to clear fire debris, discard failed electrical/plumbing components, or haul away defective equipment before issuing a formal spoliation hold and completing a joint origin-and-cause inspection.
+    unless: Life-safety emergency shoring mandated immediately by fire/building officials where components are photographed in situ and preserved by the hazmat/demo crew under chain of custody.
+    instead: Serve a written spoliation/preservation notice immediately, tag and secure suspect components in locked custody, and schedule a joint destructive/non-destructive exam with all potential subrogation targets before cleanup proceeds.
+    why: Once physical origin evidence is landfilled or altered, the carrier loses its ability to prove manufacturing defect or installer negligence, forfeiting 100% of subrogation recovery and risking adverse evidentiary inferences in coverage or third-party litigation.
+    proof: BCH Insurance commercial property claims guidance highlights that failing to secure burnt electrical parts, commercial kitchen fryers, HVAC units, or burst piping before debris removal destroys manufacturer subrogation rights and invites court sanctions for evidence spoliation.
+    src: https://bch-insurance.com/commercial-property-loss/
+  - id: INS-208
+    subdomain: commercial_property_claims
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: claims_adjuster
+    if: Scoping commercial building fire, water, or storm damage where contractors plan rapid teardown of drywall, subflooring, roofing assemblies, or behind-the-wall wiring and piping.
+    forbid: DO NOT approve emergency gutting or demolition on a commercial property loss after a quick smartphone walkthrough without capturing timestamped wide-angle and macro pre-demolition photos of concealed structural and MEP layers.
+    unless: Total-loss structures condemned for immediate municipal knock-down where exterior/drone elevation mapping and permit records are captured instead.
+    instead: "Run a joint pre-demolition scoping walk with the insured's contractor, logging dated high-resolution wide and macro photos/video of all elevations, concealed framing, insulation, and pre-existing wear before a single wall is opened."
+    why: After demolition crews strip a structure to studs, physical proof of pre-loss condition, material grade, and localized vs. widespread damage vanishes permanently, leaving the adjuster defenseless against padded replacement scopes and disputed depreciation.
+    proof: Commercial property loss-adjustment field standards documented by BCH Insurance show that unphotographed concealed assemblies leave carriers unable to distinguish pre-existing rot or code-upgrade triggers from sudden peril damage, resulting in uncontestable inflated contractor change orders.
+    src: https://bch-insurance.com/commercial-property-loss/
+  - id: INS-214
+    subdomain: commercial_property_underwriting
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: insurance_underwriter_adjuster
+    if: Underwriting commercial buildings or adjusting partial property losses under an 80%, 90%, or 100% coinsurance clause after multi-year construction and labor inflation.
+    forbid: DO NOT bind or renew multi-location commercial property schedules using stale insured-declared values without inflation-guarding Replacement Cost appraisals against coinsurance thresholds.
+    unless: Policies written with an Agreed Value endorsement that explicitly suspends the coinsurance condition based on a verified statement of values.
+    instead: Benchmark declared building values per square foot against current regional rebuild costs at every renewal, flag >15% valuation gaps for appraisal or agreed-amount endorsements, and compute coinsurance adequacy before quoting or settling partial losses.
+    why: Underwriters who accept stale property schedules collect inadequate premium for the true partial-loss exposure, while adjusters then trigger brutal proportional coinsurance penalties on small partial fires—sparking E&O claims against brokers and bitter coverage litigation.
+    proof: "AJG commercial underinsurance analysis and python_math_sim verify the coinsurance penalty formula ((Carried / Required) * Loss - Deductible): a $1,000,000 building with an 80% clause ($800k required) insured for $400,000 pays only $45,000 (after a $5k deductible) on a $100,000 partial fire, leaving a $50,000 uninsured gap."
+    src: https://www.ajg.com/au/news-and-insights/commercial-property-underinsurance-implications-for-businesses/
+  - id: INS-219
+    subdomain: subcontractor_underwriting
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: insurance_underwriter
+    if: Underwriting general contractors, artisan trades, or property managers claiming risk-transfer credits for insured subcontractors, or preparing year-end CGL premium audits.
+    forbid: "DO NOT accept a subcontractor's Certificate of Insurance (COI) at face value during underwriting or premium audit without pulling the actual Additional Insured endorsements (CG 20 10 / CG 20 37) and scanning for class-limitation or independent-contractor exclusions."
+    unless: Policies explicitly rated on a wrap-up (OCIP/CCIP) basis where all enrolled trade tiers are scheduled directly under the master project policy.
+    instead: Require actual policy endorsement pages (CG 20 10 for ongoing operations, CG 20 37 for completed operations) plus active written hold-harmless contracts matched to a real-time subcontractor payment ledger before granting sub-rate credits.
+    why: "A COI confers zero legal coverage rights; when a sub's policy carries a roofing/height exclusion or cancels mid-project, risk transfer evaporates on the jobsite loss while the premium auditor hits the insured (and carrier dispute queue) with massive retroactive payroll charges."
+    proof: "TrustLayer and National Law Review risk-transfer analyses show COIs frequently conceal active class-limitation or independent-contractor exclusions and lapsed policies; at year-end audit, undocumented or unendorsed subcontractors are reclassified directly onto the GC's payroll/sub-cost exposure base."
+    src: https://www.trustlayer.io/resources/a-subcontractors-insured-work-exclusion-classification-limitations

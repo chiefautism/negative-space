@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Pharma Manufacturing & Wet-Lab
 focus: Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain
 stats:
-  total: 108
-  code_provable: 0
-  informal_only: 108
-  diamond_s3: 25
+  total: 121
+  code_provable: 1
+  informal_only: 120
+  diamond_s3: 28
 walls:
   - id: LAB-069
     subdomain: bankruptcy_mdl_jurisdiction_transfer
@@ -217,6 +217,51 @@ walls:
     why: Endothermic vaporization/sublimation in open pans masks massive exothermic decomposition enthalpies (1,300–2,200 J/g) that manifest under process confinement, while 14–26 J impact thresholds create mechanical explosion risks.
     proof: "ACS Ind. Eng. Chem. Res. 2025, 64(2), 1139 (doi:10.1021/acs.iecr.4c04227): elevated-pressure/hermetic DSC revealed ~1,300 J/g exotherms for NHS and 2,200 ± 300 J/g for formaldoxime trimer HCl (TFO·HCl), with 50% drop-impact initiation energies of 14–26 J."
     src: https://pubs.acs.org/iecred/article/64/2/1139/3663363/Thermal-Stability-of-Several-Organic-Hydroxylamine
+  - id: LAB-180
+    subdomain: consumable_leachables
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Preparing hydrophobic drug dilutions in DMSO/methanol or running sensitive receptor-binding, enzyme-inhibition, and mass-spectrometry bioassays in disposable polypropylene plasticware
+    forbid: NEVER prepare DMSO compound serial dilutions, enzyme kinetics buffers, or LC-MS calibration stocks by storing or incubating solvent in unverified disposable polypropylene tubes or standard pipette tips without a plastic-leachable blank.
+    unless: Bulk aqueous media transfers or high-concentration preparative buffers insensitive to micromolar/nanomolar amphiphilic slip agents and biocides.
+    instead: Store concentrated DMSO stocks in borosilicate glass vials, pre-rinse tips or verify tip/plate lots against a solvent-only leachables blank, and swap to certified additive-free/low-leachable consumables.
+    why: Polypropylene tips, tubes, and microplates contain mold-release slip agents and antimicrobial surfactants that extract rapidly into organic cosolvents and aqueous buffers, producing phantom enzyme inhibition or agonism artifacts indistinguishable from real hits.
+    proof: McDonald et al. (Science 2008, PubMed 18988846) used mass spectrometry to show that everyday disposable laboratory plasticware leaches bioactive oleamide (9-octadecenamide) slip agent and DiHEMDA biocide into water, methanol, and DMSO, potently inhibiting human MAO-B and GABA-A receptor binding.
+    src: https://pubmed.ncbi.nlm.nih.gov/18988846/
+  - id: LAB-181
+    subdomain: quantitative_immunoblotting
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Quantifying fold-changes in protein expression by chemiluminescent or fluorescent Western blot across lysates normalized to beta-actin, GAPDH, or tubulin
+    forbid: NEVER normalize quantitative Western blots against high-abundance housekeeping proteins (beta-actin, GAPDH, alpha-tubulin) at standard 20-50 ug total protein loads without proving both target and loading control sit inside the detector linear range.
+    unless: Purely qualitative presence/absence immunoblots on purified recombinant proteins where relative band quantification is not claimed.
+    instead: Run a serial-dilution linearity curve on pooled lysate to determine the sub-saturation linear loading window (often 1-10 ug for abundant markers) or normalize against total-protein membrane stains across the full molecular-weight lane.
+    why: Because housekeeping proteins are orders of magnitude more abundant than typical signaling targets, optimizing exposure or lysate load for a faint target band drives the housekeeping signal past detector/membrane saturation, silently masking severe pipetting or lysis loading errors.
+    proof: LI-COR Bio housekeeping normalization protocols show that standard 20-50 ug protein loads saturate high-abundance housekeeping bands (GAPDH, beta-actin, tubulin), compressing 2x-5x differences in true sample loading into flat, indistinguishable pixel intensities.
+    src: https://www.licorbio.com/support/contents/applications/western-blots/housekeeping-protein-normalization-protocol.html
+  - id: LAB-182
+    subdomain: assay_plate_design
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Running multi-point dose-response viability, reporter, or phenotypic cell assays using hydrophobic drugs dissolved in DMSO stocks
+    forbid: NEVER serially dilute a DMSO-dissolved test compound directly across assay media without back-filling pure DMSO so every concentration well and vehicle control carries the identical final solvent percentage.
+    unless: Water-soluble compounds formulated strictly in aqueous PBS or culture media with zero organic cosolvent.
+    instead: Prepare the serial dilution series in 100% DMSO first inside an intermediate polypropylene/glass plate, then transfer equal micro-volumes into assay media (keeping final in-well DMSO <=0.1%-0.5%) alongside an exact-percentage DMSO vehicle control.
+    why: When drugs are serially diluted in media instead of neat DMSO, the highest drug doses also carry the highest DMSO concentration, confounding true pharmacological EC50/IC50 curves with concentration-dependent solvent toxicity and membrane permeabilization.
+    proof: Cell-culture solvent studies (PMC11654018; SelleckChem dosing guidelines) show that DMSO exceeds membrane-perturbing and gene-expression thresholds above 0.1%-0.5% depending on cell line, causing uncompensated solvent-gradient curves to mimic true sigmoidal drug cytotoxicity.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11654018/
   - id: LAB-054
     subdomain: vaccine_epitope_selection
     tier: A
@@ -921,6 +966,22 @@ walls:
     why: Single qualitative rules miss scale-dependent propagation hazards; only combining oxygen balance, Rule of 6, UN explosive groups, DSC onset, and batch scale (O.R.E.O.S.) flags energetic solids before drying, milling, or shipping.
     proof: "Org. Process Res. Dev. 2021, 25(2), 212–220 (doi:10.1021/acs.oprd.0c00467): UN TDG Test Series 1 requires >=2 kg unavailable in early pharma development; the O.R.E.O.S. workflow integrates five metrics to classify Yoshida-flagged energetic intermediates by scale."
     src: https://pubs.acs.org/oprdfk/article/25/2/212/453883/Explosive-Hazard-Identification-in-Pharmaceutical
+  - id: LAB-184
+    subdomain: assay_plate_design
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: wetlab_scientist
+    if: Laying out cell-viability, luminescence, ELISA, or high-throughput screening assays in 96-well or 384-well microplates incubated for 24-72 hours
+    forbid: NEVER omit same-plate positive, negative, and vehicle controls on every 96-well or 384-well assay plate, or place critical experimental and control replicates exclusively in outer perimeter wells during multi-day incubations.
+    unless: Sub-hour biochemical kinetic reads sealed with optical film in temperature-controlled plate readers where evaporation is negligible.
+    instead: "Fill outer perimeter rows/columns (A/H, 1/12) with sterile PBS/water as an evaporation moat, restrict samples to inner wells, pre-equilibrate plates at room temperature for 20-30 min post-seeding, include same-plate positive/negative/vehicle controls, and gate plate acceptance on Z'-factor >= 0.5."
+    why: Perimeter wells evaporate faster and heat unevenly upon incubator entry, creating bowl-shaped positional artifacts and inflating intra-plate variance; without same-plate controls, inter-plate drift and edge distortion masquerade as biological hits.
+    proof: "NCATS Assay Guidance Manual (NBK144065) notes >=10% perimeter evaporation concentrates salts and drugs; in python_math_sim using Zhang's Z' = 1 - 3*(sigma_p + sigma_n)/|mu_p - mu_n| (mu_p=100, mu_n=1000), inflating control sigma from 30 to 120 via edge drift drops Z' from 0.800 (robust) to 0.200 (marginal/unusable below the 0.5 AGM threshold)."
+    src: https://www.ncbi.nlm.nih.gov/books/NBK144065/
   - id: LAB-036
     subdomain: epigenetic_cell_line_authentication
     tier: A
@@ -1196,3 +1257,138 @@ walls:
     why: Acidification protonates azide into volatile, toxic, and shock-sensitive hydrazoic acid that condenses in overhead lines or reacts with heavy metals in piping/valves to form friction-detonating metal azides.
     proof: "ACS Symposium Series Vol. 1181, Ch. 3 (2014, doi:10.1021/bk-2014-1181.ch003), \"Strategies for Safely Handling Industrial Azide Reactions: The Three Traps\": documents industrial explosions and poisonings from inadvertent isolation of hydrazoic acid or unstable azides during workup and equipment decontamination."
     src: https://pubs.acs.org/symposium/edited-volume/3638/chapter-abstract/240825888/Strategies-for-Safely-Handling-Industrial-Azide
+  - id: LAB-183
+    subdomain: cell_culture_qc
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Receiving passaged cell lines from collaborator labs, thawing legacy lab stocks, or maintaining continuous mammalian cultures across multi-month experimental campaigns
+    forbid: NEVER run multi-week or multi-month mammalian cell-line experiments without routine Mycoplasma PCR screening and Short Tandem Repeat (STR) authentication against a reference database.
+    unless: Single-use freshly isolated primary cells used within 24-48 hours without subculturing (though mycoplasma testing still applies to donor tissues/co-cultures).
+    instead: Quarantine incoming lines immediately, run Mycoplasma PCR (or enzymatic bioluminescence) every 2-4 weeks and before cryo-banking, verify human cell identity via STR profiling against Cellosaurus/ATCC upon arrival and prior to publication, and cross-check the ICLAC register.
+    why: Mycoplasma lack cell walls so they slip through 0.22 um filters and never cloud culture media, while fast-growing cross-contaminants like HeLa silently overtake flasks within passages, invalidating months of omics, signaling, and drug-response datasets.
+    proof: The ICLAC Register documents 608 misidentified cell lines (560 with no known authentic stock; 145 overtaken by HeLa and 73 interspecies mix-ups), while ATCC reports 15%-35% of continuous cell cultures globally carry hidden Mycoplasma infections that alter DNA synthesis, metabolism, and transcription without media turbidity.
+    src: https://iclac.org/databases/cross-contaminations/
+  - id: LAB-185
+    subdomain: cell_culture_qc
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Ordering replacement bottles of Fetal Bovine Serum (FBS) for ongoing mammalian cell proliferation, differentiation, or cytotoxicity studies
+    forbid: NEVER switch to a new lot of Fetal Bovine Serum (FBS) mid-project without parallel batch-testing growth kinetics, plating efficiency, and baseline assay readouts against the current validated lot.
+    unless: Defined serum-free or chemically defined media formulations with recombinant lot-certified growth factors.
+    instead: Request 3-5 candidate FBS lot samples from suppliers, run side-by-side 7-day growth-promotion, morphology, and assay-background tests on your exact working lines, and reserve a 1-3 year supply of the single winning lot.
+    why: Because FBS is an undefined pooled biological extract, unscreened lot changes silently shift signaling baselines, differentiation efficiency, and drug sensitivity mid-study, making later replicates irreproducible against earlier cohorts.
+    proof: BioProcessing Journal lot-testing guidance (Siegel, J17OA) documents that undefined seasonal, geographic, and dietary swings in FBS growth factors (IGF-1, EGF, FGF), hormones, and endotoxins alter doubling times, baseline cytokines, and drug IC50 values across lots.
+    src: https://bioprocessingjournal.com/afp/J17OA-Siegel.pdf
+  - id: LAB-186
+    subdomain: cell_culture_qc
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Keeping continuous immortalized cell lines in active serial culture across multiple months of experiments
+    forbid: NEVER maintain continuous mammalian cell lines indefinitely in culture past 10-20 passages from a thawed vial without resetting to a low-passage working cryobank.
+    unless: Validated high-passage production clones where phenotypic stability over extended population doublings has been explicitly benchmarked.
+    instead: Expand early-passage cells immediately upon receipt to freeze a large master/working bank, track passage number and population doublings in every notebook entry, and discard active flasks at passage +10 to +20 to thaw a fresh low-passage vial.
+    why: Each split selects for faster-dividing, anchorage-altered, or genetically unstable subclones; older passages gradually lose reporter plasmids, surface receptors, and stress pathways while appearing healthy under brightfield microscopy.
+    proof: ATCC authentication guidelines (PMC5429902) warn that serial subculturing beyond 10-20 passages drives genetic and epigenetic selection drift—altering growth kinetics, morphology, reporter expression, and metabolic drug sensitivity.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5429902/
+  - id: LAB-187
+    subdomain: qpcr_specificity
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Quantifying transcript fold-changes or pathogen presence using intercalating-dye (SYBR Green) RT-qPCR assays
+    forbid: NEVER call positive amplification in SYBR Green qPCR from Ct/Cq thresholds alone without inspecting a post-run melt curve and running dedicated pre-PCR/post-PCR spatial separation or dUTP/UNG carryover control.
+    unless: Sequence-specific hydrolysis probe assays (e.g., TaqMan) where fluorescence requires probe hybridization rather than nonspecific dsDNA intercalation (though UNG carryover hygiene still applies).
+    instead: Append a 60°C-95°C dissociation melt curve to every SYBR run to confirm a single sharp amplicon Tm peak, reject low-Tm primer-dimer peaks in NTC/low-copy wells, and separate post-PCR product handling or incorporate dUTP + UNG digestion.
+    why: Intercalating dyes light up primer-dimers and aerosol amplicon contaminants equally as well as true target DNA; without melt-curve Tm checks and carryover control, trace primer-dimer artifacts shift apparent Ct values and fabricate false-positive gene induction.
+    proof: IDT and NEB qPCR troubleshooting guides (and PMC3219698 UNG carryover studies) show SYBR Green binds indiscriminately to any dsDNA—including short primer-dimers and aerosolized carryover amplicons—producing low-Ct false positives indistinguishable from target signal without melt-curve Tm verification.
+    src: https://www.idtdna.com/page/support-and-education/decoded-plus/how-to-avoid-false-positives-in-pcr-and-what-to-do-if-you-get-them
+  - id: LAB-188
+    subdomain: protein_quantification
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Quantifying total protein in whole-cell or membrane-fraction lysates prepared with RIPA, SDS, NP-40, or Triton X-100 detergents before SDS-PAGE or Western blotting
+    forbid: NEVER measure protein concentration of RIPA, Triton X-100, Tween-20, or SDS-containing cell lysates with a standard Coomassie Bradford assay without switching to a detergent-compatible assay or matched buffer dilution.
+    unless: Detergent-free soluble protein extracts in simple Tris/PBS buffers after confirmed compatibility with the Bradford linear range.
+    instead: Use a BCA (bicinchoninic acid) or detergent-compatible Lowry assay, and always dilute BSA calibration standards in the identical lysis buffer concentration as the unknown samples.
+    why: Detergent micelles compete directly with protein residues for Coomassie G-250 dye binding and raise blank absorbance nonlinearly, causing massive over- or under-loading of downstream gels and enzyme assays.
+    proof: Protein assay interference studies (MDPI 2413-4155/8/7/145) document that common lysis detergents (SDS, Triton X-100, Tween-20) bind Coomassie Brilliant Blue G-250 dye, cause dye-protein precipitation/turbidity, and severely skew apparent concentrations unless BCA or matched detergent dilution is used.
+    src: https://www.mdpi.com/2413-4155/8/7/145
+  - id: LAB-189
+    subdomain: cryopreservation_tracking
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Labeling cell-bank cryovials, tissue-culture flasks, or -80°C/liquid-nitrogen tubes that undergo 70% ethanol spray wipe-downs before entering biosafety cabinets or freezers
+    forbid: NEVER label cryovials, -80°C storage tubes, or biosafety-hood culture vessels with standard alcohol-soluble permanent markers that are sprayed with 70% ethanol during routine sterilization.
+    unless: Short-term room-temperature tubes kept strictly away from alcohols, DMSO, and sub-zero storage.
+    instead: Write with certified solvent- and cryo-resistant markers (allowing ink to dry completely before freezing) or apply cryo-rated thermal-transfer printed barcode/text labels wrapped completely around the vial.
+    why: Every biosafety cabinet transfer requires a 70% ethanol misting that instantly smears or strips alcohol-soluble ink off polypropylene tubes, turning irreplaceable patient samples or validated cell banks into unidentifiable mystery vials.
+    proof: Bitesize Bio cryopreservation guides confirm standard Sharpie/permanent marker inks dissolve instantaneously upon 70% ethanol spray contact and crack off at -80°C to -196°C, erasing cell line IDs, passage numbers, and dates across entire freezer racks.
+    src: https://bitesizebio.com/13684/freezing-and-thawing-mammalian-cells-tutorial/
+  - id: LAB-190
+    subdomain: reagent_stability
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Receiving fresh commercial vials of monoclonal/polyclonal antibodies, HRP-conjugated secondaries, recombinant cytokines, or molecular biology enzymes
+    forbid: NEVER repeatedly freeze-thaw master stock vials of antibodies, restriction enzymes, or growth factors, or store them in frost-free auto-defrost freezers or freeze HRP enzyme conjugates at -20°C.
+    unless: Formulated 50% glycerol enzyme stocks verified liquid at -20°C that never undergo a liquid-to-ice phase transition.
+    instead: Pulse-spin the tube to recover cap droplets, dispense into single-use aliquots of at least 10 uL (or store at -20°C in 50% glycerol without freezing; keep HRP conjugates at 4°C per datasheet), and house aliquots in manual-defrost freezers.
+    why: Ice crystal formation and local solute pH shifts at the freeze-thaw boundary unfold catalytic and antigen-binding domains, while auto-defrost freezers subject stocks to dozens of hidden thermal cycles that steadily kill titer and reproducibility.
+    proof: Bio-Rad antibody best-practice guides document that repeated ice-liquid interface stress and auto-defrost freezer temperature cycling denature proteins and aggregate antibodies, freezing ruins HRP enzyme conjugates, and aliquots <10 uL lose concentration via plastic wall adsorption.
+    src: https://www.bio-rad-antibodies.com/blog/antibody-best-practices.html
+  - id: LAB-191
+    subdomain: liquid_handling
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Dispensing 50% glycerol restriction/polymerase enzymes, Taq/qPCR master mixes, or viscous PEG/sucrose solutions into reaction tubes or multiwell plates
+    forbid: NEVER forward-pipette 50% glycerol enzyme stocks, viscous master mixes, or dense lysate solutions at normal speed using standard air-displacement tips, and do not chop off tip ends.
+    unless: Low-viscosity aqueous buffers and primers where standard forward air-displacement pipetting achieves rated manufacturer accuracy.
+    instead: Use slow reverse pipetting (depress to second stop, aspirate slowly, dispense to first stop and discard residual film) with low-retention tips, or switch to positive-displacement pipettes for >50% glycerol/dense fluids.
+    why: High viscosity slows meniscus equilibration inside air-displacement tips, pulling air pockets during fast aspiration and leaving substantial enzyme clinging to the inner tip wall during forward blow-out, skewing stoichiometry and reaction efficiency.
+    proof: Microlit fluid-viscosity pipetting benchmarks demonstrate that rapid forward pipetting of viscous liquids traps micro-air bubbles and leaves thick wall films that under-deliver target volumes, while cutting pipette tips destroys orifice geometry and surface-tension precision.
+    src: https://www.microlit.us/how-does-the-viscosity-of-the-liquid-affect-pipetting-accuracy/
+  - id: LAB-192
+    subdomain: cell_culture_qc
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Passaging or harvesting adherent mammalian cell cultures for seeding, flow cytometry surface-marker staining, or viability assays
+    forbid: NEVER leave adherent mammalian cells incubating in trypsin-EDTA on a blind fixed timer without inspecting detachment under an inverted microscope and promptly neutralizing with serum or inhibitor.
+    unless: Non-enzymatic dissociation (EDTA-only or scraper) for intracellular lysates where surface-receptor cleavage does not affect downstream readout.
+    instead: Wash away serum with Ca2+/Mg2+-free PBS, add pre-warmed trypsin-EDTA, check cell rounding under a microscope every 1-2 minutes, tap gently to dislodge at ~80-90% rounding, and quench immediately with serum-containing media (or Accutase/TrypLE for surface-receptor FACS).
+    why: Trypsin activity varies sharply with residual serum carryover, incubator temperature, and cell confluency; blind over-digestion cleaves vital integrins and receptor epitopes, causing clumping, low replating survival, and false-negative flow cytometry staining.
+    proof: Cell-dissociation viability studies (PMC11365101) show prolonged trypsin-EDTA exposure strips extracellular matrix and cell-surface receptors, impairs membrane integrity and cytoskeletal recovery, causes prolonged post-seeding lag phases, and alters surface-antigen readouts.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC11365101/

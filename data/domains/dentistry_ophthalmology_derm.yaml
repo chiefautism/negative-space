@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Dentistry, Ophthalmology & Derm
 focus: Bisphosphonate jaw necrosis, tap-water lens keratitis & steroid withdrawal
 stats:
-  total: 101
+  total: 119
   code_provable: 0
-  informal_only: 101
-  diamond_s3: 16
+  informal_only: 119
+  diamond_s3: 21
 walls:
   - id: CLIN-064
     subdomain: optometry_continuing_service_limitations
@@ -107,6 +107,81 @@ walls:
     why: Unlike topical corticosteroids whose penetration salicylic acid enhances, calcipotriol is acid-labile and rapidly degrades upon contact with acidic keratolytics (salicylic acid, ammonium lactate); applied before phototherapy, salicylic acid acts as a UV filter that blocks therapeutic ultraviolet penetration.
     proof: Torsekar & Gautam (Indian Dermatol Online J, Jul 2017;8(4):235–245, PMC5518573) and DermNet NZ CME (Topical therapy for psoriasis) specify that calcipotriene is chemically degraded by 6% salicylic acid, 12% ammonium lactate, and hydrocortisone-17-valerate ointment, and that salicylic acid blocks UV light and must be applied after phototherapy.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5518573/
+  - id: CLIN-192
+    subdomain: endodontics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: endodontist
+    if: Sequentially irrigating a root canal with sodium hypochlorite (NaOCl) and chlorhexidine (CHX) during endodontic chemo-mechanical preparation
+    forbid: NEVER introduce chlorhexidine directly into a root canal containing residual sodium hypochlorite without an intermediate neutralizing flush
+    unless: Single-irrigant protocols using NaOCl and EDTA alone (note EDTA + CHX also forms a white salt precipitate, requiring an intermediate saline/water rinse)
+    instead: Flush copiously with sterile saline or distilled water, neutralize with sodium thiosulfate or absolute alcohol, and blot-dry the canal with paper points before introducing CHX
+    why: NaOCl and CHX react chemically to precipitate a sticky, insoluble orange-brown parachloroaniline (PCA) sludge—an IARC Group 2B suspect carcinogen—that physically occludes dentinal tubules, impairs sealer adaptation, and stains coronal dentin.
+    proof: "PMC3569406 ('Precipitate from a combination of sodium hypochlorite and chlorhexidine') and PMC6080170: direct NaOCl-CHX contact immediately forms an insoluble orange-brown parachloroaniline (PCA) precipitate unless cleared with an intermediate flushing/neutralizing protocol."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3569406/
+  - id: CLIN-193
+    subdomain: restorative_dentistry
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Using an etch-and-rinse (total-etch) adhesive system after rinsing phosphoric acid etchant off exposed coronal or cavity dentin
+    forbid: NEVER blast phosphoric-acid-etched dentin bone-dry with the air syringe until it looks chalky and desiccated before applying primer
+    unless: Enamel-only margins (which require thorough drying to check frostiness) or universal/self-etch adhesives used in strict self-etch mode without phosphoric acid on dentin
+    instead: Blot-dry gently with a damp cotton pellet, microbrush, or high-volume suction held off the surface to leave visibly glistening moist dentin (or use ethanol wet-bonding) before priming
+    why: Acid etching demineralizes the top 3-5 um of intertubular dentin leaving Type I collagen fibrils suspended solely by water; aggressive air-drying collapses the scaffold via hydrogen bonding, sealing the 20-30 nm interfibrillar spaces so resin cannot form a hybrid layer.
+    proof: "PMC12294993 and peer-reviewed wet-bonding microtensile studies: blot-dried moist dentin yields 30-45+ MPa bond strength, whereas desiccating dentin (e.g., 10-second strong air blast) collapses collagen pores and drops bond strength below 15-20 MPa."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC12294993/
+  - id: CLIN-194
+    subdomain: prosthodontics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Taking a polyvinyl siloxane (VPS / addition silicone) final crown, bridge, or veneer impression or manipulating retraction cords beforehand
+    forbid: NEVER handle polyvinyl siloxane (VPS) putty, retraction cords, or prepared teeth while wearing natural rubber latex gloves—even briefly or after washing gloved hands
+    unless: Polyether or condensation silicone impression materials (which do not rely on a platinum hydrosilation catalyst) or full digital intraoral optical scanning
+    instead: Switch to sulfur-free nitrile or vinyl gloves (or use a polyethylene over-glove) during tooth/cord handling and putty mixing, and thoroughly clean preps if latex contact occurred
+    why: Addition-cure VPS sets via a chloroplatinic acid (platinum) catalyst; residual sulfur and dithiocarbamate accelerators in natural latex transfer on contact and poison the platinum catalyst, leaving a sticky, uncured, distorted margin surface.
+    proof: "PMC5731000 ('An Evaluation of the Effect of Various Gloves on Polymerization Inhibition of Elastomeric Impression Materials'): latex gloves caused severe VPS surface setting inhibition via sulfur contamination, whereas vinyl and sulfur-free nitrile gloves preserved complete polymerization."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5731000/
+  - id: CLIN-195
+    subdomain: prosthodontics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Placing a temporary crown, onlay, or provisional restoration on a vital tooth scheduled for definitive adhesive resin bonding or composite core build-up
+    forbid: NEVER cement a provisional crown or inlay with eugenol-containing zinc oxide (ZOE) cement when the definitive restoration will use adhesive resin cement or composite bonding
+    unless: Definitive cementation using non-resin conventional luting cements (such as zinc phosphate or conventional glass ionomer) on retentive full-coverage preparations
+    instead: Use eugenol-free zinc oxide or resin-based temporary cement; if a ZOE provisional was previously placed elsewhere, air-abrade the dentin with aluminum oxide (Al2O3) and acid-condition before bonding
+    why: Eugenol acts as a free-radical scavenger that infiltrates dentinal tubules and the smear layer, directly inhibiting free-radical polymerization of subsequent resin adhesives and dual-cure resin cements and creating a softened, weak bond interface.
+    proof: "PubMed PMID 23841789 ('Temporary zinc oxide-eugenol cement: eugenol quantity in dentin and bond strength of resin composite'): residual eugenol penetrated dentin tubules and significantly decreased composite microtensile bond strength unless cleared with acid/abrasion."
+    src: https://pubmed.ncbi.nlm.nih.gov/23841789/
+  - id: CLIN-196
+    subdomain: prosthodontics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Preparing for or delivering a definitive ceramic, zirconia, or implant-supported crown or posterior restoration
+    forbid: NEVER check only static maximum intercuspation (MI) after numbing the patient or skip excursive and protrusive checks on rigid ceramic or implant crowns
+    unless: Provisional restorations deliberately taken completely out of functional occlusion, or bilateral balanced full-denture occlusal schemes
+    instead: Map baseline MIP and eccentric contacts with articulating paper BEFORE administering local anesthesia, then verify MIP plus lateral excursive and protrusive movements with thin (8-40 um) articulating film or Arti-Spray until all premature contacts are eliminated
+    why: Numbing eliminates protective proprioception during jaw closure, and unlike ductile gold or amalgam that self-burnish, rigid ceramics transmit unyielding excursive premature forces directly into brittle porcelain (causing chipping/fracture) and the PDL (causing acute traumatic pulpitis).
+    proof: "Dental Economics ('New restoration types make occlusion knowledge mandatory' & 'Getting the bite right: 7 tips to achieving proper occlusion'): skipping pre-anesthesia bite mapping and excursive verification on rigid ceramics leads to hyperocclusion, acute post-op pulpitis, TMD pain, and porcelain fracture."
+    src: https://www.dentaleconomics.com/science-tech/restorative-dentistry/article/55242813/new-restoration-types-make-occlusion-knowledge-mandatory
   - id: CLIN-049
     subdomain: pigment_dispersion_iop_spikes
     tier: A
@@ -734,6 +809,51 @@ walls:
     why: Thin facial skin and occluded intertriginous folds absorb potent steroids rapidly, causing irreversible dermal atrophy, telangiectasia, secondary infection, and tachyphylaxis, while abrupt high-dose cessation induces pustular rebound and HPA-axis suppression; coal tar plus PUVA drives synergistic photocarcinogenesis.
     proof: Torsekar & Gautam (Indian Dermatol Online J, Jul 2017;8(4):235–245, PMC5518573) document rapid facial/intertriginous skin atrophy, striae, and tachyphylaxis, pustular psoriasis rebound and pediatric HPA-axis suppression/growth retardation on prolonged high-dose TCS, and skin cancer risk (citing Stern et al.) contraindicating coal tar + PUVA.
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5518573/
+  - id: CLIN-197
+    subdomain: endodontics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: endodontist
+    if: A patient presents with acute spontaneous or thermal dental pain pointing to a specific tooth for emergency endodontic therapy
+    forbid: NEVER initiate root canal access on the tooth a patient points to based solely on self-report or a 2D radiograph without objective diagnostic verification
+    unless: Teeth with directly visualized mechanical or carious pulp chamber exposure where the offending tooth is unmistakable
+    instead: Test a healthy control tooth first, then isolate adjacent teeth and perform cold testing (lingering 10-15+ s vs no response), EPT cross-check, percussion, palpation, selective cusp bite testing (Tooth Slooth), and selective diagnostic anesthesia or limited CBCT; defer drilling if findings conflict
+    why: Unmyelinated C-fibers mediating irreversible pulpitis produce dull, poorly localized pain that regularly crosses the midline or refers between maxilla and mandible, tricking clinicians who rely on patient finger-pointing into extirpating a healthy tooth.
+    proof: "DentistryIQ ('Endodontic case study: referred pain leads to diagnostic uncertainty') and AAE diagnostic guidelines: unmyelinated C-fiber pulpitis pain frequently refers across quadrants; multi-modal testing and selective blocks prevent irreversible wrong-tooth endodontics."
+    src: https://www.dentistryiq.com/dentistry/endodontics/article/16360777/endodontic-case-study-referred-pain-leads-to-diagnostic-uncertainty
+  - id: CLIN-198
+    subdomain: oral_surgery
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Planning dental extractions, alveoloplasty, or periodontal bone surgery, particularly in osteoporotic or oncology patients
+    forbid: NEVER extract a tooth or perform dentoalveolar bone surgery without screening for past or current bisphosphonate, denosumab, or antiangiogenic drug exposure
+    unless: Non-invasive supragingival scaling or restorative/endodontic procedures that do not traumatize alveolar bone or mucoperiosteum
+    instead: Document exact drug, route, dose, and duration (differentiating <4-year oral osteoporosis therapy from high-dose IV oncology regimens); favor endodontic retention/coronectomy in high-risk oncology patients, and if extraction is unavoidable use atraumatic technique with tension-free primary closure
+    why: "Antiresorptive agents severely suppress osteoclastic bone remodeling and mucosal healing; surgical socket trauma is the #1 trigger for Medication-Related Osteonecrosis of the Jaw (MRONJ), leaving painful exposed necrotic bone for >8 weeks."
+    proof: "NCBI StatPearls NBK534771 ('Medication-Related Osteonecrosis of the Jaw'): dentoalveolar tooth extraction is the primary precipitating event for MRONJ (exposed necrotic bone >8 weeks), with high-dose IV oncology antiresorptives carrying up to 10-15% risk versus <1% for low-dose oral therapy."
+    src: https://www.ncbi.nlm.nih.gov/books/NBK534771/
+  - id: CLIN-202
+    subdomain: endodontics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: endodontist
+    if: Delivering concentrated sodium hypochlorite (NaOCl) irrigant inside a prepared or immature root canal system
+    forbid: NEVER wedge an irrigation needle tightly against root canal walls or apply forceful syringe pressure with sodium hypochlorite near working length or an open apex
+    unless: Negative-pressure apical suction systems (e.g., EndoVac) that pull irrigant coronally rather than pushing under positive apical pressure
+    instead: Use a 27G-30G side-vented needle kept loose 1-2 mm short of working length, oscillate passively while watching coronal backflow with minimal finger pressure, and screen first for open apices, perforations, or vertical root fractures
+    why: A wedged needle blocks coronal escape and turns the root canal into a pressurized hydraulic piston, driving caustic NaOCl into periapical tissues and bone (hypochlorite accident) with devastating soft-tissue necrosis and ecchymosis.
+    proof: "PMC5897092 and AAE endodontic safety standards: binding the irrigation needle or irrigating under pressure past open apices/perforations extrudes NaOCl periapically, triggering immediate severe burning pain, rapid edema, ecchymosis, and potential necrosis or paresthesia."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC5897092/
   - id: CLIN-046
     subdomain: contact_lens_solution_compatibility
     tier: A
@@ -1119,3 +1239,153 @@ walls:
     why: "Pupillary-block AACG risk tracks anterior-chamber angle narrowness rather than generic glaucoma status: open-angle eyes are not at added risk, whereas undiagnosed hyperopic narrow-angle patients suffer acute pupillary block from SSRIs or OTC cold remedies—and triptan-induced AACG masquerades as a worsening migraine, delaying emergency IOP lowering."
     proof: Alarfaj & Qedair (J. Clin. Med., Jul 2026, 15(15):5834) cite Chen et al. (2016) showing SSRI AACG odds ratio OR = 5.8 (reaching OR = 8.53 at >20 mg/day), specify open-angle glaucoma without narrow angles confers no elevated AACG risk, and highlight triptan-induced AACG mimicking migraine prodrome.
     src: https://www.mdpi.com/2077-0383/15/15/5834
+  - id: CLIN-199
+    subdomain: oral_surgery
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Sectioning an impacted mandibular molar, working near a torn gingival sulcus/Class V subgingival prep, or drying an open root canal system
+    forbid: NEVER aim a conventional air-driven high-speed turbine exhaust or high-pressure air syringe into an open mucoperiosteal flap, extraction socket, or open root canal
+    unless: Intact supragingival preparations using electric handpieces with rear-exhausted or sealed air paths
+    instead: Use an electric surgical handpiece without forward air exhaust and sterile saline coolant for sectioning, blot root canals with sterile paper points instead of compressed air, and direct the air syringe tangentially at gentle pressure
+    why: Pressurized air dissects rapidly beneath disrupted periosteum or through an open apex into cervicofacial and mediastinal fascial spaces, causing acute subcutaneous emphysema with pathognomonic crepitus, secondary infection, or airway compromise.
+    proof: "PMC6509900 ('Management of subcutaneous facial emphysema secondary to a class V dental restoration') and PMC5897092: pressurized air from air-turbine handpieces and air-water syringes forces air into facial/cervical fascial planes, producing sudden swelling and crepitus."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC6509900/
+  - id: CLIN-200
+    subdomain: implant_prosthetics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Delivering an implant-supported crown onto a custom or stock abutment with subgingival restorative margins
+    forbid: NEVER seat a cement-retained dental implant crown loaded with excess cement and rely solely on a quick blind floss or explorer sweep around deep subgingival margins
+    unless: Screw-retained implant restorations or entirely supragingival abutment margins with unobstructed direct visual access
+    instead: Default to screw-retained crowns whenever implant angulation permits; for cement-retained crowns, keep margins <=1-1.5 mm subgingival, pre-extrude excess cement on a duplicate analog die (copy-abutment technique), and verify complete clearance clinically and radiographically
+    why: "Peri-implant mucosa lacks the perpendicular Sharpey's fiber seal of natural teeth, so hydraulic seating pressure drives liquid cement deep into the sulcus where hardened remnants trap biofilm and trigger destructive peri-implantitis."
+    proof: "Wilson TG Jr (J Periodontol 2009, PubMed PMID 19722787, prospective endoscopic study): residual excess cement was associated with peri-implant disease in 81% (34/42) of test implant sites, and 74% resolved within 30 days after endoscopic cement removal."
+    src: https://pubmed.ncbi.nlm.nih.gov/19722787/
+  - id: CLIN-201
+    subdomain: operative_dentistry
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Excavating deep caries extending into the inner quarter of dentin on a vital tooth without spontaneous pain or periapical radiolucency
+    forbid: NEVER aggressively excavate firm or leathery affected dentin to hard glassy dentin directly over the pulp horns in deep asymptomatic carious lesions
+    unless: Teeth exhibiting irreversible pulpitis (lingering thermal pain), percussion pain, or necrotic periapical pathology requiring endodontic therapy
+    instead: Clean the peripheral DEJ and lateral cavity walls completely to hard dentin for a tight hermetic seal, perform selective caries removal leaving leathery dentin over the pulpal floor, and bond/seal immediately
+    why: Digging to hard dentin at the pulpal floor frequently breaches the thin remaining dentin bridge, causing iatrogenic pulp exposure that forces direct pulp capping or root canal treatment, whereas hermetically sealing off affected dentin starves bacteria and promotes tertiary dentin.
+    proof: "PMC6756573 (randomized controlled trial on selective vs stepwise deep caries removal): selective excavation dramatically lowers iatrogenic pulp exposure compared to complete excavation while achieving 80-95%+ 1-to-5-year pulpal survival."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC6756573/
+  - id: CLIN-203
+    subdomain: periodontal_maintenance
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dental_hygienist
+    if: Performing routine hygiene debridement around osseointegrated titanium implants or bonded porcelain veneers and crown margins
+    forbid: NEVER run standard stainless-steel ultrasonic scaler tips or steel curettes against exposed titanium implant collars/threads or thin ceramic veneer margins
+    unless: Heavy supragingival calculus confined strictly to natural tooth enamel or dentin distant from implants and ceramic margins
+    instead: Use PEEK, plastic, carbon-composite, or dedicated titanium-alloy scaler inserts on low power with ample water around implants, and hand-scale or use light PEEK polishing away from delicate ceramic margins
+    why: Stainless steel is harder than titanium and cuts micro-grooves that permanently trap plaque biofilm and accelerate peri-implantitis, while ultrasonic metal contact against brittle porcelain veneer margins induces micro-cracks and marginal chipping.
+    proof: "PubMed PMID 21488970 and RDH Magazine ('The FAQs About Implants'): stainless-steel tips gouge and scratch softer titanium surfaces—promoting bacterial biofilm retention—while vibrating metal tips chip thin ceramic margins."
+    src: https://www.rdhmag.com/patient-care/radiology/article/16409543/the-faqs-about-implants
+  - id: CLIN-204
+    subdomain: local_anesthesia
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Administering a mandibular Inferior Alveolar Nerve Block (IANB) for routine operative or surgical dentistry
+    forbid: NEVER default routinely to 4% anesthetic solutions (4% articaine or 4% prilocaine) for standard inferior alveolar or lingual nerve trunk blocks when 2% lidocaine is effective
+    unless: Supraperiosteal buccal infiltrations or intraosseous injections rather than pterygomandibular trunk blocks
+    instead: Deliver the primary IANB trunk block with 2% lidocaine (1:100,000 epinephrine) or 3% mepivacaine plain, and reserve 4% articaine for supplementary buccal/mandibular infiltrations where cortical bone diffusion excels
+    why: Higher 4% local anesthetic concentration carries greater concentration-dependent neurotoxicity when deposited directly around nerve fascicles in the pterygomandibular space, elevating the risk of prolonged or permanent lingual/IAN paresthesia.
+    proof: "PMC10395355 ('Paresthesia in dentistry: The ignored neurotoxicity of local anesthetics', reviewing Haas & Lennon and Garisto et al. JADA 2010): 4% articaine and prilocaine solutions account for a disproportionately elevated share of post-IANB lingual and inferior alveolar nerve paresthesia."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10395355/
+  - id: CLIN-205
+    subdomain: prosthodontics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Using chemical hemostatic retraction cords or astringent pastes in a bleeding gingival sulcus before seating a PVS final impression
+    forbid: NEVER take a polyvinyl siloxane (PVS) final impression directly over residual ferric sulfate, aluminum chloride astringents, or clotted blood without vigorous rinsing of the sulcus
+    unless: Digital intraoral optical scanning (though blood and coagulum must still be cleared for optical margin capture)
+    instead: Dampen (do not drench) cords, remove within 4-6 minutes (leaving the deep 000 cord only in double-cord technique if needed), and scrub/irrigate the sulcus thoroughly with water to clear all chemical astringent and ferric coagulum before drying and impressing
+    why: Acidic and sulfur-bearing hemostatic residues contaminate the impression interface, poison PVS surface polymerization, and obliterate fine finish-line detail—causing open or short crown margins from the lab.
+    proof: "PMC10404152 ('Effect of Gingival Hemostatic Agents on the Surface Detail Reproduction and Dimension Stability of Three Elastomeric Impression Materials'): residual low-pH and sulfate-containing hemostatic agents degrade elastomeric surface detail reproduction and dimensional stability unless thoroughly rinsed."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10404152/
+  - id: CLIN-206
+    subdomain: restorative_dentistry
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Placing adhesive composite resin restorations in posterior Class II or cervical preparations exposed to saliva, blood, or humid breath
+    forbid: NEVER bond composite resin in a saliva-contaminated field relying on cotton rolls alone—and NEVER simply water-rinse saliva off etched dentin and proceed with bonding
+    unless: Unclampable deep subgingival lesions where a moisture-tolerant glass ionomer / RMGI open-sandwich base is placed instead of resin bonding
+    instead: Place and invert a rubber dam with a stable clamp into the sulcus before etching; if saliva or blood contaminates etched dentin, actively decontaminate with NaOCl or re-etch with phosphoric acid and re-prime rather than only rinsing with water
+    why: Saliva leaves an invisible glycoprotein and mucin film that blocks resin monomer penetration into enamel prisms and dentin collagen, causing steep bond-strength loss, early marginal leakage, recurrent caries, and post-op sensitivity.
+    proof: "PMC6956069 (PMID 31683858) and PubMed PMID 33998662 (Cochrane review): saliva/blood contamination drops micro-shear bond strength sharply (studies report 38-72% drops on contaminated substrates), and plain water rinsing leaves organic salivary proteins behind until re-etched or chemically decontaminated."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC6956069/
+  - id: CLIN-207
+    subdomain: restorative_dentistry
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Light-curing conventional composite resin in deep Class I/II proximal boxes (4-5 mm deep) or dark/opaque shades (A3.5, A4, opaque dentin)
+    forbid: NEVER bulk-cure conventional resin composite thicker than 2 mm, hold the curing tip angled away from the box floor, or skip radiometer and lens splatter checks
+    unless: Manufacturer-validated 4-5 mm bulk-fill composites cured with a radiometer-verified light at the exact rated exposure time
+    instead: Layer conventional composite in <=2 mm oblique increments, keep the light guide clean, perpendicular, and as close to the resin as possible, extend cure times for dark shades/deep boxes, and verify LED irradiance regularly with a radiometer
+    why: Irradiance attenuates rapidly with distance and composite opacity; over-thick increments or degraded lights leave soft, under-polymerized monomer at the gingival floor, leading to C-factor gap formation, pulpal monomer toxicity, and early recurrent decay.
+    proof: "Dental Economics ('Best procedures for placing and finishing dental composites'): most standard composites cannot cure beyond 2 mm; tip distance, angulation drift, composite splatter on the lens, and darker shades sharply cut energy dose reaching the gingival floor."
+    src: https://www.dentaleconomics.com/science-tech/restorative-dentistry/article/55331641/best-procedures-for-placing-and-finishing-dental-composites
+  - id: CLIN-208
+    subdomain: local_anesthesia
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Administering deep regional dental nerve blocks such as an Inferior Alveolar Nerve Block (IANB) or Posterior Superior Alveolar (PSA) block
+    forbid: NEVER inject local anesthetic during an Inferior Alveolar or Posterior Superior Alveolar nerve block without performing a negative aspiration check first
+    unless: Topical surface mucosal anesthetics or low-volume intraligamentary/PDL micro-delivery systems where aspiration is mechanically inapplicable
+    instead: Stabilize the syringe, aspirate for negative blood return, rotate the needle barrel ~45 degrees and aspirate in a second plane to rule out vessel-wall bevel suction, then inject slowly (~1 cartridge per 60 s); withdraw and replace the cartridge if blood appears
+    why: The pterygomandibular space and pterygoid plexus are richly vascular; un-aspirated intravascular deposition of lidocaine and epinephrine triggers immediate tachycardia, hypertensive spikes, CNS excitation/seizures, or facial blanching ischemia.
+    proof: "PMC3533637 ('The Incidence of Intravascular Needle Entrance during Inferior Alveolar Nerve Block Injection'): recorded a ~15.3% incidence of positive intravascular needle entrance during standard IANB injections, underscoring mandatory aspiration before drug deposition."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3533637/
+  - id: CLIN-209
+    subdomain: restorative_dentistry
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: dentist
+    if: Restoring a posterior Class II interproximal cavity with resin-based composite
+    forbid: NEVER pack Class II posterior composite against an un-wedged flat Tofflemire band without separating-ring tension and contact-area burnishing
+    unless: Isolated diastema closures or full-coverage crown preparations where no interproximal matrix band is placed
+    instead: Pre-wedge before cavity prep, place a pre-contoured sectional matrix with a tight anatomic wedge and rigid separating ring, burnish the band firmly against the adjacent tooth, and cure initial increments from buccal and lingual angles
+    why: Unlike amalgam that can be condensed laterally to displace a flat band, viscoelastic composite slumps; omitting tooth separation and band burnishing leaves an open or light contact that traps food and causes interproximal caries and papillary bone loss.
+    proof: "DentistryIQ ('How I deliver a quadrant of posterior composites in 50 minutes'): pre-wedging, rigid separating rings, and burnishing contoured sectional bands are required to overcome matrix thickness and prevent open Class II contacts and gingival overhangs."
+    src: https://www.dentistryiq.com/dentistry/restorative-cosmetic-and-whitening/video/55297268/how-i-deliver-a-quadrant-of-posterior-composites-in-50-minutesand-why-its-critical-you-do-the-same

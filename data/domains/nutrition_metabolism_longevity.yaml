@@ -3,9 +3,9 @@ pillar: 06-biology-and-human
 title: Nutrition & Drug Interactions
 focus: Refeeding syndrome, grapefruit CYP3A4 toxicity & lethal withdrawals
 stats:
-  total: 78
+  total: 79
   code_provable: 0
-  informal_only: 78
+  informal_only: 79
   diamond_s3: 17
 walls:
   - id: NUTR-050
@@ -734,6 +734,21 @@ walls:
     why: Preformed retinol accumulates slowly in hepatic stellate (Ito) cells over years, activating fibrogenesis and portal hypertension at chronically ingested 25,000 IU/day doses while remaining clinically unsuspected in two-thirds of patients without biopsy fluorescence.
     proof: "Geubel et al., Gastroenterology 1991 (PMID 2019375): among 41 consecutive vitamin A hepatotoxicity cases (17 cirrhosis, 5 non-cirrhotic portal hypertension, 6 liver-related deaths), cause was suspected at initial interview in only 13 (32%), and cirrhosis occurred down to 25,000 IU/day for 6 years."
     src: https://pubmed.ncbi.nlm.nih.gov/2019375/
+  - id: NUTR-154
+    subdomain: relative_energy_deficiency
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: coach_physical_therapist
+    if: Monitoring endurance, aesthetic, weight-class, or high-volume athletes who present with recurring bone stress injuries, menstrual irregularity, suppressed morning erections, persistent GI distress, or stalled performance.
+    forbid: NEVER prescribe escalating periodization volume or intensity blocks blindly without screening for Relative Energy Deficiency in Sport (REDs) and Low Energy Availability markers.
+    unless: Energy availability (>45 kcal/kg FFM/day target for adaptation), endocrine markers, and bone health are clinically cleared.
+    instead: Screen immediately using the IOC REDs Clinical Assessment Tool (CAT-v2), pause high-impact volume escalations, and coordinate sports nutrition/medical restoration of energy availability before resuming load progressions.
+    why: Adding training stress onto an energy-depleted endocrine state accelerates bone mineral loss and catabolism rather than eliciting positive supercompensation.
+    proof: Mountjoy et al. (2023 IOC Consensus Statement, BJSM) established that problematic Low Energy Availability suppresses sex hormones, IGF-1, and T3, driving bone resorption, impaired glycogen synthesis, immune suppression, and recalcitrant stress fractures in both female and male athletes.
+    src: https://doi.org/10.1136/bjsports-2023-106994
   - id: NUTR-124
     subdomain: nutrigenomics_clinical_translation
     tier: A

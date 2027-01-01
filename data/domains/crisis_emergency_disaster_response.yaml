@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Emergency Response & Crowd Physics
 focus: Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires
 stats:
-  total: 106
+  total: 127
   code_provable: 13
-  informal_only: 93
-  diamond_s3: 26
+  informal_only: 114
+  diamond_s3: 33
 walls:
   - id: CRISIS-174
     subdomain: rocof_and_ufls_coordination
@@ -229,6 +229,111 @@ walls:
     why: De-energizing gas extraction and pipeline compression triggers a self-reinforcing death spiral that depressurizes fuel headers and starves remaining gas-fired power plants, turning controlled load shed into uncontrolled generation loss.
     proof: FERC-NERC-Regional Entity Final Report on February 2021 Cold Weather Outages (Winter Storm Uri, ERCOT 20,000 MW rolling blackouts affecting >4.5M people; 21.5% of gas production declines caused by power losses at midstream/wellhead/gathering facilities; 58% of affected generators were gas-fired)
     src: https://www.spp.org/documents/66475/ferc%20nerc%20memo%20freeze%20release%20final%20111621.pdf
+  - id: CRISIS-180
+    subdomain: structural_firefighting
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Advancing onto the first floor above a suspected basement or crawlspace fire in a structure built with lightweight engineered wood I-joists or metal-plate-connected trusses
+    forbid: NEVER rely on sounding the floor with a halligan or axe from the doorway as proof that a ground floor over a basement fire will support interior crews.
+    unless: Confirmed Type I fire-resistive poured concrete slab-on-deck floor assembly with zero combustible joists below.
+    instead: Inspect the grade-level rim joist and basement walkout or windows with a thermal imaging camera first, knock down and vent the basement fire from the exterior or cellar stairs, and stay off the floor above until joist integrity is verified.
+    why: "Engineered wood I-joists have thin OSB webs and high surface-area-to-mass ratios that burn through silently from underneath while multi-layer subflooring, hardwood, or tile masks total structural failure until the crew's weight triggers catastrophic collapse and an oxygen-fed fireball."
+    proof: NIOSH FFFIPP investigations (including the April 2008 Colerain Township, OH dual LODD) and Fire Engineering structural collapse studies document crews plunging unexpectedly into basement fires through subfloors that felt solid when sounded.
+    src: https://www.fireengineering.com/technical-rescue/entering-through-the-door-falling-through-the-floor-catastrophic-structural-collapse/
+  - id: CRISIS-181
+    subdomain: structural_firefighting
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Fighting a commercial strip-mall, warehouse, or bowling-alley fire where heat and flame have entered an unprotected steel bar-joist or bowstring-truss cockloft
+    forbid: NEVER keep interior crews operating under heated unprotected steel bar joists or bowstring trusses once fire impinges on the roof assembly, or stage apparatus inside a collapse zone narrower than wall height.
+    unless: Incipient floor-level contents fire knocked down within initial minutes before upper-layer temperatures impinge on exposed roof framing.
+    instead: Pull interior crews immediately, establish a collapse zone extending at least the full exterior wall height on all sides, and transition to defensive master streams while watching masonry walls for outward push or inward pull.
+    why: Lightweight steel loses half its load capacity around 1,000-1,100°F and expands roughly 10 inches per 100 feet, shoving masonry walls outward or pulling columns out of plumb so cascading roof collapse occurs abruptly without traditional timber sag warnings.
+    proof: Fire Engineering steel-frame firefighting studies and NIOSH LODD reports document structural steel losing ~50% strength at 1,000-1,100°F (538-593°C) and elongating ~10 inches per 100 ft span, causing sudden unwarned roof and wall failures.
+    src: https://www.fireengineering.com/fire-safety/firefighting-strategies-for-steel-frame-construction/
+  - id: CRISIS-182
+    subdomain: structural_firefighting
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Setting up a PPV blower at an exterior entry door during an active residential or multi-family structure fire before suppression crews report knockdown
+    forbid: NEVER start Positive Pressure Ventilation (PPV) fans during initial fire attack before locating the fire seat, confirming a dedicated fire-room exhaust, and closing attic scuttles or ceiling voids.
+    unless: Post-knockdown overhaul smoke removal after thermal imaging confirms zero fire extension in wall or attic voids.
+    instead: Hold the PPV fan outside on idle until water is on the seat of the fire, confirm an unobstructed exhaust directly out of the fire compartment, and verify eaves and attic hatches are isolated before pressurizing.
+    why: Forcing high-volume air into a pressurized structure without a cleanly aligned exhaust drives unburned hot gases upward through recessed lights, soffits, and attic hatches into unburned truss spaces, turning a room-and-contents fire into a running attic fire.
+    proof: UL FSRI Positive Pressure Ventilation (PPV) research proves premature or misdirected PPV pressurizes soffit/eave vents and ceiling penetrations, pushing superheated pyrolysis gases and flame into oxygen-rich attic truss voids.
+    src: https://fsri.org/sites/default/files/2021-07/Positive_Pressure_Ventilation_Report_Website.pdf
+  - id: CRISIS-183
+    subdomain: high_rise_standpipe_ops
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Connecting an attack hoseline to a lower- or mid-floor high-rise standpipe outlet fitted with a PRV, or attempting emergency reverse supply when the Fire Department Connection (FDC) fails
+    forbid: NEVER trust an inline gauge static reading on a standpipe Pressure-Reducing Valve (PRV) outlet as proof of attack flow, and NEVER try to back-pump a standpipe system through a PRV-equipped outlet.
+    unless: Verified non-PRV 2.5-inch manual wheel-gate standpipe outlet where internal valve seats are directly observable.
+    instead: Open the nozzle fully and flow-test dynamic residual pressure in the stairwell before advancing onto the fire floor; if back-pumping is required, bypass PRVs by pumping into a non-PRV roof manifold or standard 2.5-inch gate valve outlet.
+    why: A fouled or miscalibrated PRV leaks enough static pressure to make a charged gauge look healthy, then its floating piston chokes shut the moment the nozzle opens—dropping the line limp at the fire door—while its internal check seat locks tight against reverse pump pressure.
+    proof: "Fire Engineering standpipe engineering guides (building on Andy Fredericks' standpipe principles) document corroded/misadjusted PRVs showing normal static gauge pressure before starving GPM under flow, and acting as one-way check valves against back-pumping."
+    src: https://www.fireengineering.com/firefighting/standpipe-operations-1/
+  - id: CRISIS-192
+    subdomain: agricultural_grain_rescue
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Rescuing a worker buried waist- or chest-deep in corn, soybeans, or wheat inside an agricultural grain bin or silo
+    forbid: NEVER attempt to winch or yank an entrapped grain-bin victim straight upward with a rope or harness, and NEVER step onto bridged grain without locking out augers and tying off.
+    unless: Victim is strictly ankle-deep on level grain with all augers verified locked out and zero chest/hip compaction.
+    instead: Lock-out/tag-out all unloading augers immediately, drive an interlocking grain-rescue cofferdam (rescue tube) around the victim, and use grain vacuums or buckets inside the tube to remove grain below chest level before lifting.
+    why: Grain exerts massive lateral suction and settles tighter into the void every time the victim exhales; pulling upward crushes the chest against inflowing kernels and risks fatal asphyxiation or spinal/joint dislocation until a cofferdam blocks surrounding grain.
+    proof: National Farm Medicine Center / Marshfield Clinic grain-rescue protocols document hundreds to thousands of pounds of lateral grain compaction resisting upward pulls and mandate auger LOTO, cofferdam tubes, and internal vacuum relief.
+    src: https://marshfieldresearch.org/Media/Default/NFMC/ART/MCPDUNIFLRPS08X_MCLML2RESEARCH01C_2973_023.pdf
+  - id: CRISIS-194
+    subdomain: swiftwater_flood_rescue
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Conducting a swiftwater rescue near a low-head dam (weir) where uniform water overflow creates a churning whitewater hydraulic boil downstream
+    forbid: NEVER drive a rescue boat from downstream into the boil line of a low-head dam, and NEVER tie a throw-bag or shore tether directly onto a swiftwater rescuer without a quick-release harness.
+    unless: Weir is fully dewatered or upstream flood volume has completely washed out and submerged the hydraulic boil (confirmed by swiftwater tech lead).
+    instead: Operate strictly outside the boil line via shore-based high-lines, aerial reach, or throw-bags; equip any live-bait swimmer with a quick-release PFD tether; and if trapped in the keeper hydraulic, dive deep to catch the downstream riverbed outflow rather than swimming at the surface.
+    why: Surface water plunging over a uniform weir recirculates violently along the bottom back upstream into the dam face, endlessly trapping boats and swimmers in the boil—while a fixed shore rope tied to a swimmer in current acts as a pendulum that forces them underwater.
+    proof: Rescue 3 Europe weir/low-head dam rescue guides document uniform recirculating hydraulics trapping boats and swimmers at the boil line and fixed tethers causing fatal vector-pull drowning without quick-release hardware.
+    src: https://www.rescue3europe.com/weirs-and-low-head-dams-a-guide-for-rescuers-part-1/
+  - id: CRISIS-196
+    subdomain: temporary_stage_structures
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Hanging PA scrims, sponsor backdrops, solid walls, or unvented LED walls on an outdoor temporary truss roof structure
+    forbid: DO NOT write an emergency action plan that relies on climbing or untying stage scrims, banners, and side walls after wind gusts exceed warning thresholds
+    unless: System uses certified automated roll-up/drop-out mesh panels rated to release remotely below 25 mph without crew entering the truss zone
+    instead: Calculate wind load with full skinning intact or install quick-release blow-out hardware triggered at low pre-alert thresholds, and evacuate the stage footprint completely if gusts approach trigger limits
+    why: By the time anemometers read critical wind speed, aerodynamic sail pressure jams knots and turns roof-deck access into a death trap; you either shed sail area early or clear everyone out.
+    proof: "HSE Event Safety guidance and Thornton Tomasetti / Alberta Big Valley Jamboree postmortems: microbursts jump from calm to 50-60 mph (93-100 km/h) in minutes, pinning vinyl scrims under hundreds of pounds of sail tension so crew cannot safely reach or cut tie-lines before structural buckling begins."
+    src: https://www.hseblog.com/temporary-structures-at-events/
   - id: CRISIS-058
     subdomain: coupled_atmosphere_fire_spinup
     tier: A
@@ -848,6 +953,126 @@ walls:
     why: Liquid propane inside absorbs heat from the wetted lower shell via nucleate boiling, but the unwetted upper vapor-space steel has poor heat transfer to gas, causing rapid thermal creep and tensile rupture under rising vapor pressure if left uncooled.
     proof: "Feyzin refinery BLEVE (January 4, 1966, France, HSE & BARPI): firefighters concentrated cooling water on surrounding vessels while the engulfed 1,200 m3 propane sphere lacked adequate cooling; its steel shell weakened rapidly above the liquid line and suffered a catastrophic BLEVE ~2 hours after the leak, killing 18 people (including 11 firefighters) and injuring over 80."
     src: https://www.hse.gov.uk/comah/sragtech/casefeyzin66.htm
+  - id: CRISIS-179
+    subdomain: structural_firefighting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Arriving at a ventilation-limited structure fire with pressurized smoke pushing from eaves or door seams while the attack line is still being stretched
+    forbid: NEVER break windows, cut a vertical roof vent, or prop open the forced front entry door to clear smoke before a charged attack hoseline is in position at the fire door.
+    unless: Verified VEIS (Vent-Enter-Isolate-Search) into a known victim bedroom where the crew immediately shuts the interior bedroom door to isolate that room from the main fire flow path.
+    instead: Force and immediately maintain door control (keep the entry door closed or tightly throttled) until the hoseline is charged and ready to flow, then coordinate exhaust venting strictly with water application.
+    why: Modern synthetic fuel loads drive compartment fires ventilation-limited; opening any door or window starts a ventilation clock, creating a high-pressure flow path that feeds oxygen to superheated pyrolysis gases and sweeps flashover flames over crews in the exhaust path.
+    proof: UL FSRI residential ventilation research (Impact of Ventilation on Fire Behavior in Legacy and Contemporary Residential Construction) shows ventilation-limited fires transition rapidly to flashover once an uncoordinated flow path supplies oxygen without cooling water.
+    src: https://fsri.org/research/impact-ventilation-fire-patterns
+  - id: CRISIS-186
+    subdomain: structural_firefighting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: "Sizing up a compartment doorway or exterior opening exhibiting dense, high-velocity turbulent black smoke ('black fire') with a rapidly dropping neutral plane"
+    forbid: NEVER crawl beneath pressurized, turbulent black smoke pushing down toward the floor sill assuming the fire is still minor simply because visible orange flame is absent.
+    unless: Slow, laminar light-colored smoke rising passively from a confirmed small incipient fire with a high, stable neutral plane.
+    instead: Treat turbulent black smoke as superheated unburned fuel gas above 1,000°F (537°C) on the threshold of autoignition, and immediately cool the upper gas layer from outside the doorway before committing crews inside.
+    why: Turbulent velocity marks heat-pushed thermal expansion rather than benign volume smoke, and thick black carbon-rich smoke is literally suspended fuel gas ready to autoignite instantaneously across the entire room the moment air mixes at ignition temperature.
+    proof: "Dave Dodson's Art of Reading Smoke (Fire Engineering) establishes that dense, turbulent 'black fire' (>1,000°F / 537°C) paired with a compressing, descending neutral plane signals imminent flashover across the compartment."
+    src: https://www.fireengineering.com/firefighting/dave-dodson-the-art-of-reading-smoke/
+  - id: CRISIS-187
+    subdomain: scba_air_management
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: firefighter_sar
+    if: Operating deep inside a large commercial building, basement, or complex apartment floor plan on SCBA under heavy physical exertion and heat stress
+    forbid: NEVER wait for your SCBA low-air alarm (EOSTI/Vibralert) to activate before turning around to exit an IDLH interior hazard zone.
+    unless: Stationary exterior standby roles outside the IDLH atmosphere.
+    instead: Enforce the Rule of Air Management (ROAM) by checking cylinder pressure at tactical benchmarks and initiating crew exit early enough to clear the IDLH doorway with the low-air alarm still silent.
+    why: Adrenaline, heat load, and entanglement multiply air consumption sharply; treating the 25-33% EOSTI warning as an exit trigger instead of an emergency reserve routinely leaves trapped or disoriented firefighters out of air before reaching an exit or RIT.
+    proof: NIOSH FFFIPP out-of-air LODD reports and Phoenix/Seattle Rule of Air Management (ROAM) policies show that even modern NFPA 1981 33% EOSTI alarms (~1,500 psi on a 4,500 psi cylinder) often leave <5-10 minutes or <150 ft of stressed egress margin.
+    src: https://www.phoenix.gov/content/dam/phoenix/firesite/documents/20205c.pdf
+  - id: CRISIS-189
+    subdomain: wildland_firefighting
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: firefighter_sar
+    if: Assigned to construct handline downhill toward an active wildfire on steep slopes, draws, or canyons during afternoon-to-evening thermal wind transitions
+    forbid: NEVER cut wildland fireline downhill with active fire directly below the starting point, inside a chute or chimney, or without a secure top anchor point and tested two-way LCES comms.
+    unless: Cold mop-up along a fully extinguished, cold-trailed perimeter line with verified zero active heat or spotting potential downslope.
+    instead: Exhaust flanking or uphill options first; if downhill line is mandatory, complete the NWCG Downhill Checklist—start from an unburnable anchor point, avoid chimneys, burn out behind the crew as you descend, and keep lateral escape routes open to pre-scouted safety zones.
+    why: Convective preheating and alignment of steep slope, fuel, and upslope thermal winds or sudden wind reversals send flame surging uphill through chimneys exponentially faster than loaded crews can climb back up the line.
+    proof: NWCG Incident Response Pocket Guide (IRPG) Downhill Fireline Construction Checklist and 18 Watch Out Situations identify downhill line with fire below and un-anchored chutes as leading wildland entrapment killers.
+    src: https://www.nwcg.gov/6mfs/operational-engagement/downhill-fireline-construction-checklist
+  - id: CRISIS-193
+    subdomain: swiftwater_flood_rescue
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Entering moving floodwater or river current during a swiftwater search or getting knocked off your feet in rapids or flooded streets
+    forbid: NEVER wade unsupported in moving swiftwater deeper than knee-high (or shin-high in fast current), and NEVER try to stand up while being swept downstream.
+    unless: Zero-velocity stagnant backwater over verified flat paved surfaces.
+    instead: Keep feet off the riverbed by rolling immediately into defensive swimming position (on your back, feet downstream and visible at the surface to fend off obstacles) until reaching an eddy or shallow slow water; free foot entrapments using stabilized tension lines.
+    why: "When a boot wedges into riverbed cracks or debris in moving current (>=3 mph), hydrodynamic drag bends the victim's torso forward and pins their head underwater with forces no personal flotation device can overcome."
+    proof: Mountain Rescue Association / NPS Swiftwater Rescue Manual and Boreal River entrapment studies show attempting to stand in >=3 mph current traps boots between rocks and folds the torso forward, overpowering PFD buoyancy.
+    src: https://mra.org/wp-content/uploads/2016/07/nps-swiftwater-rescue-manual-rev09-23-2012-SMALL.pdf
+  - id: CRISIS-195
+    subdomain: technical_rope_rescue
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Moving a rescuer or loaded stokes basket from horizontal roof or cliff ground over a 90-degree edge onto a low-elongation static rope rescue system
+    forbid: NEVER step toward or transition a litter over a high-angle cliff or roof edge with slack in the main/belay lines, and NEVER run static rescue rope across an unpadded sharp lip without a high directional or edge roller.
+    unless: Vertical drop already cleared below the lip with verified smooth high-directional elevation and zero rope-to-edge contact.
+    instead: Pre-tension both main and belay lines equally through an elevated Artificial High Directional (tripod/A-frame/gin pole) or weighted edge protection/rollers, clip into an edge tether before approaching the lip, and execute closed-loop verbal commands through weight transfer.
+    why: Because static rescue ropes have minimal stretch, even a 2-to-3-foot slip onto slack near an anchor produces a high Fall Factor capable of shocking hardware and anchors, while weighted rope sawing across an unpadded concrete or rock edge risks sheath failure or violent litter jamming.
+    proof: Mountain Rescue Association Technical Rescue Handbook and Fall Factor rescue physics show low-elongation static ropes transmit severe shock loads even on short 2-3 ft slack falls near anchors and abrade rapidly over unpadded sharp edges.
+    src: https://rigginglabacademy.com/high-directionals-rope-rescue/
+  - id: CRISIS-197
+    subdomain: crowd_ingress_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Designing festival or concert entry gates expected to handle rapid pre-headliner arrival surges
+    forbid: DO NOT funnel arriving crowds through a single unbaffled straight-line chokepoint combining bag search and ticket scanning at the perimeter fence
+    unless: Free-flow un-ticketed open park plaza with >10x arrival width and no perimeter fencing
+    instead: Separate security/bag-check stations upstream from ticket-scanning pedestals, deploy zig-zag snake barriers to break forward push momentum, and empower outer-perimeter stewards to hold back surges in wide holding pens before density hits 4 p/m^2
+    why: Attendees at the back of an unbaffled straight queue cannot see a stalled bag check ahead and keep walking forward, compressing front-row bodies against rigid barricades before staff realize density has crossed 5 p/m^2.
+    proof: "Prof. G. Keith Still crowd-density benchmarks and UK HSE / Purple Guide barrier standards: 1-2 p/m^2 allows free flow, 3-4 p/m^2 restricts escape, 5 p/m^2 is the maximum safe static limit, and >6 p/m^2 triggers lethal lateral crush forces and fence collapse."
+    src: https://www.gkstill.com/Support/crowd-density/CrowdDensity-1.html
+  - id: CRISIS-198
+    subdomain: temporary_stage_structures
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Operating any outdoor stage, tent, or festival site with a live anemometer and approaching convective weather cells
+    forbid: DO NOT wait for sustained wind averages or promoter committee consensus before calling a weather hold or stage evacuation
+    unless: Indoor enclosed venue with zero temporary exterior rigging or open-air audience zones
+    instead: Assign one named Safety Officer unilateral stop-show authority tied to objective gust thresholds (e.g., 30-35 mph alert, 40 mph evacuate) and PLASA 30/30 lightning radius triggers, completely independent of artist/promoter commercial pressure
+    why: Microbursts strike faster than committee phone trees; if nobody has unambiguous pre-authorized power to pull the plug on the headliner at the first gust threshold, commercial pressure guarantees you evacuate too late.
+    proof: "Witt Associates Indiana State Fair emergency-response report and PLASA Lightning Guidance: ambiguity of authority delayed evacuation until 8:46 PM when a 59 mph gust hit; Thornton Tomasetti proved structural failure actually started at 33 mph and became untenable at 43 mph."
+    src: https://www.ems1.com/trauma/articles/report-collapsed-ind-fair-stage-didnt-meet-code-8h7C1U365i8FG7o1/
   - id: CRISIS-048
     subdomain: monocular_fire_3d_reconstruction
     tier: A
@@ -1143,6 +1368,21 @@ walls:
     why: Pyrotechnic ignition inside an oxidizer fire eliminates any safe firefighting window; transition from active fireworks bursting to full mass detonation of bulk ammonium nitrate occurs in under a minute (~33 s in Beirut), leaving zero time for staged retreat.
     proof: "Port of Beirut Warehouse 12 timeline (August 4, 2020, Forensic Architecture & IChemE): initial fire broke out around 17:54, fireworks ignited at ~18:07 producing multi-colored smoke and spark cascades, and the 2,750-tonne ammonium nitrate stack detonated just ~33 seconds later (>1 kt TNT equivalent, >200 dead, thousands injured)."
     src: https://www.icheme.org/media/18192/lpb284_pg02.pdf
+  - id: CRISIS-184
+    subdomain: structural_firefighting
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Scanning a smoke-filled interior with a TIC past windows, wall mirrors, glass cabinets, or stainless appliances, or immediately after applying water to a superheated ceiling
+    forbid: NEVER treat a bright thermal hotspot seen on glass, mirrors, or stainless steel in a Thermal Imaging Camera (TIC) as a fire or victim behind that surface, and NEVER drop physical hoseline or wall contact when steam hits.
+    unless: Clear ambient visibility with direct unreflected line-of-sight on high-emissivity matte materials.
+    instead: Shift viewing angle slightly to check for parallax movement that exposes infrared reflections, confirm anomalies with gloved tactile sweeps, and maintain continuous physical hand-on-hose or wall orientation through steam whiteout.
+    why: Ordinary window glass and polished metal are opaque to long-wave IR and act as thermal mirrors reflecting heat behind the firefighter, while rapid steam conversion scatters IR energy and blinds the screen mid-advance, trapping crews who rely solely on the display for egress.
+    proof: Fire Engineering TIC operational manuals document false thermal reflections off low-emissivity glass and polished metal surfaces, and infrared scattering by water droplets/steam causing sudden display whiteout during interior suppression.
+    src: https://www.fireengineering.com/firefighting/thermal-imaging-camera/
   - id: CRISIS-047
     subdomain: abm_social_communication_omission
     tier: B
@@ -1187,3 +1427,78 @@ walls:
     why: Because the precursor ended without catastrophic loss, lessons remain trapped in local utility or vendor files; crews at sister facilities operating identical hardware later encounter the exact same misleading indication cold and drive the sequence to core damage.
     proof: "Davis-Besse precursor (September 1977) vs. Three Mile Island Unit 2 (March 28, 1979): a stuck PORV and misleading control-room indicator lights occurred on a Babcock & Wilcox PWR at Davis-Besse 18 months before TMI-2, yet warnings were never disseminated to TMI operators."
     src: https://jackdevanney.substack.com/p/the-davis-besse-warning
+  - id: CRISIS-178
+    subdomain: scene_egress_security
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: Entering a confined residence, exam room, or ambulance bay with an agitated, intoxicated, or unpredictable patient or hostile bystander
+    forbid: NEVER turn your back on an agitated patient or position yourself deeper inside a bedroom, bathroom, or ambulance compartment than the patient relative to the exit.
+    unless: Patient is fully physically immobilized or sedated under verified multi-provider airway/security control.
+    instead: "Keep an unobstructed line of retreat behind you ('door-side' positioning), maintain reaction-gap distance watching the patient's hands, and stage heavy equipment or exits so you never get cornered."
+    why: Adrenaline and task fixation make crews kneel at the bedside or turn around to open a med bag while an agitated patient or bystander stands between them and the door—eliminating escape routes within a two-second lunge.
+    proof: "JEMS ('Scene Safety & Patient Care') and EMS1 scene-safety doctrine stress that scene safety is dynamic rather than a one-time doorway check; practitioners are assaulted when trapped behind patients or turning away to grab jump-bag gear."
+    src: https://www.jems.com/ems-training/scene-safety-patient-care/
+  - id: CRISIS-188
+    subdomain: fireground_command_accountability
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: firefighter_sar
+    if: Arriving as a mutual-aid engine, ladder, or SAR team onto a chaotic multi-alarm incident with congested radio traffic and multiple active entry portals
+    forbid: NEVER freelance into a burning structure through an unlogged side entry or shift sectors on a mutual-aid fireground without checking in and logging your crew on the accountability board.
+    unless: Immediate visible exterior doorway rescue of an incapacitated victim in plain sight while transmitting a live radio size-up.
+    instead: "Check in with Staging or the Division/Group Supervisor, submit your crew's accountability passport/tags with exact headcount and entry point, and answer every PAR roll call with exact physical location and headcount."
+    why: "Freelancing breaks Command's single source of truth for crew locations; when a collapse or Mayday occurs, unlogged crews lose critical 20-to-40-minute survival windows because nobody realizes they are missing or knows which quadrant to send RIT into."
+    proof: NIOSH FFFIPP fireground accountability investigations (analyzed in Fire Engineering) document LODDs where unlogged freelancing delayed missing-firefighter recognition by 20 to 40 minutes and forced RITs into blind searches.
+    src: https://www.fireengineering.com/firefighting-equipment/functional-fireground-accountability-part-1-are-we-making-progress/
+  - id: CRISIS-190
+    subdomain: wildland_firefighting
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: firefighter_sar
+    if: Caught in an unavoidable wildland burnover where escape routes are severed and emergency fire shelter deployment is required
+    forbid: NEVER deploy a wildland fire shelter inside a narrow gully, chimney, or saddle, underneath standing dead snags/widowmakers, or on top of unscraped pine needles, duff, and brush.
+    unless: Zero-second immediate impact leaving no time to scrape, in which case choose the lowest-fuel bare patch away from chimneys and snags.
+    instead: Move to a wide clearing, road cut, rockslide, or lee side of a ridge clear of dead timber, scrape the footprint down to bare mineral soil, and deploy with feet aimed toward the approaching flame front before the heat wave hits.
+    why: Gullies and saddles act as blast-furnace flues whose convective jets exceed shelter foil/glass-cloth limits, unscraped duff burns directly underneath the trapped firefighter, and heated snags drop crushing limbs onto deployed shelters.
+    proof: NWCG 6 Minutes for Safety (Fire Shelter Deployment Site Selection) mandates clearing down to mineral soil and strictly avoiding chimneys, narrow draws, ridgetop saddles, and overhead snag/widowmaker drop zones.
+    src: https://www.nwcg.gov/6mfs/operational-engagement/fire-shelter-deployment-site-selection
+  - id: CRISIS-191
+    subdomain: confined_space_trench_rescue
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: firefighter_sar
+    if: Arriving first on scene at a silo, manhole, vault, or collapsed excavation where a downed worker is visible at the bottom and panicked coworkers demand an immediate grab
+    forbid: NEVER enter a confined space or collapsed trench on impulse—even holding your breath or wearing an air-purifying cartridge mask—before continuous multi-gas monitoring, SCBA, and trench shoring are established.
+    unless: Non-entry external retrieval via an already-attached victim tripod lifeline without any rescuer crossing the plane or trench lip.
+    instead: Establish strict perimeter control to stop impulsive bystander entry, sample top-to-bottom continuously with a calibrated 4-gas monitor (O2, LEL, H2S, CO), don SCBA with retrieval tether, and install pneumatic/timber shoring before any rescuer descends.
+    why: Odorless O2-deficient (<19.5%), H2S, or CO atmospheres incapacitate unprotected rescuers within seconds, while loose trench walls carrying >3,000 lbs per cubic yard collapse onto rescuers under tool vibration and edge weight—making most victims would-be rescuers.
+    proof: NIOSH Alert 86-110 reports >60% of confined-space fatalities are would-be rescuers, and NIOSH trench cave-in bulletins note soil weighs >3,000 lbs per cubic yard, causing fatal secondary collapses and toxic/O2-deficient (<19.5%) knockdowns.
+    src: https://archive.cdc.gov/www_cdc_gov/niosh/docs/86-110/default.html
+  - id: CRISIS-185
+    subdomain: structural_firefighting
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: firefighter_sar
+    if: Advancing a charged or dry hoseline through stairwell or apartment fire doors in high-rises, or swapping a dead TIC battery in a wet, soot-laden hallway
+    forbid: NEVER pull an attack line past a self-closing metal fire door without chocking the door and heeling the bend, and NEVER open a TIC battery bay with the lens pointed downward.
+    unless: Door has been physically removed from its hinges or TIC battery swap is performed in a clean, dry rehab area.
+    instead: Wedge the fire door open with a dedicated chock and assign a heel firefighter to manage the hinge-side hose sweep kink-free; tilt the TIC lens upward toward the ceiling before releasing the battery latch.
+    why: A heavy self-closing fire door clamps onto the jacket or forces a tight 90-degree kink against the latch frame that stalls nozzle pressure in tight standpipe budgets, while opening a TIC upward-facing compartment under dripping turnout gear shorts battery terminals in zero visibility.
+    proof: Fire Engineering TIC field guides warn that downward-tilted battery swaps drip soot and water onto internal contacts, while standpipe hose-stretch training identifies unchocked doorways as the top cause of flow-killing kinks and pinched lines.
+    src: https://www.fireengineering.com/firefighting-equipment/tips-for-using-thermal-imaging-cameras/

@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Music Production & Audio Mastering
 focus: Phase cancellation, comb filtering, loudness war, tinnitus & 360 deals
 stats:
-  total: 90
-  code_provable: 22
-  informal_only: 68
-  diamond_s3: 18
+  total: 104
+  code_provable: 25
+  informal_only: 79
+  diamond_s3: 23
 walls:
   - id: AUDIO-115
     subdomain: parallel_eq_pass_filters
@@ -201,6 +201,38 @@ walls:
     why: Unlike parallel compression, parallel EQ does not fundamentally alter dynamic transfer behavior—it only scales down boost/cut magnitude while slightly narrowing bell Q or nudging shelf corners, adding -6 dB gain compensation and routing clutter for zero sonic benefit over inline EQ.
     proof: "Dan Worrall (\"F**k Tha Phase Police: Use Parallel EQ\", part 2) comparing parallel summed bell and shelf curves (-6 dB compensated) against inline channel EQ and advising against standalone parallel-only EQ buses."
     src: https://www.youtube.com/watch?v=RL4KDVFlkUg
+  - id: AUDIO-150
+    subdomain: intersample_clipping
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: audio_sound_engineer
+    if: Exporting 16-bit or 24-bit WAV masters destined for AAC, Ogg Vorbis, MP3 transcoding, or consumer smartphone DAC playback.
+    forbid: NEVER set the mastering brickwall limiter ceiling to 0.0 dBFS sample peak without oversampled True Peak limiting.
+    unless: Intermediate 32-bit floating-point stems staying strictly inside a DAW before final D/A conversion or lossy distribution encoding.
+    instead: Engage 4x oversampled True Peak limiting and lock the output ceiling at -1.0 dBTP (or -2.0 dBTP for masters louder than -14 LUFS).
+    why: Sample-peak meters miss waveform excursions reconstructed between digital samples by DAC filters and lossy codecs, causing intersample clipping distortion and audible crackling even when DAW sample meters never touch 0 dBFS.
+    proof: "Spotify's mastering guidelines require peaks below -1 dBTP (-2 dBTP if louder than -14 LUFS), and sinc-reconstruction math confirms [0.99, 0.99, -0.99, -0.99] sample peaks at fs/4 hit 1.4001 (+2.92 dBTP) between samples."
+    src: https://izotope.com/community/blog/mastering-for-streaming-platforms
+  - id: AUDIO-158
+    subdomain: subwoofer_array_deployment
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: audio_sound_engineer
+    if: Deploying subwoofers at a live club, outdoor festival, or theater venue with wide stage frontage.
+    forbid: NEVER stack mono subwoofers strictly in far-left and far-right clusters without center-coupling, arc delay, or cardioid/gradient arraying.
+    unless: Narrow club stages under 2.5 meters wide where L/R subwoofer spacing stays well under half a wavelength across the crossover band.
+    instead: Center-cluster subwoofers into a coupled mono block (or deploy a time-delayed horizontal arc or cardioid array) and verify off-axis coverage with measurement mics.
+    why: "Widely spaced L/R mono subs sum constructively down the center aisle (\"power alley\") while path-length differences produce deep comb-filter cancellation nulls off-axis, giving half the audience overwhelming mud and the rest zero bass."
+    proof: "Sound On Sound's PA bass deployment guide (\"Bass In The Place\") and wave-interference math confirm L/R subs spaced 10 m apart at 60 Hz (wavelength 5.72 m) create +6 dB centerline summation and a total phase null at 16.6 degrees off-axis."
+    src: https://www.soundonsound.com/techniques/bass-place
   - id: AUDIO-143
     subdomain: long_tail_stream_threshold
     tier: A
@@ -212,6 +244,51 @@ walls:
     why: Aggregate streaming models that sum sub-1,000-stream tracks assume continuous micro-monetization, but DSP demonetization cliffs zero out 100% of revenue on tracks below the annual play threshold while keeping distribution and metadata admin costs fixed.
     proof: "Spotify Royalty Modernization Policy (effective early 2024): tracks must achieve at least 1,000 streams in the previous 12 months to generate recorded music royalties on Spotify, reallocating tens of millions of dollars from sub-threshold long-tail tracks back into the general pro-rata pool."
     src: https://artists.spotify.com/en/blog/modernizing-our-royalty-system
+  - id: AUDIO-154
+    subdomain: eq_filter_phase
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Surgically notch-filtering boxy resonances or room modes on percussive drum channels or transient-heavy tracks during mixing.
+    forbid: DO NOT apply narrow, high-Q cuts using a linear-phase EQ on sharp percussive transients like kick, snare, or acoustic plucks.
+    unless: Parallel-processed sub-mixes (e.g., parallel drum compression or frequency-split crossovers) where relative phase coherence across summed dry/wet paths outweighs transient pre-ringing.
+    instead: Use a standard minimum-phase digital or analog EQ for drum and transient corrective cuts, reserving linear-phase EQ strictly for gentle broad mastering or parallel-bus splits.
+    why: Linear-phase FIR filters avoid phase shift only by using symmetric impulse responses that create audible pre-ringing before the drum hit arrives, producing a ghostly pre-chirp smear that steals punch, whereas minimum-phase ringing trails behind where masking hides it.
+    proof: "Sound On Sound's phase-relationships engineering analysis demonstrates that high-Q linear-phase EQ cuts on kick and snare channels generate audible pre-transient ringing before time-zero, visibly smearing impact vs minimum-phase filters."
+    src: https://www.soundonsound.com/techniques/mix-rescue-phase-relationships
+  - id: AUDIO-161
+    subdomain: vinyl_lathe_mastering
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Preparing and exporting final stereo audio masters specifically for 12-inch or 7-inch vinyl lacquer cutting and pressing.
+    forbid: NEVER deliver a vinyl cutting master containing wide stereo or out-of-phase sub-bass frequencies below 150-300 Hz.
+    unless: Digital-only streaming/CD masters where mechanical vinyl lathe excursion and turntable stylus tracking limits do not apply.
+    instead: Engage an elliptical filter (mid-side high-pass on the Side channel) to sum frequencies below 150-250 Hz to mono and control sharp 6-12 kHz sibilance before sending files to the cutting engineer.
+    why: Out-of-phase stereo bass drives severe vertical stylus deflection on a stereo cutting lathe, either forcing groove spacing so wide it slashes side length/level or making consumer turntable needles skip out of the record groove.
+    proof: Green Lakes Pressing vinyl mastering specifications mandate mono low-end summing below 150-300 Hz because out-of-phase stereo bass causes violent vertical groove excursions that physically kick playback styli out of the groove.
+    src: https://greenlakespressing.com/resources/vinyl-mastering/
+  - id: AUDIO-155
+    subdomain: subsonic_headroom_management
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Applying steep 24 to 48 dB/octave high-pass filters on already-mixed buses or dense masters at 30-50 Hz to reclaim headroom before limiting.
+    forbid: NEVER slam steep-slope high-pass filters onto square-ish bass synths or full masters expecting peak dBFS levels to drop automatically.
+    unless: Purely removing sub-20 Hz DC-like mic-stand rumble on sparse vocal or acoustic tracks using linear-phase or gentle 6-12 dB/oct filters.
+    instead: Apply gentle 6 to 12 dB/octave high-pass filters or subtle low shelves early on individual tracks (20-30 Hz) and inspect True Peak meters afterward instead of assuming peak reduction.
+    why: Steep minimum-phase high-pass filters rotate low-frequency phase and unalign harmonic peaks on asymmetric waveforms, frequently causing transient peaks to overshoot higher than the unfiltered signal and trip the limiter harder.
+    proof: "iZotope's headroom and high-pass filtering technical guides document the headroom paradox where steep HPF phase rotation shifts harmonic alignment and increases peak amplitude by 1-3 dB even as sub-bass RMS energy drops."
+    src: https://izotope.com/community/blog/headroom-how-to-set-levels-mixing-and-mastering
   - id: AUDIO-056
     subdomain: closed_loop_neural_audio_dsp
     tier: S
@@ -424,6 +501,51 @@ walls:
     why: "Because DSPs divide a fixed monthly subscriber pool pro rata by total platform plays rather than per-user listening, zero-marginal-cost AI uploads and click-farm bots dilute every legitimate catalog's share of total streams even when its absolute listener count stays flat."
     proof: "U.S. Copyright Office Letter on Music Streaming Fraud (May 21, 2026): citing Deezer's report that nearly 44% of daily uploads were AI-generated in April 2026 and Forbes reporting 7 million AI tracks generated daily on platforms like Suno, the letter documents how AI volume and bot streaming siphon payouts from the fixed pro-rata subscription pool (69% of $29B global recorded revenue)."
     src: https://www.copyright.gov/policy/music-streaming-fraud/usco-letter-on-music-streaming-fraud.pdf
+  - id: AUDIO-149
+    subdomain: loudness_mastering
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Mastering pop, rock, or electronic tracks destined for Spotify, Apple Music, or YouTube while comparing against un-normalized club demos.
+    forbid: DO NOT crush the master-bus brickwall limiter to -4 or -5 LUFS chasing perceived loudness on streaming releases.
+    unless: Dedicated DJ club promo dubs or loudness-unnormalized physical CD/USB playback environments where competitive absolute RMS level is explicitly requested.
+    instead: "Master to the genre's natural dynamic sweet spot (-9 to -14 LUFS integrated) and audition through loudness-matched normalization checks like MeterPlugs Loudness Penalty."
+    why: Streaming platforms measure integrated loudness via ITU-R BS.1770 and apply negative gain to loud masters, leaving an over-limited -5 LUFS file with crushed transients and weaker punch than a dynamic -11 LUFS master turned down far less.
+    proof: "Spotify's official Loudness Normalization specification turns louder masters down to -14 dB LUFS (Normal) and Apple Music Sound Check normalizes near -16 LUFS, attenuating a -5 LUFS master by 9 to 11 dB with zero volume gain."
+    src: https://support.spotify.com/us/artists/article/loudness-normalization/
+  - id: AUDIO-151
+    subdomain: tracking_phantom_power
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Patching studio ribbon or condenser microphones or repatching stage XLR lines connected to a console or preamp with +48V phantom power.
+    forbid: NEVER hot-plug an unmuted XLR phantom-powered channel or route +48V mic lines through a TRS/TT jack patchbay.
+    unless: Active balanced XLR-to-XLR repatching on muted channels with dynamic mics after +48V has been verified off and discharged.
+    instead: Mute the channel first, switch off +48V phantom power and wait several seconds for rail capacitors to discharge before unplugging, and exclusively use XLR patchbays for mic lines.
+    why: Although balanced pins 2 and 3 carry equal +48V at rest, hot-plugging or wiping a TRS tip across sleeve/ring shorts one signal leg to ground, sending a violent DC transient spike through tweeter drivers, ears, or delicate ribbon elements.
+    proof: Sound On Sound technical editor Hugh Robjohns documents that hot-patching +48V across TRS jackfields shorts one leg to ground—violently stretching or snapping passive ribbons—and notes hot-plugging unmuted +48V channels blows monitors.
+    src: https://www.soundonsound.com/sound-advice/using-microphones-frequently-asked-questions
+  - id: AUDIO-160
+    subdomain: digital_network_clocking
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Running live FOH consoles, stageboxes, or multitrack recording rigs connected over Dante/AES67 audio networks.
+    forbid: DO NOT leave Dante Preferred Leader election random, allow a laptop DVS to act as clock master, or run switches with unconfigured EEE/IGMP snooping.
+    unless: Point-to-point analog XLR copper snake runs or standalone single-console setups with no digital networked stageboxes or external clock links.
+    instead: Lock one dedicated hardware console or primary stagebox as Preferred Leader, confirm identical 48 or 96 kHz sample rates across every endpoint in Dante Controller, disable Energy Efficient Ethernet, and audit Event Logs for sync unlocks pre-show.
+    why: A single 44.1 vs 48 kHz endpoint mismatch or dropped IEEE 1588 PTP sync packet causes packet buffer slips, repeating digital pops, or automatic multi-channel safety mutes across the entire stage mid-song.
+    proof: "Audinate's Dante \"Clicks and Pops\" engineering postmortem documents how mixed sample rates, computer-based clock masters, and switch EEE/multicast drops trigger \"Clock Sync Unlocked\" events, harsh digital ticks, and safety mutes."
+    src: https://www.getdante.com/blog/clicks-and-pops/
   - id: AUDIO-026
     subdomain: mixing_eq_dsp
     tier: A
@@ -965,6 +1087,36 @@ walls:
     why: Even involuntary placement on a botted playlist triggers recurring €10/track/month fines deducted off-statement from net distributor balances, turning positive-margin catalog tracks into net cash drains if ops teams only check raw royalty reports.
     proof: "FUGA / Spotify Artificial Streaming Enforcement Policy (effective April 1, 2024): Spotify imposes a flat €10 per track per month penalty on flagged artificial streaming, which distributors deduct directly as a self-billing invoice mutation rather than a raw royalty line item until the track is removed."
     src: https://support.fuga.com/hc/en-us/articles/36690008503700-Understanding-Spotify-s-Artificial-Streaming-Penalty-and-FUGA-s-Enforcement-Policy
+  - id: AUDIO-152
+    subdomain: live_monitor_feedback
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Dialing in stage floor wedges before doors open in a live club or theater with vocal microphones on stage.
+    forbid: DO NOT boost random EQ bands or carve 10+ wide, deep graphic EQ cuts into a stage monitor wedge send during line check.
+    unless: Performers running strictly sealed in-ear monitors (IEMs) with zero live stage wedges or open floor-monitor acoustic loops.
+    instead: Start with EQ flat, raise monitor gain gradually to find the first ring, notch only the 2 to 4 sharpest feedback frequencies with narrow-Q parametric cuts, and verify performer mic placement.
+    why: Gutting wide regions of a 31-band graphic EQ introduces severe phase smear and makes the wedge sound thin and hollow, forcing singers to ask for even more monitor level and driving the remaining bands right back into feedback.
+    proof: Sweetwater and ProSoundWeb live sound guides show limiting monitor ring-out to 2-4 narrow-Q notches preserves vocal intelligibility and maximizes Gain Before Feedback, whereas heavy graphic carving triggers more performer volume requests.
+    src: https://www.sweetwater.com/insync/sound-advice-fundamentals-of-live-sound/
+  - id: AUDIO-156
+    subdomain: monitor_calibration_spl
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Conducting multi-hour mixing or mastering sessions in a small nearfield control room or untreated project studio.
+    forbid: DO NOT mix continuously above 83-85 dB SPL in a small nearfield room or skip scheduled listening-reset breaks.
+    unless: Brief 30-to-60-second loud translation checks at the end of a mix pass to verify sub-bass balance and club headroom.
+    instead: "Calibrate nearfield monitors via Bob Katz's K-System scaled down to 78-79 dB SPL (C-weighted, slow, -20 dBFS single-speaker pink noise), work mainly at 65-75 dB SPL, and take 10-15 minute breaks every 45-50 minutes."
+    why: Small-room early reflections and close monitor proximity accelerate auditory cortex fatigue and upper-mid desensitization, causing exhausted engineers to over-brighten 3-8 kHz and over-compress dynamics.
+    proof: "Bob Katz's K-System standard sanctions scaling down from 83 dB SPL (SMPTE large-room reference) to 78-79 dB SPL in small rooms, and iZotope's ear-fatigue guide confirms >80 dB SPL exposure skews treble judgment within an hour."
+    src: https://www.sonorissoftware.com/the-k-system/
   - id: AUDIO-037
     subdomain: loud_monitoring_ear_fatigue_bias
     tier: B
@@ -1020,3 +1172,64 @@ walls:
     why: Factories evaluate buyer credibility from tone and specificity; signaling inexperience or needing handholding erodes buyer respect, leading suppliers to deprioritize your quotes, ignore inquiries, or quote unfavorable terms.
     proof: MyWifeQuitHerJob Ecommerce Channel (Steve Chou) supplier-communication rule and RFQ script requesting 500, 1,000, and 5,000-unit pricing, catalogs, lead times, and MOQs to project confidence and earn buyer respect.
     src: https://www.youtube.com/watch?v=iUZlwfdwKmY
+  - id: AUDIO-148
+    subdomain: stereo_mono_translation
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: audio_sound_engineer
+    if: Mixing or mastering purely in stereo with Haas-effect delays, stereo wideners, or layered kick and bass synths without toggling mono.
+    forbid: NEVER export a stereo mix or club master without checking mono summation and phase correlation.
+    unless: Binaural headphone-only spatial mixes explicitly delivered for discrete head-tracked binaural playback rather than loudspeakers or mobile mono feeds.
+    instead: Toggle a master-bus mono switch regularly and watch a phase correlation meter, keeping sub-frequencies centered and polarity-checking layered kicks and multi-miked tracks.
+    why: Club PAs, smartphones, smart speakers, and social video pipelines sum stereo to mono; slight time or polarity offsets cause destructive comb filtering that hollows out lead vocals or erases low-end punch.
+    proof: Mastering The Mix and Boris FX phase guides show a 0.5 ms L/R offset creates comb-filter notches starting at 1000 Hz (and total cancellation at 180-degree polarity inversion), driving correlation toward -1 on mono PAs and phones.
+    src: https://www.masteringthemix.com/blogs/learn/how-to-spot-phase-issues-by-ear
+  - id: AUDIO-153
+    subdomain: live_playback_redundancy
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Running live shows reliant on Ableton Live, QLab, or MultiTracks playback for click, synths, backing vocals, or MIDI/timecode cues.
+    forbid: NEVER run mission-critical live backing tracks from a single computer without a hardware-synced redundant failover rig.
+    unless: Acoustic or strictly live bands using zero click tracks, cues, or backing stems where a laptop failure cannot halt the song.
+    instead: Mirror two identical playback computers synced through an automatic hardware switcher (such as iConnectivity PlayAudio12 or Radial SW8) armed with a continuous pilot tone or Buffer Loop Detection.
+    why: A bumped USB cable, macOS thermal throttle, or audio buffer freeze halts a single-laptop show in dead silence; hardware failover switchers detect missed pilot tones and swap to the backup machine transparently mid-bar.
+    proof: MultiTracks Playback Redundancy engineering documentation details dual-machine mirrored rigs using PlayAudio12/SW8 automatic switchers with pilot-tone / BLDS detection that hot-swap within milliseconds on any main-rig drop or crash.
+    src: https://helpcenter.multitracks.com/en/articles/5413358-how-to-playback-redundancy
+  - id: AUDIO-157
+    subdomain: reference_track_comparison
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Comparing an in-progress DAW mix against commercial reference tracks to judge tonal balance, bass weight, or punch.
+    forbid: NEVER A/B a commercial reference track at full 0 dBFS mastered loudness against a -18 dBFS headroom mix without gain matching.
+    unless: Auditioning final post-limiter master loudness against commercial targets at the very end of the mastering chain.
+    instead: Trim the reference track channel down by 6-12 dB (or use an automated LUFS-matching A/B tool like Mastering The Mix REFERENCE) so perceived loudness matches within 0.5 LU before evaluating EQ.
+    why: Due to Fletcher-Munson equal-loudness contours, any louder signal automatically sounds subjectively brighter, deeper in the sub-bass, and punchier, tricking engineers into stripping warmth or over-limiting their unmastered mix.
+    proof: iZotope and Mastering The Mix referencing guides note that even a 1-2 dB loudness advantage biases human equal-loudness perception toward brighter highs and fuller lows, causing engineers to chase non-existent mix flaws.
+    src: https://izotope.com/community/blog/eq-tips-when-to-boost-when-to-cut
+  - id: AUDIO-159
+    subdomain: soundcheck_gain_staging
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Dialing in drums, guitars, synths, or vocals during a dense live FOH soundcheck or studio mix pass.
+    forbid: NEVER spend minutes sculpting channel EQ and compression with the Solo button engaged while all other instruments are muted.
+    unless: Solo-instrument acoustic recordings or brief line-check fault isolation to trace a noisy DI ground hum or broken cable.
+    instead: Carve EQ and dynamics with the full mix (or rhythm group) unmuted, reserving Solo strictly for quick 2-second diagnostic checks of buzzes, clicks, or mic bleed.
+    why: Audiences hear the whole ensemble simultaneously; boosting lows and highs so an electric guitar or kick sounds huge in isolation causes severe frequency masking against bass, snare, and lead vocals in the live mix.
+    proof: Veteran RHCP FOH engineer Dave Rat stresses in his soundcheck methodology that solo-EQing wastes soundcheck time and builds mutually masking frequency clutter because instruments never sound alone in concert.
+    src: https://www.daverat.com/articles/lsi-sep2010-better-soundcheck.pdf

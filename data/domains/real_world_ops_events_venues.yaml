@@ -3,11 +3,27 @@ pillar: 02-engineering-and-physical
 title: Live Events, Festivals & Venues
 focus: "Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability"
 stats:
-  total: 102
-  code_provable: 4
-  informal_only: 98
-  diamond_s3: 15
+  total: 119
+  code_provable: 7
+  informal_only: 112
+  diamond_s3: 19
 walls:
+  - id: EVENT-174
+    subdomain: temporary_stage_structures
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: event_stage_manager
+    if: Erecting an outdoor temporary truss stage, PA tower, or tent anchored by water totes, concrete blocks, or Jersey barriers on site
+    forbid: NEVER shift ballast blocks inward to clear backstage walkways or leave soil-borne baseplates un-cribbed after rain without re-running overturning-moment calculations
+    unless: Structure is permanently bolted to an engineered reinforced concrete slab with stamped uplift capacity exceeding site gust criteria
+    instead: Lock exact ballast offset coordinates on the stamped engineering plot, use rigid cribbing plates over soil/turf, and prohibit site ops from nudging blocks inward even 1-2 m without engineer sign-off
+    why: Seniors know crews casually forklift ballast blocks inward a few feet to open a golf-cart lane, preserving total weight while silently destroying the lever arm and dropping uplift resistance below gust load.
+    proof: "TSE Entertainment wind-risk whitepaper and Thornton Tomasetti Indiana State Fair report: shifting a 2,000 kg ballast block inward from a 4.0 m to a 2.5 m lever arm cuts resisting overturning moment by 37.5%; in 2011 Indiana Fair winds, displaced/under-anchored Jersey barriers began sliding at 25-43 mph gusts before the 59 mph collapse killing 7."
+    src: https://tseentertainment.com/white-paper/the-definitive-guide-to-wind-risk-and-structural-safety-in-outdoor-event-production/
   - id: EVENT-050
     subdomain: cgl_custody_exclusion_deferred_delivery
     tier: S
@@ -173,6 +189,51 @@ walls:
     why: "A 12,000-lb, 22-ft killer whale can lunge out of the water and seize an arm or hair from a submerged ledge in one predatory strike, instantly converting \"drywork\" into an inescapable 45-minute drowning"
     proof: "OSHRC Docket No. 10-1705 (June 11, 2012) & SeaWorld of Florida, LLC v. Perez, 748 F.3d 1202 (D.C. Cir. 2014): Feb 24, 2010 fatality of Dawn Brancheau lying on an ankle-deep G Pool slideout during \"Dine with Shamu\" with 12,000-lb, 22-ft Tilikum (who killed K.B. in Feb 1991), affirming § 5(a)(1) violation."
     src: https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf
+  - id: EVENT-175
+    subdomain: temporary_stage_structures
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Securing lateral stability or wind-guy lines on outdoor temporary stage structures, truss towers, or festival bleachers
+    forbid: NEVER guy-wire or anchor temporary outdoor stage roofs, speaker wings, or lighting towers with synthetic webbing ratchet straps
+    unless: Non-overhead ground-level decor banners under 2 m height with zero structural load path
+    instead: Use rated steel wire-rope guy cables with turnbuckles, shackles, and 45-degree steel back-bracing matched to stamped ANSI E1.21 / structural engineer load tables
+    why: Webbing straps creep under tension, degrade in UV, and snap abruptly under shock wind gusts; once one strap fails, adjacent straps absorb instantaneous dynamic overload and unzip in seconds.
+    proof: "Indiana State Fair Thornton Tomasetti report and 2009 Big Valley Jamboree fatality inquiry (Donna Moore): in both collapses (59 mph and 93-100 km/h gusts), synthetic webbing ratchet straps stretched and snapped sequentially, multiplying load on remaining straps in a fatal domino collapse."
+    src: https://www.cbc.ca/news/canada/edmonton/big-valley-jamboree-camrose-alberta-fatality-festival-moore-1.3903567
+  - id: EVENT-176
+    subdomain: rf_wireless_coordination
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Coordinating UHF or 2.4 GHz wireless microphones, in-ear monitors, and wireless intercoms for a concert, festival, or large ballroom keynote
+    forbid: DO NOT lock wireless microphone and IEM frequencies from an empty-room 9 AM load-in RF scan alone
+    unless: Show uses exclusively hardwired microphones, wired IEM packs, and hardwired beltpack comms
+    instead: Run baseline dark scan plus staged load-test scans with LED walls at show brightness and freight elevators cycling, then re-scan at T-30 with doors open and elevate directional antennas above crowd head height
+    why: "An empty ballroom at 9 AM hides the three real show-killers: packed audience water absorption, full-brightness LED wall switching harmonics, and adjacent elevator motor drives turning on right as doors open."
+    proof: "RF Venue and Shure wireless coordination guides: human bodies are water-rich RF absorbers causing 10-30 dB body-blocking/crowd attenuation, while LED wall PWM power supplies emit broadband EMI and nearby freight-elevator VFDs blast 1.9 GHz/DECT white noise once active."
+    src: https://www.rfvenue.com/blog/2015/08/12/unplugging-the-video-wall-interference-mystery
+  - id: EVENT-177
+    subdomain: load_in_logistics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Transporting concentrated heavy AV carts, subwoofer stacks, or rolling machinery across multi-story hotel or convention freight elevators
+    forbid: "NEVER approve heavy LED-wall road cases, genie lifts, or ballasted carts for a freight elevator based solely on the cab's gross capacity plate"
+    unless: Single-level dock-to-stage roll-in with zero vertical lift or elevated slab crossings
+    instead: Verify the ASME A17.1 loading class and wheel point-load limit, lay down 3/4-inch plywood/masonite load-distribution sheets on the cab floor, and measure diagonal door-gate clearance with safety gates shut
+    why: Rookies check gross lbs and interior cab width, then either punch caster wheels through an unplated cab floor or wedge an 8-foot truss cart when the inner drop-gate refuses to close.
+    proof: "VenueQuoter ASME A17.1 freight-elevator guide and 801 Figueroa dock specs: a 3,000 lb LED cart on small casters inside a 10,000 lb cab can exceed floor point-load ratings and punch through the deck or jam because inner safety gates reduce clear cab depth."
+    src: https://venuequoter.com/blog/the-tested-guide-to-freight-elevator-point-load-ratings
   - id: EVENT-156
     subdomain: temporary_stage_lateral_stabilization
     tier: S
@@ -209,6 +270,38 @@ walls:
     why: Fixed-thrust water blasters impart identical propulsion regardless of passenger load (400 lb vs. 545 lb), driving lighter or fast rafts above crest centripetal limits without mechanical upstop rails so boats launch airborne off the flume.
     proof: The March 21, 2018 Wyandotte County Grand Jury Indictment (State v. Miles & Schlitterbahn) revealed zero dynamic engineering calculations were performed for the 168-ft Verrückt, rafts lacked upstop mechanisms, water blasters gave identical thrust to 400-lb and 545-lb rafts, and a July 3, 2014 accelerometer test warned 400-550 lb rafts would go airborne at the second hill.
     src: https://htv-prod-media.s3.amazonaws.com/files/miles-indictment-1521837307.pdf
+  - id: EVENT-172
+    subdomain: live_rf_coordination
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: audio_sound_engineer
+    if: Operating 4 or more wireless microphones, instrument packs, or IEM transmitters on a touring show or urban festival stage.
+    forbid: "NEVER reuse yesterday's wireless channel presets or space RF carriers at equal frequency intervals without an on-site RF scan."
+    unless: Single-channel licensed wireless setups operating alone in verified empty spectrum well clear of local broadcast TV channels and adjacent transmitters.
+    instead: Run an on-site RF spectrum scan via Wireless Workbench, compute an intermod-clean coordination avoiding 3rd-order IMD products, use active antenna combiners for IEMs, and place paddle antennas with clear stage line-of-sight.
+    why: Equally spaced transmitters mix inside nonlinear output/input stages to generate sum-and-difference intermodulation spikes directly onto neighboring receivers, while local TV stations and performer body absorption cause sudden white-noise blasts or dropouts.
+    proof: "Shure's Intermodulation Distortion engineering guide proves two transmitters at 530.0 and 530.4 MHz generate 3rd-order IM products at 529.6 and 530.8 MHz (2*f1-f2, 2*f2-f1) that override adjacent channels alongside severe body RF attenuation."
+    src: https://www.shure.com/nl-NL/insights/all-about-wireless-intermodulation-distortion
+  - id: EVENT-178
+    subdomain: crowd_ingress_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: event_stage_manager
+    if: Opening doors for a festival, stadium show, or multi-thousand-attendee conference with mobile QR/barcode tickets
+    forbid: NEVER run festival or conference gate ingress on cloud-only ticket scanners dependent on public cellular data
+    unless: Intimate private event under 150 guests with paper guestlist check-in and zero perimeter fencing
+    instead: Pre-download the full encrypted ticket manifest to local offline-first scanner databases over hardwired/dedicated venue mesh Wi-Fi with UPS backup and pre-staged manual wristband/tear-ticket fallbacks
+    why: Ten thousand attendees pulling up mobile QR codes simultaneously saturate local cell towers at doors; when scanners spin on cloud timeouts, arrival backpressure turns a ticketing glitch into a perimeter fence crush.
+    proof: "Purple Guide crowd-management analysis & Little's Law queueing: when 10,000 attendees arrive over 60 min (167 pax/min) and cellular congestion stalls 8 scan lanes from 15 to 3 pax/min (24 pax/min total), a 4,290-person backlog forms in 30 min—reaching 6.13 p/m^2 inside a 700 m^2 gate pen (>5 p/m^2 crush limit)."
+    src: https://qr-code-ticket.com/blog/crowd-management-strategies/
   - id: EVENT-045
     subdomain: event_security_contracting
     tier: S
@@ -825,6 +918,36 @@ walls:
     why: Draining the moat restores the full dry-floor jump launch geometry for any subsequent apex predator housed in the same 3,500-sq-ft grotto, erasing the only barrier that prevented repeat leaps
     proof: "San Francisco Zoo 1960s Bengal tiger escape over the identical 29-ft-wide moat: staff filled the moat with water for that tiger's stay, then drained it after relocation—leaving the 1940–2007 dry moat unmodified until Tatiana leaped out on Dec 25, 2007."
     src: https://www.plaintiffmagazine.com/item/the-san-francisco-zoo-tiger-escape-and-attack
+  - id: EVENT-173
+    subdomain: live_console_scene_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Managing digital FOH or monitor consoles during multi-act festival changeovers or fast theatrical cue sequences.
+    forbid: DO NOT recall guest showfiles or cue snapshots on a shared festival console without locking house PA outputs, talkbacks, MC mics, and shared headamps under Recall Safe.
+    unless: Single-band headline tours running an isolated dedicated FOH desk and dedicated monitor desk with analog splitter headamps and zero guest file swaps.
+    instead: Enable global Recall Safe and Parameter Safe filters on master PA matrices, system EQ/delays, walk-in music, house MC mics, talkback, and shared stagebox preamp gains before soundcheck begins.
+    why: An un-safed scene load instantaneously overwrites matrix routing, unmutes stage wedges into feedback, kills walk-in playback, or jumps shared stagebox headamp gains by 10+ dB across a linked monitor desk.
+    proof: Sound On Sound live-console workflow postmortems document un-safed scene recalls as a primary festival changeover failure that wipes master matrix delays, cuts MC announcements, or shifts shared preamp gains feeding monitors.
+    src: https://www.soundonsound.com/forum/viewtopic.php?t=55293&start=156
+  - id: EVENT-179
+    subdomain: temporary_power_distribution
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: event_stage_manager
+    if: Tying a portable event generator or venue company switch into a 3-phase 120/208V stage power distro
+    forbid: NEVER connect or disconnect 3-phase Cam-Lok feeders out of Ground-Neutral-Hot sequence, break neutral under load, or stack heavy dimmers onto a single phase leg
+    unless: Pre-wired single-phase 15A/20A house wall receptacles on dedicated venue branch circuits
+    instead: Verify phase rotation and voltage with a meter before energizing, connect Ground (Green) first, Neutral (White) second, and Phases (Black/Red/Blue) last (disconnecting in reverse), lock Cam-Loks fully past the nib, and balance loads evenly across A/B/C legs
+    why: "A dropped neutral or reversed phase rotation doesn't just trip a breaker—it sends destructive overvoltage through every rack on stage and makes motorized truss hoists travel up when commanded down."
+    proof: "AllOnStage Cam-Lok standards and ProSoundWeb/Eaton Posi-Lok distro practices: a loose or disconnected 3-phase neutral causes phase-to-neutral voltage shifts swinging up to 240V into 120V racks, instantly frying consoles, amps, and LED processors, while reversed rotation runs chain hoists backward."
+    src: https://www.allonstage.com/glossary/cam-lok/
   - id: EVENT-127
     subdomain: entry_queue_geometry
     tier: A
@@ -1123,6 +1246,66 @@ walls:
     why: An agitated 6,000-to-12,000-lb whale can deliberately wedge itself in or play with a closing gate, keeping the stage pool unisolated and delaying retrieval unless a net or hydraulic lifting floor forces immobilization
     proof: "OSHRC Docket No. 10-1705 (2012), Exh. C-6 p. 2725: on Dec 24, 2009 at Loro Parque (Spain), SeaWorld-owned whale Keto rammed trainer A.M. to death, released him to the pool bottom, and then played with the closing transfer gate to keep it open until trainers deployed a net into the pool."
     src: https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf
+  - id: EVENT-171
+    subdomain: live_room_acoustics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: audio_sound_engineer
+    if: Tuning and EQ-ing a live PA system during an empty-room afternoon soundcheck hours before a full crowd arrives.
+    forbid: DO NOT notch out all upper-mid and high-frequency brightness to make an empty reverberant room sound warm and tame before doors open.
+    unless: Outdoor festival fields or heavily carpeted seated auditoriums where crowd absorption changes floor reflections minimally.
+    instead: Preserve slight upper-mid/high-frequency headroom in the empty room, capture a clean virtual-soundcheck baseline, and re-trim 4-12 kHz air and vocal presence once the audience fills the floor.
+    why: Hundreds or thousands of human bodies, clothes, and hair act as massive acoustic absorbers above 1 kHz; flattening out empty-wall reflections guarantees muddy vocal intelligibility and lost transient air once the crowd arrives.
+    proof: "Dave Rat's soundcheck field guides and TalkBass FOH practitioner reports document how human bodies and clothing absorb mid-high energy rapidly after doors open, leaving empty-room-flattened PAs dull and muddy at showtime."
+    src: https://www.daverat.com/articles/lsi-sep2010-better-soundcheck.pdf
+  - id: EVENT-180
+    subdomain: corporate_av_signal_chain
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Routing corporate executive laptops, embedded video clips, and stage confidence monitors across a multi-display LED/projection chain
+    forbid: DO NOT patch presenter laptops or media playback straight through consumer HDMI splitters without EDID locking, HDCP verification, and a scaling presentation switcher
+    unless: Single direct HDMI/SDI feed from one dedicated pre-tested house graphics machine into a single display
+    instead: Run every source through a dedicated scaling presentation switcher with locked EDID profiles, test embedded DRM/streaming clips on the full signal chain at rehearsal, and strip/match HDCP versions before doors open
+    why: Laptops pass desktop slides fine until a speaker hits an embedded licensed clip or connects to a confidence monitor chain, triggering an HDCP re-handshake that blanks every screen in the ballroom.
+    proof: "J-Tech Digital HDCP engineering guide and BeatzHire corporate AV postmortems: mixing HDCP 2.2 laptops with 1.4 confidence splitters triggers mid-keynote 'HDCP Unauthorized' blackouts, while unscaled 1080p60/4K30 frame-rate mismatches cause 3-second blank-to-black cuts live."
+    src: https://www.jtechdigital.com/blogs/articles/what-is-hdcp
+  - id: EVENT-181
+    subdomain: festival_stage_changeovers
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Advancing and managing multi-band festival stages with 15-to-20-minute artist changeovers
+    forbid: NEVER re-number physical festival stage-box inputs per band when building changeover patch sheets
+    unless: Single-headliner concert with full 2-hour dedicated soundcheck and custom touring snake package
+    instead: Enforce one locked master festival patch template across zoned stage sub-snakes (e.g., Ch 1-12 drums, 13-15 bass, 16-20 guitars/keys, 21-30 vocals), leave unused channels blank, and soft-patch exceptions digitally at the consoles
+    why: "Re-numbering inputs to 'save channels' forces engineers to hunt for mislabeled lines during dark line checks and invalidates every saved festival scene on both FOH and monitor desks."
+    proof: "SoundEngg festival workflow guide: shifting channels up when a band omits a tom or keyboard breaks FOH/monitor console snapshot recalls and turns a 15-minute turnaround into a 40-minute re-patch scramble across 30+ XLR lines."
+    src: https://www.soundengg.com/blog/festival-workflow
+  - id: EVENT-182
+    subdomain: load_in_logistics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Loading multi-department staging, rigging, and AV production into hotels, convention centers, or multi-tenant urban towers
+    forbid: DO NOT assume loading dock bays or freight elevators are exclusively available on load-in day without written lockout windows and key-holder contacts
+    unless: Ground-level open-field drive-up stage with direct forklift access to the deck
+    instead: Contract exclusive-use dock and freight-elevator service windows weeks out, obtain the after-hours override fob/operator contact directly, pack trucks LIFO (rigging/decking last-in, first-out), and keep threshold staging lanes clear
+    why: One unscheduled banquet cart or locked after-hours freight car freezes an entire 20-person AV crew on overtime while road cases pile up and gridlock the loading dock.
+    proof: "Whitney Stevenson corporate load-in guide & 801 Figueroa freight guidelines: unbooked shared elevators lose 45+ minutes per turn to hotel catering banquets or tenant lockouts, while non-LIFO truck packs bury hour-one rigging behind show laptops and stall dock throughput."
+    src: https://www.whitneystevenson.com/blog/corporate-event-load-in
   - id: EVENT-125
     subdomain: entry_queue_progress_psychology
     tier: B
@@ -1134,3 +1317,78 @@ walls:
     why: Once patrons are stuck stationary without perceived progress or an exit cue, frustration spreads through the crowd like a hive mind, escalating restlessness and aggressive pushing.
     proof: The Wall Street Journal (WSJ Pro Perfected) featuring crowd engineer Brett on keeping entry queues moving to prevent hive-mind frustration.
     src: https://www.youtube.com/watch?v=L2XfHREa0j0
+  - id: EVENT-183
+    subdomain: show_calling_comms
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Calling synchronized lighting, audio, video playback, and scenic cues during a live concert, broadcast, or corporate general session
+    forbid: "NEVER run multi-cue live shows off conversational banter on one shared radio channel or let anyone other than the show caller say the word 'GO'"
+    unless: Unscripted single-mic acoustic busking or solo fireside Q&A with zero lighting/video cues
+    instead: Maintain a single time-stamped Run-of-Show synced with all departments, assign one dedicated Show Caller on an isolated show-call comms channel, enforce strict Warning / Standby / GO syntax with channel silence after Standby, and move side chatter to sub-channels
+    why: "Under live pressure, a casual 'we're good to go' over shared comms fires the next cue early and blows a keynote reveal; disciplined 3-step cueing and mute hygiene keep ten departments synchronized to the half-second."
+    proof: "CueTime show-calling workflow & Virtual Studio comms standards: casual crew phrases like 'ready to go' trigger premature lighting/video fires, while clipped push-to-talk mics and open-mic chatter mask cue counts during critical transitions."
+    src: https://www.cuetime.io/blogs?post=show-calling-live-production-workflow
+  - id: EVENT-184
+    subdomain: corporate_av_signal_chain
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Running mission-critical corporate keynotes, awards shows, or live video/graphics playback from computers on show site
+    forbid: DO NOT run live keynote slides or primary video playback off a single laptop without a hot-mirrored backup machine ready on the switcher
+    unless: Static single-image welcome loop before doors with zero timed cue transitions
+    instead: Sync identical final slide decks and media files onto a hot-mirrored backup laptop (A/B pair) routed into a seamless switcher, disable OS auto-updates/sleep timers, and pre-brief comms on single-phrase A-to-B failover
+    why: "No rehearsal proves a laptop won't freeze or reboot an hour later; a mirrored B-machine sitting hot on input 2 turns a show-stopping crash into an invisible half-second cut."
+    proof: "BeatzHire corporate AV production audit: single-machine runs fail mid-program from forced OS reboots, heavy animation freezes, or GPU hangs, leaving hundreds of attendees staring at a frozen desktop when no mirrored B-channel exists on the switcher."
+    src: https://www.beatzhire.co.uk/blog/common-av-mistakes-at-corporate-events
+  - id: EVENT-187
+    subdomain: temporary_power_distribution
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Distributing temporary stage power to audio consoles, wireless receivers, wired intercoms, lighting dimmers, and LED video walls
+    forbid: NEVER power FOH/monitor audio racks or Clear-Com intercom base stations from the same unisolated distro leg feeding lighting dimmers or LED walls
+    unless: Small self-contained acoustic setup under 15A with zero LED video walls or SCR lighting dimmers
+    instead: Feed audio and show-call intercoms from a dedicated clean power leg or isolation transformer separate from high-switching LED/dimmer loads, and verify voltage under full lighting test before doors
+    why: A lighting bump that drops your intercom base station or injects loud buzz into the keynote mic happens only when all lights turn on at once—isolating audio and comms power prevents mid-show hum and comms blackouts.
+    proof: "Virtual Studio comms standards & ProSoundWeb/AllOnStage distro guidance: sharing unisolated power legs with dimmer racks and switching LED power supplies injects 60 Hz ground-loop hum and causes intercom drops when heavy stage lighting cues spike."
+    src: https://www.virtualstudio.events/assets/docs/preview/tech-show-calling-comms-cheat-sheet-preview.pdf
+  - id: EVENT-185
+    subdomain: festival_stage_changeovers
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Running back-to-back festival stage turnarounds with tight curfew deadlines and minimal changeover buffers
+    forbid: NEVER allow incoming festival bands to jam or conduct full soundchecks during a 15-to-20-minute changeover window
+    unless: Dedicated pre-doors headliner soundcheck block with explicit buffer before gates open
+    instead: "Brief artist tour managers in advance that turnarounds are silent line checks only, run rapid sequential input verification ('kick, snare, vocal check'), keep a large stage-side countdown clock visible, and hand over on schedule"
+    why: "A 5-minute guitar noodle per band across six acts eats 30 minutes and forces you to cut the headliner's encore short at noise curfew."
+    proof: "RiderForge festival changeover survival guide: bands noodling on guitars or tweaking monitor reverb during a 15-20 minute changeover routinely push festival schedules behind by 10+ minutes per set, compounding into headline curfew cuts or fines."
+    src: https://www.riderforge.app/blog/festival-changeover-survival
+  - id: EVENT-186
+    subdomain: festival_stage_changeovers
+    tier: B
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: event_stage_manager
+    if: Staging pre-built backline on rolling risers offstage and rolling them onto deck marks during live festival changeovers
+    forbid: DO NOT wheel loaded rolling drum or keyboard risers across loose cable runs or allow musicians onto a riser before every caster brake is locked
+    unless: Static bolted-down drum risers built directly in place on the main deck
+    instead: Pre-tape exact wheel marks on deck with high-visibility gaffer/glow tape, sweep and clear cable tracks before rolling, and assign dedicated deck hands to engage all caster locks before any artist mounts the riser
+    why: Rolling risers save 10 minutes per turnaround only if the path is swept clean and brakes are physically checked—one loose loom or unlocked caster ruins gear and risks performer falls live.
+    proof: "FestivalPro rapid-changeover operations guide: a single stray XLR cable can halt or tip a 300-lb drum riser mid-roll and shear connectors, while unlocked casters cause drum kits to drift across the stage mid-song."
+    src: https://www.festivalpro.com/festival-management/2012/news/2022/7/28/Managing-Rapid-Artist-Changeovers-for-Music-Festival-Stages.html

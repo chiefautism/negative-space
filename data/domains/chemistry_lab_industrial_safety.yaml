@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Chemistry & Industrial Process Safety
 focus: US CSB explosions, exothermic runaway, dust/BLEVE, pyrophorics & lab fatalities
 stats:
-  total: 158
-  code_provable: 7
-  informal_only: 151
-  diamond_s3: 42
+  total: 162
+  code_provable: 8
+  informal_only: 154
+  diamond_s3: 44
 walls:
   - id: CHEM-138
     subdomain: calorimetry_scale_up
@@ -32,6 +32,22 @@ walls:
     why: Level swell entrains liquid into the relief nozzle so flashing two-phase froth chokes at far lower mass flux and carries far less latent heat per unit mass than dry vapor, grossly undersizing an all-vapor orifice and allowing catastrophic vessel overpressure.
     proof: "API 520 Annex C / AIChE DIERS two-phase methodology (ChemProCal / Allied Valve technical standards): flashing and frothy two-phase mixtures choke at critical mass fluxes predicted by the Omega (omega) expansion parameter that require substantially larger relief areas than single-phase vapor calculations."
     src: https://chemprocal.com/blog/two-phase-relief-omega-method-api-520/
+  - id: CHEM-228
+    subdomain: exothermic_scale_up
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: code_provable
+    harness: python_math_sim
+    geo: global
+    role: wetlab_scientist
+    if: Scaling an exothermic organic or organometallic reaction from a 50 mL-1 L laboratory flask up to multi-liter or pilot batch vessels
+    forbid: NEVER scale an exothermic bench synthesis 50x-100x into a larger batch flask or pilot reactor using the bench-scale addition rate or assuming cooling capacity scales linearly with volume.
+    unless: Confirmed thermally neutral or endothermic transformations verified by DSC/RC1 calorimetry with adiabatic temperature rise < 10°C.
+    instead: Run reaction calorimetry (RC1/ARC/DSC) to quantify heat of reaction and secondary decomposition thresholds, convert all-in batch addition to controlled semi-batch dosing or continuous flow reactors, and calculate jacket heat-transfer limits explicitly.
+    why: Heat generation grows cubically with reactor volume while external cooling surface area grows only quadratically, collapsing the surface-area-to-volume ratio; once cooling lags, Arrhenius kinetics roughly double reaction rate every 10°C rise, triggering unstoppable thermal runaway.
+    proof: Geometric SA/V scales as V^(-1/3) (50x volume cuts SA/V to 0.2714x; 100x cuts SA/V to 0.2154x per python_math_sim). In the Dec 19, 2007 T2 Laboratories incident (CSB Final Report), scaling a 1 L exothermic MCMT process to a 2,500-gal (~9,500 L) batch reactor without sufficient cooling/calorimetry led to cooling failure, hitting the 390°F (199°C) secondary decomposition threshold and exploding with ~1,400 lb TNT equivalence, killing 4 workers.
+    src: https://www.csb.gov/userfiles/file/t2%20final%20report.pdf
   - id: CHEM-087
     subdomain: static_electricity_solvent_transfer
     tier: S
@@ -392,6 +408,21 @@ walls:
     why: Limited water wets solid TCCA without dissolving it or dissipating heat, initiating self-accelerating exothermic decomposition that releases extreme heat plus toxic Cl2, HCl, and explosive NCl3 gases
     proof: "Bio-Lab Lake Charles (Westlake, LA, Aug 27 2020; CSB Apr 2023 report): Hurricane Laura tore roofs off buildings holding >1M lbs TCCA; rainwater caused exothermic decomposition closing I-10 >28 hrs and forcing a ~$250M rebuild"
     src: https://www.csb.gov/bio-lab-lake-charles-chemical-fire-and-release/
+  - id: CHEM-227
+    subdomain: catalysis_contamination
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Running supposedly metal-free organic cross-couplings, mechanistic screens, or sub-ppm catalytic reactions in glassware containing previously used PTFE magnetic stir bars
+    forbid: "NEVER reuse standard PTFE-coated magnetic stir bars from transition-metal catalysis in subsequent 'metal-free' or ultra-low-loading cross-coupling experiments, even after aggressive acid/solvent washing."
+    unless: Routine preparative stoichiometric reactions where trace ppb transition metals cannot catalyze or poison any pathway in the vessel.
+    instead: Open brand-new, unused PTFE stir bars (or switch to overhead mechanical glass/PEEK stirring) for metal-free control runs and verify baseline metal content by ICP-MS.
+    why: "Polytetrafluoroethylene coatings develop microscopic scratches, dents, and polymer filaments during normal stirring that physically embed catalyst nanoparticles; those embedded metals leach back into fresh reaction mixtures and generate false-positive 'metal-free' reactivity."
+    proof: Pentsak, Eremin, Gordeev & Ananikov (ACS Catalysis 2019, 9(4):3070-3081) showed by FE-SEM that routine lab wear creates micro-cracks in PTFE stir bars that trap Pd, Pt, Au, Fe, and Co residues resistant to standard washing, driving phantom Suzuki-Miyaura cross-couplings.
+    src: https://axial.acs.org/multidisciplinary/stir-bar-contamination-may-inadvertently-catalyze-reactions
   - id: CHEM-078
     subdomain: nfpa_oxidizer_flammability_misreading
     tier: A
@@ -1739,6 +1770,36 @@ walls:
     why: Concentrating millions of pounds of off-gassing TCCA in one structure accelerates acid-vapor corrosion of building utilities and scales a single moisture leak into a regional toxic release
     proof: "Bio-Lab Conyers (Sept 29 2024; CSB Jul 2026 report) & Lake Charles (Aug 27 2020; CSB Apr 2023 report): inventory transfers elevated Conyers Plant 12 holdings to ~14M lbs in super sacks, driving a decomposition plume evacuating 17,000 residents"
     src: https://www.csb.gov/bio-lab-inc-conyers-fire-and-chemical-release/
+  - id: CHEM-229
+    subdomain: solvent_peroxide_safety
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Concentrating reaction workups, chromatography fractions, or anhydrous washes containing ethereal solvents (THF, diethyl ether, 1,4-dioxane, MTBE) on a rotary evaporator
+    forbid: NEVER rotary-evaporate or distill diethyl ether, THF, dioxane, or other peroxide-forming ethereal solvents to complete dryness—or without first testing aged bottles with peroxide strips.
+    unless: Freshly opened BHT-stabilized anhydrous solvent from a sealed Sure/Seal bottle tested negative immediately before non-dryness concentration.
+    instead: Test any opened or aged ether bottle with potassium iodide/peroxide test strips (<1-3 ppm threshold) before use, stop rotary evaporation while a visible liquid heel remains (or chase with a higher-boiling non-peroxide solvent), and keep sash/blast shields down.
+    why: Organic peroxides have higher boiling points than the parent ether, so evaporating a large volume down to dryness concentrates unstable hydroperoxides and cyclic polyperoxides into a dry crystalline film ready to explode from minor thermal or mechanical shock.
+    proof: ACS Safety in Academic Chemistry Laboratories guidelines warn that air and light convert ethers into shock-, friction-, and heat-sensitive organic peroxides that concentrate during rotary evaporation to dryness and detonate violently on flask removal or scraping.
+    src: https://www.acs.org/content/dam/acsorg/about/governance/committees/chemicalsafety/publications/safety-in-academic-chemistry-laboratories-students.pdf
+  - id: CHEM-230
+    subdomain: air_free_reagent_prep
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: wetlab_scientist
+    if: Dosing stoichiometric equivalents of organolithium (n-BuLi, s-BuLi, LDA precursors) or Grignard reagents from previously punctured bottles under inert gas
+    forbid: NEVER charge an opened commercial bottle of n-BuLi, t-BuLi, or Grignard reagent based solely on the printed bottle molarity label without titrating it immediately beforehand.
+    unless: Factory-sealed single-use ampoules consumed in full immediately upon breaking under argon or nitrogen.
+    instead: Perform a quick colorimetric titration (e.g., diphenylacetic acid, menthol/1,10-phenanthroline, or N-benzylbenzamide in dry THF under N2/Ar) on the day of use, adjust addition volume to true active molarity, and transfer via oven-dried cannula or gas-tight syringe.
+    why: "Relying on bottle-label molarity under-delivers active base in sensitive lithium-halogen exchanges or deprotonations, leaving unreacted electrophiles or forcing late blind 'top-up' additions that trigger side reactions and runaway exotherms on quench."
+    proof: ACS RAMP organometallic handling guides note that opened n-BuLi bottles steadily lose titer via septum moisture/oxygen ingress, turning nominal 1.6 M or 2.5 M stocks into weaker solutions and causing stalled metalations or dangerous excess quench errors.
+    src: https://www.acs.org/content/dam/acsorg/about/governance/committees/chemicalsafety/publications/safety-in-academic-chemistry-laboratories-students.pdf
   - id: CHEM-083
     subdomain: food_grade_reagent_bench_exposure
     tier: B

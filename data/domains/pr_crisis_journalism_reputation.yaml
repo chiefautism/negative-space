@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: PR Crises & Reputation Warfare
 focus: Streisand traps, non-apologies, SLAPP backfires & fabrication scandals
 stats:
-  total: 82
+  total: 95
   code_provable: 2
-  informal_only: 80
-  diamond_s3: 15
+  informal_only: 93
+  diamond_s3: 18
 walls:
   - id: PR-041
     subdomain: federal_antislapp_jurisdiction
@@ -107,6 +107,36 @@ walls:
     why: Standard liability-minimizing advice assumes culpability admissions linearly destroy brand equity; in practice, apologies transmit simultaneous culpability and future-reform signals, and consumers weight reform signals substantially more heavily than blame admissions when deciding trust and support.
     proof: "Hornsey, Chapman, La Macchia & Loakes (2024), Journal of Business Research, vol. 177 (two pre-registered experiments, N = 1,410): full apologies raised perceived culpability vs denials, but reform signals carried greater weight on consumer trust and intentions, producing a positive net effect over both denial and no-information controls."
     src: https://ideas.repec.org/a/eee/jbrese/v177y2024ics0148296324001243.html
+  - id: PR-159
+    subdomain: source_opsec
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: journalist
+    if: Handling or authenticating a physical printout or digital file leaked by an anonymous insider or government whistleblower.
+    forbid: NEVER forward raw scans, photos, or unstripped PDFs of leaked documents to the originating agency for authentication, and NEVER publish physical document images showing creases or microdots.
+    unless: Unless the source explicitly waives confidentiality on the record and authorizes publishing unredacted original artifacts.
+    instead: Transcribe non-visual text cleanly, inspect for yellow laser-printer Machine Identification Codes, strip EXIF/PDF metadata on an air-gapped machine, and verify authenticity via narrow verbal questions that reveal zero physical handling clues.
+    why: Counter-intuitively, routine pre-publication verification with the target agency can burn your source before the story prints because color laser microdots encode printer serial numbers and timestamps while paper creases prove physical removal.
+    proof: In 2017, after Reality Winner leaked an NSA report, The Intercept shared scans showing document folds and embedded yellow printer tracking dots with officials; investigators narrowed print logs to 6 printouts and arrested Winner before impact (63-month sentence).
+    src: https://www.washingtonpost.com/lifestyle/style/the-intercept-failed-to-shield-its-confidential-source-now-its-making-amends/2017/07/11/9d41284a-65d8-11e7-8eb5-cbccc2e7bfbf_story.html
+  - id: PR-163
+    subdomain: internal_comms_alignment
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pr_crisis_lead
+    if: Communicating internally with employees, union crews, or frontline staff during an emerging public scandal while trying to defend staff morale.
+    forbid: NEVER send an internal staff email or Slack note during a crisis that blames customers, minimizes harm, or contradicts the contrite tone of your public statement.
+    unless: Unless writing strictly factual, access-restricted root-cause engineering logs inside an incident-response channel containing zero victim-blaming or spin.
+    instead: Write every internal memo assuming it will appear verbatim on front pages within 60 minutes, align internal and external facts around the same human accountability, and equip frontline staff with accurate scripts before publishing externally.
+    why: "Counter-intuitively, rallying employees by blaming an \"unruly\" customer feels like loyalty-building in private, but internal leaks are near-certain in modern crises and turn a public apology into proof of corporate hypocrisy."
+    proof: "Hours after United Flight 3411 video went viral on April 9–10, 2017, CEO Oscar Munoz emailed staff defending protocols and calling Dr. David Dao \"disruptive and belligerent\"; the immediate media leak shattered United's public credibility and forced boardroom intervention."
+    src: https://page.org/wp-content/uploads/2023/11/RESPONDING_WHILE_.case_.pdf
   - id: PR-066
     subdomain: fact_checking_misinformation
     tier: A
@@ -174,6 +204,21 @@ walls:
     why: Stealing thunder is treated as a universal PR axiom, yet for sincere brands an unframed early confession jars against baseline moral expectations, leading audiences to infer the flaw must be severe; that elevated perceived-crisis judgment fully mediates spikes in blame, anger, and negative word-of-mouth.
     proof: "Xu (2021), Syracuse University 2x2 experiment (N = 224): brand-personality x response-timing interaction significantly drove perceived crisis (F(1,217) = 15.528, p < .001) and NWOM (F(1,217) = 12.087, p < .001); for sincere brands, stealing thunder scored worse than reactive disclosure on perceived crisis (5.199 vs 4.303), anger (4.580 vs 3.710), and NWOM (4.403 vs 3.358), opposite to exciting brands (NWOM 3.880 vs 4.317)."
     src: https://surface.syr.edu/record/20332/files/XU_DONGQING.pdf
+  - id: PR-166
+    subdomain: holding_statements
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pr_crisis_lead
+    if: Drafting a golden-hour holding statement during an active cyber breach, industrial leak, or outage while forensics remain incomplete and executives push for low placeholder numbers.
+    forbid: NEVER guess, low-ball, or publish unverified affected-user counts, flow rates, or root-cause assurances in an early holding statement just to sound reassuring.
+    unless: Unless engineering telemetry establishes a 100% deterministic blast-radius ceiling (such as an isolated single-tenant unit) signed off by the incident commander.
+    instead: State only verified facts (confirming whether an event is under investigation, not a guessed scope), explicitly label what forensics are still measuring, name containment actions taken, and commit to an exact next-update timestamp.
+    why: "Counter-intuitively, publishing a reassuring low-ball estimate in hour one destroys trust more severely than saying \"we are still counting\"—because every upward forensic revision looks like deliberate deception."
+    proof: Equifax initially disclosed 143M affected consumers in Sept 2017 before forensics forced revisions up to 147.9M ($700M+ total settlement tier); BP initially cited 1,000 then 5,000 barrels/day in 2010 before assessments reached 50,000–60,000 barrels/day across 87 days.
+    src: https://www.pbs.org/newshour/science/report-federal-government-underestimated-underreported-oil-spill-size
   - id: PR-042
     subdomain: social_media_actual_malice_pleading
     tier: S
@@ -691,6 +736,36 @@ walls:
     why: Intuition expects maximum pressure to extract maximum contrition, but severe face threat crosses a defensive threshold (especially in male perpetrators) where self-preservation overrides victim facework, causing aggravating counterattacks that lock in harsher third-party punishment in a cross-phase escalation spiral.
     proof: "Hodgins & Liebeskind (2003), Journal of Experimental Social Psychology, 39, 297–316 (Studies 1 and 2): severe reproach caused male perpetrators to shift toward defensive, aggravating accounts (and high blameworthiness prioritized own-face repair over victim repair), triggering harsher victim censure and lower relationship expectations across phases."
     src: https://selfdeterminationtheory.org/SDT/documents/2003_HodginsLeibeskind_JESP.pdf
+  - id: PR-164
+    subdomain: streisand_deescalation
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pr_crisis_lead
+    if: Spotting an obscure blog post, unflattering photo, or critical social thread where executives demand legal threats, comment deletion, or aggressive reply-fighting.
+    forbid: NEVER fire off cease-and-desist takedown threats, mass-delete critical social comments, or pick combative fights in replies against low-reach critics.
+    unless: Unless the post involves active doxxing, direct physical violence threats, or credential phishing requiring immediate platform or law-enforcement takedown.
+    instead: Measure baseline reach and velocity first; starve low-reach noise of oxygen through strategic silence, or publish one calm, factual, non-defensive response if a material falsehood threatens core stakeholders.
+    why: Heavy-handed censorship and public argument trigger the Streisand Effect—converting a tiny, forgettable complaint into a free-speech challenge and global headline story.
+    proof: "Barbra Streisand's 2003 $50M lawsuit against Malibu photo \"Image 3850\" turned 6 total downloads (2 by her own lawyers) into 420,000+ website visits in one month; similarly, Nestlé's 2010 deletion of Greenpeace Facebook comments (\"you are free to leave\") sparked a viral boycott."
+    src: https://www.teamlewis.com/uk/magazine/what-is-the-streisand-effect/
+  - id: PR-165
+    subdomain: executive_spokesperson
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pr_crisis_lead
+    if: Facing intense media pressure for an immediate CEO on-camera appearance within hours of a fatal accident, environmental disaster, or systemic safety failure.
+    forbid: NEVER put an uncoached CEO into unscripted live interviews during a major crisis, and NEVER frame the catastrophe around executive inconvenience or third-party blame.
+    unless: Unless a pre-trained CEO has verified public-health recall facts in hand and must issue an immediate life-safety warning on air.
+    instead: Field a prepared, media-trained spokesperson for early factual briefings while drilling the CEO through adversarial Q&A on victim-first empathy and zero contractor blame-shifting before any live camera appearance.
+    why: Sleep-deprived executives under hostile questioning routinely slip into defensive tribalism or self-pity, producing one six-word soundbite that defines the scandal for years and forces executive ouster.
+    proof: "During the 2010 BP Deepwater Horizon spill (11 workers killed), CEO Tony Hayward blamed contractor Transocean and told reporters on May 30, 2010, \"I'd like my life back,\" sparking bipartisan fury and forcing his eventual resignation."
+    src: https://www.theguardian.com/business/2010/jun/01/bp-response-oil-spill-tony-hayward
   - id: PR-067
     subdomain: automated_content_moderation
     tier: A
@@ -890,6 +965,51 @@ walls:
     why: With shrunken newsrooms and collapsing social-referral traffic, journalists rarely discover localized issues on their own; issuing a proactive press release supplies packaged details and quotes that create a national press cycle where none would have occurred, whereas direct owned-channel disclosure preserves framing without external amplification.
     proof: "Mitchell (2024), PRSA Strategies & Tactics (citing Similarweb data showing a 53% three-year drop in organic social referrals to top-100 news sites and Challenger, Gray & Christmas tracking 21,400 media job cuts in 2023): proactive press pitches can manufacture or extend news cycles, whereas owned-channel disclosure confines the narrative to impacted stakeholders."
     src: https://prsay.prsa.org/2024/05/15/why-the-stealing-thunder-theory-of-crisis-comms-requires-focus-and-intent/
+  - id: PR-160
+    subdomain: jigsaw_anonymity
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: UK
+    role: journalist
+    if: Reporting on court-protected complainants, youths, or confidential insiders where only name redaction is applied to narrative drafts or live coverage.
+    forbid: "NEVER assume omitting a source's or protected witness's name preserves anonymity if you publish specific job titles, meeting dates, local geography, or relationship clues."
+    unless: Unless an open-court order explicitly lifts reporting restrictions or the candidate pool matching every published clue spans dozens of unrelated individuals across multiple organizations.
+    instead: Broaden occupational and geographic descriptors, scrub idiosyncratic verbal tics and narrow dates, cross-check what rival outlets already published, and verify that an insider directory or local community cannot triangulate the person.
+    why: Readers, coworkers, and prosecutors combine seemingly harmless details across one or multiple articles like jigsaw pieces, unmasking protected sources or triggering strict-liability contempt and anonymity convictions.
+    proof: Under UK Sexual Offences Act 1992 and Contempt of Court rules, editor Thomas Sinclair (Ceredigion Herald, 2017) was ordered to pay £3,650 in fines/costs for jigsaw ID of a victim, and blogger Craig Murray received an 8-month prison sentence in 2021 for jigsaw-identifying Alex Salmond trial complainers.
+    src: https://pressgazette.co.uk/publishers/regional-newspapers/wales-weekly-newspaper-editor-vows-to-appeal-conviction-for-identifying-sex-offence-victim-in-report-and-order-to-pay-1500-fine/
+  - id: PR-167
+    subdomain: crisis_remediation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pr_crisis_lead
+    if: Standing up customer notification portals, support Twitter/X handles, or partner goodwill gestures during a massive outage or data breach.
+    forbid: NEVER deploy hastily built crisis microsites, unverified social support handles, or trivial token vouchers (like a $10 food credit) without red-teaming security and proportionality.
+    unless: Unless a small meal/travel stipend is explicitly framed as an immediate on-site shift reimbursement inside an already-published full-loss compensation policy.
+    instead: "Pre-stage hardened \"dark sites\" on the verified primary corporate domain before crises occur, audit every support URL prior to posting, and ensure goodwill remediation scales credibly to real stakeholder disruption."
+    why: Broken crisis portals amplify panic and phishing exposure, while a tiny $10 gesture against multi-million-dollar losses signals tone-deafness—especially if mass redemption triggers automated fraud blocks.
+    proof: "In Sept 2017, Equifax's support handle tweeted links to a researcher's phishing-demo lookalike site instead of its own flawed portal; in July 2024, CrowdStrike crashed 8.5M Windows devices (Delta cited $500M losses) and sending $10 Uber Eats vouchers—many blocked by fraud filters—drew viral ridicule."
+    src: https://techcrunch.com/2024/07/24/crowdstrike-offers-a-10-apology-gift-card-to-say-sorry-for-outage/
+  - id: PR-169
+    subdomain: access_journalism
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: journalist_pr_lead
+    if: Covering major corporate safety claims, regulatory oversight, or government programs where press officers offer fast exclusive briefings that steer reporters away from rank-and-file workers or raw filings.
+    forbid: NEVER treat polished official press-office briefings or choreographed access tours as sufficient verification, and NEVER trade away independent reporting to protect access.
+    unless: Unless reporting strictly on the fact that an executive or spokesperson made a specific attributed public statement, framed unambiguously as an unverified claim.
+    instead: Cross-check every official talking point against primary dockets, regulatory inspection records, engineering filings, and frontline witnesses, and label unverified official assertions explicitly in copy.
+    why: "Access journalism incentivizes self-censorship and turns reporters into stenographers for institutional spin; when the official narrative collapses, the outlet's credibility suffers alongside the institution."
+    proof: "PRSA and journalism postmortems of Boeing's 2018–2019 737 MAX crashes (346 deaths, 20-month global grounding, $20B+ losses) and pre-2003 Iraq briefings show how deferring to institutional PR assurances delayed scrutiny of fatal MCAS flaws and intelligence gaps."
+    src: https://www.prsa.org/article/crisis-communication-lessons-from-boeing-s-737-max-tragedies
   - id: PR-110
     subdomain: coupled_brand_contagion
     tier: B
@@ -912,3 +1032,78 @@ walls:
     why: Withholding organizational facts while dictating terminology signals evasion rather than separation; journalists will simply quote your refusal on-air and continue holding you to the leadership standard implied by your public record and subgroups.
     proof: "Laura Coates (CNN interview with Enrique Tarrio, part 2): Coates explicitly noted Tarrio's statement telling media not to call him \"ex-leader\" and declining to provide structure details, then immediately asked: \"assuming you are viewed as the leader of the Proud Boys, do you take any responsibility...\""
     src: https://www.youtube.com/watch?v=m86JdXK7JLU
+  - id: PR-168
+    subdomain: social_campaign_risk
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: pr_crisis_lead
+    if: Designing a promoted social campaign or interactive branded hashtag intended to collect warm customer anecdotes for a high-scrutiny consumer brand.
+    forbid: "NEVER launch an open-ended promoted hashtag or unmoderated community prompt without red-teaming how cynical users or activists can hijack it (\"bashtagging\")."
+    unless: Unless entries are gated through a pre-moderated opt-in landing page rather than an open promoted platform hashtag.
+    instead: Stress-test every campaign prompt for adversarial inversion before buying media placement, use moderated submission channels when sentiment is polarized, and pull paid promotion immediately without arguing in replies if hijacked.
+    why: Paid hashtag promotion hands brand ad spend directly to critics; once hijacked, only quietly halting amplification prevents a Streisand spiral.
+    proof: "In Jan 2012, McDonald's promoted #McDStories on Twitter for nostalgic anecdotes; users hijacked it within hours with food-poisoning and labor horror stories, forcing McDonald's to yank the promoted trend after ~2 hours and let it burn out silently."
+    src: https://medium.com/rta902/hijacking-mcdstories-bdc2c565e13d
+  - id: PR-157
+    subdomain: source_attribution
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: journalist_pr_lead
+    if: "Starting any interview, phone call, or email exchange with a source who says \"this is off the record\" or \"on background\" without first defining exact attribution terms."
+    forbid: "NEVER assume a source shares your definition of \"off the record,\" \"on background,\" or \"deep background,\" and NEVER honor a retroactive off-the-record claim after damaging quotes are spoken."
+    unless: Unless your newsroom already holds a signed Beat Charter or written embargo agreement with that press office explicitly defining attribution tiers verbatim.
+    instead: "Stop the source before they deliver facts, state that everything is on the record by default, define whether quotes are unusable (\"off the record\") or usable without a name (\"on background\"), and lock the exact attribution label in writing first."
+    why: "Sources routinely say \"off the record\" when they mean \"don't print my name,\" while journalists mean \"do not publish at all\"; without pre-agreed definitions, either key facts get burned or sources accuse the outlet of bad-faith betrayal."
+    proof: "Nieman Reports and Poynter ground-rule audits document constant \"off-the-record\" mix-ups; in July 2017, Anthony Scaramucci failed to secure an explicit agreement before phoning Ryan Lizza at The New Yorker and lost his White House post 10 days after appointment."
+    src: https://niemanreports.org/sources-have-journalists-ceded-control/
+  - id: PR-158
+    subdomain: defamation_right_of_reply
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: journalist
+    if: Preparing to publish an investigative or accountability piece making severe misconduct allegations against an individual, fraternity, company, or official.
+    forbid: "NEVER publish explosive, reputation-destroying allegations from a single uncorroborated account, and NEVER swap a granular right-of-reply letter for a vague \"any comment?\" note before deadline."
+    unless: Unless pre-notification would cause imminent physical harm to a source or immediate destruction of life-critical evidence, in which case legal counsel must approve a narrower notice.
+    instead: "Corroborate every central scene and cited third-party witness independently from primary records, then send a bulleted \"no-surprises\" findings letter detailing exact dates, figures, and allegations with a realistic response window of several days to a week."
+    why: Confirmation bias blinds editors to gaps in gripping narratives; without third-party corroboration and a documented right-of-reply trail, errors reach print and strip the outlet of its responsible-journalism public-interest defense in libel court.
+    proof: "Rolling Stone's Nov 2014 \"A Rape on Campus\" relied on 1 core source (\"Jackie\"), never contacted her 3 cited friends, and denied Phi Kappa Psi and UVA Dean Nicole Eramo granular right of reply; Columbia J-School's April 2015 review triggered full retraction and defamation suits."
+    src: https://www.pbs.org/newshour/nation/highly-anticipated-review-rolling-stone-campus-rape-story-released
+  - id: PR-161
+    subdomain: crisis_disclosure
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pr_crisis_lead
+    if: Discovering an internal data breach, product safety flaw, or executive misconduct incident where legal or leadership asks to disclose only a minimal subset first.
+    forbid: "NEVER manage a confirmed breach, defect, or corporate scandal by dripping embarrassing scope details out piecemeal over days or weeks (\"drip disclosure\")."
+    unless: Unless federal law enforcement issues a formal written request to delay public disclosure briefly to avoid tipping off an active criminal interception.
+    instead: "Run rapid forensic triage to verify core knowns, disclose the full bad news early in one comprehensive announcement (\"tell it all, tell it early\") paired with concrete remediation, and publish scheduled updates."
+    why: Every forced revision or leak restarts the negative news cycle, shifts narrative control to reporters and regulators, and convinces stakeholders that leadership ran an intentional cover-up.
+    proof: "In 2017, Equifax waited 40 days after July 29 breach discovery to disclose on Sept 7 (while executives sold ~$1.8M in stock) and paid $575M+ in FTC settlements, whereas J&J's immediate 1982 Tylenol 31M-bottle recall (~$100M cost) recovered 80–90% market share within a year."
+    src: https://archive.epic.org/privacy/data-breach/equifax/
+  - id: PR-162
+    subdomain: apology_messaging
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: pr_crisis_lead
+    if: Drafting a crisis apology or executive statement after customer injury, service meltdown, or safety failure while legal counsel edits to strip admissions of fault.
+    forbid: "NEVER publish passive-voice evasion (\"mistakes were made\"), conditional non-apologies (\"if anyone was offended\"), or sterile legal euphemisms (\"re-accommodate\") scrubbed solely by defense counsel."
+    unless: Unless active criminal indictment or SEC gag rules bar factual narrative commentary, in which case the statement must still express plain human concern without clinical jargon.
+    instead: "Lead sentence one with plain active-voice ownership (\"We are sorry\"), name the concrete harm without blaming victims, co-author statements with both legal and crisis PR so empathy avoids reckless admissions without sounding robotic, and state structural fixes."
+    why: Defense lawyers optimize for courtroom verdicts years later while public judgment executes brand equity within hours; robotic corporate euphemisms read as arrogance and accelerate customer boycotts.
+    proof: "After Dr. David Dao was dragged bloodied off United Flight 3411 on April 9, 2017, CEO Oscar Munoz apologized \"for having to re-accommodate these customers,\" triggering global outrage and an intraday market-cap drop of ~$250M to nearly $1B."
+    src: https://www.theisrm.org/social-media-case-study-united-flight-3411/

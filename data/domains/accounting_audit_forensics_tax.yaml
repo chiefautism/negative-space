@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Corporate Accounting & Tax Audits
 focus: WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s
 stats:
-  total: 227
+  total: 239
   code_provable: 15
-  informal_only: 212
-  diamond_s3: 80
+  informal_only: 224
+  diamond_s3: 85
 walls:
   - id: ACCT-263
     subdomain: venture_debt_service_solvency
@@ -769,6 +769,36 @@ walls:
     why: Ledger queries, auditor exports, and investor diligence filter liabilities by known affiliate identifiers; stripping entity tags from a sinkhole subaccount hides multi-billion-dollar insolvency in plain sight on the production database.
     proof: "CFTC & SEC complaints against FTX (Dec 2022): SBF directed executives to bury Alameda's ~$8B mid-2022 fiat liability inside an unlabeled internal account (`fiat@ftx.com` / \"FTX fiat old\", nicknamed \"the weird Korean account\") lacking `*@alameda-research.com` tags."
     src: https://www.theblock.co/news/business/2022-12-15-ftx-used-weird-korean-account-to-mask-alameda-liabilities-cftc-says-195261
+  - id: ACCT-292
+    subdomain: mandatory_vacation_controls
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: controller_cfo
+    if: Managing key accounting personnel who hold bank-rec, payroll, or disbursement duties and resist cross-training or time away
+    forbid: NEVER allow a trusted controller, treasurer, or bookkeeper to go years without consecutive time off or continue reconciling accounts remotely while on vacation
+    unless: Outsourced multi-person accounting firm where duties are already rotated weekly across an audit-logged team with zero sole-preparer access
+    instead: Mandate 5 to 10 consecutive business days of uninterrupted leave annually, temporarily suspend their ERP/bank remote access during leave, and require a cross-trained colleague or outside CPA to perform their daily bank and AP duties live
+    why: "Ongoing embezzlement and lapping schemes require daily hands-on interception of bank notices, statements, and vendor calls; praising the 'never-takes-a-day-off' controller as loyal removes the single cheapest forced-error tripwire in corporate finance"
+    proof: "ACFE Report to the Nations data shows mandatory vacation and job rotation cut median fraud losses and scheme duration by roughly 50% yet remain among the least adopted SMB controls; City of Dixon's $53.7M 22-year embezzlement (Rita Crundwell) was exposed only when she took a vacation and a substitute requested bank files"
+    src: https://www.journalofaccountancy.com/issues/2017/jun/reasons-to-take-a-vacation/
+  - id: ACCT-293
+    subdomain: bank_reconciliation
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Closing a monthly bank reconciliation that is off by a small dollar amount or shows uncleared deposits and checks from prior months
+    forbid: "NEVER plug small unexplained bank reconciliation variances into fake 'deposits in transit' or carry stale >30-day reconciling items forward to make close deadlines"
+    unless: Documented immaterial rounding/bank-fee timing difference under a formal de minimis write-off threshold (e.g., <$25) approved in writing by an independent reviewer and cleared to bank charges
+    instead: Investigate every unmatched cent to source bank trace numbers before closing, require automatic aging review on any uncleared deposit >5 business days or check >30 days, and have an independent reviewer sign off against raw bank portal exports
+    why: "Plugging even a $500 discrepancy trains staff to mask errors instead of tracing root causes and creates an open concealment vehicle where unauthorized cash leaks snowballed month after month appear 'reconciled' on management reports"
+    proof: "Forensic postmortems by CliftonLarsonAllen (CLA) and Withum document how multi-year, multi-million-dollar embezzlement and lapping schemes routinely start with a minor plugged discrepancy carried forward as stale >60–90-day 'deposits in transit' until exposed during leave or audit"
+    src: https://www.claconnect.com/en/resources/articles/2022/a-case-of-misplaced-trust
   - id: ACCT-144
     subdomain: factoring_concentration_cap_cliff
     tier: A
@@ -930,6 +960,51 @@ walls:
     why: Founders assume golden-parachute rules apply only to public-company CEOs; in reality, accelerated option/stock vesting in a startup exit easily crosses the 3x base-amount cliff on low founder salaries, triggering a 20% excise tax and lost corporate deductions that force closing delays or purchase-price cuts.
     proof: "ABA Business Law Today (and Cooley GO's M&A Term Sheet guide) details that change-of-control payments equaling or exceeding 3x a disqualified individual's 5-year average compensation ('base amount') trigger a 20% personal excise tax under Section 4999 and disallow the corporation's tax deduction under Section 280G unless cleansed by a >75% private-company shareholder vote."
     src: https://businesslawtoday.org/2021/09/code-section-280g-issues-in-private-and-public-company-deals-pitfalls-in-practice/
+  - id: ACCT-294
+    subdomain: bank_feed_automation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Configuring automated bank feeds or reviewing a growing balance in Undeposited Funds / Payments to Deposit clearing accounts
+    forbid: "NEVER turn on 'Auto-Add' bank-feed rules to code customer deposits straight to Revenue in QuickBooks or Xero when an invoicing or sales-receipt workflow is active"
+    unless: Pure cash-basis micro-business that never creates customer invoices or sales receipts in the ledger and records revenue solely from settled bank deposits
+    instead: "Enforce a strict rule that bank feed deposits must only 'Match' against staged Bank Deposits or Invoice Payments (never 'Add' as income), and verify at every month-end close that Undeposited Funds holds nothing older than 2–5 business days"
+    why: "Clicking 'Add' on a bank feed deposit when payments already sit in Undeposited Funds silently records the exact same sale twice in Revenue while leaving an ever-growing fictitious cash-in-transit asset on the Balance Sheet"
+    proof: "Gaines Capital Books and QBO cleanup postmortems document Undeposited Funds accounts bloating past 30+ days with phantom un-deposited assets while P&L top-line revenue is double-counted (once at invoice payment, again on bank-feed 'Add')"
+    src: https://gainescapitalbooks.com/post/quickbooks-online-undeposited-funds-cleanup/
+  - id: ACCT-295
+    subdomain: payment_reconciliation
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: controller_cfo
+    if: Reconciling merchant processor batch payouts that arrive in the operating bank account net of fees, refunds, and rolling reserves
+    forbid: NEVER record net payouts from Stripe, Square, or PayPal directly to Revenue without breaking out gross sales, processor fees, refunds, and chargebacks via a clearing account
+    unless: Immaterial one-off fee (<0.1% of annual revenue) where gross-vs-net difference cannot distort margins, unit economics, or 1099-K/VAT reporting
+    instead: "Model each payment gateway as a balance-sheet clearing account: debit clearing for gross sales, credit clearing for merchant fees and refunds/chargebacks, and book the bank payout strictly as an asset transfer that zeroes the clearing account at settlement"
+    why: Net-deposit bookkeeping erases merchant fee expenses and refund/chargeback velocity from P&L visibility while creating a permanent gap between books and gross payment-processor tax statements that triggers audit and lender diligence failures
+    proof: LinkMyBooks and Growthy merchant-reconciliation analyses show net-deposit booking understates gross revenue, omits processing fees (artificially inflating gross margin/EBITDA), hides chargeback spikes, and fails year-end IRS Form 1099-K gross-volume tie-outs
+    src: https://linkmybooks.com/blog/how-to-handle-stripe-and-paypal-payouts-in-your-accounting-software
+  - id: ACCT-297
+    subdomain: commission_accounting
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Designing or approving sales compensation payout triggers in a B2B SaaS or services company managing cash runway
+    forbid: NEVER pay 100% of sales commissions upfront on signed bookings while customers pay on Net-60, quarterly, or monthly terms relying on clawbacks to fix defaults
+    unless: 100% upfront annual-prepay contracts where cash clears within 15 days and commission payout occurs only in the payroll cycle following verified bank settlement
+    instead: Align commission payout timing with cash inflows—either splitting payouts (e.g., 50% at booking/billing and 50% upon cleared cash receipt) or pacing commission disbursements pro-rata with customer billing/collection schedules
+    why: Paying cash commissions on uncollected promises accelerates burn exponentially during sales ramps, and attempting to claw back paid wages from departed or demoralized reps leaves uncollectible bad debt paired with irrecoverable payroll outflows
+    proof: Ordway Labs SaaS compensation analyses show upfront bookings-based commissions front-load CAC cash burn months before receivables settle, while post-hoc clawback policies fail operationally once reps depart or dispute onboarding/product-driven churn
+    src: https://ordwaylabs.com/blog/saas-sales-commission-models-guide/
   - id: ACCT-139
     subdomain: job_borrow_overbilling_illusion
     tier: S
@@ -2419,6 +2494,51 @@ walls:
     why: Manual spreadsheets lack double-entry integrity, timestamped audit trails, and real-time reconciliation, causing management to misprice asset-liability mismatches and fail to detect creeping insolvency until withdrawals freeze.
     proof: "Celsius Examiner Report (Shoba Pillay, Case No. 22-10964 MG): Founded in 2017, Celsius did not begin tracking its balance sheet until May 2021 after confrontation with New Jersey's Bureau of Securities, and then relied on Google Sheets to track firm-wide positions."
     src: https://tw.tradingview.com/news/cointelegraph:1ff68dd3f:0-celsius-had-insufficient-accounting-and-operational-controls-says-examiner/
+  - id: ACCT-289
+    subdomain: ar_collections
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Reviewing weekly Accounts Receivable aging schedules and modeling near-term customer cash inflows
+    forbid: NEVER treat >60-day past-due AR balances as collectible cash in runway models or wait past 90 days to enforce credit holds and collections escalation
+    unless: Government or hospital-system payors with verified clean-claim remittance cycles contractually averaging 75–90 days and zero dispute flags
+    instead: Scrub >60-day invoices out of baseline runway cash unless backed by a confirmed payment date, place delinquent accounts on automated shipment/service credit hold at day 45–60, and escalate unresolved >90-day balances to commercial collections or legal demand immediately
+    why: Invoices past 60 days shift from administrative payment delays to customer liquidity distress or unvoiced product disputes; counting them as cash masks impending bad-debt write-offs and starves working capital while recovery odds decay every week
+    proof: Commercial Law League of America (CCAA/CLLA) and B2B credit aging benchmarks show collectibility drops from 90–99% (current–30d) to 60–85% at 61–90 days and plunges to <=50% past 90 days, with full recovery probability falling by roughly one-third or more once past 90 days
+    src: https://www.metcredit.com/blog/impact-of-aging-accounts-receivable-on-collectability-of-debt-over-time/
+  - id: ACCT-296
+    subdomain: accrual_reversals
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Booking unbilled month-end vendor estimates or processing incoming supplier bills in an ERP with automated Goods Received Not Invoiced (GRNI/RNI) tracking
+    forbid: NEVER post manual month-end expense accruals without an automated Day-1 reversal date, or pay PO-backed vendor invoices as Non-PO vouchers bypassing GRNI clearing
+    unless: Automated perpetual ERP accrual engine where receiving logs auto-reverse upon 3-way matched vendor bill posting with zero manual journal overlays
+    instead: Require mandatory Day-1 auto-reversal on every manual accrual journal, restrict manual accruals to non-PO services, enforce strict 3-way PO matching in AP, and clear aged >60-day GRNI lines every close
+    why: Leaving manual accruals unreversed or paying a PO-received shipment as a Non-PO bill hits the expense/COGS line twice—inflating costs in Month 1/2 while leaving dead phantom liabilities rotting on the Balance Sheet
+    proof: Cetec ERP and Parisa Global Advisory close audits document double-booked OpEx/COGS and lingering >60–90-day phantom GRNI liabilities whenever manual accruals lack Day-1 reversals or AP pays PO deliveries as Non-PO bills
+    src: https://cetecerp.com/blog/finance/goods-received-not-invoiced-grni-reconciling-accrued-liabilities/
+  - id: ACCT-299
+    subdomain: inventory_cutoff
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Closing monthly or quarterly books for a product, manufacturing, or distribution business holding physical inventory
+    forbid: NEVER let warehouse shipping and receiving logs drift out of sync with period-end GL postings or book revenue before contractual FOB title transfer
+    unless: Pure software or service business carrying zero physical inventory, WIP hardware, or fulfillment shipments
+    instead: Reconcile the final period-end receiving log and shipping manifest directly against Inventory, AP/GRNI, AR, and Revenue in close week, booking goods in transit strictly according to contractual FOB shipping/destination terms regardless of invoice arrival date
+    why: Even a two-day timing mismatch between physical dock movement and GL invoice entry shifts revenue and COGS across months—falsifying gross margins, distorting inventory valuation, and triggering external audit cutoff failures
+    proof: Parisa Global Advisory close cutoff audits show misaligned receiving/shipping manifests cause artificial period-to-period swings in COGS and gross margin (booking sales before dock shipment or receiving inventory without AP accruals), driving material audit adjustments
+    src: https://parisaglobaladvisory.com/cutoff-errors-month-end-close-causes-fixes/
   - id: ACCT-112
     subdomain: password_policy_audit_compliance
     tier: B
@@ -2454,6 +2574,21 @@ walls:
     why: Granting options off a stale peak-cycle 409A forces new hires to take underwater strike prices with inflated exercise costs and zero equity gain until the company surpasses the old valuation, eroding retention and morale.
     proof: Carta Q1 2023 409A Trends Report (Peter Walker) showing 23% of all 409As—and 45% of Series D 409As—dropped relative to prior valuations, nearly 4x the early-2021 rate.
     src: https://carta.com/data/trends-409a-valuations-2023/
+  - id: ACCT-298
+    subdomain: spend_controls
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Processing voluntary or involuntary employee terminations in companies where teams buy SaaS tools on individual or virtual corporate cards
+    forbid: NEVER sign off on an employee offboarding purely on IT SSO/email revocation without Finance auditing and cancelling corporate/virtual card SaaS subscriptions tied to that user
+    unless: Strict centralized procurement environment where corporate cards block all software MCCs and 100% of SaaS apps mandate SCIM/SAML SSO provisioning tied to HRIS termination
+    instead: Gate final offboarding sign-off on a Finance card-spend review pulling 12 months of recurring charges per user, cancelling orphaned seats or transferring billing ownership onto managed virtual cards with named active owners and spend caps
+    why: "Department-expensed SaaS tools bypass central IT directories, creating dual leaks: permanent recurring cash bleed from auto-renewing ghost licenses and unmonitored post-termination data access backdoors"
+    proof: "Controllers Council and Costloop SaaS offboarding analyses show non-SSO department tools billed to corporate cards silently auto-renew indefinitely as 'ghost seats' while retaining active native username/password logins for ex-employees after IT disables email and SSO"
+    src: https://controllerscouncil.org/the-hidden-costs-of-subscription-software-controllers-cfos-need-to-watch/
   - id: ACCT-254
     subdomain: erp_master_data_integrity
     tier: S
@@ -2557,6 +2692,21 @@ walls:
     why: Under IRC §83(b) and Alves v. Commissioner, Section 83 governs all restricted stock even when full FMV was paid upfront; the 30-day statutory clock permits zero extensions or hardship relief, converting future vesting appreciation into recurring ordinary income tax on illiquid shares.
     proof: Alves v. Commissioner, 734 F.2d 478 (9th Cir. 1984) (full $0.10/share FMV paid without 83(b) still triggered ordinary income at vesting) and Kruze Consulting / Clerky 83(b) compliance guides.
     src: https://www.woodllp.com/Publications/Articles/ma/100201a.htm
+  - id: ACCT-288
+    subdomain: segregation_of_duties
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: controller_cfo
+    if: Configuring ERP/AP and banking permissions for a controller, accounting manager, or senior bookkeeper
+    forbid: NEVER grant one controller or bookkeeper combined permissions to create vendors, enter/approve bills, release ACH/wires, and reconcile bank statements
+    unless: Owner-only sole proprietorship with zero employees where the owner personally executes every payment and bank login
+    instead: Split vendor master creation, invoice approval, payment release (dual-approval), and monthly bank reconciliation across separate people—or have an external CPA/owner review raw unopened bank statements and reconcile cash independently
+    why: When one person bridges custody (initiating payments), authorization (creating vendors/approving bills), and recording (reconciling bank statements), they can pay shell vendors under dual-signoff thresholds and scrub discrepancies from the bank rec for decades without detection
+    proof: ACFE 2024 Report to the Nations found lack of internal controls enabled 32% of occupational fraud (control overrides another 19%) and billing schemes hit 22% of cases with $100,000 median loss; Dixon, IL comptroller Rita Crundwell embezzled $53.7M over 22 years (1990–2012) by controlling vendor/disbursement flows and bank reconciliations
+    src: https://www.acfe.com/en-us/-/media/files/acfe/pdfs/rttn/2024/2024-report-to-the-nations.pdf
   - id: ACCT-244
     subdomain: owner_labor_deferred_capex_sde_inflation
     tier: A
@@ -2595,6 +2745,36 @@ walls:
     why: Unreconciled accounts leave cash balances mismatched against bank statements, while missing expense accruals understate true monthly burn rate right before a raise, signaling weak financial controls that halt investor momentum.
     proof: "Kruze Consulting's diligence postmortem notes that stale bank reconciliations, missing accruals (which artificially depress burn right before a raise), and commingled personal card charges raise more diligence questions per dollar than any other bookkeeping error."
     src: https://kruzeconsulting.com/blog/bookkeeping-mistakes-due-diligence/
+  - id: ACCT-290
+    subdomain: month_end_close
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Managing the monthly accounting close calendar and delivering financial reporting packages to leadership
+    forbid: NEVER close monthly books 30 to 45 days late as a post-month batch event or leave prior closed periods unlocked for silent backdated edits
+    unless: Annual statutory audit window where specific year-end tax/audit adjustments are posted into a controlled, documented period 13
+    instead: Run continuous daily/weekly bank and subledger reconciliations, enforce a D-3 cutoff for expense reports and vendor bills with standard accruals, close within 5–10 business days, and hard-lock the period in the ERP immediately after sign-off
+    why: A 30–45 day close lag means pricing, hiring, and burn-rate decisions rely on 6-week-old history, while unlocked historical periods allow silent backdated overrides that destroy audit trails and stakeholder trust in prior-month numbers
+    proof: APQC and FloQast close benchmarks show top-quartile finance teams close in <=4.8 calendar days and median teams in 6.0–6.4 days, whereas bottom-quartile laggards take >=10 to 30+ days, leaving management blind to cash leaks and margin erosion for an entire operating cycle
+    src: https://doublehq.com/blog/month-end-close-process-best-practices/
+  - id: ACCT-291
+    subdomain: ledger_hygiene
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: controller_cfo
+    if: Categorizing founder/owner corporate card charges, vehicle leases, family bills, or unscheduled cash transfers in a closely held company
+    forbid: NEVER bury owner personal expenses or ad-hoc lifestyle draws inside operating P&L accounts like Meals, Travel, or Miscellaneous
+    unless: Explicitly documented accountable-plan business travel/client entertainment supported by contemporaneous itemized receipts and business-purpose logs
+    instead: Reject personal charges onto a dedicated Owner Distribution / Due from Officer balance-sheet account with a 48-hour reimbursement rule for accidental swipes, and restrict owner draws to a scheduled policy gated by minimum cash reserves
+    why: Commingling personal lifestyle spend into operating expense lines corrupts true EBITDA and unit economics, ruins audit readiness during M&A/lender due diligence, masks cash depletion, and risks piercing the corporate liability veil
+    proof: "MNCPA cash-flow governance warnings highlight that unscheduled owner draws and personal charges drain working capital silently behind paper P&L profit; in Koss Corp's $31–34M SEC fraud case, VP of Finance Sujata Sachdeva routed corporate wires directly to pay personal AmEx bills while hiding cash outflows in GL entries"
+    src: https://www.mncpa.org/cash-is-king-10-cash-flow-mistakes/
   - id: ACCT-272
     subdomain: qsbs_irc_1202
     tier: B

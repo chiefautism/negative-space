@@ -3,17 +3,17 @@ title: Product Architecture, UX, Paywalls & Human Factors
 regime: Regime A/B Hybrid — Activation & Retention Metrics + Minimal Criterion (Zero Mode Error / Dark-Pattern Backlash)
 backbone: Problem & Scope -> Onboarding & Paywall -> Core Workflow & Mental Models -> Safety/Mode/Alert Design -> Pricing/Retention UX -> Scale & Feature Discipline
 stats:
-  total: 171
-  diamond_s3: 49
-  code_provable: 4
-  informal_only: 167
-  stpa: {omitted: 58, wrong_regime: 58, bad_timing: 31, overdone: 24}
+  total: 197
+  diamond_s3: 60
+  code_provable: 7
+  informal_only: 190
+  stpa: {omitted: 67, wrong_regime: 70, bad_timing: 33, overdone: 27}
 stages:
   - stage: 01_problem_scope_validation
     title: 1. Problem Selection, Feature Creep & Scope Discipline
     criterion: Core Job Completion, Zero Premature Complexity
-    count: 22
-    diamond_s3: 5
+    count: 32
+    diamond_s3: 11
     walls:
       - id: UX-181
         subdomain: launch_churn_filtering
@@ -71,6 +71,38 @@ stages:
         why: Individual developers love elegant free tools without holding organizational purchasing power, producing high community vanity metrics while enterprise willingness-to-pay remains too low to justify venture capital returns
         proof: RethinkDB (Slava Akhmechet) spent >7 years and raised ~$12M building a beloved open-source real-time JSON database before shutting down in Oct 2016 (team acqui-hired by Stripe) due to dev-tool monetization mismatch
         src: https://rethinkdb.com/blog/rethinkdb-shutdown/
+      - id: UX-230
+        subdomain: stakeholder_critique_and_decision_framing
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: ux_designer
+        if: Presenting mid-to-late-stage product concepts or layout explorations to cross-functional executives, PMs, and engineering leads for alignment or sign-off.
+        forbid: "NEVER walk into a stakeholder design review with 4 or 5 unranked visual directions and ask 'which parts do you like?', inviting executives to stitch together a hybrid."
+        unless: Divergent early-discovery sketching workshops explicitly scoped to explore multiple problem hypotheses before locking a single UX architecture.
+        instead: Present one clear primary recommendation anchored to user/metric constraints, and if showing alternatives (max 2–3), frame them strictly as strategic scope/engineering trade-offs—not aesthetic buffets.
+        why: "When stakeholders treat options like a buffet ('header from C, form from A, nav from B'), conflicting mental models shatter design-system coherence and flood engineering with contradictory acceptance criteria."
+        proof: "Vitaly Friedman (Smart Interface Design Patterns) and Smashing Magazine design critique playbooks show unframed multi-option decks trigger 'stakeholder swirls' and incoherent Frankenstein compromises."
+        src: https://smart-interface-design-patterns.com/articles/stop-stakeholder-cycles/
+      - id: UX-239
+        subdomain: enterprise_discovery
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: product_manager
+        if: "Customer discovery interviews return enthusiastic verbal \"yeses\" for a new B2B product line, or a newly launched v1 product sees flat organic adoption."
+        forbid: DO NOT treat customers verbally confirming they like or would use a concept in isolation as validation to fund a multi-quarter build or a v2 feature-expansion loop.
+        unless: Unless target buyers back verbal enthusiasm with non-refundable pilot deposits, workflow migration commitments, or measurable concierge-MVP usage.
+        instead: "Run Customer Problem Stack Ranking (CPSR) against customers' top competing priorities before building, and halt expansion if v1 lacks pull instead of blaming MVP polish or go-to-market execution."
+        why: "Polite verbal agreement in interviews is a classic false positive when customers aren't forced to rank the pain against top-3 priorities; pot-committed teams then misdiagnose missing urgency as missing features."
+        proof: "Shreyas Doshi (\"Destined to Fail: A B2B Product Management Story\", April 2021, OpinionX) traces how unranked verbal validation traps pot-committed teams into shipping v2 (\"just add X, Y, Z\"), cutting prices, and reorganizing sales before admitting low problem urgency."
+        src: https://www.opinionx.co/blog/shreyas-doshi-cpsr
       - id: UX-145
         subdomain: portfolio_power_law_allocation
         tier: A
@@ -85,6 +117,70 @@ stages:
         why: App portfolio returns obey a steep power law where roughly 15% of apps drive the bulk of MRR; over-iterating on dead launches starves the next rapid ASO bet that actually captures underserved search volume.
         proof: "Across Max Artemov's (@maks6361) 28+ iOS apps (~1,000+ paid subscribers), returns followed a steep power law where ~4 apps drove ~$1,500/month each (plus niche winners like a tree identifier at ~$483/month) while most apps earned negligible amounts; apps flat after 1-2 weeks were left low-maintenance."
         src: https://www.youtube.com/watch?v=vw2Yc4Y1PsU
+      - id: UX-238
+        subdomain: roadmap_governance
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: product_manager
+        if: Presenting quarterly roadmap trade-offs to enterprise sales or executive stakeholders who challenge why an account-specific enhancement was excluded.
+        forbid: NEVER walk B2B sales stakeholders through weighted RICE or scoring spreadsheet formulas to justify why their strategic deal lost prioritization.
+        unless: Unless running an internal product-engineering calibration where every participant shares market-wide accountability rather than single-account quota incentives.
+        instead: "Present fixed capacity allocation buckets (\"portfolio pie\" across features, UX/tech debt, and reliability) and ask stakeholders to propose explicit one-for-one swaps against the top unscheduled items."
+        why: "Enterprise sales reps operate from an account-level incentive and will reverse-engineer visible weights to inflate their deal's score rather than debating market-wide ROI."
+        proof: "Rich Mironov (\"Your Audience's Real Roadmap Questions\", 2017) warns that exposing scoring algorithms to B2B reps—who are trained to unpack and tilt RFP criteria—leads them to game deal-size inputs and question the scheme; he recommends a 20–30% debt/joy pie plus swap framing."
+        src: https://www.mironov.com/roadmapq/
+      - id: UX-243
+        subdomain: experimentation_metrics
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: product_manager
+        if: A fully powered A/B test on a major feature or UI overhaul finishes with statistically flat movement on the Overall Evaluation Criterion (OEC).
+        forbid: "DO NOT roll out a flat, non-significant A/B test result to 100% of users under excuses like \"team morale,\" \"not hurting anyone,\" \"strategic bet,\" or \"future enabler.\""
+        unless: Unless shipping is legally, security-, or accessibility-mandated regardless of conversion or engagement lift.
+        instead: Hold a blameless learning review, keep the variant dark or remove the code, and test a sharper hypothesis in smaller increments if conviction remains.
+        why: Statistical flatness does not prove zero harm in finite-power tests, and shipping flat code locks in permanent maintenance tax and UI bloat that teams rarely roll back later.
+        proof: "Ronny Kohavi (GrowthBook) documents Bing committing ~100 engineers to build a third search pane that tested flat, shipped it anyway as a \"strategic\" move, failed to show value across a full year of follow-on experiments, and had to roll it back at heavy sunk cost."
+        src: https://www.growthbook.io/blog/designing-a-b-testing-experiments-for-long-term-growth
+      - id: UX-246
+        subdomain: feature_lifecycle
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: product_manager
+        if: A mature product accumulates dozens of banners, modals, tooltips, and niche features that clutter navigation and slow down engineering refactors.
+        forbid: NEVER treat legacy conversion placements or low-usage features as untouchable permanent fixtures just because an old A/B test or stakeholder once justified them.
+        unless: Unless a low-frequency capability (e.g., quarterly compliance or audit export) demonstrably anchors high-value enterprise contract renewals.
+        instead: Evaluate conversion and engagement at the end-to-end customer journey level, run periodic sunset audits, and actively remove low-impact features to protect core product focus.
+        why: "Locally winning placements accumulate into global \"conversion pollution\" and codebase drag, making every new workflow slower to build and harder to test cleanly."
+        proof: "Bart Krawczyk (LogRocket) audited 50+ \"test-proven\" conversion entry points and found marketing-style flows held ~70% of placements but only ~30% of revenue—deleting most broke nothing; Ant Murphy documents Grammarly (desktop apps), Spotify Live, and Airbnb Experiences sunsetting offerings to refocus on core value."
+        src: https://www.antmurphy.me/newsletter/why-you-should-remove-features
+      - id: UX-247
+        subdomain: product_strategy
+        tier: A
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: product_manager
+        if: Remote engineers or executives ask the PM to write a comprehensive requirements document first so developers can start coding immediately without discovery overhead.
+        forbid: NEVER author a detailed implementation PRD upfront as a substitute for collaborative discovery between product, design, and engineering.
+        unless: Unless implementing a fixed statutory/regulatory rule or exact API parity task with zero UX, value, or technical uncertainty.
+        instead: De-risk value, usability, feasibility, and viability together with the designer and tech lead using prototypes and spikes first, then write a concise PRD only to record validated decisions.
+        why: Sequential requirements handoffs eliminate the highest-leverage engineering insights during solution design and lock teams into building unvalidated assumptions.
+        proof: "Marty Cagan (SVPG, \"Discovery vs. Documentation\", Aug 2021) warns that sequential PRD-first handoffs in remote teams skip all four upfront risk checks, waste engineering cycles on unvalidated guesses, and turn empowered builders into fatigued ticket-takers."
+        src: https://www.svpg.com/discovery-vs-documentation/
       - id: UX-172
         subdomain: retention_and_activation
         tier: S
@@ -178,6 +274,22 @@ stages:
         why: Absolute stealth prevents external user feedback from exposing fatal technical or UX flaws early, while massive pre-product capital breeds secrecy culture, erratic pivots, and internal talent walkouts
         proof: Clinkle (Lucas Duplan) raised ~$30M in record seed/Series A capital in stealth around ultrasonic mobile payments before physical hurdles, constant pivots (prepaid cards, Treats SDK), and mass employee walkouts ended it by 2016
         src: https://techcrunch.com/2015/12/29/i-know-you-thought-it-was-dead-but/
+      - id: UX-237
+        subdomain: enterprise_discovery
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: product_manager
+        if: A strategic enterprise account or sales lead demands a specific feature (e.g., custom bulk editor, bespoke role, or legacy export) to close or renew a contract.
+        forbid: "DO NOT put a loud enterprise customer's proposed UI solution onto the engineering backlog or commit to a delivery date on a sales call."
+        unless: Unless the buyer funds a strictly isolated, time-boxed professional services deliverable walled off from the core multi-tenant codebase.
+        instead: Diagnose the underlying workflow job behind the request, log it as a raw problem signal, and validate whether at least three distinct target accounts share the same constraint before building a generalized primitive.
+        why: Single-account custom builds look like fast revenue wins but saddle engineering with permanent code forks, degrade UX clarity for the broader market, and rarely generalize to other buyers.
+        proof: "Rethink Lab and Rich Mironov (2017) document how accepting single-account requests as literal specs creates a \"Frankenstein product\" and destroys multi-tenant leverage; Pendo (2019, n=615 apps) found 80% of shipped features end up rarely or never used."
+        src: https://rethinklab.co/blog/how-to-prioritize-customer-feature-requests-without-losing-product-direction
       - id: UX-019
         subdomain: founder_problem_extrapolation_bias
         tier: A
@@ -291,6 +403,38 @@ stages:
         why: "Valve's dedicated demo store pages expose unfinished demos to permanent negative reviews that depress wishlist conversion and crater Next Fest rankings before 1.0 even ships."
         proof: Steamworks docs and Chris Zukowski highlight that standalone demo pages allow permanent public user reviews whereas Steam Playtest runs on a separate review-free appID; Parcel Simulator polished its first 10-20% warehouse slice like a final release before opening its Demo.
         src: https://howtomarketagame.com/2025/08/26/the-demo-effect-from-7000-wishlists-to-42000/
+      - id: UX-251
+        subdomain: product_strategy
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: product_manager
+        if: Evaluating squad productivity in sprint retros or quarterly reviews where stakeholders celebrate how many features or tickets shipped on schedule.
+        forbid: DO NOT measure or reward product squad performance by Jira ticket throughput, story points, or shipping cadence instead of verified customer behavior change.
+        unless: Unless delivering a fixed-scope contractual integration or regulatory deadline where calendar delivery is the binding constraint.
+        instead: Anchor squad goals and retrospectives on measurable customer and business outcomes (activation lift, workflow completion time, cohort retention, or support-ticket drop) rather than release volume.
+        why: Unlike physical factories, software features carry cumulative, permanent maintenance and cognitive-load costs—so high velocity on unvalidated outputs destroys future team speed.
+        proof: "John Cutler (\"Feature Factory\") and Melissa Perri (\"Build Trap\"), analyzed by Product Talk and Console (2026), show how output-driven squads maximize developer utilization while core retention stagnates—compounded by Kohavi & Thomke's (HBR 2017) finding that 80–90% of unvalidated features fail to improve target metrics."
+        src: https://www.console.today/product-management/feature-factory-trap
+      - id: UX-252
+        subdomain: feature_lifecycle
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: product_manager
+        if: "A team proposes adding a \"quick\" secondary workflow, customization toggle, or niche integration simply because engineering estimates it at one sprint."
+        forbid: DO NOT approve any non-essential feature build without explicitly pricing the ongoing engineering, support, and mental-model tax of owning it for years.
+        unless: Unless the feature is explicitly scoped as an isolated, time-boxed experiment with a pre-committed deletion date if adoption misses threshold.
+        instead: Stress-test every new surface against long-term support, migration, and prioritization drag—asking whether the team is willing to explain, maintain, and defend it across future releases.
+        why: Initial build cost is a fraction of lifetime ownership cost; every surviving toggle constrains future architecture, bloats regression testing, and dilutes product coherence.
+        proof: "Shreyas Doshi (\"The Product Builder's True Journey\", Dec 2025) argues builders enter their mature \"second life\" only when they internalize that every shipped feature becomes technical and emotional debt that shackles future choices; Ant Murphy shows minor unused features compound refactor and support costs indefinitely."
+        src: https://shreyasdoshi.substack.com/p/the-product-builders-true-journey
       - id: UX-213
         subdomain: distribution_validation
         tier: S
@@ -305,10 +449,26 @@ stages:
         why: Building without distribution feedback optimizes for imaginary requirements and leaves the founder at launch with zero traffic, zero conversion data, and depleted motivation.
         proof: "Loic Berthelot (Profitable Founder) spent 5 years coding in an incubator (\"the cave\") building failed tools like Emotional Equity for zero audience before partnering with YouTube creators on Minea ($750K MRR) and Drop Magic ($83K MRR in 7 months)."
         src: https://www.profitablefounder.xyz/blog/how-loic-built-drop-magic-to-83k-mrr
+      - id: UX-248
+        subdomain: prd_specification
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: product_manager
+        if: Finalizing a PRD or sprint handoff for a multi-tenant, authenticated, or regionally deployed workflow feature before engineering kickoff.
+        forbid: DO NOT hand engineers a happy-path PRD omitting explicit Non-Goals, session/error fallbacks, RBAC/tier boundaries, and non-functional constraints like latency or data residency.
+        unless: Unless prototyping a disposable internal spike or single-user local script with no auth, persistence, or production SLA.
+        instead: Include mandatory PRD blocks for Explicit Non-Goals/Out-of-Scope, role/tier access rules, empty/expired/error fallbacks, migration impacts, and hard latency/security/residency budgets.
+        why: Engineers can infer happy paths quickly, but undefined permission rules, zero-data/expired states, migration fallbacks, and residency constraints cause the costliest mid-sprint blocks and post-launch incidents.
+        proof: "Docsio's PRD benchmark guide (2026) documents that explicit Non-Goals cut doc length ~30% and kill mid-sprint scope creep, while omitting non-functional specs like EU data residency or expired-session fallbacks blocks regional launches late in the build; Product School (citing YouTube Head of Product Minal Mehta) likewise requires explicit \"Features Out\" and edge-case Q&A."
+        src: https://docsio.co/blog/prd-template
   - stage: 02_onboarding_paywall_activation
     title: 2. Onboarding Flows, Paywalls & Time-to-First-Value
     criterion: Activation %, Trial->Paid %, Day-1 Dropoff
-    count: 47
+    count: 48
     diamond_s3: 22
     walls:
       - id: UX-138
@@ -965,6 +1125,22 @@ stages:
         why: Repeated significance checking under multiple-testing inflates Type-I error and exploits early weekday/high-intent install skew, while tiny effect sizes (5–10% from copy/colors) are mathematically drowned out by binomial variance in low-conversion paywalls.
         proof: Superwall reports that daily peeking at p < 0.05 inflates false-positive rates to ~25–30% and low-volume (<1K views/wk) micro-tests waste 3 months chasing noise; Adapty calculates at 20,000 views and 2% CVR (400 purchases), random noise opens fake 15% lifts, and detecting <10% lifts needs ~500 subscriptions/variant (~25,000 viewers each).
         src: https://superwall.com/blog/how-to-ab-test-a-paywall
+      - id: UX-249
+        subdomain: launch_telemetry
+        tier: A
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: product_manager
+        if: Scoping tickets for a user-facing release where engineering is focused on shipping functional UI before the sprint deadline.
+        forbid: DO NOT treat product analytics event tracking as a post-code afterthought or accept generic untyped events without funnel context and metadata properties.
+        unless: Unless shipping a purely internal backend refactor or static legal copy update with zero user-interaction paths.
+        instead: Specify the exact event taxonomy, required properties (user tier, entry source, error code), and funnel verification checks inside the PRD so telemetry ships and is QA-tested with the feature.
+        why: Retrofitted telemetry misses failure paths and segmentation keys, leaving PMs blind for weeks while waiting for another release cycle—especially on mobile or gated enterprise deployments.
+        proof: "Specky's audit of Pendo benchmarks (2019, 615 apps; 2024, 6,800 apps) emphasizes that incomplete or uninstrumented product areas remain invisible post-launch, preventing teams from diagnosing whether low adoption stems from eligibility, exposure, first use, or broken repeat workflows; Docsio's PRD spec mandates logging every auth fallback event before release."
+        src: https://www.specky.space/blog/why-80-percent-features-never-used
       - id: UX-223
         subdomain: playtesting
         tier: B
@@ -983,8 +1159,8 @@ stages:
   - stage: 03_core_workflow_mental_models
     title: 3. Core UI, Controls, Mental Models & Accessibility
     criterion: Task Completion Time, Zero Affordance Confusion
-    count: 42
-    diamond_s3: 6
+    count: 51
+    diamond_s3: 8
     walls:
       - id: UX-220
         subdomain: zero_defect_packaging_qc
@@ -1046,6 +1222,22 @@ stages:
         why: Exposing node wiring and raw prompt engineering forces domain users to learn ML plumbing instead of getting client-ready output, stalling revenue near zero for years even when the underlying generation model is strong—until replaced by a guided conversational assistant.
         proof: "Piotr Obidowski spent 5 months building a flexible node-based editor for Visualizee and stayed stuck at $100–$150/month for 2 years; ripping out the node editor for a ChatGPT-style assistant (\"Vizzy\") that asks follow-up questions scaled revenue to ~$10K/month ($8K+ MRR)."
         src: https://www.youtube.com/watch?v=TUN8Y8__QGU
+      - id: UX-233
+        subdomain: injection_molding_dfm
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: industrial_designer
+        if: Specifying cosmetic Mold-Tech or VDI surface textures on Class-A vertical or near-vertical sidewalls of an injection-molded plastic part.
+        forbid: NEVER apply bead-blasted, VDI, or leather-grain mold textures to vertical injection-molded walls using standard 1-degree draft without adding texture-depth draft compensation.
+        unless: Polished SPI-A/B optical or smooth surfaces where micro-undercut texture depth is effectively zero, or collapsible/side-action core pulls perpendicular to the textured face.
+        instead: Add +1° of extra draft angle for every 0.001 in (0.025 mm) of texture depth on top of baseline draft—reaching 3° to 10°+ on deep leather grains—or verify texture-vs-draft release with the toolmaker before cutting steel.
+        why: Junior industrial designers often add heavy grain texture late to mask flow lines or sink marks, unknowingly locking the textured skin into etched steel cavities and forcing expensive tool re-machining.
+        proof: Protolabs moldability rules require +1° additional draft per 0.001 in (0.025 mm) of texture depth because etched mold micro-cavities act as undercuts that shred textured plastic during ejection.
+        src: https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/
       - id: UX-024
         subdomain: navigation
         tier: A
@@ -1074,6 +1266,22 @@ stages:
         why: Because un-interacted fields display no error indicators, disabling the Continue button strands users on an unresponsive control with no hint as to what is missing or invalid; disabled submit gates only succeed on minimal single-purpose screens (like password creation) with live checklist feedback.
         proof: "Usability testing observation and Nielsen's \"Visibility of System Status\" heuristic cited in ux.stackexchange.com/questions/73728 (+75/+111 votes)."
         src: https://ux.stackexchange.com/questions/73728/should-form-continue-button-be-disabled-if-validation-is-incomplete
+      - id: UX-229
+        subdomain: rtl_iconography_and_localization
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: ux_designer
+        if: Adapting an icon library, audio/video player, or time-tracking interface for Right-to-Left (RTL) languages such as Arabic, Hebrew, Persian, or Urdu.
+        forbid: DO NOT apply blanket horizontal mirroring (scaleX(-1) or global RTL flip) to media playback controls, timeline scrubbers, or circular clock/timer icons when localizing for Arabic or Hebrew.
+        unless: Linear reading-order navigation arrows, pagination chevrons, and text-aligned progress bars, which must flip to match RTL spatial progression.
+        instead: "Mirror directional UI flow icons (back/forward chevrons, progress sliders, send arrows) while explicitly locking media transport (Play, FF, Rewind) and clockwise timer icons in LTR via dir='ltr'."
+        why: Blanket CSS/SVG mirroring flips Play buttons leftward and turns clocks counter-clockwise, violating universal physical tape-reel and timepiece mental models even for native RTL readers.
+        proof: Google Material Design 3 Bidirectionality specs and SIL/Microsoft RTL guidelines mandate keeping Play/FF/RW (analogous to left-to-right tape travel) and clockwise clock icons unmirrored.
+        src: https://m3.material.io/foundations/layout/bidirectionality-rtl
       - id: UX-067
         subdomain: optional_radio_button_escape_hatch
         tier: A
@@ -1103,6 +1311,70 @@ stages:
         why: Habitual users navigate daily messaging apps via spatial and temporal muscle memory rather than reading UI labels; relocating friend tabs while replacing reverse-chronological sorting breaks automatic motor loops at once and cuts open frequency before re-learning occurs.
         proof: "Snapchat's 2018 global redesign triggered 1.2M+ Change.org petition signatures, slowed Q1 2018 user additions to 4M (just over half of forecast), missed 194.15M DAU (191M actual) and $244.5M revenue ($230.7M actual) estimates, and sent shares down 22% to $10.96."
         src: https://www.theguardian.com/technology/2018/may/02/shares-snapchat-owner-plummet-redesign-hits-results
+      - id: UX-227
+        subdomain: ui_localization_and_content_resilience
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: ux_designer
+        if: Designing responsive UI buttons, cards, navigation tabs, or data tables for a product that may serve non-English locales or variable user-generated data.
+        forbid: "NEVER mock up UI components solely with 2-word English strings like 'Jane Doe' or Lorem Ipsum and ship fixed-width containers without multi-locale stress testing."
+        unless: Single-language internal tools with strictly fixed numeric codes or hard-capped character schemas enforced at the database layer.
+        instead: Populate Figma prototypes with real extreme-length copy, German compound strings (+30–50% expansion), missing-avatar fallbacks, and auto-layout wrapping/truncation rules before handoff.
+        why: Idealized English placeholders hide layout collisions, clipped CTAs, and broken multi-line card alignment that only surface when real database names or localized translations blow past fixed container widths.
+        proof: "Luke Wroblewski's 'Death to Lorem Ipsum' and POEditor localization benchmarks document 30–50% horizontal text expansion when translating concise English UI labels into German or Russian."
+        src: https://www.lukew.com/ff/2071/the-death-of-lorem-ipsum
+      - id: UX-228
+        subdomain: ui_state_completeness
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: ux_designer
+        if: Delivering specs for dashboards, feeds, search views, forms, or lists that fetch asynchronous backend data across varied account maturities.
+        forbid: "NEVER hand off a data-driven screen with only the idealized 'some data' happy-path mockup while leaving empty, skeleton loading, partial, overflow, and network-error states to engineering guesswork."
+        unless: Purely static editorial pages or marketing landing views with zero asynchronous data dependencies or user-generated state transitions.
+        instead: Spec all nine component lifecycle states (Blank, Loading/Skeleton for >1s loads, Empty/Zero-results with recovery CTA, One, Some, Overflow/99+, Error with retry, Valid, Done) in one frame matrix.
+        why: Engineers implement missing states ad hoc under sprint deadlines, creating dead-end blank screens, layout-shifting spinners, and unrecoverable 500 error views on the very first-run surfaces new users see.
+        proof: "Vince Speelman's 'Nine States of Design' (CSS-Tricks) and Nielsen Norman Group's Empty State and Skeleton Screen guidelines require distinct onboarding, zero-search, and >1s skeleton states."
+        src: https://css-tricks.com/the-nine-states-of-design/
+      - id: UX-234
+        subdomain: injection_molding_dfm
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: overdone
+        geo: global
+        role: industrial_designer
+        if: Adding internal stiffening ribs, screw bosses, or stepped mechanical mounts opposite a visible exterior surface of a molded plastic enclosure.
+        forbid: DO NOT design thick structural ribs (>60% of nominal wall), un-cored mounting bosses, or abrupt wall-thickness jumps behind cosmetic A-surfaces in injection-molded parts.
+        unless: Structural foam molding or gas-assisted injection molding specifically engineered to hollow out thick internal sections without surface sink.
+        instead: Keep nominal walls uniform (typically 1–3.5 mm), core out heavy bosses, restrict rib/gusset thickness to 40–60% of the adjoining wall, and taper unavoidable thickness transitions at >=3:1 slope.
+        why: Outer skins freeze against cool mold steel while thick rib/boss intersections stay molten; volumetric shrinkage in the interior core pulls the solidified exterior skin inward into permanent visual dimples.
+        proof: Protolabs uniform-wall guidelines specify keeping ribs within 40–60% of nominal wall thickness and transitions gradual because thicker molten cores shrink late and pull sink-mark dimples or vacuum voids onto A-sides.
+        src: https://www.protolabs.com/resources/design-tips/improving-part-design-with-uniform-wall-thickness/
+      - id: UX-236
+        subdomain: injection_molding_dfm
+        tier: S
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: industrial_designer
+        if: Defining split planes, enclosure seams, and integral cantilever snap-fit latches on multi-part consumer hardware housings.
+        forbid: DO NOT route mold parting lines across smooth Class-A cosmetic faces or place sharp-cornered cantilever snap-fits over predicted weld lines without strain and tolerance-stack verification.
+        unless: Disposable test fixtures or internal non-cosmetic brackets where flash cleanup and loose assembly clearances do not affect function or appearance.
+        instead: "Hide parting lines along sharp chamfers, perimeter steps, or bottom edges; add root fillets (R >= 0.5t), taper snap beams to stay within PP's 3–6% strain limit, and verify mold-flow weld lines and polymer shrinkage stack-ups."
+        why: Parting-line mismatch creates tactile steps and messy flash seams across show surfaces, while ignoring anisotropic resin shrinkage and snap-root stress concentration breaks tabs during first-article assembly.
+        proof: Xometry, NiceRapid, and Ensinger Plastics DFM guides warn parting-line flash/mismatch ruins A-faces while unfilleted snap roots or +/-1.5–2.5% PP shrinkage variance snap latches or prevent housing engagement.
+        src: https://xometry.pro/en-eu/articles/injection-molding-defects/
       - id: UX-003
         subdomain: accessibility_forms
         tier: A
@@ -1415,6 +1687,22 @@ stages:
         why: Telemetry records interaction frequency, not spatial orientation or fallback recovery paths; removing the desktop Start anchor and hiding OS controls in invisible hot corners broke enterprise muscle memory and spiked retraining costs.
         proof: Microsoft removed the Start button in Windows 8 (2012) citing declining Windows 7 Start-menu click telemetry in favor of full-screen Metro UI; enterprise IT skipped deployment (using Classic Shell/Start8 workarounds), forcing a Start button return in Windows 8.1 (2013) and hybrid Start menu in Windows 10 (2015).
         src: https://venturebeat.com/mobile/microsoft-explains-start-button-windows-8?utm_source=dlvr.it&utm_medium=tumblr&amp
+      - id: UX-235
+        subdomain: injection_molding_dfm
+        tier: A
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: industrial_designer
+        if: Designing integral flip-top caps, snap closures, or foldable clamshell cases using polypropylene (PP) or polyethylene (PE) living hinges.
+        forbid: NEVER orient melt gate flow parallel to a polypropylene living hinge axis or omit post-molding warm flexing on thick (>0.5 mm) hinge webs.
+        unless: Single-use tamper-evident breakaway straps or rigid polycarbonate/ABS enclosures using separate mechanical pin hinges.
+        instead: Gate the mold so polymer flow crosses perpendicular to the hinge bend line, keep web thickness around 0.25–0.5 mm with smooth flow-in radii, and flex hinges immediately while still warm from ejection.
+        why: Parallel flow aligns polymer chains along the crease rather than across it, causing the hinge to delaminate, stress-whiten, and snap after just a handful of openings.
+        proof: Protolabs living-hinge engineering guides show perpendicular melt flow aligns semi-crystalline PP chains across the 0.25–0.5 mm hinge web, yielding millions of flex cycles instead of immediate stress-whitening fracture.
+        src: https://www.protolabs.com/resources/blog/living-hinge-basics-for-injection-molding/
       - id: UX-045
         subdomain: forms
         tier: B
@@ -1487,6 +1775,38 @@ stages:
         why: When everything on the page is emphasized equally, nothing stands out—overwhelming visitors without a clear visual hierarchy or entry focal point and failing the screen test.
         proof: "NNgroup (\"Homepage Design: 4 Common Mistakes\") recommending a visual hierarchy screen test because equal emphasis across competing homepage elements overwhelms users."
         src: https://www.youtube.com/watch?v=lSwwFqWqZqQ
+      - id: UX-231
+        subdomain: perceived_performance_and_loading_ux
+        tier: B
+        surprisal: 2
+        scope: craft
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: ux_designer
+        if: Designing loading feedback for fast local filters, modal toggles, button submissions, or cached API responses that resolve in well under 1 second.
+        forbid: DO NOT deploy animated skeleton screens on sub-second UI transitions or inline button actions where a simple spinner or instant state transition suffices.
+        unless: Slow-network (>1s) initial page loads of predictable, multi-block feeds, dashboards, or search result grids where skeletons prevent layout shift.
+        instead: Reserve skeleton screens strictly for full-page or content-heavy card/feed layouts taking longer than 1 second to load, and use inline spinners or disabled states for micro-interactions.
+        why: Flashing gray skeleton boxes for 200–400 ms reads to users as a jittery layout glitch, making fast interactions feel slower and more broken than a clean transition or quiet spinner.
+        proof: "Nielsen Norman Group's 'Skeleton Screens 101' research establishes skeletons reduce perceived wait time on >1s predictable layouts while flashing skeletons under 1s increases visual noise and perceived latency."
+        src: https://www.nngroup.com/articles/skeleton-screens/
+      - id: UX-232
+        subdomain: injection_molding_dfm
+        tier: S
+        surprisal: 1
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: industrial_designer
+        if: Modeling any rigid plastic housing, rib, boss, or internal pocket intended for hard-steel or aluminum injection molding.
+        forbid: DO NOT release injection-molded enclosure CAD with zero-draft (0 degree) vertical walls parallel to the mold pull direction.
+        unless: Soft elastomeric materials (low-durometer TPE/silicone) engineered to flex off shallow undercuts, or post-molded CNC secondary machining operations.
+        instead: Apply baseline draft angles on every vertical face perpendicular to the parting line (at least 0.5° minimum, targeting 1° per inch of cavity depth and 0.5°–1° on internal ribs/bosses).
+        why: Molten thermoplastic shrinks tightly onto steel core pins as it cools; without taper, the part binds along the entire pull stroke, tearing cosmetic surfaces or jamming inside the mold cavity.
+        proof: Protolabs injection molding DFM standards mandate >=0.5° minimum and 1° per inch of cavity depth to prevent part seizure, drag scuffs, stress-whitening, and ejector-pin cracking.
+        src: https://www.protolabs.com/resources/design-tips/improving-part-moldability-with-draft/
       - id: UX-224
         subdomain: form_input_validation
         tier: B
@@ -1802,8 +2122,8 @@ stages:
   - stage: 05_dark_patterns_trust_retention
     title: 5. Dark Patterns, Habit Loops, Churn UX & Platform Rules
     criterion: Regulatory Compliance, Organic Retention, Zero Trust Collapse
-    count: 26
-    diamond_s3: 5
+    count: 32
+    diamond_s3: 8
     walls:
       - id: UX-171
         subdomain: pricing_and_retention
@@ -1846,6 +2166,39 @@ stages:
         why: Users hesitate to enter payment details when they fear forgetting a hidden auto-renewal; explicit cancellation clarity lowers perceived commitment risk and expands trial starts more than reminder-driven cancels shrink conversions.
         proof: "Blinkist (growth lead Jaycee Day, Sub Club): redesigning 7-day trial onboarding and reminder copy to transparently explain how and when to cancel increased trial starts by 23%."
         src: https://subclub.com/episodes/how-ethical-design-at-blinkist-led-to-23-growth-jaycee-day
+      - id: UX-241
+        subdomain: experimentation_stats
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: python_math_sim
+        stpa: wrong_regime
+        geo: global
+        role: product_manager
+        if: "Reviewing experiment readouts showing p < 0.05 (or \"99% confidence\") on one secondary metric among multiple tracked funnel KPIs."
+        forbid: DO NOT interpret (1 - p-value) as the probability a feature lift is real, and DO NOT declare victory on one significant metric out of several unadjusted KPIs.
+        unless: Unless running explicitly labeled exploratory telemetry solely to generate hypotheses for a dedicated confirmatory follow-up test.
+        instead: Pre-register a single Overall Evaluation Criterion (OEC) before launch, apply multiple-comparisons corrections if several primary metrics are required, and estimate False Positive Risk using historical win rates.
+        why: "Because 80–90% of product ideas have zero or negative real effect, Bayes' rule makes nominal p-values dangerously optimistic when base rates are low or multiple metrics are shopped post-hoc."
+        proof: "Ronny Kohavi & Luke Sonnet (GrowthBook) report true win rates of 8% at Airbnb Search, 10% at Booking.com/Netflix/Google Ads, and 15% at Bing: at a 10% base rate (one-sided alpha=0.025, 80% power), False Positive Risk is ~22% (~1 in 5 \"wins\" are false), and testing 3 unadjusted decision metrics lifts alpha from 5% to ~14.3%."
+        src: https://www.growthbook.io/blog/lessons-learned-from-ronny-kohavi-and-luke-sonnet-running-trustworthy-experiments
+      - id: UX-245
+        subdomain: lifecycle_retention
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: product_manager
+        if: Reviewing monthly or quarterly business dashboards where aggregate revenue, total MAU, or overall conversion is green and trending upward.
+        forbid: DO NOT report or trust an aggregate top-line growth metric as proof of product health without decomposing it into new-acquisition versus renewal/expansion streams.
+        unless: Unless tracking a brand-new product in its first 30 days with only a single initial user cohort.
+        instead: Split every headline KPI into at least three underlying cohort streams (e.g., new sales, renewals, and expansion; or new vs. tenured cohorts) on every recurring review.
+        why: Strong renewal waves or legacy cohort inertia hide acquisition and Day-1 activation failures for months, delaying intervention until the lag hits headline revenue.
+        proof: Bart Krawczyk (LogRocket) recounts owning revenue for a 100M+ MAU product where green aggregate revenue dashboards triggered months of celebrations while new subscriptions collapsed underneath—forcing an avoidable crisis once renewal momentum wore off.
+        src: https://blog.logrocket.com/product-management/goodharts-law-product-metrics/
       - id: UX-102
         subdomain: renewal_receipt_churn_trigger
         tier: A
@@ -1874,6 +2227,23 @@ stages:
         why: Blind one-click cancellations silently hide fixable onboarding misunderstandings, misconfigured features, or mismatched plan tiers—depriving the team of direct save opportunities and the diagnostic data required to break below the 3%-5% churn band.
         proof: "In Baremetrics' 'Operation Churn Reduction', Josh Pigford removed self-serve cancellation and spoke with every canceling customer to fix onboarding and pricing friction, cutting user churn 68% (from 10% to 3%) and revenue churn 63% (from 13% to 5%)."
         src: https://baremetrics.com/blog/how-we-reduced-churn
+      - id: UX-242
+        subdomain: experimentation_stats
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: code_provable
+        harness: monte_carlo_quant
+        stpa: wrong_regime
+        geo: global
+        role: product_manager
+        if: Designing or analyzing an A/B test on a downstream checkout modal, onboarding step, or feature that only a subset of site visitors ever reaches.
+        forbid: NEVER compute experiment power using total site traffic instead of triggered users, and NEVER ship any experiment with an unresolved Sample Ratio Mismatch (SRM).
+        unless: Unless the change genuinely executes on entry for 100% of bucketed users and passes SRM verification cleanly at p >= 0.001.
+        instead: Calculate MDE (<=5% relative) strictly on the triggered population that actually sees the change, and run a chi-square SRM test (threshold p < 0.001) before trusting any conversion metric.
+        why: Unexposed users dilute real signals while underpowered triggered cohorts wildly exaggerate noise; meanwhile, even tiny allocation skews usually indicate broken logging, crashes, or bot bias.
+        proof: "Kohavi & Sonnet (GrowthBook) audited a published \"44.8% lift / 54,000 users per variant\" test whose triggered sample was actually 300 users (176 vs 124)—yielding ~7% power, 5x effect inflation, 87% FPR, and SRM p=0.0027; Microsoft saw SRM in 6% of mature tests, and a 0.497/0.503 Bing split (p=2e-10) proved to be bot skew."
+        src: https://www.growthbook.io/blog/lessons-learned-from-ronny-kohavi-and-luke-sonnet-running-trustworthy-experiments
       - id: UX-001
         subdomain: dark-patterns
         tier: S
@@ -1950,6 +2320,23 @@ stages:
         why: Existing users treat previously free workflows as a baseline entitlement and reject retroactive paywalls with backlash and churn, forcing founders to keep legacy features free forever and restrict paywalls strictly to newly built, user-requested capabilities.
         proof: "An Nayal (Flamme, -VlJIgj6gM4) launched with zero monetization, nearly ran out of cash, and hit user backlash trying to paywall existing features (\"if you give something for free and you ask them to pay later, people are not happy\"), forcing a pivot to paywall only newly requested features."
         src: https://www.botsi.com/blog/price-power-an-nayal-flamme-retention-tiktok
+      - id: UX-240
+        subdomain: experimentation_stats
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: code_provable
+        harness: monte_carlo_quant
+        stpa: bad_timing
+        geo: global
+        role: product_manager
+        if: "Checking an active A/B experiment dashboard daily and spotting p < 0.05 (or \"95% chance to beat control\") days or weeks before reaching the planned sample size N."
+        forbid: NEVER stop a fixed-horizon A/B test early or ship a winning variant based on daily dashboard p-value spikes before hitting the pre-calculated sample size.
+        unless: Unless a pre-defined safety guardrail trips due to severe crashes, latency degradation, or payment failures requiring immediate rollback.
+        instead: Pre-commit to the required sample size from an upfront power calculation and wait until N is reached, or use formal sequential testing (mSPRT / alpha-spending) with corrected significance boundaries.
+        why: "Standard frequentist p-values assume a single fixed-horizon check; peeking daily turns random noise fluctuations into repeated significance rolls and exaggerates apparent lift via winner's curse."
+        proof: Evan Miller (2010) demonstrates that continuous peeking up to 150 observations inflates a nominal 5% false-positive rate to 26.1% (and 10 peeks requires 1.0% reported significance for 5% true alpha); Kohavi & Sonnet (GrowthBook) show 2 weeks plus 2 weeks daily peeking raises 5% Type I error to ~17%.
+        src: https://www.evanmiller.org/how-not-to-run-an-ab-test.html
       - id: UX-021
         subdomain: multiplayer product loops
         tier: A
@@ -2086,6 +2473,22 @@ stages:
         why: Locking out active subscribers the moment a background charge fails destroys habit momentum and stops them from ever seeing an in-app dunning prompt to fix an expired card during the 60-day store retry window.
         proof: "RevenueCat engineering guidance & State of Subscription Apps: Apple runs automated billing retries for up to 60 days and recommends up to 28-day Billing Grace Periods to keep users active while ~15.2% of App Store cancellations stem from billing issues."
         src: https://www.revenuecat.com/blog/engineering/implementing-ios-subscription-grace-periods/
+      - id: UX-244
+        subdomain: experimentation_metrics
+        tier: A
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: product_manager
+        if: Setting team OKRs or evaluating a monetization, notification, or UI change after an initial 1-to-2 week spike in clicks, queries, or paywall conversions.
+        forbid: NEVER optimize a short-term engagement or conversion KPI without a paired counter-metric guardrail and a multi-week window to outlast novelty effects.
+        unless: Unless evaluating a strictly ephemeral seasonal promotion intentionally running under 14 days with zero long-term retention dependency.
+        instead: Pair every target metric with an explicit counter-metric (e.g., basket size, user satisfaction rating, refund rate, 6-month retention) and run across full weekly cycles until novelty settles.
+        why: "Goodhart's Law turns unguarded proxy KPIs into targets that reward degrading user value, while 1–2 week readouts mistake transient novelty spikes for habitual product adoption."
+        proof: "Kohavi cites a Bing ranking bug returning poor results that jumped queries +10% and ad revenue +30% from frustrated re-querying; Bart Krawczyk (LogRocket) recounts stricter content metering winning a 2-week test while decaying retention over 6 months, and pairing store visits with basket size in Poland's largest convenience-store app."
+        src: https://blog.logrocket.com/product-management/goodharts-law-product-metrics/
       - id: UX-056
         subdomain: subscription_phone_only_cancellation_obstruction
         tier: B
@@ -2134,6 +2537,22 @@ stages:
         why: Alarmist stock warnings combined with low integers trigger acute stockout anxiety and impair rational sizing or feature checks; when the same static count persists across variants or restocks, users recognize the fake scarcity and experience elevated return rates.
         proof: "yamanalab/ec-darkpattern dataset.tsv page_id 1615 (\"Almost gone! Only 3 left In Stock\", Scarcity)"
         src: https://github.com/yamanalab/ec-darkpattern/blob/master/dataset/dataset.tsv
+      - id: UX-250
+        subdomain: lifecycle_retention
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: product_manager
+        if: A new feature rolls out to 100% of users, launch marketing goes live, and the squad prepares to move straight onto the next roadmap epic.
+        forbid: DO NOT close an initiative or declare launch success on General Availability day without a scheduled 30-day cohort retention and funnel check-in.
+        unless: Unless shipping a one-time mandatory data migration or account-closure utility designed for single-use completion.
+        instead: Keep the epic open until a scheduled Day-14/Day-30 post-launch review evaluates eligibility, exposure, first use, and repeat cohort retention against the pre-registered PRD measurement window.
+        why: Launch-day announcement spikes mask whether users return after initial curiosity; skipping the 30-day cohort review creates a post-launch black hole where dead features accumulate unchecked.
+        proof: "Pendo's 2024 benchmark across 6,800 customers found just 6.4 of every 100 features drive 80% of click volume (15.6% best-in-class), and Pendo (2019, n=615) found 80% of tagged features are rarely or never used when teams skip post-launch repeat-use diagnosis; Docsio's PRD template requires fixing a 30-day post-GA evaluation window upfront."
+        src: https://www.specky.space/blog/why-80-percent-features-never-used
   - stage: 06_platform_mobile_ecosystem
     title: 6. Mobile/Cross-Platform UX, App Store Rules & Speed
     criterion: Crash-Free %, Review Rejection Risk, Session Velocity

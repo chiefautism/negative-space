@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Surgery, Anesthesia & Diagnostics
 focus: Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis
 stats:
-  total: 220
+  total: 256
   code_provable: 2
-  informal_only: 218
-  diamond_s3: 31
+  informal_only: 254
+  diamond_s3: 43
 walls:
   - id: SURG-257
     subdomain: radiotherapy_treatment_planning
@@ -339,6 +339,141 @@ walls:
     why: Weak A subgroups such as AwB carry ABO glycosyltransferase substitutions that reduce A-antigen density below STAT serologic detection on some draws; allocating the donor as Group B to a Group B recipient risks ABO-incompatible rejection against cryptic A antigen.
     proof: A 2025 OPTN laboratory case report (PMC13158325) details a 58-year-old female organ donor typed as AB RhD+ in Lab 1 (1+ to 2+ anti-A, anti-A1) and B RhD+ across four draws in Lab 2; RT-PCR confirmed an AwB genotype/phenotype, requiring AB allocation (OPO discrepancy rate 0.04% over 3 years).
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC13158325/
+  - id: SURG-331
+    subdomain: pulse_oximetry_dyshemoglobins
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: A patient exhibits refractory central cyanosis or chocolate-colored blood after topical anesthetics, nitrites, or dapsone while standard SpO2 hovers around 82-88%
+    forbid: DO NOT interpret an SpO2 stubbornly stuck near 85% despite 100% O2 as mild hypoxemia when the patient is severely cyanotic or exposed to benzocaine, dapsone, or nitrites.
+    unless: True pulmonary shunt with verified normal co-oximetry MetHb fraction (<1.5%), where standard SaO2 genuinely sits in the mid-80s.
+    instead: Check for a saturation gap between standard SpO2 and calculated ABG SaO2, send a direct co-oximetry blood gas panel for MetHb%, and prepare methylene blue per toxicology protocol.
+    why: Because oxidized ferric (Fe3+) heme absorbs red and infrared wavelengths equally, rising methemoglobin forces the pulse oximeter ratio toward a fixed asymptote near 85%—causing the monitor to dangerously overestimate saturation in crashing hypoxia and underestimate it once oxygen is supplemented.
+    proof: Deranged Physiology Chapter 344 (Co-oximetry) demonstrates that methemoglobin absorbs light equally at 660 nm and 940 nm, locking standard dual-wavelength SpO2 readings around 85% (82-88%) regardless of whether true arterial oxygenation is 100% or crashing below 50%.
+    src: https://derangedphysiology.com/main/required-reading/intensive-care-procedures/Chapter-344/co-oximetry
+  - id: SURG-335
+    subdomain: cardiogenic_pulmonary_edema
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: A patient presents with sudden severe dyspnea, diffuse rales, frothy sputum, and extreme hypertension (SBP >180-200 mmHg) from Sympathetic Crashing Acute Pulmonary Edema (SCAPE)
+    forbid: NEVER give routine crystalloid fluid boluses, rely on low-dose 10 mcg/min nitro drips, or reflexively push furosemide as sole therapy in hypertensive flash pulmonary edema (SCAPE).
+    unless: Right ventricular infarction, severe aortic stenosis, recent PDE-5 inhibitor use (sildenafil/tadalafil), or hypotensive cardiogenic shock where high-dose nitrates can cause fatal collapse.
+    instead: Start NIV/BiPAP immediately (titrating PEEP rapidly to 10-12+ cmH2O) and administer high-dose nitroglycerin (e.g., 400-800 mcg SL/IV bolus followed by 100-200 mcg/min infusion titrated up rapidly) under continuous bedside BP monitoring.
+    why: Adding crystalloids spikes pulmonary hydrostatic pressure into drowning alveoli, and reflexive loop diuretics can worsen renal hypoperfusion in a euvolemic patient whose blood is trapped centrally; only high PEEP plus arterial-dose nitroglycerin breaks the afterload-catecholamine feedback loop.
+    proof: "REBEL EM's SCAPE protocol ('High-Dose vs Low-Dose Nitro') explains that SCAPE is splanchnic-to-pulmonary fluid maldistribution driven by extreme SVR, not total volume overload; low-dose nitro (10-20 mcg/min) only venodilates, whereas high-dose nitro achieves arterial afterload reduction."
+    src: https://rebelem.com/sympathetic-crashing-acute-pulmonary-edema-high-dose-vs-low-dose-nitro/
+  - id: SURG-336
+    subdomain: geriatric_trauma_hemodynamics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: Assessing an older adult (>65 years) after a fall, MVC, or infection whose home baseline BP is 160-180 mmHg or who takes beta-blockers/calcium channel blockers
+    forbid: "NEVER treat a 'textbook normal' 120/80 mmHg blood pressure and heart rate of 80 bpm as reassuring in an elderly trauma or sepsis patient with chronic hypertension."
+    unless: Verified baseline normotension in a healthy older adult without antihypertensive therapy and completely normal perfusion markers (warm extremities, normal lactate, baseline mentation).
+    instead: Treat SBP <110 mmHg or a >30-40 mmHg drop from home baseline as relative shock, immediately check lactate, skin mottling, and capillary refill, and maintain a low threshold for trauma-team activation.
+    why: Elderly autoregulation curves shift rightward; a 120/80 reading in someone who lives at 175/95 represents a 55 mmHg perfusion drop, and beta-blockers prevent the expected tachycardia—lulling clinicians into under-triaging lethal occult bleeding or sepsis.
+    proof: "JEMS ('Complexities of Geriatric Trauma Patients') documents that chronic hypertensives experience organ hypoperfusion at 'normal' 120/80 mmHg pressures, while blunted beta-adrenergic responsiveness and nodal medications mask compensatory tachycardia."
+    src: https://www.jems.com/patient-care/emergency-trauma-care/complexities-of-geriatric-trauma-patients/
+  - id: SURG-339
+    subdomain: airway_ventilation_mechanics
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: paramedic
+    if: Ventilating a cardiac arrest patient via bag-valve-mask or advanced airway during ongoing chest compressions
+    forbid: NEVER squeeze the BVM rapidly (>10-12 breaths/min) or over-deliver tidal volume during cardiac arrest CPR out of adrenaline rush.
+    unless: Severe metabolic acidosis (e.g., salicylate overdose) post-ROSC requiring targeted minute ventilation guided by blood gas pH rather than arrest-rate compression physiology.
+    instead: Deliver 1 breath every 6 seconds (10 breaths/min with an advanced airway) over 1 second using just enough volume for visible chest rise (~400-600 mL), using a metronome or inline ventilation-rate feedback.
+    why: During CPR, positive-pressure breaths raise intrathoracic pressure and physically squeeze the vena cava shut; bagging at 25-30/min prevents right-heart filling between compressions, starving the coronary arteries and brain even when compressions are textbook.
+    proof: Aufderheide et al. (Resuscitation / PubMed 20103539) and JEMS resuscitation studies proved EMS crews routinely hyperventilated arrest patients (averaging >20-30 breaths/min), elevating intrathoracic pressure, blocking venous return, and cutting coronary perfusion pressure and survival.
+    src: https://pubmed.ncbi.nlm.nih.gov/20103539/
+  - id: SURG-340
+    subdomain: airway_capnography
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: Confirming endotracheal tube placement immediately after laryngoscopy in a patient who received prior BVM bagging or recently drank carbonated beverages
+    forbid: NEVER declare endotracheal tube placement confirmed from 1-3 transient capnography blips or colorimetric color flicker without at least 4-6 sustained square-wave ETCO2 breaths.
+    unless: Confirmed cardiac arrest with zero pulmonary blood flow can yield low ETCO2 (<10 mmHg), though a complete flatline still mandates immediate visual/laryngoscopic tube verification.
+    instead: "Require continuous waveform capnography showing >=4-6 consistent square-wave tracings; if waveforms shrink sequentially or flatten ('no trace = wrong place'), pull the tube immediately and re-oxygenate."
+    why: Seeing two initial CO2 spikes tricks teams into taping an esophageal tube while stomach gas washes out; by the time the waveform decays to zero 30 seconds later, severe hypoxemia and gastric inflation are already underway.
+    proof: "Don't Forget the Bubbles ('A Beginner's Guide to Capnography') and LITFL capnography interpretation note that esophageal intubation can yield 2-5 rapidly diminishing CO2 waveforms from gastric CO2 (ingested soda or prior BVM insufflation) before flatlining."
+    src: https://dontforgetthebubbles.com/a-beginners-guide-to-capnography/
+  - id: SURG-349
+    subdomain: malignant_hyperthermia
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Noticing marked masseter muscle spasm preventing mouth opening right after administering succinylcholine while volatile agents are planned or running.
+    forbid: "NEVER dismiss 'jaws of steel' masseter muscle rigidity after succinylcholine as routine fasciculation stiffness or proceed casually with volatile anesthesia."
+    unless: Isolated transient mild jaw tone without whole-body rigidity or hypermetabolism requires close observation rather than immediate dantrolene bolus, though triggers must still be avoided.
+    instead: Immediately discontinue triggering agents (switch to clean TIVA/non-triggering maintenance), call for the MH cart/dantrolene readiness, monitor EtCO2, core temperature, and CK/myoglobinuria closely, and evaluate aborting elective surgery per MHAUS protocol.
+    why: Pathologic masseter spasm signals abnormal sarcoplasmic reticulum calcium release in susceptible skeletal muscle; continuing volatile anesthetics on top of it accelerates a fulminant hypermetabolic crisis.
+    proof: "MHAUS clinical recommendations identify true Masseter Muscle Rigidity ('jaws of steel' distinct from transient mild jaw tone) as an early harbinger of acute Malignant Hyperthermia and severe rhabdomyolysis."
+    src: https://www.mhaus.org/healthcare-professionals/mhaus-recommendations/masseter-muscle-rigidity-definition-relationship-to-malignant-hyperthermia-and-management/
+  - id: SURG-350
+    subdomain: malignant_hyperthermia
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Observing a subtle or steadily creeping rise in end-tidal CO2 accompanied by rising minute ventilation demand, sinus tachycardia, or warm soda lime during triggering anesthesia.
+    forbid: DO NOT wait for a spiking core body temperature before treating an unexplained, relentlessly climbing EtCO2 and tachycardia under volatile anesthesia.
+    unless: When the EtCO2 rise plateaus and resolves promptly after correcting hypoventilation, ventilator valve malfunction, or laparoscopic insufflation absorption.
+    instead: Rule out hypoventilation/CO2 insufflation instantly, and if EtCO2 keeps climbing despite increased minute ventilation, immediately call an MH crisis, shut off volatile vapors, hyperventilate with 100% O2 at high flows, and administer dantrolene early.
+    why: Waiting for fever guarantees delayed dantrolene administration; hyperthermia is the downstream consequence of uncontrolled ATP hydrolysis and rhabdomyolysis, not the opening bell.
+    proof: StatPearls/MHAUS MH clinical guidance stresses that hypercarbia (rising EtCO2) and tachycardia are early metabolic signs of Malignant Hyperthermia, whereas hyperthermia is frequently a late sign appearing after severe cellular injury is underway.
+    src: https://www.ncbi.nlm.nih.gov/books/NBK430828/
+  - id: SURG-356
+    subdomain: laparoscopic_entry
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surgeon
+    if: Seeing pulsatile bright-red blood through the trocar/Veress lumen or sudden profound hypotension immediately after blind primary laparoscopic entry.
+    forbid: NEVER pull out a Veress needle or primary trocar immediately if you suspect a retroperitoneal major vessel puncture during laparoscopic entry.
+    unless: Trivial abdominal-wall epigastric vessel bleeding clearly localized superficial to the peritoneum and controllable with bipolar/suture under direct vision.
+    instead: Leave the offending trocar or needle strictly in situ to maintain temporary tamponade and mark the track, alert anesthesia to activate massive transfusion, and perform an immediate midline laparotomy for proximal and distal vascular control.
+    why: Panic-pulling the trocar turns a controlled, localized puncture into torrential retroperitoneal hemorrhage while erasing the visual guide to exactly which vessel wall was breached.
+    proof: Laparoscopic entry safety reviews (PMC9830560) emphasize that retroperitoneal major vessels (aorta, IVC, iliacs) sit just centimeters beneath the umbilicus; withdrawing the instrument releases tamponade and triggers uncontained exsanguination.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC9830560/
+  - id: SURG-364
+    subdomain: canine_emergency_gdv
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Triaging a deep-chested dog presenting with non-productive retching, abdominal tympany, hypersalivation, and tachycardia/poor pulses
+    forbid: NEVER place primary shock-resuscitation IV catheters in the lateral saphenous veins of a dog with suspected Gastric Dilatation-Volvulus (GDV) or delay gastric decompression for radiography
+    unless: If a calm, hemodynamically stable dog has equivocal abdominal distension, rapid right-lateral radiography may follow initial cephalic catheterization and stabilization
+    instead: Immediately place two large-bore (14-18G) cephalic or jugular IV catheters above the diaphragm, start isotonic crystalloid shock boluses (up to 90 mL/kg titrated to perfusion) concurrently with percutaneous trocarization or orogastric decompression, and only then shoot a right lateral abdominal radiograph
+    why: "A twisted, gas-filled stomach acts like a vascular tourniquet across the caudal vena cava: saphenous boluses pool in the pelvis instead of reaching the right atrium, and sending a hypotensive GDV dog straight to X-ray without decompression causes obstructive cardiac arrest."
+    proof: "DVM360 and Today's Veterinary Practice GDV stabilization protocols explain that the distended stomach compresses the caudal vena cava and portal vein, trapping hindlimb saphenous fluids below the abdomen while un-decompressed patients arrest on the X-ray table; a right lateral radiograph reveals the diagnostic craniodorsal 'double-bubble' pylorus."
+    src: https://todaysveterinarypractice.com/gastroenterology/gastric-dilatation-volvulus-stabilization-surgery/
   - id: SURG-316
     subdomain: fibrin_sheath_air_embolism
     tier: A
@@ -350,6 +485,51 @@ walls:
     why: A rigid endothelialized fibrin sheath forms around indwelling catheters and splints open a persistent dermis-to-vein fistula even after catheter extraction and head-down positioning, admitting breath-synchronous venous air bubbles for >24 hours until sealed with an air-occlusive dressing.
     proof: "2013 Case Rep Crit Care (PMC4010003, University Hospital of Padova): removing a 28-day left IJ CVC in head-down position with gauze pressure caused persistent shock (BP 86/40 mmHg, PaO2/FiO2 146); echo and CT >24 hours later proved a persistent fibrin sheath fistula from dermis to thrombosed IJ vein streaming breath-synchronous air bubbles into the right heart until sealed airtight."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC4010003/
+  - id: SURG-357
+    subdomain: airway_management
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Seeing rising peak airway pressures, unilateral breath sounds, or falling SpO2 shortly after CO2 pneumoperitoneum and steep Trendelenburg positioning.
+    forbid: DO NOT assume an endotracheal tube stayed tracheal just because its cm-marking at the lips has not moved after tilting into steep Trendelenburg and insufflating.
+    unless: Patients intentionally managed with bronchial blockers or double-lumen tubes for thoracic isolation.
+    instead: Re-auscultate bilaterally (and check fiberoptically if equivocal) after final positioning and insufflation, verify symmetric chest rise, and withdraw the ETT 1–2 cm if it migrated into the right mainstem bronchus.
+    why: Because the tube is taped solidly to the maxilla, the carina literally rides upward over the cuff like a sleeve, silently converting two-lung ventilation into barotrauma-prone single-lung ventilation.
+    proof: Clinical laparoscopy studies (PMC3087276) demonstrate that pneumoperitoneum plus steep Trendelenburg shifts the diaphragm and carina cephalad toward the fixed tube tip, causing unintentional right endobronchial intubation without external lip movement.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC3087276/
+  - id: SURG-358
+    subdomain: electrosurgery_safety
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surgeon
+    if: Using monopolar electrosurgery during laparoscopic procedures through hybrid trocars or heavily reused insulated instruments.
+    forbid: NEVER mix a metal laparoscopic cannula with a plastic anchoring sleeve or fire high-voltage coagulation through uninspected reusable insulated shafts.
+    unless: When using bipolar-only or ultrasonic energy devices rather than monopolar active electrodes.
+    instead: Use all-metal or all-plastic cannula systems (never hybrid metal-in-plastic), keep power/voltage at the lowest effective cut/blend setting, and ensure reusable shafts pass high-voltage insulation spark testing before sterilization.
+    why: "A plastic sleeve insulates the metal port from the broad abdominal wall, trapping induced current until it discharges into adjacent unseen bowel—producing delayed perforation days after an 'uneventful' operation."
+    proof: AfPP Laparoscopic Surgery Standards document that hybrid metal-cannula/plastic-sleeve assemblies store lethal stray charge via capacitive coupling even through intact insulation, while >50% of shaft insulation cracks occur in the distal third outside the camera view.
+    src: https://www.afpp.org.uk/wp-content/uploads/Standards-Collection-Laparoscopic-Surgery.pdf
+  - id: SURG-360
+    subdomain: invasive_hemodynamics
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Escalating vasopressors or fluids based on an arterial line reading after Trendelenburg/reverse-Trendelenburg tilt or when observing a sluggish upstroke and missing dicrotic notch.
+    forbid: DO NOT treat invasive arterial blood pressure numbers at face value after a bed height/tilt change or when the trace looks blunted without a fast-flush test.
+    unless: Confirmed mechanical non-invasive cuff correlation across both arms matching the arterial MAP and systolic morphology.
+    instead: Re-level the transducer strictly to the phlebostatic axis (4th intercostal space, mid-axillary line) after every bed/table shift, verify 300 mmHg pressure-bag inflation, and run a square-wave fast-flush test to expose overdamping from air bubbles, clots, or kinks.
+    why: A tiny air bubble or wrist kink flattens the systolic peak into fake hypotension, fooling clinicians into pouring catecholamines or fluids into a normotensive patient.
+    proof: Critical care hemodynamic standards (LITFL) show transducer misleveling introduces ~7.4 mmHg error per 10 cm height offset, while overdamping artificially underestimates systolic pressure and overestimates diastolic pressure even while MAP stays near true.
+    src: https://litfl.com/arterial-line-and-pressure-transducer/
   - id: SURG-256
     subdomain: radiotherapy_control_software
     tier: S
@@ -1957,6 +2137,126 @@ walls:
     why: Removing KCl from floor stock fails if ad-hoc bedside vial delivery is permitted; under code stress and authority-gradient trust, a multitasking pharmacist assumes intentional IV-push therapy and hands lethal undiluted KCl to an unsupervised trainee.
     proof: "ISMP Medication Safety Alert (June 3, 2021) reported a fatal 70-year-old ICU code not announced overhead for isolation: pharmacy sent a 20 mEq KCl vial to the room, and the multitasking pharmacist assumed the intensivist wanted IV push and handed an undiluted syringe to an un-ACLS-trained nurse fellow, causing fatal asystole."
     src: https://www.ismp.org/sites/default/files/newsletter-issues/20210603.pdf
+  - id: SURG-330
+    subdomain: pulse_oximetry_dyshemoglobins
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: Evaluating a patient pulled from a structural fire, enclosed space, or engine exhaust complaining of headache, nausea, syncope, or altered mental status
+    forbid: NEVER use a normal 98-100% finger SpO2 reading to rule out hypoxia or carbon monoxide poisoning after fire, smoke, generator, or exhaust exposure.
+    unless: A multi-wavelength pulse CO-oximeter is available for field SpCO screening, though clinical suspicion still mandates lab COHb confirmation because prehospital SpCO has low sensitivity.
+    instead: Immediately apply high-flow 100% oxygen and obtain a venous or arterial blood gas measured on a laboratory co-oximeter for carboxyhemoglobin (COHb) rather than trusting standard SpO2.
+    why: Dual-wavelength pulse oximetry cannot distinguish carboxyhemoglobin from oxyhemoglobin at 660/940 nm, and CO shifts the oxyhemoglobin dissociation curve left—leaving tissues suffocating while the monitor reassures the crew with 99% saturation.
+    proof: "University of Maryland EM Pearls (#4888) and StatPearls/Masimo optics data show standard dual-wavelength oximeters (660 nm red / 940 nm infrared) read COHb identically to oxyhemoglobin, displaying 98-100% despite CO binding hemoglobin with 200-250x oxygen's affinity."
+    src: https://www.medschool.umaryland.edu/em/cme/umem-educational-pearls/?id=4888
+  - id: SURG-333
+    subdomain: hemorrhagic_shock_resuscitation
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: paramedic
+    if: Managing a patient with penetrating chest or abdominal trauma (GSW/stab) who has active internal bleeding and a palpable radial pulse or coherent mentation
+    forbid: "NEVER run large-bore crystalloid boluses 'wide open' to normalize blood pressure in uncontrolled penetrating torso trauma before surgical hemorrhage control."
+    unless: Suspected or confirmed traumatic brain injury (TBI), where permissive hypotension is contraindicated because cerebral perfusion requires higher SBP/MAP to prevent secondary ischemic brain injury.
+    instead: Maintain IV access at KVO, prioritize rapid surgical transport and direct mechanical hemorrhage control, and target permissive hypotension (SBP 80-90 mmHg or intact radial pulse) using blood products over crystalloids when resuscitation is required.
+    why: Driving hydrostatic pressure back to 120 mmHg before a surgeon clamps the bleeding vessel mechanically dislodges nascent fibrin clots, while cold, acidic crystalloid infusions accelerate the lethal triad of coagulopathy, hypothermia, and acidosis.
+    proof: "JEMS ('Permissive Hypotension in Trauma Resuscitation') and LITFL permissive hypotension guidelines establish that aggressive isotonic crystalloids blow off fragile early hemostatic clots ('popping the clot'), dilute clotting factors, and worsen hypothermia and acidosis."
+    src: https://www.jems.com/patient-care/cardiac-resuscitation/permissive-hypotension-trauma-resuscitat/
+  - id: SURG-334
+    subdomain: hemodynamic_compensation_triage
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: Trending serial vitals in a compensated trauma, GI bleed, or early sepsis patient whose systolic pressure looks normal (110-125 mmHg) but heart rate is creeping above 100 bpm
+    forbid: "NEVER clear a trauma or acute-abdomen patient as 'hemodynamically stable' from a single normal systolic blood pressure while pulse pressure is narrowing and Shock Index exceeds 0.9."
+    unless: Patient has pre-existing third-degree AV block, pacemaker dependence, or beta-blocker/calcium-channel-blocker blunting that artificially suppresses heart rate despite hypovolemia.
+    instead: Calculate Shock Index (HR / SBP) and track pulse pressure (SBP - DBP) every 5 minutes; escalate early for occult hemorrhage whenever SI rises above 0.9-1.0 or pulse pressure narrows.
+    why: Young and healthy trauma patients maintain systolic pressure until 30-40% of blood volume is lost; waiting for hypotension means missing the compensatory window of rising diastolic tone and tachycardia right before catastrophic cardiac arrest.
+    proof: "JEMS ('Assessing Trauma: The Shock Index') details how catecholamine vasoconstriction elevates diastolic BP while holding systolic BP temporarily steady—narrowing pulse pressure and pushing Shock Index (HR/SBP, normal 0.5-0.7) past 0.9-1.0 before abrupt hypotensive collapse."
+    src: https://www.jems.com/patient-care/emergency-trauma-care/assessing-trauma-the-shock-index/
+  - id: SURG-338
+    subdomain: resuscitation_medication_safety
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: er_nurse_paramedic
+    if: Preparing epinephrine for severe type-I anaphylaxis when the patient already has a patent peripheral IV line in place
+    forbid: DO NOT push concentrated 1 mg/mL (1:1,000) anaphylaxis epinephrine IV or pull epinephrine for an allergic reaction without verifying IM route and outer-thigh site.
+    unless: Refractory anaphylactic shock unresponsive to multiple IM doses where a weight-titrated dilute IV infusion (not undiluted 1 mg/mL bolus) is ordered with continuous cardiac monitoring.
+    instead: Default strictly to intramuscular injection (0.3-0.5 mg of 1 mg/mL in adults) into the anterolateral mid-thigh, keep dedicated anaphylaxis kits separate from 0.1 mg/mL cardiac arrest syringes, and use metric mg/mL labels instead of ratios.
+    why: Having an open IV line tempts clinicians under time pressure to give epinephrine IV instead of IM; giving a full 1 mg/mL bolus or 0.3-0.5 mg undiluted IV causes sudden coronary vasospasm, malignant hypertension, and lethal ventricular arrhythmias.
+    proof: "Patient Safety Journal analysis ('Wrong-Route Errors Associated with Epinephrine to Treat Severe Type I Allergic Reactions') and ISMP Nurse Advise-ERR (Jan 2016) highlight recurring hypertensive crises, ventricular arrhythmias, and cardiac arrests from pushing IM-strength epinephrine IV."
+    src: https://patientsafetyj.com/article/146867-wrong-route-errors-associated-with-epinephrine-to-treat-severe-type-i-allergic-reactions
+  - id: SURG-341
+    subdomain: thoracic_decompression
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: paramedic
+    if: Decompressing a suspected tension pneumothorax in an average-to-large adult trauma or ventilated patient
+    forbid: NEVER attempt adult tension-pneumothorax needle decompression with a standard short IV catheter (<5 cm) at the 2nd intercostal midclavicular line when chest wall thickness blocks pleural entry.
+    unless: Pediatric patients or specific trauma/surgical protocols where 2nd ICS MCL is explicitly indicated due to anatomical habitus or axillary trauma obstruction.
+    instead: Prefer the 4th or 5th intercostal space at the anterior-to-midaxillary line using a dedicated >=5-8 cm decompression needle inserted strictly superior to the lower rib margin to clear the neurovascular bundle.
+    why: Muscle and subcutaneous fat over the anterior 2nd intercostal space routinely exceed 4.5-5 cm in adults; a short catheter terminates in pectoralis muscle with no hiss of air, leaving tension physiology unresolved while the crew assumes decompression worked.
+    proof: "StatPearls 'Tension Pneumothorax' (NBK482161) and ATLS updates cite CT chest-wall thickness evidence showing high failure rates with <=5 cm catheters at the 2nd ICS MCL, shifting preferred adult decompression to the thinner 4th/5th ICS anterior/midaxillary line."
+    src: https://www.ncbi.nlm.nih.gov/books/NBK482161/
+  - id: SURG-342
+    subdomain: vascular_access_infusion
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: Infusing crystalloids or blood products under a 300 mmHg pressure cuff through a tibial or humeral intraosseous line during resuscitation
+    forbid: NEVER run a pressure-bagged fluid or blood infusion into an intraosseous (IO) needle unattended or without purging every milliliter of air from the bag and tubing.
+    unless: Gravity-only KVO maintenance or manual syringe push where pressurized air driving from a collapsible bag cannot occur.
+    instead: Purge all air from the IV bag and tubing before pressurizing, assign continuous visual monitoring so the bag never runs dry, and palpate the limb compartment every few minutes for swelling or tenseness from posterior-cortex extravasation.
+    why: Bone marrow venous sinusoids do not collapse like peripheral veins; a 300 mmHg pressure bag emptying a dry fluid bag injects a massive bolus of air directly into the right ventricle and pulmonary arteries—or pumps liters into tight fascial compartments if the needle breached the far cortex.
+    proof: "PMC case report 'A dramatic case: fatal air embolism due to intraosseous puncture' (PMC12690967) and EM Quick Hits compartment syndrome guidance warn that pressurized dry bags drive air straight into marrow venous sinusoids while malpositioned IO needles cause rapid compartment syndrome."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC12690967/
+  - id: SURG-352
+    subdomain: trauma_damage_control
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surgeon_anesthesiologist
+    if: Attempting abdominal wall closure when bowel edema or retroperitoneal swelling forces high suture tension or triggers sharp spikes in peak airway pressures upon approximating the fascia.
+    forbid: DO NOT force primary fascial closure under heavy tension on a swollen, massively resuscitated, or damage-control abdomen.
+    unless: When brief paralysis/relaxation allows tension-free approximation with unchanged peak inspiratory pressures (<5 cmH2O rise) and normal bladder pressure.
+    instead: Stop fascial approximation immediately, deploy a Temporary Abdominal Closure (vacuum-assisted NPWT dressing or Bogota bag), monitor bladder intra-abdominal pressure serially, and return for staged closure once visceral edema resolves.
+    why: A tight fascial closure acts as a rigid tourniquet around expanding viscera; anesthesiologists see the first warning on the ventilator as rising airway pressures before oliguria and cardiovascular collapse hit the ICU.
+    proof: WSACS and surgical critical care studies (PMC8069070) show primary closure under tension drives intra-abdominal pressure >20 mmHg, triggering Abdominal Compartment Syndrome with acute renal failure, splanchnic ischemia, and impaired venous return.
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC8069070/
+  - id: SURG-361
+    subdomain: orthopedic_arthroplasty
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surgeon_anesthesiologist
+    if: Preparing to mix and pressurize bone cement or seat a cemented prosthesis during hip hemiarthroplasty or total joint arthroplasty in frail/elderly patients.
+    forbid: NEVER pressurize acrylic bone cement into the femoral canal without first warning the anesthesia team and confirming preload and vasopressor readiness.
+    unless: Uncemented press-fit arthroplasty, though canal reaming/broaching still warrants vigilance for fat embolism in high-risk fracture patients.
+    instead: "Call a mandatory 'cementation warning' pause, thoroughly lavage/dry and vent the medullary canal, increase FiO2 to 100%, optimize intravascular volume, and have epinephrine/alpha-agonists drawn and ready to treat acute right-ventricular failure."
+    why: High-pressure cement gunning drives marrow fat and debris into venous sinusoids, spiking pulmonary vascular resistance abruptly; without 100% FiO2 and immediate RV pressor support, patients arrest within minutes.
+    proof: WFSA Bone Cement Implantation Syndrome (BCIS) guidelines report acute marrow/fat/air embolization and monomer vasodilation causing Grade 1–3 hypoxia, >40% systolic BP drops, and sudden RV collapse right at cementation or joint reduction.
+    src: https://resources.wfsahq.org/wp-content/uploads/351_english.pdf
   - id: SURG-023
     subdomain: surgical_safety_operations
     tier: A
@@ -2397,6 +2697,81 @@ walls:
     why: Sterilized woven gauze remains air-permeable even after 5 minutes of manual compression, and upright/reverse-Trendelenburg negative venous pressure allows air to ascend retrograde through valveless jugular and vertebral veins into cortical veins and dural sinuses.
     proof: "2025 Case Rep Crit Care (PMC12438958): a 66-year-old male whose right IJ CVC was removed in reverse Trendelenburg with sterilized gauze and 5 min of external pressure (no occlusive dressing) developed focal seizures and left gaze deviation minutes later; CT/CTA/MRI showed air in the subcutaneous track, jugular/vertebral veins, cortical veins, and dural sinuses."
     src: https://pmc.ncbi.nlm.nih.gov/articles/PMC12438958/
+  - id: SURG-343
+    subdomain: pelvic_hemorrhage_control
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: paramedic
+    if: Applying a commercial pelvic binder or circumferential sheet in blunt high-energy trauma with suspected pelvic ring disruption
+    forbid: NEVER wrap a pelvic binder high around the waist or iliac crests instead of centering it over the greater trochanters.
+    unless: Suspected isolated lateral-compression acetabular fracture with contraindication per trauma team surgical directive—still avoid blind high abdominal binding.
+    instead: Palpate and center the binder directly over the bilateral greater trochanters (level with the pubic symphysis) and tape the knees/feet in slight internal rotation to mechanically close pelvic volume.
+    why: Binding above the iliac wings squeezes the abdomen and levers open-book pelvic fragments further apart rather than closing the symphysis and tamponading presacral venous plexus bleeding; it also blocks surgical laparotomy incisions on trauma bay arrival.
+    proof: "StatPearls 'Pelvic Ring Fractures' (NBK598968) documents that high iliac-crest placement is the most frequent prehospital error—failing to reduce posterior ring volume, worsening open-book displacement, risking pressure necrosis, and obstructing trauma laparotomy access."
+    src: https://www.ncbi.nlm.nih.gov/books/NBK598968/
+  - id: SURG-344
+    subdomain: pediatric_resuscitation_dosing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: er_nurse_paramedic
+    if: Calculating resuscitation drug doses or defibrillation energy for a critically ill child in the field or ED resuscitation bay
+    forbid: DO NOT blindly follow a length-based Broselow tape weight in clearly obese children or draw pediatric emergency meds without a pre-calculated 10x overdose check.
+    unless: True height-proportionate infant/child with no known weight during immediate arrest where Broselow tape cognitive unloading prevents fatal math delay.
+    instead: Use actual measured weight whenever known, adjust upward using habitus-aware tools (or ideal vs total weight rules per drug) when a Broselow tape underestimates an obese child, and cross-check mL volume with a second clinician because a 10x pediatric overdose fits inside a single syringe.
+    why: In an adult, a 10x overdose usually requires cracking multiple vials or multiple syringes, creating an unmistakable visual red flag; in a 10 kg child, a fatal 10x overdose of epinephrine or fentanyl fits silently inside one standard 1 mL or 3 mL syringe.
+    proof: "EMSC 'EMS Dosing Safety' (Cicero) and PedEM Morsels ('The Broselow-Luten System') highlight that length-based tapes underestimate true weight in overweight/obese children and that 10-fold pediatric medication errors lack the multi-syringe visual cue seen in adults."
+    src: https://pedemmorsels.com/the-broselow-luten-system/
+  - id: SURG-346
+    subdomain: hepatobiliary_laparoscopy
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surgeon
+    if: "Encountering a 'difficult gallbladder' with acute gangrene, Mirizzi compression, or woody fibrosis where the Critical View of Safety cannot be safely achieved."
+    forbid: "DO NOT keep digging blindly into fibrotic or Mirizzi-obliterated planes in Calot's triangle to force a 'complete' total cholecystectomy when planes are fused."
+    unless: When intraoperative cholangiography or fluorescent imaging cleanly delineates extrahepatic biliary anatomy without hazardous dissection.
+    instead: "Call an intraoperative time-out, get a colleague's second set of eyes or cholangiogram if safe, and execute a bailout subtotal cholecystectomy (fenestrating or reconstituting) leaving the danger-zone posterior wall or neck intact."
+    why: Ego-driven persistence in a hostile hepatocystic triangle turns a routine cholecystectomy into a lifelong biliary cripple or lethal portal vascular injury; leaving a cuff of gallbladder is a triumph of judgment, not a failure.
+    proof: AHPBA/SAGES difficult-gallbladder guidance shows subtotal cholecystectomy trades a manageable, low-morbidity bile leak or remnant stone risk for near-elimination of catastrophic major bile duct and right hepatic artery injuries.
+    src: https://ahpba.org/wp-content/uploads/2023/12/subtotal.pdf
+  - id: SURG-348
+    subdomain: perioperative_pharmacology
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Inducing general anesthesia or deep sedation in a patient taking semaglutide, tirzepatide, or other GLP-1 receptor agonists, even after strict adherence to ASA fasting hours.
+    forbid: DO NOT treat a standard 8-hour NPO fast as proof of an empty stomach in patients taking weekly or daily GLP-1 receptor agonists.
+    unless: When point-of-care gastric antral ultrasound definitively demonstrates an empty stomach and the patient is completely asymptomatic.
+    instead: Screen specifically for GI symptoms (nausea, early satiety, reflux) and recent dose timing, perform point-of-care gastric ultrasound (POCUS) if available, and treat indeterminate/full stomachs with full-stomach precautions (rapid-sequence induction or awake intubation).
+    why: GLP-1 agonists delay gastric emptying via vagal and autonomic pathways far longer than standard fasting intervals account for, leaving solid food poised to regurgitate the moment lower esophageal sphincter tone drops at induction.
+    proof: APSF October 2023 newsletter and prospective ultrasound studies document substantial retained solid food and liquid in GLP-1 agonist patients despite >8–12 hours of fasting, resulting in intraoperative regurgitation and pulmonary aspiration.
+    src: https://www.apsf.org/wp-content/uploads/newsletters/2023/3803/APSF3803-2023-10-a01-risk-of-semaglutide.pdf
+  - id: SURG-354
+    subdomain: neuromuscular_monitoring
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Reversing non-depolarizing neuromuscular blockade (e.g., rocuronium, vecuronium) and preparing for tracheal extubation in the OR.
+    forbid: DO NOT rely on a 5-second head lift, hand squeeze, or subjective tactile twitch assessment to rule out residual paralysis before extubation.
+    unless: Patients who received zero non-depolarizing neuromuscular blockers or only single-dose succinylcholine with documented full spontaneous recovery.
+    instead: Use quantitative (objective) neuromuscular monitoring (EMG or acceleromyography) at the adductor pollicis and confirm a quantitative Train-of-Four (TOF) ratio >= 0.90 before removing the endotracheal tube.
+    why: The diaphragm recovers earlier than the delicate pharyngeal and upper esophageal constrictor muscles; a patient can squeeze your hand and lift their head while still silently aspirating at a TOF ratio of 0.70.
+    proof: 2023 ASA/APSF Practice Guidelines on Neuromuscular Blockade note that subjective visual/tactile fade cannot detect TOF ratios between 0.4 and 0.9, leaving 20–64% of clinically assessed patients with pharyngeal dysfunction and postoperative pulmonary complications.
+    src: https://www.apsf.org/wp-content/uploads/newsletters/2023/3802/APSF3802-2023-6-a02-new-practice-guidelines.pdf
   - id: SURG-127
     subdomain: inpatient_safety_advocacy
     tier: B
@@ -2430,3 +2805,168 @@ walls:
     why: Adenosine abruptly drops the heart rate from roughly 180 bpm to 0 in a split second; without prior warning, the sudden pause makes the patient believe their heart has permanently stopped and they are dying, triggering severe acute panic.
     proof: "The Resuscitation Coach (Marius) in 'ACLS Medications | ACLS Drugs' explaining why clinicians must prepare awake SVT patients before the split-second 180-to-0 bpm heart rate drop."
     src: https://www.youtube.com/watch?v=LEaTwBi7hR8
+  - id: SURG-362
+    subdomain: perioperative_pharmacology
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Administering sugammadex at the end of anesthesia, especially in patients experiencing unexplained acute hypotension/bronchospasm or taking progestogen-based birth control.
+    forbid: DO NOT overlook sugammadex as the culprit during sudden post-reversal shock or forget to warn hormonal-contraceptive users of binding failure.
+    unless: Non-hormonal contraception users or patients reversed exclusively with neostigmine/glycopyrrolate.
+    instead: Keep anaphylaxis protocols and epinephrine immediately ready during the minutes after sugammadex injection (higher doses carry higher hypersensitivity risk), and instruct hormonal contraceptive users to use non-hormonal backup for 7 days.
+    why: "Because sugammadex is given right before emergence when drapes are coming down, acute hypotension or wheezing gets misattributed to 'light anesthesia' or extubation laryngospasm instead of immediate epinephrine-responsive anaphylaxis."
+    proof: APSF safety reviews on sugammadex highlight dose-related acute hypersensitivity/anaphylactic collapse within minutes of administration and stereospecific encapsulation of circulating progestogen equivalent to a missed contraceptive pill.
+    src: https://www.apsf.org/article/sugammadex-the-anaphylactic-risk/
+  - id: SURG-329
+    subdomain: triage_diagnostic_anchoring
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: Triaging or treating an acutely agitated, slurring, diaphoretic, or combative patient with suspected alcohol, stimulant use, or psychiatric crisis
+    forbid: "NEVER label an agitated, diaphoretic, or combative patient as 'intoxicated' or 'psych/excited delirium' before checking a fingerstick blood glucose and SpO2."
+    unless: "Patient is actively armed or violent and immediate physical retreat/scene control is required before approaching within arm's reach for a fingerstick."
+    instead: Treat fingerstick blood glucose and pulse oximetry as mandatory triage vital signs before behavioral restraint or sedation, then perform a rapid neuro and trauma screen for occult head injury or sepsis.
+    why: Severe hypoglycemia triggers a massive catecholamine surge (diaphoresis, tachycardia, hypertension, extreme combativeness) followed by neuroglycopenic confusion and focal neuro deficits that look identical to intoxication or psychosis; missing it turns an instantly reversible metabolic crisis into permanent brain injury.
+    proof: "PMC 'Excited Delirium, acute behavioural disturbance, death and diagnosis' (PMC9280280) and ENA/JEMS behavioral-emergency reviews document fatal diagnostic anchoring where neuroglycopenia and hypoxia mimic stimulant intoxication or acute behavioral disturbance."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC9280280/
+  - id: SURG-337
+    subdomain: resuscitation_medication_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: er_nurse
+    if: Receiving a verbal medication order during a chaotic cardiac arrest, airway RSI, or anaphylaxis resuscitation in the ED or ambulance
+    forbid: "NEVER draw up or push a verbal resuscitation drug order after hearing only 'epinephrine' or nodding 'okay' without repeating back exact drug, metric dose, concentration, and route."
+    unless: Written/CPOE order is visibly displayed and verified on screen by both ordering provider and administering nurse prior to preparation.
+    instead: Execute strict closed-loop read-back—repeating the drug name, exact metric dose (mg/mL, not ratios), and route aloud—and wait for explicit verbal confirmation from the ordering clinician before pushing.
+    why: "High-noise resuscitation bays strip context from spoken orders; without forced hear-back of exact metric dose and route, look-alike/sound-alike drugs and 10x concentration errors reach the patient's vein before anyone catches the mismatch."
+    proof: "ISMP Nurse Advise-ERR (June 2017) and ISMP resuscitation safety analyses document repeated fatal dosing and route errors from incomplete verbal orders amid room noise when nurses acknowledge with 'got it' instead of full dose-and-route read-back."
+    src: https://www.ismp.org/sites/default/files/attachments/2018-03/NurseAdviseERR201706.pdf
+  - id: SURG-345
+    subdomain: hepatobiliary_laparoscopy
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: surgeon
+    if: Dissecting the hepatocystic triangle during a laparoscopic cholecystectomy before all three Strasberg Critical View of Safety criteria are simultaneously visible.
+    forbid: "NEVER fire a clip or divide any tubular structure in Calot's triangle based solely on the infundibular flare or a perceived 'cystic duct' entering the gallbladder neck."
+    unless: Bailout to subtotal cholecystectomy or intraoperative cholangiography when inflammation prevents safe clearance.
+    instead: "Clear all fat and fibrous tissue from Calot's triangle, dissect the lower one-third of the gallbladder off the cystic plate, verify two and only two structures entering the gallbladder, and pause for a photo/verbal confirmation before clipping."
+    why: Severe inflammation and fibrosis fuse the gallbladder infundibulum to the common hepatic or common bile duct, creating an optical illusion where the common bile duct looks directly continuous with the gallbladder neck.
+    proof: SAGES Safe Cholecystectomy and ACS Bulletin (May 2025) warn that relying on the infundibular technique mistakes the common bile duct for the cystic duct in inflamed anatomy, causing Strasberg Type D/E bile duct transections requiring Roux-en-Y hepaticojejunostomy.
+    src: https://www.facs.org/for-medical-professionals/news-publications/news-and-articles/bulletin/2025/may-2025-volume-110-issue-5/critical-view-of-safety-minimizes-risk-of-bile-duct-injury/
+  - id: SURG-347
+    subdomain: airway_management
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Encountering a Grade 3–4 laryngoscopic view or failed initial tracheal intubation attempts during induction or airway rescue.
+    forbid: NEVER persist beyond 3+1 laryngoscopy attempts using the same failing technique when the glottic view is poor or deteriorating.
+    unless: Unless a subtle, clearly remediable factor (e.g., suctioning blood or releasing excessive cricoid pressure) immediately restores view on the single optimized attempt.
+    instead: Cap direct/video laryngoscopy strictly at 3 attempts by the primary operator plus 1 final attempt by a senior expert (changing blade, operator, or positioning between tries), and pivot early to a second-generation supraglottic airway or scalpel cricothyroidotomy (DAS Plan B–D).
+    why: Each repeated pass bruises and swells the aryepiglottic folds and epiglottis, shrinking the window where either face-mask ventilation or a supraglottic rescue device can still seal and deliver oxygen.
+    proof: "Difficult Airway Society (DAS) guidelines mandate the 3+1 attempt ceiling because mechanical friction and micro-hemorrhage rapidly compound supraglottic edema, converting a 'can oxygenate' airway into an irreversible 'Cannot Intubate, Cannot Oxygenate' arrest."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC10532647/
+  - id: SURG-351
+    subdomain: airway_management
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Seeing a flat EtCO2 trace (or rapid washout over 1–3 breaths) immediately following endotracheal intubation, even if you felt sure you saw the tube pass the cords.
+    forbid: "NEVER rationalize a flat or rapidly vanishing capnography waveform after intubation as 'severe bronchospasm', 'low cardiac output', or 'faulty CO2 analyzer'."
+    unless: Verify circuit connection/sampling line patency in <5 seconds only while simultaneously preparing to pull the tube; never spend minutes troubleshooting equipment while the patient desaturates.
+    instead: Assume esophageal intubation immediately, pull the endotracheal tube out without delay, resume bag-mask ventilation with 100% oxygen, and re-intubate under direct/video visualization.
+    why: Pulse oximetry lags minutes behind apnea due to pre-oxygenation reserves; debating a flat capnogram wastes the exact golden window before severe hypoxic brain injury or cardiac arrest ensues.
+    proof: Classic capnography validation studies and ASA/APSF standards confirm that esophageal placement yields at most 1–3 small decaying traces from gastric gas before going flat, whereas even cardiac arrest/CPR produces detectable non-zero CO2 waveforms.
+    src: https://pubmed.ncbi.nlm.nih.gov/6410667/
+  - id: SURG-355
+    subdomain: or_fire_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surgeon_anesthesiologist
+    if: Performing awake or MAC sedation procedures above the xiphoid process where supplemental oxygen via nasal cannula or face mask sits beneath surgical drapes.
+    forbid: NEVER activate monopolar electrocautery or lasers around the head, neck, or upper chest while open high-flow oxygen is pooling under tented drapes.
+    unless: Emergent life-saving cautery after verified ambient room-air scavenging and zero active supplemental oxygen accumulation.
+    instead: Minimize FiO2 (<30% if safe, or secure the airway with an LMA/ETT), configure open/scavenged draping to prevent gas pockets, announce every cautery use, and stop/clear open oxygen flow for at least 60 seconds before firing electrocautery.
+    why: Oxygen is heavier than room air and silently collects in invisible pockets under adhesive drapes; in an oxygen-enriched atmosphere, normally flame-retardant drapes ignite explosively.
+    proof: APSF surgical fire reviews document devastating flash fires ignited in fractions of a second when sparks from monopolar cautery hit drapes or hair saturated in trapped >21% oxygen-enriched atmospheres.
+    src: https://www.apsf.org/article/surgical-fire-prevention-a-review/
+  - id: SURG-363
+    subdomain: brachycephalic_anesthesia
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Recovering a brachycephalic dog from general anesthesia after surgery, dentistry, or diagnostic imaging
+    forbid: NEVER extubate a brachycephalic dog (French Bulldog, Pug, English Bulldog) at the first swallow reflex while still sedated or laterally recumbent
+    unless: Rare cases where prolonged tube intolerance triggers violent gagging/regurgitation despite awake head-lifting, requiring immediate extubation into upright sternal posture with oxygen flow-by and re-intubation readiness
+    instead: Leave the cuffed endotracheal tube in place until the patient is sternal, lifting its head, actively objecting to the tube, and coordinating swallowing with breathing, with a smaller spare ET tube, laryngoscope, and induction agent kept bedside
+    why: An elongated soft palate and redundant pharyngeal folds relax under residual anesthetics; pulling the tube on a weak first swallow lets the palate suction into the glottis, turning normal inspiratory effort into rapid negative-pressure pulmonary edema and asphyxiation.
+    proof: "Today's Veterinary Practice (Anesthesia and Analgesia in Brachycephalic Dogs) and AAHA anesthesia guidelines emphasize keeping brachycephalics intubated until conscious sternal recovery and head-lifting, plus perioperative dexamethasone, because early extubation causes negative-pressure pharyngeal collapse and laryngeal edema."
+    src: https://todaysveterinarypractice.com/anesthesiology/anesthesia-and-analgesia-in-brachycephalic-dogs/
+  - id: SURG-332
+    subdomain: pulse_oximetry_monitoring
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: er_nurse_paramedic
+    if: A trauma, hypothermic, or anxious patient has ice-cold vasoconstricted hands and the bedside monitor alarms a dropping or erratic SpO2 reading
+    forbid: NEVER react to a low or erratic finger SpO2 number without inspecting the plethysmograph waveform and warming or relocating the sensor on cold, vasoconstricted patients.
+    unless: The patient has true central cyanosis, stridor, or respiratory distress on visual exam—treat the patient immediately while relocating the probe.
+    instead: Inspect the pleth waveform amplitude first; if damped or flat, move the sensor to a central-perfusion site (forehead reflectance probe or earlobe) rather than escalating oxygen or airway interventions blindly.
+    why: Photoplethysmography requires pulsatile arteriolar flow to calculate oxygenation; on cold or shocked digits the signal-to-noise ratio collapses, generating false desaturations that trick novices into aggressive intubation or unnecessary fluid/oxygen escalation.
+    proof: "JEMS ('The How, What and Why of EMS Pulse Oximetry') and critical care perfusion studies show peripheral vasoconstriction shunts blood away from digital capillaries, flattening finger pleth waves while forehead probes (internal carotid supraorbital supply) preserve reliable central tracking."
+    src: https://www.jems.com/patient-care/airway-respiratory/the-how-what-and-why-of-ems-pulse-oximetry/
+  - id: SURG-353
+    subdomain: or_counting_safety
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: surgeon_anesthesiologist
+    if: Receiving a report of an incorrect or unresolved count during cavity closure, or after packing/re-opening an emergency or high-acuity surgical field.
+    forbid: "NEVER wave off a discrepant surgical sponge, sharp, or instrument count with 'everything looked clear' and close the wound without physical reconciliation."
+    unless: Intentional damage-control packing left for planned re-exploration must still be counted, recorded visibly on the OR count board, and handed off directly to the ICU team.
+    instead: Halt closure immediately, systematically re-explore every quadrant (including beneath retractors, subphrenic spaces, and pelvis), inspect drapes/trash/kick-buckets, obtain an intraoperative radiopaque X-ray before leaving the OR, and explicitly document any intentional damage-control packing on handoff.
+    why: Blood-soaked laparotomy pads compress and blend seamlessly into mesentery and retroperitoneal tissue; relying on visual memory instead of cavity re-exploration and radiography causes devastating re-operations.
+    proof: "AORN retained surgical item guidelines and 'No Thing Left Behind' analyses report rising RSI events tied to rushed closures, multiple teams, and unaccounted sponges tucked out of sight behind visceral organs or vacuum dressings."
+    src: https://www.aorn.org/outpatient-surgery/article/retained-surgical-items-reports-on-the-rise
+  - id: SURG-359
+    subdomain: vascular_access
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: anesthesiologist
+    if: Placing a central venous catheter or arterial line over a guidewire during urgent, distracted, or teaching-resident line insertions.
+    forbid: NEVER let go of the distal tail of a Seldinger guidewire before the wire is completely withdrawn, nor advance a catheter until the wire tip clears the hub.
+    unless: Zero exceptions exist during standard Seldinger vascular access; a dropped wire demands immediate cessation of advancement and retrieval/imaging.
+    instead: Keep continuous physical grip on the guidewire at all times, back the wire out until it protrudes visibly past the catheter hub before advancing, and perform a verbal + visual sign-out placing the intact wire back into its sheath before finishing.
+    why: Under negative intrathoracic venous pressure or the drag of advancing a stiff catheter over an unheld wire, the entire J-wire slides silently into the vena cava in less than two seconds.
+    proof: "Retained guidewire safety analyses (PMC12231966) show distracted multitasking and teaching handoffs cause silent intravascular wire embolization—a preventable 'never event' requiring explicit post-insertion wire display and X-ray check."
+    src: https://pmc.ncbi.nlm.nih.gov/articles/PMC12231966/

@@ -3,10 +3,10 @@ pillar: 03-business-and-markets
 title: Law, Contracts & Corporate Governance
 focus: 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses
 stats:
-  total: 437
+  total: 455
   code_provable: 5
-  informal_only: 432
-  diamond_s3: 154
+  informal_only: 450
+  diamond_s3: 159
 walls:
   - id: LAW-146
     subdomain: rosca_state_arl_enforcement_continuity
@@ -1796,6 +1796,40 @@ walls:
     why: The Section 12(g) exclusion for Reg CF investors is conditional rather than permanent; a delinquent Form C-AR or missing registered transfer agent strips the exemption and can force premature Exchange Act public-company registration once assets reach $25M.
     proof: SEC Final Rule (17 CFR §240.12g6-1, 80 FR 71388) and SEC Small Entity Compliance Guide specify the Section 12(g) registration exemption (500 non-accredited / 2,000 total holders at $25M assets) strictly requires current Form C-AR reporting, a registered transfer agent, and <$25M assets.
     src: https://www.federalregister.gov/documents/2015/11/16/2015-28220/crowdfunding
+  - id: LAW-503
+    subdomain: record_preservation
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: wrong_regime
+    geo: US
+    role: trial_lawyer
+    if: "You lose a Motion in Limine to exclude damaging evidence (such as a prior conviction) or receive a tentative 'denied for now' pretrial ruling"
+    forbid: "DO NOT assume a denied pretrial Motion in Limine preserves error AND never preemptively introduce the lost evidence yourself on direct to 'draw the sting'"
+    unless: "State appellate precedent in your specific state court explicitly rejects Ohler and allows 'drawing the sting' without waiver (e.g., certain state-law carveouts)"
+    instead: Verify on the record whether the limine ruling is definitive under FRE 103(b), renew a concise contemporaneous objection when the opponent offers the evidence at trial if not definitive, and force the opponent to introduce it rather than eliciting it on direct
+    why: "Trial instinct says 'own the bad fact first on direct,' but in federal and Ohler-following courts that exact instinct legally extinguishes your right to challenge the admission on appeal"
+    proof: Under Ohler v. United States, 529 U.S. 753 (2000), a party who loses an in limine motion to exclude a prior conviction and preemptively introduces it on direct examination waives appellate review of the ruling; FRE 103(b) likewise waives non-definitive rulings without trial objection
+    src: https://www.caseread.ai/blog/motion-in-limine
+  - id: LAW-504
+    subdomain: post_trial_motions
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: omitted
+    geo: US
+    role: trial_lawyer
+    if: "Trying a federal civil jury trial where the opposing party's evidence is legally insufficient and you plan to challenge the verdict post-trial or on appeal"
+    forbid: NEVER skip a Rule 50(a) pre-verdict JMOL motion OR fail to renew it under Rule 50(b) after an adverse jury verdict
+    unless: The issue appealed is a pure question of law previously decided on summary judgment that does not turn on trial-evidence sufficiency (and check circuit rules)
+    instead: "Argue a specific Rule 50(a) motion before the case is submitted to the jury, and always file a renewed Rule 50(b) motion within 28 days after judgment—even if you think the trial judge's mind is already made up"
+    why: "Exhausted trial lawyers regularly skip either the pre-verdict 50(a) motion or the post-verdict 50(b) renewal to 'save it for appeal,' which under Unitherm permanently forfeits sufficiency review even for plain error"
+    proof: In Unitherm Food Systems, Inc. v. Swift-Eckrich, Inc., 546 U.S. 394 (2006), the U.S. Supreme Court held that failing to file a post-verdict Rule 50(b) motion completely deprives appellate courts of power to review evidence sufficiency—even if Rule 50(a) was properly argued
+    src: https://supreme.justia.com/cases/federal/us/546/394/
   - id: LAW-461
     subdomain: option_repricing
     tier: A
@@ -2149,6 +2183,57 @@ walls:
     why: Removing the PSLRA safe harbor places de-SPAC projections under the same strict Section 11/12 liability regime as traditional IPOs, making speculative hockey-stick forecasts an immediate magnet for shareholder class actions and SEC enforcement.
     proof: "On January 24, 2024, the SEC adopted Final SPAC Rules (Release No. 33-11265, Press Release 2024-8) explicitly amending the 'blank check company' definition to strip the PSLRA safe harbor from SPAC forward-looking statements, mandating tabular dilution disclosures and exposing advisors to statutory underwriter liability."
     src: https://www.sec.gov/newsroom/press-releases/2024-8
+  - id: LAW-502
+    subdomain: brief_writing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: omitted
+    geo: global
+    role: trial_lawyer
+    if: You are writing an opening summary-judgment or appellate brief and face an adverse precedent or damaging record fact
+    forbid: "NEVER omit or bury your case's biggest factual or legal weakness in your opening brief hoping the opponent won't notice"
+    unless: The adverse point is an unraised affirmative defense that the opponent has legally waived and cannot raise sua sponte
+    instead: Confront the vulnerability head-on in your opening brief on your own factual framing, distinguish the adverse authority candidly, and steal the sting before opposing counsel can introduce it first
+    why: Appellate and trial judges read the opposition brief looking for what you hid; discovering a major vulnerability omitted from your opening brief destroys judicial trust far worse than the weakness itself
+    proof: Chief Justice John Roberts (Scribes Journal interview) and federal appellate advocacy guides highlight that judges immediately punish brief-writers whose credibility collapses when an ignored fatal flaw surfaces for the first time in the opposition brief
+    src: https://scribes.org/wp-content/uploads/2022/12/Scribes_vol13_04_John_Roberts.pdf
+  - id: LAW-507
+    subdomain: voir_dire
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: wrong_regime
+    geo: global
+    role: trial_lawyer
+    if: A panelist expresses skepticism or hostility toward your client, damages awards, or your theory of the case during jury selection
+    forbid: "NEVER try to 'cure' or argue a biased prospective juror into impartiality during voir dire by asking 'Can you set that aside and follow the law?'"
+    unless: "You are defending a favorable panelist against the opposing side's attempt to manufacture a challenge for cause"
+    instead: "Thank the juror warmly for their honesty, validate their life experience, and ask locking-in questions ('Given how strongly you feel, you'd start this case slightly tilted against us, wouldn't you?') to secure a challenge for cause"
+    why: "Trying to talk a biased juror out of their bias merely coaches them into saying the magic words ('I can be fair'), stripping you of a cause strike and forcing you to burn a precious peremptory strike"
+    proof: "Dentons' US Trial Strategy Series and veteran voir dire practitioners emphasize listening 80% of the time and locking in admitted bias rather than rehabilitating hostile panelists who will simply nod 'yes' to escape embarrassment"
+    src: https://www.dentons.com/en/insights/newsletters/2025/october/27/us-trial-strategy-series/practical-strategies-for-success-in-the-defense-of-high-stakes-litigation
+  - id: LAW-509
+    subdomain: opening_statement
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: omitted
+    geo: global
+    role: trial_lawyer
+    if: Representing a civil defendant or criminal defense client at the start of trial and tempted to reserve opening or keep it noncommittal
+    forbid: "NEVER waive your opening statement or deliver a purely defensive 'wait-and-see' opening just to hide your trial strategy"
+    unless: Rare tactical situations where a specific surprise impeachment defense strictly depends on not tipping off a subsequent witness before cross-examination (even then, frame a broad affirmative theme without revealing the trap)
+    instead: Deliver a crisp, affirmative, fact-specific counter-narrative right after the plaintiff/prosecution finishes so the jury evaluates every subsequent witness through your competing schema
+    why: "Hoarding your story until cross-examination or defense case-in-chief means jurors spend days interpreting all plaintiff evidence exclusively through the adversary's unchecked narrative frame"
+    proof: Judge Herbert J. Stern (Trying Cases to Win / Ohio Public Defender trial training materials) warns that jurors form durable early case schemas during openings and ceding the opening floor lets your opponent define the battlefield unopposed
+    src: https://dam.assets.ohio.gov/image/upload/opd.ohio.gov/Law%20Library/Training/OPD%20Training%20Materials/2017%20Trial%20Advocacy%20Program/Opening_Arguments_-_Stanziano.pdf
   - id: LAW-347
     subdomain: preliminary_agreements_loi
     tier: B
@@ -4858,6 +4943,74 @@ walls:
     why: A Reg A+ qualification is strictly tied to the exact offering terms and financial vintage approved in Form 1-A; unilateral price/size tweaks or stale >12-month financials void the exemption and trigger direct SEC enforcement penalties.
     proof: On May 16, 2023 (reported by Crowell & Moring LLP, May 30, 2023), the SEC levied civil penalties of $5,000 to $90,000 against 10 microcap Reg A+ issuers for altering share prices/counts, conducting prohibited delayed/at-the-market offerings, or failing to update annual financials post-qualification.
     src: https://www.crowell.com/en/insights/client-alerts/sec-levies-civil-penalties-against-10-microcap-companies-for-regulation-a-violations
+  - id: LAW-496
+    subdomain: cross_examination
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: bad_timing
+    geo: global
+    role: trial_lawyer
+    if: A witness contradicts an earlier deposition, declaration, or email during direct examination and you prepare to impeach on cross
+    forbid: NEVER confront a witness with a prior inconsistent statement before making them repeat and lock into their trial testimony
+    unless: The prior statement is being introduced solely as substantive party-opponent admission rather than live witness impeachment
+    instead: "Execute the 3 Cs (Commit, Credit, Confront): make them reaffirm the exact trial claim, close escape hatches like poor view or rushing, establish the solemnity of the prior oath, then read the exact contradiction verbatim"
+    why: Flashing a transcript before locking the witness into their new version gives a nimble witness room to claim confusion or reframe the question, turning a devastating impeachment into a muddled squabble
+    proof: "NITA and Pozner & Dodd's Chapter Method (Hoffman Law / H&K 3-Cs guides) document that skipping the commit step allows witnesses to escape impeachment by claiming 'I misspoke' or 'that's what I meant all along'"
+    src: https://hoffmanlawpnw.com/wp-content/uploads/2017/08/Back-to-Basics-Impeachment-by-Prior-Inconsistent-Statements-Spring-2017.pdf
+  - id: LAW-499
+    subdomain: privilege_hygiene
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: wrong_regime
+    geo: US
+    role: trial_lawyer
+    if: Handling high-profile or crisis litigation where executives want outside public relations or media advisors looped into legal risk threads
+    forbid: NEVER copy outside PR, crisis-management, or non-legal consultants onto confidential attorney-client strategy emails
+    unless: "The third party operates strictly as a necessary 'translator' enabling counsel to render legal advice under United States v. Kovel or qualifies as a functional corporate employee under applicable circuit law"
+    instead: Keep legal-advice channels strictly isolated from PR threads, treat any email with a PR consultant as presumptively discoverable, and if PR input is essential to legal advice, have outside counsel retain the firm under a narrow Kovel-style engagement letter
+    why: "Courts treat media relations and reputation spin as business functions rather than legal advice; CC'ing a PR firm breaks confidentiality and exposes investigative reports and risk assessments to opposing counsel"
+    proof: Courts repeatedly found privilege waived over PR communications in Haugh v. Schroder (S.D.N.Y. 2003), Universal Standard v. Target (S.D.N.Y. 2019), Wollman v. Mass General (D. Mass. 2020), and Northwest Senior Housing (Bankr. N.D. Tex. 2023)
+    src: https://www.mcguirewoods.com/client-resources/privilege-ethics/privilege-points/2020/11/court-applies-general-rule-finding-privilege-waiver/
+  - id: LAW-500
+    subdomain: ediscovery_clawback
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: wrong_regime
+    geo: US
+    role: trial_lawyer
+    if: Opposing counsel alerts you—or you discover—that unreviewed native phone images, emails, or privileged files were accidentally produced in discovery
+    forbid: "DO NOT respond to an inadvertent ESI production with an informal 'oops, please disregard' email instead of formal clawback steps"
+    unless: None; even under an FRE 502(d) order, unprivileged third-party texts inside an unvetted native dump remain fair game unless segregated and formally clawed back
+    instead: Immediately issue a formal written clawback notice under FRCP 26(b)(5)(B) or state equivalents (e.g., Tex. R. Civ. P. 193.3), itemize the specific privileged Bates ranges, and move swiftly for a protective order if return/destruction is disputed
+    why: "Informal 'disregard' emails carry zero legal force against non-privileged contents or missed statutory clawback deadlines, turning an e-discovery production blunder into admissible trial impeachment"
+    proof: "In Heslin v. Jones (2022 Sandy Hook trial), plaintiff counsel Mark Bankston notified defense counsel 12 days before trial of an accidental full mirror image of Alex Jones's phone (2 years of texts); defense counsel replied 'Please disregard' without formal clawback steps, losing a mistrial motion and suffering devastating live impeachment"
+    src: https://www.redgravellp.com/publication/techno-wars-and-inadvertent-productions-ethics-guide-alex-jones-phone-debacle
+  - id: LAW-501
+    subdomain: brief_writing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: overdone
+    geo: global
+    role: trial_lawyer
+    if: Drafting a dispositive motion or appellate brief and tempted to include every conceivable secondary defense or marginal error to avoid leaving anything out
+    forbid: "NEVER clutter a trial or appellate brief with weak 'just-in-case' throwaway arguments alongside your winning issue"
+    unless: An unbriefed threshold issue must be minimally preserved solely to avoid forfeiture on further appellate review, in which case isolate it cleanly rather than padding the main argument
+    instead: "Practice the courage of exclusion: lead with your strongest 1-2 dispositive issues, cut marginal filler and excessive dates, and delete weak arguments that force judges to hack through noise"
+    why: Overloaded judges have finite attention; forcing the bench to wade through three weak arguments makes them skeptical of your judgment on the one argument that actually deserves to win
+    proof: Chief Justice John Roberts and federal appellate jurists (Scribes Journal Vol. 13; Missouri Law Review) stress that padding briefs with bad or indifferent arguments dilutes winning points and signals poor analytical judgment to generalist judges
+    src: https://scholarship.law.missouri.edu/cgi/viewcontent.cgi?article=1874&context=facpubs
   - id: LAW-411
     subdomain: fixed_price_long_cycle_inflation
     tier: A
@@ -5745,6 +5898,57 @@ walls:
     why: Oversized passive university equity creates permanent dead equity that starves founder motivation and the employee option pool, while domestic-only IP covenants in local government grants legally prevent assigning core IP to a US TopCo during a Series A flip.
     proof: "Orbital Global Group citing Royal Academy of Engineering 'Spotlight on Spinouts 2026' & Oxford/Erasmus study + Cooley Issue #9: software spinouts average ~17% university equity (vs 5–10% TenU USIT guidance), and each +10 pp higher university stake cuts annual first-VC probability by ~5.9 pp from an ~8.5% baseline, while grant IP export restrictions block Delaware flips."
     src: https://orbitalglobalgroup.com/insights/university-spinout-equity/
+  - id: LAW-505
+    subdomain: record_preservation
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: omitted
+    geo: global
+    role: trial_lawyer
+    if: "In the heat of trial examination, the judge tells you to 'move along' without explicitly stating Sustained/Overruled, or bars your witness from answering a crucial question"
+    forbid: DO NOT move on silently when a judge pivots past an objection without ruling or sustains an objection excluding your key testimony
+    unless: The exact substance of the excluded testimony was unmistakably apparent from the immediate context of the questions already on the record
+    instead: "Politely pin down an explicit ruling ('May the record reflect the objection is overruled?'), and whenever your evidence is excluded, request a sidebar or break outside the jury's presence to place a specific Offer of Proof (Q&A or proffer) on the transcript"
+    why: "If it is not in the transcript, it did not happen for appellate judges; meekly saying 'Okay, Your Honor' when cut off destroys the evidentiary record needed to prove prejudice on appeal"
+    proof: Under FRE 103(a)(2) and trial preservation standards (Thomson Reuters trial guides), an unruled objection or excluded testimony without an offer of proof showing substance leaves the appellate court unable to find harmful error, resulting in waiver
+    src: https://thomsonreuters.scene7.com/is/content/thomsonreuterscloudprod/283440_SP
+  - id: LAW-510
+    subdomain: deposition_prep
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: wrong_regime
+    geo: US
+    role: trial_lawyer
+    if: "Reviewing a harmful deposition transcript within the Rule 30(e) review window and tempted to rewrite key liability admissions under the guise of 'clarification'"
+    forbid: "NEVER use a Rule 30(e) deposition errata sheet to flip damaging substantive answers ('yes' to 'no') to dodge summary judgment"
+    unless: The transcription itself genuinely garbled a word or number compared to the audio/video record, or the circuit explicitly permits substantive errata subject to original-answer impeachment
+    instead: Limit Rule 30(e) errata sheets strictly to genuine transcription or typographical errors, and address substantive miscommunications through contemporaneous redirect at the deposition or corroborating declarations explaining context without contradicting sworn answers
+    why: Courts treat wholesale post-deposition answer flips as tactical fabrication; not only are the edits stricken, opposing counsel can cross-examine the witness at trial on both the original answer and the attempted rewrite
+    proof: "Federal courts routinely strike substantive Rule 30(e) rewrites under the 'sham affidavit' rationale (Drug and Device Law Blog survey of errata-sheet rulings), leaving the original damaging answer intact and damaging counsel credibility"
+    src: https://www.druganddevicelawblog.com/2019/04/errata-sheet-errors.html
+  - id: LAW-511
+    subdomain: deposition_prep
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: omitted
+    geo: US
+    role: trial_lawyer
+    if: Preparing a corporate designee to testify on noticed Rule 30(b)(6) organizational topics covering historical events, policies, or multiple departments
+    forbid: DO NOT send a Rule 30(b)(6) corporate representative to a deposition prepared only on their personal knowledge rather than institutional records
+    unless: You timely served written objections narrowing the scope of noticed 30(b)(6) topics and obtained agreement or a protective order prior to the deposition
+    instead: Build a topic-by-topic preparation binder from company archives, interview former and current employees who hold institutional memory, and educate the designee thoroughly on every noticed topic—or narrow overbroad topics by written objection beforehand
+    why: "A 30(b)(6) witness testifies as the corporation itself; answering 'I don't know, that wasn't my department' binds the company to ignorance and triggers harsh Rule 37 sanctions"
+    proof: "Arnall Golden Gregory's Rule 30(b)(6) litigation guidance documents that courts treat an unprepared corporate designee as a Rule 37 failure to appear, imposing evidence preclusion, fee-shifting, re-depositions at corporate expense, and even pleading-striking sanctions"
+    src: https://www.agg.com/news-insights/publications/be-thoughtful-in-your-rule-30b6-deposition-preparation-to-avoid-the-threat-of-sanctions-10-06-2015/
   - id: LAW-101
     subdomain: employee_ip_side_projects
     tier: B
@@ -5901,6 +6105,57 @@ walls:
     why: Rule 503 covers far more than executives; a single undisclosed disqualifying conviction or regulatory bar held by a 20%+ stockholder or paid promoter strips the entire Reg CF safe harbor, turning the raise into an illegal unregistered securities sale.
     proof: "In its first Reg CF enforcement action (Press Release 2021-182, Sept 20, 2021: Transatlantic Real Estate LLC, 420 Real Estate LLC, TruCrowd Inc.), the SEC charged Robert Shumake and portal CEO Vincent Petrescu after nearly $2M was raised while concealing Shumake's prior mortgage fraud conviction."
     src: https://www.sec.gov/newsroom/press-releases/2021-182
+  - id: LAW-495
+    subdomain: cross_examination
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: overdone
+    geo: global
+    role: trial_lawyer
+    if: You have boxed an adverse witness in with leading questions on cross-examination and want one dramatic summary admission
+    forbid: NEVER ask a final capstone or conclusion question on cross-examination when the witness has already given you the underlying facts
+    unless: The witness has already signed or uttered the exact verbatim conclusion in a prior sworn deposition and you hold the transcript page and line in your hand
+    instead: Stop one beat before the climax, lock in the factual admissions, sit down, and deliver the conclusion yourself in closing argument
+    why: Real witnesses do not break down like TV defendants; inviting a hostile witness to agree with your ultimate characterization lets them pivot, rationalize, and erase the factual points you just won
+    proof: "Irving Younger's 9th and 10th Commandments of Cross-Examination and Dan Small's Holland & Knight trial guide warn that asking one question too many hands a hostile witness an escape hatch to explain away every prior concession"
+    src: https://www.hklaw.com/files/Uploads/Documents/Articles/DanSmall/BeCarefulNotToAskOneQuestionTooMany.pdf
+  - id: LAW-497
+    subdomain: deposition_prep
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: overdone
+    geo: global
+    role: trial_lawyer
+    if: You are preparing a client or fact witness for an adverse deposition where opposing counsel probes open-endedly or pushes binary yes/no traps
+    forbid: "DO NOT let a client answer deposition questions rapidly or volunteer unasked narrative explanations to 'tell their side of the story'"
+    unless: You are conducting friendly rehabilitation on redirect to clarify a distorted record already created by opposing counsel
+    instead: "Drill the witness to pause 2-3 seconds before answering so you can object, answer only the exact question asked in the shortest truthful form (yes, no, or 'I do not recall'), qualify only when a binary answer would distort truth, and stop talking"
+    why: Anxious witnesses try to win the case in deposition by explaining motives and context; every volunteered sentence gives opposing counsel free discovery leads, collateral topics, and impeachment anchors
+    proof: ABA Formal Opinion 508 and LA Legal Ethics witness-prep guidelines emphasize training witnesses to pause for counsel objections, avoid guessing, and resist volunteering narrative that fuels summary judgment motions
+    src: https://lalegalethics.org/aba-formal-opinion-508-the-ethics-of-witness-preparation/
+  - id: LAW-512
+    subdomain: litigation_hold
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: omitted
+    geo: US
+    role: trial_lawyer
+    if: Litigation is reasonably anticipated (demand letter, internal complaint, or pre-suit dispute) and corporate systems run routine email/chat auto-purge cycles
+    forbid: "NEVER issue a passive litigation-hold memo without immediately halting IT auto-deletion policies and auditing key custodians' compliance"
+    unless: None; the duty to preserve attaches as soon as litigation is reasonably anticipated, well before a complaint is formally served
+    instead: Immediately coordinate with IT to suspend auto-deletion and backup overwrites across email, messaging apps, and phones, issue written hold notices to key custodians, and actively monitor and re-verify compliance throughout the dispute
+    why: "Sending a CYA email to employees while IT's 30-day auto-purge silently wipes Slack or email servers destroys exculpatory and relevant ESI, inviting a jury instruction that the missing data would have proved liability"
+    proof: "Judge Shira Scheindlin's landmark Zubulake v. UBS Warburg opinions (2003-2004) and FRCP 37(e) establish that passive holds without suspending auto-delete or auditing compliance trigger spoliation sanctions, fee-shifting, and adverse-inference jury instructions"
+    src: https://www.everlaw.com/blog/corporations/pivotal-case-law-for-legal-holds/
   - id: LAW-472
     subdomain: milestone_and_mfn_traps
     tier: A
@@ -5946,3 +6201,54 @@ walls:
     why: An investor-only drag-along strips founders and common employees of voting leverage and statutory appraisal rights, allowing preferred shareholders to force a fire-sale that recovers their liquidation preference while wiping out common.
     proof: "Brad Feld's 'Term Sheet: Drag-Along' (Feld Thoughts) warns that standard VC drag-along language lets a majority of Series A Preferred force Common holders to consent to any sale—a mechanism later weaponized in distressed exits like FanDuel ($465M sale vs $559M preference stack) where common holders received $0."
     src: https://feld.com/archives/2005/02/term-sheet-drag-along.html
+  - id: LAW-498
+    subdomain: witness_preparation
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: omitted
+    geo: global
+    role: trial_lawyer
+    if: Preparing a witness whose past emails, texts, incident reports, or prior declarations contain inconsistencies or embarrassing phrasing
+    forbid: NEVER put a client on the witness stand or into a deposition without walking them line-by-line through every damaging email and prior statement
+    unless: None; showing a witness existing case documents in prep is permitted everywhere provided counsel does not coach false testimony
+    instead: "Audit every prior writing before prep, confront the witness with every 'bad document' in advance so they see it first from you, reconcile timeline discrepancies honestly, and train them to read dates and authorship before answering"
+    why: Witnesses who see a damaging email for the first time under oath instinctively deny or guess at its context, creating a fresh perjury-trap contradiction on top of the original bad document
+    proof: "ABA Formal Opinion 508 affirms counsel's duty of competence to review documents and reconcile prior statements with witnesses before testimony rather than leaving them to confront surprise records cold"
+    src: https://www.thompsonhine.com/insights/aba-distinguishes-between-legitimate-witness-preparation-and-improper-coaching-tactics/
+  - id: LAW-506
+    subdomain: record_preservation
+    tier: A
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: omitted
+    geo: global
+    role: trial_lawyer
+    if: An examiner asks a question or a witness volunteers inadmissible hearsay, speculation, or prejudicial non-responsive testimony faster than you can rise to object
+    forbid: NEVER remain silent when an opposing witness blurts out an inadmissible answer before you can object before the response
+    unless: Moving to strike an isolated minor remark would draw far more jury attention to a harmless comment than letting it pass strategically
+    instead: "Object immediately before the answer lands whenever the question's defect is apparent, and whenever a bad answer slips out first, immediately move to strike the answer and request a curative instruction to disregard"
+    why: Appellate courts refuse to reverse based on questions alone or unchallenged answers; without an immediate motion to strike, the jury is legally permitted to rely on the inadmissible statement
+    proof: Trial preservation doctrine under FRE 103 (ClearBrief / federal trial practice) establishes that sitting silently after a fast or non-responsive answer admits the tainted testimony into the record and waives appellate challenge
+    src: https://clearbrief.com/blog/timing-a-motion-to-strike-during-trial-best-practices-for-litigators
+  - id: LAW-508
+    subdomain: opening_statement
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    stage: 06_regulatory_disputes_evidence
+    stpa: overdone
+    geo: global
+    role: trial_lawyer
+    if: "Drafting an opening statement and tempted to preview dramatic 'smoking gun' documents or shaky witness testimony still subject to evidentiary rulings"
+    forbid: DO NOT promise contested facts, witnesses, or exhibits in your opening statement unless their admissibility and attendance are 100% locked in
+    unless: The court has already entered a definitive pretrial order admitting the exhibit or stipulating the fact into evidence
+    instead: "Underpromise and overdeliver: only commit in opening to evidence guaranteed to clear every hearsay, foundation, and witness-availability hurdle, and qualify anything uncertain without overstating it"
+    why: Jurors treat an opening statement as a binding contract of proof; missing even one hyped promise hands the adversary an effortless credibility kill-shot in summation
+    proof: "WilmerHale's litigation opening-statement guide warns that failing to deliver on an opening promise gives opposing counsel verbatim closing-argument ammunition ('Remember Day 1, counsel promised you X and delivered zero')"
+    src: https://www.wilmerhale.com/-/media/files/shared_content/editorial/publications/documents/2017-03-07-legendary-litigator-shares-advice-on-crafting-your-best-opening-statement.pdf

@@ -3,10 +3,10 @@ pillar: 01-computing-and-math
 title: Cloud Infrastructure & SRE Outages
 focus: CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure
 stats:
-  total: 231
+  total: 241
   code_provable: 107
-  informal_only: 124
-  diamond_s3: 62
+  informal_only: 134
+  diamond_s3: 64
 walls:
   - id: SRE-015
     subdomain: multi_tenant_cloud_covert_channels
@@ -477,6 +477,36 @@ walls:
     why: Freezing pipelines forces 60+ unrelated changes into a single deploy where colliding bugs multiply outage blast radius and turn root-cause isolation into an hours-long needle-in-a-haystack hunt.
     proof: Google DORA State of DevOps benchmarks show elite high-frequency small-batch teams hold 0%-5% change failure rates, whereas low-performing large-batch teams (e.g., 60-PR bundled trains) suffer 46%-60% change failure rates.
     src: https://pandev-metrics.com/docs/blog/deployment-frequency-metrika
+  - id: SRE-292
+    subdomain: dns_and_conntrack
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Running high-throughput microservices in Kubernetes clusters making frequent external FQDN calls
+    forbid: NEVER scale out CoreDNS blindly during 5-second Kubernetes DNS timeout spikes or leave high-QPS pods on default ndots:5 UDP lookups.
+    unless: Low-QPS clusters communicating almost exclusively with short unqualified intra-namespace Kubernetes service names.
+    instead: Deploy NodeLocal DNSCache (upgrading cache misses to TCP), tune pod dnsConfig to ndots:2 or ndots:1 (or use trailing dots on FQDNs), and alert on node_nf_conntrack_entries exceeding 80% of nf_conntrack_max.
+    why: UDP packet drops inside full Linux Netfilter conntrack tables look like upstream DNS starvation, tricking responders into scaling CoreDNS and adding more traffic onto saturated node NAT tables.
+    proof: Production Kubernetes CoreDNS case studies show default ndots:5 expands every external domain (<5 dots) into 4-5 UDP A/AAAA search queries through kube-proxy NAT, filling nf_conntrack (default 131,072 entries) and silently dropping UDP packets until the 5-second timeout cliff; scaling CoreDNS increases packet pressure and worsens the drop rate.
+    src: https://app.learnxops.com/case-studies/coredns-latency-kubernetes
+  - id: SRE-293
+    subdomain: retry_storms_and_backoff
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Configuring client/worker retry policies against shared databases, queues, or internal APIs
+    forbid: NEVER deploy deterministic exponential backoff without random jitter and client retry budgets on production dependencies.
+    unless: Idempotent single-client offline batch jobs with zero shared contention on downstream servers.
+    instead: Use Full Jitter (sleep = rand(0, min(cap, base * 2^attempt))), cap retry amplification via token-bucket retry budgets, and pair with server-side load shedding.
+    why: Unjittered retries amplify recovery load into periodic hammer blows that keep saturated queues and thread pools locked in a self-sustaining metastable failure state.
+    proof: "Marc Brooker (AWS / SoCC '23 metastability research) proved mathematically and in production fleets that deterministic backoff phase-locks failing callers into synchronized thundering-herd spikes that sustain metastable outages even after the initial fault clears, whereas Full Jitter flattens retry arrivals."
+    src: https://brooker.co.za/blog/resources/mbrooker_socc23_stability.pdf
   - id: SRE-041
     subdomain: kubernetes_cpu_throttling
     tier: A
@@ -1874,6 +1904,51 @@ walls:
     why: Habitual false-positive paging triggers alarm fatigue so responders ignore or snooze real outages while your most experienced SREs burn out and quit.
     proof: PagerDuty State of Digital Operations data reveals 30%-50% of enterprise alerts are noise, average on-call engineers receive ~50 alerts/week with only 2%-5% needing urgent action, and 74% suffer alert fatigue driving attrition among the top 10% most-interrupted responders.
     src: https://www.businesswire.com/news/home/20210728005070/en/PagerDuty-State-of-Digital-Operations-Report-Underscores-Business-and-Human-Costs-of-Pandemic
+  - id: SRE-288
+    subdomain: incident_forensics
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Responding to a wedged, deadlocked, CPU-pegged, or OOMing production node or application instance
+    forbid: NEVER restart a hung service or reboot a broken production node before capturing volatile heap, thread, socket, and kernel forensics.
+    unless: Total single-point-of-failure hard kernel panic or immediate revenue bleed where automated crash dumps (-XX:+HeapDumpOnOutOfMemoryError / kdump) are already configured and active capture hangs.
+    instead: Spend 2-5 minutes capturing 2-3 thread dumps (jstack or kill -3 spaced 5-10s apart), a heap dump (jcmd GC.heap_dump if disk permits), active socket states (ss -tanp), and kernel OOM logs (dmesg -T) before draining traffic and restarting.
+    why: Restarting clears volatile memory and kernel process tables, destroying the exact deadlock, connection-leak, or allocation trace and guaranteeing the incident will repeat unresolved.
+    proof: Production JVM/Linux incident playbooks show rebooting erases RAM-resident lock graphs and leak retainers instantly; capturing 2-3 staggered thread dumps and ss/dmesg snapshots preserves root-cause evidence for offline analysis without materially extending MTTR when traffic is drained to healthy peers.
+    src: https://dev.to/harryagustiana/the-10-minute-forensic-freeze-capturing-production-incident-evidence-before-you-restart-1a68
+  - id: SRE-294
+    subdomain: blast_radius_guardrails
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Pushing WAF/config rules, running capacity-removal playbooks, or executing fleet-wide administrative commands
+    forbid: NEVER run fleet-wide operational playbooks or global rule pushes without hard blast-radius caps and staged canary rollouts.
+    unless: Emergency security kill-switches targeting a single isolated host or revoking a compromised credential where staged delay increases exposure.
+    instead: Enforce programmatic blast-radius limits (requiring multi-party approval above safe node counts), bound regex/config execution complexity, and roll out changes through small canary PoPs/shards with automated rollback before global promotion.
+    why: Manual carefulness fails under incident pressure; only hard programmatic rate/count limits and canary gates prevent a single typo or bad regex from taking down an entire region or global edge simultaneously.
+    proof: On July 2, 2019 (13:42-14:09 UTC, 27 minutes), a globally pushed Cloudflare WAF rule with a backtracking regex spiked HTTP/HTTPS CPU cores to ~100% worldwide; similarly, on Feb 28, 2017 (9:37 AM-1:54 PM PST, ~4 hours), an input typo in an AWS S3 US-EAST-1 playbook removed critical index and placement servers.
+    src: https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/
+  - id: SRE-295
+    subdomain: control_plane_decoupling
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Designing control-plane health checks, BGP/DNS automation, and incident-response tooling for distributed infrastructure
+    forbid: NEVER couple global BGP/DNS health-check withdrawals to internal backbone reachability while hosting operator access and runbooks on the same plane.
+    unless: Local single-rack health withdrawals that cannot cascade across independent availability zones or global edge PoPs.
+    instead: Add circuit-breaker floors preventing automated BGP/DNS withdrawal above a safe global threshold, and maintain out-of-band operator access, auth, DNS, and runbooks decoupled from the production data plane.
+    why: "Self-protective route withdrawals without a global floor create an all-or-nothing feedback loop that simultaneously erases both customer traffic and the operator's remote means of recovery."
+    proof: "Facebook's Oct 4, 2021 outage (~6 hours global blackout) happened when a backbone maintenance command + audit-tool bug severed DC connectivity, triggering authoritative DNS servers to withdraw all global BGP routes and locking engineers out of internal remote tools and physical access systems."
+    src: https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/
   - id: SRE-071
     subdomain: service_mesh_sidecar_traffic
     tier: A
@@ -2655,6 +2730,36 @@ walls:
     why: Domains like medium.com return HTTP 403 to automated crawlers while serving full content to browsers; replacing them with archive links solely to pass CI deprives readers of the live page, whereas only true 404s need replacement.
     proof: ".github/contributing.zh.md (URL section): explicitly distinguishes crawler-blocking 403 responses (such as medium.com, excluded via [tool.lychee] exclude in pyproject.toml) from reader-broken 404s."
     src: https://github.com/kdeldycke/awesome-falsehood/blob/main/.github/contributing.zh.md
+  - id: SRE-290
+    subdomain: storage_and_file_descriptors
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Triaging a Linux server reporting 100% disk usage where du -sh totals do not match df -h
+    forbid: NEVER rm an actively written log file to reclaim disk space without checking lsof +L1 for unlinked open file descriptors.
+    unless: Zero-downtime rolling immutable containers where the entire pod/VM is drained and replaced rather than mutated in place.
+    instead: "Run lsof +L1 (or lsof | grep '(deleted)') to locate processes holding unlinked inodes, then truncate the active fd safely (e.g., : > /proc/<PID>/fd/<FD>) or gracefully reload/restart the owning daemon and configure logrotate copytruncate."
+    why: Unlinking a path only removes the directory entry while the running daemon keeps writing to the hidden inode, misleading junior operators into thinking disk cleanup failed.
+    proof: Linux VFS keeps deleted file blocks allocated until the final open file descriptor closes; sysadmin postmortems consistently document df staying at 100% after rm of multi-gigabyte logs until lsof +L1 reveals the holding PID and fd.
+    src: https://krova.cloud/blog/deleted-linux-log-disk-space-open-file
+  - id: SRE-291
+    subdomain: cron_and_job_locking
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Configuring recurring Linux crontab tasks that perform I/O, network calls, or database queries
+    forbid: NEVER schedule frequent cron jobs (backups, ETLs, cleanups) without non-blocking concurrency locking via flock -n.
+    unless: "Tasks explicitly designed as idempotent single-instance Kubernetes CronJobs with concurrencyPolicy: Forbid or systemd timer units (which refuse overlapping starts by default)."
+    instead: Wrap every frequent cron command in /usr/bin/flock -n /var/lock/<job>.lock and log-rotate its stdout/stderr so any tick that runs past the interval skips cleanly instead of stacking.
+    why: Cron has no built-in overlap guard; once a slow run overlaps its next schedule, concurrent instances compete for the same locks and IOPS in a self-reinforcing pileup.
+    proof: "Linux sysadmin production guides document that a 5-minute cron script slowed past 5 minutes under load spawns overlapping instance #2, #3, etc., amplifying CPU/I/O contention until the host saturates; util-linux flock -n exits immediately when the lock is held."
+    src: https://stackharbor.com/en/knowledge-base/cron-prevent-overlap-flock/
   - id: SRE-283
     subdomain: release_management
     tier: S
@@ -2669,3 +2774,48 @@ walls:
     why: Friday 4 PM outages trap depleted skeleton crews into weekend emergency war rooms and rushed hotfixes when overnight traffic or delayed batch jobs trigger cascading failures.
     proof: Honeycomb CTO Charity Majors and incident.io postmortem analyses establish that safe Friday deploys require automated canaries, instant feature-flag kill switches, and <0.1% change failure rates—guardrails absent in manual-QA release teams.
     src: https://www.infobip.com/developers/blog/testing-in-production-deploying-on-fridays-and-how-to-be-a-happy-developer-with-charity-majors-cto-at-honeycomb
+  - id: SRE-287
+    subdomain: on_call_alerting
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Designing, tuning, or triaging production alerting rules for an on-call SRE/sysadmin rotation
+    forbid: NEVER allow noisy, cause-based, or non-actionable alerts (such as transient CPU spikes or self-healing blips) to page the on-call engineer.
+    unless: Single-node hardware failure alerts in non-redundant legacy systems where no automated failover exists and immediate human intervention prevents data loss.
+    instead: Page strictly on user-facing SLO burn or symptoms requiring human intelligence, route informational/noisy alerts to tickets, automate robotic remediations, and enforce the Google SRE <=50% operational work ceiling.
+    why: Every non-actionable nighttime page trains on-call responders to acknowledge and ignore alerts mechanically, directly masking catastrophic outages behind routine noise.
+    proof: "Google SRE Book ('Being On-Call' & 'Monitoring Distributed Systems') establishes that engineers can sustain genuine page urgency only a few times per shift and caps operational toil at 50% of engineering time; beyond this threshold, alert fatigue causes real SEV-1 pages to be missed or dismissed."
+    src: https://sre.google/sre-book/being-on-call/
+  - id: SRE-286
+    subdomain: remote_session_hygiene
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Executing interactive production database migrations, package upgrades, or bulk data operations over SSH
+    forbid: NEVER run long-lived production migrations, bulk restores, or multi-step maintenance directly inside a bare SSH shell.
+    unless: Declarative, idempotent CI/CD or systemd-managed jobs running non-interactively with automated state locking and retry.
+    instead: Launch work inside a named terminal multiplexer session (tmux new -s <task_name>) paired with script logging or systemd-run so the process survives disconnects and records a full terminal audit trail.
+    why: SSH transport drops terminate un-detached foreground processes via SIGHUP, turning routine network jitter into aborted migrations, orphaned locks, and high-stress manual rollbacks.
+    proof: Standard Linux PTY behavior delivers SIGHUP to child processes when an SSH connection drops due to VPN flaps or laptop sleep, aborting multi-hour pg_restore or mysqlimport jobs mid-flight and leaving half-applied schemas or held table locks.
+    src: https://stackharbor.com/en/knowledge-base/tmux-persistent-remote-sessions/
+  - id: SRE-289
+    subdomain: blameless_postmortems
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: sre_dba_sysadmin
+    if: Closing out a production SEV-1/SEV-2 incident or near-miss outage
+    forbid: NEVER skip postmortems after significant incidents, let timeline context go stale beyond 48 hours, or conduct blameful operator reviews.
+    unless: Deliberate malicious sabotage or criminal policy violations, which fall under security/HR escalation rather than operational engineering review.
+    instead: Draft a blameless postmortem within 24-48 hours while chat logs, dashboards, and command histories are fresh, focusing on systemic defenses and assigning tracked, prioritized action items with owners.
+    why: Blaming engineers drives operators to hide mistakes and delays destroy ephemeral context, leaving the same trap armed for the next on-call shift.
+    proof: "Google SRE Book ('Postmortem Culture') demonstrates that blameless postmortems uncover hidden system and tooling flaws (rather than punishing operators for human error) and convert incident pain into durable architectural fixes and alert reductions."
+    src: https://sre.google/sre-book/postmortem-culture/

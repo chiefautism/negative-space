@@ -3,17 +3,17 @@ title: Database Internals, Transactions, WAL, Replication & Storage
 regime: Regime A — Code-Provable Dominant (Concurrent SQL / Jepsen / Crash-Recovery Repro)
 backbone: Schema & Migrations -> Query Planner & Indexes -> Concurrency & Isolation -> Durability/WAL/Storage -> Replication & Consensus -> Backup, Failover & Operations
 stats:
-  total: 322
-  diamond_s3: 100
+  total: 328
+  diamond_s3: 104
   code_provable: 277
-  informal_only: 45
-  stpa: {omitted: 117, wrong_regime: 159, bad_timing: 31, overdone: 15}
+  informal_only: 51
+  stpa: {omitted: 121, wrong_regime: 160, bad_timing: 32, overdone: 15}
 stages:
   - stage: 01_schema_migrations_locks
     title: 1. Schema Design, Zero-Downtime Migrations & Lock Queues
     criterion: Zero Table-Rewrite Outages, Lock-Wait Timeout
-    count: 57
-    diamond_s3: 13
+    count: 58
+    diamond_s3: 14
     walls:
       - id: DB-109
         subdomain: pg_drop_constraint_on_conflict_arbiter_error
@@ -146,6 +146,22 @@ stages:
         why: Read-only monitoring probes silently mutate the on-disk schema before or out-of-order with the primary daemon rollout, leaving the live gateway daemon throwing SQL errors against mismatched columns.
         proof: "Fly.io Infra Log (August 26, 2026): a wggwd deploy broke new WireGuard peer additions because an automated monitoring health-check command opened the local SQLite peer cache and triggered SQL schema migrations against desynced/unmerged code expectations."
         src: https://fly.io/infra-log/
+      - id: DB-449
+        subdomain: schema_migrations
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: sre_dba_sysadmin
+        if: Deploying schema migrations against live, high-traffic PostgreSQL tables
+        forbid: NEVER execute production PostgreSQL DDL (even metadata-only ALTER TABLE ADD COLUMN) without an explicit short lock_timeout.
+        unless: Scheduled offline maintenance windows where all application and analytics traffic to the cluster has been drained.
+        instead: "Wrap DDL in SET LOCAL lock_timeout = '2s' and SET LOCAL statement_timeout = '30s', catching SQLSTATE 55P03 in the migration runner to back off and retry cleanly."
+        why: "Even when DDL takes milliseconds once acquired, requesting an ACCESS EXCLUSIVE lock blocks behind any active long query and immediately stalls all new normal reads and writes behind itself in PostgreSQL's FIFO lock queue."
+        proof: PostgreSQL defaults lock_timeout = 0 (wait forever); documented production postmortems show a ~40ms ALTER TABLE ADD COLUMN queuing behind an analytics ACCESS SHARE scan forces every subsequent SELECT/INSERT/UPDATE into a strict FIFO lock queue, exhausting PgBouncer pools and triggering a full API outage within seconds.
+        src: https://thebuild.com/blog/all-your-gucs-in-a-row-lock_timeout/
       - id: DB-103
         subdomain: pg_view_security_invoker_rollback_trap
         tier: A
@@ -778,8 +794,8 @@ stages:
   - stage: 02_indexes_query_planner
     title: 2. Indexes, Statistics, Query Plans & Pagination
     criterion: P99 Query Latency, Zero Full-Scan Regressions
-    count: 35
-    diamond_s3: 11
+    count: 36
+    diamond_s3: 12
     walls:
       - id: DB-034
         subdomain: duckdb_memory_management_window_execution
@@ -938,6 +954,22 @@ stages:
         why: Because `ANALYZE` skips `json` key/value distributions, the planner anchors cost estimates on a static 0.1% selectivity guess—driving join cardinality errors of orders of magnitude that trigger sudden nested-loop join collapses as outer tables grow.
         proof: "Heap / Malisper PostgreSQL engineering autopsy: PostgreSQL does not collect histograms or MCVs for `json` columns and instead assumes any `json` filter matches a hardcoded `0.1%` magic selectivity regardless of whether real selectivity is `80%` or `0.0001%`; at Heap, this forced catastrophic nested-loop join flips (10 ms to 10 min) until nested loops were globally disabled."
         src: https://malisper.me/the-four-horsemen-behind-thousands-of-postgres-outages/
+      - id: DB-451
+        subdomain: index_operations
+        tier: A
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: sre_dba_sysadmin
+        if: Creating or rebuilding indexes concurrently on live PostgreSQL production tables
+        forbid: NEVER assume a failed or timed-out CREATE INDEX CONCURRENTLY rolled back cleanly without checking pg_index.indisvalid.
+        unless: Offline tables created in a fresh migration before traffic hits them, where standard transactional CREATE INDEX rolls back atomically.
+        instead: Run CREATE INDEX CONCURRENTLY outside transaction blocks on an un-pooled connection with timeout exemptions, and query pg_index WHERE NOT indisvalid afterward to DROP INDEX CONCURRENTLY any failed ghost index before retrying.
+        why: An INVALID concurrent index gives zero read speedup while imposing full index-maintenance CPU and I/O tax on every write—and failed unique concurrent indexes can still trigger uniqueness errors.
+        proof: PostgreSQL documentation specifies that interrupted concurrent index builds leave behind INVALID catalog entries (indisvalid = false) that the query planner ignores (idx_scan = 0) yet PostgreSQL still updates on every INSERT/UPDATE/DELETE, creating silent write overhead.
+        src: https://www.postgresql.org/docs/current/sql-createindex.html
       - id: DB-185
         subdomain: parquet_s3_optimizer_double_scan
         tier: S
@@ -1250,7 +1282,7 @@ stages:
   - stage: 03_mvcc_isolation_concurrency
     title: 3. MVCC, Write Skew, Deadlocks & Vacuum/XID Wraparound
     criterion: Serializable Invariants, Zero XID Freeze
-    count: 53
+    count: 54
     diamond_s3: 28
     walls:
       - id: DB-305
@@ -1814,6 +1846,22 @@ stages:
         why: Hot-key hashing skew causes one shard to exhaust the 2^31 safe XID horizon independently while averages look safe; once shutdown triggers, standalone VACUUM on TB-scale tables can take days or weeks while failed-write retry queues and error logs saturate application-server disks.
         proof: "Mailchimp / Mandrill postmortem (February 4–5, 2019; 05:35 UTC Feb 4 to 22:09 UTC Feb 5): hashing skew concentrated writes on shard4 so it hit XID wraparound while sibling shards stayed healthy, standalone VACUUM was estimated at up to 40 days, retry logs/queues filled every app-server local disk, and recovery only succeeded in ~1 hour after truncating TB-scale Search and Url tables."
         src: https://mailchimp.com/what-we-learned-from-the-recent-mandrill-outage/
+      - id: DB-450
+        subdomain: postgres_vacuum_and_mvcc
+        tier: S
+        surprisal: 2
+        scope: spec
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: sre_dba_sysadmin
+        if: Operating high-write or append-heavy PostgreSQL clusters in production
+        forbid: NEVER monitor only CPU and disk on PostgreSQL primaries while ignoring age(datfrozenxid), autovacuum lag, and idle-in-transaction xmin pins.
+        unless: Low-write read-only replicas or archival databases receiving zero transactional XID allocations.
+        instead: Alert on max(age(datfrozenxid)) and per-table relfrozenxid approaching autovacuum_freeze_max_age (default 200M), tune table-level autovacuum cost limits, and enforce idle_in_transaction_session_timeout plus stale replication slot cleanups.
+        why: One forgotten idle-in-transaction session or orphaned replication slot freezes the global xmin horizon, rendering autovacuum powerless until the cluster hits the hard wraparound write-stop wall.
+        proof: "Sentry's July 20, 2015 outage (down most of the US working day) and Mailchimp/Mandrill's Feb 4-5, 2019 outage (~40.5 hours, 05:35 UTC Feb 4 to 22:09 UTC Feb 5, delivering only ~80% of queued mail) occurred when 32-bit XIDs (~2.1B horizon) forced PostgreSQL to refuse all writes."
+        src: https://blog.sentry.io/transaction-id-wraparound-in-postgres/
       - id: DB-152
         subdomain: sql_server_isolation_levels
         tier: A
@@ -1974,8 +2022,8 @@ stages:
   - stage: 04_durability_wal_fsync_storage
     title: 4. WAL, fsync Lies, RAID Write Hole, LSM & Filesystems
     criterion: Zero Committed-Data Loss on Power Cut
-    count: 48
-    diamond_s3: 12
+    count: 49
+    diamond_s3: 13
     walls:
       - id: DB-380
         subdomain: wal_and_index_recovery
@@ -2140,6 +2188,22 @@ stages:
         why: In LSM trees every delete and explicit NULL column write persists as a tombstone that every range/partition read must scan past until compaction after `gc_grace_seconds`, causing catastrophic read latency spikes, GC freezes, and stalled streaming migrations.
         proof: "Discord storage postmortems (January 13, 2017 & March 6, 2023): each Discord message wrote ~12 tombstones by inserting NULL into unused columns, and a channel with millions of deleted messages took 20 seconds to read 1 live message (with 10s JVM GC pauses across 12 nodes) until `gc_grace_seconds` was cut from 10 days to 2 days; later, migrating trillions of messages from 177 Cassandra nodes to 72 ScyllaDB nodes stalled at 99.9999% on uncompacted tombstone token ranges."
         src: https://howdatabaseswork.com/stories/
+      - id: DB-452
+        subdomain: memory_and_fork_oom
+        tier: S
+        surprisal: 3
+        scope: spec
+        proof_mode: informal_only
+        stpa: wrong_regime
+        geo: global
+        role: sre_dba_sysadmin
+        if: Operating write-heavy Redis/Valkey instances with RDB BGSAVE, AOF rewrites, or replica PSYNC enabled
+        forbid: NEVER run Redis with persistence/replication near 100% RAM, vm.overcommit_memory=0, or Transparent Huge Pages enabled.
+        unless: Pure ephemeral cache clusters with RDB/AOF disabled and no replica syncs where fork() is never invoked.
+        instead: Set vm.overcommit_memory = 1, disable Transparent Huge Pages (echo never > .../transparent_hugepage/enabled), cap maxmemory with 30-50% CoW RAM headroom (or use repl-diskless-sync yes / dedicated persistence replicas).
+        why: Even though fork() initially shares pages via Copy-on-Write, default overcommit checks worst-case full duplication while THP multiplies CoW memory bloat by 512x per mutated key page.
+        proof: "Zalando Engineering's Redis background memory analysis shows vm.overcommit_memory=0 makes fork() fail with ENOMEM once used RAM exceeds 50% of system memory, while THP amplifies 4KB Copy-on-Write page dirties into 2MB page copies and triggers Linux OOM kills during BGSAVE."
+        src: https://engineering.zalando.com/posts/2019/05/understanding-redis-background-memory-usage.html
       - id: DB-206
         subdomain: consensus_fsync_durability
         tier: A
@@ -2615,8 +2679,8 @@ stages:
   - stage: 05_replication_consensus_sharding
     title: 5. Replication Lag, Split-Brain, Raft/Paxos & Sharding
     criterion: Linearizability, Zero Silent Divergence
-    count: 88
-    diamond_s3: 27
+    count: 89
+    diamond_s3: 28
     walls:
       - id: DB-240
         subdomain: etcd_distributed_locks_mutual_exclusion
@@ -2989,6 +3053,22 @@ stages:
         why: Promoting an asynchronously lagging cross-region replica during a transient network flap causes applications to commit new writes onto a diverged history before the old primary drains, making automated re-join impossible without manual backup restoration.
         proof: "GitHub Oct 21, 2018 outage: a 43-second optical link partition caused Orchestrator to fail over MySQL writes to US West missing recent US East transactions, forcing 24 hours 11 minutes of degraded operation to restore terabytes from backups and reconcile timelines."
         src: https://github.blog/2018-10-30-october-21-post-incident-analysis/
+      - id: DB-453
+        subdomain: automated_failover_split_brain
+        tier: S
+        surprisal: 3
+        scope: craft
+        proof_mode: informal_only
+        stpa: bad_timing
+        geo: global
+        role: sre_dba_sysadmin
+        if: Operating multi-datacenter replicated databases with automated failover orchestrators (such as Orchestrator or Patroni)
+        forbid: NEVER allow automated database failover to promote cross-DC replicas on brief partitions without hold-down timers, or blindly fail back after split-brain.
+        unless: Synchronous consensus-backed single-writer engines (e.g., Paxos/Raft) where dual-primary writes are mathematically impossible without majority quorum.
+        instead: Configure quorum/witness fencing and partition hold-down timers exceeding routine optical/link flaps, and when split-brain occurs, freeze writes and reconcile diverging transactions via binlog/WAL diffs rather than overwriting a promoted primary.
+        why: Aggressive failover timers turn sub-minute transient network blips into multi-hour split-brain corruption, and hasty failback permanently destroys user writes committed on the promoted node.
+        proof: "GitHub's Oct 21, 2018 post-incident analysis documents a 43-second optical maintenance partition between US East and primary DCs that caused Orchestrator to promote West Coast MySQL primaries; dual writes created split-brain requiring 24 hours 11 minutes of careful data reconciliation over speed."
+        src: https://github.blog/news-insights/company-news/oct21-post-incident-analysis/
       - id: DB-209
         subdomain: sentinel_networking_epoll
         tier: A
@@ -3824,7 +3904,7 @@ stages:
   - stage: 06_backups_recovery_capacity
     title: 6. Backups, PITR Restore Testing & Connection Pooling
     criterion: Verified RPO/RTO, Zero Connection Exhaustion
-    count: 41
+    count: 42
     diamond_s3: 9
     walls:
       - id: DB-197
@@ -4375,3 +4455,19 @@ stages:
         why: When the pooler runs reset queries or re-synchronizes tracked parameters in the wrong order, client-supplied application_name is overwritten with an empty string, blinding production incident triage.
         proof: "PgBouncer GitHub Issue #1260: a regression in PgBouncer >=1.22.0 caused application_name to be silently reset to an empty string during pooler connection handling/resets."
         src: https://github.com/pgbouncer/pgbouncer/issues/1260
+      - id: DB-448
+        subdomain: backup_recovery
+        tier: S
+        surprisal: 1
+        scope: craft
+        proof_mode: informal_only
+        stpa: omitted
+        geo: global
+        role: sre_dba_sysadmin
+        if: Operating production databases with automated nightly backups, PITR WAL archiving, or volume snapshots
+        forbid: NEVER assume scheduled pg_dump, snapshot, or WAL-archiving jobs work simply because cron exits 0 or storage bills arrive.
+        unless: Ephemeral, disposable dev/test datasets whose full regeneration from seed fixtures is faster than backup restoration.
+        instead: Run automated periodic restore-and-verify drills into an isolated sandbox (checking row counts, checksums, and WAL replay to target timestamp) and alert when no verified restore has succeeded within your RPO window.
+        why: Silent version skews, unmounted volumes, permission drifts, and missing WAL segments only surface during recovery; streaming replication also replicates accidental deletions in real time and is not a backup.
+        proof: "GitLab.com Jan 31, 2017 database outage (~18 hours downtime, 6 hours of production data permanently lost when ~300 GB was truncated to ~4.5 GB): pg_dump failed silently due to 9.2 vs 9.6 binary mismatch, WAL-E restores were untested, LVM/Azure snapshots were not active on DB disks, and DMARC dropped failure emails."
+        src: https://about.gitlab.com/blog/gitlab-dot-com-database-incident/

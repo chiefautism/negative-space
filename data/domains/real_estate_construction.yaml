@@ -3,10 +3,10 @@ pillar: 02-engineering-and-physical
 title: Real Estate & Construction
 focus: Structural collapses, defective materials, liens, zoning & leveraged busts
 stats:
-  total: 261
+  total: 316
   code_provable: 45
-  informal_only: 216
-  diamond_s3: 46
+  informal_only: 271
+  diamond_s3: 62
 walls:
   - id: REAL-009
     subdomain: electrical_diagnostics
@@ -399,6 +399,126 @@ walls:
     why: "A current landlord desperate to evict or offload a late-paying, destructive tenant has a direct financial incentive to give a glowing reference so the problem moves out; the prior landlord has zero stake in the move and tells the truth—while assessor checks catch fake \"friend\" references."
     proof: "Mission Realty (RentingRichmond) & Landager screening postmortems flag current-landlord glowing-reference traps and friend-number spoofing, noting bad-tenant turnover and eviction costs consume 1.5 to 3 months' rent per incident."
     src: https://rentingrichmond.com/blog/screening-mistakes-that-lead-to-bad-tenants/
+  - id: REAL-467
+    subdomain: water_heater_hydronics
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Installing or replacing a storage tank water heater on a closed domestic system downstream of a pressure reducing valve (PRV) or dual-check meter backflow preventer
+    forbid: NEVER omit a thermal expansion tank on a PRV/backflow-isolated water heater or bolt a factory 40-psi tank onto a 65-psi house line without adjusting air pre-charge
+    unless: True open municipal distribution mains with zero check valve, PRV, or backflow device where thermal expansion volume freely pushes back into the street main
+    instead: Mount a potable thermal expansion tank on the cold supply and pump or bleed its air-side Schrader valve to match measured static house pressure (e.g., 60 psi) before opening the cold isolation valve.
+    why: A PRV or backflow check traps expanding heated water inside the home, slamming system pressure past 125–150 psi on every recovery cycle; a tank left at factory 40 psi pre-charge immediately fills with cold water and loses its air cushion before heating even starts.
+    proof: Watts Thermal Expansion Technical Guide (pg-thermexpansion-pdf) & Westank bladder pre-charge spec show heated water expands ~2% per firing cycle, spiking closed-loop pressure past 150 psi T&P relief limits when unabsorbed or when tank pre-charge lags static pressure.
+    src: https://www.watts.com/dfsmedia/0533dbba17714b1ab581ab07a4cbb521/24277-source/pg-thermexpansion-pdf
+  - id: REAL-476
+    subdomain: copper_soldering
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Sweating brass quarter-turn ball valves or thermostatic/pressure-balance shower mixing bodies onto copper risers
+    forbid: NEVER solder a brass ball valve in the closed position or sweat a rough-in shower valve body with its plastic/rubber cartridge left inside
+    unless: Dedicated extended-tail press or threaded brass valves isolated from any torch heat source
+    instead: Strip cartridges, check stops, and rubber O-rings out of shower bodies completely; position ball valves fully open (or 1/4 cracked), wrap the body in a damp heat-sink rag, aim the torch onto the pipe away from the valve, and let cool naturally without quenching.
+    why: A closed ball valve traps a sealed pocket of air inside the ball cavity that expands violently under torch heat and blows out the PTFE seats, while residual torch conduction warps shower cartridges and cold-water quenching cracks hot brass.
+    proof: "Boshart solder ball valve installation guide & HeatingHelp thread #78932 document sealed air inside closed hollow balls expanding under torch heat to blow out PTFE seats, while cold-water quenching thermal-shocks hot brass castings."
+    src: https://blog.boshart.com/how-to-install-a-solder-ball-valve
+  - id: REAL-481
+    subdomain: concrete_flatwork
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: concrete_mason
+    if: Finishing an exterior concrete slab, driveway, or walkway specified with 5%–7% air entrainment for freeze-thaw durability
+    forbid: NEVER steel-trowel or hard-burnish exterior air-entrained concrete flatwork with a power or hand steel trowel
+    unless: Interior slabs protected from freeze-thaw with <3% total air content specifically engineered for a hard-troweled warehouse finish
+    instead: Float with a wood or magnesium float only after bleed water vanishes, edge, joint, and apply a broom or textured finish while keeping the surface open
+    why: Air entrainment suppresses bleed water so the surface crusts over early from sun or wind while the interior is still plastic; steel-troweling seals a 1/8-inch impermeable skin that traps rising air/water beneath it and strips the freeze-thaw air-void shield out of the wearing surface.
+    proof: "ASCC Position Statement #1 & ACI 302.1R: hard steel-troweling air-entrained concrete (5%–7% air) forces air bubbles out of the top millimeters (dropping surface air to 0%–3%) and seals a dense ~1/8-inch crust over suppressed bleed water, causing blisters, delamination, and freeze-thaw scaling."
+    src: https://ascconline.org/Portals/ASCC/Files/Position%20Statements/PS-1_Air-EntrainedConcrete_09-11_Web_SC.pdf?ver=Z4_GBan3P3qjHVP2RdgXeA%3D%3D
+  - id: REAL-482
+    subdomain: cmu_masonry
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mason
+    if: Preparing concrete blocks (CMU) on the scaffold prior to buttering joints and laying a block wall, even in warm dry weather
+    forbid: DO NOT wet concrete masonry units (CMU / concrete block) before laying them in mortar
+    unless: Clay bricks with high Initial Rate of Absorption (IRA > 30 g/min/30 sq in), which DO require pre-wetting to saturated surface-dry (SSD)
+    instead: Keep CMU pallets dry and covered until laid, adjust mortar workability at the board within limits, and rely on properly spaced control joints (20–25 ft) and joint reinforcement
+    why: Apprentices often transfer clay-brick wetting habits to concrete block, but CMU shrinks as it dries out while kiln-fired clay brick permanently expands; saturating CMU bloats its initial moisture content and drives severe restrained shrinkage cracks down the wall.
+    proof: "CMHA/NCMA TEK 09-01A / TEK 009 & Mason Contractors guidance: unlike fired clay brick, CMU undergoes permanent drying shrinkage after manufacture; pre-wetting CMU temporarily swells the blocks and guarantees significantly greater drying-shrinkage cracking once the wall equilibrates."
+    src: https://www.cmha.org/resource/cmu-tec-009/
+  - id: REAL-483
+    subdomain: concrete_flatwork
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: concrete_mason
+    if: Pouring an interior concrete slab-on-grade over an ASTM E1745 vapor retarder (<= 0.1 perms) beneath future wood, vinyl, epoxy, or glued carpet
+    forbid: NEVER place a 2-inch sand blotter layer directly on top of a sub-slab vapor retarder before pouring an interior slab that will receive moisture-sensitive flooring
+    unless: Special local code mandates or unconditioned industrial slabs with no moisture-sensitive floor coverings where surface finish tolerance overrides drying time
+    instead: Cast concrete directly onto the vapor retarder using a lower-slump, well-graded mix with water-reducing admixtures and strict bleed-water timing before troweling
+    why: Old-school finishers love sand blotters because they absorb excess mix water and speed up initial set, but any water trapped in that sand has nowhere to escape downward through the vapor barrier and must diffuse upward through the slab for years under finished flooring.
+    proof: "ACI 302.1R-15 Chapter 5: a sand or crushed-rock blotter placed between the vapor barrier and slab acts as a water reservoir that traps rain or mix water, prolonging slab drying time by months, fueling differential top-to-bottom curling, and causing flooring adhesive failure."
+    src: https://www.concrete.org/Portals/0/Files/PDF/302.1R-15_Chapter5.pdf
+  - id: REAL-500
+    subdomain: listing_distribution
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: real_estate_broker
+    if: "A seller asks to market a residential home quietly off-MLS to \"test demand\" without accumulating public Days on Market."
+    forbid: NEVER steer a typical residential seller into an off-MLS pocket listing or internal brokerage exclusive under the pitch that exclusivity nets a higher price.
+    unless: High-profile sellers with documented personal security risks or divorce/probate confidentiality mandates who explicitly prioritize privacy over top net proceeds.
+    instead: Launch on the full open MLS on Day 1 with complete syndication, unless the seller signs a written privacy directive acknowledging the expected price discount.
+    why: "Restricting a listing to an internal brokerage network starves price discovery by eliminating competing buyer-agents' pools, systematically transferring 13%+ of equity to insider buyers."
+    proof: Bright MLS and Drexel University multi-year market studies analyzing Mid-Atlantic sales found properties marketed on the open MLS sold for 13% to 17.5% more than comparable off-MLS pocket listings.
+    src: https://www.brightmls.com/article/on-off-mls-study
+  - id: REAL-503
+    subdomain: environmental_due_diligence
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: real_estate_broker
+    if: A commercial buyer orders a Phase I Environmental Site Assessment under an individual or parent name and forms a single-purpose LLC days before closing.
+    forbid: NEVER let a newly formed closing SPE or LLC take title using a Phase I ESA addressed only to the parent sponsor or older than 180 days.
+    unless: Purely advisory pre-LOI desktop screenings where no property transfer occurs and a fresh entity-specific Phase I will precede closing.
+    instead: Ensure the environmental consultant issues or formally recertifies/relies the Phase I ESA directly to the exact deed-taking SPE entity within the 180-day ASTM E1527-21 validity window.
+    why: CERCLA imposes strict, joint-and-several cleanup liability regardless of fault; an entity mismatch or stale (>180-day) Phase I strips away statutory All Appropriate Inquiries protection overnight.
+    proof: Williams Mullen environmental counsel Channing J. Martin warns that taking title in an SPE not named in or covered by reliance on a <180-day Phase I voids CERCLA Bona Fide Prospective Purchaser (BFPP) strict-liability immunity.
+    src: https://www.williamsmullen.com/insights/news/legal-news/biggest-phase-i-esa-mistake-you-can-make
+  - id: REAL-511
+    subdomain: condo_financing
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: real_estate_broker
+    if: Representing a buyer or listing a condominium unit whose low monthly HOA assessment looks unusually affordable or whose building has pending concrete/roof projects.
+    forbid: "NEVER treat a condo purchase like a single-family home or pitch unusually low HOA dues as a bargain without first auditing the association's reserve funding and repair backlog."
+    unless: All-cash condo buyers explicitly waiving resale warrantability, though underfunded reserves still expose them to sudden five-figure special assessments.
+    instead: Pre-flight the HOA budget, recent reserve study, balance sheet, delinquency rate, and engineering/special-assessment disclosures on Day 1 before waiving financing contingencies.
+    why: "Low monthly dues frequently reflect artificially starved capital reserves; under post-Surfside Full Review underwriting, the entire building's non-warrantable status kills an otherwise pre-approved buyer's loan late in escrow."
+    proof: Fannie Mae condo project standards and MortgageReports underwriting guides show associations allocating <15% of budget to reserves, carrying >=15% 60-day delinquencies, or holding >$10,000/unit uncompleted critical repairs become non-warrantable, killing conventional loans days before closing.
+    src: https://themortgagereports.com/140757/condo-loans-15-percent-hoa-reserves-jan-4-2027
   - id: REAL-261
     subdomain: value_add_revenue_vs_capex_risk
     tier: A
@@ -542,6 +662,126 @@ walls:
     why: "Online \"paystub factories\" generate flawless PDFs paired with a friend's phone number as \"HR,\" slipping past visual inspection; conversely, automated document scanners frequently false-positive on legitimate QuickBooks, Wave, or Patriot Payroll templates from small employers, costing operators qualified tenants and days of $100-$200/day vacancy bleed."
     proof: Landager & Burnt fraud-detection analyses document both widespread paystub-factory PDF spoofing and automated scanner false positives on QuickBooks/Wave/Patriot payrolls causing $100-$200/day urban vacancy losses.
     src: https://burnt.com/blog-the-false-positive-problem-when-fraud-detection-tools-reject-good-tenants
+  - id: REAL-465
+    subdomain: dwv_hydraulics
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: plumber
+    if: Grading long horizontal 3-inch or 4-inch branch drains and building sewers serving 1.28 gpf low-flow water closets
+    forbid: DO NOT pitch long horizontal 3-inch or 4-inch DWV building drains steeper than 1/2 inch per foot assuming faster slope prevents clogs
+    unless: True vertical stacks (90 degrees) or short 45-degree drop offsets where full-bore gravity momentum carries waste straight down into a swept wye
+    instead: Hold a uniform 1/4 inch per foot (2% grade) on 3-inch drains (1/8 inch per foot minimum on 4-inch+ mains), and take elevation changes cleanly via vertical risers or 45-degree offsets.
+    why: On overly steep horizontal grades (1 in/ft or greater), the small flush volume sheets ahead at high velocity and separates from toilet paper and solids, stranding dry debris along the pipe invert until chronic blockages form.
+    proof: "Brewer Sewer & Drain sewer slope engineering guide (2% / 1/4 in/ft standard) and Terry Love master plumber diagnostics (thread #110818) document chronic paper-and-solid stranding on overly steep shallow-flush horizontal runs."
+    src: https://brewersewer.com/blog/sewer-line-slope/
+  - id: REAL-473
+    subdomain: copper_soldering
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Fluxing and sweating Type L or Type M copper domestic water piping, particularly cold-water risers and low-velocity branch lines
+    forbid: "NEVER swab soldering flux inside the female fitting cup or skip wiping cooled joints and flushing cold-water lines because the flux label reads 'water-soluble'"
+    unless: Lead-free brazing on copper-to-copper ACR/medical lines using phosphorus-copper self-fluxing filler rod with nitrogen purge instead of liquid flux
+    instead: Brush a thin film of ASTM B813 water-flushable flux onto the outside male pipe end only, wipe cooled joints clean with a damp rag, and thoroughly flush every cold and hot branch immediately after pressure testing.
+    why: Flux scooped inside the fitting gets bulldozed into the pipe bore where cold water never vaporizes it; acidic residue settles along the bottom invert, stripping the protective copper oxide layer and drilling linear pinhole leaks within months.
+    proof: Copper Development Association Publication A4073 (a4073.pdf) traces premature cold-water copper pinhole failures to pooled excess flux along the bottom invert breaking down the protective Cu2O film into linear pitting channels.
+    src: https://copper.org/wp-content/uploads/2026/04/a4073.pdf
+  - id: REAL-479
+    subdomain: pex_piping
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Storing or roughing in PEX-A or PEX-B potable water tubing in open-framed new construction, greenhouses, or sunlit mechanical rooms
+    forbid: NEVER leave PEX tubing stacked outdoors in sunlight or exposed under bright jobsite windows/fluorescent lights past manufacturer UV limits before closing walls
+    unless: UV-stabilized oxygen-barrier PEX-AL-PEX composite or HDPE piping explicitly rated and jacketed by the manufacturer for continuous exterior UV exposure
+    instead: Keep PEX coils inside opaque UV-blocking black bags until rough-in, sleeve or insulate any exposed mechanical-room runs permanently, and replace any sun-faded or chalky tubing that exceeded the 30-to-60-day UV exposure limit.
+    why: "UV exposure destroys PEX's built-in antioxidant stabilizers invisibly without changing pipe stiffness on site; once pressurized with chlorinated municipal water, stripped polymer chains rapidly oxidize, embrittle, and split longitudinally behind finished drywall."
+    proof: FlowGuard Gold UV & plastic piping degradation analysis explains UV radiation depletes polymer antioxidants first, leaving tubing unprotected against chlorinated municipal water that subsequently triggers brittle micro-cracking and burst failures.
+    src: https://www.flowguardgold.com/en-us/blog/how-uv-light-affects-plastic-plumbing-materials
+  - id: REAL-484
+    subdomain: roof_flashing
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: roofer
+    if: Installing individual L-shaped metal step flashings where a sloped asphalt shingle roof meets a sidewall, dormer, or chimney chase
+    forbid: DO NOT nail the vertical leg of roof-to-wall step flashing into the vertical wall studs or sheathing
+    unless: Separate counterflashing reglets embedded into masonry mortar joints, which attach only to the masonry wall and lap over—without fastening to—the deck-mounted step flashing
+    instead: Fasten each interlaced step flashing piece solely to the roof deck at its upper corner (with >=4-inch vertical leg tucked cleanly behind the wall WRB/siding)
+    why: Roof rafters and wall framing settle, expand, and deflect independently across seasons; pinning the L-flashing to both planes turns the metal sheet into a stressed shear link that fatigues and opens capillary gaps right in the water channel.
+    proof: "Fairmont & NRCA Roofing Guidelines Detail: fastening step flashing to both the roof deck and vertical wall framing locks two assemblies with different thermal and structural movement together, tearing the flashing metal or popping fasteners and creating direct leak paths."
+    src: https://fairmont.org/wp-content/uploads/2014/01/roof-Step-and-Kick-out-Flashing.pdf
+  - id: REAL-505
+    subdomain: nnn_lease_accounting
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: real_estate_broker
+    if: "Brokering a Triple Net (NNN) commercial investment sale in a reassessment-on-sale jurisdiction where the purchase price far exceeds the seller's historical tax basis."
+    forbid: NEVER underwrite NNN tenant rent coverage or close a mid-year commercial sale without modeling post-sale property tax reassessment spikes and PSA CAM true-ups.
+    unless: Jurisdictions without sale-triggered reassessment or absolute gross leases with explicit landlord tax-increase absorption.
+    instead: "Project the post-sale reassessed tax bill into each tenant's total occupancy cost, audit leases for reassessment-cap clauses, and escrow mid-year CAM/tax reconciliation credits in the PSA."
+    why: Monthly NNN estimates reflect prior-year tax bills; when reassessment hits post-closing, unmodeled pass-through spikes break tenant economics or leave the buyer eating capped tax shortfalls.
+    proof: CleanCRE NNN audit analyses document mid-year commercial sales triggering abrupt year-end tax true-up bills under pass-through leases that push marginal retail tenants into rent default or audit disputes within 30-90-day windows.
+    src: https://cleancre.com/services/cam-nnn-reconciliation/
+  - id: REAL-513
+    subdomain: showing_opsec
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: Touring a listed home or commercial space equipped with Ring doorbells, interior security cameras, baby monitors, or smart speakers.
+    forbid: NEVER allow buyers to discuss offer price, walk-away limits, or negotiation strategy inside or on the porch of a listed property during showings.
+    unless: Vacant shell buildings with disconnected power and zero seller-owned IoT hardware, though stepping off-site remains free and safer.
+    instead: Brief buyers at the curb before entering to keep a strict poker face inside and save all pricing, defect, and strategy debriefs for the car or off-property sidewalk.
+    why: "Smart doorbells and interior microphones capture hallway and kitchen conversations clearly, leaking the buyer's reservation price straight to the seller's phone mid-tour."
+    proof: "NAR smart-home privacy guidance warns active Ring/Nest microphones routinely capture candid buyer remarks (\"we'd pay full ask\" or \"$20k gap cash\"), giving sellers direct leverage while exposing unannounced audio recording to wiretapping liability."
+    src: https://www.nar.realtor/news/real-estate-news/technology/smart-home-privacy-real-estate-agent
+  - id: REAL-515
+    subdomain: commercial_loi_drafting
+    tier: A
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: real_estate_broker
+    if: Exchanging commercial lease or acquisition LOIs and email counter-terms before formal Purchase and Sale Agreement or lease drafting.
+    forbid: "NEVER draft or transmit a commercial Letter of Intent (LOI) or \"agreed\" email term thread using definitive binding phrasing without conspicuous non-binding disclaimers."
+    unless: Explicitly attorney-drafted binding option agreements or term sheets intended by the principals to be immediately enforceable upon signature.
+    instead: "Header every LOI page as a non-binding expression of intent, segregate binding confidentiality/exclusivity clauses explicitly, and avoid \"we have a deal / agreed\" email confirmations prior to counsel review."
+    why: Judges evaluate the totality of text, email chains, and part performance (like taking a building off-market or starting diligence); sloppy broker wording can legally lock a principal into unvetted terms.
+    proof: "Taft Law commercial real estate bulletins document courts enforcing detailed LOIs and broker email chains (\"accepted/agreed\") as binding contracts or triggering good-faith negotiation damages when part-performance or definitive wording overrides informal intent."
+    src: https://www.taftlaw.com/news-events/law-bulletins/letters-of-intent-in-commercial-real-estate-transactions-the-fine-line-between-good-intentions-and-legal-obligations/
+  - id: REAL-480
+    subdomain: valve_winterization
+    tier: B
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Winterizing hose bibb isolation ball valves, irrigation backflow assemblies, or unheated crawlspace/garage branch shutoffs ahead of hard freezes
+    forbid: NEVER leave outdoor or unconditioned brass ball valves fully closed over winter after blowing down or draining seasonal water lines
+    unless: Upstream main shutoff valves holding active domestic house pressure behind the seat that must remain sealed tight against frost-free sillcocks or open drains
+    instead: Drain and blow down the line, then cycle every brass ball valve to a 45-degree half-open position so residual water trapped behind the ball cavity can drain and expand safely without dead-heading the body.
+    why: When a standard brass ball valve is left 100% closed, a pocket of water remains locked inside the annular space around the ball; as that trapped water freezes and expands 9%, it cracks the rigid brass valve body even when the adjacent pipes are empty.
+    proof: Multitanks frost-protection valve engineering guide documents that water expanding ~9% upon freezing inside the sealed hollow cavity of a fully closed brass ball valve cleanly splits the cast brass housing.
+    src: https://www.multitanks.com/en/blog/wintering-garden-expert-guide-to-protect-valves-and-fittings-from-frost-n226
   - id: REAL-012
     subdomain: electrical_systems
     tier: S
@@ -2046,6 +2286,216 @@ walls:
     why: Clay tile, cast iron, and Orangeburg pipes silently develop root intrusion, bellies, and structural collapses underground; discovering a crushed main line post-closing under a concrete driveway or city sidewalk turns a minor plumbing repair into a catastrophic unbudgeted excavation.
     proof: BiggerPockets flipper due-diligence postmortems cite $150-$250 sewer scopes preventing $10,000-$20,000 main-line replacements—and $30,000-$40,000+ when excavation runs beneath concrete driveways or municipal sidewalks.
     src: https://www.biggerpockets.com/forums/67/topics/1219457-i-am-wondering-about-a-sewer-scope-thoughts
+  - id: REAL-471
+    subdomain: drain_cleaning_safety
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Operating a high-torque drum machine or sectional drain cleaner by hand to feed or retrieve steel cable through a trap or cleanout
+    forbid: NEVER guide or hold a spinning motorized drain cleaning cable using cloth knit gloves, loose leather work gloves, or shop rags
+    unless: Enclosed auto-feed drum machines operated hands-off behind a guide tube where the operator never touches the rotating cable
+    instead: Wear only manufacturer-specified stiff leather or metal-studded drain-cleaning mitts over thin disposable nitrile liners so the outer mitt slips cleanly off if a coil catches.
+    why: Loose glove fibers and soft leather snag instantly on kinked or coiled spring wire spinning at high torque, pulling the hand into the drum or twisting fingers off before the operator can lift off the pneumatic foot pedal.
+    proof: "RIDGID Drain Cleaning Operator's Manual (27033_Operators_Manual_1_12.pdf) strictly bans cloth, loose gloves, and rags on rotating cables because snagged fabric wraps around fingers faster than foot-switch release time, causing amputations."
+    src: https://rdp.ik.pl/pliki/RIDGID/27033_Operators_Manual_1_12.pdf
+  - id: REAL-475
+    subdomain: press_fit_copper
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: plumber
+    if: Making copper press-fit connections overhead, inside tight stud bays, or during live retrofit shutdowns
+    forbid: NEVER press a copper ProPress fitting without marking insertion depth or over factory ink stamps, deep axial scratches, or petroleum lubricants
+    unless: Press-to-solder adapter transitions where only the copper sweat cup side is heated after removing or cooling-rag protecting adjacent pressed O-rings at least 3 pipe diameters away
+    instead: Buff the tube end with sandcloth/Scotch-Brite to erase print lines and oxidation, wet only with clean water if needed, mark exact insertion depth with a marker (3/4 in on 1/2 in pipe; 7/8 in on 3/4 in), twist to the pipe stop, and verify the mark at the collar before and after crimping.
+    why: A fitting that slips back 1/4 inch before pressing still looks crimped externally yet blows off the pipe under 60+ psi line surge; raised ink lines, axial scratches, or petroleum oils degrade or bridge the EPDM seal.
+    proof: Viega ProPress Installation Manual (IM-PP_724607_ProPress_EN.pdf) specifies exact insertion depths (3/4 in for 1/2 in, 7/8 in for 3/4 in, 1-7/16 in for 2 in) and prohibits pressing over manufacturer stamps, axial gouges, or oil/grease lubricants.
+    src: https://www.viega.us/content/dam/viegadm/download-assets/en_us/tech-marketing/propress/installation-manuals/IM-PP_724607_ProPress_EN.pdf
+  - id: REAL-488
+    subdomain: concrete_flatwork
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: concrete_mason
+    if: Finishing a freshly screeded concrete slab where sheen or pooled bleed water remains visible on top
+    forbid: NEVER bull-float, power-trowel, or broadcast dry-shake hardeners while free bleed water is still glistening on the concrete surface
+    unless: Using a bull-float or darby immediately after screeding solely to embed coarse aggregate BEFORE bleed water rises to the surface
+    instead: Wait until bleed water has completely evaporated and the surface dulls and supports footprint indentation (~1/4 inch) before floating or troweling
+    why: Rushing the trowel pass to get off the job before dark folds surface water right back into the cement cream, ruining surface wear resistance and trapping moisture under a glazed skin that peels off in sheets.
+    proof: "Muthler Concrete Blisters & Delamination Guide / ACI 302: working bleed water back into the top paste creates a weak, high-water-ratio laitance layer or seals free water beneath a dense crust, causing dusting, scaling, and subsurface delamination blisters."
+    src: https://muthlerlandscaping.com/concrete-guides/concrete-blisters-and-delamination/
+  - id: REAL-489
+    subdomain: hardwood_flooring
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: carpenter
+    if: Delivering and nailing down solid strip (<3-inch) or wide-plank (>=3-inch) hardwood flooring in new construction or remodel spaces
+    forbid: NEVER install solid hardwood flooring straight off the truck without running building HVAC for 5+ days and verifying subfloor-to-board moisture parity with a meter
+    unless: Engineered wood or manufacturer-certified pre-acclimated products in stabilized conditioned spaces where written specs explicitly define different parity limits
+    instead: Close in the building, run HVAC at 60–80°F and 30%–50% RH for >=5 days, and check 20 subfloor and 40 board readings per 1,000 sq ft until within 4% parity (<3-inch) or 2% parity (>=3-inch)
+    why: Calendar days alone mean nothing in a unconditioned house with wet drywall mud or basement humidity; only a calibrated pin/pinless meter proving subfloor-to-plank parity prevents the floor from tearing itself apart once the furnace or AC turns on.
+    proof: "NWFA Installation Guidelines (Hardwood Floors Magazine & Rehmeyer NWHA Summary): failing to reach <=4% MC difference (strip) or <=2% MC difference (plank >=3 in) against wood subfloor before fastening causes post-install cupping, crowning, buckling, or seasonal gaps."
+    src: https://hardwoodfloorsmag.com/2023/10/09/acclimation-environmental-conditions-before-during-and-after-the-installation/
+  - id: REAL-491
+    subdomain: asphalt_roofing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: roofer
+    if: Pneumatically nailing architectural asphalt shingles onto a roof deck under production speed pressure
+    forbid: "NEVER high-nail laminated architectural asphalt shingles above the manufacturer's double-layer nailing strip or overdrive nail heads through the mat"
+    unless: Steep-slope mansard (>60° / 21:12) installations requiring additional fasteners and hand-sealing per specific manufacturer steep-slope instructions
+    instead: Dial gun air pressure so nail heads sit flush without cutting the fiberglass mat and place every fastener squarely inside the reinforced double-layer common-bond nailing zone
+    why: Architectural shingles laminate two layers precisely at the nail zone; shooting high catches only the single upper backing layer and misses the under-course headlap altogether, letting gust uplift peel whole courses off in the first storm.
+    proof: "IKO Roof Installation Guide & JLC Common Roofing Errors: nails driven even 1/2 inch above the common-bond strip miss the top edge of the underlying shingle course, leaving shingles half-fastened and prone to wind creasing and blow-off while voiding wind warranties."
+    src: https://www.iko.com/na/blog/spotting-the-signs-of-an-improper-roof-installation/
+  - id: REAL-492
+    subdomain: roof_flashing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: roofer
+    if: Finishing the bottom course of step flashing where a sloped roofline terminates against vertical stucco, fiber-cement, vinyl, or masonry veneer wall cladding
+    forbid: NEVER omit a kickout (diverter) flashing where a sloped roof-to-wall intersection ends at a gutter or lower wall eave
+    unless: Roof planes that overhang completely past the exterior wall plane with zero roof-to-sidewall termination
+    instead: Fabricate or install a seamless angled kickout diverter flashing at the lowest step that kicks water at least 1–2 inches outward past the cladding directly into the gutter
+    why: Step flashing acts like a gutter running down the wall; without a kickout blade at the bottom corner, every drop collected along the entire roof slope pours straight behind the siding gap at the exact corner where wall sheathing and rim joists are most vulnerable.
+    proof: "Fairmont Step & Kick-Out Flashing Guide & JLC Common Roofing Errors: omitting the kickout funnels all roof-wall runoff straight down behind stucco or siding, silently saturating sheathing, rotting rim joists, and growing concealed structural mold for years."
+    src: https://www.jlconline.com/how-to/roofing/common-roofing-errors_o/
+  - id: REAL-494
+    subdomain: deck_framing
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: carpenter
+    if: Bolting an exterior deck ledger board onto a house rim/band joist and flashing the ledger-to-wall seam
+    forbid: NEVER attach a pressure-treated deck ledger with carriage bolts, drywall/deck screws, or bare aluminum flashing directly touching ACQ-treated wood
+    unless: Freestanding decks built completely independent of the house structure on their own inner beam and footings without a house-mounted ledger
+    instead: Fasten in a staggered 2-row pattern using 1/2-inch hot-dip galvanized (or stainless) lag screws/through-bolts with washers per AWC DCA6 span tables and flash with copper-free coated metal or butyl membrane
+    why: Most catastrophic residential deck collapses happen at the ledger-to-house connection from water rot or fastener pull-out; high-copper modern wood preservatives eat right through bare aluminum flashing and cheap plated bolts in a few seasons.
+    proof: "AWC DCA6 Prescriptive Deck Guide & JLC Deck Ledger Guidelines: carriage bolts lack washer head bearing surface and spin/pull through framing, while ACQ/copper preservatives rapidly corrode bare aluminum flashing and unrated fasteners via galvanic attack."
+    src: https://web-media.awc.org/wp-content/uploads/2022/02/17210514/AWC-DCA62015-DeckGuide-1804.pdf
+  - id: REAL-496
+    subdomain: brick_masonry
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mason
+    if: Laying fired clay bricks whose Initial Rate of Absorption (IRA) exceeds 30 g/min/30 sq in (water droplets vanish rapidly on the brick bed face)
+    forbid: NEVER lay high-suction (high-IRA) clay bricks bone-dry in hot or windy weather without checking absorption and dampening them first
+    unless: Concrete masonry units (CMU), which must NEVER be pre-wetted, or low-IRA vitrified clay bricks (<5–10 g/min) which would float on excess interface water if wetted
+    instead: Pre-wet dry high-IRA clay bricks ahead of laying—bringing them to a saturated surface-dry (SSD) state with no sheen of free surface water—before buttering mortar
+    why: A thirsty clay brick acts like a desiccant on fresh mortar, flash-drying the contact film before cement crystals can grow into the brick pores; the wall looks laid straight until a tap pops the bricks loose cleanly like dry pancakes.
+    proof: "Canada Masonry Design Centre 9th Symposium (MORJTS06) & TMS 602: high-IRA dry brick (>30 g/min/30 sq in) violently sucks hydration water out of fresh mortar, starving cement hydration and causing hairline perimeter cracks, pancake detachment, and severe rain leaks."
+    src: https://www.canadamasonrydesigncentre.com/wp-content/uploads/9th_symposium/MORJTS06.pdf
+  - id: REAL-502
+    subdomain: commercial_due_diligence
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: "Brokering a leased commercial or industrial purchase where the seller's lease abstracts and rent roll appear clean and up to date."
+    forbid: DO NOT allow a commercial acquisition to pass its diligence cutoff or close without signed Tenant Estoppel Certificates from material tenants.
+    unless: Month-to-month residential rooming units or assets being delivered 100% vacant at closing under a binding vacate covenant.
+    instead: Mandate delivery of signed estoppels in the PSA (covering base rent, expiration, security deposits, landlord defaults, and side agreements) as a hard condition precedent to closing.
+    why: Without direct written confirmation from the tenant, buyers inherit off-ledger oral modifications, unrecorded TI allowances, and landlord-default offsets that bind the new owner post-closing.
+    proof: DarrowEverett CRE transaction postmortems show signed tenant estoppels routinely expose undisclosed free-rent side letters, rent-withholding claims over unfixed roof leaks, and double-sized security deposits omitted from seller ledgers.
+    src: https://darroweverett.com/tenant-estoppel-certificates-tips-legal-analysis/
+  - id: REAL-506
+    subdomain: residential_buyer_diligence
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: "A buyer falls in love with a freshly remodeled \"turnkey\" flip featuring new LVP flooring, quartz counters, and staged baths on an older lot."
+    forbid: DO NOT let buyers skip a dedicated camera sewer-scope inspection or rely on general interior drain tests when buying a cosmetic flip or pre-1980s home.
+    unless: Newly constructed subdivisions with city-inspected PVC lateral lines under an active builder structural/plumbing warranty, though a quick scope still verifies no backfill crush.
+    instead: Schedule a licensed sewer-lateral camera scope, roof inspection, and electrical/permit audit on Days 1-3 alongside the general home inspection.
+    why: Cosmetic flips conceal aging underground clay or cast-iron laterals, unpermitted plumbing tie-ins, and construction mortar dumped down drains that fail weeks after move-in.
+    proof: CRES Insurance claim summaries note standard home inspections exclude underground lateral lines, while root-crushed clay/cast-iron pipes and flip construction debris cause $5,000-$20,000+ post-closing backups and agent negligence suits.
+    src: https://www.cresinsurance.com/avoiding-legal-trouble-when-working-a-real-estate-contract-claimprevent-summary-7/
+  - id: REAL-509
+    subdomain: escrow_fraud_prevention
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: real_estate_broker
+    if: "An unvetted buyer submits an oversized cashier's-check EMD and quickly cancels the deal or requests a partial refund wired to a third-party account."
+    forbid: "NEVER process an earnest money refund or release closing documents on an abnormally large cashier's-check EMD before the check fully clears the banking system."
+    unless: Federal Reserve Fedwire transfers confirmed as settled good funds directly by the receiving escrow officer.
+    instead: Require EMD delivery via verified wire or secure escrow portal directly to the title company and enforce a full bank-clearing hold before any cancellation disbursement.
+    why: "Banks often display provisional check availability within 24-48 hours even though counterfeit cashier's checks take 5-10+ business days to return unpaid."
+    proof: "ATGF underwriting alerts document fake cashier's-check scams where buyers deposit counterfeit checks, cancel within days, and trick escrow/brokerages into wiring \"refunds\" before the check bounces days later."
+    src: https://www.atgf.com/underwriting/news/return-classics-fake-check-scams-and-how-they-can-affect-real-estate-transactions
+  - id: REAL-512
+    subdomain: insurance_underwriting
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: real_estate_broker
+    if: Opening escrow on any home with a 15+ year old roof, coastal/wildfire exposure, or signs of prior storm or water repairs.
+    forbid: DO NOT wait until the final week of escrow to check property insurance bindability, roof age, or the 7-year CLUE loss history.
+    unless: All-cash purchases in non-lender deals where the buyer explicitly assumes self-insurance or excess-surplus pricing risk.
+    instead: "Request the seller's CLUE report and have the buyer bind an underwriting-approved homeowners quote on Day 1 of escrow while inspection and financing protections are active."
+    why: Lenders cannot fund without an active insurance binder; waiting until week 3 turns a 15-year roof or hidden CLUE claim into a forced $20k replacement standoff or contract collapse.
+    proof: NAR and South Carolina Realtors CLUE advisories document carriers rejecting policies on roofs >=15-20 years old or flagging 7-year water/roof claims—including cases where sellers pocketed prior insurance payouts without replacing the roof—derailing loan funding days before closing.
+    src: https://www.nar.realtor/homeowners-insurance/clue-report
+  - id: REAL-514
+    subdomain: appraisal_and_bidding
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: "Structuring a multiple-offer bid using escalation/appraisal-gap terms, or defending an escalated contract price when the lender's appraiser schedules inspection."
+    forbid: "NEVER write an uncapped escalation clause or unlimited appraisal-gap guarantee—and never let a listing's bank appraiser walk an upgraded home without a comp and upgrade packet."
+    unless: All-cash offers with no financing contingency where no lender appraisal is ordered.
+    instead: "Cap the buyer's escalation ceiling plus max appraisal-gap cash against verified liquid reserves, and meet the listing's appraiser with a clean packet of closed/pending comps and itemized upgrades."
+    why: Escalation clauses push price above closed neighborhood comps while out-of-area appraisers miss unrecorded remodels; without cash caps on the buy side and comp packets on the list side, deals blow up at valuation.
+    proof: Berardi Realty and appraisal-gap case breakdowns show uncapped gap waivers in bidding wars force buyers to cover $20,000-$40,000+ cash shortfalls out of pocket or forfeit EMD when bank appraisals trail escalated bids.
+    src: https://berardirealty.com/blog/appraisal-gaps-what-orange-county-buyers-should-know
+  - id: REAL-517
+    subdomain: procurement_long_lead
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Preparing project schedules, Basis of Design equipment selections, or custom curtain-wall facade specifications during Design Development
+    forbid: DO NOT specify medium-voltage switchgear, custom transformers, or unitized facade glazing under a standard bid-to-build schedule without verifying current factory lead times and issuing early-release packages.
+    unless: Small tenant fit-outs reusing existing base-building electrical gear and off-the-shelf local storefront extrusions.
+    instead: Audit live manufacturer lead times before DD sign-off and issue Early Release / Pre-Procurement packages for switchgear, transformers, and custom facade extrusions ahead of the main Construction Documents set.
+    why: Waiting until general contractor buyout to submit long-lead electrical gear or custom thermally broken curtain-wall dies puts power-on and building dry-in past structural completion, stalling commissioning and forcing costly temporary generators or winter enclosures.
+    proof: 2026 procurement data from Terrapin Construction Group and Dextall show medium-voltage switchgear running 52-80 weeks, substation transformers 75-110 weeks, and factory-assembled unitized facade systems 20-34 weeks total (4-8 weeks shop drawings plus 16-26 weeks fabrication).
+    src: https://terrapincg.com/news/switchgear-transformer-generator-lead-times-2026
   - id: REAL-227
     subdomain: dam_cascade_hydrology
     tier: A
@@ -2824,6 +3274,156 @@ walls:
     why: Buyers shopping in a $300k starter neighborhood will not pay $380k for waterfall marble islands and designer fixtures because appraisals and buyer budgets hit a hard neighborhood price ceiling; meanwhile, unvetted scope creep on finishes quietly erodes net margin dollar-for-dollar.
     proof: "BiggerPockets 5-year flipping postmortem documents >=10% micro-location value penalties on busy roads / wrong sides of \"double-yellow lines\" and unrecoverable CapEx loss from luxury over-improvements."
     src: https://www.biggerpockets.com/blog/10-lessons-learned-from-5-years-flipping
+  - id: REAL-466
+    subdomain: copper_soldering
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Sweating a copper repair coupling or ball valve downstream of an old gate or globe stop that will not shut 100% bubble-tight
+    forbid: NEVER torch a copper fitting while residual water sits or trickles from a weeping upstream shutoff valve inside the joint bore
+    unless: Switching to mechanical press-fit (ProPress) fittings rated for wet repairs when a live trickle cannot be stopped safely with internal plugs
+    instead: Vacuum the pipe dry, insert an internal Jet-Swet plug or pack a tight ball of plain crustless white bread upstream of the joint, sweat rapidly, and flush the dissolved bread out through an open tub spout or hose bibb with the aerator removed.
+    why: Residual water flashes to steam at 212 F (100 C), quenching the copper below solder liquidus and violently blowing steam pinholes straight through molten lead-free solder as it solidifies.
+    proof: Energy Vanguard documented copper repair postmortem showing even a tiny upstream drip flashed to 212 F steam and blew molten solder out of the cup until white-bread damming created a dry soldering window.
+    src: https://www.energyvanguard.com/blog/a-weekend-plumbing-adventure/
+  - id: REAL-472
+    subdomain: pex_piping
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Roughing in straight hot-water PEX-A or PEX-B mains longer than 25–30 feet through floor joists, ceiling plenums, or mechanical corridors
+    forbid: NEVER pull long straight PEX hot-water runs drum-tight like rigid copper or clamp plastic/metal straps rigid around the tubing wall
+    unless: Short fixture branch drops under 10 feet with an immediate free 90-degree bend into an unrestrained stud bay cavity
+    instead: Snakeline the tubing with gentle lateral slack between hangers, form an expansion loop or 90-degree offset on long straight headers, and use oversized loose suspension clips that let the pipe glide axially.
+    why: PEX expands ~1 inch per 100 feet for every 10 F rise; strapping it taut converts thermal growth into cyclic axial tension on crimped/expanded fittings and makes pipes saw audibly against wood framing.
+    proof: Boshart plumbing failure technical bulletin documents PEX linear thermal expansion at roughly 1 inch per 100 feet per 10 F temperature delta, causing barb stress fractures, ring creep, and loud expansion ticking when pinned rigid.
+    src: https://blog.boshart.com/3-more-steps-take-prevent-plumbing-failure
+  - id: REAL-474
+    subdomain: copper_recirculation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Cutting copper water tubing with a rotary wheel cutter for continuous hot-water recirculation systems or copper press-fit (ProPress) joints
+    forbid: NEVER install wheel-cut copper into soldered recirculation loops or press-fit couplings without reaming the inner ridge and chamfering the outer burr
+    unless: Factory-prepped beveled copper spools already deburred and capped from a clean prefabrication shop bench
+    instead: Ream the internal bore smooth with the pipe angled downward so copper shavings drop clear, and chamfer the outer cut edge with a file or deburring cone before inserting into any press or sweat fitting.
+    why: Rotary wheel cutters roll a sharp inward lip that trips fluid boundary layers into violent turbulence—scouring copper oxide into pinhole pits—while the sharp outer lip nicks or rolls press-fitting EPDM O-rings during insertion.
+    proof: ASPE Pipeline copper corrosion guide documents horseshoe-shaped erosion-corrosion pinholes immediately downstream of unreamed wheel-cut burrs at >4–5 fps flow; Viega ProPress Manual (IM-PP_724607) warns unchamfered outer burrs slice EPDM O-rings.
+    src: https://aspe.org/pipeline/plumbing-design-for-success-understanding-and-preventing-copper-corrosion/
+  - id: REAL-477
+    subdomain: cast_iron_dwv
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: plumber
+    if: Joining service-weight or heavy-duty cast iron no-hub DWV stacks, risers, and underground/ceiling horizontal runs
+    forbid: NEVER assemble cast iron no-hub couplings onto jagged abrasive-saw cuts or tighten stainless clamp bands by feel with a cordless impact driver
+    unless: Bell-and-spigot compression gasketed cast-iron underground joints lubricated per manufacturer spec and driven home with a pipe puller
+    instead: "Snap-cut pipe squarely (or file saw cuts smooth and beveled), seat both ends flush against the neoprene gasket's internal rib, and torque alternating stainless bands to exactly 60 in-lbs (80 in-lbs for heavy-duty couplings) with a calibrated T-handle torque wrench."
+    why: Rough saw burrs tear the neoprene sleeve during assembly or thermal shifts, while impact-driver tightening either strips the 5/16-inch worm gear or leaves vertical cast-iron stacks under-clamped so they telescope down and leak sewer gas.
+    proof: Charlotte Pipe Cast Iron No-Hub Technical Submittal (SUB-PAC-CI-NH.pdf) mandates burr-free square ends and calibrated 60 in-lbs torque on standard 5/16-inch stainless screws (80 in-lbs for heavy-duty MD/HD couplings) to prevent band shear or stack slip.
+    src: https://www.charlottepipe.com/uploads/documents/technical/SUB-PAC-CI-NH.pdf
+  - id: REAL-478
+    subdomain: solvent_weld_plastics
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Solvent-welding Schedule 40 PVC DWV or CPVC pressure piping in warm mechanical rooms, trenches, or overhead runs
+    forbid: NEVER puddle PVC/CPVC primer or solvent cement inside the fitting socket or skip the 1/3-to-2/3 interference dry-fit check before gluing
+    unless: Large-diameter (>4 inch) two-person mechanical pipe puller joints using heavy-bodied cement and mechanical come-alongs per ASTM D2855
+    instead: Verify a snug 1/3-to-2/3 socket interference dry-fit, apply an even non-dripping primer/cement coat with the right-sized dauber, push home with a 1/4-turn twist, and hold firmly for 30 seconds so tapered socket pressure does not push the pipe back out.
+    why: Puddled solvent cement collects inside the pipe bottom and chemically eats/blisters the plastic wall, while skipping the 30-second hold lets the tapered fitting socket push the freshly lubricated pipe halfway back out before curing.
+    proof: Westlake Pipe Solvent Cements & Primers Product Guide warns excessive pooled solvent cement softens and blisters PVC/CPVC pipe walls, and tapered sockets eject unheld joints immediately after insertion.
+    src: https://www.westlakepipe.com/sites/default/files/2024-09/pl-br-001-us-en-0924.2_solvent-cements-and-primers-product-guide.pdf
+  - id: REAL-493
+    subdomain: roof_flashing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: roofer
+    if: Flashing chimneys, headwalls, skylights, or sidewalls during a reroof or exterior repair where old metal or sealant shortcuts tempt the crew
+    forbid: DO NOT rely on caulk, polyurethane sealant, or roof cement as a primary waterproofing barrier or reuse corroded old step flashing on a reroof
+    unless: Emergency temporary dry-in tarping or storm patching scheduled for immediate permanent metal replacement
+    instead: Strip old flashing, interlace brand-new metal step flashing shingle-style with every course, install proper reglet/saw-cut counterflashing, and reserve sealant strictly for secondary trim joints
+    why: Roofing tar and caulk always lose the war against summer roof heat and winter UV; any joint that depends on adhesive sticking rather than gravity overlapping water downhill will leak well before the shingles wear out.
+    proof: "IIBEC Residential Counterflashing Study & JLC Roofing Errors: UV exposure and thermal cycling dry, shrink, and split roof sealants within 5–10 years, whereas gravity-lapped metal flashing and stepped counterflashing outlast the 25–30+ year shingle assembly."
+    src: https://iibec.org/publication-post/the-most-common-problems-with-residential-counterflashing-2/
+  - id: REAL-495
+    subdomain: wood_framing
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: carpenter
+    if: Laying 4x8 square-edge plywood or OSB sheathing sheets across roof rafters, trusses, or floor framing
+    forbid: NEVER butt square-edge plywood or OSB roof and wall sheathing panels tight edge-to-edge without an expansion gap
+    unless: Manufacturer-engineered tongue-and-groove subfloor panels designed with built-in spacing tolerances along the T&G profile (end joints still typically require 1/8-inch spacing)
+    instead: Leave a consistent 1/8-inch gap at all panel edge and end joints (using a 10d box nail as a spacer or H-clips on unsupported roof edges) unless the panel edge is self-spacing T&G
+    why: Mill-dry OSB and plywood swell the moment they hit jobsite humidity or a rain shower before dry-in; tight-butted panels have nowhere to grow and ridge straight up along every truss bay, telegraphing ugly waves right through architectural shingles.
+    proof: "APA Technical Note 'Minimizing Buckling of Wood Structural Panels' & West Fraser M300: panels absorb ambient humidity and construction rain after leaving the dry mill; without a 1/8-inch expansion gap, lateral swelling forces buckle panels upward between trusses."
+    src: https://www.apawood.org/guides-tools-training/technical-document-library/technical-notes/minimizing-buckling-of-wood-structural-panels/
+  - id: REAL-497
+    subdomain: brick_masonry
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mason
+    if: Mortar sitting on the mortarboard stiffens during a bricklaying shift, especially in warm weather or when using pigmented/white mortar
+    forbid: DO NOT re-temper stiff mortar that has passed its initial hydration window (~2.5 hours) or over-water colored mortar batches on the board
+    unless: Retarded ready-mix silo mortars specifically formulated and tested with extended set-retarding admixtures per manufacturer ASTM C270 time limits
+    instead: Add clean water sparingly only to offset evaporation within 2.5 hours of initial mixing (even shorter in hot weather) and discard any mortar that has started setting or exceeded 2.5 hours
+    why: Trying to save half a wheelbarrow of dead mortar by splashing water on it wrecks both bond strength and color uniformity, leaving dark-and-light zebra stripes and weak joints that weather out years prematurely.
+    proof: "Brick Industry Association (BIA) Technical Notes 28B: re-tempering mortar beyond ~2.5 hours breaks early cement hydration bonds and slashes compressive/bond strength, while inconsistent re-tempering water creates blotchy, multi-shaded mortar joints across the facade."
+    src: https://www.gobrick.com/media/file/28b-brick-veneer-steel-stud-walls.pdf
+  - id: REAL-504
+    subdomain: environmental_due_diligence
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: real_estate_broker
+    if: A commercial strip center or industrial parcel with historical dry-cleaner (PERC) or underground storage tank activity carries a past state NFA closure letter.
+    forbid: "NEVER treat an old regulatory \"No Further Action\" (NFA) letter on a former dry cleaner or UST site as a clean bill of health for a change of property use."
+    unless: Zero-excavation, identical-use renewals backed by current Phase II vapor-intrusion clearance and environmental insurance.
+    instead: Pull the underlying state regulatory file to inspect institutional/engineering controls and commission Phase II soil-gas/groundwater sampling before diligence expires.
+    why: Regulatory closure letters only certify risk for a specific restricted land use; changing occupancy or disturbing slab vapor barriers re-triggers multi-million-dollar remediation liability.
+    proof: SCS Engineers Phase I postmortems show historical dry-cleaner PERC plumes migrate beneath slabs and NFA letters frequently carry commercial-only or no-groundwater deed restrictions that void upon residential or daycare conversion.
+    src: https://www.scsengineers.com/phase-i-environmental-site-assessments-gone-wrong/
+  - id: REAL-516
+    subdomain: acoustic_flanking_isolation
+    tier: A
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: architect_structural_eng
+    if: Designing offices, exam rooms, conference suites, or multi-family corridors beneath a continuous suspended ceiling plenum
+    forbid: DO NOT terminate acoustically rated partitions at the underside of a suspended acoustic ceiling T-grid when adjacent rooms require speech privacy.
+    unless: Spaces requiring no acoustic isolation where open-plenum sound masking or low-privacy zoning is explicitly accepted by the owner.
+    instead: Extend acoustic partitions full-height slab-to-slab with acoustic slip-tracks sealed to the fluted deck, or install continuous plenum sound barriers and lined/baffled return-air transfer boots across the partition line.
+    why: Porous mineral-fiber ceiling tiles offer negligible sound transmission loss compared to gypsum walls; acoustic energy simply travels upward through one ceiling, crosses the plenum, and drops into the neighboring room as if no high-STC wall existed.
+    proof: MCS Consulting and Acous Plan ASTM E336 field test benchmarks show partitions rated at STC 52 in the lab routinely drop into the mid-40s or STC 35-40 in the field when ceiling-terminated walls leave an open plenum flanking highway overhead.
+    src: https://mcsconsultingusa.com/articles/stc-rating-explained/
   - id: REAL-263
     subdomain: sponsor_underwriting_audit
     tier: B
@@ -2901,6 +3501,21 @@ walls:
     why: "Locking in below-market stepped rents without an independent FMV valuation permanently impairs the fee owner's endowment cash flows while creating rigid multi-decade escalations that destabilize future lessees when office market rents diverge."
     proof: As documented by the Committee to Save Cooper Union, in 2006—12 years before the Jan. 1, 2018 expiration—Cooper Union trustees (including William Sandholm, COO of Tishman Speyer client Rose Associates) renegotiated the Chrysler Building lease to $32.5M in 2018 (one-third of the $97.5M value implied to the WSJ), $41M in 2028, and $55M in 2038; Abu Dhabi Investment Council paid $800M for 90% of the leasehold in 2008 versus a 2009 $420M lease-stream appraisal.
     src: http://savecooperunion.org/updates/what_if_coopers_annual_rent_from_the_chrysler_building_was_tripled.php
+  - id: REAL-469
+    subdomain: compression_fittings
+    tier: B
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Installing 3/8-inch or 1/2-inch compression angle stops or supply valves onto rigid or soft copper stub-outs under sinks and toilets
+    forbid: NEVER wrap PTFE tape on compression ferrule threads, reuse an old scored olive, or torque brass compression nuts past 3/4 to 1 turn beyond hand-tight
+    unless: Stainless steel twin-ferrule instrumentation tube fittings (e.g., Swagelok) whose manufacturer pull-up gauge specifically mandates 1-1/4 turns from finger-tight
+    instead: Seat a clean fitting with a fresh brass ferrule on square deburred copper, stabilize the valve body with a backup wrench, tighten 1/4 to 1/2 turn past hand-tight, pressurize slowly, and add only an 1/8-turn nudge if moisture appears.
+    why: Over-tightening crushes the brass ferrule inward and indents the soft copper wall so it can no longer seal; wrapping PTFE tape on compression threads adds friction and prevents the nut from driving the ferrule squarely into its seat.
+    proof: Tameson compression fitting torque spec & PlumberParts leak guide show brass ferrules seal cleanly at 1/4 to 1/2 turn past finger-tight; exceeding ~1 full turn crushes the olive and necks down the copper tube wall irreversibly.
+    src: https://tameson.com/pages/how-to-tighten-compression-fitting
   - id: REAL-442
     subdomain: change_order_execution
     tier: S
@@ -2929,6 +3544,171 @@ walls:
     why: Paying by the calendar or advancing 40-50% upfront destroys your only leverage when productivity stalls; if a contractor burns through advance funds or abandons the site mid-project, hiring a replacement crew to finish half-done work costs a massive rescue premium.
     proof: BiggerPockets & J. Scott flip execution playbooks enforce <=10-20% material deposits max and milestone-gated draws verified on-site before releasing funds.
     src: https://www.biggerpockets.com/bpp10-j-scott-podcast-flipping-101
+  - id: REAL-464
+    subdomain: dissimilar_metals_corrosion
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Connecting copper water supply tubing to galvanized steel piping or bare steel water heater tank nipples in potable water service
+    forbid: NEVER thread copper or bronze adapters directly onto galvanized steel pipe, iron fittings, or bare steel water heater nipples without electrical isolation
+    unless: Closed non-oxygenated hydronic heating loops with inhibited glycol where cast-iron pumps and copper manifolds are separated by brass isolation valves and zero make-up water enters
+    instead: Install a dielectric union, a factory dielectric-lined waterway nipple, or a minimum 6-inch brass transition nipple between the copper and steel.
+    why: Potable water acts as an electrolyte between cathodic copper and anodic zinc/steel, driving an electrochemical battery that rapidly sacrifices steel threads and chokes the pipe bore with rust tubercles until a pinhole blowout occurs.
+    proof: "Plumbing Detectives FL field failure analysis and Terry Love Plumbing Forum thread #73715 document accelerated rust-out, internal bore occlusion, and weeping leaks at expansion tanks and galvanized nipples mated directly to copper."
+    src: https://plumbingdetectivesfl.com/water-heater-galvanic-corrosion-copper-galvanized-connections/
+  - id: REAL-468
+    subdomain: fixture_setting
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Setting and bolting a vitreous china water closet down onto brass closet flange bolts over tiled or slightly out-of-level bathroom floors
+    forbid: NEVER wrench one toilet closet bolt fully tight before the other or over-torque nuts to force a rocking porcelain bowl flat onto an uneven tile floor
+    unless: Cast-iron or stainless commercial wall-hung/floor carriers using manufacturer-specified torque limiters and elastomeric isolation gaskets
+    instead: Snug both nuts finger-tight with plastic washers/retainers, slide rigid plastic toilet shims under any rocking edge first, then alternate sides in 1/4-turn increments with a stubby wrench, stopping the instant the bowl stops shifting.
+    why: Vitreous china is rigid and unforgiving; asymmetric wrenching or forcing a bowl down against an uneven floor concentrates bending stress across the thin mounting ears until the porcelain cracks cleanly in half.
+    proof: Call Champion Services toilet flange failure guide documents immediate spider-web fractures and delayed load-induced porcelain base splits when installers crank closet nuts past snug or pull one side down unevenly without shims.
+    src: https://callchampionservices.com/what-if-you-overtighten-toilet-bolts/
+  - id: REAL-470
+    subdomain: drain_cleaning_safety
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: plumber
+    if: Responding to a residential or commercial sink, tub, or floor drain backup where standing water sits in the fixture or trap
+    forbid: NEVER drop a motorized drain snake or kinetic air plunger into a clogged trap without confirming and clearing homeowner-poured sulfuric acid or lye drain cleaners first
+    unless: Verified fresh construction rough-in lines or dry exterior cleanouts confirmed free of chemical treatment via direct visual and pH check
+    instead: Ask the occupant explicitly what chemicals were poured, check standing water for heat, steam, oily layers, or sharp acrid fumes, dilute and wet-vac out suspect liquid, and don full chemical splash goggles, face shield, and neoprene gloves before cabling.
+    why: "Concentrated sulfuric acid and sodium hydroxide sink into P-traps and generate boiling exothermic pockets; spinning steel cables whip caustic sludge straight into the operator's face and eyes while embrittling snake wire."
+    proof: NIOSH Pocket Guide (Sulfuric Acid, npgd0577.html) & Opora Supply SDS safety bulletin for sodium hydroxide (OSHA ceiling 2 mg/m3) document >150 F exothermic water eruptions and severe splash blindness/burns when drain cables agitate trapped caustics.
+    src: https://www.oporasupply.com/pages/sds-sodium-hydroxide-drain-cleaner-safety
+  - id: REAL-485
+    subdomain: concrete_flatwork
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: concrete_mason
+    if: Ready-mix concrete arrives stiffer than the crew wants to rake or screed out of the truck chute
+    forbid: NEVER ask the ready-mix truck driver to add extra water at the chute to raise slump and make concrete easier to pull and screed
+    unless: Pre-approved batch-ticket water holdbacks where the truck intentionally withheld part of the design mix water at the plant for on-site metered trim
+    instead: Hold the design water-to-cement ratio and dose with a mid-range or high-range water-reducing admixture (superplasticizer) approved by the ready-mix batch plant
+    why: Chute water saves 20 minutes of raking sweat on pour day but permanently ruins the water-to-cement ratio, turning a 4,000 PSI structural slab into a weak, dusty surface that spalls and cracks after its first winter.
+    proof: "Amcorp & Concrete Network field failure guides: every extra gallon of job-site water added beyond design mix increases porosity, dilutes cement paste, slashes ultimate compressive PSI, and drives severe drying shrinkage cracking and freeze-thaw surface scaling."
+    src: https://amcorp.co/8-common-mistakes-to-avoid-when-pouring-ready-mix-concrete/
+  - id: REAL-487
+    subdomain: concrete_flatwork
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: concrete_mason
+    if: Placing and curing a concrete slab-on-grade such as a 4-inch driveway, patio, or garage floor
+    forbid: DO NOT skip control joints, space them wider than 2–3x slab thickness in feet, or delay saw-cutting past the early-entry 6–18 hour window
+    unless: Early-entry dry-cut saws (e.g., Soff-Cut) operated 1–4 hours after finishing, which achieve crack control at shallower manufacturer-specified depths while the aggregate is still green
+    instead: Pre-plan square panel layouts at 8–10 ft for 4-inch slabs and saw-cut to at least 1/4 of slab thickness (1 inch on a 4-inch slab) within 6–18 hours of finishing
+    why: "Once tensile shrinkage stress builds past concrete's weak early tensile capacity, the slab relieves itself along the path of least resistance; a late or shallow saw cut cannot redirect a crack that has already initiated below the paste."
+    proof: "Blades Direct Concrete Mistakes Guide: concrete shrinks as it hydrates and dries; cutting shallower than 1/4 slab thickness or delaying beyond 6–18 hours allows tensile drying stresses to exceed early concrete strength, triggering jagged random cracks across panels."
+    src: https://bladesdirect.net/blogs/diamond-blade-1/concrete-pouring-mistakes-should-avoid
+  - id: REAL-498
+    subdomain: brick_masonry
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: mason
+    if: Laying a brick veneer wythe over base flashing, shelf angles, or steel lintels above windows and doors
+    forbid: NEVER let mortar droppings bridge the drainage cavity to clog weep holes or terminate brick veneer flashing without folded 1-inch end dams
+    unless: Solid multi-wythe barrier masonry walls explicitly detailed without an internal drainage cavity and flashing system
+    instead: Bevel back mortar bed edges away from the cavity, install mortar-collection mesh above flashing, place open head-joint weeps <=24 inches o.c. directly above flashing, and turn flashing ends up >=1 inch to form sealed end dams
+    why: Water always penetrates exterior brickwork under wind-driven rain; if masons drop mortar blobs down the airspace or leave lintel flashing flat at the ends, the cavity turns into a hidden funnel dumping water straight onto interior framing.
+    proof: "BIA Technical Notes 28B: brick veneer is a drainage wall, not a barrier wall; mortar squeezes plug cavity weep paths and missing 1-inch end dams at lintels spill trapped cavity water sideways directly into interior window headers and drywall."
+    src: https://www.gobrick.com/media/file/28b-brick-veneer-steel-stud-walls.pdf
+  - id: REAL-499
+    subdomain: listing_pricing_strategy
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: "A residential seller insists on listing 10-15% above 90-day comparable sales to leave \"negotiation room.\""
+    forbid: "NEVER accept a residential listing priced 10-15% above recent closed comps to \"test the market\" with the fallback plan of cutting price after 30 days."
+    unless: Ultra-trophy bespoke estates ($10M+) with zero comparable sales where custom buyer discovery spans 6-18 months.
+    instead: Price at or slightly below verified 90-day closed comp value on Day 1 using absorption-rate data to capture the peak week-one buyer pool and drive competitive bidding.
+    why: Overpricing misses the single largest wave of qualified buyers watching new inventory in weeks 1-2; once Days on Market crosses 30, buyers assume hidden defects or seller desperation and anchor offers below fair market value.
+    proof: Zillow Research and Redfin/NAR Days-on-Market studies show online listing views peak in week 1, homes lingering 30-60 days close 5-8% below original ask, and 60-120+ day stale listings take 10-13%+ total reductions.
+    src: https://www.zillow.com/research/overpricing-impacts-time-market/
+  - id: REAL-501
+    subdomain: commercial_underwriting
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: Evaluating a multi-tenant commercial or multifamily acquisition backed by a broker Offering Memorandum and summary rent roll.
+    forbid: NEVER underwrite, value, or advise a buyer to waive diligence on a commercial or multifamily asset using seller pro-forma rent rolls or summary T12 spreadsheets alone.
+    unless: Brand-new vacant speculative developments or single-tenant ground-up build-to-suits with zero prior operating history.
+    instead: Reconcile scheduled rent roll figures line-by-line against Trailing 12 (T12) collected revenue, actual executed leases, and 12-24 months of operating bank statements.
+    why: Rent rolls reflect what tenants owe on paper, not cash hitting the bank; unverified pro-formas mask delinquent tenants, non-recurring owner subsidies, and omitted management or repair expenses that inflate apparent NOI.
+    proof: Solsten CRE commercial due diligence audits document recurring gaps between paper rent rolls and T12 cash collections caused by chronic tenant delinquencies, owner cash injections, and unbooked rent concessions.
+    src: https://solstencre.com/blog/commercial-real-estate-due-diligence-checklist/
+  - id: REAL-507
+    subdomain: transaction_deadlines
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: An inspection uncovers a costly defect (e.g., failing roof or sewer lateral) and contractor estimates or repair talks run within 24 hours of the contingency cutoff.
+    forbid: "NEVER let an inspection or financing contingency deadline pass untracked while waiting on contractor repair bids or relying on a listing agent's verbal assurances."
+    unless: Jurisdictions with statutory automatic extension periods, where written notice still prevents ambiguity and escrow disputes.
+    instead: Calendar hard cutoff timestamps on Day 1 and submit either a countersigned written extension, formal repair objection, or termination notice before midnight to preserve earnest money.
+    why: Informal texts or verbal promises from the opposing broker do not extend real estate contracts; once the clock strikes midnight unamended, buyer leverage and deposit protection evaporate.
+    proof: "ContractsCounsel contingency postmortems show \"time is of the essence\" contract clauses automatically waive buyer objection rights at deadline expiration, locking buyers into as-is terms or risking earnest money deposit forfeiture."
+    src: https://www.contractscounsel.com/b/inspection-contingency
+  - id: REAL-508
+    subdomain: offer_verification
+    tier: S
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: Reviewing competing financed or all-cash offers during a tight bidding window or short-fuse offer deadline.
+    forbid: NEVER advise a seller to accept an offer based on a generic online pre-qualification letter or unverified PDF screenshot Proof of Funds.
+    unless: "Repeat institutional buyers with already-verified escrow funds held on deposit with the seller's chosen title company."
+    instead: Call the loan officer via an independently sourced corporate directory to confirm credit pull, W-2/asset verification, and DU/LP underwriting approval—and verify cash POF standing directly with the issuing bank.
+    why: Taking a property off-market on weak or doctored financial letters burns peak week-one listing momentum and exposes the seller to weeks of lost DOM when underwriting collapses.
+    proof: HousingWire fraud advisories document altered bank-statement screenshots, boilerplate pre-approval letters issued without income/asset verification, and fake POFs used to tie up listings off-market.
+    src: https://www.housingwire.com/articles/earnest-money-scam-warning/
+  - id: REAL-510
+    subdomain: closing_security
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: real_estate_broker
+    if: "Mid-escrow or near closing when an email arrives from a title officer, lender, or co-broker with \"updated\" wiring instructions."
+    forbid: NEVER forward or execute wire instructions, payoff changes, or routing updates received via email without independent voice verification.
+    unless: Hardware-authenticated encrypted title portals where routing data is never transmitted over email and voice callback still adds zero-cost redundancy.
+    instead: "Record the title/escrow officer's known phone number at Day 1 opening, ban emailing wire numbers, and enforce a signed \"Call Before You Wire\" voice-callback protocol with clients."
+    why: Attackers sit silently inside compromised agent or client inboxes waiting for closing week; forwarding an altered PDF makes the broker the vector for six-figure unrecoverable wire losses.
+    proof: Virginia State Bar (VSB) Real Property Section and FBI IC3 advisories detail Business Email Compromise (BEC) attacks spoofing closing threads days before funding, resulting in near-total loss if not recalled within the brief bank recall window.
+    src: https://vsb.org/Site/Site/news/pubs/common-types-fraud-re-transactions.aspx
   - id: REAL-450
     subdomain: pre_pour_inspection
     tier: A
@@ -2971,6 +3751,51 @@ walls:
     why: "Unapproved pets and unchecked interior wear turn minor scratches into urine-soaked subfloors requiring full Kilz sealing, subfloor replacement, and chewed-door remediation that wipe out years of cash flow—while a 1.5-3 months' rent turnover hit compounds the loss."
     proof: "Landager property operations benchmarks report bad-tenant/damage turnovers cost 1.5 to 3 months' rent, while healthy portfolios enforce bi-annual interior inspections and <5% annual vacancy / >=95% on-time rent collection by the 5th."
     src: https://landager.com/en/blog/tenant-screening/5-tenant-screening-mistakes-that-cost-landlords
+  - id: REAL-486
+    subdomain: concrete_flatwork
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: concrete_mason
+    if: Preparing a compacted stone or soil base immediately ahead of concrete truck arrival on a warm, dry, or windy pour day
+    forbid: NEVER pour concrete directly onto a bone-dry, uncompacted, or thirsty gravel/soil subgrade
+    unless: Slabs cast directly over an intact impermeable ASTM E1745 vapor retarder membrane (where standing water on plastic must instead be swept off)
+    instead: Thoroughly compact the base and mist/dampen it evenly ahead of the pour so it is moist without standing puddles or mud
+    why: When dry aggregate steals moisture from the underside of the slab while the top continues hydrating normally, the bottom shrinks first and sets unevenly, locking in curling stress and random cracks before saw-cutting even begins.
+    proof: "DESL Construction Mistakes Guide & Concrete Network: bone-dry subgrade acts as a sponge that rapidly wicks mix water from the slab bottom, causing severe bottom-up shrinkage differential, edge curling, uneven set times, surface discoloration, and early random cracking."
+    src: https://deslinc.com/blog/10-common-concrete-construction-mistakes-to-avoid
+  - id: REAL-490
+    subdomain: finish_carpentry
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: carpenter
+    if: Fitting profiled interior trim moldings such as baseboards, shoe molding, or crown into an inside 90-degree room corner
+    forbid: DO NOT miter inside baseboard, crown, or chair-rail corners in residential finish carpentry
+    unless: Flat square-stock trim with zero profile (which simply butts) or factory-finished pre-assembled stain-grade picture-frame wainscot panels glued on a bench
+    instead: Square-cut the first piece tight into the corner, then back-cut and cope the intersecting molding profile with a coping saw (or Collins-foot jigsaw) so its face laps over the square piece
+    why: A mitered inside corner looks fine on day one with caulk, but when framing settles or winter heat shrinks the molding, a miter opens a dark vertical V-gap whereas a coped profile slides cleanly along the mating face without revealing a gap.
+    proof: "Journal of Light Construction (JLC) Training the Trades 'Coping Trim': drywall corners are rarely true 90 degrees and wood/MDF shrinks across seasonal RH swings, splitting inside mitered joints wide open while coped profiles stay tight as the molding shifts."
+    src: https://www.jlconline.com/Training-the-Trades/coping-trim_o/
+  - id: REAL-518
+    subdomain: shop_drawing_submittals
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: US
+    role: architect_structural_eng
+    if: Reviewing structural steel, reinforcing bar, or curtain-wall shop drawings during Construction Administration
+    forbid: DO NOT treat rebar or facade shop drawing review as either a rubber-stamp formality or a line-by-line bar-mark recalculation while ignoring boundary conditions, splice tables, and embed clearances.
+    unless: Delegated minor non-structural miscellaneous metals where only aesthetic finish dimensions are reviewed by the architect.
+    instead: Audit general notes (grade, concrete strength, cover, splice/development tables), inspect cross-sections rather than just plans, verify structural load-path continuity and embed tolerances against architectural/MEP openings, and flag deviations before pours or fabrication release.
+    why: General cover/splice-table mistakes corrupt hundreds of fabricated bars simultaneously, and plan-only reviews miss vertical anchorage conflicts with MEP blockouts and edge slabs until steel is already on site or concrete trucks are rolling.
+    proof: "STRUCTURE Magazine (\"A Practical Guide to Reviewing Rebar Shop Drawings\") notes that early errors in general splice tables or exposure-class cover propagate across entire submittals, while section views expose missing bar development and slab-opening clashes hidden in plan."
+    src: https://www.structuremag.org/article/a-practical-guide-to-reviewing-rebar-shop-drawings/
   - id: REAL-453
     subdomain: rework_cost_capture
     tier: B

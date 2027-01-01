@@ -3,10 +3,10 @@ pillar: 06-biology-and-human
 title: Veterinary, Pets & Livestock
 focus: Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity
 stats:
-  total: 117
+  total: 133
   code_provable: 0
-  informal_only: 117
-  diamond_s3: 14
+  informal_only: 133
+  diamond_s3: 20
 walls:
   - id: VET-061
     subdomain: feed_ingredient_insurance
@@ -118,6 +118,66 @@ walls:
     why: Low alkalinity and low calcium leave copper ions uncomplexed and unblocked at gill binding sites, collapsing the 96-hour lethal threshold by over 200-fold and causing rapid branchial Na+/K+-ATPase and respiratory failure
     proof: "Tavares-Dias (Embrapa, Aquaculture 535, 2021): in Oreochromis aureus, CuSO4 96h-LD50 plunged from 43.06 mg/L at 225 mg/L CaCO3 alkalinity to 6.61 mg/L at 112 mg/L, 0.69 mg/L at 57 mg/L, and 0.18 mg/L at 16 mg/L CaCO3 (a 239x toxicity increase); safe dosing scales as 1 mg/L CuSO4 per 100 mg/L total alkalinity."
     src: https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1132855/1/CPAF-AP-2021-Toxic-physiological-histomorphological.pdf
+  - id: VET-237
+    subdomain: feline_toxicology
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Stabilizing a cat presenting with hyperesthesia, muscle tremors, pyrexia, and seizures after topical canine permethrin exposure
+    forbid: NEVER bathe a tremoring permethrin-toxic cat before achieving tremor control or rely solely on diazepam to stop pyrethroid fasciculations
+    unless: If the cat is asymptomatic immediately after witnessed dermal application with zero tremors or hyperesthesia, prompt lukewarm dish-soap decontamination is safe
+    instead: Place an IV catheter first, administer IV methocarbamol (55-220 mg/kg slow IV to effect) plus intravenous lipid emulsion (IVLE) if refractory, and only then bathe in lukewarm water with mild liquid dish detergent while monitoring core temperature
+    why: Permethrin locks open axonal sodium channels so tactile handling during a bath provokes violent, hyperthermic seizures; methocarbamol acts centrally on polysynaptic reflexes where benzodiazepines fail.
+    proof: "Clinician's Brief Capsules (Permethrin Poisoning in Cats) and ASPCA APCC case data report that diazepam fails to reliably control permethrin-induced muscle tremors; bathing an uncontrolled cat triggers fatal sensory-stimulated seizures and hypothermia."
+    src: https://www.cliniciansbrief.com/column/category/column/capsules/permethrin-poisoning-cats
+  - id: VET-241
+    subdomain: equine_venipuncture
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Performing equine jugular venipuncture for IV xylazine, detomidine, acepromazine, flunixin, or procaine penicillin administration
+    forbid: NEVER inject equine sedatives, phenylbutazone, or suspensions into the jugular groove without confirming dark non-pulsatile venous return or before seating the needle cleanly in the cranial third of the vein
+    unless: None—if arterial blood or pulsatile flashback is ever seen, withdraw the needle, apply firm manual pressure for several minutes, and switch sides before injecting anything
+    instead: Occlude the jugular in the cranial-to-mid neck where the omohyoideus muscle separates vein from carotid artery, insert a 18-20G needle detached or attached at a shallow angle, aspirate to verify dark non-pulsatile venous blood (and re-aspirate mid-injection if the horse moves), and abort immediately if bright red pulsatile blood appears
+    why: In the caudal neck the carotid artery sits immediately deep to the jugular vein without muscular separation; pushing even 1-2 mL of alpha-2 agonist or suspension into the carotid creates instant cerebral toxicity and catastrophic fall injuries to horse and handler.
+    proof: Vetlexicon Equine Cardiology (Intracarotid Injection) documents that accidental injection into the common carotid artery lying dorsomedial to the jugular sends undiluted xylazine or penicillin straight to the ipsilateral forebrain, triggering violent rearing, grand mal seizures, and collapse within 30 seconds.
+    src: https://www.vetlexicon.com/equis/cardiology/articles/carotid-artery-intracarotid-injection/
+  - id: VET-247
+    subdomain: fluid_therapy_safety
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Supplementing crystalloid IV bags with potassium chloride for anorexic, vomiting, DKA, or post-obstructive patients
+    forbid: NEVER add potassium chloride (KCl) to a hanging IV fluid bag in situ or infuse potassium-supplemented fluids faster than 0.5 mEq/kg/hr
+    unless: Life-threatening refractory hypokalemia (<2.0 mEq/L) with paralysis/arrhythmia in ICU may reach 0.75-1.0 mEq/kg/hr only under continuous ECG monitoring and dedicated syringe-pump control
+    instead: Take the fluid bag down from the pole, inject the calculated KCl, thoroughly invert and agitate the bag at least 10 times to disperse the dense solution, label the bag clearly with total mEq/L, and run it strictly on an infusion pump below 0.5 mEq/kg/hr (never bolus through that line)
+    why: Injecting KCl into a bag still hanging on the stand leaves an invisible heavy layer sitting directly over the drip chamber—the moment the pump starts or a tech flushes the line, the patient receives a fatal potassium-arrest dose.
+    proof: AAHA 2024 Fluid Therapy Guidelines and PMC4895409 highlight that concentrated KCl is denser than crystalloids and pools at the bottom port of an unmixed bag, delivering a lethal hyperkalemic bolus that arrests cardiac myocytes; maximum safe rate is 0.5 mEq/kg/hr.
+    src: https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/section-5-fluid-therapy-in-ill-patients/
+  - id: VET-250
+    subdomain: feline_cardiopulmonary_triage
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Receiving an open-mouth-breathing, orthopneic, or tachypneic cat in acute respiratory distress
+    forbid: NEVER force a dyspneic cat onto an X-ray table for full thoracic radiographs or push an empiric IV shock fluid bolus before bedside POCUS/TFAST triage
+    unless: Traumatic pneumothorax/hemothorax cats in hypovolemic shock with a normal left atrium on POCUS still require cautious volume resuscitation concurrent with thoracocentesis
+    instead: Place the cat immediately in a quiet oxygen cage (or flow-by oxygen in its carrier), administer low-dose butorphanol (0.2-0.4 mg/kg IM) for anxiolysis, perform minimal-restraint standing/sternal thoracic POCUS (checking pleural space for effusion, B-lines, and LA:Ao >1.6-1.7), and give furosemide or perform thoracocentesis before radiographs
+    why: Feline CHF frequently presents without a heart murmur and mimics asthma on auscultation; treating a hidden hypertrophic cardiomyopathy cat with standard shock fluids or pinning it laterally for X-rays drowns its alveoli in minutes.
+    proof: Cave Vet Specialists and JVIM POCUS studies (Ward et al. 2018) warn that restraining dyspneic cats for radiographs precipitates acute respiratory arrest, while empiric IV fluid boluses in occult HCM/CHF cats trigger fatal flash pulmonary edema.
+    src: https://www.cave-vet-specialists.co.uk/veterinary-professionals/tips-from-our-experts/the-approach-to-a-dyspnoeic-cat
   - id: VET-133
     subdomain: invisible_fence_collateral_conditioning
     tier: A
@@ -151,6 +211,36 @@ walls:
     why: Inflating the denominator to millions of undifferentiated interactions masks lethal tail risk and delays moving maturing males to protective-contact barriers before fatal aggression erupts
     proof: "OSHRC Docket No. 10-1705 (2012): ALJ rejected SeaWorld curator Chuck Tompkins's \"98%+ predictability\" claim (12 injuries / 1.6M guessed sessions over 22 years, omitting non-injury close calls, 2007 Loro Parque injury, 2009 A.M. death, and 2010 Brancheau death) and cited Dec 24, 2009 memo noting male killer whales show \"onset of inconsistency\" approaching adolescence."
     src: https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf
+  - id: VET-242
+    subdomain: canine_emergency_gdv
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Radiographing a stabilized large-breed dog to distinguish simple gastric dilatation (food/gas bloat) from surgical volvulus
+    forbid: NEVER shoot a left lateral abdominal radiograph as the sole screening view when trying to rule out canine Gastric Dilatation-Volvulus (GDV)
+    unless: A dorsoventral or left lateral view may be added only as a secondary confirmation after a right lateral view if clinical suspicion remains equivocal
+    instead: "Position the dog in right lateral recumbency first so gas rises into the craniodorsally displaced pyloric antrum, exposing the classic soft-tissue compartmentalizing band ('double bubble' or 'Popeye arm' sign)"
+    why: On a left lateral view, fluid sinks into the displaced pylorus and obscures the compartmentalization band, falsely reassuring the clinician that a surgical torsion is merely medical bloat.
+    proof: "Today's Veterinary Practice (GDV Stabilization and Surgery) specifies the right lateral projection as the gold-standard diagnostic view because gravitational gas distribution fills the displaced pylorus against the fundus, whereas left lateral views keep gas in the fundus and can hide pyloric malposition."
+    src: https://www.dvm360.com/view/gastric-dilatation-volvulus-controlling-crisis
+  - id: VET-244
+    subdomain: canine_endocrinology
+    tier: A
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Working up a waxing-waning vomiting/diarrhea dog, a collapsed shock patient lacking a stress leukogram, or a suspected Addisonian crisis
+    forbid: "NEVER rule out canine Addison's disease based on a normal Na:K ratio or administer prednisolone/hydrocortisone before drawing a pre-ACTH baseline cortisol sample"
+    unless: If a client cannot afford immediate ACTH stimulation and the dog is in non-shock outpatient workup, a resting cortisol >2 mcg/dL (>55 nmol/L) reliably excludes hypoadrenocorticism
+    instead: "Check a resting baseline serum cortisol (where >2 mcg/dL rules out Addison's) and collect a pre-ACTH sample, and if emergency glucocorticoid resuscitation is required immediately, give dexamethasone sodium phosphate (which does not cross-react with cortisol assays) rather than prednisolone"
+    why: Wait-and-see attitudes on normokalemic dogs miss ~10-30% of Addisonian patients with isolated cortisol deficiency, while giving prednisone in the ER cross-reacts on cortisol assays and delays definitive diagnosis for days.
+    proof: "Clinician's Brief (ABCs of Addison's) notes that atypical (glucocorticoid-only deficient) hypoadrenocorticism presents with normal sodium and potassium yet fatal shock, and that dexamethasone sodium phosphate allows accurate ACTH stimulation testing within 24-48 hours without false assay elevation."
+    src: https://www.cliniciansbrief.com/column/category/column/capsules/abcs-addisons
   - id: VET-105
     subdomain: feline_nocturnal_behavior_deterrence
     tier: B
@@ -756,6 +846,96 @@ walls:
     why: Although rendering cooking kills HPAI virus, unwashed rendering trucks, contaminated crew boots, and shared mortality bins mechanically vector viable virus directly from previously visited infected farms to clean barn doors
     proof: "USDA APHIS Veterinary Services Pub 91-55-105 (Nov 2016) analyzing 2014–2015 HPAI table-egg farm epidemiology: farm infection was associated with placing dead-bird disposal areas near barns and allowing rendering trucks near barns—driven by truck/personnel/equipment breaches between farms rather than rendering heat/pressure (245–290°F for 40–90 min)."
     src: https://www.govinfo.gov/content/pkg/GOVPUB-A101-PURL-gpo93585/pdf/GOVPUB-A101-PURL-gpo93585.pdf
+  - id: VET-240
+    subdomain: equine_pharmacology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Administering flunixin meglumine to an equine patient for colic, endotoxemia, ophthalmic inflammation, or musculoskeletal pain
+    forbid: NEVER inject flunixin meglumine (Banamine) intramuscularly in a horse despite historic package-insert IM labeling
+    unless: None—oral paste/granules or strictly IV administration should always replace IM flunixin in horses
+    instead: Administer injectable flunixin strictly intravenously via clean jugular venipuncture (with zero perivascular leak) or dispense oral flunixin paste/granules when IV access is unavailable
+    why: Even sterile technique cannot eliminate endogenous Clostridium spores resting in equine skeletal muscle; tissue-irritating flunixin drops local oxygen tension and ignites a rapidly fatal necrotizing myositis within 12-48 hours.
+    proof: University of Minnesota Extension and AVS Equine Hospital clinical alerts document that intramuscular flunixin causes focal myonecrosis that creates an anaerobic niche for dormant Clostridium perfringens/septicode spores, triggering fulminant gas gangrene (clostridial myositis) with subcutaneous crepitus and high mortality.
+    src: https://extension.umn.edu/agriculture/animals-and-livestock/horse/risks-of-giving-intramuscular-banamine
+  - id: VET-243
+    subdomain: feline_urology_emergency
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Receiving a straining, vocalizing, hypothermic, or bradycardic male cat with a large, firm, non-expressible urinary bladder
+    forbid: NEVER sedate or anesthetize a blocked male cat to pass a urinary catheter before checking an ECG, serum potassium, and blood pressure and stabilizing hyperkalemia
+    unless: Alert, normothermic, normokalemic blocked cats with normal sinus rhythm may proceed promptly to analgesia/sedation and catheterization once IV access is secured
+    instead: Obtain immediate IV access, run a stat point-of-care electrolyte/ECG check (looking for peaked T-waves, absent P-waves, or wide QRS), administer 10% calcium gluconate (0.5-1.5 mL/kg slow IV over 10 min with ECG monitoring) plus insulin/dextrose or terbutaline and isotonic fluid resuscitation before unblocking sedation, and perform a single gentle decompressive cystocentesis only if severe distress requires delaying catheterization
+    why: Hypothermic bradycardia in a blocked cat is often atrial standstill from lethal hyperkalemia rather than calm demeanor; pushing propofol or alpha-2 sedatives into an unstabilized hyperkalemic myocardium triggers immediate ventricular fibrillation or asystole.
+    proof: "Clinician's Brief (Urinary Obstruction Treatment Measures) and AAHA ER Bootcamp guidelines emphasize that cats with K+ >7.0-8.0 mEq/L suffer fatal myocardial conduction depression and arrest under anesthetic induction unless cardioprotected with calcium gluconate and intravascular resuscitation first."
+    src: https://www.cliniciansbrief.com/article/urinary-obstruction-treatment-measures
+  - id: VET-245
+    subdomain: small_animal_pharmacology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Adjusting anti-inflammatory therapy after owner-reported poor response, mild GI upset, or prior urgent-care steroid injection
+    forbid: NEVER switch a dog or cat from one NSAID to another—or between an NSAID and a systemic corticosteroid—without enforcing a 5- to 7-day washout period
+    unless: If accidental overlap has already occurred, immediately discontinue both agents and start aggressive GI protection (omeprazole, sucralfate) and renal/CBC monitoring
+    instead: Verify exact date and time of the last NSAID or steroid dose (including aspirin or hidden topical/otic steroids), enforce a 5-7 day washout (10-14 days after aspirin or repository steroids), and bridge pain strictly with non-NSAID analgesics (gabapentin, amantadine, tramadol/opioids, or bedinvetmab/frunevetmab) plus gastroprotection if overlap occurred
+    why: Owners frequently omit mentioning an over-the-counter aspirin or an urgent-care dexamethasone shot given three days earlier; stacking COX inhibitors strips protective gastric mucosal prostaglandins and causes silent perforating ulcers.
+    proof: "Clinician's Brief (NSAID Therapy in Dogs) and peer-reviewed veterinary pharmacology literature (PubMed 16299670) document that overlapping COX inhibition or steroid-NSAID stacking triggers severe gastroduodenal ulceration, perforation, and acute papillary renal necrosis."
+    src: https://www.cliniciansbrief.com/article/nsaid-therapy-dogs
+  - id: VET-246
+    subdomain: feline_emergency_decontamination
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Performing acute gastrointestinal decontamination in a cat within 1-2 hours of toxin or foreign-material ingestion
+    forbid: NEVER administer 3% hydrogen peroxide orally to induce emesis in a cat
+    unless: None—hydrogen peroxide is contraindicated in cats even at low owner-administered home volumes
+    instead: Induce emesis exclusively with an alpha-2 adrenergic agonist (dexmedetomidine 7-40 mcg/kg IM or xylazine) followed immediately by atipamezole reversal once emesis occurs, or proceed to endoscopic retrieval/gastric lavage if contraindicated
+    why: "Unlike canine stomachs, feline gastric mucosa reacts to hydrogen peroxide's oxidative bubbling with rapid deep necrosis and sloughing, turning a minor ingestion call into life-threatening hemorrhagic gastritis."
+    proof: PubMed case series (PMID 28795786) document that oral 3% hydrogen peroxide in cats causes severe, confluent necroulcerative and hemorrhagic gastritis with mucosal sloughing, hematemesis, and grave outcomes requiring intensive care or euthanasia.
+    src: https://pubmed.ncbi.nlm.nih.gov/28795786/
+  - id: VET-248
+    subdomain: feline_endocrinology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Prescribing, demonstrating, or administering injectable insulin to diabetic dogs or cats in-clinic or at discharge
+    forbid: NEVER draw U-100 insulin into a U-40 syringe or U-40 veterinary insulin (Vetsulin/ProZinc) into a U-100 syringe
+    unless: None—even when switching insulin types mid-treatment, discard or lock away all mismatched old syringes before starting the new vial
+    instead: "Physically match the vial concentration to the exact syringe calibration (red-capped U-40 syringes strictly for U-40 Vetsulin/ProZinc; orange-capped U-100 syringes strictly for U-100 glargine/detemir/NPH), demonstrate the draw with the client's actual home syringes, and audit syringe boxes at every recheck"
+    why: Owners routinely reuse leftover human U-100 syringes with Vetsulin or buy cheaper U-40 syringes at the pharmacy for glargine, causing sudden diabetic ketoacidosis or fatal hypoglycemic coma from a 2.5-fold dosing error.
+    proof: Merck Animal Health (Vetsulin Feline Syringe Administration) warns that U-100 insulin contains 2.5x more units per mL than U-40; drawing U-100 insulin into a U-40 syringe delivers a 2.5x overdose causing severe iatrogenic hypoglycemic seizures, while the reverse delivers 40% of the dose.
+    src: https://www.merck-animal-health-usa.com/hub/vetsulin/cats/syringe-administration-feline/
+  - id: VET-249
+    subdomain: feline_toxicology
+    tier: S
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Relieving fecal impaction or obstipation in a cat in-clinic or advising owners on home constipation relief
+    forbid: NEVER administer human hypertonic sodium phosphate enemas (e.g., Fleet enemas) to constipated or obstipated cats
+    unless: None—hypertonic sodium phosphate enemas are strictly contraindicated in all cats regardless of body weight
+    instead: Use warm isotonic 0.9% saline or warm water enemas with water-soluble lubricant under gentle manual/anesthetized deobstipation supported by IV crystalloids, or prescribe oral lactulose/PEG-3350 once hydrated
+    why: A single adult or pediatric Fleet enema across the feline colon precipitates massive fluid shifts into the lumen and binds serum ionized calcium via phosphate load, killing the cat from hypocalcemic tetany and cardiovascular collapse within hours.
+    proof: Merck Veterinary Manual (Constipation, Obstipation, and Megacolon in Small Animals) documents that feline colonic mucosa rapidly absorbs sodium and phosphate from hypertonic sodium phosphate enemas, triggering fatal hyperphosphatemia, severe hypocalcemia (tetany/seizures), hypernatremia, and shock.
+    src: https://www.merckvetmanual.com/digestive-system/diseases-of-the-large-intestine-in-small-animals/constipation-obstipation-and-megacolon-in-small-animals
   - id: VET-044
     subdomain: feline_purring_pathology_triage
     tier: A
@@ -1207,6 +1387,21 @@ walls:
     why: Sump bolus dosing hits nitrifying bacteria with >=0.3 mg/L Cu2+, halting ammonia and nitrite oxidation (while fish pathogens survive up to 1.25 mg/L) and triggering secondary ammonia poisoning alongside toxic live-prey ingestion
     proof: "UF/IFAS Extension Pub FA165 (Yanong, rev. 2013): free Cu2+ >=0.3 mg/L inhibits nitrifying biofilter bacteria (whereas fish-pathogenic bacteria resist up to 1.25 mg/L), and live feeds such as brine shrimp bioaccumulate Cu2+ to toxic oral concentrations during treatment."
     src: https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/09/Use-of-Copper-in-Marine-Aquaculture-and-Aquarium-Systems.pdf
+  - id: VET-251
+    subdomain: otology_diagnostics
+    tier: A
+    surprisal: 2
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Treating or deep-flushing severe otitis externa or purulent/chronic ear disease in dogs or cats
+    forbid: NEVER flush an ear canal with chlorhexidine, alcohol, or aminoglycoside solutions without first otoscopically verifying an intact tympanic membrane
+    unless: When an intact tympanic membrane is directly visualized across its entire surface, dilute chlorhexidine cleaners (0.05-0.2%) remain safe for uncomplicated external otitis
+    instead: Perform thorough otoscopy (under sedation if painful) to confirm tympanic integrity; if the eardrum is ruptured or cannot be visualized due to stenosis/debris, flush exclusively with warm sterile 0.9% saline or Tris-EDTA and select non-ototoxic topical/systemic agents
+    why: Purulent exudate and canal swelling frequently hide a perforated eardrum; flushing a routine chlorhexidine ear wash straight into the middle ear leaves the patient permanently deaf or spinning with iatrogenic peripheral vestibular syndrome.
+    proof: Peer-reviewed veterinary ototoxicity studies (PMID 30113566) show that even dilute chlorhexidine crossing a ruptured tympanic membrane and round window causes irreversible cochlear hair-cell death and vestibular damage (deafness, head tilt, nystagmus, ataxia).
+    src: https://pubmed.ncbi.nlm.nih.gov/30113566/
   - id: VET-056
     subdomain: feline_purring_distress_masking
     tier: B
@@ -1295,3 +1490,48 @@ walls:
     why: To an attention-seeking dog, negative attention still satisfies the desire for social engagement, reinforcing and repeating the feces-eating behavior.
     proof: "StackExchange Pets Q&A (\"Why is my dog eating poop?\", 18-vote answer) warning that negative attention still functions as attention for coprophagic dogs."
     src: https://pets.stackexchange.com/questions/470/why-is-my-dog-eating-poop
+  - id: VET-236
+    subdomain: feline_toxicology
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Treating, discharging, or prescribing flea preventatives or analgesics for a cat or for a dog co-housed with cats
+    forbid: NEVER dispense canine permethrin spot-ons (45-65%) to multi-pet households without cat-separation instructions, and DO NOT administer acetaminophen or unapproved human/canine NSAIDs to cats
+    unless: Feline-approved single-dose or short-course labeled meloxicam/robenacoxib protocols in hydrated normotensive cats under strict weight-based dosing
+    instead: Prescribe feline-safe isoxazolines or selamectin/fluralaner, warn dog owners to physically separate permethrin-treated dogs from cats until completely dry, and use only feline-labeled analgesics (buprenorphine, robenacoxib, or single/labeled-dose meloxicam)
+    why: Cats carry a genetic deficiency in UDP-glucuronosyltransferase (UGT) enzymes, saturating minor sulfation pathways so tiny doses of acetaminophen trigger fatal methemoglobinemia and Heinz-body anemia while permethrin from co-housed dogs causes status epilepticus.
+    proof: "Merck Veterinary Manual and ASPCA APCC / Clinician's Brief toxicology bulletins document that feline UGT1A6/UGT1A9 glucuronyl transferase deficiency blocks phase-II conjugation of permethrin and acetaminophen, causing voltage-gated sodium-channel firing or NAPQI glutathione depletion, methemoglobinemia (muddy brown mucous membranes), and acute hepatorenal failure."
+    src: https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals
+  - id: VET-239
+    subdomain: equine_colic_triage
+    tier: S
+    surprisal: 1
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Evaluating an equine colic patient in the field or advising a barn client by phone before an on-farm examination
+    forbid: NEVER administer flunixin meglumine (Banamine) to a colicking horse before completing physical, heart-rate, nasogastric reflux, and rectal triage—or repeat doses when one dose fails
+    unless: If a horse is violently thrashing and risking catastrophic human or self-injury during transport or exam, use short-acting titrated alpha-2 sedation (xylazine/detomidine) rather than masking with repeated flunixin
+    instead: Obtain baseline heart rate, mucous membranes, capillary refill time, GI borborygmi, nasogastric intubation for net gastric reflux, and rectal palpation (plus abdominal ultrasound/abdominocentesis if needed) prior to potent visceral NSAID analgesia, or use short-acting xylazine/butorphanol if immediate safety exam sedation is required
+    why: Flunixin suppresses behavioral signs of colic for hours without restoring mesenteric blood flow; a deceptively comfortable horse with a strangulating lesion misses the surgical window until irreversible bowel devitalization and endotoxic shock set in.
+    proof: "The Horse (Severe Colic and New Treatments) and AAEP colic triage standards warn that flunixin's potent visceral analgesia masks pain from strangulating lipomas or volvulus while bowel necrosis and endotoxemia progress, and emphasize the rule of one dose before surgical referral."
+    src: https://thehorse.com/123332/severe-colic-and-new-treatments/
+  - id: VET-238
+    subdomain: feline_handling
+    tier: A
+    surprisal: 1
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: veterinarian
+    if: Restraining an anxious, defensive, or dyspneic cat for exam, venipuncture, or minor procedures on the clinic table
+    forbid: NEVER force heavy scruffing, tight full-body pinning, or leather bite gloves on a terrified or fractious cat instead of low-stress towel wraps and chemical sedation
+    unless: Brief, gentle stabilization only during an immediate life-threatening emergency while vascular access or sedative injection is actively being delivered
+    instead: Examine the cat inside the bottom half of its carrier covered with a pheromone-sprayed warm towel, use gentle burrito towel wraps, or send the cat home with pre-visit oral gabapentin (20 mg/kg or 50-100 mg PO 90-120 min prior) and use reversible IM sedation in-clinic
+    why: Scruffing triggers sympathetic panic and loss of control—precipitating fatal respiratory arrest in fragile dyspneic cats and driving staff to get needle-tooth bites that inject Pasteurella deep into flexor tendon sheaths.
+    proof: "Today's Veterinary Practice (Understanding the Cat) and Fear Free studies show pre-visit gabapentin significantly lowers stress scores, whereas forced scruffing escalates defensive biting; cat-bite surveys document 30-60% infection rates with deep Pasteurella multocida hand-tendon/joint inoculation."
+    src: https://todaysveterinarypractice.com/behavior/understanding-the-cat/

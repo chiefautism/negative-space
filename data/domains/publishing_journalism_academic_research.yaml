@@ -3,10 +3,10 @@ pillar: 05-media-and-craft
 title: Academic Research & Peer Review
 focus: HARKing, predatory journals, salami slicing, paper mills & replication crises
 stats:
-  total: 88
+  total: 91
   code_provable: 16
-  informal_only: 72
-  diamond_s3: 19
+  informal_only: 75
+  diamond_s3: 21
 walls:
   - id: ACAD-095
     subdomain: statistical_inference_hypothesis_testing
@@ -157,6 +157,36 @@ walls:
     why: When examiners infer or know that every questioned specimen matches one of the supplied standards, process-of-elimination matching artificially suppresses inconclusive and false-positive errors by two orders of magnitude relative to real-world open-set casework where the true source may be absent.
     proof: "PCAST 2016 Report Table 2: across four closed-set firearms studies (Brundage 1998, Hamby 2009, Fadul 2013, Stroman 2014), 10,230 comparisons yielded only 2 false positives and 23 inconclusives, whereas the open-set 2014 Ames Laboratory black-box study (218 AFTE examiners, 2,178 different-source comparisons) measured a 1 in 66 false-positive rate (upper 95% bound 1 in 46) and 33.7% inconclusives—roughly 100-fold higher."
     src: https://obamawhitehouse.archives.gov/blog/2016/09/20/pcast-releases-report-forensic-science-criminal-courts
+  - id: ACAD-163
+    subdomain: prepublication_verification
+    tier: S
+    surprisal: 3
+    scope: spec
+    proof_mode: informal_only
+    geo: global
+    role: journalist
+    if: "Commissioning or editing a flagship narrative investigation built around a star beat reporter's exclusive first-person confessional source."
+    forbid: "NEVER exempt a star reporter's prestige investigative series or podcast from independent line-by-line verification or exclude skeptical domain editors from early review."
+    unless: Unless the work is explicitly published as an unverified oral-history archive where each contested factual claim is conspicuously flagged as uncorroborated.
+    instead: "Embed an independent, subject-matter-fluent standards editor from day one to audit border crossings, travel logs, timestamps, and third-party records directly against the star witness's story to test for fabrication."
+    why: "Counter-intuitively, prestige exclusives by decorated reporters fail more severely than routine beat stories because senior editors defer to the reporter's reputation, fall in love with dramatic narrative momentum, and waive corroboration checks."
+    proof: "In The New York Times' 2018 \"Caliphate\" podcast (host Rukmini Callimachi), source Shehroze Chaudhry was arrested in Sept 2020 for a terrorist hoax; NYT's 2-month review and Dec 18, 2020 Editors' Note admitted editors were \"too credulous,\" disavowed core episodes, and returned its 2019 Peabody Award."
+    src: https://www.pbs.org/newshour/world/caliphate-podcast-didnt-meet-standards-the-new-york-times-says
+  - id: ACAD-164
+    subdomain: source_corroboration
+    tier: S
+    surprisal: 3
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: journalist
+    if: Verifying an explosive intelligence, corporate, or regulatory leak where two separate officials, advisers, or rival outlets repeat matching claims.
+    forbid: "NEVER count two matching official or defector statements as \"independent two-source confirmation\" without tracing both back to distinct primary documents or witnesses."
+    unless: Unless each source produces independently generated, separately verifiable physical evidence such as unshared lab telemetry, distinct financial ledgers, or separate eyewitness timestamps.
+    instead: "Interrogate every corroborating source on how they know the fact—whether from direct observation, a raw underlying memo, or another official's briefing—map the provenance tree, and refuse to count circular echoes as independent proof."
+    why: "Counter-intuitively, adding a \"second source\" raises false certainty when both officials read from the same planted dossier or cite press coverage back to reporters, creating a closed feedback loop that simulates broad consensus."
+    proof: "Ahead of the 2003 Iraq invasion, NYT reporter Judith Miller and officials cited defectors linked to Ahmad Chalabi's INC, then officials cited NYT articles on Sunday TV as independent WMD proof; NYT's May 2004 Editors' Note acknowledged this flawed circular reporting loop."
+    src: https://universityofleeds.github.io/philtaylorpapers/pmt/exhibits/2658/boydbarret.pdf
   - id: ACAD-101
     subdomain: experimental_power_replication
     tier: A
@@ -539,6 +569,21 @@ walls:
     why: "Reframing false associations as mere \"limitations\" while omitting measured false-association frequencies lets prosecution experts imply strong probative weight without providing jurors any empirical probability of coincidental match."
     proof: "PCAST 2016 critique of DOJ's 2016 hair-examination supporting document and the 2002 FBI mitochondrial DNA study of 170 hair cases: in 9 of 80 cases (11%, or ~1 in 9) where FBI examiners declared hairs microscopically indistinguishable, mtDNA proved they originated from different individuals."
     src: https://obamawhitehouse.archives.gov/blog/2016/09/20/pcast-releases-report-forensic-science-criminal-courts
+  - id: ACAD-165
+    subdomain: osint_ugc_verification
+    tier: S
+    surprisal: 2
+    scope: craft
+    proof_mode: informal_only
+    geo: global
+    role: journalist
+    if: Covering fast-breaking disasters, bombings, armed conflicts, or viral incidents when eyewitness clips and crowd-sourced suspect photos flood social feeds.
+    forbid: NEVER publish, air, or amplify breaking user-generated photos, crowd sleuth identifications, or viral social clips based solely on uploader captions or circulation volume.
+    unless: Unless the video is streamed live from a vetted staff correspondent on scene whose physical coordinates and continuous feed are directly verified by the desk.
+    instead: Extract video keyframes for reverse image search, geolocate storefronts or skylines via satellite maps, verify shadows and local weather timestamps (e.g., SunCalc) for chronolocation, and hold unverified suspect photos out of print.
+    why: Speed pressure during breaking news traps desks into recycling old conflict footage or amplifying crowd-sourced witch hunts that defame innocent bystanders before official forensics catch up.
+    proof: "Following the April 15, 2013 Boston Marathon bombing, the New York Post ran an April 18 front-page \"BAG MEN\" cover using swept photos of 2 innocent spectators (ages 16 and 24) circulated on Reddit/4chan; both sued in June 2013, forcing an Oct 2014 settlement."
+    src: https://apnews.com/general-news-07a5aa08005d49b389ad52ed611ca22f
   - id: ACAD-111
     subdomain: publication_bias_diagnostics
     tier: A
