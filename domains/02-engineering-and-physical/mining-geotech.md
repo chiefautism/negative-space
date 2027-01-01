@@ -1,9 +1,9 @@
-# Mining, Tailings Dams & Geotech (`64` walls · `19` code-provable [29.7%] · `45` informal-only · `14` Diamond S3)
+# Mining, Tailings Dams & Geotech (`70` walls · `21` code-provable [30.0%] · `49` informal-only · `17` Diamond S3)
 
 > Brumadinho/Aberfan, soil liquefaction, firedamp, Lake Peigneur & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (42)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
 
 ### `GEO-086` — embankment_piping (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER compact fine-grained silt cores inside steep narrow rock key trenches without arching stress checks
@@ -22,6 +22,12 @@
 - **WHEN:** Raising tailings dams or heavy rockfill embankments over stiff, overconsolidated glaciolacustrine silt or clay foundation strata
 - **WHY:** Designers often assume overconsolidated clays dilate under shear (generating negative pore pressure so undrained > drained strength), but once embankment overburden exceeds the clay's geological preconsolidation pressure, it transitions to a normally consolidated contractive state where undrained shear generates positive pore pressure and collapses far below drained strength.
 - **PROOF:** Mount Polley Independent Expert Panel Report (Jan 30, 2015): The Upper GLU layer was preconsolidated before dam construction but became normally consolidated under the ~40 m Perimeter Embankment; engineers disregarded undrained strength assuming dilative behavior, causing sudden undrained shear failure. ([source](https://www.mountpolleyreviewpanel.ca/sites/default/files/report/ReportonMountPolleyTailingsStorageFacilityBreach.pdf))
+
+### `GEO-118` — evaporite_mine_hydrogeology (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT deploy yielding-pillar salt extraction beneath a glacially scoured buried bedrock valley containing a pressurized basal aquifer without modeling upward rubble-chimney collapse.
+- **WHEN:** Accelerating floor-to-ceiling convergence forces abandonment of a yielding-pillar room and subtle pavement bumps appear over the footprint days prior to collapse.
+- **WHY:** Yielding pillars shift overburden stress onto brittle shale and carbonate caprock; once a room fails, a 300-ft-wide rubble chimney breaches upward through limestone into glacial sand and gravel, draining the basal aquifer and dissolving surrounding salt pillars.
+- **PROOF:** Retsof Salt Mine, March 12 - May 25, 1994 (USGS Circular 1182 & OFR 2013-1174): four months after abandoning yielding-pillar room 2-Yard South, a M3.6 roof collapse initiated 5,000-7,000 gpm inflow, jumping to 18,000 gpm / 22M gpd after limestone caprock and room 11-Yard West failed (April 6-8), creating 600-800 ft sinkholes, dropping Route 20A bridge 11 ft, and flooding 6,000+ acres (42,000 acre-ft) in 21 months. ([source](https://pubs.usgs.gov/circ/circ1182/pdf/14Retsof.pdf))
 
 ### `GEO-078` — sovereign_concession_constitutionality (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER sink multi-billion-dollar mine CapEx or underwrite a mineral stream on an executive concession renewal without verifying domestic constitutional procurement and legislative ratification validity.
@@ -58,6 +64,12 @@
 - **WHEN:** When evaluating dormant or decommissioned tailings dams during intense wet-season rainfall while internal piezometer heads remain flat or slowly declining.
 - **WHY:** In high-stress, brittle dams, rainwater infiltration destroys matric suction in the unsaturated upper shell (~15 kPa strength drop) without raising the phreatic surface; combined with ongoing creep strain, that slight loss of cap confinement sheds shear load into the saturated contractive core and triggers global undrained liquefaction.
 - **PROOF:** Feijao Dam I Expert Panel Report (Dec 2019): tailings disposal ended July 2016, piezometers showed slowly falling or constant water levels, and zero earthquakes or blasting occurred on Jan 25, 2019, yet intense wet-season rainfall since Oct 2018 caused up to 15 kPa suction loss in the unsaturated cap that combined with internal creep to trigger global collapse. ([source](https://bdrb1investigationstacc.z15.web.core.windows.net/assets/Feijao-Dam-I-Expert-Panel-Report-ENG.pdf))
+
+### `GEO-120` — evaporite_mine_hydrogeology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely solely on drawdown radius maps around a flooded mine without tracking hydraulic-gradient reversals across adjacent saline subcrops and dissolved-gas exsolution in wells.
+- **WHEN:** Deep confined-aquifer heads drop 50-400 ft near a mine inundation while distant uncollapsed domestic wells begin venting flammable methane or hydrogen sulfide.
+- **WHY:** Steep drawdown cones reverse regional hydraulic gradients, pulling brackish bedrock subcrop water miles into previously potable aquifers while depressurization exsolves microbial methane from groundwater, channeling explosive gas through dewatered well casings into dwellings.
+- **PROOF:** Retsof Salt Mine, 1994-1996 (USGS OFR 2013-1174): aquifer drawdowns of 400 ft at the collapse, 110 ft at Sonyea, and 50 ft at Fowlerville (8 miles north) reversed the gradient across the Bertie Limestone subcrop, salinizing 5 Fowlerville wells (2,600-13,000 uS/cm vs 1,300 uS/cm background) and venting microbial methane into homes while thermogenic gas burned 20-ft flames until Jan 1996. ([source](https://pubs.usgs.gov/of/2013/1174/pdf/ofr2013-1174.pdf))
 
 ### `GEO-090` — tailings_static_liquefaction (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER deposit upstream sand-tailings raises over soft compressible clay-like slimes or uncompacted foundations
@@ -239,6 +251,12 @@
 - **WHY:** Adjacent mined-out longwall gobs transfer severe lateral side-abutment loads onto remnant barrier pillars; evaluating isolated pillar geometry or verifying only that complex finite-element/boundary-element inputs match program defaults conceals overstress until violent, cascading pillar bursts implode the section.
 - **PROOF:** MSHA Crandall Canyon Investigation Report (2008, p. 17-22): neither the operator's consultant nor MSHA District 9 modeled the adjacent north longwall gob side-abutment load in ARMPS, and the LAMODEL review merely compared inputs to software defaults; the Aug 6, 2007 pillar burst registered magnitude 3.9 and trapped 6 miners. ([source](https://www.msha.gov/sites/default/files/Data_Reports/CrandallCanyonIRComplete_0.pdf))
 
+### `GEO-119` — evaporite_mine_hydrogeology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume a flooded evaporite mine reaches geochemical equilibrium once aquifer heads recover, nor dismiss sporadic deep-well chloride spikes as sampling artifacts.
+- **WHEN:** Overlying confined aquifers recover to pre-collapse heads above a brine-filled salt mine while surface surveys record continuing plastic overburden subsidence.
+- **WHY:** Viscous halite creeps plastically into flooded cavities for centuries, displacing 1.20-density saturated brine (10x seawater salinity) upward through rubble chimneys and carbonate fracture zones into potable aquifers; density stratification in unpurged wells masks rising plumes for years.
+- **PROOF:** Retsof Salt Mine, 1996-2013 (USGS OFR 2013-1174): after flooding finished Jan 15, 1996 with 16 billion gal of saturated brine, plastic halite "mine squeeze" pushed ~25-70 gpm of brine upward through rubble chimneys; early salinity spikes were dismissed until improved 2002 sampling confirmed upward migration, requiring $1M/yr desalination pumping to mitigate up to 13 billion gal of displaced brine risk. ([source](https://pubs.usgs.gov/of/2013/1174/pdf/ofr2013-1174.pdf))
+
 ### `GEO-093` — pillar_retreat_geomechanics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on freestanding steel roof jacks, wire ropes, and chain-link fencing for rib protection during bounce-zone mine rescue or rehabilitation
 - **WHEN:** Re-entering or cleaning collapsed entries in bump-prone coal pillars where high horizontal stress and lateral rib ejection remain active
@@ -257,7 +275,7 @@
 - **WHY:** Wrapping wire ropes solely around the most inby prop without anchoring into solid rib/roof strata leaves the advancing face edge unrestrained in tension; a subsequent coal bounce concentrates lateral shock right at that unanchored transition just behind the miner, collapsing the support curtain onto rescuers.
 - **PROOF:** MSHA Crandall Canyon Investigation Report (2008, p. 63-64): during rescue recovery, wire ropes across Rocprops were wrapped around the most inby prop without anchoring; on Aug 16, 2007, a coal bounce struck precisely at that unanchored end just outby the continuous miner, killing 3 rescuers and injuring 6. ([source](https://www.msha.gov/sites/default/files/Data_Reports/CrandallCanyonIRComplete_0.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (21)
+## Tier A — Empirical Failure Modes & Postmortems (24)
 
 ### `GEO-068` — seismic_soil_liquefaction_mechanisms (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER assume well-compacted or drained saturated granular soils are immune to seismic liquefaction solely because high excess pore fluid pressure cannot develop.
@@ -276,6 +294,12 @@
 - **WHEN:** Designing multi-level strutted diaphragm-wall excavations (>30 m deep) through thick soft marine clays with curved waling beams
 - **WHY:** Effective-stress Mohr-Coulomb modeling in undrained mode suppresses excess pore-pressure generation, inflating modeled shear strength and halving predicted wall bending moments; concurrently, replacing plate stiffeners with C-channels and omitting splays induces asymmetrical waler-web sag and catastrophic connection buckling once wall deflections escalate.
 - **PROOF:** Nicoll Highway Collapse COI Analysis (Tunnels & Tunnelling): Method A overestimated marine clay undrained shear strength by ~50% and underestimated wall bending moments by 2x; omitting curved-wall strut splays raised loads by ~30%, and C-channel stiffeners yielded ~50% of required BS 5950 capacity, buckling strut S338 at level 9 (April 20, 2004; 4 killed, >400 mm deflection). ([source](https://www.tunnelsandtunnelling.com/analysis/factors-in-the-nicoll-highway-collapse/))
+
+### `GEO-115` — reservoir_slope_geomechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER rely on partial reservoir drawdown or bypass tunnels to arrest an accelerating dip-slope landslide whose basal clay aquiclude retains pore pressure.
+- **WHEN:** Slope monuments or inclinometers record accelerating creep from 0.5-1.2 in/day toward 8 in/day across reservoir elevation cycles and autumn rainfall.
+- **WHY:** Low-permeability basal clay traps high pore pressure during drawdown while removing water from the submerged toe strips passive buttressing weight; extrapolating linearly from small precursor slides masks abrupt 3D lateral-boundary yield thresholds.
+- **PROOF:** Vajont Dam, 1960-1963 (Boon, Houlsby & Utili DEM study; ASDSO): after a 700,000 m3 precursor slide at elev. 645 m (Nov 4, 1960), drawing the reservoir down to 700.4 m (82 ft below crest) did not halt the Oct 9, 1963 collapse—over 400x larger—after slope creep accelerated to ~8 in/day by Oct 4. ([source](https://warwick.ac.uk/fac/sci/eng/research/grouplist/ground/geo/publications/geotechnique_vajoint_pre-print.pdf))
 
 ### `GEO-103` — urban_cavern_tunneling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER interpret encountering stiffer Class III rock in a cavern crown surrounded by Class IV weathered rock as a benign safety margin without checking for steep-sided differential-weathering ridges
@@ -373,6 +397,12 @@
 - **WHY:** As mining distance Dm to a fault shrinks, excavation-induced stress redistribution concentrates shear strain energy (Es) directly at the working face and reduces normal clamping stress across the fault; lower fault cohesion amplifies coseismic slip energy release by orders of magnitude, unleashing regional fault-slip bursts across hundreds of meters of roadway.
 - **PROOF:** Scientific Reports Fault-Slip Study (PMC12044057, PyLith 4.0.0 FEM on Yuejin F16 fault): Approaching <100 m from the F16 reverse fault on LW25110 triggered a 9e7 J (M 2.7) coal burst damaging 362 m of roadway (with Polish >1,150 m fault-slip reaching 2.84e9 J, M 4.2); decreasing face distance Dm and lower fault cohesion sharply concentrate coseismic shear strain energy Es at the face. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12044057/))
 
+### `GEO-116` — dam_abutment_geology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT blast open exploratory tunnels into swelling mica schist dam abutments or found concrete gravity wings on water-slaking conglomerate without deep rock coring.
+- **WHEN:** West-abutment borings stop at 14-16 ft, crews blast a 30-ft open tunnel into expanding schist ("heavy ground"), and hillside talus remains unstripped before concrete pours.
+- **WHY:** Blasting fractures fissile schist and atmospheric exposure triggers swelling, priming a dormant paleolandslide; once reservoir permeation collapses the east abutment, the sudden 40-ft drawdown and central-block tilt shear open the opposing slaking sandstone abutment.
+- **PROOF:** St. Francis Dam, March 12, 1928 (Geo-Institute 2025 / Rogers 1995): east abutment sat on a dormant Pelona schist paleolandslide penetrated by a blasted 30-ft open drift and west abutment on friable sandstone; reservoir level began dropping at ~8 PM via uplift before the 11:57 PM east-abutment failure left only the central tombstone block. ([source](https://www.geoinstitute.org/news/jazz-age-geotechnical-engineering-part-6-case-study-st-francis-dam-failure))
+
 ### `GEO-084` — nugget_effect_stope_dilution (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER project mill-head gold grades directly from unadjusted block models in extreme nugget-effect epithermal deposits without tight stope-dilution controls and bulk-sample reconciliation.
 - **WHEN:** When designing underground stopes, grade-control sampling grids, and mill-feed reconciliation protocols for coarse-gold or nugget-effect epithermal deposits.
@@ -384,6 +414,12 @@
 - **WHEN:** Driving large-diameter urban EPB TBMs where fresh granite corestones abruptly transition into cohesionless, saturated decomposed granite pockets
 - **WHY:** Incomplete feldspar kaolinitisation leaves decomposed granite granular and cohesionless beneath sound granite arches; an unpressurized EPB chamber over-excavates hidden soft pockets under the rock bridge, creating subsurface cavities that progressively ravel upward and erupt as delayed fatal sinkholes weeks after the shield has passed.
 - **PROOF:** Babendererde, Hoek, Marinos & Cardoso (2004): Two 8.7 m Herrenknecht EPB TBMs on Metro do Porto Line C suffered 3 surface collapses in the first 400 m; the fatal Jan 12, 2001 collapse killing a resident occurred nearly 1 month after TBM passage (Dec 16-18, 2000), fixed only by adding a pressurized bentonite-slurry Active Support System. ([source](https://static.rocscience.cloud/assets/resources/learning/hoek/2004-Geological-Risk-in-the-Use-of-TBMs-in-Heterogeneous-Rock-Masses.pdf))
+
+### `GEO-117` — subterranean_borehole_inundation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT spud or advance an offshore or lacustrine oil borehole above a productive salt dome without reconciling surface triangulation coordinates against underground mine maps.
+- **WHEN:** A floating drilling barge advances a 14-in borehole under a state mineral lease overlapping active multi-level salt workings and the drill tip jams at mine depth.
+- **WHY:** Freshwater lake inflow through even a 14-in borehole rapidly dissolves surrounding halite walls exponentially, converting the puncture into a widening vortex that swallows surface rigs, barges, and lakeside land while reversing connecting canals.
+- **PROOF:** Lake Peigneur / Jefferson Island Salt Mine, Nov 20, 1980 (Louisiana Endowment for the Humanities / 64 Parishes): Texaco and Wilson Brothers mis-triangulated a State Lease 124 rig and punctured the Diamond Crystal salt mine, draining the 10-ft freshwater lake into a 150-ft waterfall, reversing the Delcambre Canal, swallowing 65 acres, and driving $45M + $12M legal settlements. ([source](https://64parishes.org/entry/lake-peigneur-drilling-accident))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

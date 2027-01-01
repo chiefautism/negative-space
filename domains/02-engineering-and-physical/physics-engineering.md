@@ -1,9 +1,9 @@
-# Physics & Hard Engineering (`76` walls · `43` code-provable [56.6%] · `33` informal-only · `22` Diamond S3)
+# Physics & Hard Engineering (`103` walls · `56` code-provable [54.4%] · `47` informal-only · `40` Diamond S3)
 
 > Aerospace, civil, structural, nuclear, thermal & control-system disasters  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (82)
 
 ### `PHYS-009` — geotechnical_computational_mechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** Do NOT use standalone FEM to model post-failure slope runout, and do NOT use standalone MPM to model slope failure initiation.
@@ -83,6 +83,72 @@
 - **WHY:** The first-order Cayley-like target normalize(q + dt/2 * omega * q) maps requested rotation x = dt^2*tau/I to 2*atan(x/2) (under-rotating and wrapping light bodies) and bleeds (omega*dt)^2 / 12 of rotational energy every step regardless of contact stiffness or friction.
 - **PROOF:** alloy docs/known_gaps/vbd-rigid-first-order-rotation.md: a 12-segment rod twisted only 0.51 and 0.21 of TL/(GJ) at 0.01/0.03 Nm, and rolling down a 20 deg incline lost 15% energy (0.830 expected accel) independently of contact stiffness or damping. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/vbd-rigid-first-order-rotation.md))
 
+### `PHYS-132` — hyperbaric_thermodynamics_and_gas_physiology (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER size deep saturation diver bailout reserves or recovery timelines assuming air-equivalent respiratory heat loss or ignoring the ambient-pressure regulator floor in cold heliox.
+- **WHEN:** When a saturation diver's umbilical (hot water and heliox supply) is severed or lost at depths around 90 msw (10 bar) in cold seawater (4-5 C).
+- **WHY:** Heliox has 4-5x higher thermal capacity and 5-6x higher thermal conductivity than air, so ~70% of body heat is lost warming and humidifying cold inhaled gas inside the lungs—causing silent cooling without shivering that drops core temperature to 27-29 C (unconsciousness), while usable bailout gas degrades ~10 bar above ambient (~20 bar at 90 m).
+- **PROOF:** Dreyer et al. (2022, PMC8956028) physiological reconstruction of the 2012 Bibby Topaz 90 msw umbilical severance (33 min stranded): inhaling ~6,000 L of 5 C heliox 86/14 in the first 15 min extracted core heat to 27.2-28.8 C (Stage 2-3 hypothermia), while 2x12 L 300-bar bottles became hard to breathe below ~20 bar. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC8956028/))
+
+### `PHYS-141` — medical_device_software (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER allow radiotherapy treatment-planning polygon parsers to accept multi-loop or bridged shielding-block contours silently without enforcing winding-order invariants.
+- **WHEN:** When digitizing multiple shielding blocks within a single radiotherapy field under a TPS limit on discrete block objects.
+- **WHY:** Bridging separate blocks into a single polygon whose inner and outer boundary loops share the same winding direction (both clockwise) breaks scatter/attenuation integration, artificially halving calculated central-axis depth dose and doubling irradiation time while rendering an identical, visually normal block diagram.
+- **PROOF:** From August 2000 to March 2001 at Instituto Oncológico Nacional (ION) in Panama, physicists bypassed the Multidata RTP/2 v2.11 External Beam 4-block limit by digitizing 4-5 blocks as one two-loop clockwise polygon; IAEA tests (Pub 1114, Aug 2001) proved same-direction double loops halved calculated 10 cm depth dose for 5% transmission blocks and doubled Co-60 treatment times, overdosing 28 patients by up to ~100% with 8 deaths by May 2001 (5 radiation-related). ([source](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1114_scr.pdf))
+
+### `PHYS-144` — embedded_concurrency (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER clear a multi-cycle hardware-settling guard flag inside an inner delay subroutine while asynchronous operator-edit tasks mutate shared prescription variables.
+- **WHEN:** When an embedded state machine executes multi-second magnet or actuator settling loops concurrently with keyboard/UI edit handlers sharing global mode state.
+- **WHY:** Clearing the transition-active flag on the first pass of an inner delay loop (Ptime) blinds subsequent iterations to edits during the remaining settling window; when fast editing finishes before the loop exits, the outer routine sees stale "entry complete" status and fires with mismatched turntable and magnet settings.
+- **PROOF:** In the March 21 and April 11, 1986 Tyler, Texas Therac-25 fatal overdoses, the operator typed X-ray mode, cursor-upped to edit to electron mode, and returned to the command line within the 8-second Magnet delay; because Ptime cleared the bending-magnet flag on its first pass, Magnet and Datent missed the edit, set Tphase=3, and fired an unscanned 25 MeV beam (16,500-25,000 rads in <1 s) (Leveson & Turner, IEEE Computer 1993). ([source](https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html))
+
+### `PHYS-145` — embedded_integer_safety (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:z3_smt`)
+- **DON'T:** NEVER encode an active safety-interlock check-required flag as an incrementing integer counter that wraps modulo 2^N back to the zero bypass state.
+- **WHEN:** When a polling monitor loop updates a shared interlock-enable byte read by a concurrent housekeeping limit-check task.
+- **WHY:** During normal setup pauses, polling loops execute hundreds of cycles; an 8-bit counter overflows from 255 to 0 every 256th cycle, and if the housekeeping check interprets zero as "consistent/skip check," operator confirmation during that 1-in-256 window silently disables the collimator interlock.
+- **PROOF:** In the January 17, 1987 Yakima, Washington Therac-25 fatality, Set Up Test incremented the 1-byte Class3 variable each pass while Hkeper/Lmtchk skipped Chkcol whenever Class3==0; when the operator pressed "set" at the exact 256th-cycle rollover, bit 9 of F$mal remained clear and the machine fired an unscanned 25 MeV beam off the stainless-steel field-light mirror (Leveson & Turner, Safeware App. A). ([source](https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf))
+
+### `PHYS-148` — structural_steel_connections (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER split a continuous multi-tier tension hanger rod into offset upper-to-lower rod segments bearing on an intermediate box beam without doubling the connection design capacity.
+- **WHEN:** When a shop-drawing revision replaces a single continuous hanger rod passing through stacked floor beams with staggered upper and lower rods anchored onto the same flange.
+- **WHY:** Although each hanger rod still carries identical axial tension, splitting the rod forces the upper box beam's bottom flange and longitudinal weld seam to transfer 100% of the lower tier's dead plus live load in addition to its own tier load, doubling the shear and flange-prying demand at the upper connection.
+- **PROOF:** Hyatt Regency Kansas City collapse (July 17, 1981; 113 dead, 186 injured): NBS BSS 143 proved splitting the continuous 1.25-inch ASTM A36 hanger rods into interrupted segments doubled fourth-floor box-beam connection design load to 40.7 kips (21.4 kips actual at collapse), dropping ultimate capacity to 31% of Kansas City Building Code requirements (18.6 kips average vs. 68 kips code-required). ([source](https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf))
+
+### `PHYS-151` — reinforced_concrete_flat_plate (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER cast lower-strength floor-slab concrete through a primary tower column joint without confining column ties able to resist lateral pull-out from an attached exterior deck.
+- **WHEN:** When an exterior podium, plaza, or pool-deck slab and embedded beams frame directly into the perimeter basement or first-story columns of a multi-story concrete tower.
+- **WHY:** When the exterior deck collapses and tears away, embedded slab and beam bars rip concrete out of the unconfined lower-strength joint core, stripping lateral confinement from longitudinal column bars carrying upper-story gravity loads so the bars buckle and initiate vertical collapse.
+- **PROOF:** Champlain Towers South collapse (2021): NIST NCST full-scale joint replica tests under 650,000 pounds column load proved that when pool-deck beams A at grid lines K-9.1 and L-9.1 broke away, lower-strength floor concrete and missing column ties in the joint core caused joint crushing, longitudinal column bar buckling, and collapse of the 12-story Middle and East tower sections. ([source](https://www.nist.gov/news-events/news/2026/06/nist-releases-technical-findings-what-caused-2021-partial-collapse))
+
+### `PHYS-152` — post_tensioned_bridge_nodes (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER re-tension an inclined post-tensioned truss diagonal to close widening cracks at its deck node when the tendon axis drives shear parallel to the failed cold joint.
+- **WHEN:** When progressive diagonal or horizontal cracking appears at a concrete truss-to-deck nodal cold joint after falsework removal or pier placement.
+- **WHY:** Because of the shallow diagonal inclination, axial post-tensioning resolves into a horizontal shear driving force larger than the normal vertical clamping force across the interface, accelerating cold-joint slip along the cracked plane into sudden blowout.
+- **PROOF:** FIU Pedestrian Bridge collapse, Miami FL (March 15, 2018; 6 dead, 10 injured): NTSB HAR-19/02 Section 2.4.4 determined that re-tensioning PT rods in diagonal member 11 on March 15 imposed a detrimental horizontal driving force ~1.6x the beneficial vertical clamping force across node 11/12, triggering shear-friction blowout of the 174-foot span onto SW 8th Street. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf))
+
+### `PHYS-153` — post_tensioned_bridge_nodes (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER include transient live loads or apply maximum Strength I load factors when computing permanent net compressive clamping force Pc in AASHTO LRFD interface shear resistance.
+- **WHEN:** When sizing interface shear reinforcement Avf across concrete cold joints at truss nodes, composite girders, or precast-to-cast-in-place deck joints under AASHTO LRFD Article 5.8.4.1.
+- **WHY:** Amplifying non-permanent clamping forces fabricates phantom frictional shear resistance that vanishes during unloaded or construction states, severely under-sizing vertical dowel reinforcement across the cold joint.
+- **PROOF:** FIU Pedestrian Bridge collapse (2018): NTSB HAR-19/02 found FIGG Bridge Engineers violated AASHTO LRFD Article 5.8.4.1 by including pedestrian live load and maximum Strength I load factors in Pc, providing only eight #7 rebars (4.8 in^2) at node 11/12 where FHWA post-collapse checks showed an additional 13 in^2 of interface shear steel was required. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/HAR1902.pdf))
+
+### `PHYS-155` — tall_building_wind_bracing (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER credit an active or power-dependent tuned mass damper to rescue under-strength lateral connections, nor assume static face-wind code tables bound vortex-shedding across-wind moments.
+- **WHEN:** When designing tall, slender, or asymmetrically supported towers using simplified static pressure tables or base-only wind-tunnel balance forces without high-frequency surface pressure data.
+- **WHY:** Grid power outages during severe hurricanes disable powered damping mechanisms at peak wind demand, while static face-wind tables miss across-wind vortex-shedding dynamic moments that Database-Assisted Design proved can exceed along-wind overturning moments.
+- **PROOF:** Citicorp Center crisis (1978) & NIST DAD reanalysis (2019): Crediting Citicorp's powered tuned mass damper only raised collapse threshold from a 16-year to a 55-year storm (and failed if power went out during Hurricane Ella); NIST's 2019 DAD study (500 pressure sensors at 1,000 Hz) proved 1970 NYC static face-wind tables (20–35 psf) missed dominant across-wind vortex-shedding overturning moments. ([source](https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case))
+
+### `PHYS-129` — composite_pressure_vessel_manufacturing (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER grind down outer plies or machine off excess radial thickness on a thick-walled carbon-fiber pressure hull to force-fit it into rigid titanium end-ring C-channels.
+- **WHEN:** When fabricating multi-layer autoclave-cured carbon-fiber composite pressure cylinders that exceed nominal design wall thickness due to interlaminar porosity.
+- **WHY:** Localized interlaminar porosity inflates cured layer thickness beyond design tolerances; grinding outer fibers flush severs load-bearing hoop plies at wrinkle sites while residual adhesive voids act as pre-existing disbondment nuclei that cleave a thick shell into thinner, buckling-prone sub-laminates under external hydrostatic compression.
+- **PROOF:** NTSB MIR-25-36 (2025) on the June 18, 2023 OceanGate Titan implosion at 3,363 m: v2 cylinder ends measured 5.166-5.175 in (vs 5.0 in titanium C-channel width) due to ~2.7% porosity, outer wrinkles were ground flush, and adhesive voids up to 0.6 in seeded layer 1/2 and 3/4 delaminations. ([source](https://www.ntsb.gov/investigations/Pages/DCA23FM036.aspx))
+
+### `PHYS-131` — composite_pressure_vessel_diagnostics (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT evaluate pressure-vessel strain gage health by plotting strain side-by-side against time rather than directly against hydrostatic depth across sequential dives.
+- **WHEN:** When post-processing pressure-hull strain telemetry after an audible acoustic event or suspect dive on a laminated submersible.
+- **WHY:** An end-intersecting interlaminar delamination causes the separated inner and outer composite layers to deflect differently at low external pressure (<500 m) before closing together into near-linear behavior at deep pressure; time-series plots obscure this shallow-depth hysteresis, hiding active hull delamination across subsequent dives.
+- **PROOF:** NTSB MIR-25-36 (2025) re-plotted OceanGate Titan strain vs depth after Dive 80's "loud bang" (July 15, 2022) and uncovered non-linear hoop-strain curves below 500 m on Dives 81, 82, and 83—invisible in OceanGate's strain-vs-time plots—preceding Dive 88's implosion. ([source](https://www.ntsb.gov/investigations/Pages/DCA23FM036.aspx))
+
 ### `PHYS-079` — containment_sump_debris_transport (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER qualify post-LOCA containment sump strainers using clean-water head-loss correlations or neglect fiber-particulate-chemical precipitate synergy.
 - **WHEN:** Designing and testing PWR emergency core cooling containment recirculation sumps under NRC GSI-191 and GL 2004-02.
@@ -119,11 +185,41 @@
 - **WHY:** Differential settlement against steep rock trench walls induces soil arching that drops lateral confining stress inside the core; pressurized water entering unsealed rock joints hydraulically splits the silt core and carves a runaway piping tunnel.
 - **PROOF:** Independent Panel to Review Cause of Teton Dam Failure (June 5, 1976): steep key trenches in jointed rhyolite caused soil arching that lowered minor principal stress in the windblown loess silt core below filling reservoir pressure, triggering hydraulic fracturing, piping, and total dam breach. ([source](https://www.usbr.gov/pn/snakeriver/dams/uppersnake/teton/1976failure.pdf))
 
+### `PHYS-135` — nuclear_criticality (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER transfer fissile solutions by volume into an unpoisoned batch vessel surrounded by a water cooling jacket when bypassing a geometry-safe buffer column.
+- **WHEN:** When processing enriched uranium (>5% 235U) or plutonium solutions in batch conversion tanks equipped with water cooling jackets.
+- **WHY:** Wide batch vessels lack favorable surface-to-volume neutron leakage, and a surrounding water cooling jacket acts as an active neutron reflector that moderates and returns escaping fast neutrons into the fissile solution, sustaining a chain reaction for hours even after pouring stops.
+- **PROOF:** In the September 30, 1999 Tokaimura JCO criticality accident (18.8% 235U uranyl nitrate, 2.4 kg U licensed mass limit), workers dissolved U3O8 in stainless-steel buckets and poured ~40 L (~16 kg U) directly into a 450 mm x 610 mm precipitation tank; its external water cooling jacket acted as a neutron reflector, sustaining 5x10^17 to 5x10^18 fissions over ~20 hours until workers drained the cooling water with argon gas and fed 17 L of 25 g/L boron solution (IAEA-TOAC, Nov 1999). ([source](https://www-pub.iaea.org/MTCD/Publications/PDF/TOAC_web.pdf))
+
+### `PHYS-138` — nuclear_materials_corrosion (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume primary coolant leaking onto a >500 deg F carbon-steel reactor vessel head flashes cleanly to benign dry boron crystals without liquid-phase corrosion.
+- **WHEN:** When evaluating Primary Water Stress Corrosion Cracking (PWSCC) leakage through Alloy 600 CRDM penetrations on low-alloy carbon-steel PWR heads.
+- **WHY:** Despite bulk head temperatures above 500 deg F, porous crystalline boron deposits and thermal gradients sustain an aerated liquid/slurry boric-acid boundary layer that wastes carbon steel at rates approaching ~4 inches/year while the opaque crust hides the cavity underneath.
+- **PROOF:** At the 873 MWe Babcock & Wilcox Davis-Besse PWR (March 2002), PWSCC in Alloy 600 CRDM nozzles leaked borated primary coolant onto the carbon-steel RPV head; industry assessments had assumed >500 deg F steam flashing left harmless dry boron crystals (versus ~4 in/yr liquid wastage), yet localized wet/dry boric-acid corrosion carved a cavity down to the thin stainless-steel cladding, causing a 2-year shutdown and $600M in repairs/lost revenue (MIT 22.091 Lec 21, 2008). ([source](https://ocw.mit.edu/courses/22-091-nuclear-reactor-safety-spring-2008/11aa2b738227449b41cb659620d7da1b_MIT22_091S08_lec21.pdf))
+
+### `PHYS-142` — radioactive_source_engineering (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER encapsulate multi-terabecquerel teletherapy or irradiator sources as water-soluble cesium chloride (CsCl) salt powder when an insoluble ceramic or metallic matrix is viable.
+- **WHEN:** When specifying or licensing high-activity (>1 TBq) Category 1 or 2 sealed gamma sources for teletherapy, irradiators, or gauges.
+- **WHY:** Once the thin 1 mm stainless-steel beam window is breached, compacted CsCl salt crumbles into hygroscopic powder that dissolves in sweat and rainwater, converting a localized 4.56 Gy/h external gamma point source into a dispersible airborne, dermal, and ingestion contamination catastrophe.
+- **PROOF:** In September 1987 in Goiânia, Brazil, scavengers breached an abandoned Cesapan F-3000 teletherapy head containing 50.9 TBq (1,375 Ci; 93 g) of compacted soluble CsCl salt inside an international capsule with a 1 mm window; crumbling blue-glowing fragments contaminated 7 urban sites (up to 2 Sv/h at 1 m), caused internal intakes up to 1.0 GBq (6-year-old L.F.2), required monitoring 112,000 residents (249 contaminated), and killed 4 people (IAEA STI/PUB/815, 1988). ([source](https://www-pub.iaea.org/mtcd/publications/pdf/pub815_web.pdf))
+
+### `PHYS-147` — legacy_software_reuse (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat years of injury-free operation of legacy control software on a hardware-interlocked machine as proof that reused code is race-free on a software-only platform.
+- **WHEN:** When porting field-proven control software or UI state machines from a hardware-interlocked predecessor onto a stripped-down computer-controlled successor.
+- **WHY:** Independent hardware interlocks silently catch and neutralize lethal software race conditions in the legacy system—converting catastrophic failures into harmless nuisance trips—so removing hardware safeguards during modernization exposes latent software bugs directly to physical energy paths.
+- **PROOF:** Leveson & Turner (Safeware App. A) documented that Therac-20 reused software routines containing the same latent editing/race bugs found in Therac-25, yet Therac-20's independent mechanical and electrical hardware interlocks blew fuses and blocked unsafe beams harmlessly—masking the software defects across clinical use until Therac-25 removed those hardware interlocks. ([source](https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf))
+
 ### `PHYS-103` — capacitor_dielectric_absorption (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER remove a temporary short-circuiting strap from a high-voltage capacitor bank after reading 0 V and treat the terminals as permanently de-energized without leaving a physical shorting bar clamped
 - **WHEN:** discharging, storing, shipping, or servicing high-voltage filter and pulsed-power capacitor banks
 - **WHY:** Slow molecular dipole relaxation (dielectric absorption/"soakage") causes open-circuited capacitor voltage to rebound minutes or hours after an initial 0 V multimeter reading, regenerating lethal shock energy across unshorted terminals.
 - **PROOF:** DOE/OSTI Electrical Safety Criteria for R&D Activities warning that brief short-circuiting leaves absorbed dielectric polarization undissipated, allowing capacitor terminals to re-establish up to 10-15% of their original high voltage once the short is removed. ([source](https://www.osti.gov/servlets/purl/5582399))
+
+### `PHYS-139` — condition_monitoring (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER dismiss accelerated containment filter fouling or brown iron-oxide stains in boron deposits simply because total coolant leak rate meets technical specifications.
+- **WHEN:** When containment air coolers foul monthly or radiation-monitor filters clog every few days with brown-stained boron deposits.
+- **WHY:** Plant-wide volumetric RCS leak-rate limits cannot distinguish benign valve packing weepage from a tiny, chronic pressure-boundary leak concentrating corrosive acid on carbon steel; brown iron-oxide staining in airborne boron crystals is a direct chemical signature of active structural steel wastage.
+- **PROOF:** Between 1998 and 2002 at Davis-Besse, containment air coolers clogged with boron crystals (requiring monthly instead of annual cleaning) and containment radiation monitor filters clogged every 2-3 days with brown iron-oxide stains and boron crystals, while total RCS leakage rose 10x yet stayed within technical specification limits—masking active RPV head dissolution until March 2002 (MIT 22.091 Lec 21, 2008). ([source](https://ocw.mit.edu/courses/22-091-nuclear-reactor-safety-spring-2008/11aa2b738227449b41cb659620d7da1b_MIT22_091S08_lec21.pdf))
 
 ### `PHYS-011` — geotechnical_seepage_soil_mechanics (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** Do NOT permit an excessive hydraulic gradient (too high a pressure difference across too short a seepage flow path) through or beneath a granular-soil dam embankment or foundation.
@@ -251,6 +347,12 @@
 - **WHY:** High-velocity flow entering open joints converts kinetic energy into intense sub-slab stagnation pressure; thinned concrete sections over drain pipes act as weak diaphragms, blowing upward well below design flood discharge and exposing bedrock to rapid scour.
 - **PROOF:** Independent Forensic Team (IFT) report on Oroville Dam spillway (February 7, 2017): at ~52,500 cfs (far below ~300,000 cfs design), high-velocity water injected into joints/cracks generated stagnation uplift that blew out slabs thinned to 7 inches or less over underdrains, prompting 188,000 evacuations. ([source](http://npdp.stanford.edu/sites/default/files/other_materials/independent_forensic_team_report_final_01-05-18_-_copy.pdf))
 
+### `PHYS-149` — structural_steel_connections (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER seat a high-load hanger rod washer and nut directly across the longitudinal toe-to-toe weld seam of a hollow twin-channel box beam without internal web stiffeners or bearing plates.
+- **WHEN:** When suspending heavy walkway or platform loads via threaded rods passing vertically through holes drilled along the centerline seam of two channels welded toe-to-toe.
+- **WHY:** Concentrated upward nut bearing bends the unstiffened channel flanges inward and upward, subjecting the longitudinal groove weld to severe prying tension until the weld fractures and lets the washer and nut slip-stick and pull straight through the buckled flanges.
+- **PROOF:** Hyatt Regency Kansas City collapse (1981): NBS BSS 143 debris and mockup testing documented collapse initiation at fourth-floor connection 9UE via upward rotation of MC8x8.5 channel bottom flanges, localized web yielding above the fillet line, and fracture of the lower longitudinal weld seam back past the inner rod hole at 18.2 to 19.3 kips (vs. 68 kips AISC-compliant capacity). ([source](https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience143.pdf))
+
 ### `PHYS-125` — truss_gusset_buckling (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT stage heavy repaving aggregates, equipment, or dead-load overlays over truss bridge panel nodes without independently recalculating gusset plate buckling capacity
 - **WHEN:** Planning deck rehabilitation, overlay placement, or construction material staging atop legacy steel deck-truss highway bridges
@@ -353,6 +455,24 @@
 - **WHY:** As-built deviations such as fewer top bars directly over column capitals and shortened column lap splices severely reduce punching-shear and axial transfer capacity, invalidating theoretical safety margins computed from nominal drawings.
 - **PROOF:** NIST NCST replica testing (Univ. of Washington & Univ. of Minnesota) for Champlain Towers South (June 24, 2021): forensic examination found wider-than-specified top-bar spacing with fewer bars crossing over columns and longitudinal column lap splices shorter than design specifications. ([source](https://www.nist.gov/disaster-and-failure-studies/champlain-towers-south-collapse/news-and-updates))
 
+### `PHYS-130` — structural_health_monitoring_composites (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT calibrate acoustic-emission abort thresholds or retirement criteria for a composite pressure vessel using failure signatures from sub-scale or full-scale articles built with a different layup or curing process.
+- **WHEN:** When relying on real-time acoustic emission hit counters to certify or monitor a thick composite pressure hull whose manufacturing process changed after prior test failures.
+- **WHY:** Switching from wet winding to co-bonded pre-preg layers alters defect morphology and acoustic attenuation, so progressive adhesive-interface delamination emits lower-amplitude or fewer threshold-crossing hits than monolithic fiber fracture; resetting hit counts per dive and ignoring surface events masks fatal structural degradation until local buckling.
+- **PROOF:** NTSB MIR-25-36 (2025) found OceanGate set Titan v2's 30-hit yellow / 50-hit red per-dive RTM limits from wet-wound v1 and wrinkled sub-scale models, disabled hit accumulation between dives, missed 3 dead sensors (channels 1, 3, 5 in 2022), and never triggered an abort despite fatal delamination after Dive 80. ([source](https://www.ntsb.gov/investigations/Pages/DCA23FM036.aspx))
+
+### `PHYS-136` — radiation_instrumentation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely exclusively on gamma-ray area monitors or standard film badges to detect criticality or confirm subcritical termination in fissile processing areas.
+- **WHEN:** When instrumenting fuel-conversion buildings handling >5% 235U fissile material or staging post-event emergency re-entry.
+- **WHY:** Self-sustaining solution criticality emits intense prompt and delayed neutron flux alongside gamma radiation; without dedicated neutron dose-rate monitors, responders misread delayed fission-product gamma decay as criticality termination and incur unmonitored neutron RBE doses.
+- **PROOF:** IAEA's November 1999 Tokaimura report (IAEA-TOAC) documented that JCO's conversion building had area gamma alarms but zero neutron monitors in immediate processing areas; emergency responders arrived at 10:46 without dosimeters, continuous criticality was only confirmed at 17:05 when JNC measured ~4 mSv/h boundary neutron dose rates, and three workers incurred 10-20, 6-10, and 1.2-5.5 GyEq measured via neutron-activated 24Na in blood. ([source](https://www-pub.iaea.org/MTCD/Publications/PDF/TOAC_web.pdf))
+
+### `PHYS-143` — safety_critical_architecture (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER replace independent electromechanical hardware interlocks with software-only checks in a dual-mode accelerator whose raw beam current is 100x therapeutic electron levels.
+- **WHEN:** When designing multi-mode high-energy radiation systems where X-ray target mode uses ~100x higher electron current than direct electron mode.
+- **WHY:** Without physical turntable-position interlocks and a single-pulse hardware energy cutoff, any software race condition or memory corruption fires an unscanned raw 25 MeV beam delivering 16,500-25,000 rads in <1 second—faster than software polling or ion-chamber recovery can intervene.
+- **PROOF:** AECL removed the Therac-20's hardware safety interlocks in the Therac-25 and gained FDA pre-market notification as substantially equivalent; when software race/overflow bugs misaligned the turntable, the raw 25 MeV beam delivered 15,000-25,000 rads (vs 200 rad therapeutic) across 6 overdoses (1985-1987), forcing a Class I recall and retrofit of a hardware single-pulse shutdown circuit and turntable potentiometer/interlock (Leveson & Turner, Safeware App. A). ([source](https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf))
+
 ### `PHYS-086` — truss_bridge_connections (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT dismiss visible bowing or out-of-plane distortion in truss gusset plates as benign fabrication variance
 - **WHEN:** Conducting routine fracture-critical steel truss bridge inspections and reviewing historical inspection photos
@@ -371,7 +491,13 @@
 - **WHY:** Failed steering diodes, auxiliary control transformers, or trapped inductive ring-down transients isolate sections of the discharge bus from the main crowbar or ground hook, energizing disconnected leads when technicians shift harnesses.
 - **PROOF:** Fermilab operational shock reports (including accelerator division chassis incidents and OSTI pulsed-power analyses) showing unsequenced maintenance on crowbar/diode paths and inductive loads leaves full DC or transient ring-down voltages on supposedly isolated cable ends. ([source](https://lss.fnal.gov/archive/2025/conf/fermilab-conf-25-0060-esh.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (15)
+### `PHYS-150` — progressive_collapse_mechanics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a localized slab-column drop, jammed perimeter gate, or sudden single-column water funneling as benign cosmetic settlement in a flat-plate concrete structure.
+- **WHEN:** When a flat-plate slab sags 0.5 to 2 inches locally around a column, detaches from surface planters, or redirects ceiling leaks down all four faces of a single column.
+- **WHY:** After initial punching shear of one or two connections, surrounding slab bending and flat-arch compressive membrane action can temporarily hold the deck for days or weeks while invisibly overloading adjacent low-margin columns until cascading punching shear unseats the entire diaphragm.
+- **PROOF:** Champlain Towers South collapse (2021): NIST NCST findings concluded two pool-deck slab-column connections (K-13.1 and L-13.1) failed in punching shear roughly 3 weeks and 1 week before June 24, 2021—causing a 0.5-inch then 1-inch gate drop, planter separation 11–17 hours prior, and water funneling down L-13.1—suspended temporarily by compressive membrane action before cascading across grid lines 15 and 11.1. ([source](https://www.nist.gov/disaster-and-failure-studies/video-transcript-nists-technical-findings-ncst-investigation-june-24))
+
+## Tier A — Empirical Failure Modes & Postmortems (20)
 
 ### `PHYS-070` — alternator_isolation_switch_load_dump (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** NEVER shut down an operating machine using the battery isolation switch while the alternator field winding remains energized.
@@ -379,11 +505,23 @@
 - **WHY:** Turning off the isolation switch forces the energized alternator to run on an open circuit without battery load, generating high voltages that destroy the rectifier and prevent batteries from charging.
 - **PROOF:** fmea_dataset_filled.csv entry #30 (Electrical System / Charging and Ignition / Alternator, RPN 27): using the isolation switch to turn off the machine operates the alternator open-circuit with an energized field winding, producing high voltages and rectifier failure. ([source](https://github.com/nlp-tlp/Paper_Archive_Hybrid_RAG_FMEA/blob/main/data/dataset/fmea_dataset_filled.csv))
 
+### `PHYS-154` — tall_building_wind_bracing (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER approve a contractor value-engineering switch from full-penetration welded joints to bolted splices in diagonal chevron braces without re-checking all multi-directional wind-plus-gravity combinations.
+- **WHEN:** When diagonal perimeter bracing simultaneously carries lateral wind overturning and substantial vertical gravity dead load (such as mid-side stilt-supported towers).
+- **WHY:** Because vertical dead load pre-loads the diagonals while wind-induced tension subtracts from gravity compression on the windward face, a moderate 40% increase in member wind force can more than double net tension demand on bolted splice plates, slashing storm return-period safety from 500 years to 16 years.
+- **PROOF:** Citicorp Center crisis, NYC (1978): Bethlehem Steel's unreviewed switch from full-penetration welds to bolted splices on the 59-story (280 m) tower's chevron braces—supporting half the gravity load on four mid-side stilts—caused a 40% quartering-wind brace force increase to more than double bolt tension, dropping collapse threshold to a 1-in-16-year storm until 50 mm plates were welded over >200 joints. ([source](https://robbievanleeuwen.github.io/engineering%20journalism/citicorp-center/))
+
 ### `PHYS-098` — mri_suite_architecture (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT install an inward-opening RF-shielded door in MRI Zone IV without a calibrated blowout pressure-relief panel venting overpressure into Zone III
 - **WHEN:** architecting RF-shielded Zone IV enclosures and emergency egress paths for superconducting MRI facilities
 - **WHY:** A leaking or blocked quench discharge pressurizes Zone IV within seconds, pinning an inward-opening door tightly into its jamb so neither occupants nor outside rescuers can open it, trapping staff and patients in a rapidly asphyxiating cold helium atmosphere.
 - **PROOF:** Monash University and MRI engineering safety documentation establishing that inward-swinging RF doors become impossible to open against positive Zone IV quench pressure (~700:1 helium expansion) unless pressure-relief blowout panels equalize room pressure. ([source](https://www.monash.edu/__data/assets/pdf_file/0012/972399/pqms3-mbi-ref-o001-magnetic-resonance-imaging-safety-guide.pdf))
+
+### `PHYS-146` — sensor_saturation_hmi (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow high-dose-rate delivery software to display "zero dose delivered" or permit one-key "proceed" retries after an uncalibrated ion-chamber fault or unrecognized malfunction.
+- **WHEN:** When transmission ion chambers or dose monitors can be driven past linear saturation by unattenuated beam currents.
+- **WHY:** Extreme instantaneous dose rates (~100x nominal current) saturate ion chambers so they under-read and trigger opaque fault pauses while displaying zero delivered dose; conditioned to frequent benign low-dose-rate pauses, operators press Proceed repeatedly, stacking multiple lethal overdoses.
+- **PROOF:** In the July 26, 1985 Hamilton, Ontario Therac-25 overdose, the console displayed "htilt" and zero dose after 5 seconds, prompting the operator to press "P" (proceed) four more times (5 exposures total); FDA cited AECL because software failed to warn when transmission ion chambers saturated beyond measurement limits and masked cryptic pauses like Malfunction 54 (Leveson & Turner, Safeware App. A). ([source](https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf))
 
 ### `PHYS-036` — sensor_surge_ecu_overload (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** NEVER wire external sensors directly to an ECU power rail without overcurrent and short-circuit surge protection
@@ -420,6 +558,18 @@
 - **WHEN:** Simulating scenes containing multiple cables routed on different solvers (chain vs rod_vbd) that physically rest on or cross one another.
 - **WHY:** Cross-solver rod contacts are mediated by an external coupler softer than either solver's native contact enforcement; reducing dt does not mitigate the sink depth, so thin underlying wires exceed the half-radius PEN_FAIL threshold.
 - **PROOF:** alloy docs/known_gaps/rod-chain-on-elastic-rod-sinks.md: a 4 mm chain rod resting across a 1.5 mm clamped VBD copper wire sank 1.5 mm (100% radius) at both dt=0.01 and 0.005 s, latching PEN_FAIL at 0.285 s; across a 3 mm wire it sank 2.5 mm (84% radius). ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/rod-chain-on-elastic-rod-sinks.md))
+
+### `PHYS-133` — subsea_cable_fault_localization_and_repair (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume an electrical shunt fault on a powered subsea fiber-optic cable can be pinpointed to a single visible break or repaired directly by standard work-class ROVs below 1,500 m.
+- **WHEN:** When diagnosing a subsea cable power-feed anomaly (shunt fault) or mobilizing repair assets across shallow vs abyssal depths.
+- **WHY:** Unlike clean fiber cuts, seawater ingress through outer insulation creates a resistive shunt fault with no obvious exterior scar on sonar or ROV video, widening the search zone and forcing operators to verify before cutting; furthermore, standard repair ROVs max out at 1,000-1,500 m, forcing 6,000-7,000 m repairs into blind 24-hour grapnel drags.
+- **PROOF:** TeleGeography / ICPC (Darren Griffiths, Nov 19, 2026): subsea cable faults split ~50/50 between fiber cuts and electrical shunt faults that often show nothing visible on ROV cameras; ROVs cap at ~1,000-1,500 m while deep 6,000-7,000 m grapnel runs take ~24 hours each, with full shallow repairs taking 5-9 days (24-36 h jointing). ([source](https://resources.telegeography.com/fault-finding-understanding-cable-fault-mitigation-and-repair))
+
+### `PHYS-140` — regulatory_risk_modeling (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER grant continued-operation deferrals based on axial-only crack models when Alloy 600 CRDM nozzles lack bare-metal circumferential inspection.
+- **WHEN:** When reactors with high full-power-hour Alloy 600 susceptibility operate without unobstructed visual or ultrasonic J-groove weld coverage.
+- **WHY:** PWSCC propagates circumferentially as well as axially, creating a non-isolable nozzle-ejection LOCA hazard, and empirical susceptibility rankings based on bulk head temperature cannot bound hidden boric-acid wastage beneath crusty deposits or insulation.
+- **PROOF:** After both axial and circumferential CRDM nozzle cracks were found at Oconee 1 & 3 and Arkansas Unit 1 (Nov 2000-Apr 2001), NRC Bulletin 2001-01 ordered high-susceptibility plant inspections by Dec 31, 2001 and prepared a Davis-Besse shutdown order, but granted a deferral until Feb 16 / March 2002—when outage inspection uncovered severe RPV head degradation (MIT 22.091 Lec 21, 2008). ([source](https://ocw.mit.edu/courses/22-091-nuclear-reactor-safety-spring-2008/11aa2b738227449b41cb659620d7da1b_MIT22_091S08_lec21.pdf))
 
 ### `PHYS-040` — articulation_driveline_slip_joint_lubrication (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely solely on visual inspection at 125-hour service intervals without actively re-lubricating articulation driveline slip joints and universal joints.
@@ -462,3 +612,17 @@
 - **WHEN:** Conducting forensic chemical and electrochemical diagnostics on post-tensioned bridge ducts
 - **WHY:** Free sulfates and altered pore-water pH inside moist, unhydrated chalky grout pockets depassivate high-strength steel strands even at negligible chloride levels, causing false-negative inspection clearances when only chlorides and air voids are checked.
 - **PROOF:** FHWA & peer-reviewed PT tendon forensics (Ringling Causeway / Niles Channel): segregated grout pore-water analyses revealed dangerously high free-sulfate concentrations and half-cell potentials below -300 mV CSE despite low total chlorides and full duct fill. ([source](https://www.mdpi.com/2673-7108/3/4/29))
+
+### `PHYS-137` — process_safety_engineering (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT substitute manual bucket dissolution or mechanical tank stirring for nitrogen-purged buffer-column homogenization in fissile batch workflows.
+- **WHEN:** When modifying dissolution, mixing, or batch-consolidation steps for intermittent specialty fuel campaigns (<2 months/year).
+- **WHY:** Low-frequency campaigns foster informal shortcuts that collapse sequential criticality-safe mass controls across multiple small transfers into a single unmonitored vessel inventory, silently exceeding licensed mass limits by >6x before any single pour looks anomalous.
+- **PROOF:** At JCO Tokaimura (licensed 3 t U/a facility operated ~2 months/year for Joyo fast reactor fuel), JCO modified procedures in Nov 1996 without STA approval to dissolve U3O8 in stainless-steel buckets, then bypassed the N2-purged buffer column in Sept 1999 by pouring 4 batches (~26 L) on Sept 29 and 3 batches on Sept 30 into the precipitation tank until ~40 L (~16 kg U vs 2.4 kg U limit) went critical at 10:35 (IAEA-TOAC, 1999). ([source](https://www-pub.iaea.org/MTCD/Publications/PDF/TOAC_web.pdf))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (1)
+
+### `PHYS-134` — subsea_cable_recovery_mechanics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT pay out excessive grapnel rope during deep subsea cable recovery or attempt to haul an unsevered shunt-damaged cable to the deck without first cutting it on the seabed.
+- **WHEN:** When recovering a damaged-but-unbroken submarine cable using a cutting grapnel or ROV manipulator during marine repair operations.
+- **WHY:** Paying out excessive grapnel rope dampens tension feedback at the vessel winch so operators cannot detect hook engagement or cable parting, while attempting to lift an unbroken cable induces uncontrolled catenary tension and kinking; additionally, lowering spliced bights too quickly causes looping and seabed self-kinking.
+- **PROOF:** KIS-ORCA Submarine Cable Maintenance protocol: specifies tuning grapnel rope scope strictly to maintain seabed contact without losing tension sensitivity, cutting damaged-but-unbroken cables via ROV or cutting grapnel prior to recovery, and moving slowly while lowering final joints to prevent looping. ([source](https://kis-orca.org/subsea-cables/submarine-cable-maintenance/))

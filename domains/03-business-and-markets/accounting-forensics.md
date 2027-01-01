@@ -1,9 +1,9 @@
-# Corporate Accounting & Tax Audits (`162` walls · `4` code-provable [2.5%] · `158` informal-only · `51` Diamond S3)
+# Corporate Accounting & Tax Audits (`180` walls · `4` code-provable [2.2%] · `176` informal-only · `62` Diamond S3)
 
 > WorldCom CapEx fraud, Repo 105, §6672 payroll liability, Wayfair & 1099s  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (133)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (148)
 
 ### `ACCT-043` — litigation_contingency_footnote_bankruptcy_lag (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat management and legal counsel's 'more likely than not' non-recovery footnote opinion and an unqualified audit report as sufficient protection against catastrophic loss from pending fraud or rescission suits.
@@ -292,6 +292,60 @@
 - **WHEN:** When a U.S. taxpayer holds an undisclosed foreign fund or foreign corporation—even one generating zero distributions or tax.
 - **WHY:** Under IRC § 6501(c)(8), the normal 3-year assessment period never starts running until 3 years AFTER the missing Form 8621 (§ 1298(f)) or Form 5471 (§ 6038) is finally filed; worse, absent proven reasonable cause, the entire Form 1040 stays open indefinitely, letting the IRS audit unrelated domestic deductions decades later.
 - **PROOF:** IRC § 6501(c)(8) Statutory Freeze (Andrew Mitchel / Withum analysis): Omitting Form 8621 under § 1298(f) or Form 5471 under § 6038 suspends the 3-year § 6501(a) audit statute indefinitely for the entire tax return (not merely the foreign item unless reasonable cause is shown) until 3 years after filing. ([source](https://www.andrewmitchel.com/blog/2014_02_statute-of-limitations-for-foreign-related-items))
+
+### `ACCT-227` — vie_consolidation_and_revenue_recognition (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER accept "intercompany elimination under VIE consolidation" as proof against channel stuffing when the captive entity was previously undisclosed
+- **WHEN:** WHEN an issuer secretly buys a $0-strike option on a captive distributor (~7% of revenue) and cites ASC 280's 10% rule to omit M&A footnote disclosure
+- **WHY:** Conflating ASC 280 segment-customer thresholds with FASB M&A materiality obscures captive pharmacy networks that manipulate payer reimbursement and inventory relief; once exposed, abruptly cutting off the captive channel strands ~5% of inventory and forces write-offs.
+- **PROOF:** Valeant Pharmaceuticals / Philidor (2015): Valeant concealed Philidor (7% of sales, ~5% of inventory) and R&O until Oct 2015, paying $100 for a $0-exercise purchase option while Controller Tanya Carro cited ASC 280's 10% customer threshold ($111M revenue) to omit footnote disclosure; Valeant severed ties and shut Philidor within days after fake-email revelations. ([source](https://francinemckenna.com/2015/11/02/the-case-of-valeant-not-over-by-a-long-shot/))
+
+### `ACCT-229` — hidden_leverage_and_working_capital (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER take reported net debt at face value when an issuer uses delisted supply-chain finance notes or classifies acquisitions as operating leases
+- **WHEN:** WHEN an emerging-market operator posts outlier margins above local listed peers alongside delisted reverse-factoring notes and unexplained capex inflation
+- **WHY:** Supply-chain reverse factoring converts trade payables into hidden financial debt outside reported leverage covenants, while misclassifying finance leases and overpaying related parties for capex disguises true debt load until credit lines collapse.
+- **PROOF:** NMC Health plc (2019): Muddy Waters exposed reverse-factoring facilities via Credit Suisse and Channel Finance (delisted Nov 2019) omitted from debt, ~$320M of understated FY18 Aspen Healthcare finance leases, and anomalous capex ($107.4M Royal Women's Hospital, $36.4M for 70% of Premier Care) alongside margins far exceeding UAE peers Mediclinic and Aster DM. ([source](https://muddywatersresearch.com/research/nmc/mw-is-short-nmc/))
+
+### `ACCT-230` — consolidation_and_leverage_manipulation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on consolidated net-debt-to-EBITDA ratios when an issuer fully consolidates operating entities in which it owns 0% equity
+- **WHEN:** WHEN both a public company and a controlling family holding vehicle simultaneously consolidate the exact same subsidiaries on their balance sheets
+- **WHY:** Double-consolidating 0%-owned affiliates lets the listed company capture ~40% of earnings via Non-Controlling Interests to suppress headline leverage (6x vs. 10x–13x), while undisclosed loans and advances to a 27x-levered family vehicle hide debt-service fragility.
+- **PROOF:** Grifols SA (2024): Gotham City Research showed both Grifols (0% equity) and family vehicle Scranton Enterprises (8.4% Grifols holder, 27x leverage) fully consolidated Haema and BPC Plasma—accounting for ~40% of Grifols' NCI earnings and >100% of Scranton's—while omitting a $95M 2018 loan and €59M 2021 advance, masking 10x–13x true leverage (shares fell >50% / >€4.5B). ([source](https://www.gothamcityresearch.com/post/grifols-sa-scranton-and-the-undisclosed-debts))
+
+### `ACCT-232` — irc_280e_deduction_disallowance (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume IRC §280E only disallows §162 SG&A expenses while preserving §164 state tax, §167 depreciation, or §199A QBI deductions for cannabis operators.
+- **WHEN:** When preparing federal income tax returns or modeling cash flow for any state-legal Schedule I or II controlled-substance business.
+- **WHY:** IRC §280E sits in Part IX of Subchapter B and overrides all Part VI deductions under §161, disallowing §162 operating costs, §164 state/local taxes, §165 losses, §167 depreciation, and §199A deductions—taxing gross profit and pushing effective tax rates to 70% or higher even on net-unprofitable operators, with no Eighth Amendment defense.
+- **PROOF:** In Northern California Small Business Assistants Inc. v. Commissioner, 153 T.C. No. 4 (Oct. 23, 2019), the U.S. Tax Court upheld a $1,264,212 tax deficiency and $252,842 IRC §6662(a) penalty against a state-legal California medical marijuana dispensary after disallowing $1.5M in deductions, ruling §280E bars §164 and §167 deductions as well as §162 and is not an Eighth Amendment Excessive Fine. ([source](https://www.journalofaccountancy.com/issues/2020/feb/irs-ec-280e-fine-marijuana-business/))
+
+### `ACCT-233` — irc_280e_cogs_capitalization (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER capitalize retail rent, budtender payroll, or store overhead into Cost of Goods Sold under IRC §263A UNICAP rules for a cannabis dispensary.
+- **WHEN:** When designing inventory cost-accounting policies or attempting to shift dispensary SG&A overhead into COGS under IRC §280E.
+- **WHY:** Although COGS is excluded from gross receipts rather than barred as a deduction, the Tax Court restricts controlled-substance taxpayers to pre-UNICAP IRC §471 inventory rules (Treas. Reg. §1.471-3); retail resellers can include only inventory purchase price and freight, whereas only producers may capitalize indirect production costs under §471.
+- **PROOF:** In Patients Mutual Assistance Collective Corp. v. Commissioner (Harborside), 151 T.C. 11, aff'd 9th Cir. (Apr. 22, 2021), and Northern California SBA, 153 T.C. No. 4 (2019), the Tax Court and Ninth Circuit rejected §263A UNICAP capitalization for retail cannabis dispensaries, limiting resellers to strict §471 purchase price and freight costs. ([source](https://www.eisneramper.com/insights/manufacturing-distribution/cannabis-industry-deductions-denied-0120/))
+
+### `ACCT-234` — irc_409a_discounted_options (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat discounted nonstatutory stock options as exempt from IRC §409A under pre-2004 Supreme Court exercise-date doctrine or the 2.5-month short-term deferral rule.
+- **WHEN:** When granting, ratifying, or exercising nonstatutory stock options whose exercise price is below grant-date fair market value.
+- **WHY:** An option priced below grant-date FMV loses the §409A exclusion and becomes nonqualified deferred compensation; a multi-year exercise window violates §409A's fixed-payment-date rules, and Notice 2005-1/Treas. Reg. §1.409A-1(b)(4) disqualifies the short-term deferral exception upon vesting—triggering immediate ordinary income tax, a 20% federal surtax, and premium interest before exercise.
+- **PROOF:** In Sutardja v. United States, No. 11-724T (Fed. Cl. Feb. 27, 2013), Marvell Technology Group co-founders Sehat Sutardja and Weili Dai faced a $5,282,125 dispute (including $3,172,832 in 20% §409A(a)(1)(B)(i)(II) tax, $304,456 in §409A(a)(1)(B)(i)(I) tax, and $704,883.49 interest) after the court rejected LoBue/Smith and 30-day post-termination short-term deferral arguments on options ratified Jan. 16, 2004 at $43.64 pre-split FMV vs $36.50 strike. ([source](https://ecf.cofc.uscourts.gov/cofc/opinions/WHEELER.SUTARDJA022713.pdf))
+
+### `ACCT-235` — irc_6672_unencumbered_funds (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pay vendors, rent, or other creditors with unencumbered corporate cash after learning of prior unpaid federal payroll withholding taxes.
+- **WHEN:** When a founder, officer, or financial controller with disbursement authority discovers past-due Form 941 trust-fund payroll taxes.
+- **WHY:** Even if a responsible person was unaware when the payroll tax default occurred, IRC §6672 imposes an affirmative duty upon discovery to apply all existing and after-acquired unencumbered funds (cash not legally subordinated to a superior secured creditor under Honey, 963 F.2d 1083) to the IRS ahead of all other creditors or face 100% personal liability.
+- **PROOF:** Per U.S. Bankruptcy Court SBSE Associate Area Counsel guidance (Nov. 29, 2008) citing Slodov v. United States, 436 U.S. 238 (1978), Garsky v. United States, 600 F.2d 86 (7th Cir. 1979), and United States v. Kim, 111 F.3d 1351 (7th Cir. 1997), responsible persons who fail to divert existing and subsequently acquired unencumbered funds after notice of delinquency incur 100% personal §6672 liability. ([source](https://www.wieb.uscourts.gov/sites/default/files/chambers/svk/LouJones/lj12.9.08outline.pdf))
+
+### `ACCT-236` — irc_6672_third_party_piercing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER let external lenders, sureties, outside accounting firms, or bookkeepers direct which corporate creditors are paid while payroll withholding taxes remain unpaid.
+- **WHEN:** When a distressed company delegates check-signing, cash-sweep, or creditor-prioritization authority to an outside lender, accounting firm, or bookkeeper.
+- **WHY:** IRC §6672 'responsible person' status turns on functional control over disbursement priority rather than officer title or stock ownership; third parties outside the corporation who dictate paying vendors over the IRS pierce all corporate boundaries and become 100% jointly and severally liable for unpaid employee withholding.
+- **PROOF:** Per U.S. Bankruptcy Court SBSE Associate Area Counsel outline (2008), §6672 TFRP liability has been sustained against outside lenders (Adams v. United States, 504 F.2d 73 (7th Cir. 1974)), accounting firms (Quattrone Accountants, Inc. v. IRS, 895 F.2d 921 (3d Cir. 1990)), sureties (McCarty v. United States, 437 F.2d 961 (Ct. Cl. 1971)), and bookkeepers controlling disbursement priority (Bax v. United States, 92-2 U.S.T.C. ¶ 50,354). ([source](https://www.wieb.uscourts.gov/sites/default/files/chambers/svk/LouJones/lj12.9.08outline.pdf))
+
+### `ACCT-224` — tax_reconciliation_forensics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER accept reported high-margin product-mix shifts without reconciling effective VAT rates across differential tax brackets
+- **WHEN:** WHEN a multi-category retailer reports a surging mix of higher-taxed packaged goods while its aggregate reported VAT rate stays flat
+- **WHY:** When freshly brewed drinks carry a 6% VAT rate and packaged goods carry 13%, inflating non-core mix from 7% to 23% mechanically forces the blended VAT rate up to 7.6%; a stagnant 6.5% effective VAT rate mathematically exposes either fabricated revenue or tax evasion.
+- **PROOF:** Luckin Coffee (2020): 25,843 customer receipts across 2,213 stores proved "other products" (13% PRC VAT) were only 6.2% of items vs. 22%–23% reported (~400% inflation) and ASP was RMB 9.97 vs. RMB 11.2 reported; Luckin's reported 6.5% VAT rate reconciled to ~7% mix rather than the 7.6% implied by filings. ([source](https://cdn.gmtresearch.com/public-ckfinder/Short-sellers/Unknown%20author/Luckin%20Coffee_Anonymous.pdf))
 
 ### `ACCT-139` — job_borrow_overbilling_illusion (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER spend overbilled Schedule-of-Values cash on corporate overhead or other jobs without verifying remaining contract billings exceed remaining cost to complete
@@ -791,6 +845,30 @@
 - **WHY:** Under IRC § 1291, 100% of any sale gain—plus distributions exceeding 125% of the prior 3-year average—is thrown back ratably across every holding day and taxed at the highest historical ordinary income tax bracket (up to 39.6%+) rather than capital gains rates, topped with daily-compounding interest charges and per-fund Form 8621 compliance costs that can wipe out returns.
 - **PROOF:** IRC § 1291 & Form 8621 Excess Distribution Regime (Form8621.com / Hodgen Law practitioner postmortems): Default PFIC taxation applies peak historical ordinary rates plus daily compounded interest across multi-year holding periods, with portfolios of dozens or 207+ foreign funds generating massive Section 1291 tax-plus-interest and accounting bills. ([source](https://form8621.com/about-pfics/pfic-taxation/section-1291-taxation/))
 
+### `ACCT-226` — related_party_earnings_laundering (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on unqualified audit opinions or reported net income when a complex multi-hundred-subsidiary conglomerate uses a micro audit firm
+- **WHEN:** WHEN an enterprise with hundreds of subsidiaries, thousands of related-party deals, and rapid CFO turnover retains a tiny local auditor with junior signing partners
+- **WHY:** Under-resourced micro-firms lack the forensic capacity or independence to trace cross-border shell transfers, allowing impaired assets to be shifted from listed subsidiaries to undisclosed private promoter entities and written off outside public income statements.
+- **PROOF:** Adani Group (2023): Adani's 7 key listed entities had 578 subsidiaries and 6,025 FY22 related-party transactions while Adani Enterprises cycled through 5 CFOs in 8 years; auditor Shah Dhandharia had 4 partners, 11 employees, INR 32,000 ($435) monthly rent, and 23–24-year-old signing partners, missing an undisclosed Singapore asset transfer immediately impaired off-book. ([source](https://hindenburgresearch.com/adani/))
+
+### `ACCT-228` — cash_confirmation_and_escrow_fraud (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER accept cash balance confirmations routed through an external trustee or intermediary instead of direct depositary-bank verification
+- **WHEN:** WHEN >50% of reported group profit originates from opaque third-party acquirers whose cash purportedly sits in offshore trustee escrow accounts
+- **WHY:** Interposing a trustee breaks the auditor's direct confirmation chain, letting fraudsters forge balance letters to mask non-existent TPA revenue while core regulated units lose €740M; a single direct inquiry to the named banks vaporizes 25% of the balance sheet overnight.
+- **PROOF:** Wirecard AG (2020): Three TPAs accounted for €541M (~50%) of revenue and >90% of profits in 2016–2017, yet sent Wirecard only €85M cash while receiving €250M credit; when EY directly checked Philippine banks BDO and BPI in June 2020, €1.9B (~25% of assets) proved nonexistent, exposing €740M in ex-Asia losses and triggering a €3.5B insolvency. ([source](https://leap.luiss.it/wp-content/uploads/2022/09/WP5.21-The-Wirecard-scandal-and-the-role-of-Bafin.pdf))
+
+### `ACCT-231` — mark_to_model_and_earnings_quality (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat Day-1 present-value gains on illiquid multi-variable long-term derivatives as recurring cash-equivalent operating earnings
+- **WHEN:** WHEN a leveraged firm earns <7% pre-tax ROIC, trades at 6–10x book, books merchant gains above the line, and shifts losses into discontinued operations
+- **WHY:** Mark-to-model accounting on 15-year illiquid contracts with 4–6 volatile inputs lets executives manufacture instant bonus-driving paper income that auditors cannot disprove, while undisclosed equity "make-good" guarantees to offshore SPEs turn asset write-downs into fatal dilution spirals.
+- **PROOF:** Enron Corp. (2000–2001): Jim Chanos shorted Enron in Nov 2000 after spotting mark-to-model front-loading on 15-year power/weather contracts, GAAP matching violations (gains booked above the line vs. losses dumped in discontinued ops), pre-tax ROIC of ~6%–7% below cost of capital vs. 6–10x book valuation, and undisclosed stock "make-good" guarantees to Raptor offshore entities. ([source](https://www.businessinsider.com/qa-with-jim-chanos-part-iii-the-fall-of-enron-2010-4))
+
+### `ACCT-237` — irc_6672_bankruptcy_survival (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on superior's orders, secured lender shutdown threats, corporate bankruptcy stays, or personal Chapter 7/11 bankruptcy to escape §6672 payroll tax liability.
+- **WHEN:** When an operating business faces liquidity distress and executives debate paying net wages under lender covenants or filing corporate/personal bankruptcy.
+- **WHY:** The IRS need not pursue the employer first and corporate automatic stays do not shield officers; paying net wages hoping future revenue covers taxes, obeying a boss under threat of termination, or yielding to creditor coercion all satisfy §6672 'willfulness,' and the resulting 100% penalty is statutory non-dischargeable tax debt in personal Chapter 7/11 bankruptcy.
+- **PROOF:** Per 11 U.S.C. §§523(a)(1)(A), 507(a)(8)(C) and United States v. Sotelo, 436 U.S. 268 (1978), plus Howard v. United States, 711 F.2d 729 (5th Cir. 1983), Kalb v. United States, 505 F.2d 506 (2d Cir. 1974), and La Salle v. U.S. Dept. of Treasury, 832 F.2d 390 (7th Cir. 1987), TFRP survives personal bankruptcy and is not excused by firing threats or lender coercion. ([source](https://www.wieb.uscourts.gov/sites/default/files/chambers/svk/LouJones/lj12.9.08outline.pdf))
+
 ### `ACCT-178` — tax_data_privacy_7216 (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT transmit taxpayer return data to third-party AI copilots or offshore preparers without a standalone IRC § 7216 written consent.
 - **WHEN:** Deploying generative AI tax workflows or offshoring Form 1040 preparation to cut seasonal labor costs.
@@ -803,13 +881,37 @@
 - **WHY:** Closed-loop dummy transactions paired with promotional coupons generate internally consistent POS databases and cash movements that pass automated ledger reconciliation; only physical, out-of-band observation of customer traffic and items served breaks the fabrication.
 - **PROOF:** Following its 2019 NASDAQ IPO, Luckin Coffee fabricated RMB 2.12 billion ($310 million) in sales via dummy orders, fake coupons, and inflated store metrics—exposed by Muddy Waters' Jan 2020 89-page report on items per store and daily customers, leading to a Dec 2020 $180M SEC penalty and Chapter 11 restructuring. ([source](https://www.mdpi.com/1911-8074/17/11/514))
 
-## Tier A — Empirical Failure Modes & Postmortems (27)
+### `ACCT-223` — channel_check_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on sequential app order-ID deltas to estimate store sales volume without physical counter observation
+- **WHEN:** WHEN an app-first retailer switches order pickup IDs from +1 increments to random skips right after analysts begin scraping daily counts
+- **WHY:** Management can inject synthetic gaps between opening and closing three-digit pickup numbers to fool remote order-ID trackers, inflating apparent daily store volume by 72% (34–232 phantom orders/day) while actual store traffic stagnates.
+- **PROOF:** Luckin Coffee (2020): 92 full-time and 1,418 part-time staff recorded 11,260 hours of video across 981 store-days (620 stores), proving Luckin inflated items/store/day by 69% in 3Q19 (444 vs. 263) and 88% in 4Q19 (483–506 vs. 263) after changing pickup IDs on Nov 23, 2019 to skip randomly (avg 106 phantom orders/day across 151 tracked store-days). ([source](https://cdn.gmtresearch.com/public-ckfinder/Short-sellers/Unknown%20author/Luckin%20Coffee_Anonymous.pdf))
+
+### `ACCT-225` — expense_round_tripping (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat sudden above-line marketing spend spikes as real customer acquisition without third-party broadcast tracking verification
+- **WHEN:** WHEN a cash-burning issuer reports a sudden inflection to store-level profit alongside unexplained non-broadcast advertising surges
+- **WHY:** Management can overstate below-store-level marketing invoices to push cash out through media intermediaries and recycle nearly identical sums back as phantom store revenue, fabricating unit profitability while masking 24.7%–28% store-level operating losses.
+- **PROOF:** Luckin Coffee (2020): CTR Market Research broadcast tracking showed Luckin's 3Q19 Focus Media ad spend was RMB 46M (12% of the RMB 382M reported, a RMB 336M overstatement), nearly matching its RMB 397M overstated 3Q19 store-level operating profit (RMB 186M reported vs. -RMB 210.9M real). ([source](https://cdn.gmtresearch.com/public-ckfinder/Short-sellers/Unknown%20author/Luckin%20Coffee_Anonymous.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (30)
 
 ### `ACCT-144` — factoring_concentration_cap_cliff (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER model working-capital availability as proportional to gross accounts receivable growth when single-customer sales exceed the factor's concentration cap
 - **WHEN:** Financing fast-growing B2B suppliers through factoring or ABL facilities with 20%–30% single-debtor concentration limits
 - **WHY:** Landing an anchor enterprise customer often pushes that single buyer above the 30% concentration ceiling, causing every dollar above the cap to be excluded from the eligible borrowing base. The supplier must fund raw materials and fulfillment costs for the large order upfront while receiving zero incremental factoring liquidity, inducing a cash crunch during rapid top-line expansion.
 - **PROOF:** Standard commercial factoring agreements enforce single-debtor concentration caps (e.g., 30% of ledger), automatically stripping excess exposure (such as 20% of total AR when one customer reaches 50% of sales) as ineligible for cash advances. ([source](https://fundingsolutions.co.uk/finance-guides/guides/invoice-finance-concentration-limit/))
+
+### `ACCT-238` — irc_1202_redemption_traps (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER execute corporate share buybacks exceeding $10,000 and 2% (individual 4-year window) or 5% of total stock value (company-wide 2-year window) near a QSBS issuance.
+- **WHEN:** Within 2 years before/after issuing stock to a shareholder or related person (§§267(b)/707(b)), or 1 year before/after any new QSBS grant.
+- **WHY:** IRC §1202(c)(3) and Treas. Reg. §1.1202-2 aggregate small redemptions across the testing windows regardless of benign intent; crossing the de minimis safe harbor retroactively strips QSBS exclusion from the entire newly issued block—even for unrelated hires or investors—unless contemporaneously documented under a narrow termination, death, disability, or divorce exception.
+- **PROOF:** Per Galek Tax Law analysis of IRC §1202(c)(3)(A)-(B) and Treas. Reg. §1.1202-2 (Aug. 11, 2026), three separate 1% buybacks aggregate to breach the 2% de minimis limit over the 4-year (±2 year) individual window, and a >5% buyback from an unrelated investor within ±1 year disqualifies the entire block of newly issued shares. ([source](https://galek.tax/insights/tax-planning/qsbs-redemption-risks))
+
+### `ACCT-239` — irc_1202_rate_and_state_traps (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume a 3-year or 4-year post-July 4, 2025 QSBS exit taxes the non-excluded slice at 20% LTCG rates, or that California conforms to §1202 exclusions.
+- **WHEN:** When modeling post-tax founder proceeds on a sub-5-year C-corp exit, LLC-to-C-corp conversion, or California-resident equity sale.
+- **WHY:** IRC §1(h)(7) taxes the non-excluded portion of 50% (3-year) or 75% (4-year) QSBS gains at a 28% statutory maximum plus 3.8% NIIT (31.8% vs 23.8% standard LTCG); additionally, pre-conversion LLC/S-corp built-in appreciation is locked out of §1202 via FMV basis under §1202(i), exceeding the $15M annual issuer cap sets future-year exclusion to zero, and California completely ignores §§1202 and 1045.
+- **PROOF:** Per Madras Accountancy analysis of post-July 4, 2025 IRC §1202 tiered rules and IRC §1(h)(7), selling QSBS with an $8,000,000 gain at Year 3 (50% exclusion) taxes the unexcluded $4,000,000 at 31.8% (28% + 3.8% NIIT) for $1,272,000 federal tax (15.9% effective rate vs 0% at Year 5), while California taxes 100% of the gain. ([source](https://madrasaccountancy.com/blog-posts/qsbs-and-the-qualified-small-business-stock-exclusion))
 
 ### `ACCT-108` — irs_transcript_reconciliation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on IRS Get Transcript records pulled on or before April 15 as a complete inventory of your third-party tax filings.
@@ -936,6 +1038,12 @@
 - **WHEN:** When a founder or dominant shareholder relocates to the UK while retaining de facto veto or deal-making authority over an existing European holding entity.
 - **WHY:** Tax tribunals look past corporate org charts to who actually negotiates and decides strategic share sales and financing; once a dominant shareholder in the UK bypasses formal board deliberation to cut deals on the company's behalf, corporate residency migrates into the UK.
 - **PROOF:** Laerstate BV v HMRC [2009] UKFTT 209 (TC) (2009): Dutch-incorporated company used by investor Dieter Bock for Lonrho plc share transactions was ruled UK tax resident because Mr. Bock exercised central management and control from the UK outside formal Dutch governance. ([source](https://www.casemine.com/commentary/uk/laerstate-bv-v-revenue-%26-customs-2009%3A-central-management-and-control-determines-corporate-residency-in-the-uk/view))
+
+### `ACCT-240` — irc_280g_golden_parachute (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER let change-in-control compensation equal or exceed 3x a disqualified individual's 5-year Base Amount, nor ignore IRC §280G/§4999 in non-US parent M&A deals.
+- **WHEN:** When structuring accelerated equity vesting, deal bonuses, or severance in any corporate M&A or 1/3-gross-asset sale involving US-taxpayer executives.
+- **WHY:** Crossing the 3x Base Amount cliff converts ALL parachute payments above 1x Base Amount (not just the slice above 3x) into 'excess parachute payments' hit by a 20% non-deductible §4999 excise tax on the recipient plus total §280G corporate deduction loss; foreign corporations (§7701(a)(5)) with zero US deductions still expose US-taxpayer officers or 1% shareholders to the 20% excise tax.
+- **PROOF:** Per Sullivan & Cromwell LLP analysis of IRC §§280G/4999 (Journal of Compensation and Benefits, July/Aug. 2017), a $100 Base Amount with $500 in CIC payments exceeds the $300 (3x) threshold and makes $400 (all excess over 1x) an excess parachute payment—triggering an $80 (20%) excise tax—and applies to foreign corporations with US-taxpayer DIs. ([source](https://www.sullcrom.com/SullivanCromwell/_Assets/PDFs/General/Friestedt_Journal_Compensation_Benefits_July_August_2017.pdf))
 
 ### `ACCT-102` — tax_software_upsell_avoidance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT pay an online tax software W-2 import convenience upsell without first choosing manual entry to check if registered-employer auto-fetch triggers anyway.

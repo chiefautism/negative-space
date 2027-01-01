@@ -1,9 +1,9 @@
-# Pharma Manufacturing & Wet-Lab (`99` walls · `0` code-provable [0.0%] · `99` informal-only · `20` Diamond S3)
+# Pharma Manufacturing & Wet-Lab (`108` walls · `0` code-provable [0.0%] · `108` informal-only · `25` Diamond S3)
 
 > Ritonavir polymorphism, HeLa/Mycoplasma contamination, GMP & cold chain  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (77)
 
 ### `LAB-069` — bankruptcy_mdl_jurisdiction_transfer (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on local state-court venue protections to isolate downstream clinics once a bankrupt compounder's trustee invokes federal MDL transfer.
@@ -77,6 +77,30 @@
 - **WHY:** Misaligned library caps force clinicians out of DERS into 'basic mode' or 'no drug selected' just to deliver ordered therapy—stripping away all unit-of-measure and decimal guardrails and enabling fatal mg/min versus mg/h manual programming errors.
 - **PROOF:** ISMP Canada Safety Bulletin Vol. 23 Issue 1 (Jan 26, 2023) & ISMP 2017–2018 Smart Pump Surveys (>1,000 clinicians): fatal hydromorphone overdose occurred when a PCA minibag concentration missing from the library forced 'basic mode' manual programming in mg/min instead of mg/h; up to 45% of surveyed nurses programmed IV fluids outside DERS >50% of the time, and 21% bypassed DERS >10% of the time for IV drugs. ([source](https://ismpcanada.ca/wp-content/uploads/ISMPCSB2023-i1-Smart-Pumps.pdf))
 
+### `LAB-172` — medicinal_chemistry_selectivity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT escalate human doses 10-to-50-fold above full target-enzyme saturation for an irreversible covalent inhibitor with micromolar potency and unmapped selectivity across the ~200-member serine hydrolase superfamily.
+- **WHEN:** Setting MAD dose ceilings for covalent enzyme inhibitors (e.g., carbamate or urea FAAH inhibitors) that saturate their primary target at low single-digit milligram doses.
+- **WHY:** Once the primary enzyme is 100% covalently inactivated, further dose escalation yields zero incremental target efficacy while driving unbound parent and reactive metabolites to concentrations that covalently disable essential off-target CNS serine hydrolases and lipases.
+- **PROOF:** In Bial's 2016 BIA 10-2474 Phase 1 trial (128 enrolled, 90 active; Kaur et al., J Pharmacol Pharmacother 2016), human FAAH inhibition began at 1.25 mg and was nearly complete at 5 mg (lasting 24 h even below plasma LLOQ), yet dosing escalated to 50 mg/d MAD (10x full PD) and 100 mg SAD (20-50x effective dose), enabling 50-100x higher off-target serine hydrolase inhibition or imidazole-derived isocyanate protein binding (1 brain death, 4 permanent brain injuries). ([source](https://www.jpharmacol.com/article/j-pharmacol-pharmacother-7-3-120.pdf))
+
+### `LAB-174` — aprotic_solvent_decomposition (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER scale up sodium hydride reactions in DMSO, DMF, or DMAc without calorimetric substitution to a thermally stable ether or hydrocarbon
+- **WHEN:** Heating NaH slurries in DMSO, DMF, or DMAc above ambient or scaling benchtop deprotonations into larger reactors where jacket cooling cannot match self-heating.
+- **WHY:** NaH chemically reacts with polar aprotic sulfoxide/amide solvents (generating dimsyl carbanions or amide breakdown products) to trigger violent, gas-evolving exothermic decomposition that cannot be eliminated merely by slow dosing or moisture control.
+- **PROOF:** Org. Process Res. Dev. 2019, 23(10), 2210–2219 (doi:10.1021/acs.oprd.9b00276): detailed thermal stability and off-gas calorimetry confirm inherent incompatibility and violent gas-evolving thermal decomposition of NaH/DMSO, NaH/DMF, and NaH/DMAc matrices. ([source](https://pubs.acs.org/oprdfk/article/23/10/2210/1606291/Explosion-Hazards-of-Sodium-Hydride-in-Dimethyl))
+
+### `LAB-175` — aprotic_solvent_decomposition (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat pure-DMSO DSC onset (278 °C) or boiling point (189 °C) as a safe ceiling when acids, bases, halides, or metals are present
+- **WHEN:** Distilling, heating, or holding DMSO solutions containing trace acids, bases, halides, metals, electrophiles, oxidants, or reductants at elevated process temperatures.
+- **WHY:** Dynamic DSC overstates stability by ~89 °C relative to adiabatic ARC (189 °C), and reactive impurities sharply lower decomposition onset while accelerating runaway gas and heat generation through autocatalytic breakdown.
+- **PROOF:** Org. Process Res. Dev. 2020, 24(6), 916–939 (doi:10.1021/acs.oprd.0c00159): pure DMSO decomposes at ~278 °C by DSC but ~189 °C by ARC, and acids, bases, halides, metals, electrophiles, oxidants, and reductants drastically depress onset via autocatalytic decomposition. ([source](https://pubs.acs.org/oprdfk/article/24/6/916/1382022/Potential-Explosion-Hazards-Associated-with-the))
+
+### `LAB-177` — energetic_functional_groups (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER clear organic hydroxylamines or oximes using open-pan DSC alone without elevated-pressure hermetic crucibles and impact-drop testing
+- **WHEN:** Assessing thermal stability of NOH-containing reagents (NHS, NHPI, oximes, PipzDiol, or TFO·HCl) before confined heating, drying, or mechanical solids handling.
+- **WHY:** Endothermic vaporization/sublimation in open pans masks massive exothermic decomposition enthalpies (1,300–2,200 J/g) that manifest under process confinement, while 14–26 J impact thresholds create mechanical explosion risks.
+- **PROOF:** ACS Ind. Eng. Chem. Res. 2025, 64(2), 1139 (doi:10.1021/acs.iecr.4c04227): elevated-pressure/hermetic DSC revealed ~1,300 J/g exotherms for NHS and 2,200 ± 300 J/g for formaldoxime trimer HCl (TFO·HCl), with 50% drop-impact initiation energies of 14–26 J. ([source](https://pubs.acs.org/iecred/article/64/2/1139/3663363/Thermal-Stability-of-Several-Organic-Hydroxylamine))
+
 ### `LAB-148` — preclinical_immunotoxicology (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER clear an immunomodulatory antibody against human cytokine-release risk using only aqueous/soluble-phase PBMC assays without immobilized solid-phase or Fc-cross-linked presentation.
 - **WHEN:** When executing preclinical in vitro human whole-blood or PBMC cytokine-release assays for therapeutic IgG antibodies targeting immune receptors.
@@ -88,6 +112,12 @@
 - **WHEN:** Screening solid forms via DSC/TGA and single-crystal density measurements during pre-formulation polymorph risk assessment.
 - **WHY:** Stronger intermolecular hydrogen-bonding networks can outweigh packing density, allowing a less dense polymorph to be thermodynamically more stable and vastly less soluble while melting within 0.5°C of the metastable form—blinding thermal screening to catastrophic bioavailability divergence.
 - **PROOF:** Bauer et al. (2001) measured ritonavir Form I density at 1.28 g/cm³ vs. Form II at 1.25 g/cm³ and DSC melting points within 0.5°C (~122°C), yet Form II's stronger hydrogen-bonding network reduced solubility ~4–5x (61 vs. 294 mg/mL in 85/15 EtOH/H2O at 5°C). ([source](https://www.cmbe.engr.uga.edu/bche4520/Other/Ch9/Bauer%202001.pdf))
+
+### `LAB-171` — cytokine_release_assay_design (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER accept a negative soluble-phase (aqueous) human PBMC cytokine release assay as proof of safety for a T-cell-activating monoclonal antibody without testing solid-phase air-dried, anti-Fc-captured, or endothelial co-culture immobilization.
+- **WHEN:** Running human PBMC cytokine release assays (CRAs) to de-risk first-in-human dosing of agonistic or Fc-engaging therapeutic antibodies.
+- **WHY:** Superagonistic IgG4kappa antibodies like TGN1412 fail to cross-link CD28 in aqueous suspension with isolated PBMCs, masking catastrophic T-cell activation that occurs in vivo upon vascular endothelial or Fc-receptor presentation.
+- **PROOF:** After the 2006 TGN1412 trial injured all 6 active volunteers within 1 h, Eastwood/Stebbings et al. (Br J Pharmacol 2010) showed soluble TGN1412 was silent in vitro, whereas 1 ug/well air-dried or anti-IgG Fc-captured TGN1412 spiked TNF-alpha+ human lymphocytes to 3.63% (+/-0.90) and 3.19% (+/-0.29) in 30 min (vs 1.08% control, P<0.0001) and IFN-gamma/IL-2 within 90 min. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2990151/))
 
 ### `LAB-001` — adulterated_supplement_api_screening (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT wholesale or retail "sexual enhancement" chocolates (e.g., Rhino-branded 10X chocolate bars) on vendor ingredient claims alone without independent analytical testing (LC-MS/HPLC) for undeclared PDE-5 inhibitors like Tadalafil.
@@ -377,6 +407,18 @@
 - **WHY:** Intuition assumes entering a smaller number produces a smaller delivered dose, but smart pumps divide ordered dose by programmed concentration to set flow rate (volume = dose / concentration); a falsely low concentration entry therefore drives a catastrophic volumetric overdose from the full-strength bag.
 - **PROOF:** ISMP Guidelines for Optimizing Safe Implementation and Use of Smart Infusion Pumps (2020, citing ISMP 2018 Alert Vol. 23 Issue 11): documented severe overdoses when heparin 800 units/hr from a 25,000 units/250 mL bag was entered as '800 units/250 mL' and milrinone 0.2 mg/mL (20 mg/100 mL bag) was entered as '0.2 mg/100 mL' in wildcard fields lacking hard-minimum concentration limits. ([source](https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf))
 
+### `LAB-176` — energetic_functional_groups (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER extrapolate a safe process temperature from one diazo compound to a differently substituted analogue without compound-specific DSC/ARC
+- **WHEN:** Swapping electron-donating or withdrawing substituents on a diazoacetate or diazo-transfer intermediate while retaining the parent route's reaction or distillation temperature.
+- **WHY:** Substituent electronic effects and charge delocalization shift diazo decomposition onsets across an 85 °C range (75–160 °C), pushing a previously safe operating temperature past T_D24 into rapid exothermic N2 release.
+- **PROOF:** Org. Process Res. Dev. 2019/2020, 24(1), 67 (doi:10.1021/acs.oprd.9b00422): TGA, DSC, and ARC dataset of ethyl (phenyl)diazoacetate and 43 other diazo compounds showed T_onset varying widely from 75 to 160 °C based on substituent electronics and charge delocalization. ([source](https://pubs.acs.org/oprdfk/article/24/1/67/1381801/Thermal-Stability-and-Explosive-Hazard-Assessment))
+
+### `LAB-178` — energetic_functional_groups (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT clear Yoshida-flagged pharma intermediates for kilo-scale synthesis or transport using single heuristics when <2 kg exists for UN testing
+- **WHEN:** Advancing an energetic-group intermediate to kilo-lab prep or inter-site shipment with only gram-scale inventory prior to UN Test Series 1 qualification.
+- **WHY:** Single qualitative rules miss scale-dependent propagation hazards; only combining oxygen balance, Rule of 6, UN explosive groups, DSC onset, and batch scale (O.R.E.O.S.) flags energetic solids before drying, milling, or shipping.
+- **PROOF:** Org. Process Res. Dev. 2021, 25(2), 212–220 (doi:10.1021/acs.oprd.0c00467): UN TDG Test Series 1 requires >=2 kg unavailable in early pharma development; the O.R.E.O.S. workflow integrates five metrics to classify Yoshida-flagged energetic intermediates by scale. ([source](https://pubs.acs.org/oprdfk/article/25/2/212/453883/Explosive-Hazard-Identification-in-Pharmaceutical))
+
 ### `LAB-130` — elisa_standard_reconstitution (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT pipette up and down when first adding reconstitution buffer to a lyophilized ELISA protein standard vial.
 - **WHEN:** When initially adding buffer to reconstitute a lyophilized protein standard vial in an Invitrogen sandwich ELISA kit.
@@ -425,7 +467,7 @@
 - **WHY:** Voicing the expected number ('check this 5-unit syringe') triggers confirmation bias and authority deference, collapsing two checks into one; meanwhile, even truly independent checks—which catch ~95% of endogenous math slips—fail on exogenous errors because both checkers misread the exact same deceptive label or screen cue.
 - **PROOF:** ECRI/ISMP Independent Double Checks analysis (2019, citing 2016 study, White et al. 2010, and Gosbee 2006) & ISMP LTC AdviseERR (June 2015): 75% of clinicians preferred checking together vs only 25% insisting on independence; generic checklists caught just 15% of wrong-patient errors vs 80% with specific prompts (+433%); and 100% of the 12% undetected errors in Gosbee's PCA pump study were drug concentration errors. ([source](https://home.ecri.org/blogs/guidance-insights-tools/independent-double-checks-worth-the-effort-if-used-judiciously-and-properly))
 
-## Tier A — Empirical Failure Modes & Postmortems (29)
+## Tier A — Empirical Failure Modes & Postmortems (31)
 
 ### `LAB-054` — vaccine_epitope_selection (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rank annual influenza vaccine candidate strains using phylogenetic or whole-sequence distance of hemagglutinin and neuraminidase under a monotonic effectiveness assumption.
@@ -541,6 +583,12 @@
 - **WHY:** Physical container affordance (ophthalmic dropper tip) overrides printed route text, leading clinicians to instill skin antifungals directly into eyes; likewise, adjacent alphanumeric lot tokens and corrugated embossing visually masquerade as valid future expiration years, causing administration of degraded emergency nitrates.
 - **PROOF:** ISMP Long-Term Care AdviseERR Vol. 3 Issue 6 (June 2015): documented ocular administration of clotrimazole 1% topical solution packaged in an ophthalmic-style dropper bottle despite 'topical use only' warnings; expired lactulose (04/14) administered because adjacent lot '2D15' was misread as 2015; and Nitro-Dur nitroglycerin patch dates embossed over corrugated foil making '3' and '5' unreadable. ([source](https://www.ismp.org/sites/default/files/attachments/2018-04/LTC201506.pdf))
 
+### `LAB-179` — azide_process_containment (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER acidify azide-containing streams or route un-abated azide effluents through metal plumbing or overhead vent condensers
+- **WHEN:** Performing acidic aqueous workups, pH drops, or equipment washdowns in multi-purpose reactors running sodium azide syntheses without dedicated abatement.
+- **WHY:** Acidification protonates azide into volatile, toxic, and shock-sensitive hydrazoic acid that condenses in overhead lines or reacts with heavy metals in piping/valves to form friction-detonating metal azides.
+- **PROOF:** ACS Symposium Series Vol. 1181, Ch. 3 (2014, doi:10.1021/bk-2014-1181.ch003), "Strategies for Safely Handling Industrial Azide Reactions: The Three Traps": documents industrial explosions and poisonings from inadvertent isolation of hydrazoic acid or unstable azides during workup and equipment decontamination. ([source](https://pubs.acs.org/symposium/edited-volume/3638/chapter-abstract/240825888/Strategies-for-Safely-Handling-Industrial-Azide))
+
 ### `LAB-036` — epigenetic_cell_line_authentication (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER run hypoxia-modulated epigenetic drug-response assays (e.g., decitabine-induced HLA-DR) on acute myeloid leukaemia cell lines without authenticating cell-line identity before treatment.
 - **WHEN:** In vitro oncology pharmacology and chromatin-remodeling assays testing hypomethylating agents under controlled oxygen tension in leukemia cell lines.
@@ -600,3 +648,9 @@
 - **WHEN:** When setting up an Invitrogen pre-coated ELISA plate run that requires fewer than all 96 wells on the plate.
 - **WHY:** Exposing unused capture-antibody-coated strips to ambient humidity and room temperature degrades the adsorbed capture antibody over time, ruining binding capacity and reproducibility when those strips are used in a later assay.
 - **PROOF:** Thermo Fisher Scientific ("How to Run an ELISA Assay – Invitrogen Kit Step-by-Step Tutorial", part 1) specifies removing unneeded eight-well strips right after opening the foil pouch, re-bagging them, and storing them at 2 to 8°C for future use. ([source](https://www.youtube.com/watch?v=0c2FdQH33hk))
+
+### `LAB-173` — mechanistic_safety_pharmacology (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER conclude that an acute drug-induced pressor effect is mediated by aldosterone or vascular smooth muscle constriction solely because plasma aldosterone rises, without testing adrenalectomy and steroid-synthesis blockade.
+- **WHEN:** De-risking an off-target pressor and adrenal hormone signature during lead optimization or class-effect differentiation (e.g., CETP inhibitors).
+- **WHY:** Blocking steroidogenesis leaves an adrenal-dependent non-steroid pressor mediator intact; failing to separate off-target adrenal pharmacology from primary target inhibition misclassifies a molecule-specific defect as a fatal class effect or misses the true pressor mechanism.
+- **PROOF:** Forrest et al. (Br J Pharmacol 2008, PMID 18536749) showed torcetrapib (unlike fellow CETP inhibitor anacetrapib) acutely elevated blood pressure and adrenal aldosterone/corticosterone across species without contracting vascular smooth muscle or being blocked by adrenoceptor, angiotensin II, endothelin antagonists, or steroid-synthesis inhibitors—yet adrenalectomy completely prevented the pressor response in rats. ([source](https://pubmed.ncbi.nlm.nih.gov/18536749/))

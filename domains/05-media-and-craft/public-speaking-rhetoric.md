@@ -1,9 +1,9 @@
-# Public Speaking & Rhetoric (`56` walls · `7` code-provable [12.5%] · `49` informal-only · `10` Diamond S3)
+# Public Speaking & Rhetoric (`59` walls · `7` code-provable [11.9%] · `52` informal-only · `11` Diamond S3)
 
 > Gish gallop, split-attention slides (Tufte), frame adoption & burying the lede  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
 
 ### `SPEAK-059` — false_light_defamation_pleading (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT plead false-light invasion of privacy in Texas to bypass defamation's established procedural safeguards against media reporting.
@@ -40,6 +40,12 @@
 - **WHEN:** When operating over military, emergency, or disciplined voice-procedure radio nets where prowords carry binding operational semantics.
 - **WHY:** In formal voice procedure, "Say again" requests retransmission of the last message, whereas "Repeat" is a reserved command meaning repeat the previous artillery fire mission; using conversational "repeat" on a live net risks triggering an unintended fire command or halting operations.
 - **PROOF:** Standard military and radio voice procedure prowords ("Say again" vs. "Repeat" artillery fire command) documented in English.SE "Why use the word 'copy' in 'do you copy that'?". ([source](https://english.stackexchange.com/questions/24061/why-use-the-word-copy-in-do-you-copy-that))
+
+### `SPEAK-131` — audience_vs_interlocutor_calibration (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT optimize a 1-on-1 persuasion or Q&A exchange using criteria that impress passive third-party spectators rather than your direct interlocutor
+- **WHEN:** When calibrating conversational strategy in panels, interviews, sales calls, or debates where both a direct partner and an audience observe
+- **WHY:** Third-party observers judge conversations by extracting interesting answers—liking high question-responders more—while remaining blind to the personal validation felt by the person being asked; modeling 1-on-1 behavior on spectator impressions makes you under-ask and lose direct-partner liking.
+- **PROOF:** In Huang et al. (2017, JPSP Study 2A N=338 & Study 2B N=612 observers), direct partners liked high question-askers more (M=6.02 vs. 5.79, p=.001, d=.27), whereas third-party transcript readers showed zero liking gain for high askers (B=-.04, p=.240; interaction t(1669)=3.25, p=.001) and instead liked high question-responders more (B=.08, p=.041; interaction t(1670)=4.02, p<.001). ([source](https://www.hbs.edu/ris/Publication%20Files/Huang%20et%20al%202017_6945bc5e-3b3e-4c0a-addd-254c9e603c60.pdf))
 
 ### `SPEAK-060` — judicial_campaign_speech_regulation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT draft or enforce judicial campaign speech bans that punish public communications without requiring knowing or reckless falsity.
@@ -154,6 +160,18 @@
 - **WHEN:** Litigating trials or hearings where a witness blurts out memorable, colorful, or emotionally delivered prejudicial hearsay
 - **WHY:** Per Wegner's ironic-process theory, trying to suppress a forbidden remark keeps an unconscious monitor scanning for it; high-memorability details defeat conscious suppression and bias verdicts more when barred than when admitted.
 - **PROOF:** Pickel, Karam, & Warner (2009, Criminal Justice and Behavior): jurors ignored neutral inadmissible hearsay (p = .88 Exp 1, p = .57 Exp 2), but unusual inadmissible testimony spiked guilt scores (t(161)=4.04, p<.001, d=1.05 Exp 1; t(158)=4.59, p<.001, d=1.14 Exp 2) while having no effect if admissible (p=.31, p=.35); echoed in Poole v. Scutt (2012). ([source](https://static1.squarespace.com/static/57e96bea725e2558ab336c4a/t/57f307c76b8f5b29b42630a2/1475545031889/Pickel,+Karam,+&+Warner+(2009).pdf))
+
+### `SPEAK-129` — status_and_credibility_signaling (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER disguise status achievements inside a complaint or false modesty to seem both impressive and likable during pitches, intros, or talks
+- **WHEN:** When presenting credentials, awards, or selective accomplishments while simultaneously wanting audience warmth and respect
+- **WHY:** Speakers assume masking a boast with a complaint or humility harvests both respect and sympathy, but audiences detect the dual motive as manipulative indirect speech; perceived insincerity mediates drops in both liking and competence, making direct bragging outperform humblebragging.
+- **PROOF:** Sezer, Gino, & Norton (2018, JPSP 114(1):52-74; HBS WP 15-080 Study 3a, N=403) found humblebraggers scored lower than straightforward braggers on liking (M=3.18 vs. 3.79, p<.001), competence (M=3.93 vs. 4.56, p<.001), and sincerity (M=3.64 vs. 4.31, p<.001), with sincerity mediating both liking (beta dropped -.61 to -.08, p=.28) and competence (beta dropped -.63 to -.01, p=.88). ([source](https://www.hbs.edu/ris/Publication%20Files/15-080_97293623-53aa-4df8-b967-38617e144fd9.pdf))
+
+### `SPEAK-130` — self_presentation_strategy (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT try to satisfy two competing social goals—eliciting sympathy and proving high status—inside a single blended utterance
+- **WHEN:** When an intro, debate opening, or bio must simultaneously establish authority/competence and win audience likability
+- **WHY:** When tasked with achieving both sympathy and admiration, senders over-select blended humblebrags assuming the two components add linearly; instead, receivers view the hybrid as deceptive, scoring it below pure bragging on competence and below pure complaining on warmth.
+- **PROOF:** In Sezer, Gino, & Norton (2018, Study 4, N=608), senders told to elicit both sympathy and impress chose the humblebrag 50.0% of the time (vs. 19.0% impress-only and 7.9% sympathy-only, p<.001), yet receivers rated the humblebrag lower than the brag on competence (M=4.11 vs. 4.85, p<.001) and lower than both brag (3.99) and complaint (4.24) on liking (M=3.32, ps<.001). ([source](https://www.hbs.edu/ris/Publication%20Files/15-080_97293623-53aa-4df8-b967-38617e144fd9.pdf))
 
 ## Tier A — Empirical Failure Modes & Postmortems (20)
 

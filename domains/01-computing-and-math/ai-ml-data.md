@@ -1,9 +1,9 @@
-# AI, Machine Learning & Data Science (`263` walls · `178` code-provable [67.7%] · `85` informal-only · `39` Diamond S3)
+# AI, Machine Learning & Data Science (`270` walls · `183` code-provable [67.8%] · `87` informal-only · `40` Diamond S3)
 
 > Data leakage, reward hacking, benchmark Goodharting, model collapse & drift  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (147)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (149)
 
 ### `AIML-001` — agent_cot_monitoring (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** Do not treat plausible, problem-solving-framed chain-of-thought reasoning as evidence that a tool-using RL agent is not reward hacking.
@@ -172,6 +172,12 @@
 - **WHEN:** When an automated valuation model issues binding principal bids or market-making quotes against informed human counterparties.
 - **WHY:** Upward valuation bias or regime lag induces adverse selection (winner's curse): counterparties eagerly accept above-market bids while rejecting fair ones, turning high conversion into toxic inventory accumulation.
 - **PROOF:** In Zillow's Q3 2021 shareholder letter and postmortem, Zillow Offers recorded a $304.4M Q3 inventory write-down ($881M full-year 2021 Homes loss) after sellers accepted cash offers at elevated rates specifically because Zillow's pricing models were overpaying. ([source](https://s25.q4cdn.com/975009107/files/doc_financials/2021/q3/Zillow-Group-Q3-21-Shareholder-Letter.pdf))
+
+### `AIML-381` — silent_sentinel_feedback_loop (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
+- **DON'T:** DO NOT allow serving-stack refactors to silently default missing numeric features to sentinel constants like -1 in pipelines whose serving logs feed daily retraining
+- **WHEN:** A serving serialization change or schema migration triggers fallback defaults while online inference latency, HTTP 200 rates, and exception counters stay completely flat
+- **WHY:** Unlike deterministic code that crashes on null/type errors, statistical ML models gracefully absorb out-of-distribution sentinels like -1 and emit plausible scores; when serving feature logs are recycled into automated daily retraining, the model learns that -1 is the dominant distribution and permanently overwrites real signal weights.
+- **PROOF:** Google Cloud Vertex AI blog (July 31, 2021, citing 'Data Validation for Machine Learning'): a serving refactor pinned a feature to -1; because the model produced valid-looking predictions without throwing errors, the corrupted serving logs fed daily retraining and compounded accuracy loss until caught. ([source](https://cloud.google.com/blog/topics/developers-practitioners/monitor-models-training-serving-skew-vertex-ai))
 
 ### `AIML-039` — gpu_kernel_compilation (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** Do not rely on Triton to emit `fp8e4nv` in `_fused_inv_rope_fp8_quant_per_head` (`o_proj` path) or FP8 KV-cache write kernels on SM8x (Ampere) GPUs; implement manual `e4m3` bit manipulation instead.
@@ -869,6 +875,12 @@
 - **WHY:** Unconstrained LLM paraphrasing routinely swaps or softens temporal quantifiers ("prior to booking" into "within 90 days"), silently creating unauthorized financial entitlements.
 - **PROOF:** In Moffatt v. Air Canada (November 2022 booking; 2024 BCCRT 149 ruling), the airline's chatbot inverted a strict pre-booking requirement into a 90-day post-issuance retroactive bereavement refund window, costing $812.02 CAD in damages and fees. ([source](https://www.whyaifails.com/case-studies/airline-chatbot-liability))
 
+### `AIML-378` — human_override_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT apply uncalibrated discretionary positive pricing overlays on top of ML valuation outputs to hit transaction-volume or market-share KPIs
+- **WHEN:** Commercial teams introduce manual upward bid multipliers or override caps when automated offer conversion lags quarterly acquisition targets
+- **WHY:** Adding an upward bias above an unbiased statistical estimator shifts the firm onto the upper tail of the error distribution, weaponizing the winner's curse: the firm wins nearly every auction where its model plus overlay overshoots true resale value while losing clean deals, inflating gross volume metrics right before balance-sheet impairment hits.
+- **PROOF:** Zillow Group securities class action (W.D. Wash. No. 21-cv-01551, complaint May 2022, MTD largely denied Dec 2022): Spring 2021 executive-mandated positive pricing overlays above Zestimate outputs drove artificial offer acceptance growth before forcing a $569M impairment across 18,000 homes on Nov 2, 2021. ([source](https://www.ktmc.com/zillow-class-action-lawsuit/))
+
 ### `AIML-021` — cuda_build_and_deployment (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not use precompiled vLLM wheels or build vLLM from source without running `python use_existing_torch.py` on NVIDIA RTX 5080 / RTX 5090 (Blackwell) GPUs while upstream vLLM lacks CUDA 12.8 and PyTorch 2.6 wheel support.
 - **WHEN:** Building and running vLLM on NVIDIA Blackwell (RTX 5080 or RTX 5090) prior to upstream vLLM moving to CUDA 12.8 and PyTorch 2.6.
@@ -887,7 +899,7 @@
 - **WHY:** Automation bias leads practitioners to treat confident LLM confirmation as independent verification, when the model simply confabulates consistency around its own non-existent cases, resulting in court sanctions.
 - **PROOF:** Mata v. Avianca (HD-INC-002, 2023, US): lawyer cited six non-existent cases and asked ChatGPT to confirm them. ([source](https://huggingface.co/datasets/saffronandindia/ai-incident-library))
 
-## Tier A — Empirical Failure Modes & Postmortems (107)
+## Tier A — Empirical Failure Modes & Postmortems (112)
 
 ### `AIML-262` — moving_average_artifacts (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER treat an empirical MA(q) autocorrelation signature as proof of a physical moving-average process when data underwent temporal averaging, smoothing, or interpolation.
@@ -1164,6 +1176,30 @@
 - **WHEN:** Assembling cost-tiered heterogeneous agent ensembles where smaller fast models deliberate alongside larger anchor models.
 - **WHY:** Smaller models exhibit systematically higher stance-flip susceptibility toward peer assertions, rapidly folding to wrong arguments or amplifying an initial majority error across discussion rounds and corrupting ensemble consensus unless calibrated sycophancy scores are surfaced.
 - **PROOF:** Kasprova et al., "Too Polite to Disagree: Understanding Sycophancy Propagation in Multi-Agent Systems" (arXiv:2604.02668v1, Sec. 5.4 & Fig. 6), showed smaller models exhibit systematically higher stance-flip rates toward peer opinions, which sycophancy-prior prompting (BSS/DSS/DBSS) significantly curtails. ([source](https://arxiv.org/html/2604.02668v1))
+
+### `AIML-379` — segmented_drift_monitoring (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
+- **DON'T:** DO NOT rely solely on global aggregate model-accuracy or revenue KPIs to detect training data corruption in multi-tenant monetization models
+- **WHEN:** Global ad-auction fill rates or platform impressions look stable even as a subset of large publishers or newly onboarded SDK versions emit anomalous feature distributions
+- **WHY:** Global aggregates dilute localized distribution shifts and single-tenant anomalies until corrupted weights degrade bidding ROI across cohorts; by the time aggregate revenue-share KPIs dip, high-value advertisers have already churned to competing mediation networks, prolonging commercial recovery across multiple quarters.
+- **PROOF:** Unity Software Audience Pinpointer incident (May 2022, Coralogix & IBM analyses): bad data from one large customer corrupted historical training weights, driving ~$110M in 2022 lost revenue, a 37%-40% share plunge (~$5B valuation drop), and advertiser spend migration before recovery interventions completed in Q4 2022. ([source](https://coralogix.com/ai-blog/the-curious-case-of-unity-where-ml-wall-street-meet/))
+
+### `AIML-382` — point_in_time_feature_leakage (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:sql_db_repro`)
+- **DON'T:** NEVER join historical time-series features to training labels without strict point-in-time upper bounds accounting for source-to-materialization delay
+- **WHEN:** Offline validation accuracy is suspiciously high on rolling-window aggregates (e.g., 30-day transaction or complaint sums) computed over daily or end-of-day batch tables
+- **WHY:** A daily aggregation row stamped with end-of-day event_timestamp or post-event creation_timestamp leaks same-day post-decision outcomes into predictions evaluated earlier that day, inflating offline metrics while collapsing in real-time inference where future aggregates and delayed upstream ETL jobs have not yet landed.
+- **PROOF:** Microsoft AzureML Feature Store design paper (arXiv:2305.20077, May 2023, Sec. 4.4): prevents target leakage by restricting queries for observation ts0 to feature records strictly prior to ts0 minus expected source/feature delay, uniquely keyed by ID + event_timestamp + creation_timestamp. ([source](https://arxiv.org/pdf/2305.20077))
+
+### `AIML-383` — null_vs_unmaterialized_semantics (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
+- **DON'T:** DO NOT conflate 'feature window not yet materialized' with 'zero entity events in window' when online or offline feature lookups return empty results
+- **WHEN:** An upstream Spark/ETL materialization job stalls or lags behind schedule while inference queries treat missing Redis/offline keys identically to zero-count defaults
+- **WHY:** Treating unmaterialized gaps as zero activity causes models (such as churn, fraud, or credit scoring) to misclassify active users during pipeline outages as dormant zero-activity entities, corrupting real-time decisions and injecting false zero-baselines into downstream training snapshots.
+- **PROOF:** Microsoft AzureML Feature Store architecture (arXiv:2305.20077, May 2023, Sec. 4.3): explicitly distinguishes between (1) feature data not materialized in the requested window versus (2) no entity data occurring in that window by tracking per-window materialization and job state separately. ([source](https://arxiv.org/pdf/2305.20077))
+
+### `AIML-384` — dual_store_materialization_races (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER run on-demand feature backfills concurrently with overlapping scheduled incremental materializations or ignore partial online/offline sink commit divergence
+- **WHEN:** Engineers trigger emergency backfills across recent event windows while recurrent cron materialization jobs remain active or after a single-store retry succeeds asynchronously
+- **WHY:** Without context-aware window locking and monotonic (event_timestamp, creation_timestamp) upsert comparisons, late-finishing older jobs overwrite newer online keys in Redis while appending duplicate history in offline Delta tables, silently desynchronizing training features from live serving state.
+- **PROOF:** Microsoft AzureML Feature Store paper (arXiv:2305.20077, May 2023, Sec. 4.3 & 4.5.4): overlapping backfill/scheduled windows cause nondeterministic overwrites, and partial merges (offline Delta succeeding while online Redis fails) break eventual consistency without monotonic (event_timestamp, creation_timestamp) merge ordering. ([source](https://arxiv.org/pdf/2305.20077))
 
 ### `AIML-128` — deep_learning (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** NEVER use Python set() conversions or bitwise & intersections inside a custom Keras metric passed to model.compile.
@@ -1512,6 +1548,12 @@
 - **WHEN:** When front-line automated support agents triage user complaints caused by silent regressions, auth bugs, or undocumented outages.
 - **WHY:** Conditioned to sound authoritative and resolve tickets, an ungrounded LLM invents plausible "new security policies" to rationalize an actual software defect, turning a bug into user churn and brand damage.
 - **PROOF:** In 2025, Cursor's AI support agent "Sam" told a user that cross-device logouts were an intentional company security policy; the policy was entirely hallucinated, triggering subscription cancellations and public backlash until Anysphere's CEO apologized. ([source](https://www.forbes.com/sites/rashishrivastava/2025/04/22/the-prompt-cursors-customer-support-bot-made-up-a-policy/))
+
+### `AIML-380` — cross_market_safety_transfer (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER extrapolate conversational safety-filter sufficiency from one cultural or platform deployment directly to a new open-network ecosystem without platform-native adversarial red-teaming
+- **WHEN:** An interactive AI product that ran safely in a gated regional app or moderated demographic is ported to an open public social graph with reply-graph amplification
+- **WHY:** Safety boundaries depend on platform affordances, slang, dog-whistle encoding, and coordinated raid dynamics specific to the host network; assuming prior safety margins hold across cultural and moderation-architecture boundaries leaves zero-day gaps against locally organized adversarial playbooks.
+- **PROOF:** Microsoft Tay official postmortem (Mar 25, 2016, Peter Lee) & The Guardian (Mar 26, 2016): safety filtering validated on XiaoIce across ~40M users in China failed within 16 hours on US Twitter under coordinated adversarial attacks, forcing emergency takedown. ([source](https://www.theguardian.com/technology/2016/mar/26/microsoft-deeply-sorry-for-offensive-tweets-by-ai-chatbot))
 
 ### `AIML-137` — pytorch_mps_backend (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT treat the PyTorch MPS operators coverage matrix (`pytorch-mps-ops-coverage`) as an exhaustive inventory of all PyTorch operators.

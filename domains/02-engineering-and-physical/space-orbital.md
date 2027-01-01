@@ -1,9 +1,9 @@
-# Orbital Mechanics & Spacecraft (`120` walls · `44` code-provable [36.7%] · `76` informal-only · `32` Diamond S3)
+# Orbital Mechanics & Spacecraft (`152` walls · `55` code-provable [36.2%] · `97` informal-only · `45` Diamond S3)
 
 > Kessler syndrome, Apollo/Soyuz, pogo oscillation, inverted G-switches & optics  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (85)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (113)
 
 ### `SPACE-001` — aerospace_telemetry_anomaly_detection (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** Do NOT evaluate aerospace time-series anomaly detection solely with non-window or misaligned point-wise metrics instead of window-level operational alarm metrics.
@@ -40,6 +40,48 @@
 - **WHEN:** When designing solid rocket propellant geometry for heavy launch vehicles that cannot actively throttle solid motors during ascent through maximum aerodynamic pressure.
 - **WHY:** Solid motors cannot shut down or throttle electrically after ignition; without forward star-shaped vanes that boost liftoff thrust and then burn away to reduce surface area, peak thrust coincides with Max-Q and overstresses the ascending vehicle structure.
 - **PROOF:** Scott Manley, "The Amazing Engineering Behind Solid Rocket Boosters", explaining the 11-pointed star grain cast into the forward Space Shuttle SRB segment. ([source](https://www.youtube.com/watch?v=Eis3A2Ll9_E))
+
+### `SPACE-185` — entry_descent_landing (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER gate a phase-transition sensor solely by an enable-altitude flag without flushing pre-arm transient latches upon entry to the active window
+- **WHEN:** When mechanical deployments (landing-leg unfolding, pyro shocks) generate contact-bounce transients prior to terminal descent arming thresholds
+- **WHY:** Hall Effect or contact switches routinely chatter for >=2 consecutive sample frames during deployment; if flight software samples pre-arm states and fails to reset its persistence latch when crossing the arming altitude (40 m), the very first valid frame commands engine cutoff mid-air.
+- **PROOF:** Mars Polar Lander (Dec 3, 1999, NASA/JPL & LMA): JPL Special Review Board (Flag E) found landing-leg deployment induced >=2-sample spurious transients in Hall Effect touchdown sensors that were retained when touchdown sensing armed at 40 m, terminating descent thrust and accelerating the lander from 13 m/s to ~22 m/s impact (vs. 2.4 m/s nominal). ([source](https://science.nasa.gov/mission/mars-polar-lander-deep-space-2/))
+
+### `SPACE-196` — launch_vehicle_avionics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER leave ground-hold alignment software tasks executing post-liftoff when porting inertial subsystems to a launcher with higher horizontal acceleration
+- **WHEN:** When reusing inertial reference system (SRI) alignment code sized for rapid countdown holds on a new launch vehicle with steeper ascent kinematics
+- **WHY:** Code that serves zero function after liftoff continues ingesting real-time velocity integrals; a ~5x increase in horizontal acceleration drives the legacy Horizontal Bias (BH) variable past its 16-bit signed integer bound at ~37 s post-ignition, turning dead legacy code into a fatal Ada Operand Error trigger.
+- **PROOF:** Ariane 5 Flight 501 (June 4, 1996, ESA/CNES): Ariane 501 Inquiry Board Report (ESA-X-1819, July 19, 1996) & INRIA RR-3079 proved the Ariane 4 post-liftoff alignment routine (active 50 s from H0-3 s, ~40 s into flight) overflowed a 64-bit float to 16-bit signed integer Horizontal Bias (BH) conversion at H0+36.7 s because horizontal velocity built ~5x faster. ([source](https://docenti.ing.unipi.it/~a009435/issw/extra/esa-x-1819eng.pdf))
+
+### `SPACE-197` — launch_vehicle_avionics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER transmit fail-stop processor diagnostic dumps onto the primary guidance data bus in the same word framing as valid inertial attitude telemetry
+- **WHEN:** When an inertial navigation unit transitions to fail-stop exception handling on a shared flight-control bus without hardware/protocol validity framing
+- **WHY:** If the flight control computer cannot distinguish an exception diagnostic memory dump from valid attitude/velocity words, it treats arbitrary diagnostic bit patterns as huge attitude errors and drives thrust-vectoring nozzles to full mechanical stops, tearing the launcher apart aerodynamically within ~2 seconds.
+- **PROOF:** Ariane 5 Flight 501 (June 4, 1996, ESA/CNES): ESA Inquiry Board Report (ESA-X-1819) confirmed that upon Operand Error shutdown at H0+36.7 s, SRI 2 placed failure-diagnostic bit patterns on the data bus that the On-Board Computer decoded as valid flight data, commanding extreme booster/Vulcain nozzle deflections (>20 deg AoA) and breakup/self-destruct at ~H0+39 s (~3,700-4,000 m). ([source](https://docenti.ing.unipi.it/~a009435/issw/extra/esa-x-1819eng.pdf))
+
+### `SPACE-199` — reentry_recovery_systems (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER house a tightly packed cylindrical parachute container inside a 1-atm pressurized crew cabin without equalizing shell differential pressure upon lid jettison
+- **WHEN:** When a descent module's primary parachute container sits inside a sea-level-pressurized hull and vents to thin atmosphere at ~9.5 km deployment altitude
+- **WHY:** Jettisoning the container lid drops internal bay pressure to high-altitude ambient while 1-atm cabin pressure presses inward across the outer shell, elastically squeezing the cylinder and jamming the tightly packed canopy.
+- **PROOF:** Soyuz 1 (April 24, 1967, TsKBEM / Utkin State Commission): Upon lid release at ~9.5 km, 1-atm cabin pressure compressed the cylindrical container walls around the 1,000 m² primary parachute, raising extraction friction above drogue pull force and killing Vladimir Komarov on 40 m/s (144 km/h) impact. ([source](https://www.thespacereview.com/article/3229/2))
+
+### `SPACE-205` — attitude_control_fault_protection (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER deploy Safe-Hold Mode RCS thruster control parameter updates without verifying sign polarity against spacecraft inertia axes and cross-checking tracker-vs-gyro arbitration
+- **WHEN:** When an attitude control system slews between targets, rejects tracker data over false rotation estimates, and falls back to thruster-driven Safe-Hold Mode
+- **WHY:** Countering phantom rotation spins reaction wheels up and imparts real angular momentum to the spacecraft; entering Safe-Hold Mode with inverted thruster control signs turns momentum dumping into runaway spin-up and structural breakup.
+- **PROOF:** JAXA Hitomi / ASTRO-H (launched Feb 17, 2016, lost contact Mar 26, 2016, SLAC/KIPAC Hitomi team): Position-tracker estimation error reported phantom rotation while stationary, causing reaction wheels to spin up the satellite and enter Safe-Hold Mode; misconfigured RCS thrusters fired in the wrong direction, accelerating spin past structural limits until solar paddles sheared off. ([source](https://www6.slac.stanford.edu/news/2016-05-16-qa-hitomi-researchers-talk-about-x-ray-satellites-tragic-end-and-data-it-sent-home))
+
+### `SPACE-208` — powered_descent_gnc (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER step propulsion thrust sharply downward into a brief attitude-hold phase paired with a tight angular-rate cap when pitching a lander from horizontal braking to vertical descent
+- **WHEN:** When an autonomous planetary lander decelerating from ~1.68 km/s horizontal speed enters a ~10 s attitude-hold maneuver at ~7.4 km altitude to flip 90° vertical
+- **WHY:** First-order guidance without continuous thrust regulation leaves velocity/attitude dispersions at attitude-hold entry, and a discontinuous thrust drop paired with an overly restrictive slew cap starves attitude recovery until the lander tumbles and exhausts altitude.
+- **PROOF:** ISRO Chandrayaan-2 Vikram crash (Sep 7, 2019, Indian Express citing ISRO Chairman S. Somanath): First-order rough-braking guidance without instantaneous thrust regulation plus dropping thrust demand to 400×4 N in the 10 s attitude-hold phase at 7.42 km with a 10°/s slew limit caused Vikram to spin >410° (vs 55° calibrated) before terminal descent; Chandrayaan-3 used 740×4 N, second-order guidance, and a 25°/s rate cap. ([source](https://indianexpress.com/article/explained/explained-sci-tech/chandrayaan-3-lander-descent-phases-8902275/))
+
+### `SPACE-210` — powered_descent_gnc (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER fuse raw or saturated IMU rotation-rate outputs into an attitude-dependent radar altimeter height estimator without saturation gating and physical altitude bounds
+- **WHEN:** When supersonic parachute opening induces high rotational oscillations that exceed an Inertial Measurement Unit's angular-rate measurement range
+- **WHY:** Even a 1-second IMU saturation clips angular rates and corrupts integrated attitude orientation; projecting valid Doppler radar slant range through the erroneous attitude yields negative ground-level altitude, triggering premature chute jettison and engine cutoff miles above the surface.
+- **PROOF:** ESA ExoMars Schiaparelli crash (Oct 19, 2016, ESA Schiaparelli investigation): After parachute deployment at 12 km (1,730 km/h) and heatshield release at 7.8 km, ~1 s IMU saturation corrupted the GNC attitude estimate; combined with valid Doppler radar measurements, the computer calculated a negative altitude, prematurely releasing parachute/backshell, firing thrusters briefly, and activating ground systems at ~3.7 km altitude. ([source](https://exploration.esa.int/web/mars/-/58590-schiaparelli-landing-investigation-makes-progress))
 
 ### `SPACE-054` — avionics_fault_recovery (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER initiate an immediate ascent abort solely because nearly every panel warning light illuminates and telemetry scrambles after an electrical transient.
@@ -142,6 +184,36 @@
 - **WHEN:** Certifying custom high-precision optical or sensor hardware whose end-to-end system test is deferred or omitted
 - **WHY:** An undetected setup defect in the sole trusted metrology rig drives automated fabrication cleanly to the wrong specification, while confirmation bias dismisses contradictory secondary measurements until post-launch failure.
 - **PROOF:** NASA SP-4219 Ch. 16 & HIORP Final Report (1990–1991): Perkin-Elmer trusted a misassembled Reflective Null Corrector to polish Hubble's 2.4 m primary mirror to conic constant -1.0139 instead of -1.0023 (~2 µm too flat at edges), dismissed discordant interferometric checks with no full-up optical test, and Hughes Danbury later settled out of court with DOJ. ([source](https://www.nasa.gov/history/SP-4219/Chapter16.html))
+
+### `SPACE-189` — pyrotechnic_avionics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER specify directional acceleration sensors using prose alone ("descending X axial deceleration") without an avionics-level coordinate vector diagram
+- **WHEN:** When flowing system-level entry-sequencing requirements down to PCB-mounted directional mechanical G-switches across modified vehicle frames
+- **WHY:** Mechanical spring-mass G-switches close only along one signed deceleration axis; prose descriptions without explicit system-to-board vector diagrams allow PCB designers to flip switch footprints 180 degrees relative to entry drag, making spring compression physically impossible during atmospheric braking.
+- **PROOF:** Genesis Sample Return Capsule (Sept 8, 2004, NASA/JPL/LMSS): Genesis MIB Section 4.0 & Root Cause 2.1 found the "descending X axial deceleration" requirement lacked an AU coordinate figure, inverting four G-switches on the AU relay cards and causing a 193 mph (311 kph) UTTR impact. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/149414main_genesis_mib.pdf))
+
+### `SPACE-195` — aerospace_gse_operations (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER normalize "every-other-hole" partial bolting on ground-handling flanges adjacent to full-complement structural plates without physical blanking caps on unused holes
+- **WHEN:** When ground-handling procedures intentionally leave half of a flange's threaded bolt holes empty right next to a structural adapter-plate joint requiring all bolts
+- **WHY:** Normalizing empty threaded holes habituates engineers to visually and verbally discount missing-fastener callouts: an engineer told "there are empty holes with threads" naturally assumes the speaker means the intentional 44-of-88 handling skips rather than 24 missing structural adapter bolts.
+- **PROOF:** NOAA-N Prime (Sept 6, 2003, NASA/LMSS Sunnyvale): NASA MIB Figure 5-20 & Section 5.5 documented that installing only 44 of 88 bolts on the TIROS-to-adapter ring was normal handling practice, causing the Responsible Test Engineer to dismiss a Technician Supervisor's warning about empty threaded holes before the 24-bolt failure. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/65776main_noaa_np_mishap.pdf?emrc=8ee322))
+
+### `SPACE-201` — reentry_recovery_systems (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER trigger backup parachute deployment solely on excess descent velocity without independently severing the primary drogue chute first
+- **WHEN:** When a recovery system couples primary braking-drogue release to main-canopy inflation and activates a reserve chute via descent-rate sensors
+- **WHY:** If the main canopy jams inside its container, the primary drogue never detaches and flails directly above the capsule, snaring and collapsing the reserve parachute as it deploys underneath.
+- **PROOF:** Soyuz 1 (April 24, 1967, Utkin sub-commission): After a 17 s drogue phase slowed the capsule to 40 m/s, main chute jam prevented drogue jettison; the 570 m² backup chute unfurled into the flailing drogue, tangled, and failed to inflate. ([source](https://www.thespacereview.com/article/3229/2))
+
+### `SPACE-203` — pyrotechnic_separation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER mount a mechanically latched cabin pressure-equalization valve on a pyrotechnic module-separation shock path without shock isolation and crew pressure-suit redundancy
+- **WHEN:** When explosive bolts fire to separate spacecraft service/orbital modules from an unsuited crewed descent capsule above the atmosphere
+- **WHY:** Pyrotechnic separation shock impulses can unlatch valves designed to open only post-parachute inside the atmosphere, venting cabin air to vacuum faster than human crews can manually crank the valve closed.
+- **PROOF:** Soyuz 11 (June 30, 1971, NASA History): Nine minutes after the 187-second retro-burn at ~80 miles altitude, explosive separation bolts jarred open the pressure-equalization valve, venting cabin air in <1 minute and killing Georgi Dobrovolski, Vladislav Volkov, and Viktor Patsayev within 2 minutes before manual closure (taking several minutes) could succeed. ([source](https://www.nasa.gov/history/50-years-ago-remembering-the-crew-of-soyuz-11/))
+
+### `SPACE-212` — fault_tolerant_avionics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER emit diagnostic error dumps onto the same unframed telemetry channel as flight-control data, nor keep legacy pre-launch alignment tasks active post-liftoff across identical redundant computers
+- **WHEN:** When non-diversified dual inertial reference units share unvalidated bus framing with an On-Board Computer (OBC) while running a vestigial post-liftoff task
+- **WHY:** A systematic physical excursion crashes both identical units milliseconds apart on common-mode software failure, and if the OBC lacks separated exception-handling channels, it interprets raw diagnostic bus patterns as steering commands and slams engine nozzles hard over.
+- **PROOF:** Ariane 5 Flight 501 (June 4, 1996, INRIA RR-3079 / Inquiry Board): An unneeded Ariane-4 alignment task kept running ~40 s post-liftoff crashed backup SRI 1, followed 72 ms later by primary SRI 2; SRI 2's diagnostic bit pattern was parsed by the OBC as regular flight data, commanding full booster and Vulcain nozzle deflections (>20° angle of attack) and disintegrating the vehicle at T+39 s. ([source](https://www-roc.inria.fr/novaltis/research_reports/RR-3079.pdf))
 
 ### `SPACE-173` — flight_readiness_review (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT evaluate environmental risk correlations by plotting only missions that suffered anomalies while omitting zero-incident baseline flights.
@@ -286,6 +358,12 @@
 - **WHEN:** Architecting staged planetary or lunar powered-descent guidance laws with discrete braking-to-terminal phase transitions.
 - **WHY:** Engineers instinctively guard against under-thrusting, yet excessive deceleration in an earlier phase shifts altitude-velocity state vectors outside the downstream fine-braking controller's capture basin, saturating attitude authority and causing crash impact even when total delta-v capacity is sufficient.
 - **PROOF:** ISRO Chandrayaan-2 Vikram lander parliamentary/post-flight disclosure (Sept 6, 2019 descent): After nominal rough braking from 30 km (1,683 m/s) to 7.4 km (146 m/s), velocity reduction in the second phase exceeded the designed value, pushing initial conditions at fine-braking handoff outside designed parameters and causing a hard landing within 500 m of target. ([source](https://www.space.com/india-admits-moon-lander-crash.html))
+
+### `SPACE-198` — launch_vehicle_avionics (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER rely on dual hot-standby hardware running identical software and fail-stop exception handlers to survive deterministic trajectory-driven software faults
+- **WHEN:** When primary and backup inertial reference computers execute identical unprotected code against identical real-time ascent sensor streams
+- **WHY:** Hardware hot-standby redundancy only masks random physical hardware failures; a deterministic arithmetic exception driven by trajectory kinematics kills the backup unit one 72 ms cycle before or alongside the active unit, leaving the flight computer with zero valid attitude sources.
+- **PROOF:** Ariane 5 Flight 501 (June 4, 1996, ESA/CNES): Ariane 501 Inquiry Board Report (ESA-X-1819) & INRIA RR-3079 documented that backup SRI 1 failed during the preceding 72 ms data cycle for the exact same BH operand exception as active SRI 2, defeating dual-unit redundancy on common-mode kinematic input. ([source](https://cgi.cse.unsw.edu.au/~cs2111/ClassicalB/PDF/the-ariane-flight-failure.pdf))
 
 ### `SPACE-068` — captive_reinsurance_arbitration_stay (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT file a parallel state-court declaratory judgment action to resolve facultative reinsurance obligations for an aerospace/satellite captive insurer while an underlying international arbitration is pending.
@@ -485,6 +563,84 @@
 - **WHY:** Domain reviewers checking a monolithic review deck verify only their own discipline's metrics and miss common-cause plumbing vulnerabilities across adjacent subsystems, hiding zero-fault-tolerance flaws until pad checkout.
 - **PROOF:** NASA Starliner CFT Investigation Report (Feb. 5, 2026, pp. 3, 94–100): Starliner lacked required two-fault tolerance for deorbit from 2014–2024 because Hazard Report CCTS-16.01 closed Cause 9 Control 1 against an entire GN&C CDR deck lacking helium manifold failure cases, even after Boeing flight controllers emailed warnings in 2016, 2017, and 2021. ([source](https://www.nasa.gov/wp-content/uploads/2026/02/nasa-report-with-redactions-021926.pdf?emrc=76e561))
 
+### `SPACE-186` — propulsion_thermal_control (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER substitute bang-bang PWM thruster pulsing for proportional throttling or leave secondary parallel propellant tanks unheated and unsensored
+- **WHEN:** When designing multi-tank descent propulsion with long compliant feed lines exposed to cryogenic deep-space cruise temperatures
+- **WHY:** High-frequency PWM valve cycling (+/-10 ms) drives water-hammer waves that excite feed-line resonances and dislodge particulate debris, while an unheated, uninstrumented second tank can locally freeze or slush hydrazine across outlet screens, causing asymmetric drain and fatal center-of-mass shift.
+- **PROOF:** Mars Polar Lander (Dec 3, 1999, NASA/JPL): JPL SRB Sections 5.2.1.3 & 6.2.3 found 12 pulse-modulated 60-lbf engines (+/-10 ms PWM) risked water-hammer resonance in compliant 321 stainless feed lines while the second hydrazine tank lacked heaters/sensors as Tank 1 outlet lines cooled from 13 C to 4.6 C near -20 C bosses. ([source](https://science.nasa.gov/mission/mars-polar-lander-deep-space-2/))
+
+### `SPACE-187` — entry_descent_landing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT reject valid Doppler radar returns in favor of un-updated pre-entry velocity propagation, nor close fault-tree risks via verbal software descriptions
+- **WHEN:** When landing radar locks onto sloped terrain during terminal descent and cross-checks against pre-entry Kalman-propagated velocity estimates
+- **WHY:** Martian slopes introduce ~0.2 m/s horizontal velocity error per degree; flawed miscompare thresholds can discard real radar data and leave the lander descending on stale pre-entry inertia, while closing fault-tree branches on verbal descriptions instead of code/HIL inspection hides active flight defects days before entry.
+- **PROOF:** Mars Polar Lander (Dec 3, 1999, NASA/JPL & LMA): JPL SRB Sections 1.2.2 & 6.2.3 documented a 0.2 m/s-per-degree terrain-slope radar bias plus a miscompare-rejection flaw, and revealed the MSST closed the premature touchdown-trigger fault-tree item on Dec 1, 1999 (IOM 3130-CWW-001) based on inaccurate LMA verbal assurances. ([source](https://science.nasa.gov/mission/mars-polar-lander-deep-space-2/))
+
+### `SPACE-188` — spacecraft_verification (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER seal secondary planetary probes inside aeroshells without external electrical test access or delete powered shock and low-pressure RF tests
+- **WHEN:** When encapsulating autonomous piggyback probes months prior to launch for high-g planetary impact and thin-atmosphere RF transmission
+- **WHY:** Removing umbilical test access blinds teams to functional failures across thermal-vac, vibration, and 11-month cruise; without powered 30,000-60,000 g qualification and 6-torr CO2 RF ionization testing, structural battery/oscillator failure or antenna corona blackout becomes untraceable post-separation.
+- **PROOF:** Deep Space 2 microprobes (Dec 3, 1999, NASA/JPL): JPL SRB Sections 3.3.2 & 3.4.2 found both probes sealed inside aeroshells with zero electrical test access post-integration, powered 60,000 g/30,000 g impact tests deleted in June 1998, and antennas never tested in a 6-torr CO2 Mars atmosphere. ([source](https://science.nasa.gov/mission/mars-polar-lander-deep-space-2/))
+
+### `SPACE-190` — spacecraft_verification (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT approve replacing a physical directional stimulus test (centrifuge/shake) with a "unit test" without auditing whether the replacement tests vector polarity
+- **WHEN:** When cost-capped schedules replace dynamic system-level qualification tests with board-level acceptance tests summarized in milestone slide bullets
+- **WHY:** An electrical continuity unit test confirms switch wiring is intact while remaining completely blind to 180-degree mechanical orientation errors; cryptic review bullets hide the loss of physical vector-polarity verification behind apparent verification closure.
+- **PROOF:** Genesis SRC (Sept 8, 2004, NASA/JPL/LMSS): Genesis MIB Root Cause 1.1 & 2.3 documented that deleting the 3-g centrifuge test was surfaced only as a cryptic slide bullet ("SRC AU 3-g test approach validated; moved to unit test; separate test not required"), while the unit test checked electrical continuity only. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/149414main_genesis_mib.pdf))
+
+### `SPACE-191` — spacecraft_verification (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exclude non-optical orientation-sensitive sensors from Phasing and Alignment Verification Plans, nor rely on high-speed chart CDRs and unclosed Red Team handoffs
+- **WHEN:** When drafting spacecraft Alignment Criteria Documents or running compressed Red Team and Critical Design Reviews on entry capsules
+- **WHY:** Alignment plans typically cover star trackers and sun sensors while omitting G-switches treated as passive electronics; paired with 148-slide 4-hour CDRs, 3-day Red Teams, and non-binding Focus Group handoffs, inverted pyrotechnic initiation sensors pass every formal review unchallenged.
+- **PROOF:** Genesis SRC (Sept 8, 2004, NASA/JPL/LMSS): Genesis MIB Root Causes 3.2-3.4 & 5.1 found the Pointing and Alignment Document excluded G-switches, the SRC-AU CDR was a 4-hour/148-page chart review, the June 2000 Red Team had only 3 days, and an Oct 2000 EDL action item was never closed. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/149414main_genesis_mib.pdf))
+
+### `SPACE-192` — heritage_hardware_reuse (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER verify heritage avionics sensor polarity via visual drawing comparison alone while bypassing formal mechanical-discipline change control
+- **WHEN:** When adapting heritage Stardust-class electronics assemblies into a new capsule chassis with different mounting orientation or verification ownership
+- **WHY:** Visual similarity checks across CAD assembly sheets fail to catch rotated chassis-to-box mounting coordinates and omit independent multi-discipline verification; bypassing formal change control permanently locks the inverted footprint into both redundant Avionics Units (AU A and AU B).
+- **PROOF:** Genesis SRC (Sept 8, 2004, NASA/JPL/LMSS): Genesis MIB Root Causes 2.3, 2.4 & 4.1 found an electrical engineer bypassed Level 3 Change Control (no CR or Technical Memorandum) and "verified" G-switch orientation solely by visually comparing drawings to Stardust heritage without mechanical review. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/149414main_genesis_mib.pdf))
+
+### `SPACE-193` — entry_descent_landing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER omit transonic/supersonic parachute wake-oscillation spikes (>=Mach 1.4-2.0) and actual IMU persistence timing from EDL Hardware-in-the-Loop fault injection
+- **WHEN:** When qualifying planetary entry GNC software using Monte Carlo models and subsonic drop tests for supersonic parachute deployment
+- **WHY:** Non-linear, non-stationary parachute wake oscillations escalate severely between Mach 1.4 and Mach 2.0; if acceptance testing never characterizes actual IMU saturation persistence or injects prolonged multi-axis rate-saturation spikes into radar-coupled GNC loops, the negative-altitude shutdown trap escapes pre-flight verification.
+- **PROOF:** ExoMars Schiaparelli EDM (Oct 19, 2016, ESA): ESA Inquiry Board (May 2017) noted non-linear parachute forces escalate sharply above Mach 1.4 (Schiaparelli deployed at Mach 2.05 from 12 km at 1730 km/h), while cancelled subsonic drop tests and untested IMU persistence masked the >1 s saturation cascade. ([source](https://exploration.esa.int/web/mars/-/58590-schiaparelli-landing-investigation-makes-progress))
+
+### `SPACE-204` — inertial_sensor_integration (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER design flight-critical angular-rate sensor harnesses and mounting plates so sensors forced 180° upside down past alignment pins still mate cleanly with color-coded cables
+- **WHEN:** When inertial rate sensors rely on alignment pins alone while electrical connectors are symmetric and mounting plates lack mated directional reference markings
+- **WHY:** Forcing a sensor 180° inverted past alignment pins with non-standard tools leaves no electrical mismatch or open circuit; inverted angular-rate polarity drives violent divergent flight-control swings seconds after liftoff.
+- **PROOF:** Proton-M / GLONASS-M crash (July 2, 2013, Baikonur Pad 24, Roscosmos Deputy Head Alexander Lopatin inquiry): Khrunichev technicians forced 3 of 6 first-stage DUS angular velocity sensors 180° upside down past alignment pins (leaving plate damage confirmed by State Commission tests); color-coded cables mated identically and the mounting plate lacked a matching upward arrow, destroying 3 GLONASS-M satellites 17 seconds post-liftoff. ([source](https://www.spacesafetymagazine.com/space-disasters/rocket-failure/roscosmos-official-proton-downed-due-upside-sensors/))
+
+### `SPACE-211` — flight_software_numerics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER disable overflow or range-exception guards on conversions of externally coupled physical variables in order to meet an arbitrary CPU utilization ceiling
+- **WHEN:** When legacy inertial software is reused on a higher-acceleration launch vehicle while keeping an 80% processor-load budget cap on data-conversion paths
+- **WHY:** Variables coupled to external vehicle physics such as horizontal velocity scale with the new trajectory rather than legacy limits; unguarded float-to-integer truncation throws a fatal runtime exception as soon as the physical envelope exceeds legacy bounds.
+- **PROOF:** ESA/CNES Ariane 5 Flight 501 (June 4, 1996, Inquiry Board / INRIA RR-3079): To meet an 80% maximum SRI processor workload target, Ada conversion of Horizontal Bias (BH) from 64-bit float to 16-bit signed integer ([-2^15, +2^15]) ran unprotected; Ariane 5's steeper, faster trajectory overflowed BH, raising an unhandled Operand Error and causing loss of the launcher (~1.9B FF / $0.37B) 39 seconds after liftoff. ([source](https://www-roc.inria.fr/novaltis/research_reports/RR-3079.pdf))
+
+### `SPACE-213` — thrust_vector_actuation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on electrical continuity checks or split-stage acceptance tests that fail to verify physical nozzle-deflection polarity against guidance commands on upper-stage TVC actuators
+- **WHEN:** When integrating dual-lane electromechanical Thrust Vector Control (TVC) actuators on an upper stage following ambiguous wiring procedures
+- **WHY:** Inverted control-lane connections pass intermediate electrical checks whenever acceptance tests omit end-to-end physical gimbal polarity verification against closed-loop guidance signs, turning stage ignition into positive-feedback tumble.
+- **PROOF:** ESA/Arianespace Vega Flight VV17 failure (Nov 17, 2020, Independent Enquiry Commission): Misleading integration procedures caused inverted routing of control lanes to the 4th-stage AVUM electromechanical TVC actuators; inconsistencies between requirements and prescribed controls let the inversion pass all acceptance tests until AVUM ignition 8 minutes after liftoff lost SEOSAT-Ingenio and TARANIS. ([source](https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/seosat-ingenio/loss-of-vega-flight-vv17-independent-enquiry-commission-announces-conclusions))
+
+### `SPACE-214` — flight_test_envelope_interlocks (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely solely on pilot checklist timing to guard a flight-critical aerodynamic surface lock across a regime where actuators cannot hold the surface
+- **WHEN:** When designing deployable reentry or drag-brake locks whose actuators cannot resist transonic aerodynamic opening moments
+- **WHY:** Under high boost vibration and time pressure, a crew can unlock early; once disengaged in the transonic regime, upward tail-lift opening moments immediately overpower the retraction actuators, pivoting the surface uncommanded and fracturing primary hinges in shear overload.
+- **PROOF:** NTSB AAR-15/02 (2015) on Scaled Composites SpaceShipTwo N339SS (Oct 31, 2014): copilot unlocked the feather at 0.82 Mach (9.8 s post-release) instead of 1.4 Mach; 1.1–1.7 s after lock release, transonic opening moments overcame pneumatic actuators and broke the vehicle apart at ~13 s post-release, killing one pilot. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1502.pdf))
+
+### `SPACE-215` — envelope_expansion_discipline (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT clear subsequent envelope-expansion flights after an uncommanded surface deflection without quantifying actuator torque margin against aerodynamic loads
+- **WHEN:** When telemetry from an earlier test flight shows any brief, self-arresting uncommanded control-surface motion near a Mach or dynamic-pressure boundary
+- **WHY:** Even a sub-second twitch proves aerodynamic opening moments already exceeded 100% of actuator holding capability in that regime; a slight trajectory or dynamic-pressure shift on the next flight converts that transient excursion into runaway structural failure.
+- **PROOF:** NTSB AAR-15/02 (2015) found that on SpaceShipTwo flight PF02, decelerating through the transonic region at lower-than-nominal altitude while unlocked produced a 0.8-degree uncommanded feather motion for under 1 second—a precursor left unaddressed before the fatal Oct 31, 2014 PF04 breakup. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1502.pdf))
+
+### `SPACE-216` — certification_hazard_analysis (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER issue or accept regulatory waivers for human-error hazard analysis based on unverified assumptions of simulator training and checklist compliance
+- **WHEN:** When certifying crewed experimental space vehicles under 14 CFR 437.55 or equivalent single-point human-error rules
+- **WHY:** Simulators rehearse muscle memory in benign 1-g acoustics and vibration; under real boost G-loads (2.4–2.5 Nx), buffet, and 13-to-14-second callout windows, experienced test pilots still make single-action timing errors that defeat procedural-only mitigations.
+- **PROOF:** NTSB AAR-15/02 (2015) found FAA/AST issued three waivers (July 2013, May 2014, Oct 2014) exempting Scaled Composites from 14 CFR 437.55(a) human-error and software hazard analysis without verifying whether simulator training actually prevented a catastrophic single-error feather unlock. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1502.pdf))
+
 ### `SPACE-121` — cryogenic_turbopump_fod_control (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT clean propellant plumbing with plastic scouring pads without a high-temperature bake-out before turbopump integration.
 - **WHEN:** When preparing internal feed lines upstream of tight-clearance expander-cycle turbopumps like the RL10.
@@ -515,7 +671,19 @@
 - **WHY:** During lubricant starvation, speed-proportional viscous torque drops while speed-independent Coulombic torque climbs, marking the transition to dry-cage instability. Unpowered resting or thermal soaking only redistributes trace residual oil briefly; resuming biased rotation triggers violent cage instability and irreversible cage fracture within hours.
 - **PROOF:** Dube et al. (NASA LaRC / NESC 2020) observed viscous torque collapsing to zero on Motor 40 prior to dry-cage instability (12-20 dB acoustic spikes at 1400-2400 Hz); 37-day rests plus 30-day 60 C heat soaks on failed motors 33, 36, and 29 yielded only 45 h, 7 h, and 260,000 revs before probable cage fracture/re-failure. ([source](https://www.esmats.eu/amspapers/pastpapers/pdfs/2020/dube.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (35)
+### `SPACE-194` — aerospace_gse_operations (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pause or abort a shared Mechanical Ground Support Equipment (MGSE) reconfiguration mid-task without immediately installing a configuration-incomplete Red Tag
+- **WHEN:** When multiple spacecraft programs share staging bays, Turnover Carts (TOCs), or adapter plates and interrupt hardware conversions due to parallel equipment holds
+- **WHY:** An unbolted adapter ring sitting flush on a Turn-Over Cart looks structurally seated; when a separate crew clears the original air-jack Red Tag days later (Sept 4-5) without knowing bolts were pulled during an aborted swap, mating and tilting the satellite drops it onto the cleanroom floor.
+- **PROOF:** NOAA-N Prime (Sept 6, 2003, NASA/LMSS Sunnyvale): NASA MIB Section 5.4.2 & Finding L-5 traced the 24 missing Turn-Over Cart (TOC) adapter-plate bolts to a DMSP crew who removed them on Aug 27, 2003, aborted upon noticing an air-jack Red Tag, and left zero incomplete-configuration tag or log. ([source](https://www.nasa.gov/wp-content/uploads/2015/01/65776main_noaa_np_mishap.pdf?emrc=8ee322))
+
+### `SPACE-200` — manufacturing_quality_control (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER cure exterior thermal-protection synthetic resins in a high-temperature autoclave with parachute compartment lids unmounted or unmasked
+- **WHEN:** When production schedules push a spacecraft descent module into high-temperature resin polymerization before parachute bay covers are delivered
+- **WHY:** Synthetic thermal-protection resins migrate and polymerize inside uncovered parachute containers, turning smooth walls grainy, bumpy, and sticky so drogue chutes cannot pull out tightly packed canopies.
+- **PROOF:** Soyuz 1 (1967, TsKBEM Podlipki plant, Boris Chertok investigation): Descent Modules No. 4 and No. 5 (Soyuz-1 and Soyuz-2) were baked in the autoclave without parachute covers, polymerizing sticky resin onto the container interior walls. ([source](https://www.thespacereview.com/article/3229/2))
+
+## Tier A — Empirical Failure Modes & Postmortems (39)
 
 ### `SPACE-079` — orbital_debris_policy_modeling (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER model LEO debris evolution or 25-year PMD policies assuming static launch allocations without endogenous orbital-shell substitution.
@@ -564,6 +732,12 @@
 - **WHEN:** When designing or qualifying CMOS semiconductor memory exposed to 1-14 MeV neutron radiation environments in aerospace electronics.
 - **WHY:** Geant4 rectangular parallelepiped simulations show that tungsten local metallization reacts with neutrons below 4 MeV to generate secondary alpha particles that trigger SEUs, whereas copper structures do not exhibit this sub-4 MeV secondary-alpha upset mechanism.
 - **PROOF:** The effect of heavy metal in CMOS on neutron induced single event upset simulated with Geant4 (arXiv:1505.00852v1) ([source](http://arxiv.org/abs/1505.00852v1))
+
+### `SPACE-202` — verification_and_testing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT accept unpressurized atmospheric drop tests or hull-compromised precursor flights as qualification for a pressurized-cabin parachute bay
+- **WHEN:** When qualifying a spacecraft parachute container via drop-test articles or uncrewed precursor vehicles whose cabin-pressure integrity differs from crewed flight
+- **WHY:** Open test rigs or hull-breached precursors equalize pressure across the container shell, completely masking elastic wall compression and extraction friction that only manifest under a full 1-atm cabin pressure differential.
+- **PROOF:** Soyuz 1 (1967, Utkin State Commission): At least four drop tests passed without jamming, and three precursor flights hid the flaw because one exploded before reentry, one never lifted off, and one had a bottom hull hole equalizing pressure. ([source](https://www.thespacereview.com/article/3229/2))
 
 ### `SPACE-062` — spacecraft_attitude_jitter (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT spin up or brake internal spacecraft mechanical recorders during precision optical imaging in zero-gravity without synchronized thruster counter-torques.
@@ -618,6 +792,24 @@
 - **WHEN:** Designing propellant management devices (PMDs), slosh baffles, and propellant mass gauging for cylindrical tanks.
 - **WHY:** Cylindrical tank geometry alters slosh natural frequencies and fluid-wall adhesion compared to spherical tanks, while zero-g/low-g capillary forces pull liquid away from point-level sensors, causing both unmodeled attitude disturbances and severe propellant-remaining estimation errors.
 - **PROOF:** NASA Ames / Flight Opportunities Propellant Management Report: Liquid propellant comprises ~90% of initial launch-vehicle mass, creating growing ullage space where engine vibration drives violent waves in cylindrical tanks (where spherical suppression methods fail) and unsettled microgravity liquid clings to walls, necessitating modal/active gauging (demonstrating 1% resolution). ([source](https://www.nasa.gov/centers-and-facilities/ames/keeping-spacecraft-on-course-with-propellant-management-technologies/))
+
+### `SPACE-206` — attitude_determination_control (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER assume star trackers stay continuously locked throughout narrow-FOV payload visibility when tracker Earth-occultation avoidance cones exceed science telescope FOV
+- **WHEN:** When star trackers are offset from the primary science boresight and carry ~20° Earth stray-light or occultation cone limits during low-Earth-elevation passes
+- **WHY:** Trackers drop out before the payload target is occulted, handing control to uncalibrated gyroscopes whose per-observation drift-rate bias accumulates pointing errors that snap sharply upon tracker re-acquisition at egress.
+- **PROOF:** JAXA Hitomi-MEMO-2016-001 Issue 2.1 (ISAS/JAXA, Sep 20, 2016): Hitomi's two STTs (tilted 5° from Z-axis) had ~20° Earth-occultation/stray-light cones, forcing IRU-only gyro control during low-elevation passes; uncalibrated gyro drift caused real attitude jumps up to 24.9–35.4 arcsec at STT egress in DET coordinates (e.g., G21.5-0.9 and RXJ1856.5-3754). ([source](https://heasarc.gsfc.nasa.gov/docs/hitomi/calib/caldb_doc/jaxa_hitomi_memo_2016-001_v21.pdf))
+
+### `SPACE-207` — attitude_determination_control (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER reconstruct spacecraft attitude across star-tracker blackout intervals using a unidirectional backward-in-time Kalman filter without forward-backward smoothing
+- **WHEN:** When ground attitude reconstruction integrates gyro rates across periodic orbital star-tracker occultation gaps
+- **WHY:** Integrating backward in time from post-egress tracker lock concentrates maximum accumulated gyro-drift uncertainty right at the STT IN->OUT ingress boundary, injecting spurious attitude discontinuity jumps into sky coordinates.
+- **PROOF:** JAXA Hitomi-MEMO-2016-001 Issue 2.1 (ISAS/JAXA, Sep 20, 2016): Hitomi's 1st pipeline (Jun–Aug 2016) used backward-only Kalman attitude estimation, introducing artificial SKY-coordinate jumps at STT ingress (Crab OBSID 100044010 degraded to 20.6 arcsec when STT unavailable); forward+backward weighted smoothing in the 2nd pipeline (Sep 2016) reduced this error to 9.1 arcsec. ([source](https://heasarc.gsfc.nasa.gov/docs/hitomi/calib/caldb_doc/jaxa_hitomi_memo_2016-001_v21.pdf))
+
+### `SPACE-209` — powered_descent_gnc (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT pair coarse 20% thruster quantization and a fifth non-throttleable center engine with a narrow 500×500 m autonomous lunar landing dispersion target
+- **WHEN:** When autonomous powered descent executes on pre-loaded state targets with sparse sensor updates and zero ground-in-the-loop override
+- **WHY:** Coarse thrust steps and unthrottleable central-engine perturbations amplify trajectory dispersions beyond tight box boundaries while low-cadence velocity/altitude measurements delay corrective feedback past recovery margins.
+- **PROOF:** ISRO Chandrayaan-2 Failure Analysis Committee (FAC) findings (2019, AstrotalkUK / Spacewatch.Global): FAC identified inadequate velocity/altitude/attitude update precision, coarse 20% throttling increments, and a 500×500 m box; Chandrayaan-3 removed the 5th non-throttleable engine, refined throttling to 10% steps, expanded the landing box to 2,400×4,000 m, and raised lander mass from 1,471 kg to 1,726 kg. ([source](https://astrotalkuk.org/tag/india/))
 
 ### `SPACE-052` — contingency_rescue_operations (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT mount an accelerated crew-rescue launch using a sister vehicle before isolating and mitigating the ascent-debris hazard that crippled the stranded vehicle.

@@ -1,9 +1,9 @@
-# Supply Chain & Logistics Operations (`153` walls · `19` code-provable [12.4%] · `134` informal-only · `35` Diamond S3)
+# Supply Chain & Logistics Operations (`161` walls · `19` code-provable [11.8%] · `142` informal-only · `38` Diamond S3)
 
 > Cascading failures, JIT fragility, human factors, CRM & single points of failure  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (73)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
 
 ### `OPS-005` — aviation_accidents (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT assume standard sequenced canopy-then-seat ejection timing remains collision-free during an aerodynamic flat spin.
@@ -107,11 +107,23 @@
 - **WHY:** Smoke, corrosive fumes, and firefighting damage to shared ultrapure water and cleanroom HVAC contaminate intact tools and work-in-process wafers across the entire building, turning a 5% physical burn into a multi-month facility shutdown.
 - **PROOF:** March 19, 2021 Renesas Naka N3 Building (300mm line) Fire (Renesas official update, March 22, 2021): fire from overcurrent plating equipment burned only ~600 m² (~5% of the 12,000 m² cleanroom) and 11 machines (~2% of tools), yet pure-water and AC damage halted N3 at ~¥17B/month loss. ([source](https://www.renesas.com/en/about/press-room/notice-regarding-semiconductor-manufacturing-factory-naka-factory-fire-summary-updates))
 
+### `OPS-203` — warehouse_collateral (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat blank-endorsed port or third-party warehouse receipts as negotiable documents of title in English-law commodity repo agreements
+- **WHEN:** When a commodity repo lender accelerates a forward-sale notice to demand cash repayment for stored metal held in a third-party warehouse without direct warehousekeeper attornment
+- **WHY:** Under Section 29(4) of the UK Sale of Goods Act 1979, goods in third-party custody cannot be legally delivered by blank-endorsing a non-title warehouse receipt without attornment; the lender's failure to deliver good title gives the borrower a complete circuity-of-action defense against paying the repurchase price.
+- **PROOF:** In Mercuria Energy Trading Pte Ltd v Citibank NA [2015] EWHC 1481 (Comm) (22 May 2015), arising from Decheng Mining's 2014 Qingdao port multiple-pledged metal fraud, Mr Justice Phillips rejected Citibank's ~$271M counterclaim because under English law warehouse receipts (unlike LME Warrants) are not documents of title, so blank-endorsed receipts tendered on July 22, 2014 without warehousekeeper attornment failed Sale of Goods Act 1979 s.29(4) delivery. ([source](https://www.legal500.com/intelligence/united-kingdom/corporate-commercial-law/mercuria-v-citi-%E2%80%93-high-court-rules-on-qingdao-warehouse-financing-case))
+
 ### `OPS-184` — hazmat_emergency_response (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER permit emergency responders or local personnel to shut down the sole running locomotive on a parked train without verifying air-independent mechanical securement
 - **WHEN:** Executing fire or mechanical emergency shutdowns on unattended hazmat freight trains parked on or above grades
 - **WHY:** Killing the sole running prime mover to extinguish an engine fire simultaneously terminates the consist's compressed-air source; without verified handbrake-only securement or derails/chocks, responders inadvertently initiate a delayed runaway of hazmat tank cars
 - **PROOF:** TSB Report R13D0054 documented that when an engine fire broke out on the sole running lead locomotive at Nantes, emergency responders and local personnel shut down the engine to extinguish it, cutting air supply and triggering the air-brake bleed-off runaway into Lac-Mégantic. ([source](https://www.tsb.gc.ca/eng/medias-media/fiches-facts/r13d0054/r13d0054-20140819a.html))
+
+### `OPS-207` — customs_classification (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely solely on the free-text cargo description on a Bill of Lading without cross-checking its 8-digit Harmonized System (HS) code against contract purity specifications
+- **WHEN:** When a Bill of Lading states "LME Grade Nickel" or primary cathode in narrative text while declaring a customs HS tariff code for downstream alloys or fabricated articles
+- **WHY:** Trade-finance desks and banks routinely check only the narrative commodity line while ignoring customs tariff digits, allowing shippers to clear low-value stainless steel or scrap through load-port customs under alloy HS codes while borrowing against "Nickel" BLs.
+- **PROOF:** In [2026] EWHC 159 (Comm) ([138]–[139]), UIL's Bills of Lading described LME Grade Nickel on their face while systematically listing HS Code 75089090 ("other articles of nickel and nickel alloy" rather than refined nickel), a mismatch unchallenged by both Trafigura's buy-back operations team and Citibank's $850M repo financing facility. ([source](https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/))
 
 ### `OPS-185` — airline_irregular_operations (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:z3_smt`)
 - **DON'T:** NEVER run aircraft and passenger re-routing optimizers sequentially ahead of crew-legality optimizers without joint feasibility constraints
@@ -395,6 +407,30 @@
 - **WHY:** GPO buyer monopsony price compression forces manufacturers to consolidate into single hyper-efficient mega-plants; a single regional flood or storm then wipes out national clinical supply for nearly a year.
 - **PROOF:** Sept 2024–Aug 2025 Hurricane Helene Baxter IV Fluid Crisis (American Hospital Association, Aug 11, 2025): Hurricane Helene flooded Baxter's Marion, North Carolina facility—which produced 60% of the U.S. IV solution supply—forcing national rationing until FDA ended the 0.9% saline shortage on Aug 8, 2025. ([source](https://www.aha.org/news/headline/2025-08-11-fda-announces-end-iv-saline-solution-shortage))
 
+### `OPS-201` — cargo_weight_freeboard_erosion (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT compute Ro/Ro departure stability and bow freeboard solely from waybill cargo declarations and original builder's lightship tables without physical draught indicators
+- **WHEN:** When high-turnover freight ferries load commercial trucks under tight departure windows and accumulate years of structural refits, paint, and dunnage
+- **WHY:** Systematic 10–13% freight under-declaration on manifests compounded by ~250–270 tonnes of untracked lightship growth silently adds ~0.17 m of mean sinkage, eroding forward freeboard and dropping the critical shallow-water speed at which squat floods open deck doors.
+- **PROOF:** Herald of Free Enterprise (1987, UK Sheen Report Sec. 8.4–8.5): Test-weighing 105 vehicles at Dover revealed actual freight averaged 13% over waybills, and sister ships Pride/Spirit were ~270 tonnes heavier than builder's lightship (102–115 t modifications + ~148 t growth), yielding a 5.85 m departure draught (0.13 m overloaded) vs 5.68 m calculated. ([source](https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf))
+
+### `OPS-204` — warehouse_collateral (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT finance bonded-port metal repos solely against secondary warehouse receipts issued on unverified port-operator "rukudans" without physical lot-level reconciliation
+- **WHEN:** When domestic onshore interest rates sharply exceed offshore USD trade-finance rates and a private trader rapidly scales bonded-port metal repo collateral backed by port receipts
+- **WHY:** Borrowers arbitrage the onshore-offshore rate gap by obtaining duplicate port receipts ("rukudans") over a small physical stockpile, inducing multiple warehousing firms and foreign banks to issue overlapping receipts against phantom metal until authorities lock down the port.
+- **PROOF:** In May/June 2014 at Qingdao and Penglai ports, Decheng Mining exploited cheaper foreign-bank trade finance rates vs. mainland PRC credit by pledging warehouse receipts (issued on port-company "rukudans") multiple times against small quantities of aluminum and copper; Qingdao authorities sealed port warehouses, freezing hundreds of thousands of tons and triggering $271M+ international repo litigation. ([source](https://www.legal500.com/intelligence/united-kingdom/corporate-commercial-law/mercuria-v-citi-%E2%80%93-high-court-rules-on-qingdao-warehouse-financing-case))
+
+### `OPS-205` — trade_finance_fraud (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER execute recurring first-leg purchase and second-leg buy-back commodity trades where sealed containers are never opened or sold through to end customers
+- **WHEN:** When a counterparty repeatedly buys back its own CIF container shipments before port discharge in exchange for a 4%–6% annualized transit-financing margin
+- **WHY:** If the seller repurchases every shipment while containers stay sealed, physical cargo contents are never verified by end buyers; the trade-finance loop degrades into unsecured lending against scrap or empty containers once the counterparty stops buying back.
+- **PROOF:** In Trafigura Pte Ltd v Prateek Gupta & Ors [2026] EWHC 159 (Comm) (30 Jan 2026), Trafigura traded 542 purported LME Grade Nickel cargoes worth ~$3.3B (2019–2022) on CIF transit-financing buy-backs earning ~4.6%–5.75% interest without opening containers; for the 91 Main Trades among 107 disputed cargoes (~$500M paid), containers actually held carbon steel, stainless steel, iron briquettes, or worthless material worth <$10M (~2% recovery). ([source](https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/))
+
+### `OPS-208` — trade_finance_fraud (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER release provisional payment against marine Bills of Lading without verifying original BL issuance and holder uniqueness directly with the ocean carrier
+- **WHEN:** When a seller trades across multiple affiliated entities and routes containerized metal cargoes across multiple ocean carriers (e.g., OOCL, Maersk, Evergreen) under liquidity stress
+- **WHY:** A shipper can procure or forge duplicate BL sets to sell the exact same container twice over to rival buyers; because the carrier delivers exclusively to the holder of the carrier-verified genuine original BL, the second buyer receives zero cargo and total loss.
+- **PROOF:** In [2026] EWHC 159 (Comm) ([5], [353]–[357]), UIL Malaysia Ltd (D3) delivered duplicate OOCL Bills of Lading to both Trafigura ($6,639,926.82 paid) and third-party Hyphen Trading Ltd; OOCL confirmed Trafigura's BLs were invalid and delivered only to Hyphen, alongside 3 Maersk Trades refused for competing BLs and 1 Evergreen Trade (BL EGLV003200283851) seized and auctioned by Shanghai customs. ([source](https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/))
+
 ### `OPS-004` — aviation_accidents (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT allow repetitive ATC radio inquiries to pull crew attention away from flying and diagnosing an aircraft-control or fire emergency.
 - **WHEN:** In-flight loss-of-control or cockpit-fire emergencies while ATC repeatedly requests status updates over the radio.
@@ -443,7 +479,13 @@
 - **WHY:** A Prior Disclosure under 19 U.S.C. § 1592 caps civil penalties, but that protection vanishes irreversibly the instant CBP opens an investigation or receives an EAPA allegation—leaving the business exposed to full statutory penalty multiples.
 - **PROOF:** 19 U.S.C. § 1592 Prior Disclosure rule capping civil penalties only if filed prior to the commencement of a CBP or EAPA investigation. ([source](https://www.strtrade.com/trade-news-resources/str-trade-report/march/cbp-updates-regulations-on-investigating-ad-cv-duty-evasion-claims))
 
-## Tier A — Empirical Failure Modes & Postmortems (76)
+### `OPS-202` — hydrodynamic_squat_bank_effect (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT accelerate an ultra-large container vessel above canal speed limits to counter crosswind drift in a narrow trapezoidal channel without escort tugs
+- **WHEN:** When vessel length (400 m) exceeds the channel's navigable draft/bottom width (121–225 m) during 25–40 knot beam winds and speed exceeds 8.64 knots
+- **WHY:** Squat and asymmetrical bank pressures (bow bank cushion pushing away, stern bank suction pulling toward the near bank) scale roughly with speed squared; boosting RPM to gain rudder lift amplifies bank-sheer torque faster than rudder authority, slingshotting the hull uncontrollably across the canal into the opposite bank.
+- **PROOF:** Ever Given (2021, Panama Maritime Authority Final Report R-026-2021-DIAM): Transiting without the 2 Art. 58 escort tugs required for >170,000 SC.N.T ships in 25–40 kt southerly gusts, pilots raised speed to 12–13.5 kts (48–53 RPM vs 8.64 kt limit); close to the port bank at ~13 kts (07:38 LT), squat and bank suction/cushion violently swung the 400 m hull into the eastern bank at 12 kts (07:41 LT), blocking the Suez Canal for 6 days. ([source](https://gcaptain.com/wp-content/uploads/2023/07/Final-Investigation-Report-Ever-Given-23-March-2021.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (77)
 
 ### `OPS-072` — bullwhip_network_topology (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER widen a supply network hoping to dampen the layer-wise bullwhip effect when market demand comes from the same stationary process.
@@ -540,6 +582,12 @@
 - **WHEN:** When drafting international purchase contracts and assuming the chosen Incoterm governs when legal ownership passes or when invoices become due.
 - **WHY:** Incoterms strictly govern logistics responsibilities, transit risk transfer, and freight/duty cost allocation; they have zero legal effect on transfer of title or payment schedules, leaving parties exposed to ownership disputes, buyer insolvency claims, or payment defaults if a comprehensive sales contract is omitted.
 - **PROOF:** Vanijja | Trade Insights ("Choosing the Right Incoterms 2020", part 2) explicitly warning that Incoterms "absolutely do not transfer the legal ownership of your goods, and they do not establish your final payment deadlines" and must be backed by a comprehensive sales contract. ([source](https://www.youtube.com/watch?v=pDz9gbNiO4o))
+
+### `OPS-206` — trade_finance_fraud (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT waive missing inspection, voyage-duration, or document controls on a financing structure merely because an initial year of "honest" trades exhibited identical anomalies
+- **WHEN:** When a supplier builds a 6–12 month track record of genuine deliveries with skipped inspections, omitted buy-back clauses, and multi-month transit delays before scaling exposure
+- **WHY:** Running honest trades with identical operational red flags conditions operations desks and financing banks to treat missing CoAs, absent inspections, and absurd transit times as benign routine, leaving zero behavioral tripwire when real metal is replaced by worthless material.
+- **PROOF:** In [2026] EWHC 159 (Comm) ([71]–[72]), UIL conducted 27 honest nickel buy-back trades (~8,345 MT, ~$100M) from Oct 2018 to Sept 2019 with no inspections, Malaysia–Shanghai voyages up to 80 days, and >1-year buy-backs; from Oct 2019 onward, Prateek Gupta replicated those identical outward operational characteristics while swapping nickel for scrap and carbon steel across ~$3.3B of trades. ([source](https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/))
 
 ### `OPS-068` — multi_tier_material_consolidation (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:z3_smt`)
 - **DON'T:** NEVER optimize material consolidation within a single supply tier in isolation when managing multi-to-multi tier relationships.

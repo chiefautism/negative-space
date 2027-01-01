@@ -1,9 +1,9 @@
-# Clinical Trials & Medicine (`142` walls · `16` code-provable [11.3%] · `126` informal-only · `28` Diamond S3)
+# Clinical Trials & Medicine (`162` walls · `16` code-provable [9.9%] · `146` informal-only · `41` Diamond S3)
 
 > Terminated Phase 3 trials, FDA drug recalls, surrogate endpoints & biases  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (108)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (121)
 
 ### `BIO-005` — clinical_trial_covariate_adjustment (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use standard unpenalized maximum likelihood estimation in canonical generalized linear models for g-computation covariate adjustment when the sample size or event count is small relative to the number of covariates.
@@ -154,6 +154,66 @@
 - **WHEN:** Collapsed athlete presents to a race medical tent or ED with confusion, vomiting, seizures, or blood sodium <135 mmol/L and standard dehydration protocols call for 0.9% saline.
 - **WHY:** In the presence of persistent exercise-induced non-osmotic AVP secretion, infusing 0.9% saline triggers urinary sodium excretion while the distal nephron retains the infused free water—paradoxically worsening fluid retention and driving serum sodium even lower instead of correcting cerebral edema.
 - **PROOF:** Hew-Butler et al. (Frontiers in Medicine, 2017) warn that IV isotonic saline exacerbates fluid retention and urinary sodium excretion during non-osmotic AVP secretion, whereas 100 mL IV boluses of 3% hypertonic saline every 10 min (up to 950 mL in severe encephalopathy) reversed symptoms with zero reported central pontine myelinolysis complications. ([source](https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/pdf))
+
+### `BIO-214` — local_anesthetic_toxicology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat Local Anesthetic Systemic Toxicity (LAST) cardiac arrest with standard 1 mg epinephrine doses, vasopressin, lidocaine, beta-blockers, or calcium channel blockers
+- **WHEN:** When seizures, ventricular arrhythmias, severe hypotension, or cardiac arrest follow regional nerve block or local anesthetic administration
+- **WHY:** Standard-dose epinephrine (>=1 mcg/kg) and vasopressin elevate afterload, worsen myocardial ischemia, and counteract lipid rescue; lidocaine compounds sodium-channel blockade, while beta-blockers and calcium channel blockers deepen local-anesthetic myocardial depression.
+- **PROOF:** 2020 ASRA LAST Checklist v1.1 (Neal, Neal & Weinberg): explicitly warns "LAST Resuscitation is DIFFERENT from Standard ACLS," capping epinephrine at <1 mcg/kg, banning vasopressin, lidocaine, beta-blockers, and calcium channel blockers, and mandating immediate 20% lipid emulsion (1.5 mL/kg bolus + 0.25 mL/kg/min infusion, max 12 mL/kg). ([source](https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf?sfvrsn=33b348e_2))
+
+### `BIO-216` — immunotherapy_preclinical_translation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on equal target-binding affinity or non-human primate NOAEL (even at 50 mg/kg/week) to clear an immunomodulatory mAb when the target receptor is absent on the animal model's CD4+ effector memory T-cell subset.
+- **WHEN:** Translating first-in-human agonistic or superagonistic biologics from cynomolgus or rhesus macaque safety studies into healthy volunteers.
+- **WHY:** Macaque naive and central memory CD4+ T cells express CD28, creating false reassurance in binding and proliferation assays, while their CCR7- CD4+ effector memory T cells lose CD28 expression—blinding the primate model to massive human CCR7- CD28+ effector memory cytokine release.
+- **PROOF:** In the 2006 TGN1412 disaster (6 healthy recipients critically ill in 12-16 h), cynomolgus macaques tolerated up to 50 mg/kg/week despite equal CD28 affinity; Eastwood et al. (Br J Pharmacol 2010) proved macaque CCR7- CD4+ effector memory T cells lack CD28, whereas human Tem-enriched PBMCs yielded 14.3-16.3% IFN-gamma+ and 49.4-55.4% IL-2+ CD4+ cells vs 0.8-0.9% IFN-gamma+ when Tem-depleted. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2990151/))
+
+### `BIO-221` — cardiology_surrogate_endpoints (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER approve or prescribe a chronic therapy for mortality reduction solely because it normalizes an observational risk biomarker (such as suppressing post-MI premature ventricular complexes) without randomized hard-endpoint survival proof.
+- **WHEN:** Using physiological or electrophysiologic surrogate endpoints to justify chronic preventive pharmacotherapy in post-myocardial infarction or structural heart disease patients.
+- **WHY:** An observational risk marker can be an epiphenomenon of damaged myocardium rather than its causal driver; pharmacologically suppressing the marker with Class IC sodium-channel blockers leaves the reentrant scar intact while inducing lethal proarrhythmia and negative inotropy.
+- **PROOF:** In the NHLBI CAST trial (1989 NEJM preliminary report; Ruskin 1990), encainide and flecainide successfully suppressed >=80% of asymptomatic/mildly symptomatic ventricular premature complexes during open-label titration in post-MI survivors, yet produced a 3.6-fold increase in arrhythmic death compared with placebo across 725 active patients over 10 months. ([source](https://pubmed.ncbi.nlm.nih.gov/2105049/))
+
+### `BIO-223` — cardiovascular_surrogate_endpoints (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat massive favorable shifts in dual lipid surrogates (+72% HDL-C and -25% LDL-C) as de-risking a Phase 3 cardiovascular outcomes trial when the drug elevates systolic blood pressure and perturbs serum electrolytes.
+- **WHEN:** Advancing CETP inhibitors or dual-lipid-modulating small molecules into mega-scale Phase 3 cardiovascular outcome trials.
+- **WHY:** Pharmacologically elevating circulating HDL-C via CETP inhibition does not ensure functional atheroprotection, while off-target mineralocorticoid and pressor toxicities simultaneously drive fatal cardiovascular and non-cardiovascular events that overwhelm any lipid benefit.
+- **PROOF:** In Pfizer's 15,067-patient ILLUMINATE Phase 3 trial (Barter et al., NEJM 2007), torcetrapib + atorvastatin raised HDL-C by 72.1% and lowered LDL-C by 24.9% at 12 months (P<0.001), yet increased systolic BP by 5.4 mm Hg, raised aldosterone/sodium/bicarbonate, lowered potassium (P<0.001), and was halted early for 25% higher major CV events (HR 1.25, P=0.001) and 58% higher all-cause death (HR 1.58, P=0.006). ([source](https://pubmed.ncbi.nlm.nih.gov/17984165/))
+
+### `BIO-224` — off_target_endocrine_toxicity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume that a drug's mortality hazard scales monotonically with its average systolic blood pressure increase (+5.4 mm Hg) or treat small potassium drops (>=0.1 mmol/L) and bicarbonate rises (>0.7 mmol/L) as clinically trivial.
+- **WHEN:** Triaging blood pressure and basic metabolic panel electrolyte shifts in Phase 2/3 cardiovascular trials.
+- **WHY:** When a molecule triggers off-target adrenal steroidogenesis (hyperaldosteronism), mild hypokalemia and metabolic alkalosis mark intracellular and neurohormonal toxicity that drives both CV and non-CV deaths even in patients without large cuff blood-pressure spikes.
+- **PROOF:** In ILLUMINATE (ACC/AHA 2007 summary, N=15,067, median 550 days; CV events 6.2% vs 5.0%, all-cause death 1.2% vs 0.8%, CV death 49 vs 35, non-CV death 40 vs 20), post-hoc analysis showed torcetrapib mortality was paradoxically higher when SBP rose <=2.5 mm Hg than >2.5 mm Hg (1.5% vs 0.9%), and higher with K+ drop >=0.1 mmol/L (1.5% vs 1.0%) or HCO3- rise >0.7 mmol/L (1.5% vs 0.9%). ([source](https://www.acc.org/latest-in-cardiology/clinical-trials/2010/02/23/19/09/illuminate--presented-at-aha-2007))
+
+### `BIO-225` — gene_therapy_viral_vectors (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume that genome-deleted (second- or third-generation E1/E4-deleted) adenoviral vectors eliminate acute systemic immune lethality or guarantee a safety margin by scaling 17-fold below first-generation primate lethal doses.
+- **WHEN:** Scaling systemic or liver-directed adenoviral vector doses into human Phase 1 cohorts based on attenuated vector genomes and non-human primate tolerability.
+- **WHY:** Genome deletions reduce late adaptive T-cell hepatotoxicity in mice, but structural vector capsid proteins alone directly trigger host dendritic cells and macrophages to unleash a fulminant innate inflammatory cytokine cascade within hours of high-dose intravascular delivery.
+- **PROOF:** In Penn's Phase 1 OTCD gene therapy trial (Wilson, Mol Genet Metab 2009), a third-generation adenoviral vector was dosed 17-fold below the first-generation rhesus macaque lethal dose after baboon safety studies showed only transient lab abnormalities, yet subject OTC019 (Jesse Gelsinger) suffered capsid-driven innate immune activation and died of multiorgan failure 98 hours after dosing on Sept 13, 1999. ([source](https://genetics.ucsd.edu/_files/WIlsonOTC.pdf))
+
+### `BIO-227` — transfusion_haemovigilance (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER manufacture FFP or suspend pooled platelet concentrates from untested multiparous female donors without screening for anti-HLA and anti-HNA antibodies.
+- **WHEN:** When blood establishments source plasma-rich components (FFP or platelets, carrying 7-8x higher TRALI risk than RBCs) from previously pregnant donors.
+- **WHY:** Pregnancy alloimmunizes donors against paternal leukocyte antigens; passively transfused anti-HLA and anti-HNA antibodies bind neutrophils sequestered in recipient pulmonary capillaries, triggering lethal non-cardiogenic pulmonary edema (TRALI).
+- **PROOF:** Bolton-Maggs & Cohen (2013, PMC3935404) cite FDA reporting 74 TRALI deaths (37% of 198 deaths, 2008-2012), whereas UK adoption of male-only FFP and platelet-pool plasma (2003) plus female HLA/HNA screening cut suspected TRALI from 36 cases (7 deaths) in 2003 to 11 cases (0 deaths) in 2012. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3935404/))
+
+### `BIO-230` — solid_organ_transplantation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exclude occult viral encephalitis such as LCMV in organ donors solely because neuroimaging shows intracerebral hemorrhage without overt systemic infection.
+- **WHEN:** When multiple recipients from one donor (even a presumed stroke/ICH donor) develop fever, diarrhea, altered mental status, or multiorgan failure early post-transplant.
+- **WHY:** Lymphocytic choriomeningitis virus (LCMV) causes mild or subclinical rodent-borne illness in donors and mimics spontaneous intracranial hemorrhage, yet replicates fulminantly under transplant immunosuppression while leaving avascular cornea recipients uninfected.
+- **PROOF:** CDC MMWR (Mar 21, 2014; mm6311a6) reported the fifth US transplant-associated LCMV cluster (14 prior infected recipients, 11 deaths): an Iowa donor declared brain dead from a large intracerebral hemorrhage on March 24, 2013 transmitted LCMV to liver and both kidney recipients (1 death, 1 graft failure). ([source](https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6311a6.htm))
+
+### `BIO-231` — solid_organ_transplantation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER clear an organ donor dying of presumed stroke or ADEM without investigating chronic non-healing skin plaques or "insect bite" lesions for Balamuthia mandrillaris.
+- **WHEN:** When a soil-exposed donor dies unexpectedly of presumed cerebral infarction or encephalitis alongside a persistent cutaneous plaque.
+- **WHY:** Free-living soil amebae (Balamuthia mandrillaris) disseminate hematogenously from chronic skin lesions into brain and solid organs, mimicking stroke in the donor and causing nearly universally fatal granulomatous amebic encephalitis in immunosuppressed recipients.
+- **PROOF:** CDC MMWR (Sep 17, 2010; mm5936a1) reported a 27-year-old Arizona landscaper who died July 21, 2010 of presumed stroke with a 6-month back skin lesion attributed to an insect bite; his liver (age 56) and kidney-pancreas (age 24) recipients developed Balamuthia encephalitis with MRI ring-enhancing lesions. ([source](https://www.cdc.gov/mmwr/preview/mmwrhtml/mm5936a1.htm))
+
+### `BIO-215` — lipid_emulsion_resuscitation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT substitute propofol for 20% intravenous lipid emulsion in LAST cardiovascular collapse, and restrict propofol to 20 mg increments only if benzodiazepines are unavailable for seizures
+- **WHEN:** When treating LAST-induced seizures or cardiovascular instability and 20% Intralipid is not yet at the bedside
+- **WHY:** Propofol is formulated in only a 10% lipid carrier alongside a potent myocardial depressant; administering large volumes to match a 1.5 mL/kg 20% lipid-sink dose triggers severe hypotension, bradycardia, and refractory cardiac arrest.
+- **PROOF:** 2020 ASRA LAST Checklist v1.1 (Neal et al., ASRA Pain Medicine): specifies 20% lipid emulsion (~100 mL bolus over 2–3 min plus ~250 mL over 15–20 min if >70 kg; max 12 mL/kg), designates benzodiazepines as first-line for seizures, and warns that if only propofol is available it must be restricted to low 20 mg increments. ([source](https://asra.com/news-publications/asra-updates/blog-landing/guidelines/2020/11/01/checklist-for-treatment-of-local-anesthetic-systemic-toxicity))
 
 ### `BIO-007` — clinical_trial_inference (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use unadjusted asymptotic variance estimators for g-computation inference in small-sample or low-event-count randomized clinical trial analyses.
@@ -587,6 +647,24 @@
 - **WHY:** Stripping dietary vitamin K to near zero removes the physiological buffer against minor intake fluctuations, amplifying relative INR volatility and bleeding risk whenever small unrecognized vitamin K pulses occur—whereas steady daily phylloquinone intake (~65–80 µg/day) lets warfarin dosing equilibrate stably.
 - **PROOF:** Booth & Centurelli (Nutr Rev, 1999; PMID 10568341) established that consistent dietary vitamin K intake meeting 65–80 µg/day is the standard practice for stable anticoagulation, while Booth (Nutr Rev, 2010; PMID 20384848) and Lurie et al. (Br J Clin Pharmacol, 2010) highlight randomized trial evidence that dietary vitamin K guidance stabilizes unstable oral anticoagulation beyond CYP2C9/VKORC1 genetics. ([source](https://pubmed.ncbi.nlm.nih.gov/10568341/))
 
+### `BIO-217` — first_in_human_dose_selection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT derive first-in-human starting doses for high-risk immune agonists by dividing animal NOAEL by a large fixed divisor (e.g., 1/500th) or infuse an entire 6-subject cohort at 10-minute intervals without MABEL modeling.
+- **WHEN:** Designing first-in-human starting doses and intra-cohort sentinel dosing intervals for novel mechanism-of-action biological agonists.
+- **WHY:** A 1/500th NOAEL dose can still saturate human target receptors near maximum immunostimulation when animal NOAEL reflects species-specific signaling attenuation, and 10-minute staggered infusions dose every volunteer before the 60-90 minute cytokine cascade presents clinically.
+- **PROOF:** On March 13, 2006 at Northwick Park (TeGenero/PAREXEL), 0.1 mg/kg TGN1412 (1/500th of the 50 mg/kg macaque NOAEL) was infused over 3-6 min every 10 min starting 8:00 AM; all 6 active recipients suffered systemic cytokine storm within 90 min, ARDS/renal failure/DIC within 12-24 h, and 1-2 weeks of multi-organ failure (St. Clair, JCI 2008). ([source](https://dm5migu4zj3pb.cloudfront.net/manuscripts/35000/35382/cache/35382.2-20201218131322-covered-e0fd13ba177f913fd3156f593ead4cfd.pdf))
+
+### `BIO-219` — phase_1_pk_pd_escalation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER advance a multiple-ascending-dose (MAD) cohort to daily doses whose accumulated exposure exceeds the highest tolerated single-ascending-dose (SAD) exposure while omitting daily vital, ECG, physical, and neurological exams on MAD Days 3-9.
+- **WHEN:** Transitioning from SAD to MAD cohorts and scheduling inpatient safety monitoring for CNS-penetrant small molecules.
+- **WHY:** Multi-day drug or metabolite accumulation pushes tissue concentrations past the highest acute SAD exposure around Days 5-6, and skipping mid-week clinical and neurological exams removes the last safety net before irreversible brainstem and hippocampal necrosis occurs.
+- **PROOF:** In Bial/Biotrial's 2016 Rennes Phase 1 trial of BIA 10-2474 (84 HVs; SAD 0.25-100 mg, MAD 2.5-100 mg/d x 10 d planned), no vitals, ECGs, physical exams, or neuro exams were scheduled on MAD Days 3-9 (only 1 lab set on Day 5); at 50 mg/d MAD—whose accumulated exposure likely exceeded 100 mg SAD—5 of 6 active subjects developed bilateral symmetric hemorrhagic lesions in pons and hippocampus on Days 5-6 (1 died, 4 injured; Müller SOT 2016). ([source](https://www.toxicology.org/groups/ss/rsess/doc/BIA_10-2474_background_Lutz%20Mueller.pdf))
+
+### `BIO-229` — solid_organ_transplantation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER procure organs from a donor with acute encephalopathy, dysphagia, or cardiac arrest when the DRAI records an animal scratch or bite within the prior year.
+- **WHEN:** When a donor's Donor Risk Assessment Interview (DRAI) discloses a mammal scratch/bite (e.g., skunk or bat) weeks earlier and donor serum rabies antibody is negative.
+- **WHY:** Rabies patients frequently remain seronegative in serum at brain death while presenting with hallucinations, dysphagia, or cardiac arrest; routine rapid donor screening omits rabies RNA, transmitting fatal silver-haired bat variant rabies to recipients and exposing hundreds of contacts.
+- **PROOF:** CDC MMWR (Dec 4, 2025; mm7439a1) documented an Idaho donor scratched by a skunk ~6 weeks before death whose DRAI noted the scratch and whose day-3 serum was rabies-antibody negative; an Ohio kidney recipient died 51 days post-transplant, 3 cornea grafts were removed, and 46/357 contacts needed PEP. ([source](https://www.cdc.gov/mmwr/volumes/74/wr/mm7439a1.htm))
+
 ### `BIO-016` — interventional_endoscopy_oncology (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not administer Mitomycin C via endoscopic injection into pharyngoesophageal stenosis tissue.
 - **WHEN:** Patients with Esophageal Stenosis, Deglutition Disorders, Head and Neck Neoplasms, or Esophageal Neoplasms receiving endoscopic injection of Mitomycin C for pharyngoesophageal stenosis (NCT03540953).
@@ -653,7 +731,7 @@
 - **WHY:** Polyester-based polyurethane (PE-PUR) sound-abatement foam inside the air path degrades under heat, humidity, and especially ozone cleaning, releasing inhalable black particulates and invisible toxic/carcinogenic VOCs; however, abruptly stopping life-sustaining ventilators without a replacement causes immediate hypoxic fatality.
 - **PROOF:** FDA Class I Recall (June 2021) and April 9, 2024 federal district court Consent Decree impacting 15 million Philips Respironics CPAP, BiPAP, and ventilator devices globally; Philips reported a deceptive 0.03% complaint rate in 2020 prior to FDA section 518(a) testing orders. ([source](https://www.fda.gov/medical-devices/recalled-philips-ventilators-bipap-machines-and-cpap-machines/foam-testing-summary-recalled-philips-ventilators-bipap-machines-and-cpap-machines))
 
-## Tier A — Empirical Failure Modes & Postmortems (31)
+## Tier A — Empirical Failure Modes & Postmortems (38)
 
 ### `BIO-048` — erratum_to_retraction_escalation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat an initial publisher correction or erratum on an image-error paper as a permanent integrity clearance when an author is tied to a federal research misconduct finding.
@@ -672,6 +750,24 @@
 - **WHEN:** When a patient suspects a pharmacy dispensed the wrong drug, prescription, or dosage.
 - **WHY:** Handing back the misfilled medication, packaging, bag, or receipt destroys the physical proof of what the pharmacy actually dispensed, leaving the patient unable to substantiate the error to doctors or in a malpractice case.
 - **PROOF:** MattLaw ('When Pharmacy Gives Wrong Medication, Prescription, or Dosage (Simple Guide)'): warns patients never to give back misfilled medication under any circumstance and to save the unused medication, packaging, bag, and receipt. ([source](https://www.youtube.com/watch?v=weEusW_AZhI))
+
+### `BIO-212` — neuromuscular_pharmacology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER administer succinylcholine for ICU re-intubation after prolonged immobilization or sepsis—even if admission intubation was uneventful or pancuronium precurarization is given
+- **WHEN:** When performing rapid sequence re-intubation in an ICU patient immobilized or septic beyond 48 hours (or with burns >24–48 h or denervation)
+- **WHY:** Prolonged ICU immobility and sepsis induce pan-sarcolemmal upregulation of immature extrajunctional nicotinic acetylcholine receptors; succinylcholine depolarizes the entire muscle membrane at once, causing massive potassium efflux (>8.6 mmol/L within 2 min) that precurarization with non-depolarizers fails to prevent.
+- **PROOF:** 2007 pediatric ICU sepsis report (PMID 17273116): a 16-year-old boy with Klebsiella sepsis had uneventful succinylcholine intubation on Day 1, then on Day 15 re-intubation—despite pancuronium precurarization—developed VF cardiac arrest 2 minutes after succinylcholine as serum K+ surged from 3.19 to 8.64 mmol/L. ([source](https://pubmed.ncbi.nlm.nih.gov/17273116/))
+
+### `BIO-218` — translational_immunology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER extrapolate rodent or non-human primate T-cell activation thresholds and CD4+CD25+FoxP3+ Treg expansion to human dosing when human T cells lack inhibitory CD33-related siglecs or differ in the target binding loop.
+- **WHEN:** Interpreting preclinical efficacy and cytokine data for T-cell costimulatory antibodies tested in rodents or non-human primates.
+- **WHY:** Human T cells lost inhibitory CD33-related siglecs during evolution, lowering their activation threshold relative to macaques, while rat CD28 superagonist JJ316 induces an asymptomatic first wave of T-cell trapping before a second Treg wave—hiding the lethal human first-wave cytokine secretion.
+- **PROOF:** St. Clair (JCI 2008), reviewing Müller et al. (2008) and Nguyen et al. (2006), notes human CD28 differs from macaque CD28 by 4 amino acids including G68E in the C''D superagonist binding loop, human T cells lack inhibitory CD33-related siglecs abundant on NHP T cells, and rat JJ316 triggered 8-24 h lymphopenia via EDG-1 downregulation without cytokine storm. ([source](https://dm5migu4zj3pb.cloudfront.net/manuscripts/35000/35382/cache/35382.2-20201218131322-covered-e0fd13ba177f913fd3156f593ead4cfd.pdf))
+
+### `BIO-226` — gene_therapy_patient_selection (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume pre-existing neutralizing antibody titers (e.g., 1/80 vs 1/20) protect against systemic viral-vector toxicity or enroll minimally symptomatic partial-phenotype adults into high-dose Phase 1 escalation without modeling innate immune amplification.
+- **WHEN:** Setting inclusion criteria, neutralizing antibody thresholds, and disease-severity risk-benefit gates for first-in-human systemic viral vector trials.
+- **WHY:** Pre-existing humoral immunity against natural viral serotypes does not prevent acute bolus capsid toxicity and may amplify innate immune activation in humans, exposing stable adult partial-deficiency volunteers to catastrophic mortality risk absent in preclinical animal models.
+- **PROOF:** Wilson (Mol Genet Metab 2009) documents that in cohort 6 of Penn's OTCD trial, subject OTC018 (19F) had neutralizing antibody (NAB) titer at the 1/20 detection limit and experienced transient fever, whereas OTC019 (18M Jesse Gelsinger, mild adult OTCD) had a 4-fold higher NAB titer (1/80) yet suffered fatal SIRS 98 h post-vector—a disparity NHP and mouse pre-immunization models failed to reproduce. ([source](https://genetics.ucsd.edu/_files/WIlsonOTC.pdf))
 
 ### `BIO-030` — clinical_trial_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT lock a multi-year Phase 3 interventional trial into a rigid protocol without pre-planned adaptive governance to revise comparator or design assumptions when clinical science shifts.
@@ -828,6 +924,30 @@
 - **WHEN:** Patient's serum potassium stays <2.6 mmol/L and blood pressure remains 166–189/87–98 mmHg across days 1–4 of aggressive potassium repletion and calcium-channel-blocker therapy.
 - **WHY:** Ongoing cortisol stimulation of renal mineralocorticoid receptors keeps apical epithelial sodium channels (ENaC) maximally active, routing supplemental potassium straight into urinary excretion and sustaining volume-expanded hypertension until glycyrrhizin is stopped and distal ENaC/MR blockade (e.g., amiloride) is introduced.
 - **PROOF:** Albahlawan et al. (Cureus, Nov 2024; PMC11533832) documented serum K+ stuck at 2.3, 2.5, 2.3, and 2.4 mmol/L with BP 166–189/87–98 mmHg across hospital days 1–4 despite amlodipine and oral/IV K+ replacement, recovering to K+ 3.0–3.4 mmol/L and BP 135/90 mmHg only after stopping licorice and starting amiloride on day 5. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11533832/))
+
+### `BIO-213` — myopathy_succinylcholine_toxicity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER administer succinylcholine to patients with suspected occult pediatric myopathies or acute neuromuscular denervation syndromes such as wound botulism
+- **WHEN:** When inducing anesthesia or intubating pediatric patients with potential occult myopathy or patients with neuroparalytic denervation syndromes
+- **WHY:** Dystrophic sarcolemma and denervated muscle fibers undergo acute rhabdomyolysis and extrajunctional nAChR potassium release immediately upon depolarization, precipitating refractory hyperkalemic cardiac arrest and fatal anoxic encephalopathy.
+- **PROOF:** 2004 pediatric myopathy report (PMID 15567650) & 2000 wound botulism report (PMID 10773516): an 11-year-old boy with undiagnosed myopathy suffered severe rhabdomyolysis and hyperkalemic cardiac arrest after succinylcholine, requiring emergency ECMO and dying 11 days later of ischemic brain injury. ([source](https://pubmed.ncbi.nlm.nih.gov/15567650/))
+
+### `BIO-220` — preclinical_safety_signal_triage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER waive metabolite toxicology solely because peripheral plasma metabolites represent ~1% of parent drug or dismiss transient MAD prodromes (blurred vision) when primate toxicology showed high-dose medulla axonal dystrophy.
+- **WHEN:** Evaluating SAD PK linearity, lower-cohort AE logs, and metabolite safety thresholds prior to authorizing higher MAD escalations in CNS trials.
+- **WHY:** Low plasma abundance (~1%) hides CNS tissue accumulation of long-half-life active metabolites, while saturating clearance (nonlinear AUC/t1/2) amplifies inter-individual exposure so transient visual or autonomic prodromes at low MAD doses foreshadow catastrophic brainstem injury at the next step.
+- **PROOF:** In the 2016 BIA 10-2474 investigation (Kaur et al. 2016), 2 volunteers in the 10 mg MAD cohort had two 10-30 min episodes of blurred vision dismissed as irrelevant, cynomolgus monkeys at 100 mg/kg/24 h showed medulla oblongata axonal dystrophy, SAD PK showed nonlinear AUC and rising half-life at 40-100 mg, and 5 of 9 plasma metabolites (~1% of parent) escaped mandatory tox testing despite 3 matching parent FAAH potency and persisting 14 days in animals. ([source](https://www.jpharmacol.com/article/j-pharmacol-pharmacother-7-3-120.pdf))
+
+### `BIO-222` — clinical_trial_epidemiology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on large uncontrolled or short-term pre-approval safety databases (>3,000 patients) to rule out chronic lethal drug hazard when excess mortality accumulates continuously in a low-baseline-risk randomized population.
+- **WHEN:** Assessing long-term mortality risk of ion-channel-active drugs before expanding chronic prescribing beyond severely symptomatic cohorts.
+- **WHY:** In heterogeneous non-randomized safety databases, drug-induced deaths are masked by high background disease mortality; only randomization against placebo exposes continuous hazard accumulation over months in moderately ill survivors whose untreated risk was actually low.
+- **PROOF:** Ruskin (1990) and ACC CAST records (2,309 enrolled post-MI patients with >=6 VPDs/h, mean EF 40%) show >3,000 prior database patients revealed no proarrhythmic signal, yet CAST's placebo arm had low mortality (95% 1-yr survival; 96% arrest-free) while encainide/flecainide dropped 1-yr survival to 90% (P=0.0006) and arrest-free survival to 93% (P=0.003), yielding CV mortality RR 2.5 (95% CI 1.7-8.5). ([source](https://www.acc.org/latest-in-cardiology/clinical-trials/2010/02/23/18/58/cast))
+
+### `BIO-228` — transfusion_haemovigilance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER infuse room-temperature platelet concentrates without bacterial risk-mitigation (diversion, screening, or pathogen reduction) given rapid skin-flora growth at 20-24C.
+- **WHEN:** When apheresis or pooled platelets stored at ambient 20-24C agitation near expiration are released for thrombocytopenic patients.
+- **WHY:** Unlike cold-stored red cells, 20-24C platelet storage permits exponential proliferation of skin commensals introduced at venipuncture, turning trace initial contamination into lethal septic shock upon infusion.
+- **PROOF:** Bolton-Maggs & Cohen (2013, PMC3935404) cite FDA 2008-2012 fatality data showing 21 deaths from microbial infection (11% of 198 deaths), of which 13/21 (61.9%) were caused by platelets, while UK universal leucodepletion (1999) virtually eliminated TAGvHD despite 877 non-irradiated reports. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3935404/))
 
 ### `BIO-137` — heavy_metal_prodromal_symptom_recognition (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT continue twice-daily application of a topical skin cream after experiencing unexplained vomiting and diarrhea accompanied by a piercing metallic taste and tongue burning.

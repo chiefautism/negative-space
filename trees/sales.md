@@ -1,4 +1,4 @@
-# B2B Sales, Pricing & Revenue Architecture — Experience Tree (`212` walls · `28` Diamond S3)
+# B2B Sales, Pricing & Revenue Architecture — Experience Tree (`215` walls · `28` Diamond S3)
 
 > **Regime A — Metric Exists (Winning by Design Bowtie + David Skok SaaS Unit Economics)**  
 > **Backbone:** `Awareness / ICP → Outbound → Discovery → Demo / POC → Pricing & Packaging → Negotiation & Close → Commit→Onboard Handoff → Retention & Expansion`  
@@ -13,11 +13,11 @@
 | **3. Discovery, Multi-Threading & Qualification** | SQL→Opp %, Economic-Buyer Access %, Forecast Accuracy | **15** | 3 | 0 | 15 |
 | **4. Demo, POC, Free Trial & Enterprise Product Fit** | POC Win Rate %, Sales Cycle Days, Technical Sign-Off | **16** | 1 | 0 | 16 |
 | **5. Pricing Architecture, Packaging & Unit Economics** | ACV, Gross Margin %, LTV/CAC, Bracket Economics | **51** | 12 | 2 | 49 |
-| **6. Negotiation, Discounting, Procurement & Comp** | Close Rate %, Realized Discount %, Cash Upfront % | **48** | 7 | 3 | 45 |
-| **7. Sales→CS Handoff (Leaky Knot) & Time-to-Impact** | TTFV Days, First-Value Attainment %, 90-Day Churn | **8** | 1 | 0 | 8 |
+| **6. Negotiation, Discounting, Procurement & Comp** | Close Rate %, Realized Discount %, Cash Upfront % | **49** | 7 | 3 | 46 |
+| **7. Sales→CS Handoff (Leaky Knot) & Time-to-Impact** | TTFV Days, First-Value Attainment %, 90-Day Churn | **10** | 1 | 0 | 10 |
 | **8. Retention, Churn, Expansion & Cash-Flow Scaling** | NRR %, Logo Retention %, CAC Payback Months | **32** | 4 | 7 | 25 |
 
-**STPA Failure Distribution:** `OMITTED`=53 · `WRONG-REGIME`=115 · `BAD-TIMING`=20 · `OVERDONE`=24
+**STPA Failure Distribution:** `OMITTED`=55 · `WRONG-REGIME`=116 · `BAD-TIMING`=20 · `OVERDONE`=24
 
 ---
 
@@ -780,7 +780,7 @@
 - **WHY:** Low-price variable buyers refuse discovery conversations and clog support demanding immediate password resets, whereas paid experts on higher plans readily hop on phone calls to discuss requirements that directly inform your product and marketing roadmap.
 - **PROOF:** Patrick McKenzie (patio11) reporting Dave at Server Density's contrast between cooperative $99-$499 plan experts and hostile variable-pricing password-reset tickets. ([source](https://www.kalzumeus.com/2012/08/13/doubling-saas-revenue/))
 
-## 6. Negotiation, Discounting, Procurement & Comp (`48` walls · `7` Diamond S3)
+## 6. Negotiation, Discounting, Procurement & Comp (`49` walls · `7` Diamond S3)
 > **Target / Criterion:** Close Rate %, Realized Discount %, Cash Upfront %
 
 ### `SALES-106` — brokerage_fee_pass_through (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
@@ -902,6 +902,12 @@
 - **WHEN:** Selling high-ticket masterminds, workshops, or training courses in person at hotels, convention centers, or restaurants
 - **WHY:** 16 CFR Part 429 extends beyond door-to-door sales to rented hotel rooms and explicitly covers training courses >=$130 regardless of business-building intent; omitting dual cancellation forms and oral notice voids 'no-refund' clauses and prevents the 3-business-day cancellation clock from expiring.
 - **PROOF:** 16 CFR Part 429 (FTC Cooling-Off Rule) covers temporary-location sales >=$130 explicitly including 'courses of instruction or training', requiring 2 cancellation forms, oral notice, and full refunds within 10 days. ([source](https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help))
+
+### `SALES-304` — sales_comp_and_revenue_recognition (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER tie sales and pre-sales variable compensation to up-front recognized license revenue and current-period cash collected on deals requiring post-sale engineering.
+- **WHEN:** When closing enterprise software contracts that require substantial post-signature modification, bundled workarounds, or informal side promises to become usable.
+- **WHY:** Up-front commission incentives push reps to exaggerate product capabilities, bundle mismatched modules, and hide customization commitments in side letters; under GAAP, licenses needing intense modification preclude up-front recognition and trigger SEC fraud restatements.
+- **PROOF:** SEC v. i2 Technologies, Inc. (Litigation Release No. 18741, 2004): comp tied to up-front recognized revenue drove undocumented side agreements and customization over 1998–Q3 2002, misstating ~$1B of license revenue ($44M via barter) and yielding a $10M SEC civil penalty. ([source](https://www.sec.gov/enforcement-litigation/litigation-releases/lr-18741))
 
 ### `SALES-035` — Enterprise Procurement & Contract Compliance (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
 - **DON'T:** DO NOT pool client-specific custom vendor quotes and negotiated offer terms across customers as collective negotiation leverage without auditing client NDA restrictions first.
@@ -1071,7 +1077,7 @@
 - **WHY:** A plain 'why now?' prompts rationalized excuses to wait, whereas contrasting them with peers who procrastinate and fail (e.g., executives who keep delaying and never get promoted) triggers identity distancing that drives immediate action.
 - **PROOF:** Jeremy Miner ('9 Minute Training To Destroy Any Sales Objection'): Miner asks 'Why not push it down the road like a lot of executives do who end up never fixing their health and never get promoted?' calling it an 'identity frame' that forces the prospect to distance themselves from failing peers. ([source](https://www.youtube.com/watch?v=mDWUpuumAuo))
 
-## 7. Sales→CS Handoff (Leaky Knot) & Time-to-Impact (`8` walls · `1` Diamond S3)
+## 7. Sales→CS Handoff (Leaky Knot) & Time-to-Impact (`10` walls · `1` Diamond S3)
 > **Target / Criterion:** TTFV Days, First-Value Attainment %, 90-Day Churn
 
 ### `SALES-214` — saas_pricing_software_gtm (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
@@ -1103,6 +1109,18 @@
 - **WHEN:** Scoping multi-million-dollar enterprise SaaS or ERP deployments where the buyer refuses to adapt foundational accounting or inventory policies.
 - **WHY:** Forcing bespoke architecture onto a standardized platform creates compounding technical debt, upgrade breakage, and unmaintainable complexity across every downstream module; after years of sunk cost, the buyer abandons the rollout entirely and blames vendor delivery.
 - **PROOF:** In the Lidl & SAP "eLWIS" postmortem (2011–2018), Lidl abandoned its SAP for Retail HANA rollout after 7 years and ~€500 million ($580M+) in sunk costs because SAP valued inventory at retail price while Lidl insisted on purchase-price accounting—triggering fatal over-customization before reverting to legacy systems. ([source](https://www.panorama-consulting.com/lidl-erp-failure/))
+
+### `SALES-305` — field_sales_adoption (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
+- **DON'T:** NEVER greenlight a global field-sales software rollout solely because back-end IT tests pass while front-end daily workflows penalize part-time or distributed sellers.
+- **WHEN:** When deploying new order-management or tablet/mobile sales interfaces to distributed, part-time, or commission-only selling networks.
+- **WHY:** Part-time sellers face near-zero switching costs to quit; burdensome daily order-entry workflows trigger immediate active-rep attrition that collapses top-of-funnel distribution capacity even while back-end SAP servers operate without errors.
+- **PROOF:** Avon Canada SAP Order Management pilot (Dec 2013 SEC 8-K): CEO Sheri McCoy confirmed the technology platform "worked well," yet daily process friction drove a "steep drop in the active representative count," forcing Avon to halt global rollout and take a $100M–$125M writedown. ([source](https://www.informationweek.com/it-leadership/avon-pulls-plug-on-125-million-sap-project))
+
+### `SALES-306` — phantom_impact_detection (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
+- **DON'T:** NEVER rely on green telemetry health scores (high logins, many active users, low support tickets) as proof of renewal safety without neutral buyer interviews.
+- **WHEN:** When forecasting enterprise renewals from product usage dashboards, NPS pulse surveys, and post-churn CRM dropdowns entered by account owners.
+- **WHY:** Accounts that decide to churn often maintain automated or shallow usage while stopping support tickets altogether; CRM dropdowns misclassify stalled implementations and broken integrations as "budget," blinding retention teams until T-30 days.
+- **PROOF:** Clozd / Reputation case study (2026): Reputation's highest-scoring "green" accounts (low tickets, high usage, many active users) canceled 30–60 days before renewal; 50+ neutral Clozd interviews revealed top-scoring accounts were already planning to leave. ([source](https://www.clozd.com/blog/understanding-customer-churn-and-retention-strategies))
 
 ### `SALES-127` — invoicing_and_scope_discipline (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
 - **DON'T:** DO NOT omit delivered hours or extra labor from a client invoice as an unmentioned goodwill discount.

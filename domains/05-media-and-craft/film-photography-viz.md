@@ -1,9 +1,9 @@
-# Film, Photography & Data Viz (`157` walls · `9` code-provable [5.7%] · `148` informal-only · `15` Diamond S3)
+# Film, Photography & Data Viz (`163` walls · `9` code-provable [5.5%] · `154` informal-only · `16` Diamond S3)
 
 > 180-degree rule, rolling shutter, moiré, metamerism & colorblind charts  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (24)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `VIS-080` — copyright_claim_assignment_standing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely on after-the-fact photographer assignment agreements that transfer only the right to sue on already-accrued infringement claims to cure a licensing agency's lack of copyright standing.
@@ -143,13 +143,19 @@
 - **WHY:** Low-resolution slide boxes strip causal links, units, and uncertainty caveats as notes climb organizational hierarchy, allowing reassuring Level-1 headlines to mask fatal out-of-bounds extrapolations buried in Level-4 sub-bullets.
 - **PROOF:** Edward Tufte's The Cognitive Style of PowerPoint (2006) and CAIB Report Vol. 1 (August 2003, pp. 191, 201) show Boeing's 3 reports (28 slides, 97 words/slide, 6 bullet levels) hid a 640x out-of-test-bounds debris hit (1920/3 in³) under an optimistic "Conservatism" headline before Columbia's Feb 1, 2003 breakup killed 7 crew. ([source](https://concetticontrastivi.org/wp-content/uploads/2021/10/tufte-thecognitive-styleofpowerpoint.pdf))
 
+### `VIS-252` — live_television_rehearsal_and_standards_clearance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sign off on broadcast standards clearance from dress rehearsals where headline talent or dancers perform without actual show costumes and tearaway rigging.
+- **WHEN:** Program Practices monitors inspect multi-act live halftime or award show run-throughs days before air while final wardrobe fittings and breakaway alterations remain unmounted.
+- **WHY:** Tearaway garments, fasteners, and finale choreography changes interact physically with scripted cues only under full costumed blocking; inspecting un-costumed rehearsals leaves producers blind to wardrobe failure modes until live air.
+- **PROOF:** Ahead of the Feb 1, 2004 Super Bowl XXXVIII Halftime Show, CBS/MTV/NFL reviewed two Jan 29 run-throughs where Janet Jackson was not in costume, and MTV learned only on game morning of dancers' tearaway cheerleading outfits for "I wanna take my clothes off"—missing the post-rehearsal Jackson/Timberlake "costume reveal" stunt (FCC 06-19, ¶ 21 & fn 84, 2006). ([source](https://docs.fcc.gov/public/attachments/FCC-06-19A1.pdf))
+
 ### `VIS-154` — cinematography_interview_lighting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT position a B-camera at the matching opposite angle of incidence to your key light (e.g., 45° key light opposite a 45° B-camera).
 - **WHEN:** When setting up a secondary camera angle on an interview subject lit by a directional key light.
 - **WHY:** Matching incident and reflection angles bounce direct specular glare straight into the B-camera lens, creating harsh reflections and clipping facial skin highlights that do not appear in the A-cam wide shot.
 - **PROOF:** Mark Bone ('perfect skin tones in davinci resolve') detailing an on-set mistake from his documentary where placing the B-cam at 45° opposite a 45° light caused harsh reflections and clipped highlights on the subject. ([source](https://www.youtube.com/watch?v=aqHl-tjUjcE))
 
-## Tier A — Empirical Failure Modes & Postmortems (122)
+## Tier A — Empirical Failure Modes & Postmortems (127)
 
 ### `VIS-123` — color_management (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER execute RGB Mixer channel-remapping matrices in an unmanaged gamma space or with "Preserve Luminance" enabled when simulating protanopia.
@@ -168,6 +174,12 @@
 - **WHEN:** When designing interactive analytics workflows or evaluations that conflate visual slope estimation with visual slope verification.
 - **WHY:** Empirical testing demonstrates that human accuracy for visually validating a displayed regression slope (accepting a shown line) is lower than accuracy for visually estimating a slope (fitting a line to points), even though both suffer from steep-slope bias.
 - **PROOF:** Beware of Validation by Eye: Visual Validation of Linear Trends in Scatterplots (Experiment 1 comparing visual estimation vs visual validation accuracy) ([source](http://arxiv.org/abs/2407.11625v2))
+
+### `VIS-253` — live_award_broadcast_stage_management (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT stage full duplicate sets of live-broadcast award envelopes on opposite stage wings without immediate post-presentation extraction of the unused counterpart envelope.
+- **WHEN:** Stagehands on both wings hold complete duplicate backup stacks of winner envelopes during rapid sequential live broadcast category handoffs.
+- **WHY:** When a category envelope is opened from one wing, its identical duplicate remains physically indistinguishable in the opposite wing's active pile; any distraction during back-to-back handoffs causes presenters to receive the already-awarded category's backup envelope on live television.
+- **PROOF:** At the 89th Academy Awards on Feb 26, 2017, PwC stationed two accountants (Martha Ruiz and Brian Cullinan) on opposite stage wings with duplicate envelope sets; after Ruiz handed out Best Actress (Emma Stone, La La Land) from stage right, Cullinan drew the unretired Best Actress backup envelope from his stage-left pile for Best Picture, causing La La Land to be announced live before Moonlight was corrected on air (Time, Feb 27, 2017). ([source](https://time.com/4684973/oscars-wrong-best-picture-explanation/))
 
 ### `VIS-042` — lunar_telephoto_exposure_blur (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER use long night-landscape exposures (>= 0.8-1 second at 400mm) or dark-sky metering to photograph the moon.
@@ -348,6 +360,30 @@
 - **WHEN:** Wrapping multi-year film or design productions where exhausted teams prefer kudos and want to move on.
 - **WHY:** Static templates prompt teams to game the ritual and recycle comfortable praise, hiding structural bottlenecks unless varied formats, forced positive/negative symmetry, and hard rework counts challenge subjective impressions.
 - **PROOF:** Catmull (HBR R0809D, 2008) observes that after A Bug's Life, later Pixar postmortems degraded because teams gamed repeated formats to avoid unpleasant truths, prompting Pixar to vary formats, require 5-do-again / 5-don't-repeat lists, and track quantitative rework rates. ([source](https://stem.elearning.unipd.it/pluginfile.php/197858/mod_folder/content/0/Catmull%20(2008)%20how%20Pixar%20fosters%20collective%20creativity.pdf))
+
+### `VIS-248` — vfx_pipeline_capex_and_rd (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT bury multi-month proprietary simulation R&D and render-farm hardware scaling inside single-project per-shot pricing without dedicated engineering milestones.
+- **WHEN:** A director mandates unprecedented CG physics (such as wet CG fur interacting with dynamic 3D ocean water) requiring new software tooling prior to shot production.
+- **WHY:** Compute upgrades, RAM, render farms, and R&D engineers incur upfront fixed deficits before billable shot delivery begins; at-cost shot bids leave zero retained earnings to amortize CapEx and R&D when studio slates contract.
+- **PROOF:** Rhythm & Hues spent a year of multi-office R&D across LA, Mumbai, Hyderabad, Kuala Lumpur, Vancouver, and Kaohsiung to build proprietary wet-fur/water tech for 2012's Life of Pi while working at cost; 21 VFX companies closed or filed bankruptcy between 2003 and 2013 (SYFY WIRE / TheWrap, 2014–2024). ([source](https://www.syfy.com/syfy-wire/life-of-pi-changed-the-vfx-industry-forever))
+
+### `VIS-249` — studio_insolvency_and_labor_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER execute abrupt mass studio layoffs days before filing Chapter 11 protection without provisioning for statutory 60-day federal WARN Act notice liability.
+- **WHEN:** A cash-strapped VFX vendor runs down liquidity while negotiating emergency studio DIP financing and cuts domestic headcount immediately prior to petitioning the bankruptcy court.
+- **WHY:** Terminating covered domestic staff without the mandatory 60-day statutory notice converts projected payroll savings into immediate class-action back-pay claims, compounding litigation just as the debtor seeks court approval for survival loans.
+- **PROOF:** Days before filing Chapter 11 on Feb 13, 2013 and securing an interim $17M loan from Universal and 20th Century Fox, Rhythm & Hues abruptly laid off 250 L.A. employees, triggering a federal 60-day WARN Act class-action suit filed Feb 15, 2013 by 16-year employee Thomas Capizzio (LA Times, 2013). ([source](https://www.latimes.com/entertainment/la-xpm-2013-feb-15-la-et-ct-rhythm-hues-20130215-story.html))
+
+### `VIS-250` — film_tax_incentives_and_corporate_structuring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT award state or municipal studio-development grants to a newly formed debt-free shell entity without covenants barring post-award merger into an indebted parent.
+- **WHEN:** An established VFX brand rejected by formal state grant underwriters incorporates a clean-balance-sheet local subsidiary and lobbies executives or legislators for a special budget proviso.
+- **WHY:** Merging the subsidized local entity back into the cash-burning parent diverts job-creation grant liquidity to stave off legacy loan defaults, leaving municipal bondholders exposed and shuttering the new facility when parent lenders foreclose.
+- **PROOF:** After Enterprise Florida rejected its initial application over $35M+ in 2005–2008 parent losses, Digital Domain secured a $20M 2009 Florida budget proviso and $62M in county/city backing ($39M Port St. Lucie bonds + $10M cash), merged with its indebted California arm, defaulted on a $35M Tenor Capital loan, laid off 320 Port St. Lucie workers, and filed Chapter 11 in Sept 2012 (Courthouse News / TheWrap, 2014). ([source](https://www.courthousenews.com/florida-claims-filmmakers-defrauded-it/))
+
+### `VIS-251` — studio_capital_structure_and_auditing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on unqualified annual audit opinions or recent IPO proceeds as solvency proof when a VFX studio carries institutional death-spiral debt covenants.
+- **WHEN:** A post-IPO effects house posts widening quarterly losses ($14.8M–$39.1M) while relying on private institutional bridge loans to fund studio expansion.
+- **WHY:** Death-spiral financing arrangements let institutional lenders accelerate debt and force an expedited bankruptcy auction once equity collapses, wiping out public shareholders and facility jobs within months of a clean audit.
+- **PROOF:** Six months after auditor SingerLewak delivered a clean audit opinion (following unqualified opinions in 2009–2011) and 10 months after its Nov 2011 NYSE IPO at $8.50/share, Digital Domain Media Group fell to $0.55, defaulted on a $35M Tenor Capital-led loan, filed Chapter 11 in Sept 2012 ($205M assets vs $214M liabilities), and sold core assets for $15M–$30.2M (LA Times / Courthouse News / AWN, 2012–2014). ([source](https://www.latimes.com/business/la-xpm-2012-sep-12-la-fi-ct-digital-domain-20120912-story.html))
 
 ### `VIS-041` — snow_flash_background_contrast (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT use on-axis camera flash to photograph falling snow when aiming downward at the ground or shooting against a close background.

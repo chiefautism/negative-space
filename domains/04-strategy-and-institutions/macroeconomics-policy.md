@@ -1,9 +1,9 @@
-# Macroeconomics & Public Policy (`108` walls · `28` code-provable [25.9%] · `80` informal-only · `24` Diamond S3)
+# Macroeconomics & Public Policy (`127` walls · `32` code-provable [25.2%] · `95` informal-only · `33` Diamond S3)
 
 > Price controls, hyperinflation, Dutch disease, Jevons/Peltzman & Lucas critique  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (69)
 
 ### `ECON-056` — social_choice_universal_domain (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:lean4_math`)
 - **DON'T:** NEVER replace Universal Domain with a single free-triple domain condition when proving Arrow-style impossibility theorems.
@@ -40,6 +40,24 @@
 - **WHEN:** Evaluating financial innovation, market completion, or welfare effects of new derivative contracts in multi-good economies with incomplete risk sharing.
 - **WHY:** In a second-best incomplete-markets economy, First Welfare Theorem guarantees do not hold; expanding trading opportunities changes endogenous wealth distributions and future spot prices, which can worsen every agent's equilibrium terms of trade simultaneously.
 - **PROOF:** Oliver Hart (1975, Journal of Economic Theory, 'On the Optimality of Equilibrium when the Market Structure is Incomplete', cited in HHS incomplete-markets dissertation): constructed an explicit general-equilibrium counterexample where adding a new security alters future spot-commodity prices via pecuniary externalities so severely that all agents are strictly worse off in the new equilibrium. ([source](https://ex.hhs.se/dissertations/222004-FULLTEXT01.pdf))
+
+### `ECON-161` — virtual_ecology_faucet_drain (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER tie creature respawn budgets to a closed-loop world resource pool without an active item-decay drain on crafted derivatives.
+- **WHEN:** When players repeatedly harvest a base creature resource solely to grind crafting skill points and hoard or drip-sell the resulting finished goods.
+- **WHY:** In a strict conservation-of-mass resource pool, raw materials converted into finished goods stay locked in player inventories until consumed or destroyed; skill-grinding players hoard low-velocity goods, driving the world's central resource pool to zero and halting creature spawns.
+- **PROOF:** Origin Systems Ultima Online alpha/beta (1996-1997, lead designer Raph Koster; launched Sept 26, 1997): players killed sheep en masse to tailor "zillions of shirts" for crafting skill advancement and hoarded them, draining the central bank of wool so no new sheep could spawn (documented in Zach Simpson's "In-Game Economics of Ultima Online"). ([source](https://www.raphkoster.com/games/snippets/did-players-destroy-the-uo-ecology/))
+
+### `ECON-163` — p2e_dual_tokenomics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER tie an uncapped reward token's primary burn sink exclusively to minting immortal, non-depreciating NFTs required for player onboarding.
+- **WHEN:** When circulating NFTs exceed the per-player onboarding threshold (>3.5 Axies per holder vs 3 required) and secondary floor prices drop below breeding cost.
+- **WHY:** Without a permanent NFT destruction ("burn") sink, the NFT stock grows monotonically; once secondary-market resale satisfies new entrants cheaper than breeding, breeding volume collapses—simultaneously destroying the sole reward-token burn sink and ~90% of protocol fee inflows.
+- **PROOF:** Sky Mavis Axie Infinity (Oct 31, 2021, Naavik report): total Axies reached ~8.4M (~3.5 per holder vs 3 needed to play), driving Axie USD floor prices down >75% over 3 months; secondary transfers rose while new breeding fell, starving both the SLP burn sink and the Community Treasury (~19M AXS / ~$2.5B, ~90% from breeding fees). ([source](https://www.deconstructoroffun.com/blog/axie-infinity-deconstruction))
+
+### `ECON-164` — monetary_policy_sinks (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT raise the utility-token burn cost of an optional crafting or breeding sink to fight token inflation after asset floor prices have fallen below mint cost.
+- **WHEN:** When daily minting exceeds burning (>2x) because secondary NFT floor prices fell >50% and players stop minting new NFTs.
+- **WHY:** Increasing the utility-token burn price of an optional minting action when the resulting NFT trades below cost makes minting negative-EV; rational actors abstain entirely rather than pay higher burn fees, causing total daily burns to fall further instead of absorbing excess supply.
+- **PROOF:** Sky Mavis Axie Infinity (Sept 23, 2021, Naavik / Deconstructor of Fun): to curb exponential SLP oversupply, Sky Mavis raised SLP breeding costs by an average of +66% (while lowering AXS per breed from 2 to 1); daily newly bred Axies failed to recover and the SLP mint/burn imbalance worsened. ([source](https://www.deconstructoroffun.com/blog/axie-infinity-deconstruction))
 
 ### `ECON-018` — monetary_policy (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT charge positive interest on central-bank base-money loans while keeping the monetary base fixed and withholding central-bank net interest profits from fiscal or public circulation.
@@ -107,6 +125,36 @@
 - **WHY:** Moving a vehicle that falls short of the passenger-car target but exceeds the truck target from the car fleet into the light-truck fleet mathematically raises the reported average fuel economy of both fleets at once, fueling an SUV and light-truck boom.
 - **PROOF:** Anderson, Fischer, Parry & Sallee (2010, NBER WP 16370, p. 3 & fn. 4) showed US CAFE rules set cars at 27.5 mpg vs. light trucks at 16-22.5 mpg, enabling automakers to raise reported averages for both fleets simultaneously by redesigning mid-efficiency passenger cars onto truck frames. ([source](https://www.nber.org/system/files/working_papers/w16370/w16370.pdf))
 
+### `ECON-149` — ldi_collateral_loops (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER isolate leveraged liability-hedging vehicles in siloed legal wrappers with multi-day trustee approval lags away from parent pension assets
+- **WHEN:** When leveraged duration funds rely on manual trustee sign-off to transfer cash collateral from parent balance sheets while daily variation margin is due before market open
+- **WHY:** Even when consolidated sector solvency is sound (debt at 15–20% of total assets), balance-sheet segmentation forces the stand-alone leveraged vehicle toward technical default on repo/swap margin calls before parent cash arrives, triggering self-reinforcing gilt fire sales.
+- **PROOF:** Bank of England Bank Underground (2024) on the Sept 2022 UK LDI crisis: LDI debt was only 15–20% of the combined LDI-pension sector balance sheet (£300B LDI assets), yet siloed LDI collateral & trustee lags forced £25B in gilt sales within 5 weeks (30% in the first 5 days), causing a ~7% gilt fire-sale discount and half of the total gilt price drop. ([source](https://bankunderground.co.uk/2024/07/26/what-caused-the-ldi-crisis/))
+
+### `ECON-150` — central_bank_backstops (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on bank-intermediated central bank repo facilities alone to resolve a non-bank financial institution (NBFI) collateral fire sale
+- **WHEN:** When commercial banks face balance-sheet and leverage-ratio constraints while NBFIs need urgent cash against stressed collateral during a sovereign bond selloff
+- **WHY:** Banks hoard balance-sheet capacity during stress and decline to intermediate central-bank repo liquidity to leveraged non-banks, leaving only direct central-bank market-maker-of-last-resort asset purchases able to break the fire-sale loop.
+- **PROOF:** IMF/SUERF Policy Brief No. 790 (2024) on the Oct 10, 2022 BoE Temporary Expanded Collateral Repo Facility (TECRF): despite expanding eligible collateral through Nov 10 to help banks lend to LDI funds, bank take-up remained minimal because post-GFC capital/leverage rules constrained bank intermediation, whereas direct BoE gilt purchases totaled £19.3B. ([source](https://www.suerf.org/publications/suerf-policy-notes-and-briefs/putting-out-the-nbfire-lessons-from-the-uks-liability-driven-investment-crisis/))
+
+### `ECON-152` — bank_duration_risk (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER omit Economic Value of Equity (EVE) duration metrics from a bank board Risk Appetite Statement in favor of 12-month Net Interest Income ramps
+- **WHEN:** When a bank funds rapid deposit growth with long-dated fixed-rate MBS/Treasuries while board risk limits measure only short-horizon NII rate ramps
+- **WHY:** Short-horizon NII metrics make a duration-mismatched bank appear "asset-sensitive" and profitable during early rate hikes while hiding multi-billion-dollar present-value equity erosion captured by EVE until unrealized losses overwhelm capital.
+- **PROOF:** Federal Reserve SVB Review (April 28, 2023): SVBFG's board Risk Appetite Statement tracked only a 12-month down-100 bps NII ramp and excluded EVE, leaving the full board unaware of years of EVE limit breaches as the FOMC hiked from 0–0.25% (March 2022) to 4.75–5% (March 2023) while SVB grew from $71B to >$211B assets (2019–2021). ([source](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf))
+
+### `ECON-155` — bank_liquidity_runs (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a >150% Liquidity Coverage Ratio (LCR) as run-proof without deducting High-Quality Liquid Assets encumbered by intraday payment systems and CCP margin calls
+- **WHEN:** When a bank with elevated LCR experiences rating downgrades or social-media solvency rumors alongside rising intraday payment and CCP margin postings
+- **WHY:** Traditional 30-day LCR outflow assumptions underestimate 24/7 digital wealth-management run speeds, while payment networks and CCPs simultaneously demand HQLA collateral pledges that lock up liquidity buffers mid-run.
+- **PROOF:** FSB 2023 Bank Failures Report (Oct 10, 2023): Credit Suisse held a 180% LCR and CHF 230B HQLA as of Sept 2022, yet suffered CHF 12–15B/day social-media-driven outflows in Oct 2022 and a second run starting March 15, 2023 where HQLA was rapidly depleted by payment and CCP posting requirements, forcing CHF 50B in SNB ELA/liquidity activation. ([source](https://www.fsb.org/uploads/P101023.pdf))
+
+### `ECON-158` — fx_reserve_accounting (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER evaluate a central bank's currency-peg defense capacity using headline gross FX reserves without netting off-balance-sheet forward and swap commitments
+- **WHEN:** When a central bank intervenes heavily via forward FX swaps to defend a peg without disclosing encumbered forward dollar delivery obligations alongside spot reserves
+- **WHY:** Forward intervention hides reserve burn temporarily while creating a hard cliff of future dollar delivery obligations; once market participants discover net usable reserves are near zero, speculative runs exhaust remaining spot liquidity within days.
+- **PROOF:** Bank of Thailand Tom Yam Kung report & RiskHub 1997 crisis review: while Thailand reported $30.9B in gross reserves in June 1997 (down from $37.2B–$38.7B in 1996), BoT had committed $23.4B–$24B in 12-month forward FX obligations, leaving only $2.85B–$2.9B in usable net reserves and forcing the July 2, 1997 baht float (collapsing from 24.5 to 56.1 THB/USD by Jan 1998). ([source](https://www.bot.or.th/en/our-roles/special-measures/Tom-Yum-Kung-lesson.html))
+
 ### `ECON-005` — econometrics_difference_in_differences (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do NOT apply unweighted standard difference-in-differences estimation when pre-intervention outcome trends diverge between intervention and comparison groups; reweight on pre-intervention outcome trends instead.
 - **WHEN:** Observational difference-in-differences studies where pre-intervention outcome trajectories indicate a potential violation of the parallel trends assumption.
@@ -160,6 +208,12 @@
 - **WHEN:** Applying Gibbard-Satterthwaite impossibility to binary referenda, non-surjective rules, or one-dimensional ideological/spatial policy spaces.
 - **WHY:** Restricting the domain to single-peaked rankings eliminates Condorcet cycles, and restricting the range to two outcomes removes the third alternative needed for the inductive dictatorship step, allowing genuinely strategy-proof democratic rules.
 - **PROOF:** Allan Gibbard (1973) & Mark Satterthwaite (1975) theorem proofs (University of Pittsburgh CS1699 notes): the impossibility requires a surjective range of at least three alternatives and unrestricted linear-order domain; with two alternatives simple majority rule is strategy-proof and non-dictatorial, and on single-peaked domains the Median Voter rule is strategy-proof. ([source](https://people.cs.pitt.edu/~kirk/CS1699Fall2014/gibbard-sat.pdf))
+
+### `ECON-166` — p2e_dual_tokenomics (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER distribute a fixed daily token emission pool via dynamic pro-rata sharing across live active earners without an absolute per-user emission ceiling.
+- **WHEN:** When active user participation declines during a downturn while fixed per-minute pool quotas continue distributing tokens to remaining live earners.
+- **WHY:** Dynamic pro-rata pooling creates an inverse supply feedback loop: as users churn out in a bear cycle, the fixed pool divides among fewer active farmers, increasing each remaining seller's per-minute payout and maintaining relentless spot sell pressure when buy demand is weakest.
+- **PROOF:** STEPN (FSL) GMT earning module (enabled Sept 28, 2022; FinDaS May 2025 tokenomics review): GMT (6B cap) splits daily pools 40% Classic / 60% Rainbow with 1-minute dynamic pro-rata settlement and no individual earning cap; when participation drops in downcycles, per-user GMT emissions rise while 18M GMT/month (0.3%) unlocks continue. ([source](https://www.findas.org/tokenomics-review/the-tokenomics-of-gmt))
 
 ### `ECON-001` — capital_taxation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT tax nominal capital gains without indexing the cost basis for inflation.
@@ -323,7 +377,49 @@
 - **WHY:** Denied-car drivers substitute toward high-mileage cruising taxis or multi-car household vehicles rather than subways and buses, wiping out predicted emissions reductions despite near-universal police compliance and 48-hour impound penalties.
 - **PROOF:** Lucas Davis (2017, Scientific Reports / PMC5289101) evaluated Mexico City's July 5, 2008 Saturday expansion of 'Hoy No Circula' (initially covering 2.3M weekday vehicles)—which ex-ante models predicted would cut Saturday emissions by 15%+—and found virtually zero discernible reduction across eight major pollutants and no increase in subway, bus, or light-rail ridership. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5289101/))
 
-## Tier A — Empirical Failure Modes & Postmortems (52)
+### `ECON-151` — central_bank_backstops (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT impose rigid short expiry cliff-edges on emergency market-functioning backstops before underlying fiscal shocks or NBFI recapitalization resolve
+- **WHEN:** When sovereign yields resume climbing days after an emergency purchase backstop launches and dealers pre-position for the announced end date
+- **WHY:** Market participants front-run the expiry cliff-edge by accelerating sales before the backstop closes, neutralizing initial stabilization unless either fiscal credibility is restored or backstop scope and daily capacity are expanded.
+- **PROOF:** BoE Quarterly Bulletin (Nov 2023) & SUERF Policy Brief No. 790 (2024): after the BoE's Sept 28, 2022 intervention initially cut 30-year gilt yields >100 bps, yields resumed climbing Sept 30–Oct 12 as markets feared the pre-set Oct 14 expiration cliff-edge, forcing the BoE to double daily limits (£5B to £10B on Oct 10) and add index-linked gilts (Oct 11, buying £7.2B linkers + £12.1B conventionals) until the Oct 14–17 fiscal reversals. ([source](https://www.bankofengland.co.uk/quarterly-bulletin/2023/2023/financial-stability-buy-sell-tools-a-gilt-market-case-study))
+
+### `ECON-153` — bank_liquidity_modeling (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT resolve internal EVE or liquidity stress-test limit breaches by loosening deposit-duration or outflow model assumptions instead of de-risking the balance sheet
+- **WHEN:** When ALM or treasury committees respond to persistent EVE or ILST limit breaches by recalibrating deposit-beta or deposit-stickiness assumptions upward during a tightening cycle
+- **WHY:** Rising policy rates actually shorten deposit duration as depositors migrate to higher-yielding money funds; cosmetic model tweaks erase red flags on dashboards while leaving real duration and liquidity shortfalls unaddressed.
+- **PROOF:** Federal Reserve SVB Review (April 28, 2023): after EVE breached limits, SVBFG lengthened assumed deposit duration in April 2022 without removing balance-sheet risk; after repeatedly failing Reg YY Internal Liquidity Stress Tests (ILST) from July 2022, management weakened ILST assumptions in Oct 2022 to cut modeled liquidity needs, months before failing in March 2023. ([source](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf))
+
+### `ECON-154` — bank_contingency_funding (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat untested central bank Discount Window lines as live contingency funding without pre-positioned collateral and regular operational draw tests
+- **WHEN:** When a bank lists central bank Discount Window borrowing in its Contingency Funding Plan without annual live operational tests or pre-pledged securities/loan pools
+- **WHY:** Collateral valuation haircuts, pledge-transfer bottlenecks, and operational settlement cutoffs cannot be resolved within a 24-hour electronic run window, stranding solvent-looking assets while wire queues drain cash to zero.
+- **PROOF:** Federal Reserve SVB Review (April 28, 2023): SVBFG did not test its capacity to borrow at the Federal Reserve Discount Window in 2022 and lacked appropriate prepositioned collateral and operational arrangements when $42B fled on March 9, 2023 and $100B queued for March 10. ([source](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf))
+
+### `ECON-159` — currency_peg_defense (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER combine offshore foreign-currency banking windows (like BIBF) and sterilized FX intervention with a quasi-fixed peg over domestic real-estate credit booms
+- **WHEN:** When short-term external debt exceeds usable FX reserves while sterilized intervention keeps domestic rates above foreign funding costs under a rigid peg
+- **WHY:** Sterilization widens the carry spread and accelerates unhedged short-term FX borrowing into illiquid local assets (currency + maturity double mismatch), so any subsequent devaluation instantly turns currency shock into systemic borrower insolvency and banking collapse.
+- **PROOF:** Bank of Thailand Tom Yam Kung report: 1992–1993 BIBF liberalization under a ~25 THB/USD peg swelled external debt to $109.3B (65% short-term, reserves/short-term debt 70.4%), while BoT bond sterilization raised domestic rates and pulled in more hot money until current-account deficits hit $14B (~8% of GDP); the July 1997 float forced closure of 56 of 58 suspended finance companies as real-estate NPLs hit 52.3%. ([source](https://www.bot.or.th/en/our-roles/special-measures/Tom-Yum-Kung-lesson.html))
+
+### `ECON-160` — sovereign_bank_nexus (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER permit a central bank to recycle commercial banks' customer USD deposits into high-yield central bank swaps and sovereign Eurobonds to defend an unsustainable peg
+- **WHEN:** When commercial banks offer above-market USD deposit rates funded solely by central bank swap premiums while sovereign debt and current-account deficits widen
+- **WHY:** The central bank-bank-sovereign nexus turns ordinary retail dollar deposits into subordinated claims on an insolvent sovereign; once new dollar inflows stall, sovereign default wipes out bank equity multiples times over and forces de facto deposit freezes.
+- **PROOF:** World Bank B5 PID (April 2024) & Lebanon Public Finance Report (Aug 2022): Banque du Liban's financial-engineering operations funneled commercial bank USD deposits into BdL/sovereign exposures to mask persistent deficits until inflows reversed in 2019; Lebanon's March 2020 default on ~$30B Eurobonds triggered >$75B in banking-sector losses (~4x GDP), freezing dollar deposits, shrinking nominal GDP from $52B to $18B (2023), and crashing LBP 98% to 140,000/USD. ([source](https://documents1.worldbank.org/curated/en/099041124092526719/pdf/P181623178903407187061e79ae6699195.pdf))
+
+### `ECON-162` — p2e_dual_tokenomics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume play-to-earn utility token emissions will cycle into internal progression sinks when player acquisition is driven by wage-arbitrage scholarships.
+- **WHEN:** When over 50% of active wallets belong to rent-sharing "scholars" in lower-wage regions whose daily goal is cashing out utility tokens to fiat.
+- **WHY:** Scholars treat gameplay as shift labor rather than consumption: instead of burning earned utility tokens on breeding or upgrades, they dump daily net earnings onto external DEX pools to pay living expenses and sponsor splits, locking the mint-to-burn ratio persistently above 2:1.
+- **PROOF:** Sky Mavis Axie Infinity (2021, Naavik / Deconstructor of Fun analysis): 60-65% of ~2.35M Axie holders were scholars (55% Philippines, 65-70% SEA) paying ~30% sponsor fees; SLP minting reached 100-200M/day vs 50-100M/day burned (mint/burn ratio ~2.5 and rising), crashing SLP from $0.30-$0.35 peaks to $0.05-$0.10. ([source](https://www.deconstructoroffun.com/blog/axie-infinity-deconstruction))
+
+### `ECON-167` — virtual_wealth_inequality (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER model virtual-economy money velocity or wealth distribution assuming inactive player stockpiles circulate, decay, or face carrying taxes like fiat capital.
+- **WHEN:** When virtual items and currency in dormant accounts experience zero spoilage, storage fees, or taxation while top-decile accounts hold >85% of total wealth.
+- **WHY:** Unlike real-world economies where mortality transfers estates and holding costs force capital deployment, MMO wealth sits untouchable in dormant wallets—locking >80% of value in illiquid items, driving extreme Gini concentration (0.90-0.97), and creating latent-supply overhang if veterans return.
+- **PROOF:** CCP Games EVE Online Tranquility snapshot (July 26, 2020; Brenton Hooper, DiGRA 2020): All Players held 15.847 Quadrillion ISK (82.65% in items, 17.35% in ISK) with a Gini of 0.97 (top decile 98.26%; Activated Players >=20h Gini 0.90, top decile 85.34% vs global Gini 88.5), while inactive player wealth suffers zero decay or taxation. ([source](https://dl.digra.org/index.php/dl/article/download/1187/1187/1184))
+
+## Tier A — Empirical Failure Modes & Postmortems (55)
 
 ### `ECON-058` — minimum_wage_low_skill_tax_coexistence (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER pair a binding pre-tax minimum wage with a positive tax rate on low-skilled labor when participation drives labor supply.
@@ -366,6 +462,12 @@
 - **WHEN:** When environmental regulations grant bonus efficiency credits to dual-fuel or flex-fuel hardware rather than metered alternative fuel consumption
 - **WHY:** Automakers cheaply equip inefficient sedans and SUVs with flex-fuel hardware to earn artificial mpg credits (treating vehicles as running 50% on ethanol) while drivers fill up on regular gasoline at normal stations, increasing net petroleum consumption.
 - **PROOF:** A 2002 joint DOT/DOE/EPA report to Congress (cited in Alliance to Save Energy Fact Sheet & NBER WP 16370) found 1.2 million dual-fuel vehicles on US roads vs. only 5,236 alternative refueling sites out of 176,000 gas stations, concluding that extending the 1988 Alternative Motor Fuels Act credit through 2008 would increase US petroleum use by 1.2 billion gallons per year. ([source](https://fbaum.unc.edu/lobby/_107th/126_CAFE_Standards_2/Organizational_Statements/ATSE/ATSE_Increasing_Automobile_Fuel_Efficiency.htm))
+
+### `ECON-156` — currency_peg_defense (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER defend an overvalued currency peg with steep emergency policy-rate hikes while the domestic economy is locked in a balance-sheet recession
+- **WHEN:** When domestic real interest rates are already contractionary and domestic equities rally during an emergency rate-hike announcement intended to defend a currency floor
+- **WHY:** Markets recognize the rate defense is time-inconsistent because punitive rates will bankrupt domestic mortgage and corporate borrowers, signaling imminent capitulation and accelerating speculative selling rather than deterring it.
+- **PROOF:** RiskHub analysis of Bank of England Nov 1992 Quarterly Bulletin on Black Wednesday (Sept 16, 1992): with the UK in recession, raising MLR from 10% to 12% at 11:00 am and announcing 15% at 2:15 pm left sterling pinned at its DM 2.7780 floor while the FTSE 100 rallied +8.3 points, forcing ERM suspension at 7:30 pm, reversal back to 10%, and a ~£3.3B UK Treasury loss. ([source](https://riskhub.org/blogs/the-1992-black-wednesday-currency-crisis))
 
 ### `ECON-048` — systemic_risk_and_forecasting (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do NOT apply Central Limit Theorem or thin-tailed statistical models to forecast outcomes in internet-connected, interdependent systems.
@@ -636,6 +738,18 @@
 - **WHEN:** When environmental rationing grants compliance exemptions solely to newer or higher-priced equipment tiers
 - **WHY:** Affluent households purchase exempt newer cars or multi-car pairs and drive more frequently, while lower-income commuters—who drive older cars fewer miles—cannot afford replacement capital and absorb disproportionate mobility, fine, and bribe burdens.
 - **PROOF:** Case-study evaluation of Mexico City's 'Hoy No Circula' new-car exemptions (UTA Open Educational Resource Green Transport Ch. 5; Davis 2017 PMC5289101) documented that exempting newer fuel-efficient models enabled wealthier residents to replace vehicles and drive more often while disproportionately burdening low-income owners of older vehicles. ([source](https://uta.pressbooks.pub/oertgreentransport/chapter/chapter-5-case-study-iii-car-bans-in-mexico-city/))
+
+### `ECON-157` — currency_peg_defense (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a multilateral currency grid as stable when the anchor central bank tightens for domestic inflation shocks and political referendums threaten monetary union
+- **WHEN:** When an anchor currency appreciates sharply against the USD due to asymmetric domestic policy while neighboring pegs begin devaluing ahead of treaty or election risk
+- **WHY:** Satellite pegs import the anchor's tight monetary stance and external overvaluation simultaneously, triggering sequential speculative contagion across every member lacking domestic political tolerance for higher unemployment.
+- **PROOF:** RiskHub analysis of 1992 ERM crisis: Bundesbank post-reunification tightening drove USD to an all-time low of DM 1.3860 (Sept 2, 1992), dragging sterling to $2.0090 despite UK recession; after Denmark rejected Maastricht (June 2), Finland broke its ECU peg (Sept 8), Sweden hit 75% marginal rates (Sept 9), and Italy devalued 7% (Sept 12–13) ahead of France's Sept 20 vote, sterling broke on Sept 16 after >$160B in European official DM sales. ([source](https://riskhub.org/blogs/the-1992-black-wednesday-currency-crisis))
+
+### `ECON-165` — p2e_dual_tokenomics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER zero out base reward emissions for low-MMR or entry-tier participants via sudden patch cutoffs in a capital-gated play-to-earn economy.
+- **WHEN:** When high onboarding costs (~40% of a target region's monthly salary) force low-capital entrants to rely on entry-tier rewards to cover daily wages or sponsor splits.
+- **WHY:** Because all players start at 1200 MMR and entry-tier rosters lose to veteran teams, stripping all rewards below 800 MMR traps bottom-bracket players in zero-yield labor and pushes active scholars below local minimum wages, triggering sudden sentiment collapse and churn.
+- **PROOF:** Sky Mavis Axie Infinity (Aug 10 & Oct 29, 2021, Naavik report): Season 18 halved Daily Quest (50->25 SLP) and PvE Adventure (100->50 SLP) caps, and Patch 1.1.1 (Oct 29, 2021) stripped all SLP from accounts below 800 MMR (from 1200 start), pushing low-MMR 20-Energy scholars below the $7.03/day Philippine minimum wage. ([source](https://www.deconstructoroffun.com/blog/axie-infinity-deconstruction))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

@@ -1,9 +1,9 @@
-# Antitrust, Patents & Trademarks (`113` walls · `0` code-provable [0.0%] · `113` informal-only · `42` Diamond S3)
+# Antitrust, Patents & Trademarks (`136` walls · `0` code-provable [0.0%] · `136` informal-only · `50` Diamond S3)
 
 > Pre-filing disclosure destroying patents, genericide, naked licensing & GPL  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (94)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (113)
 
 ### `IP-054` — anda_filing_willful_infringement (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER predicate a claim or finding of willful patent infringement under 35 U.S.C. § 271(e)(2) solely on a generic drugmaker's filing of an Abbreviated New Drug Application (ANDA).
@@ -238,6 +238,48 @@
 - **WHEN:** Drafting employee, founder, faculty, or contractor invention-assignment agreements governing future patentable discoveries
 - **WHY:** Under Federal Circuit FilmTec precedent affirmed in Stanford v. Roche, 'agrees to assign' creates only an equitable promise to transfer rights later, leaving legal title with the inventor—so any subsequent present-tense 'hereby assigns' instrument immediately conveys ownership to a third party and leaves nothing left for the original employer.
 - **PROOF:** Board of Trustees of the Leland Stanford Junior University v. Roche Molecular Systems, Inc., 563 U.S. 776 (2011): Dr. Mark Holodniy's Stanford agreement used 'agree[s] to assign', whereas his Cetus access agreement used 'will assign and do[es] hereby assign', vesting legal title in Cetus (acquired by Roche) and stripping Stanford of standing on three HIV-assay patents. ([source](https://supreme.justia.com/cases/federal/us/563/776/))
+
+### `IP-176` — eu_gun_jumping_standstill (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER close an M&A transaction on the unilateral legal conclusion that a regulator's asserted call-in jurisdiction is ultra vires while an in-depth review and standstill obligation remain active
+- **WHEN:** When a competition authority opens a formal Phase II or call-in merger investigation and triggers a statutory standstill obligation, even below turnover thresholds
+- **WHY:** Closing before clearance constitutes an intentional standstill breach that immediately triggers interim hold-separate orders, mandatory structural divestment upon prohibition, and penalties up to 10% of worldwide group turnover regardless of whether the underlying jurisdictional theory is ultimately overturned years later.
+- **PROOF:** Illumina/GRAIL (2021–2023): Illumina closed its acquisition of GRAIL in August 2021 during an active EU Merger Regulation Article 22 review; on July 12, 2023, the European Commission fined Illumina the statutory 10% maximum of €432 million ($480M) after prohibiting the deal in September 2022 and ordering divestment. ([source](https://www.davispolk.com/insights/client-update/european-commission-imposes-highest-ever-gun-jumping-fine-may-2026))
+
+### `IP-180` — algorithmic_hub_and_spoke (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER train shared commercial pricing models on active or under-12-month-old nonpublic competitor data or model sub-state geographic pricing effects
+- **WHEN:** When configuring machine-learning training pipelines and geographic feature engineering for multi-tenant B2B pricing or revenue-management software
+- **WHY:** Training ML models on fresh nonpublic competitor transaction feeds or hyper-local submarket parameters bakes live rival pricing signals directly into model weights, perpetuating illegal price alignment even after runtime competitor data sharing is disabled.
+- **PROOF:** U.S. v. RealPage DOJ Proposed Consent Judgment (Nov. 24, 2025): Required RealPage to cease training models on active lease data, age backward-looking nonpublic training data by at least 12 months, prohibit geographic effect modeling narrower than state level, and accept a court-appointed compliance monitor. ([source](https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and))
+
+### `IP-187` — patent_on_sale_bar (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER execute a confidential commercial supply, license, or distribution contract for a drug or product formulation more than one year before filing a patent application on the assumption that NDA secrecy or SEC redactions shield it from the AIA on-sale bar.
+- **WHEN:** When a company negotiates upfront-payment licensing, exclusive supply, or distribution agreements during clinical or prototype development prior to provisional patent filing.
+- **WHY:** The Supreme Court held that adding "or otherwise available to the public" in the 2011 America Invents Act (35 U.S.C. §102(a)(1)) did not alter the settled meaning of "on sale"; a commercial sale to a third party bound by confidentiality still invalidates patents filed over one year later even when press releases and SEC Form 8-K exhibits redact the claimed dosage or formulation.
+- **PROOF:** In Helsinn Healthcare S.A. v. Teva Pharmaceuticals USA, Inc., 586 U.S. 123 (Jan. 22, 2019), Helsinn signed 2001 license and supply-and-purchase agreements with MGI Pharma (disclosed via a redacted Form 8-K) for 0.25 mg and 0.75 mg palonosetron nearly two years before its Jan. 30, 2003 provisional filing; a unanimous 9-0 Supreme Court affirmed the Federal Circuit (855 F.3d 1356) invalidating U.S. Patent No. 8,598,219 (filed May 2013 for 0.25 mg in 5 ml). ([source](https://www.law.cornell.edu/supremecourt/text/17-1229))
+
+### `IP-188` — patent_on_sale_bar (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat physical prototype fabrication or actual "reduction to practice" as the start of the one-year U.S. patent filing grace period once engineering drawings are specific enough to enable manufacture and a commercial offer is made.
+- **WHEN:** When engineers circulate detailed CAD or engineering drawings to vendors or customers for quoting or purchase orders before a working physical unit is built.
+- **WHY:** Under Pfaff's two-prong §102 test, an invention is "on sale" without physical reduction to practice as soon as it is (1) the subject of a commercial offer for sale and (2) "ready for patenting" via drawings or descriptions sufficiently specific to enable a person skilled in the art to practice the invention.
+- **PROOF:** In Pfaff v. Wells Electronics, Inc., 525 U.S. 55, 67-68 (1998), as reaffirmed in Helsinn Healthcare S.A. v. Teva Pharmaceuticals USA, Inc., 586 U.S. 123 (2019), the Supreme Court held that a commercial offer for sale paired with enabling engineering drawings—before physical reduction to practice—placed the invention "on sale" under §102 and invalidated patent rights filed more than one year later. ([source](https://www.law.cornell.edu/supremecourt/text/17-1229))
+
+### `IP-189` — patent_on_sale_bar (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER contract with a third-party manufacturer for secret commercial stockpiling of a newly designed component more than one year before filing a patent application under the belief that upstream supplier sales are exempt.
+- **WHEN:** When an inventing company orders pre-launch inventory builds or stockpiles custom-tooled units from a contract manufacturer more than 12 months before patent filing.
+- **WHY:** Federal Circuit precedent recognizes no "supplier exception" to §102: secret sales to a commercial stockpiler and an inventor's own prior commercial use kept secret from the public both trigger the statutory bar once the one-year critical date passes, permanently destroying patent rights.
+- **PROOF:** Cited in Helsinn v. Teva, 586 U.S. 123, 130 (2019), Special Devices, Inc. v. OEA, Inc., 270 F.3d 1353, 1357 (Fed. Cir. 2001) invalidated patent claims based on secret sales for commercial stockpiling, and Woodland Trust v. Flowertree Nursery, Inc., 148 F.3d 1368, 1370 (Fed. Cir. 1998) held an inventor's secret prior commercial use bars patentability. ([source](https://www.law.cornell.edu/supremecourt/text/17-1229))
+
+### `IP-194` — double_patenting_pta (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow patentably indistinct continuation patents carrying Patent Term Adjustment (PTA) to expire after a zero-PTA family member without filing terminal disclaimers or securing §121 safe harbor.
+- **WHEN:** When a patent family sharing a common priority ancestor includes one member with zero USPTO Patent Term Adjustment (PTA) and later continuation members awarded PTA days.
+- **WHY:** Unlike §156 Patent Term Extensions (PTE) for regulatory delay, Obviousness-Type Double Patenting (ODP) is measured *after* adding §154(b) PTA; an un-adjusted sibling or parent therefore becomes an invalidating ODP reference against every later-expiring, patentably indistinct PTA-extended family member unless a terminal disclaimer was filed.
+- **PROOF:** In In re Cellect, LLC, 81 F.4th 1216 (Fed. Cir. 2023) (rehearing denied Jan. 2024), the Federal Circuit affirmed PTAB ex parte reexamination invalidation of four PTA-extended Cellect patents for obviousness-type double patenting over Cellect's earlier-expiring, zero-PTA '036 reference patent in the same family. ([source](https://www.sternekessler.com/app/uploads/2024/02/In-re-Cellect.pdf))
+
+### `IP-196` — trademark_genericide (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER market a patented compound to B2B intermediaries under its technical name while allowing retail consumers to learn only the trademarked brand name without a plain generic descriptor.
+- **WHEN:** When a patented drug or specialty material is sold to compounders or OEMs under a chemical name while downstream packages reach consumers bearing only the brand name.
+- **WHY:** Courts divide the market between trade professionals and end buyers: even when chemists, druggists, and physicians still recognize the trademark as a single source, failing to educate retail consumers on a generic alternative forfeits retail exclusivity once the underlying patent expires.
+- **PROOF:** In Bayer Co. v. United Drug Co., 272 F. 505 (S.D.N.Y. 1921), Judge Learned Hand ruled that "Aspirin" (registered May 5, 1899; patent issued Feb. 27, 1900 and expired Feb. 27, 1917) entered the public domain at retail—allowing competitors to sell bottles of 50 or fewer tablets directly to consumers labeled "Aspirin" while enjoining B2B sales to chemists and physicians. ([source](https://cyber.harvard.edu/metaschool/fisher/domain/tmcases/bayer.htm))
 
 ### `IP-046` — covenant_not_to_sue_fee_survival (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume that executing a stipulation of covenant not to sue and withdrawing patent infringement claims will moot an accused infringer's pending counterclaims for conspiracy to commit fraud or attorney's fees under 35 U.S.C. § 285.
@@ -569,7 +611,79 @@
 - **WHY:** CLAs marketed as patent-troll shields grant the controlling vendor unilateral legal authority to relicense community-authored code overnight to restrictive source-available terms, trapping downstream adopters in emergency forks or compliance violations.
 - **PROOF:** Safeguard Commercial OSS License Shift analysis (2018-2024): corporate CLAs enabled MongoDB (Oct 2018 -> SSPL), Elastic (Jan 2021 -> SSPL/Elastic), HashiCorp (Aug 10, 2023 -> BSL 1.1 for Terraform/Vault/Consul), and Redis Ltd. (March 20, 2024 -> SSPL/RSALv2) to unilaterally abandon OSI licenses without contributor consent. ([source](https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis))
 
-## Tier A — Empirical Failure Modes & Postmortems (18)
+### `IP-178` — algorithmic_hub_and_spoke (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ingest competitors' nonpublic, real-time lease, transaction, or concession data into a shared third-party pricing engine at runtime
+- **WHEN:** When deploying or subscribing to commercial revenue-management or dynamic yield software used simultaneously by horizontal competitors in local markets
+- **WHY:** Pooling nonpublic competitor pricing and occupancy data into a common algorithmic intermediary transforms software optimization into a Sherman Act Section 1 hub-and-spoke conspiracy, satisfying the concerted-action requirement without any direct executive-to-executive communication.
+- **PROOF:** United States v. RealPage, Inc., No. 1:24-cv-00710 (M.D.N.C., DOJ Nov. 24, 2025 proposed consent judgment) & In re RealPage MDL No. 3071: Competing multifamily landlords pooled nonpublic lease data into RealPage's runtime software, resulting in DOJ enforcement barring runtime use of nonpublic competitor data and over $350M in class-action settlements. ([source](https://www.justice.gov/opa/pr/justice-department-requires-realpage-end-sharing-competitively-sensitive-information-and))
+
+### `IP-179` — algorithmic_hub_and_spoke (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on software recommendations being labeled "non-binding" or on occasional manual price overrides to insulate algorithmic pricing from Section 1 liability
+- **WHEN:** When defending or structuring a shared pricing platform where users retain nominal authority to reject suggested rates or interact with vendor pricing advisors
+- **WHY:** Federal courts reject the non-binding shield whenever horizontal competitors knowingly feed confidential data into a shared tool that lifts price floors, and vendor nudging or price-drop suppression features establish concerted alignment without requiring 100% rate acceptance.
+- **PROOF:** In re RealPage, Inc., Rental Software Antitrust Litigation (No. II), MDL No. 3071 (M.D. Tenn.) & U.S. v. RealPage (2025): Courts denied motions to dismiss despite defendants' claims that property managers frequently rejected rates, holding deliberate pooling of sensitive data to lift market price floors actionable; RealPage's Nov. 2025 DOJ consent decree banned features limiting price drops. ([source](https://qpwblaw.com/federal-courts-redefine-horizontal-collusion-for-algorithmic-pricing-what-the-realpage-settlements-mean-for-corporate-risk/))
+
+### `IP-181` — hsr_preclosing_coordination (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER cede a competitively won customer contract back to an acquisition target or agree not to bid against each other on live RFPs before the HSR waiting period expires
+- **WHEN:** When merging horizontal competitors hold overlapping customer bids or transition plans for contracts won prior to deal signing
+- **WHY:** Reassigning won contracts to the target or messaging "don't want to both be bidding" during merger talks prematurely extinguishes independent rivalry and transfers operational control in violation of 15 U.S.C. § 18a, incurring daily civil penalties and 10-year compliance monitorships.
+- **PROOF:** U.S. v. Legends Hospitality Parent Holdings, LLC, No. 1:24-cv-5927-JPC (S.D.N.Y. Aug. 9, 2024 Competitive Impact Statement): During the Dec. 7, 2023–May 29, 2024 HSR waiting period for its $2.35B ASM Global deal, Legends let incumbent ASM retain operations at a California arena Legends won in May 2023 and coordinated North Carolina RFPs, paying a $3.5M civil penalty (under the $51,744/day statutory cap). ([source](https://www.justice.gov/atr/media/1377266/dl))
+
+### `IP-183` — labor_market_collusion (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enter bilateral "no-cold-call" or non-solicitation gentlemen's agreements with competing employers outside a narrowly tailored, ancillary commercial collaboration
+- **WHEN:** When senior executives or technical recruiters seek to stop engineering attrition by reaching informal recruiting truces with peer firms
+- **WHY:** Even absent explicit wage fixing, bilateral no-cold-call agreements among employers competing for specialized talent constitute unlawful Section 1 labor-market allocation that suppresses salary discovery and triggers massive treble-damages class actions.
+- **PROOF:** In re High-Tech Employee Antitrust Litigation (N.D. Cal., 2011–2015): Following 2010 DOJ civil enforcement over CEO-level no-cold-call emails (including Steve Jobs and Eric Schmidt), Apple, Google, Intel, and Adobe paid $415M (after Judge Lucy Koh rejected $324.5M) alongside $20M from Intuit, Pixar, and Lucasfilm to settle claims by 64,000+ tech employees. ([source](https://www.saverilawfirm.com/our-cases/high-tech-employees-antitrust-litigation/))
+
+### `IP-184` — labor_market_collusion (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat employee compensation caps, benefit alignment, or naked no-poach understandings with rival employers as mere civil HR compliance risks
+- **WHEN:** When HR leaders, hiring managers, or executives discuss salary bands, hiring restraint, or non-poaching with peer employers in the same labor market
+- **WHY:** Federal antitrust authorities classify naked wage-fixing and no-poaching pacts as hardcore per se cartel conduct identical to price fixing and customer allocation, exposing both corporations and culpable individuals to criminal felony prosecution and prison terms up to 10 years.
+- **PROOF:** DOJ/FTC Antitrust Guidance for Human Resources Professionals (Oct. 20, 2016): Explicitly equated naked wage-fixing and no-poaching agreements to hardcore cartel price-fixing and market allocation, establishing DOJ policy to bring criminal felony charges carrying up to 10-year individual prison sentences. ([source](https://www.legal500.com/intelligence/united-states/antitrust-competition-law/us-antitrust-authorities-now-characterize-employee-wage-fixing-&-no-poaching-agreements-between-competitors-as-criminal-behavior))
+
+### `IP-185` — monopoly_distribution_exclusivity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER tie multi-billion-dollar OEM or browser revenue-share payments to exclusive out-of-the-box default placement when holding dominant market share
+- **WHEN:** When a dominant platform negotiates search, ad, or AI-assistant distribution agreements with device OEMs, carriers, or third-party browser developers
+- **WHY:** User habit, brand strength, and choice friction—especially on mobile devices—convert out-of-the-box default placements into durable market foreclosure that starves rivals of query scale needed to compete and establishes unlawful Section 2 monopoly maintenance.
+- **PROOF:** United States v. Google LLC, 747 F. Supp. 3d 1 (D.D.C. Aug. 2024): Judge Amit Mehta ruled that Google's exclusive default distribution contracts (with Apple, Samsung/Android OEMs, and browsers) covered half of all U.S. search queries, credited behavioral testimony on mobile default effects, and held Google liable under Sherman Act Section 2. ([source](https://www.bateswhite.com/engagements/United-States-v-Google))
+
+### `IP-186` — remedy_data_syndication (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume Section 2 monopoly remedies will stay confined to legacy product lines or avoid forcing disclosure of core proprietary index and user-interaction data
+- **WHEN:** When a dominant incumbent expands distribution agreements into adjacent nascent technologies like generative AI assistants while under Section 2 scrutiny
+- **WHY:** Courts tailor antitrust remedies to block incumbents from extending exclusionary default moats into emerging technological threats—enjoining GenAI default exclusivity alongside legacy search while forcing proprietary data sharing and syndication to Qualified Competitors.
+- **PROOF:** U.S. v. Google LLC, Case No. 20-cv-3010 (D.D.C. Sept. 2, 2025 Remedies Opinion & Dec. 5, 2025 Final Judgment Opinion, ECF No. 1461): Extended prohibitory injunctions to Google GenAI products on Apple/OEM access points (Safari, Siri, Spotlight) and compelled search-index disclosure, user-side data sharing, and search/ads syndication under a Technical Committee. ([source](https://www.justice.gov/atr/media/1421681/dl))
+
+### `IP-193` — patent_enablement_112 (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER claim an entire functional genus defined by target binding or blocking behavior when the specification discloses only a finite set of examples plus a trial-and-error screening roadmap.
+- **WHEN:** When biotech, pharma, or materials claims cover all compositions achieving a stated functional effect without specifying general structural rules shared across the entire class.
+- **WHY:** Under 35 U.S.C. §112(a), the broader the claimed genus, the more the specification must enable skilled artisans to make and use the entire scope without "undue experimentation"; offering only conservative-substitution heuristics or a screening "roadmap" constitutes an unpatentable "research assignment" rather than enabling disclosure.
+- **PROOF:** In Amgen Inc. v. Sanofi, 598 U.S. 594 / 143 S. Ct. 1243 (2023), a unanimous Supreme Court invalidated Amgen's 2014 functional genus claims covering all antibodies binding PCSK9 residues to block LDL cholesterol receptors, holding that disclosing 26 specific antibodies failed 35 U.S.C. §112(a) enablement for the full claimed genus. ([source](https://kmd.law/amgen-inc-v-sanofi-understanding-the-enablement-requirement/))
+
+### `IP-190` — patent_public_use (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER distribute pre-filing hardware prototypes to acquaintances or external beta testers without written testing controls, inventor supervision, and structured inspection logs.
+- **WHEN:** When an inventor hands out early prototypes to acquaintances or field contacts to observe real-world durability more than one year before filing a patent application.
+- **WHY:** The Federal Circuit reviews public use and experimental use as questions of law without deference to a jury's conclusion; absent objective records, control over prototype disposition, and systematic follow-up testing, even informal trials with acquaintances forfeit the experimental-use exception and invalidate the patent.
+- **PROOF:** In Lough v. Brunswick Corp., 86 F.3d 1113 (Fed. Cir. 1996) (analyzed in 73 Wash. L. Rev. 1201, 1998), the Federal Circuit reversed a jury verdict and invalidated Lough's boat ignition/seal patent under 35 U.S.C. §102(b) because handing prototypes to acquaintances without supervision, tracking records, or a structured feedback loop constituted non-experimental public use. ([source](https://digitalcommons.law.uw.edu/wlr/vol73/iss4/12/))
+
+### `IP-191` — patent_eligibility_101 (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER draft broad independent claims that omit the specific multi-component hardware configuration that the patent specification credits as the technical advance over the prior art.
+- **WHEN:** When patent prosecutors broaden independent hardware claims to widen infringement reach while the specification attributes all technical improvements to a narrower multi-sensor or multi-part architecture.
+- **WHY:** Under Alice Step One, courts refuse to rescue broad claims using unclaimed specification details; the claim-to-specification mismatch exposes the claim as directed to an abstract result ("taking two pictures and using one to enhance the other") on generic components, and prior-art novelty from prosecution does not confer §101 eligibility, enabling dismissal on the pleadings.
+- **PROOF:** In Yu v. Apple Inc., Nos. 2020-1760, 2020-1803 (Fed. Cir. June 11, 2021), the Federal Circuit affirmed Rule 12(b)(6) §101 invalidation of claims 1, 2, and 4 of U.S. Patent No. 6,611,289 against Apple and Samsung because the specification touted a 4-lens/4-sensor (3 color + 1 B/W) array while representative claim 1 recited only 2 lenses and 2 generic sensors. ([source](https://www.cafc.uscourts.gov/opinions-orders/20-1760.opinion.6-11-2021_1789244.pdf))
+
+### `IP-192` — patent_eligibility_101 (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER characterize supporting tracking databases, servers, or template engines as "conventional" in a patent specification when claiming automated content organization or personalized recommendations.
+- **WHEN:** When drafting background or implementation sections of software, streaming UI, or recommendation-engine patent specifications or defending §101 eligibility on summary judgment.
+- **WHY:** Self-incriminating admissions in the specification destroy any genuine dispute of material fact under Alice Step Two/Berkheimer, allowing courts to invalidate entire patent families on summary judgment as mere computer automation of human practices such as video-store clerk recommendations or hierarchical catalog displays.
+- **PROOF:** In Broadband iTV, Inc. v. Amazon.com, Inc., No. 23-1107 (Fed. Cir. Sept. 3, 2024), the Federal Circuit affirmed summary judgment invalidating all asserted claims of five patents ('026, '388, '750, '751, and '825) under 35 U.S.C. §101, citing the '825 patent's own admission (col. 7:28-38) that tracking systems collecting viewing history were "conventional." ([source](https://www.cafc.uscourts.gov/opinions-orders/23-1107.OPINION.9-3-2024_2377827.pdf))
+
+### `IP-197` — trademark_genericide (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use "Brand + of + Trademark" phrasing (e.g., "Bayer--Tablets of Aspirin") or attempt consumer rebranding only shortly before patent expiry to rescue a mark already used as a product noun.
+- **WHEN:** When a trademark owner attempts late-stage consumer labeling fixes ahead of patent expiration by placing its corporate house mark before the disputed trademark.
+- **WHY:** Prepositional constructions like "[House Brand] Tablets of [Mark]" grammatically treat the mark as the generic genus of the goods while demoting the house name to the source identifier, serving as affirmative evidentiary proof against the trademark owner and failing to build secondary meaning before patent expiration.
+- **PROOF:** In Bayer Co. v. United Drug Co., 272 F. 505 (S.D.N.Y. 1921), Judge Learned Hand held Bayer's Oct. 1915 shift to labels reading "Bayer--Tablets of Aspirin" came too late (17 months before the Feb. 1917 patent expiry) and that the word "of" itself proved Bayer presupposed "Aspirin" denoted the kind of drug rather than its manufacturer. ([source](https://cyber.harvard.edu/metaschool/fisher/domain/tmcases/bayer.htm))
+
+## Tier A — Empirical Failure Modes & Postmortems (22)
 
 ### `IP-118` — frand_cross_licensing_comparison (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT allege a FRAND non-discrimination violation solely because your quoted cash royalty rate exceeds what other licensees pay net after cross-licensing.
@@ -588,6 +702,12 @@
 - **WHEN:** Managing patent ownership and commercialization rights for university or corporate R&D supported by government grants
 - **WHY:** Statutory retention regimes only allow institutional contractors to retain title they have already validly acquired from the human inventor; because patent rights originate in the individual inventor by default, federal funding never retroactively strips title away from a third party who obtained a prior present assignment.
 - **PROOF:** Stanford v. Roche, 563 U.S. 776 (2011): In a 7-2 decision, the U.S. Supreme Court rejected Stanford's claim that federal funding under the Bayh-Dole Act automatically vested title to Dr. Holodniy's PCR HIV-assay inventions in the university, leaving Roche a co-owner immune from Stanford's 2005 patent infringement suit. ([source](https://natlawreview.com/article/agree-to-assign-vs-hereby-assign-stanford-v-roche-wording-assignment-agreements-determines-p))
+
+### `IP-177` — eu_gun_jumping_standstill (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume that pre-clearance standstill liability falls exclusively on the acquirer while allowing the target company to cooperate in closing or integration
+- **WHEN:** When a target company is asked by an acquirer to execute closing mechanics, transfer shares, or integrate operations prior to merger clearance
+- **WHY:** Regulators treat a complicit target as a co-perpetrator of a standstill breach, exposing the seller/target directly to gun-jumping sanctions and shattering transaction assumptions that regulatory closing risk rests solely on the buyer.
+- **PROOF:** Illumina/GRAIL (July 12, 2023): Alongside Illumina's €432M gun-jumping fine, the European Commission fined target GRAIL a symbolic €1,000—marking the first time in EU merger control history that a target company was directly penalized for gun-jumping. ([source](https://www.davispolk.com/insights/client-update/european-commission-imposes-highest-ever-gun-jumping-fine-may-2026))
 
 ### `IP-106` — patent_troll_docket_intelligence (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat a patent troll lawsuit as an opaque black box without pulling the plaintiff's prior cases (~15c/page) and checking Alice (2014) Section 101 eligibility.
@@ -678,6 +798,24 @@
 - **WHEN:** When legal or security teams evaluate BSL-licensed infrastructure tools against corporate OSI-approved software policies.
 - **WHY:** BSL's four-year delayed conversion means every current release receiving active CVE security patches remains legally non-OSI for its entire operational life, forcing teams to choose between unpatched older code or policy violations.
 - **PROOF:** Safeguard Commercial OSS License analysis: HashiCorp's Aug 10, 2023 switch of Terraform, Vault, and Consul to BSL 1.1 (following CockroachDB in June 2021 and Sentry in Nov 2019) imposed a typical 4-year non-OSI restriction per release, leaving active CVE-patched versions non-free-software and triggering the OpenTofu fork. ([source](https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis))
+
+### `IP-182` — horizontal_rfp_allocation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT switch from independent competing RFP preparation to a joint bid with an M&A counterparty simply because acquisition talks have begun
+- **WHEN:** When two horizontal competitors are preparing separate responses to a public or institutional RFP while simultaneously negotiating an acquisition
+- **WHY:** Abandoning independent bidding for a joint bid and exchanging bid-specific strategy data eliminates head-to-head competition prior to deal clearance, creating direct evidence of both HSR gun-jumping and standalone Sherman Act Section 1 market allocation.
+- **PROOF:** U.S. v. Legends Hospitality Parent Holdings, LLC (S.D.N.Y. Aug. 9, 2024 CIS): Both before filing in 2023 and during the 2024 HSR waiting period for ASM Global, Legends and ASM abandoned separate university arena bids to pursue joint bids and exchange bid data, resulting in a $3.5M fine, whistleblower mandates, and annual CEO/GC certifications. ([source](https://www.justice.gov/atr/media/1377266/dl))
+
+### `IP-195` — double_patenting_pta (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER prosecute voluntary continuation applications for indistinct variants across a patent family instead of provoking a USPTO restriction requirement and preserving strict 35 U.S.C. §121 divisional consonance.
+- **WHEN:** When planning continuation vs. divisional filings from a parent specification or managing a portfolio whose earliest-expiring patent is approaching expiration.
+- **WHY:** Voluntary continuations receive zero protection under the 35 U.S.C. §121 safe harbor; if any family member has uneven PTA, the earliest-expiring patent can be weaponized in ex parte reexamination to invalidate all later-expiring indistinct continuations, and once it expires, terminal disclaimers may no longer cure the defect.
+- **PROOF:** Analyzing In re Cellect, LLC, 81 F.4th 1216 (Fed. Cir. 2023), where four continuation-family patents outside §121 safe harbor fell to ODP over the '036 reference patent, Cooley's Oct. 17, 2023 alert advises drafting claims to provoke restriction requirements, preserving §121 consonance, and filing terminal disclaimers before the earliest family member expires. ([source](https://www.cooley.com/news/insight/2023/2023-10-17-federal-circuits-in-re-cellect-decision-deals-blow-to-patent-term-adjustment))
+
+### `IP-198` — trademark_genericide (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch a breakthrough material or mechanical product under a single coined word without establishing and enforcing an accessible generic category name from day one.
+- **WHEN:** When introducing a first-in-kind material, food formulation, or consumer device that lacks a short, pre-existing colloquial English noun.
+- **WHY:** If consumers have no convenient alternative generic noun for the product, the coined brand name rapidly becomes the sole vernacular name for the product category itself, resulting in total cancellation of trademark exclusivity across the entire U.S. market.
+- **PROOF:** As documented by the Museum of Intellectual Property, federal appellate courts invalidated marks for genericide in DuPont Cellophane Co. v. Waxed Products Co., 85 F.2d 75 (2d Cir. 1936) ("cellophane" for cellulose-based film), Donald F. Duncan, Inc. v. Royal Tops Mfg. Co., 343 F.2d 655 (7th Cir. 1965) ("yo-yo" for return top), and A.J. Canfield Co. v. Honickman, 808 F.2d 291 (3d Cir. 1986) ("diet chocolate fudge soda"). ([source](http://www.museumofintellectualproperty.org/exhibits/genericness.html))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

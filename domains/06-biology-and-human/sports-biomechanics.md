@@ -1,9 +1,9 @@
-# Sports Science & Biomechanics (`103` walls · `2` code-provable [1.9%] · `101` informal-only · `13` Diamond S3)
+# Sports Science & Biomechanics (`110` walls · `2` code-provable [1.8%] · `108` informal-only · `17` Diamond S3)
 
 > ACL/Achilles rupture mechanics, RED-S, second-impact concussion & cutting  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (32)
 
 ### `SPORT-051` — sideline_staff_liability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume ordinary-negligence claims by an assigned athletic trainer against a hockey club or player will remain dismissed under a willful-and-wanton bar.
@@ -41,6 +41,18 @@
 - **WHY:** Chronic Zone 3 threshold work generates high sympathetic stress and glycogen depletion that prevents true autonomic recovery between days without providing the maximal stroke-volume and mitochondrial stimulus of Zone 5 HIIT, stalling VO2peak while accumulating fatigue (and prolonged HIIT-only triggers catabolic mass loss and illness).
 - **PROOF:** Stöggl & Sperlich (2014, Front Physiol 9-wk RCT, n=48 endurance athletes with VO2peak 62.6 mL/min/kg, PMID 24550842) found Polarized training (~80% low / ~20% HIIT) boosted VO2peak +11.7% (+6.8 mL/min/kg, p<0.001), TTE +17.4%, peak power +5.1%, and velocity at 4 mmol/L +8.1%, whereas Threshold and High-Volume groups showed no significant gains in VO2peak, TTE, or peak velocity/power (p>0.05), and 9-wk HIIT-only caused -3.7% body mass loss (p<0.001). ([source](https://pubmed.ncbi.nlm.nih.gov/24550842/))
 
+### `SPORT-159` — mlb_elbow_biomechanics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER optimize pitcher acquisition or development models solely on four-seam fastball spin-rate gains
+- **WHEN:** When Statcast-driven scouting models or private pitching labs grade pitchers purely on high-spin four-seam "stuff" thresholds
+- **WHY:** Generating elite backspin requires maximal finger-to-forearm flexor tension and rapid pronation-supination torque that exceeds the tensile threshold of the UCL over repeated high-effort outings.
+- **PROOF:** Momaya et al. (Arthroscopy, 2025) found +100 rpm four-seam spin above league average increased UCLR odds by 20%, as MLB pitcher UCLR history rose from ~25% in 2015 to 35% in recent seasons. ([source](https://www.uab.edu/reporter/research-innovation/which-pitches-are-tearing-up-major-league-arms-this-researcher-surgeon-has-answers-and-advice-for-young-pitchers))
+
+### `SPORT-162` — pitch_clock_neuromuscular_fatigue (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT clear rule-driven rest compression as ligament-safe based solely on Year-1 UCL surgery counts
+- **WHEN:** When compressed inter-pitch recovery windows show flat UCL surgery rates in Year 1 despite elevated forearm tightness complaints
+- **WHY:** Shortened inter-pitch rest cumulatively fatigues the flexor-pronator mass that actively stabilizes medial elbow rotation, surfacing first in Year 2 as flexor tendon/forearm tears before full UCL rupture occurs.
+- **PROOF:** Puga et al. (Arthrosc Sports Med Rehabil, May 21, 2025; PMC12447164) showed 2 years after MLB's 2023 pitch clock (15s/20s), overall injuries fell (366 in 2024 vs 467 in 2021, P<.001) and UCL ops stayed flat (34 vs 20/30/27), but flexor tendon/forearm injuries jumped to 62 in 2024 vs 37 (2021, P=.01), 33 (2022, P=.005), and 36 (2023, P=.02). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12447164/))
+
 ### `SPORT-138` — athlete_energy_availability_red_s (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER prescribe birth-control pills to induce artificial bleeding or "water weight loss" in an amenorrheic athlete without reversing Relative Energy Deficiency in Sport (RED-S).
 - **WHEN:** When a female endurance or aesthetic-sport athlete presents with secondary amenorrhea while training under strict weight targets.
@@ -58,6 +70,12 @@
 - **WHEN:** Strength and hypertrophy training blocks where athletes take 10-minute cold plunges immediately post-workout to reduce delayed-onset muscle soreness
 - **WHY:** Acute post-exercise vasoconstriction and tissue cooling suppress transient inflammatory and ribosomal S6 kinase (p70S6K) signaling along with satellite cell recruitment needed for myonuclear addition, trading acute soreness relief for blunted long-term myofibrillar hypertrophy and strength.
 - **PROOF:** Roberts et al. (2015, J Physiol, n=21 12-wk RCT + n=9 biopsy crossover, PMID 26174323) showed 10 min post-lift CWI blunted p70S6K phosphorylation and NCAM+/Pax7+ satellite cell expansion (p<0.05), blocking 12-week gains in Type II fiber cross-sectional area (+17% active recovery vs non-significant CWI), myonuclei (+26% ACT only), and isokinetic work (+19% ACT only). ([source](https://pubmed.ncbi.nlm.nih.gov/26174323/))
+
+### `SPORT-158` — mlb_elbow_biomechanics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT incentivize horizontal cutter break expansion without capping cumulative medial elbow valgus load
+- **WHEN:** When pitch-design software rewards extra inches of horizontal cutter or sweeper break during bullpen or offseason sessions
+- **WHY:** Altering release pronation and late forearm torque to gain extra horizontal inch-break spikes shear stress across the ulnar collateral ligament far faster than vertical or changeup shape tweaks.
+- **PROOF:** Momaya et al. (UAB / Arthroscopy, July 28, 2025; n=6,133 MLB pitchers 2017-2024) measured a 36% increase in UCLR odds for every +1 inch of arm-side cutter movement above league average versus 9% per inch on changeups. ([source](https://www.uab.edu/reporter/research-innovation/which-pitches-are-tearing-up-major-league-arms-this-researcher-surgeon-has-answers-and-advice-for-young-pitchers))
 
 ### `SPORT-052` — concussion_mdl_litigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT oppose multidistrict centralization of athlete concussion litigation solely on low initial filing counts or assume product claims stay separate automatically.
@@ -173,7 +191,13 @@
 - **WHY:** Dynamic forearm and shoulder muscles shield the elbow's UCL from valgus stress; once fatigue sets in, muscular stabilization collapses and passive ligament tissue absorbs peak ballistic torque—a failure accelerated because 74%–80% of youth players normalize throwing pain and nearly half are urged to play through it.
 - **PROOF:** Olsen et al. (2006), Makhni et al. (2015), & Andrews Sports Medicine (2016): High schoolers rose from 3% of Dr. James Andrews' Tommy John surgeries in 1996 to 32% by 2008; pitchers regularly throwing with arm fatigue had ~36x higher surgery odds (OR 36.18), and 47% of 203 surveyed NJ youth players (ages 8–18) were encouraged to play through arm pain. ([source](https://www.andrewssportsmedicine.com/media/specialization-taking-a-toll-on-young-baseball-players))
 
-## Tier A — Empirical Failure Modes & Postmortems (73)
+### `SPORT-157` — mlb_elbow_biomechanics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER extrapolate curveball velocity risk curves to sinker velocity upgrades when programming pitch-design targets
+- **WHEN:** When analytics or pitching-lab staff prescribe +1 to +2 mph velocity targets uniformly across a pitcher's arsenal
+- **WHY:** Two-seam/sinker acceleration places disproportionately higher medial valgus load on the UCL than breaking-ball velocity, nearly tripling marginal Tommy John odds per mph added.
+- **PROOF:** UAB / Momaya et al. (Arthroscopy, July 28, 2025; Baseball Savant 2017-2024, 132 UCLR vs 6,001 healthy MLB pitchers) found +1 mph sinker velocity raised UCLR odds by 30% versus 11.1% per +1 mph on curveballs. ([source](https://www.uab.edu/reporter/research-innovation/which-pitches-are-tearing-up-major-league-arms-this-researcher-surgeon-has-answers-and-advice-for-young-pitchers))
+
+## Tier A — Empirical Failure Modes & Postmortems (76)
 
 ### `SPORT-039` — concussion_injury_risk_modeling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER use peak rotational acceleration as the primary or standalone classifier for human concussion risk ahead of peak linear acceleration.
@@ -192,6 +216,12 @@
 - **WHEN:** When an explosive athlete decelerates from a high-speed drive into a two-foot jump stop to pass or shoot.
 - **WHY:** Even when landing on two feet, high downward ground reaction force combined with a stiff-knee posture and tertiary dynamic valgus on one knee still generates enough stress to tear the ACL.
 - **PROOF:** Derrick Rose's non-contact left ACL tear occurring off a double-leg jump-stop landing rather than a single-leg deceleration or cut. ([source](https://www.youtube.com/watch?v=Gwuu16Oxqf8))
+
+### `SPORT-160` — pitch_effort_incentives (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER grade starting pitchers solely with binary per-pitch stuff models that penalize sub-maximal pacing
+- **WHEN:** When front-office pitch-quality dashboards evaluate pitchers per-pitch without adjusting for effort modulation or outing depth
+- **WHY:** Binary stuff models punish pitchers for pacing at 92-94 mph to survive six innings, forcing every starter to throw at reliever max-effort intensity on pitch one and exhausting elbow ligament fatigue life.
+- **PROOF:** MLB's Report on Pitcher Injuries (Dec 17, 2024, advised by ASMI's Dr. Glenn Fleisig) found consensus among 200+ industry experts that chasing max-effort velocity and pitch-shape stuff grades every pitch since 2008 tracking drove UCL tears in aces including deGrom, Strider, Bieber, McClanahan, and Ohtani. ([source](https://www.mlb.com/news/mlb-releases-report-on-pitcher-injuries-2024))
 
 ### `SPORT-080` — achilles_tendinopathy_rehab (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER try to fix Achilles tendinopathy by spending hours foam rolling your calves or jamming your foot against a wall to stretch them out.
@@ -390,6 +420,18 @@
 - **WHEN:** Youth development academies replacing self-paced unstructured free play with coach-driven drills while dismissing tendon/bone pain as unavoidable "growing pains"
 - **WHY:** Unstructured free play enables self-regulated fatigue pauses and multi-directional motor learning, whereas coach-paced drills lock athletes into sustained repetitive overload—disproportionately driving chronic overuse and reinjuries (29% of injuries) especially in young female athletes.
 - **PROOF:** Jayanthi et al. (2015, AJSM, PMID 25646361) found identical growth rates in injured vs uninjured youth (4.8 vs 4.8 cm/y, p=0.96) but elevated serious overuse odds at >2:1 organized:free-play hours (OR 1.87, p<0.01); Jayanthi et al. (2020, OJSM 3-yr longitudinal, n=579, PMID 32637428) confirmed >2:1 risk (p<0.001) and heightened female risk for all (p=0.01) and overuse injuries (p=0.02). ([source](https://pubmed.ncbi.nlm.nih.gov/32637428/))
+
+### `SPORT-161` — amateur_draft_medical_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT draft amateur pitchers off showcase radar-gun peaks without discounting pre-existing cumulative UCL trauma
+- **WHEN:** When an amateur draft prospect posts 95+ mph showcase velocity after multi-season year-round travel-ball exposure
+- **WHY:** Year-round showcase chasing embeds chronic medial elbow micro-damage or prior UCL reconstruction before draft day, making past amateur workload and injury history the dominant predictor of pro-level breakdown.
+- **PROOF:** MLB's Report on Pitcher Injuries (Dec 17, 2024) noted surging 95+ mph outputs at the Perfect Game National Showcase and ASMI/sports-medicine center data showing youth and high school pitchers accounted for roughly half of all UCL surgeries from 2019 to 2023. ([source](https://www.mlb.com/news/mlb-releases-report-on-pitcher-injuries-2024))
+
+### `SPORT-163` — uclr_rehabilitation_analytics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER project full pre-injury fastball velocity at 12 months post-Tommy-John when budgeting first-year roster production
+- **WHEN:** When signing or activating a pitcher 12 months after UCL reconstruction and expecting immediate pre-tear sinker velocity
+- **WHY:** Neuromuscular timing and kinetic-chain confidence lag ligament graft healing; pushing for pre-injury velocity during Year-1 return-to-play underperforms and risks acute re-injury prior to the 1.5-to-2-year maturation window.
+- **PROOF:** Cinque et al. (Stanford / AJSM May 26, 2022, via Orthopedics This Week; n=36 MLB pitchers 2016-2019, 31 returning) measured a significant Year-1 post-UCLR 2-seam velocity drop (92.9 vs 93.7 mph, p=.045) that only normalized in Year 2 (93.0 mph, p=.629), while slider spin increased by Year 2 (2,245.1 vs 2,406 rpm, p=.016). ([source](https://www.orthotw.com/2022/06/spin-rate-another-benefit-from-tommy-john-surgery))
 
 ### `SPORT-025` — deep_squat_meniscal_ligament_stress (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT default to deep squats past parallel when training for general knee health or post-injury knee stability.

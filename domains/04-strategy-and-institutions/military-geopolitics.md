@@ -1,9 +1,9 @@
-# Military Strategy & History (`75` walls · `5` code-provable [6.7%] · `70` informal-only · `12` Diamond S3)
+# Military Strategy & History (`89` walls · `5` code-provable [5.6%] · `84` informal-only · `17` Diamond S3)
 
 > Victory disease, mission creep, overextension & historical collapses  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (29)
 
 ### `STRAT-065` — pretrial_agreement_uci_waiver (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER initiate a pretrial agreement that waives unlawful command influence objections on the assumption that preferral or referral interference is non-waivable on public policy grounds.
@@ -34,6 +34,36 @@
 - **WHEN:** Briefing or approving a limited or deniable military operation under strict political caps on overt force commitment.
 - **WHY:** To secure political sign-off, planners verbally endorse the constrained fallback ("going guerrilla" or limited strikes) while privately counting on executive escalation once troops are in peril; the executive signs off only because they believe the fallback prevents escalation—leaving forces stranded when the beachhead collapses.
 - **PROOF:** Declassified Bay of Pigs postmortems (1961 Taylor Board and CIA IG Survey, reviewed in CIA Studies in Intelligence 1998–1999) found that Kennedy's White House believed the 1,500-man Brigade could melt into the Escambray Mountains to wage guerrilla war if pinned down, whereas DCI Allen Dulles and DDP Richard Bissell tacitly assumed Kennedy would commit U.S. Marines rather than let Castro's 13,500+ regular troops overrun the beachhead on April 19, 1961. ([source](https://www.cia.gov/resources/csi/static/Internal-Probe-Bay-Pigs.pdf))
+
+### `STRAT-133` — escalation_management (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT reciprocate an adversary's unexplained peacetime alert elevation with matching readiness increases under automatic force-protection protocols.
+- **WHEN:** When an adversary places forward air or nuclear units on unprecedented combat readiness without an active diplomatic or military crisis.
+- **WHY:** If the adversary's alert is a defensive reaction to misperceived exercises (such as radio-silent airlifts or simulated DEFCON-1 alerts), matching their alert confirms their worst-case surprise-attack hypothesis and locks both sides into a preemptive spiral.
+- **PROOF:** Nov 1983 Able Archer 83 (1990 PFIAB report, NSArchive EBB 533): U.S. Air Forces Europe intelligence chief Lt. Gen. Leonard Perroots refused to raise NATO alert status despite Warsaw Pact 30-minute nuclear readiness; PFIAB credited his "fortuitous, if ill-informed" inaction with halting escalation. ([source](https://nsarchive2.gwu.edu/nukevault/ebb533-The-Able-Archer-War-Scare-Declassified-PFIAB-Report-Released/))
+
+### `STRAT-138` — intelligence_assessment (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER dismiss large-scale adversary mobilization as defensive posturing solely because the adversary lacks the capability to win an outright military victory.
+- **WHEN:** When a single intelligence agency holds a monopoly on national estimates while an adversary executes anomalous multi-echelon deployments.
+- **WHY:** Analysts project their own purely military definition of victory onto an adversary who plans a limited strike to shatter diplomatic stalemate and force superpower intervention, causing every contradictory tactical indicator to be explained away until attack begins.
+- **PROOF:** Oct 6, 1973 Yom Kippur War / Agranat Commission (Brookings analysis): Israeli intelligence ("The Concept") held Egypt/Syria would not attack because they could not defeat the IDF/IAF, ignoring indicators for Anwar Sadat's limited-war diplomatic calculus until the 2 p.m. two-front assault, forcing IDF Chief Elazar, PM Meir, and Dayan out and adding Mossad/MFA analytic pluralism. ([source](https://www.brookings.edu/articles/the-fog-of-certainty-learning-from-the-intelligence-failures-of-the-1973-war/))
+
+### `STRAT-141` — nuclear_weapons_safety (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER terminate computerized nuclear launch drills at T-minus-one-second or rely on a single cockpit switch as the sole barrier against crash-induced arming.
+- **WHEN:** When strategic forces conduct high-tempo missile readiness drills or fly sealed-pit thermonuclear weapons on continuous airborne alert.
+- **WHY:** Breakup forces in an aircraft crash extract safing pins, deploy parachutes, and fire thermal batteries just like an intentional drop—leaving one switch between survival and megaton yield—while T-minus-1 automated countdowns create a hair-trigger vector for deliberate unauthorized launch.
+- **PROOF:** 1961 Goldsboro & 1980s Pershing II (NSArchive Briefing Book 816, Sandia SAND99-1308 & SCDR 8-81): In the Jan 24, 1961 Goldsboro B-52 breakup, one 4 MT MK 39 bomb completed safing-pin extraction, 100-ft parachute deployment, and thermal-battery activation, stopped only by a T-249 "Safe" switch; Sandia's William Stevens dissented on Pershing II T-minus-1 drills until a coded first-stage Safe/Arm lock was added. ([source](https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2022-11-18/new-declassifications-nuclear-weapons-safety-and-security))
+
+### `STRAT-143` — naval_electronic_warfare_cosite (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER permit active satellite communications uplinks on a warship mast without bandpass filtering or co-site isolation against co-located ESM radar warning receivers
+- **WHEN:** When a warship operates in an active sea-skimming missile threat zone while simultaneously transmitting on SHF satellite links clustered on the same mast.
+- **WHY:** Out-of-band and spurious RF energy from high-power masthead satcom uplinks couples across shared metal structures into adjacent sensitive ESM antenna ports, saturating receivers or forcing crews to silence radar warning suites during the exact seconds an attacking aircraft locks on.
+- **PROOF:** In the May 4, 1982 AM39 Exocet strike on Type 42 destroyer HMS Sheffield (20 killed, 26 injured), the UK MOD Board of Inquiry (22 July 1982; CINCFLEET 520/237.L) confirmed Sheffield's UAA-1 ESM sensor was blocked by a SCOT satellite transmission at the critical moment, prompting CINCFLEET on 13 September 1982 to fit filters into UAA-1 fleetwide. ([source](https://www.admiraltytrilogy.com/read/BOI_Rpt_HMS_Sheffield_May82.pdf))
+
+### `STRAT-144` — warship_damage_control_hydraulics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER keep a warship's firemain valves open (de-isolated) at Action Stations to maximize peacetime magazine-spray redundancy
+- **WHEN:** When setting Damage Control State 1 or Defence Watches against anti-ship missiles where a single hull penetration can sever 2-Deck mains.
+- **WHY:** A single missile breach on a de-isolated firemain vents pressure across the entire ship directly overboard through the hull rupture; shock-tripped pumps fail to restart or pump into the sea, reducing interior firefighting to portable electric pumps and buckets while fires consume adjacent sections.
+- **PROOF:** The UK MOD Board of Inquiry into HMS Sheffield (May 4, 1982) documented that the firemain was de-isolated prior to the AM39 Exocet impact at J Section 2 Deck Starboard, causing instant total pressure loss—fixed pumps C, K, L, and N failed or discharged overboard, and 4 of 5 Rover gas-turbine pumps failed—forcing CINCFLEET on 13 September 1982 to rescind the policy. ([source](https://www.admiraltytrilogy.com/read/BOI_Rpt_HMS_Sheffield_May82.pdf))
 
 ### `STRAT-066` — acting_commander_charge_preferral (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER instruct a subordinate acting commander to merely "sign" incoming charges for a general court-martial or declare an intent to re-prefer charges if a lesser disposition is recommended.
@@ -119,7 +149,37 @@
 - **WHY:** Behavior-monitoring caveats and multi-hour capital approval loops freeze tactical initiative, forcing deployed units either to deliberately expose themselves to incoming fire to unlock self-defense authority or to withdraw entirely when mass atrocities become imminent.
 - **PROOF:** Auerswald & Saideman (APSA 2009, pp. 15–20) document that post-1993 Somalia Affair risk aversion led Canadian NDHQ (2001–2005) to require Ottawa pre-approval taking 24+ hours for any collateral-damage risk, while comparable UN ROE in Croatia forced Canadian troops to 'deliberately place themselves in harm's way to use their weapons' and led them to re-deploy out of Srebrenica before the Dutch because they could not respond. ([source](https://profs-polisci.mcgill.ca/saideman/Saideman%20and%20Auerswald,%20NATO%20at%20War%2082609.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (51)
+### `STRAT-135` — escalation_management (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT infer deliberate head-of-state escalation from a single kinetic engagement in a forward theater where local commanders hold operational firing discretion.
+- **WHEN:** When reconnaissance or patrol assets are fired upon during an active superpower standoff while top-level backchannels remain active.
+- **WHY:** National leaders lose tactical control over forward air-defense or cruise-missile units under perceived invasion threat; treating an unauthorized local shootdown as a direct capital order triggers retaliatory strikes that initiate general war.
+- **PROOF:** Oct 27, 1962 (NSArchive Briefing Book 809): Soviet Generals Gorbuz and Grechko ordered the Banes SA-2 site in Cuba to shoot down Maj. Rudolf Anderson's U-2 without Khrushchev's approval; ExComm misread it as Moscow escalation while Khrushchev realized he could not control local commanders. ([source](https://nsarchive.gwu.edu/briefing-book-special-exhibit/cuba-cuban-missile-crisis-russia-programs/2022-10-04/cuban-missile))
+
+### `STRAT-136` — nuclear_command_control (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow routine peacetime intelligence-collection flights or scheduled atmospheric tests to continue uncancelled once strategic alert rises above normal readiness.
+- **WHEN:** When nuclear forces transition to DEFCON-2 or higher and interceptor aircraft are armed with nuclear air-to-air munitions.
+- **WHY:** Standard operating procedure dispatches peripheral missions unaware of crisis rules, so a single navigation or compass error near adversary airspace scrambles nuclear-armed interceptors on both sides into an uncoordinated kinetic clash.
+- **PROOF:** Oct 27, 1962 (NSArchive Briefing Book 809): Uncancelled Arctic air-sampling U-2 piloted by Capt. Charles Maultsby strayed over Siberia due to aurora/compass error, drawing Soviet MiGs and forcing U.S. F-102s armed with nuclear Falcon missiles to scramble from Galena, Alaska, before McNamara cancelled such flights. ([source](https://nsarchive.gwu.edu/briefing-book-special-exhibit/cuba-cuban-missile-crisis-russia-programs/2022-10-04/cuban-missile))
+
+### `STRAT-139` — early_warning_systems (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER attach test-tape drives or unverified multiplexer interfaces directly to live strategic warning networks that automatically propagate alerts to airborne command posts.
+- **WHEN:** When early-warning centers operate interlinked command consoles (NORAD, NMCC, SAC) under launch-under-attack timelines of 3 to 7 minutes.
+- **WHY:** A training tape loaded onto an operational computer or a failing 46-cent chip mutating "000" missile-count fields into "200" or "2020" propagates identical false attack screens across all commands, scrambling interceptors and taxing airborne command posts before cross-sensor checks complete.
+- **PROOF:** Nov 9, 1979 & June 3/6, 1980 NORAD False Alarms (NSArchive Briefing Book 699): A Nov 9 test tape displayed 1,400 incoming ICBMs, launching 12 interceptors and NEACP for 6 minutes; on June 3 & 6, 1980, a failed 46¢ chip sent "200 SLBMs / 2020 ICBMs" to SAC/NMCC while NORAD screens stayed blank, prompting DoD to add cyclic redundancy codes (CRC). ([source](https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2020-03-16/false-warnings-soviet-missile-attacks-during-1979-80-led-alert-actions-us-strategic-forces))
+
+### `STRAT-145` — air_defense_c2_alert_fatigue (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER raise shipboard Action Stations triggers from Warning Yellow to Warning Red or discard consort ESM intercepts as spurious without cross-sensor correlation
+- **WHEN:** When long-range search radars detect targets at 160–180 miles and ESM suites suffer repeated false alarms confusing friendly or Mirage III radars with Agave seekers.
+- **WHY:** Raising readiness thresholds to spare crews from frequent Action Stations and normalizing dismissal of ESM "CONDOR" intercepts as "chasing rabbits" blinds task-group command when real sea-skimming strikers pop up, leaving chaff launchers and point-defense weapons unmanned and unloaded.
+- **PROOF:** The 22 July 1982 UK MOD Board of Inquiry and MOD confirmations (Sept 2000) recorded that HMS Sheffield delayed Action Stations from Air Warning YELLOW to RED after 160-mile detections and ESM false alarms, while HMS Invincible's AAWC dismissed HMS Glasgow's UAA-1 "CONDOR 245" / Type 965 40-mile contacts and LINK 10 "ONEX" report as spurious—forfeiting 19 minutes of warning before the Exocet hit. ([source](https://www.admiraltytrilogy.com/read/BOI_Rpt_HMS_Sheffield_May82.pdf))
+
+### `STRAT-134` — nuclear_command_control (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER improvise non-standard explosive signaling devices around submerged foreign submarines when contact loss prevents verifying their rules of engagement.
+- **WHEN:** When naval forces conduct anti-submarine quarantine or surfacing operations against diesel-electric submarines cut off from home command.
+- **WHY:** Improvised explosives detonating near a hull suffering depleted batteries, extreme heat, and radio blackout are indistinguishable from lethal depth-charge attacks ("like an oil drum hit by sledgehammers"), driving isolated commanders to ready tactical nuclear torpedoes.
+- **PROOF:** Oct 27, 1962 "Black Saturday" (NSArchive Briefing Book 809): USS Beale sailors wrapped hand grenades in toilet-paper tubes to sink deeper before exploding near Soviet sub B-59 (1659–1733 hrs); cut off from Moscow in awful heat, Capt. Savitsky ordered a nuclear torpedo readied until brigade chief Vasily Arkhipov vetoed launch. ([source](https://nsarchive.gwu.edu/briefing-book-special-exhibit/cuba-cuban-missile-crisis-russia-programs/2022-10-04/cuban-missile))
+
+## Tier A — Empirical Failure Modes & Postmortems (55)
 
 ### `STRAT-053` — tactical_5g_authentication (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:proverif_tamarin`)
 - **DON'T:** NEVER deploy standardized commercial 5G Authentication and Key Agreement (5G AKA) unmodified in contested military networks on the assumption that identity concealment prevents tracking.
@@ -426,6 +486,30 @@
 - **WHEN:** When a precision-overmatch military deploys multi-million-dollar air and missile defense interceptors to counter mass-produced one-way attack drones or low-cost saturation salvos.
 - **WHY:** Projecting one's own high-cost acquisition culture onto low-cost adversaries conceals a fatal exchange-ratio inversion: every defensive intercept drains scarce, slow-to-replenish allied magazines far faster than the adversary's budget or industrial capacity is strained.
 - **PROOF:** Lemieux & Hershkovitz (Strategy International, May 15, 2026) cite U.S. Acquisition Undersecretary William LaPlante's May 15, 2024 Senate Appropriations testimony on the Red Sea Houthi campaign: 'If we're shooting down a $50,000 one-way drone with a $3 million missile, that's not a good cost equation'—a 60:1 cost asymmetry exposing allied magazine-depth vulnerability. ([source](https://strategyinternational.org/2026/05/15/publication267/))
+
+### `STRAT-137` — military_planning (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT authorize a disarming first-strike air campaign against deployed nuclear launchers based on optimistic imagery counts without an explicit residual-survivor ceiling.
+- **WHEN:** When military planners propose surgical air strikes to eliminate mobile or camouflaged adversary ballistic and cruise missiles.
+- **WHY:** Overhead reconnaissance systematically undercounts concealed launchers and misses tactical warhead dispersals, so even "successful" strikes leave enough surviving nuclear weapons to retaliate against major cities or forward bases on day one.
+- **PROOF:** Oct 21–27, 1962 (NSArchive Briefing Book 809): Gen. Walter Sweeney told JFK air strikes could not guarantee destroying all known missiles; post-crisis CIA review found U-2s detected only 33 of 42 Soviet MRBMs in Cuba, missing nuclear warheads and FKR cruise missiles 15 miles from Guantanamo. ([source](https://nsarchive.gwu.edu/briefing-book-special-exhibit/cuba-cuban-missile-crisis-russia-programs/2022-10-04/cuban-missile))
+
+### `STRAT-140` — early_warning_systems (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT attach "high confidence" alert tags to single-radar missile-warning notifications transmitted to National Command Authority aides.
+- **WHEN:** When legacy peripheral radars detect a lone anomalous trajectory without corroboration from overlapping phased-array radars or infrared satellites.
+- **WHY:** Labeling an uncorroborated detection from an outmoded radar "high confidence" blinds senior decision-makers to sensor anomalies—such as decaying rocket bodies—and triggers 4 a.m. Threat Assessment Conference Calls within a 4–5 minute impact window.
+- **PROOF:** Oct 3, 1979 False SLBM Alert (NSArchive Briefing Book 789): An outmoded AN/FSS-7 ("Fuzzy 7") radar at Mt. Hebo, Oregon, misclassified a decaying rocket body as an SLBM impacting 150 nm off the U.S. West Coast; NORAD tagged it "high confidence" at 4 a.m. to White House aide Col. William Odom even though two other radars saw nothing. ([source](https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2022-03-24/colonel-odoms-chilling-four-am-phone-call))
+
+### `STRAT-142` — nuclear_weapons_safety (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow local military units to hoist damaged nuclear reentry vehicles after silo mishaps without laboratory specialists and full electrical isolation, nor distribute full internal firing diagrams in field manuals.
+- **WHEN:** When recovering warheads subjected to abnormal shock or fire environments, or issuing maintenance documentation for forward-deployed nuclear delivery systems.
+- **WHY:** Static discharge from an unisolated crane near fractured high explosives can detonate a dropped warhead during recovery, while overly detailed field manuals give insiders a blueprint to bypass shields and cause unauthorized powered missile flight.
+- **PROOF:** 1964 Minuteman Silo Lima II & Polaris A-3 Review (NSArchive Briefing Book 816, Sandia RS 8232-2/6598 & SAND99-1308): On Dec 5, 1964, a Minuteman I retrorocket fired during a fuse check, dropping a 1.2 MT W-56 warhead 75 ft; Sandia halted Air Force hoisting until electrically isolated in a nylon net due to static-detonation risk, and Sandia also forced multi-million-dollar Polaris A-3 shielding fixes after discovering crew could tamper with launch circuits. ([source](https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2022-11-18/new-declassifications-nuclear-weapons-safety-and-security))
+
+### `STRAT-146` — warship_survivability_materials (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER install unbacked Formica panelling, toxic-fume habitability materials, or Breathing-Apparatus-undersized escape manholes inside warship combat compartments
+- **WHEN:** When fitting out warship habitability spaces or evaluating non-detonating missile strikes near fuel ready-use tanks and enclosed operations or computer rooms.
+- **WHY:** Even without warhead detonation, unspent solid propellant and ruptured diesel fuel ignite furnishings into dense nitric-oxide and carbon-monoxide smoke that incapacitates command spaces within minutes, while unbacked laminates become secondary shrapnel and narrow hatches block firefighters wearing Breathing Apparatus.
+- **PROOF:** The July 1982 HMS Sheffield Board of Inquiry found the AM39 Exocet warhead did not detonate, yet unused RDX/nitrocellulose/nitroglycerine propellant plus Dieso and furnishings generated nitric oxide and CO smoke that evacuated HQ1 and Bridge (killing 5 in the Computer Room), forward escape manholes were too small for BA, and CINCFLEET noted unbacked Formica on HMS Glamorgan (12 June 1982) shattered into razor-sharp shrapnel. ([source](https://www.admiraltytrilogy.com/read/BOI_Rpt_HMS_Sheffield_May82.pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (5)
 

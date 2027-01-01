@@ -1,4 +1,4 @@
-# Restaurants, Retail & Franchising (`121` walls · `1` code-provable [0.8%] · `120` informal-only · `14` Diamond S3)
+# Restaurants, Retail & Franchising (`122` walls · `1` code-provable [0.8%] · `121` informal-only · `14` Diamond S3)
 
 > Franchise cannibalization, loss-leader spirals, LBO debt & bad expansion  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
@@ -323,7 +323,7 @@
 - **WHY:** Courts enforce statutory notice timelines and cure periods strictly; minor date conflicts or skipped cure opportunities defeat summary judgment and expose suppliers to wrongful-termination litigation.
 - **PROOF:** In Titan Products v. Compañía Cervecera de Puerto Rico, courts denied summary judgment where a termination notice cited conflicting dates and misread statutory 30-to-90-day cure period interactions under franchise law. ([source](https://libationlawblog.com/2026/10/20/florida-beer-distributor-termination-titan-franchise-law/))
 
-## Tier A — Empirical Failure Modes & Postmortems (63)
+## Tier A — Empirical Failure Modes & Postmortems (64)
 
 ### `RETAIL-050` — perishable_markdown_cadence (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT delay perishable food discounts to a single late clearance markdown instead of inventory-conditioned early successive price cuts
@@ -570,6 +570,12 @@
 - **WHEN:** Entering a mature discount retail market where domestic incumbents already hold ~40% share and available M&A targets are distressed second-tier chains
 - **WHY:** Buying scattered, weak store locations across split head offices destroys distribution-center economies while trapping the entrant below 1%-5% market share—unable to match incumbent private-label purchasing power and burning capital on annual format pivots without stop criteria.
 - **PROOF:** Walmart Germany (1997-2006): acquiring 21 Wertkauf (1997) and 74 Interspar stores (1998) left Walmart with two separate headquarters (Karlsruhe and Wuppertal) and scattered weak stores facing Aldi/Lidl (~40% discounter share), producing three-figure-million EUR losses on ~EUR 3B turnover before a ~$1B loss exit at 0.9% share in July 2006. ([source](https://expansionlab.si/insights/why-walmart-failed-in-germany/))
+
+### `RETAIL-186` — virtual_brand_discovery_cac (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch standalone delivery-only virtual brands assuming zero brick-and-mortar rent eliminates customer acquisition cost
+- **WHEN:** A virtual brand lacks street-front signage or organic dine-in awareness and relies 100% on third-party delivery marketplace search.
+- **WHY:** Without physical foot traffic as free marketing, brands must continuously buy in-app ad placement and promo discounts that acquire transient deal-seekers rather than repeat customers, exploding CAC relative to LTV.
+- **PROOF:** New Market Pitch ghost-kitchen postmortem: storefront-free virtual brands must pay aggregator slotting fees and "$5 off" promos, causing volume to crater once discounts pause. ([source](https://newmarketpitch.com/pages/ghost-kitchen))
 
 ### `RETAIL-071` — kitchen_portion_control (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER allow kitchen staff to eyeball portions or use mismatched scoops instead of calibrated portion tools (such as a standardized 4-ounce scoop).

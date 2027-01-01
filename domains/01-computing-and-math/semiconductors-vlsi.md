@@ -1,9 +1,9 @@
-# Semiconductors, VLSI & ASIC Tape-Out (`99` walls · `68` code-provable [68.7%] · `31` informal-only · `18` Diamond S3)
+# Semiconductors, VLSI & ASIC Tape-Out (`110` walls · `74` code-provable [67.3%] · `36` informal-only · `25` Diamond S3)
 
 > CDC metastability, hold-time violations, antenna effect, electromigration & yield  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (71)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (79)
 
 ### `VLSI-017` — on_chip_sca_fault_countermeasures (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** Do NOT implement fault-injection detection and power side-channel masking as separate, single-vector hardware countermeasures when securing FPGA/ASIC cryptographic circuits.
@@ -83,6 +83,36 @@
 - **WHY:** Multiplexing scattered loads through shared temporary vector structures allows transient execution to forward stale register contents left by a sibling hyperthread, kernel call, or SGX enclave into attacker-observable side channels.
 - **PROOF:** Daniel Moghimi's Downfall / Gather Data Sampling disclosure (CVE-2022-40982) extracted AES-128/256 keys and kernel secrets 8 bytes at a time across process, VM, and SGX boundaries on Skylake–Ice Lake/Rocket Lake CPUs via vgather transient forwarding. ([source](https://www.intel.com/content/www/us/en/developer/articles/technical/software-security-guidance/advisory-guidance/gather-data-sampling.html))
 
+### `VLSI-152` — dvfs_power_side_channels (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT assume instruction-level constant-time execution guarantees constant wall-clock latency under dynamic frequency scaling.
+- **WHEN:** Designing cryptographic implementations or CPU power-management firmware on processors with closed-loop TDP-driven DVFS.
+- **WHY:** Data-dependent switching power pushes cores near TDP limits, causing DVFS to throttle clock frequency and convert internal power variance into remotely observable wall-clock timing differences.
+- **PROOF:** Hertzbleed (USENIX Security 2022, UT Austin/UIUC/UW; CVE-2022-23823, CVE-2022-24436) extracted full SIKE keys remotely on Intel and AMD x86 CPUs via DVFS frequency throttling. ([source](https://www.usenix.org/conference/usenixsecurity22/presentation/wang-yingchen))
+
+### `VLSI-154` — speculative_vector_state (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT decouple lazy vector-register zero-tracking metadata from speculative branch-misprediction checkpoint and rollback logic.
+- **WHEN:** Implementing register-renaming optimizations and lazy upper-half zeroing for wide SIMD instructions such as vzeroupper.
+- **WHY:** If a mispredicted speculative sequence alters a register-merge or zero-tracking state bit without transactional rollback, stale physical register contents from prior contexts remain visible.
+- **PROOF:** Zenbleed (CVE-2023-20593, 2023, discovered by Tavis Ormandy) exposed upper 128–255-bit YMM register data across processes and VMs on all AMD Zen 2 CPUs. ([source](https://lock.cmpxchg8b.com/zenbleed.html))
+
+### `VLSI-159` — dram_refresh_isolation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** NEVER rely on opaque, fixed-capacity in-DRAM Target Row Refresh tables as the sole mitigation against row-disturbance bit flips.
+- **WHEN:** Architecting DDR4/LPDDR memory refresh controllers or certifying high-density DRAM modules for multi-tenant isolation.
+- **WHY:** Proprietary TRR samplers track only a bounded number of aggressor rows per refresh window, allowing multi-row activation patterns to evict or overflow tracking entries.
+- **PROOF:** TRRespass (IEEE S&P 2020, VUSec) showed many-sided hammering across 19 or more concurrent aggressor rows bypassed proprietary TRR defenses across modern DDR4 modules. ([source](https://arxiv.org/abs/2004.01807))
+
+### `VLSI-160` — dram_refresh_isolation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT validate DRAM disturbance mitigations solely against uniform periodic activation intervals within a single refresh window.
+- **WHEN:** Testing memory-controller refresh heuristics and in-DRAM TRR state machines against worst-case physical charge leakage.
+- **WHY:** Non-uniform access schedules with varying phases, frequencies, and amplitudes desynchronize deterministic or sampled TRR victim refreshes, permitting cumulative charge loss.
+- **PROOF:** Blacksmith (IEEE S&P 2022, ETH Zurich) used non-uniform frequency-domain activation patterns to bypass TRR protections across every tested DDR4 DRAM module. ([source](https://comsec.ethz.ch/wp-content/files/blacksmith_sp22.pdf))
+
+### `VLSI-161` — dram_refresh_isolation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT confine row-disturbance neighbor tracking and victim refresh logic strictly to immediate distance-1 adjacent wordlines.
+- **WHEN:** Scaling DRAM cell pitch in dense LPDDR4x and newer nodes where capacitive and charge-coupling effects span multiple wordlines.
+- **WHY:** Heavy activations on a distance-2 row combined with sparse distance-1 accesses propagate charge disturbance two rows away, evading TRR logic that only refreshes immediate neighbors.
+- **PROOF:** Half-Double (Google Security Blog May 2021 / USENIX Security 2022, Google & TU Graz) proved distance-2 charge coupling caused bit flips on LPDDR4x devices despite TRR defenses. ([source](https://security.googleblog.com/2021/05/introducing-half-double-new-hammering.html))
+
 ### `VLSI-030` — tensor_core_reliability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT assume INT32 tensor-core accumulators used in quantized integer GPU GEMMs are protected by hardware parity or ECC.
 - **WHEN:** Running quantized integer matrix multiplications (e.g., INT8 LLM inference) on GPU tensor cores.
@@ -100,6 +130,18 @@
 - **WHEN:** When root clocks C1 and C2 drive other logic or run in parallel elsewhere in the chip before converging onto a local 2:1 multiplexer
 - **WHY:** Applying exclusivity directly to root clocks C1 and C2 suppresses timing and/or cross-talk verification across the entire design wherever C1 and C2 interact outside the mux, instead of scoping exclusivity locally to generated clocks GC1 and GC2 at the mux output.
 - **PROOF:** Maharshi Sanand Yadav T ("set clock groups | set_clock_group | SDC Constraints | Synthesis and STA") warning practitioners to "use generated clocks for local exclusivity to avoid impacting other parts of the design." ([source](https://www.youtube.com/watch?v=JsLuB7K_Ud4))
+
+### `VLSI-156` — clock_tree_reliability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT restrict silicon aging and Vmin-shift stress qualification solely to sustained full-load thermal worst-case workloads.
+- **WHEN:** Defining SVID voltage-request tables and transient boost policies for high-frequency desktop or server CPUs at 65W TDP and above.
+- **WHY:** Brief, elevated voltage requests during idle or light background activity disproportionately stress clock-tree transistors, permanently raising minimum stable operating voltage (Vmin).
+- **PROOF:** Intel's 13th/14th Gen Vmin Shift root-cause update (September 2024, microcode 0x12B) identified idle and light-activity overvoltage on 65W+ CPUs as a primary driver of irreversible clock-tree wear. ([source](https://community.intel.com/t/intel-core-13th-and-14th-gen-desktop-instability-root-cause-update/127016))
+
+### `VLSI-162` — silicon_option_bytes (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER encode irreversible security-lockdown option bits using single-cell or asymmetrically erasable non-volatile flash configurations.
+- **WHEN:** Designing on-chip non-volatile option bytes that enforce permanent readout protection (e.g., RDP Level 2) on microcontrollers.
+- **WHY:** If optical energy such as UV-C light can selectively flip or erase option-byte cells back toward a less restrictive state, permanent hardware lockdown can be downgraded.
+- **PROOF:** Shedding too much Light (USENIX WOOT 2017, Obermaier & Tatschner, Fraunhofer AISEC) demonstrated UV-C optical exposure on decapped STM32F0 chips downgraded RDP Level 2 to Level 1. ([source](https://www.usenix.org/system/files/conference/woot17/woot17-paper-obermaier.pdf))
 
 ### `VLSI-008` — gpu_fault_modeling (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** Do NOT model GPU Silent Data Corruption or validate hardware resilience using single-bit-flip fault injection alone.
@@ -347,6 +389,12 @@
 - **WHY:** Static DC injection testing misses fast Transient-Induced Latch-Up (TLU) displacement currents that forward-bias parasitic BJT junctions; once ignited, any parasitic SCR with holding voltage V_h < V_DD sustains a destructive V_DD-to-V_SS short.
 - **PROOF:** JEDEC JESD78, ANSI/ESD SP5.4.1, and Analog Devices latch-up analyses show fast displacement transients (TLU) trigger parasitic SCRs that remain destructively latched whenever V_h < V_DD, forcing mask respins for double guard rings and stacked clamps. ([source](https://www.analog.com/en/resources/technical-articles/complying-with-latchup-qualification-requirements-in-highvoltage-power-analog-ics.html))
 
+### `VLSI-153` — dvfs_power_side_channels (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** NEVER omit blinding or masking on constant-time post-quantum or ECC operations simply because branch and cache paths are uniform.
+- **WHEN:** Deploying unmasked constant-time public-key primitives on shared multi-tenant servers with active per-core or package P-state scaling.
+- **WHY:** Repeated key-dependent arithmetic operations create sustained high- or low-current workloads that shift thermal/power budgets and bias CPU P-states across iterations.
+- **PROOF:** Hertzbleed (2022, CVE-2022-23823) demonstrated key recovery against constant-time SIKE and later affected ECDSA and Classic McEliece implementations across Intel and AMD chips. ([source](https://www.hertzbleed.com/hertzbleed.pdf))
+
 ### `VLSI-080` — pcb_clock_emc_grounding (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** DO NOT connect microcontroller ground pins and crystal load-capacitor grounds directly into the main ground plane instead of a local single-point-tied net.
 - **WHEN:** When routing a high-frequency crystal oscillator (e.g., 12 MHz) and its load capacitors for a microcontroller over a main PCB ground plane.
@@ -431,7 +479,7 @@
 - **WHY:** Concurrent sibling-thread execution triggers a pipeline hazard in <64-instruction loops that combine legacy 8-bit high-byte registers with parent 32/64-bit registers, producing silent corruption, segfaults, or system lockups.
 - **PROOF:** Intel Specification Updates SKZ7/SKW144/SKL150/KBL095 and INRIA/OCaml investigations confirm unpredictable crashes and data corruption in <64-instruction loops mixing AH/BH/CH/DH and wider registers only when both SMT logical processors are active. ([source](https://gallium.inria.fr/blog/intel-skylake-bug/))
 
-## Tier A — Empirical Failure Modes & Postmortems (28)
+## Tier A — Empirical Failure Modes & Postmortems (31)
 
 ### `VLSI-138` — clock_domain_crossing (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** NEVER transfer a Gray-coded multi-bit bus across asynchronous clock domains via independent 2-FF synchronizers without bounding inter-bit skew.
@@ -582,6 +630,24 @@
 - **WHEN:** Forecasting revenue ramp, working capital runway, and OEM design-win schedules for automotive or industrial ICs
 - **WHY:** Destructive multi-lot stress loops (HTOL, HAST, temperature cycling) consume thousands of chips and run 9–18 months after tape-out—plus IATF 16949 / PPAP approvals—meaning a mid-test failure at hour 800 forces silicon/package redesign and restarts the multi-quarter clock from zero while burn continues.
 - **PROOF:** AEC-Q100 qualification costs $200,000–$800,000+ per device family and takes 9–18 months (winwinchip.com), requiring destructive testing of 77 parts across 3 lots, 500–1,500 temperature cycles, and 1,000-hour HTOL/HAST runs (spilma.com) plus Early Life Failure Rate (ELFR) sampling (silabs.com). ([source](https://www.winwinchip.com/blog/detail/automotive-memory-ics-aec-q100-temperature-grades/190.html))
+
+### `VLSI-155` — speculative_vector_state (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ship microarchitectural register-merge optimizations without a software-toggleable MSR chicken-bit to force state serialization.
+- **WHEN:** Validating out-of-order execution engines that share physical vector register files across SMT threads, containers, or virtual machines.
+- **WHY:** Without a model-specific control bit to serialize or disable flawed optimizations, hypervisors cannot mitigate cross-tenant register leaks before BIOS/AGESA microcode deployment.
+- **PROOF:** AMD's Zen 2 Zenbleed mitigation (2023, CVE-2023-20593) relied on microcode updates or emergency hypervisor setting of DE_CFG[9] = 1 to contain cross-VM YMM register exposure. ([source](https://www.amd.com/en/resources/product-security/bulletin/amd-sb-7008.html))
+
+### `VLSI-157` — clock_tree_reliability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER permit thermal velocity boost algorithms to engage maximum voltage-frequency bins when die temperatures are already elevated.
+- **WHEN:** Programming firmware eTVB and SVID voltage-request ceilings across multi-core high-boost silicon generations.
+- **WHY:** Combining high core temperature with unrestricted voltage requests accelerates oxide and clock-tree degradation until the required Vmin exceeds safe platform power delivery.
+- **PROOF:** Intel's 2024 Raptor Lake patches (0x125 eTVB fix and August 2024 0x129 1.55V request cap) constrained thermal boost and SVID limits after widespread instability forced a 2-year warranty extension to 5 years. ([source](https://www.intel.com/content/www/us/en/support/articles/000102331/processors.html))
+
+### `VLSI-158` — clock_tree_reliability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat microcode voltage-clamping patches as a recovery mechanism for silicon already exhibiting Vmin-shift crashes.
+- **WHEN:** Triaging fleet or consumer CPUs experiencing recurrent application faults or shader-compilation errors after prolonged overvoltage exposure.
+- **WHY:** Microcode voltage limits only halt further cumulative transistor degradation; permanent physical shifts in clock-tree Vmin cannot be reversed in firmware and require physical RMA.
+- **PROOF:** Intel's 2024 Vmin Shift advisories (0x129 / 0x12B) explicitly stated that microcode updates are preventative rather than restorative, requiring replacement of already-degraded 13th/14th Gen processors. ([source](https://www.techpowerup.com/325443/intel-ships-0x129-microcode-update-for-13th-and-14th-generation-processors-with-stability-issues?cp=4))
 
 ### `VLSI-078` — pcb_mechanical_reliability (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER use hot-melt glue or fast-setting hard white ceramic-finish adhesive as permanent vibration retention for PCB-mounted components.

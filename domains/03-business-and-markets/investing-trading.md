@@ -1,9 +1,9 @@
-# Investing, Trading & Financial Risk (`174` walls · `66` code-provable [37.9%] · `108` informal-only · `44` Diamond S3)
+# Investing, Trading & Financial Risk (`203` walls · `69` code-provable [34.0%] · `134` informal-only · `56` Diamond S3)
 
 > Leverage blowups, liquidity cliffs, backtest overfitting, options & wash sales  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (110)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (131)
 
 ### `FIN-002` — backtest_overfitting_mean_reversion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** Do NOT calibrate or select a trading rule by running alternative model configurations through a historical backtest simulation when prices follow a discrete Ornstein-Uhlenbeck process.
@@ -119,6 +119,18 @@
 - **WHY:** Under daily-reset rules, an inverse ETP losing NAV becomes over-leveraged relative to its daily target and must mechanically buy the spiking futures at the close; when ETPs hold a large market share, their own mandatory rebalancing drives futures higher, crushing AUM further in a self-reinforcing death spiral.
 - **PROOF:** Augustin, Cheng & Van den Bergen (2021, Financial Analysts Journal Q3 2021): on Feb 5, 2018, a volatility shock shrank XIV and SVXY AUM while raising their short notional VIX futures exposure, forcing massive mechanical VIX futures buying in a concentrated market that drove futures prices higher and triggered a negative feedback loop wiping out >90% of ETP value in one day. ([source](https://rpc.cfainstitute.org/research/financial-analysts-journal/2021/volmageddon-failure-short-volatility-products))
 
+### `FIN-238` — structured_product_termination_triggers (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER price or size structured notes or ETNs as continuous linear exposures when the governing prospectus contains an intraday Acceleration Event knock-out clause.
+- **WHEN:** When holding, market-making, or risk-managing daily-reset inverse or leveraged ETNs during transitions from low-volatility carry to tail spikes.
+- **WHY:** Crossing an intraday indicative-value knock-out threshold permanently locks in terminal impairment via an irrevocable issuer call notice—eliminating any subsequent mean-reversion recovery path even if the underlying index later normalizes.
+- **PROOF:** Credit Suisse XIV Acceleration (Feb 2018, SEC EDGAR EX-99.1): XIV's Closing Indicative Value fell from $108.3681 on Feb 2, 2018 to <=20% of prior-day closing value intraday on Feb 5, 2018, triggering an Event Acceleration, an irrevocable call notice on Feb 6/15, immediate halt of new issuances, and terminal redemption on Feb 21, 2018. ([source](https://www.sec.gov/Archives/edgar/data/1053092/000095010318001572/dp86358_ex9901.htm))
+
+### `FIN-252` — exchange_risk_controls (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT hardcode a zero-price floor into commodity futures risk models, option pricers, or spread-margin stress tests when an exchange permits negative ticks
+- **WHEN:** When an exchange updates matching-engine software to allow negative pricing ahead of a delivery bottleneck and front-to-second-month calendar spreads decouple from carry economics
+- **WHY:** A model assuming P >= 0 truncates tail variation margin precisely when the prompt month plunges below zero while deferred months remain positive, producing mark-to-market losses exceeding 100% of initial notional entry price in a single day.
+- **PROOF:** Weeks before April 20, 2020, CME updated its matching-engine software to process negative prices without halting trading; on April 20, May 2020 NYMEX WTI fell over $50/bbl in one session from $17.73 to -$37.63 (-312%) while June 2020 WTI did not drop comparably, triggering severe uneconomic margin calls across long positions. ([source](https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2020/04/Unprecedented%20Drop%20in%20Price%20of%20WTI%20Crude%20Oil%20Futures%20Contract-What%20to%20Expect%20from%20CME%20and%20CFTC%20in%20Response.pdf))
+
 ### `FIN-007` — cash_flow_quality_and_fcf (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not treat a reconciled ending cash balance, clean balance sheet, and unchanged income statement as evidence that Operating Cash Flow, Investing Cash Flow, or Free Cash Flow are free of material misstatement.
 - **WHEN:** When underwriting or auditing Operating Cash Flow and CapEx-derived Free Cash Flow on quarterly Form 10-Q filings of capital-intensive businesses.
@@ -208,6 +220,30 @@
 - **WHEN:** Selling continuous series of Regulation A+ fractional asset securities directly through a platform's own web checkout.
 - **WHY:** Repeatedly marketing series offerings for transaction-based fees or facilitating secondary ATS resales without Exchange Act § 15(a) broker-dealer registration exposes the issuer to SEC enforcement and Section 29(b) investor rescission demands for full principal plus interest.
 - **PROOF:** Masterworks 2025 Form 1-A (CIK 0001956601) warns in Risk Factors that Masterworks is not a registered broker-dealer under the Securities Exchange Act of 1934 or state laws and could face claims that direct primary sales and ATS facilitation require broker-dealer registration. ([source](https://www.sec.gov/Archives/edgar/data/1956601/000149315225011207/partiiandiii.htm))
+
+### `FIN-231` — float_cornering_and_beneficial_ownership (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat exchange-reported public float as genuine free-trading liquidity when offshore funds hold >90%-concentrated single-group portfolios
+- **WHEN:** WHEN nominee-directed tax-haven FPI funds hold near-100% single-group equity portfolios and drive >30% of non-intraday exchange delivery volume
+- **WHY:** Promoter-linked offshore shells disguised as public investors evade mandatory 25% minimum-float delisting rules while cornering deliverable supply, manufacturing 800%+ price appreciation on illiquid float that collapses if margin-pledged shares face collateral calls.
+- **PROOF:** Adani Group (2023): Hindenburg mapped 38 Mauritius shells tied to Vinod Adani; offshore funds at Elara (~99% Adani-concentrated, ~$3B), Monterosa ($4.5B), and New Leaina (~95% Adani Green, $420M) drove 30%–47% of annual delivery volume in Adani Transmission (2018–2019) and up to 33% in Adani Enterprises, putting 4 listed firms near SEBI's 25% float delisting floor. ([source](https://hindenburgresearch.com/adani/))
+
+### `FIN-240` — capital_arbitrage_and_notional_limits (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER reduce regulatory capital charges on an illiquid derivative book by layering offsetting long-risk credit indices over existing shorts without gross notional limits.
+- **WHEN:** When a trading desk attempts to offset regulatory risk-weighted assets (RWA) or Basel III capital charges by adding new derivative legs rather than unwinding core risk.
+- **WHY:** Imperfect cross-index hedges multiply gross and net notional while preserving tail correlation and market-impact concentration, creating a sprawling position too large for market depth to absorb when spreads move against the book.
+- **PROOF:** JPMorgan London Whale (2012–2013, SEC Release No. 34-70458): To cut Basel III capital without paying unwind costs on high-yield CDS shorts, JPMorgan CIO added long CDX.NA.IG.9 10Y positions while also adding high-yield shorts; lacking notional limits, SCP tripled net notional in Q1 2012 to $157B across 132 positions and lost nearly $6B. ([source](https://www.sec.gov/files/litigation/admin/2013/34-70458.pdf))
+
+### `FIN-241` — credit_derivatives_valuation_controls (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat trader marks that systematically migrate to the aggressive boundary of a bid-offer tolerance band as presumptively fair value.
+- **WHEN:** When independent price verification (VCG) applies symmetric bid-offer spread tolerances around consensus mid-market prices on large illiquid books.
+- **WHY:** When positions exceed normal market depth, traders deliberately shift marks to the favorable boundary of the audit corridor to mask mounting losses while appearing compliant—accumulating hundreds of millions in unrecognized P&L shortfalls.
+- **PROOF:** JPMorgan London Whale (2012, SEC Release No. 34-70458): CIO-VCG wrote down SCP by only $17M on April 4, 2012 because marks stayed near or inside bid-offer thresholds; IB-VCG later showed trader marks exceeded Markit/Totem consensus mid by $767M (and conservative exit bids by >$1B), forcing a Q1 2012 restatement and $200M SEC penalty. ([source](https://www.sec.gov/files/litigation/admin/2013/34-70458.pdf))
+
+### `FIN-249` — bank_liquidity_runs (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on Held-to-Maturity (HTM) amortized-cost accounting to shield capital when >90% of funding is concentrated, uninsured corporate demand deposits
+- **WHEN:** When unrealized HTM mark-to-market losses approach or exceed CET1 capital at a bank whose uninsured depositors share tight social/VC communication networks
+- **WHY:** Any forced AFS sale or equity raise signals that HTM losses are effectively realized upon liquidity stress, triggering instantaneous digital withdrawals at 25%+ of deposits per day that instantly exhaust cash and force regulatory seizure.
+- **PROOF:** Federal Reserve OIG Material Loss Review of SVB (Sept 2023): with 94% of its ~$166B deposits uninsured at year-end 2022 and $15.5B in unrealized HTM losses (nearly 100% of capital), SVB's March 8, 2023 sale of $21B AFS at a $1.8B loss and $2B–$2.25B capital raise triggered a $42B single-day run on March 9 (~25% of deposits, ~300% of capital) and $100B queued for March 10, causing a ~$20B FDIC DIF loss. ([source](https://oig.federalreserve.gov/reports/board-material-loss-review-silicon-valley-bank-sep2023.pdf))
 
 ### `FIN-172` — after_hours_pin_risk (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER leave near-the-money short options positions unflattened into the 4:00 p.m. ET expiration close assuming OTM settlement or protective spread legs eliminate overnight assignment risk.
@@ -647,6 +683,78 @@
 - **WHY:** Bundling capital gains and dividends into one market factor lets capital-gains volatility (up to 1,000x larger) silence dividend-yield variance; when isolated, exposure to aggregate dividend-yield innovations carries a significant negative return premium even for non-dividend stocks.
 - **PROOF:** Di Carlo, Mondria & Tsiakas (Sept 2024) show market capital-gains variance is up to 1,000x market dividend-yield variance, drowning out dividend-yield betas in standard CAPM; sorting post-1978 stocks on dividend-yield innovation beta yields a High-minus-Low spread of -0.28%/month (t = -2.04) across payers and non-payers. ([source](https://jordimondria.com/assets/papers/DividendYield.pdf))
 
+### `FIN-228` — insider_pledge_and_liquidity_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER interpret "zero insider share sales" as management alignment when founder and family stakes are pledged as margin collateral
+- **WHEN:** WHEN controlling insiders pledge substantial equity stakes to investment banks while publicly claiming they have never sold a share
+- **WHY:** Margin-loan share pledges let insiders extract hundreds of millions in cash without triggering open-market sale disclosures, while embedding an involuntary forced-liquidation cascade that dumps massive blocks into collapsing bid depth upon any fraud shock.
+- **PROOF:** Luckin Coffee (2020): After admitting on April 2, 2020 that its COO fabricated >$300M in sales (crashing ADSs >75% from $26.20 to $6.40), Goldman Sachs announced on April 6, 2020 that Chairman Lu's entity defaulted on a $518M margin loan secured by ADSs, driving shares to $4.39 before a $180M SEC penalty. ([source](https://www.blbglaw.com/cases-investigations/luckin-coffee))
+
+### `FIN-232` — regulatory_capture_and_enforcement_failure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat a domestic regulator's short-selling ban or criminal complaints against critics as proof that accounting fraud allegations are false
+- **WHEN:** WHEN a national supervisor prosecutes investigative journalists and bans short-selling a "national champion" while accounting enforcement stalls for >1 year
+- **WHY:** Regulatory home-country bias suppresses price discovery and manufactures false institutional social proof (DAX inclusion, €900M SoftBank convertibles, €2.25B bank/bond debt), letting an insolvent company burn cash until external auditors finally verify bank balances.
+- **PROOF:** Wirecard AG (2019–2020): After Jan 2019 FT whistleblower leaks, BaFin imposed Germany's first single-stock short ban on Feb 18, 2019 (despite Bundesbank advice) and filed criminal complaints against FT journalists in April 2019 while DPR had ~1 employee probing accounts; Wirecard collapsed owing €3.5B on June 25, 2020, and APAS fined EY €500,000 with a 2-year mandate ban. ([source](https://riskhub.org/blogs/the-wirecard-fraud))
+
+### `FIN-233` — pre_trade_risk_and_kill_switches (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT decouple post-trade error-account position monitoring or parent-to-child order fan-out limits from automated pre-trade order-entry kill switches.
+- **WHEN:** When operating automated smart order routers (SORs) or execution algorithms with direct market access under SEC Rule 15c3-5.
+- **WHY:** NBBO-relative price collars do not catch opening-auction orders or gradual price walks, and passive human-watched position dashboards cannot react before an algorithmic loop consumes firm net capital via unmatched child fills.
+- **PROOF:** Knight Capital (2012, SEC Release No. 34-70694): SMARS lacked parent-vs-child volume reconciliation and automated kill switches; its "33 Account" had a $2M gross limit unlinked to order entry, PMON relied solely on human observation, and its 9.5% NBBO price collar skipped pre-open auction orders—leading to 397M shares across 154 stocks and a $12M SEC penalty. ([source](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf))
+
+### `FIN-234` — synthetic_prime_brokerage_and_swaps (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER underwrite bilateral Total Return Swaps (TRSs) using single-broker exposure visibility and low static initial margin without cross-prime-broker concentration disclosures.
+- **WHEN:** When extending synthetic equity leverage via OTC swaps or CFDs to funds or family offices exempt from Form PF/13D look-through.
+- **WHY:** A counterparty can replicate massive undisclosed equity stakes across multiple prime brokers simultaneously; because each dealer delta-hedges by buying physical shares, simultaneous margin-call defaults turn the dealers' own hedges into a correlated fire-sale spiral.
+- **PROOF:** Archegos Capital Management (2021, SEC Release 2022-70): Archegos grew from $1.5B NAV ($10B exposure) in March 2020 to >$36B ($160B peak exposure) by March 2021 using margin TRSs across multiple prime brokers while deceiving counterparties on aggregate concentration and liquidity, collapsing into billions of dollars in forced-liquidation losses. ([source](https://www.sec.gov/newsroom/press-releases/2022-70))
+
+### `FIN-239` — path_dependent_rebalancing_decay (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume early redemption of a daily-rebalanced ETN locks in the price observable when the redemption notice is submitted.
+- **WHEN:** When submitting or hedging ETN redemptions near daily valuation cutoffs (e.g., 4:00 p.m. ET) during stressed volatility regimes.
+- **WHY:** Because early redemption amounts are struck one to two Index Business Days later—and delayed across Market Disruption Events—redeeming holders remain exposed to overnight path-dependent gap risk and compounding volatility decay.
+- **PROOF:** VelocityShares XIV Pricing Supplement (2018, SEC Form 424B2): Credit Suisse's prospectus specifies that redemption notices delivered before 4:00 p.m. ET price at the Closing Indicative Value on the next Index Business Day (or second following day if after 4:00 p.m.), can be postponed by Market Disruption Events, and warns daily rebalancing can drive ETN value to zero even if the index is flat. ([source](https://www.sec.gov/Archives/edgar/data/1053092/000095010318000969/dp85741_424b2-vix48.htm))
+
+### `FIN-242` — commodity_calendar_spreads (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER value a commodity calendar-spread portfolio at screen mark-to-market prices once single-entity open interest exceeds natural commercial hedging capacity.
+- **WHEN:** When a single fund's futures concentration exceeds 30–75% of delivery-month open interest and stretches seasonal spreads beyond historical storage/transport economics.
+- **WHY:** The dominant trader's own buying manufactures the paper mark-to-market gains used to post margin; when weather or supply shifts force liquidation, no natural commercial counterparties exist to absorb the exit, collapsing the spread violently against the seller.
+- **PROOF:** Amaranth Advisors (2006, US Senate PSI Hearing 110-235): Holding up to 100,000 natural gas contracts/month (~40% of total NYMEX open interest, and up to 75% of Nov, 60% of Jan, and 60% of Mar winter months) pushed winter-over-summer spreads to $4 vs $1–$1.50 historical norms; forced unwinding in Sept 2006 caused >$6B in losses within weeks. ([source](https://www.govinfo.gov/content/pkg/CHRG-110shrg36616/html/CHRG-110shrg36616.htm))
+
+### `FIN-243` — cross_venue_regulatory_arbitrage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enforce commodity exchange position or accountability limits on a single regulated venue without aggregating economically equivalent OTC electronic swaps.
+- **WHEN:** When large commodity speculators trade economically equivalent calendar spreads across both regulated futures exchanges and exempt OTC electronic platforms.
+- **WHY:** Traders bypass exchange reduction orders by migrating notional exposure onto less-regulated OTC venues whose price discovery still feeds directly into benchmark futures settlements, concentrating systemic liquidation risk out of view.
+- **PROOF:** Amaranth Advisors (2006, US Senate PSI Hearing 110-235): When NYMEX issued an accountability/position order to curb Amaranth's outsized natural gas positions, Amaranth evaded the order by shifting positions onto the Intercontinental Exchange (ICE) under the "Enron loophole," driving NYMEX price distortions until its Sept 2006 collapse. ([source](https://www.govinfo.gov/content/pkg/CHRG-110shrg36616/html/CHRG-110shrg36616.htm))
+
+### `FIN-246` — ldi_collateral_loops (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pool multiple under-resourced pension investors into shared leveraged LDI funds without automated pre-funded cash waterfall commitments
+- **WHEN:** When a pooled leveraged fund requires unanimous or multi-client capital calls from dozens of small pension schemes to cure an intraday collateral deficit
+- **WHY:** Multi-party coordination lags turn slow-moving capital into deadlocked capital during rapid yield spikes, forcing the pooled manager to dump core sovereign bonds into an evaporating bid to survive margin calls.
+- **PROOF:** Bank of England Bank Underground (2024) difference-in-differences analysis of Sept–Oct 2022 EMIR/MiFID II/SMMD transaction data: pooled LDI funds sold ~11 percentage points more of their gilt holdings than segregated single-pension LDI funds and drove ~10% gilt price discounts. ([source](https://bankunderground.co.uk/2024/07/26/what-caused-the-ldi-crisis/))
+
+### `FIN-247` — nbfi_leverage_liquidity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER size leveraged long-duration bond repo portfolios against calm-regime volatility without comparing worst-case margin calls to daily market turnover
+- **WHEN:** When aggregate leveraged sector margin demands over a 5-day yield shock exceed normal daily secondary-market turnover in the underlying sovereign bond
+- **WHY:** Forced one-way deleveraging overwhelms dealer balance-sheet intermediation, causing bid-ask spreads to multiply and turning each liquidated tranche into a steep yield spike that triggers the next round of margin calls.
+- **PROOF:** IMF/SUERF Policy Brief No. 790 (2024) & BoE Quarterly Bulletin (Nov 2023) on the Sept 2022 UK gilt crisis: following the Sept 23 £45B unfunded mini-budget, 30-year gilt yields spiked 130–140 bps in 3 days (3x any historical move), 30-year bid-ask spreads jumped 5x (0.5 to 2.5 bps), and LDI/DB funds faced ~£70B in margin calls, liquidating £37B gilts against normal long-gilt daily turnover of ~£12B. ([source](https://www.suerf.org/publications/suerf-policy-notes-and-briefs/putting-out-the-nbfire-lessons-from-the-uks-liability-driven-investment-crisis/))
+
+### `FIN-248` — bank_duration_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER unwind rising-rate interest-rate hedges to realize short-term trading gains when an inverted yield curve tempts bets on falling rates
+- **WHEN:** When treasury management terminates pay-fixed swaps or rate-rise hedges solely to lock in mark-to-market P&L or boost near-term NII during yield-curve inversion
+- **WHY:** Removing convexity and duration protection leaves long-dated fixed-rate bond portfolios fully exposed if inflation forces continued central bank tightening, turning a hedged duration book into an unrecoverable solvency hole.
+- **PROOF:** Federal Reserve SVB Review (April 28, 2023): in March 2022, SVBFG began removing interest-rate hedges designed to protect against rising rates to harvest profits and guard NII against recessionary rate cuts, which mechanically extended securities portfolio duration and worsened EVE throughout 2022 as rates surged. ([source](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf))
+
+### `FIN-253` — exchange_risk_controls (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume exchange trading rules, position limits, or permissible order types will remain symmetric when a concentrated position threatens delivery congestion
+- **WHEN:** When an exchange Board or Business Conduct Committee declares an emergency under rules like CME Rules 230/402 or restricts trading to liquidation-only orders
+- **WHY:** Exchanges hold broad judicial immunity for good-faith emergency interventions—including banning new long purchases, altering delivery terms, or fixing liquidation prices—instantly removing fresh bid liquidity while allowing existing shorts to sell or cover, shattering leveraged corners.
+- **PROOF:** On January 21, 1980, COMEX invoked emergency "liquidation-only" rules on silver futures (following January 7 position caps) banning new long entries while CFTC data cited in Fortune showed 9 of 23 COMEX board members held ~75M oz net short; silver fell ~$10 to ~$34 on January 22 and crashed to $10.80 by March 27, 1980, while Sam Wong and Son v. NYMEX (735 F.2d 653) affirmed exchange immunity. ([source](https://riskhub.org/blogs/the-hunt-brothers-silver-corner))
+
+### `FIN-254` — broker_credit_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER finance physical commodity hoarding with collateralized bank loans while simultaneously holding leveraged futures on the same underlying asset
+- **WHEN:** When a combined physical-plus-futures position exceeds 30% of reported domestic stocks and daily futures variation margin demands cash before bullion loans re-price
+- **WHY:** Every downward tick triggers immediate cash variation-margin calls on the futures leg while eroding collateral coverage on the physical bullion loans; because liquidating a dominant stockpile crashes the exit price, paper equity collapses faster than cash can be raised.
+- **PROOF:** Per the October 1982 SEC staff report "The Silver Crisis of 1980," the Hunt group held >195M oz against 339.6M oz total US silver stocks with $1.1B broker equity (a 31% or $11/oz cushion); when silver dropped 64% from $29.75 (March 10) to $10.80 (March 27, 1980), Hunts missed a $44M margin call on March 17, left a $122M unsecured debit at Bache, and required a $1.1B 13-bank Placid Oil rescue loan. ([source](https://jorgai.com/blog/hunt-brothers-silver))
+
 ### `FIN-132` — market_data_quality_assurance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER run backtest signals on free historical data sources like yfinance before plotting prices for gaps or absurd jumps and counting trading days per year.
 - **WHEN:** Ingesting free daily OHLCV price feeds for systematic strategy simulation before computing indicators.
@@ -665,7 +773,25 @@
 - **WHY:** Under CME Rule 534, opposing buy and sell fills between accounts with common beneficial ownership that negate market risk—even via uncoordinated automated bots—constitute prohibited wash trades triggering disciplinary fines, profit disgorgements, and multi-year exchange suspensions.
 - **PROOF:** CME Rule 534 Notices of Disciplinary Action (including fines and profit disgorgements against Virtu Financial subsidiaries and individual prop traders) prohibiting direct/indirect cross-trades and common-ownership wash fills. ([source](https://www.cmegroup.com/notices/disciplinary/2022/07/COMEX-20-1273-BC-2-VIRTU-FINANCIAL-GLOBAL-MARKETS-LLC.html))
 
-## Tier A — Empirical Failure Modes & Postmortems (60)
+### `FIN-229` — physical_and_technical_due_diligence (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT accept promotional "in-motion" vehicle footage as proof of a working drivetrain without road-grade and telemetry verification
+- **WHEN:** WHEN a pre-revenue hardware company releases short edited demo clips lacking continuous telemetry, ambient horizon references, or independent test drives
+- **WHY:** Towing a motorless prototype to the top of a straight, featureless 3% downhill grade and tilting the camera angle creates the visual illusion of level-road cruising at highway speed, deceiving OEMs and state officials into billion-dollar partnerships.
+- **PROOF:** Nikola Corp. (2020): Hindenburg inspected the Mormon Trail road south of Grantsville, Utah, documenting a straight 2-mile, 3% downhill grade where an SUV coasted in neutral at 56 mph for ~2.1 miles; employee texts confirmed the "Nikola One in Motion" semi was towed uphill and rolled down, while stage cables powered its 2016 reveal. ([source](https://hindenburgresearch.com/nikola/))
+
+### `FIN-230` — ip_and_vendor_verification (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT credit "proprietary in-house technology" claims without checking off-the-shelf vendor catalogs and prior M&A warranty write-downs
+- **WHEN:** WHEN a founder claims revolutionary vertical integration despite component label masking, quiet redesign outsourcing, and prior acquirer defect impairments
+- **WHY:** Rebranding off-the-shelf supplier hardware masks an empty R&D pipeline and turns marquee OEM "partnerships" into cash-burning licensing deals, while prior field defect-patching foretells systemic product-readiness fraud.
+- **PROOF:** Nikola Corp. (2020): Hindenburg showed Nikola taped over Cascadia Motion labels on off-the-shelf inverters, outsourced its unbuildable 2019 NZT mockup to Stellar Strategy, paid GM up to $700M + $2B stock for battery/fuel-cell tech, and earlier concealed broken dHybrid CNG truck frames before Worthington's $15.9M buyout triggered a $2.3M impairment + $1.5M warranty expense. ([source](https://hindenburgresearch.com/nikola/))
+
+### `FIN-251` — futures_delivery (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER hold unhedged physically settled commodity futures into the penultimate expiry session without committed physical storage capacity at the contract delivery hub
+- **WHEN:** When front-month hub working storage utilization climbs above 70% while non-commercial ETF and CTA open interest remains concentrated in the expiring contract within 48 hours of expiry
+- **WHY:** Physical settlement obligates every open long contract at expiry to take delivery of 1,000 barrels at the landlocked hub; once uncommitted tanks fill, natural physical buyers vanish and clearing longs must pay takers to lift the oil, driving prices deeply negative.
+- **PROOF:** On April 20, 2020 (one day before May 2020 NYMEX WTI expiry), with Cushing inventories at ~76% of working capacity (up from ~50% in mid-March) and retail funds such as USO holding up to 25% of front-month open interest without storage, May WTI opened at $17.73/bbl, broke $0 at 2:08 p.m. ET, hit -$40.32/bbl intraday, and settled at -$37.63/bbl while June WTI remained above $20/bbl. ([source](https://commoditieshistory.com/events/2020-negative-wti-crude-shock))
+
+## Tier A — Empirical Failure Modes & Postmortems (68)
 
 ### `FIN-103` — queue_reactive_vs_future_price_sim (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT evaluate highly liquidity-consuming strategies on a pure Queue-Reactive order-book simulator without accounting for excessive simulated price impact, nor mistake future-price-conditioned simulators for causal live models.
@@ -684,6 +810,12 @@
 - **WHEN:** Pricing passive quoting strategies in $0.01-spread tick-constrained equities under exchange volume-tiered maker-taker schedules.
 - **WHY:** Exchange rebates hinge on non-linear monthly Total Consolidated Volume (TCV) thresholds capped under SEC Rule 610(c) at $0.0030/share; missing a tier cutoff by a fraction of a basis point retroactively slashes per-share rebates across the whole month and pushes marginal algos into negative-EV volume chasing.
 - **PROOF:** SEC Rule 610(c) ($0.0030/share access fee cap) and SEC market-structure releases analyzing volume-tiered maker-taker rebate conflicts and non-linear Total Consolidated Volume (TCV) cliff distortions. ([source](https://www.sec.gov/spotlight/emsac/memo-maker-taker-fees-on-equities-exchanges.pdf))
+
+### `FIN-237` — inverse_volatility_etp_mechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER deploy or hold daily-reset inverse volatility ETPs in concentrated futures markets without modeling their deterministic end-of-day positive-feedback buying spiral.
+- **WHEN:** When aggregate short-volatility ETP vega or rebalancing notional approaches a double-digit share of front-month VIX futures liquidity.
+- **WHY:** For a daily-reset inverse (-1x) product, a volatility spike simultaneously shrinks NAV and raises target short notional relative to remaining capital, forcing issuers to buy VIX futures at the close—pushing futures higher and forcing yet more buying in a self-reinforcing loop.
+- **PROOF:** XIV & SVXY Volmageddon (2018, Augustin, Cheng & Van den Bergen, Financial Analysts Journal 2021): On February 5, 2018, mechanical end-of-day hedge and leverage rebalancing forced short-volatility ETPs (XIV and SVXY) to buy massive VIX futures into an illiquid spike, amplifying futures prices and driving a >90% single-day wipeout. ([source](https://rpc.cfainstitute.org/research/financial-analysts-journal/2021/volmageddon-failure-short-volatility-products))
 
 ### `FIN-065` — manager_selection_and_asymmetry (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT evaluate an investment manager by headline returns alone or pay active fees for symmetric up/down market capture (e.g., +20%/-20% or +5%/-5% against a +10%/-10% market).
@@ -714,6 +846,36 @@
 - **WHEN:** Running cross-hub bullion or physical-to-futures EFP arbitrage books across London Good Delivery (400 oz) and COMEX deliverable bars.
 - **WHY:** EFP spreads remain tight only while physical metal can be cheaply flown in passenger belly cargo and refined into exchange-deliverable bar specs. When flights ground and refineries shut, deliverable futures decouple from spot hubs, blowing out the EFP basis and triggering massive mark-to-market VaR breaches on hedged books.
 - **PROOF:** March 2020 Gold EFP crisis: COVID-19 grounded passenger cargo flights and shuttered Swiss refineries, blowing the London-COMEX EFP spread out to ~$70/oz; HSBC disclosed a single-day ~$200M loss and 12 VaR breaches that month. ([source](https://www.financemagnates.com/institutional-forex/hsbc-takes-200-million-hit-on-gold-volatility-spurred-by-cocona/))
+
+### `FIN-236` — regulatory_reporting_blind_spots (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat cash-equity 5% beneficial ownership filings or traditional prime-brokerage loan limits as upper bounds on synthetic market crowding.
+- **WHEN:** When evaluating single-stock crowding, short-squeeze fragility, or counterparty credit exposure across equity markets.
+- **WHY:** US Section 13(d) ownership thresholds omit cash-settled TRSs, family-office exemptions bypass Form PF/FSOC oversight, and fragmented trade-repository reporting leaves both regulators and lending banks blind to multi-dealer leverage build-up.
+- **PROOF:** Archegos Capital Management (2021, ESMA Report 50-165-2096): As a family office, Archegos was exempt from SEC/FSOC reporting, avoided US 5% share-ownership disclosures by using synthetic TRSs instead of cash shares, and defaulted in March 2021—seven months before SEC Regulation SBSR security-based swap reporting took effect in November 2021. ([source](https://www.esma.europa.eu/sites/default/files/library/esma50-165-2096_leverage_and_derivatives_the_case_of_archegos.pdf))
+
+### `FIN-245` — ccp_trade_cancellation_hazard (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on CCP novation as an unconditional guarantee of extreme-tail trade finality when exchange rulebooks grant broad "market disorder" trade-cancellation authority.
+- **WHEN:** When trading or market-making during violent short squeezes where clearing-member losses threaten to exhaust the CCP default waterfall.
+- **WHY:** Exchanges facing systemic member-default contagion can retroactively void hours of validly matched trades to relieve distressed shorts, erasing counterparties' hedges and realized gains while weakening CCP incentives to police member risk ex ante.
+- **PROOF:** LME Nickel Crisis (Mar 2022, US Treasury OFR WP 24-09): To avert ~$2.6B in clearing-member default losses ($220M above its $1.1B default fund), LME suspended nickel trading on March 8, 2022 and canceled 8 hours of executed trades—voiding profitable sales such as Elliott Associates' 9,660 mt—an exercise of "market disorder" powers upheld by the UK High Court. ([source](https://www.financialresearch.gov/working-papers/files/OFRwp-24-09_central-clearing-and-trade-cancellation.pdf))
+
+### `FIN-250` — currency_peg_defense (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume short-squeeze overnight funding spikes at a currency-band floor can defeat macro shorts when asymmetric band geometry caps short-side loss
+- **WHEN:** When a pegged currency sits within 1% of its mandatory intervention floor and central bank reserves are visibly draining despite triple-digit annualized overnight funding rates
+- **WHY:** A hard bilateral band provides speculators a one-way option with bounded downside and large devaluation upside, meaning brief carry pain is rational to endure while official intervention supplies cheap liquidity to exit into.
+- **PROOF:** RiskHub analysis of Black Wednesday (Sept 16, 1992): despite overnight sterling funding hitting 100% and weekend money 180% annualized as BoE bought £2B/hour and borrowed ECU 10B, Quantum Fund and macro peers (reported >$10B short, >$1B profit) stayed short at the DM 2.7780 floor because maximum upside inside the ±6% band around DM 2.95 was tiny versus a >6%–13% drop (DM 2.61 on Sept 18; DM 2.5095 on Sept 30). ([source](https://riskhub.org/blogs/the-1992-black-wednesday-currency-crisis))
+
+### `FIN-255` — commodity_financing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on a single repo bank to fund illiquid transshipment-BL commodity inventories when an exchange short squeeze threatens regulatory mark-to-market ceilings
+- **WHEN:** When spot commodity prices double during an exchange squeeze, pushing a repo bank near its regulatory physical mark-to-market cap while transshipment BLs prevent repo novation
+- **WHY:** Rising prices inflate exchange variation margin and the repo lender's regulatory exposure simultaneously; because other banks reject transshipment BLs, the borrower cannot refinance the inventory and faces abrupt termination and multi-hundred-million-dollar cash buy-backs.
+- **PROOF:** During the March 8–18, 2022 LME Nickel squeeze (detailed in [2026] EWHC 159 (Comm) [106]–[110]), Citi financed ~27,000 MT (~$800M at $30k/T) for Trafigura; internal emails warned that at $50k/MT Citi's regulatory physical MTM cap would force an immediate 11 KT ($550M) buy-back and that Trafigura "cannot really transfer this material to another repo because of the transhipment BLs," before Citi terminated the $850M line on Oct 27, 2022. ([source](https://www.judiciary.uk/judgments/trafigura-v-gupta-and-others/))
+
+### `FIN-256` — cross_border_enforcement (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume an offshore common-law financial-center freezing order can be routed via "conduit jurisdiction" to freeze fraudster assets in the adjacent onshore jurisdiction
+- **WHEN:** When enforcing an English High Court fraud judgment or Chabra asset-freezing injunction through an offshore enclave court (such as DIFC) against assets located onshore
+- **WHY:** Offshore enclave courts can reject conduit enforcement for interim freezing orders, barring asset seizure in the surrounding onshore jurisdiction and forcing claimants into separate onshore proceedings while assets risk dissipation.
+- **PROOF:** Following Trafigura's January 30, 2026 UK Commercial Court judgment for >$700M against Prateek Gupta, the DIFC Court of First Instance (H.E. Justice Robert French AC, CFI 040/2025, 9 Sept & 13 Oct 2026) ruled that "conduit jurisdiction" is unavailable for onshore enforcement of DIFC freezing orders against Ms Ginni Gupta and mandated an undertaking not to enforce outside the DIFC without Court permission. ([source](https://www.difccourts.ae/rules-and-decisions/judgements-orders/2026/10/13/cfi-0402025-1-trafigura-pte-ltd-2-trafigura-india-pvt-ltd-v-1-mr-prateek-gupta-2-ms-ginni-gupta))
 
 ### `FIN-061` — leverage, overconfidence & forecast error (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** Do NOT take on debt or financial leverage based on point-estimate return or income projections (e.g., borrowing at 5% for an expected 8% return) without explicitly modeling a forecast error rate.
@@ -1014,6 +1176,18 @@
 - **WHEN:** Drafting CCP rulebook recovery provisions for cyber/custody/operational Non-Default Losses or risk-managing hedged derivatives books
 - **WHY:** A market-neutral trader hedged across a CCP and an uncleared bilateral leg must still pay 100% variation margin on the losing outside leg while its winning CCP leg is haircutted, turning a hedged book into cash-flow insolvency. Moreover, in an NDL event the CCP itself can be insolvent while all members are solvent, so VMGH neither restores CCP solvency nor matches loss allocation to operational risk controllers.
 - **PROOF:** ISDA (CCP Loss Allocation at the End of the Waterfall, Aug 2013, Sec. II.B & Sec. VIII) proves VMGH creates acute hedge-break liquidity mismatch when a participant must pay 100% on an external hedge leg while receiving haircutted CCP gains, and rejects VMGH for NDL because NDL losses must fall on CCP equity and debt holders rather than solvent clearing participants. ([source](https://www.isda.org/a/jTDDE/ccp-loss-allocation-waterfall-0807.pdf))
+
+### `FIN-235` — margin_and_liquidity_haircuts (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow synthetic derivative notional in a single equity to exceed multiples of average daily trading volume (ADV) without exponential liquidity-concentration margin add-ons.
+- **WHEN:** When cumulative swap notional in an underlying name exceeds ~1x ADV or 3% of free float across prime-brokerage desks.
+- **WHY:** In a market-neutral long-single-stock / short-index-ETF book, dealers' own delta-hedging share purchases drive up the illiquid single stock's price, generating paper variation-margin gains that fund further leverage until the first price drop freezes exit liquidity.
+- **PROOF:** Archegos Capital Management (2021, ESMA Report 50-165-2096): Partial EEA30 EMIR data alone showed Archegos's top 5 longs formed 80% of long exposure (360% of net), with average swap initial margin falling from 20% to 7.5% and "Stock A" surging 35x from Aug 2020 to Mar 17, 2021 (>3% of free float and ~2x ADV) before triggering >$10B in bank losses ($5.5B at Credit Suisse) on Mar 26. ([source](https://www.esma.europa.eu/sites/default/files/library/esma50-165-2096_leverage_and_derivatives_the_case_of_archegos.pdf))
+
+### `FIN-244` — central_clearing_and_ccp_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER size central-counterparty (CCP) default funds or member credit limits solely against cleared exchange open interest when bilateral OTC short books exceed deliverable supply.
+- **WHEN:** When physical producers or major clients accumulate opaque off-exchange short forwards with clearing banks while exchange warehouse deliverable stocks shrink.
+- **WHY:** During a supply-shock short squeeze, OTC dealer banks hedge and transmit variation-margin calls into the CCP simultaneously—triggering multi-day margin breaches (up to 8.1% daily account breach rate vs 0.003% baseline) that overwhelm the entire default waterfall.
+- **PROOF:** LME Nickel Crisis (Mar 2022, US Treasury OFR WP 24-09): Tsingshan held 100,000–300,000 mt short (~5x LME deliverable stock, ~80% OTC); as 3M nickel surged from ~$27k/mt to >$101k/mt on Mar 8, LME Clear Q1 margin breaches hit $23.3B (max single account $2.0B = 182% of its $1.1B default fund), and a $19.75B 7:30 a.m. call would have defaulted 7 of ~45 members. ([source](https://www.financialresearch.gov/working-papers/files/OFRwp-24-09_central-clearing-and-trade-cancellation.pdf))
 
 ### `FIN-066` — margin_debt (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT leave even a tiny brokerage margin debit unpaid or assume a small dollar amount shields your credit score.

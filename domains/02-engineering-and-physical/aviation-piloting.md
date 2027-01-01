@@ -1,9 +1,9 @@
-# Piloting, IFR/IMC & ATC (`240` walls · `25` code-provable [10.4%] · `215` informal-only · `41` Diamond S3)
+# Piloting, IFR/IMC & ATC (`265` walls · `33` code-provable [12.5%] · `232` informal-only · `50` Diamond S3)
 
 > Spatial disorientation, graveyard spiral, density altitude, icing & mode confusion  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (217)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (232)
 
 ### `AVIA-327` — stabilizer_trim_mechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER rely on unassisted manual trim wheels to recover a mistrimmed all-moving horizontal stabilizer at high dynamic pressure when opposing elevator deflection is simultaneously required to arrest a dive.
@@ -22,6 +22,18 @@
 - **WHEN:** Implementing 2-out-of-3 majority voting on external aerodynamic probes exposed to common environmental freezing or clogging hazards.
 - **WHY:** If two probes freeze simultaneously at an identical cruise value, they remain in tight mutual agreement while the single healthy probe tracks real pitch and speed changes; naive 2-of-3 voting isolates the sole working sensor, leaves the flight computer in Normal Law with frozen AoA, and suppresses alpha-floor protection until aerodynamic stall.
 - **PROOF:** BEA Final Report on XL Airways Germany Flight 888T (A320-232, Nov 27, 2008): wash water froze two of three AoA vanes at a fixed cruise angle, causing triplex voting to reject the sole operating third vane and disable alpha-floor and stall protections in Normal Law. ([source](https://bea.aero/fileadmin/documents/docspa/2008/d-la081127e.en/pdf/d-la081127e.en.pdf))
+
+### `AVIA-371` — fatigue_testing_and_fracture_mechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER apply periodic overpressure proof loads during full-scale fuselage fatigue qualification testing
+- **WHEN:** When writing full-scale pressure-vessel or fuselage fatigue test spectra that insert periodic static proof-pressure spikes between load cycles
+- **WHY:** Periodic overpressure proof loads induce local tensile plastic yielding at high-Kt notches like square window corners, which leaves a compressive residual stress field upon unloading that artificially lowers effective mean stress and retards fatigue crack growth by 6x to 14x compared with un-proofed service airframes.
+- **PROOF:** de Havilland Comet 1 G-ALYP (Jan 10, 1954, 35 killed, 1,290 cycles / 3,600 hr) and G-ALYY (Apr 8, 1954, 21 killed, 900 cycles) vs ground fatigue rig with 1.12 atm proof every 1,000 cycles (double 0.56 atm ΔP) lasting 18,000 cycles, and post-crash test airframe failing in 1,830 cycles after 1,230 flights + 0.75 atm proof (3,060 total) per JST Failure Knowledge Database. ([source](https://www.shippai.org/fkd/en/cfen/CB1071012.html))
+
+### `AVIA-387` — ground_effect_aerodynamics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER calibrate takeoff stall-warning stick shakers or V2 target speeds using free-air maximum lift coefficient and stall AoA without ground-effect testing
+- **WHEN:** When modeling and testing one-engine-inoperative (OEI) takeoff rotation and V2 performance inside wing-span proximity to the runway
+- **WHY:** Ground effect alters wingtip vortex downwash—raising lift at low AoA while lowering actual stall angle of attack and CLmax below free-air values—so stall-warning shakers calibrated to higher free-air AoA remain silent until a wing drops into an uncommanded roll.
+- **PROOF:** NTSB AAR-12-02 / DCA11MA076 (2012) & Oct 10, 2012 Board report on Gulfstream G650 N652GD crash (April 2, 2011, Roswell, NM, 4 killed): overestimated in-ground-effect stall AoA kept stick shaker and pitch-limit indicators silent during an OEI V2 stall and fatal right wingtip strike. ([source](https://www.ntsb.gov/investigations/Pages/DCA11MA076.aspx))
 
 ### `AVIA-300` — helicopter_ground_resonance_recovery (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT stay on the ground or hesitate to pick up into a hover if ground resonance starts while sufficient rotor RPM is available.
@@ -52,6 +64,12 @@
 - **WHEN:** At the moment of liftoff when asymmetric skid release or uncommanded rolling begins around a grounded skid.
 - **WHY:** Continuing to add collective increases the rolling moment around the pinned skid pivot, rapidly driving the center of mass toward and past the critical rollover angle in a fraction of a second instead of letting the aircraft settle squarely back down.
 - **PROOF:** Pilot Yellow in-cockpit demonstration deliberately holding the right skid down while lifting the left skid to show how continuing to pull collective rotates the helicopter around the pinned skid. ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
+
+### `AVIA-383` — runaway_trim_recovery (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT flip stabilizer trim cutout switches to CUTOUT before electrically re-trimming a severe nose-down out-of-trim horizontal stabilizer back toward neutral
+- **WHEN:** When executing runaway-stabilizer memory items at high airspeed after repeated uncommanded nose-down trim pulses
+- **WHY:** High airspeed loads the horizontal stabilizer jackscrew so heavily that manual trim-wheel crank forces become physically immovable, trapping crews between exhausting elevator pull forces and re-enabling electric trim—which immediately rearms the runaway system.
+- **PROOF:** NTSB ASR-19/01 (2019) and FAA JATR F3.10-A (2019): on Ethiopian Airlines 302 (Mar 10, 2019), the crew moved STAB TRIM CUTOUT to CUTOUT while still nose-down out-of-trim; unable to turn the manual trim wheel against aerodynamic loads, they re-enabled electric trim 32 s before impact, triggering another AND input 5 s later. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/asr1901.pdf))
 
 ### `AVIA-070` — asrs_part107_part61_currency_trap (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT continue exercising Part 107 remote pilot privileges using a Part 61 recurrent certificate after your manned-aircraft flight review expires.
@@ -160,6 +178,24 @@
 - **WHEN:** Monitoring pilot hears a stick shaker immediately after lowering flaps in icing conditions (within 1 second of selecting flaps 10°) on a turboprop regional aircraft.
 - **WHY:** Exposing crews to tailplane-stall videos on non-susceptible aircraft creates negative training that primes aft column pull and uncommanded flap retraction (reinforced by single-pilot trainer habits), dumping wing lift right at stall onset and accelerating stall entry.
 - **PROOF:** NTSB/AAR-10/01 (Colgan Air Flight 3407, 2010): Findings 14 and 38 confirmed the Q400 is not susceptible to tailplane stall, yet NASA icing video exposure and solo PA-28 CFI habits coincided with the FO retracting flaps from 10° to 0° 7 seconds after stick shaker onset. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar1001.pdf))
+
+### `AVIA-373` — fuselage_lap_joint_fatigue (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exclude minimum-gage pressurized skin from damage-tolerance inspection programs on the assumption of benign flapping decompression
+- **WHEN:** When classifying pressurized fuselage skins or bonded tear-strap bays during damage-tolerance audits as self-evident fail-safe structure
+- **WHY:** Tear straps that disbond from corrosion (reported on 737s starting 1974) cannot bridge the crack-tip load path, while co-linear Multi-Site Damage (MSD) cracks at adjacent rivet holes link up instantaneously into a supercritical fracture that unzips the crown before controlled flapping can occur.
+- **PROOF:** 1978 14 CFR 25.571 Supplemental Structural Inspection Program (SSIP, effective Nov 1985) excluded 737 minimum-gage skin as "damage obvious or malfunction evident," disproven by Aloha Airlines Flight 243 N73711 on Apr 28, 1988 (NTSB/AAR-89/03) when 18 ft of upper fuselage crown separated at 24,000 ft. ([source](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711))
+
+### `AVIA-380` — human_factors_alerting (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT extrapolate AC 25.1329-1C's 4-second test-pilot delay guideline into a certification design bound for line pilots facing cascading cockpit alerts
+- **WHEN:** When performing Functional Hazard Assessments (FHA) to classify uncommanded flight-control or trim failures as Major rather than Catastrophic
+- **WHY:** The 1-second recognition plus 3-second reaction rule was written to force test pilots to pause during clean, expected test runs; line crews hit simultaneously by stick shaker and disagree alerts experience cognitive overload and take far longer than 4 seconds to isolate the root fault.
+- **PROOF:** FAA JATR (Oct 2019, O2.8-A–E) and NTSB ASR-19/01 (Sep 2019) found Boeing relied on an unsubstantiated 4-second rule (assuming ~1 deg trim at 0.27 deg/s) and simulated MCAS runaway in isolation without the simultaneous AoA-driven stick shaker, Master Caution, IAS DISAGREE, and ALT DISAGREE alerts. ([source](https://www.faa.gov/sites/faa.gov/files/2021-08/Final_JATR_Submittal_to_FAA_Oct_2019.pdf))
+
+### `AVIA-394` — flight_envelope_mode_ux (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave dual pilot flight controls mechanically uncoupled without unambiguous dual-input prioritization cues, nor omit a clear cockpit display when flight computers detect inconsistent airspeed data.
+- **WHEN:** When transient airdata sensor faults trigger silent or abrupt flight-control law degradation and force manual takeover across two pilot stations.
+- **WHY:** Without an explicit cockpit diagnostic linking autopilot disconnect to computer-detected speed inconsistency, startled crews misread the casualty; meanwhile, uncoupled sidesticks provide no tactile cross-cockpit feedback, preventing the monitoring pilot from feeling sustained nose-up inputs holding the aircraft in a deep stall.
+- **PROOF:** BEA Final Report Presentation, Air France Flight AF 447 (June 1, 2009, Airbus A330-203, 228 fatalities; report July 5, 2012): ice-crystal pitot obstruction triggered autopilot disconnection and reconfiguration to alternate law; BEA cited the "lack of a clear display in the cockpit of the airspeed inconsistencies identified by the computers" alongside startle-weakened task-sharing and unrecognized stall inputs. ([source](https://bea.aero/fileadmin/uploads/tx_elyextendttnews/presentation.rapport.final.05juillet2012.en_04.pdf))
 
 ### `AVIA-163` — autothrottle_lvl_chg_alt_hold_trap (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER manually retard autothrottles to idle in LVL CHG and then snap into ALT HOLD without immediately verifying thrust recovery and airspeed trend.
@@ -304,6 +340,12 @@
 - **WHEN:** Taking off from logs, brush, snow, ice, mud, wet freezing concrete, or unimproved pads after setting down or unloading passengers.
 - **WHY:** A flexible branch, log snag, mud suction, or frozen surface can hook over or hold one skid and flex upward invisibly during a low hover; applying max power and forward cyclic while tethered pivots the helicopter violently around the hooked skid toward the ground.
 - **PROOF:** Pilot Yellow lakeside log-landing story at 150-200 flight hours where a long flexible branch hooked over his skid flexed into the hover and pitched him nose-down/left on max-power takeoff until the branch broke. ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
+
+### `AVIA-384` — tiltrotor_stability_control (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT allow forward airspeed to decay below 40 knots while descending steeper than 800 fpm in a tiltrotor attempting to bleed off excess altitude
+- **WHEN:** When a tiltrotor arrives high on approach in helicopter or conversion mode and the crew steepens descent while decelerating
+- **WHY:** The proprotors descend directly into their own turbulent downwash (vortex ring state / power settling); slight lateral asymmetry stalls one proprotor before the other, causing sudden asymmetric lift loss and an uncommanded, unrecoverable roll toward the stalled rotor.
+- **PROOF:** CRS Report IB86103 (2002) and USMC JAG Summary (July 27, 2000) on the April 8, 2000 Marana, AZ MV-22 Osprey crash (19 Marines killed): arriving 2,000 ft high at night, the crew slowed under 40 kt and descended >1,000 fpm (over 2,000 fpm vs. 800 fpm limit), entering vortex ring state and fatal roll. ([source](https://www.everycrsreport.com/reports/IB86103.html))
 
 ### `AVIA-009` — airline_spare_parts_dispatch_readiness (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT send an airline fleet's sole spare safety-critical avionics processor (FQIS) away to external test programs without retaining an inspected, serviceable spare on hand.
@@ -736,6 +778,42 @@
 - **WHEN:** When airlines or operators petition regulators to stretch maintenance intervals to cut turnaround time and operating costs.
 - **WHY:** Economic pressure drives incremental interval extensions that regulators may approve without independent wear-rate validation; once lubrication intervals exceed grease retention limits on high-load threads, accelerated metal-on-metal galling destroys load-bearing margins between scheduled checks.
 - **PROOF:** NTSB investigation of Alaska Airlines Flight 261 (MD-83, Jan 31, 2000, Pacific Ocean; 88 fatalities): Alaska Airlines sought and received FAA approval to extend horizontal stabilizer jackscrew lubrication and end-play check intervals, leading to severe insufficient-lubrication wear and complete acme nut thread failure. ([source](https://www.ntsb.gov/safety/safety-recs/recletters/A02_36_51.pdf))
+
+### `AVIA-374` — aging_aircraft_maintenance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER schedule heavy pressurized-airframe structural D-checks by flight-hours alone or fragment them into overnight B-check work packages
+- **WHEN:** When a short-haul operator exceeds ~1.5 flight-cycles per flight-hour or breaks multi-week depot D-checks into overnight line-maintenance segments
+- **WHY:** Pressurization fatigue crack initiation and growth scale with pressurization cycles rather than flight hours, and overnight work packages bias inspectors to treat skin pillowing, popped rivets, and paint blistering as routine so the jet makes morning dispatch.
+- **PROOF:** Aloha Airlines Flight 243 (Apr 28, 1988, NTSB/AAR-89/03): Aloha used a 15,000-flight-hour D-check interval (vs Boeing's 20,000 hr baseline) split into 52 overnight packages, accumulating 89,680 flight-cycles in only 35,496 hours (~2x Boeing's cycle rate), normalizing bulging, dished-rivet lap joints across the fleet. ([source](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711))
+
+### `AVIA-377` — fatigue_testing_and_fracture_mechanics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER certify fracture-critical rotating engine disks using only a defect-free crack-initiation safe-life divisor without damage-tolerance propagation limits
+- **WHEN:** When setting retirement cycle limits for high-energy rotating disks on the assumption that manufacturing NDT guarantees zero surface defects
+- **WHY:** A single undetected melt inclusion eliminates the entire crack-initiation budget (~90% of safe-life) on flight cycle 1, leaving only crack-propagation life that can end well below the 1/3 safe-life retirement threshold.
+- **PROOF:** NTSB AAR-90/06 (UA232, 1989): GEAE computed 54,000 defect-free LCF cycles for the CF6-6 Stage 1 fan disk and FAA applied a 1/3 multiplier for an 18,000-cycle retirement limit (and GEAE sought 20,000-cycle extension), yet disk MPO 00385 ruptured at 15,503 cycles (41,009 hr). ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar-90-06.pdf))
+
+### `AVIA-378` — hydraulic_rotor_burst_isolation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER route all independent hydraulic flight-control lines through an unarmored zone aligned with a turbine or fan rotor burst plane
+- **WHEN:** When laying out redundant flight-control hydraulic or fly-by-wire conduits near high-energy turbine or fan stages whose containment ring only arrests single blades
+- **WHY:** Disk-sector liberation carries orders of magnitude more kinetic energy than a single blade, easily perforating fan cases and severing co-located "independent" triple-redundant lines in a single impact sweep.
+- **PROOF:** NTSB DCA89MA063 / AAR-90/06 (United Airlines Flight 232, DC-10-10 N1819U, July 19, 1989, 111 killed): fragments from the No. 2 tail engine Stage 1 fan disk breached the 86-in containment ring (designed for one blade release) and severed all three hydraulic systems simultaneously. ([source](https://www.ntsb.gov/investigations/Pages/DCA89MA063.aspx))
+
+### `AVIA-379` — fly_by_wire_control_laws (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER feed an automatic flight-control trim law capable of repeating full-authority commands from a single unvoted Angle-of-Attack sensor
+- **WHEN:** When designing pitch-augmentation or stall-identification systems that command horizontal stabilizer trim without pilot stick input
+- **WHY:** A single jammed, damaged, or miscalibrated vane injects a sustained false AoA bias that triggers automatic nose-down trim 5 seconds after each pilot counter-input until cumulative nose-down stabilizer authority overwhelms full aft elevator column pull.
+- **PROOF:** NTSB ASR-19/01 (2019) and FAA 737 RTS Summary (2022): left AoA vane offset (~20 deg on Lion Air 610, Oct 29, 2018, 189 dead; 59.2 deg/74.5 deg on Ethiopian 302, Mar 10, 2019, 157 dead) drove repeated 9–10 s MCAS nose-down trim pulses (>20 cycles on Lion Air 610). ([source](https://www.ntsb.gov/investigations/accidentreports/reports/asr1901.pdf))
+
+### `AVIA-381` — certification_hazard_analysis (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER reuse a system safety assessment after expanding an augmentation function's lookup table into low-speed flight or increasing its trim authority
+- **WHEN:** When modifying stability-augmentation software revisions during flight test from high-Mach cruise only into 1-g low-Mach flaps-up stall regimes
+- **WHY:** Takeoff and climb phases offer drastically less altitude recovery margin and higher cockpit workload than high-altitude cruise; skipping S&MF re-analysis leaves high-authority 2.5-degree nose-down trim pulses near the ground classified under stale high-speed severity assumptions.
+- **PROOF:** FAA JATR (Oct 2019, O6.9-B–G) revealed Boeing modeled MCAS Safety & Misbehavior Function (S&MF) analysis on Revision C (high-speed lookup table adapted from the B767 military tanker) and conducted zero documented safety re-analyses for Revisions D and E when low-speed 1-g flight and 2.5 deg authority were added. ([source](https://www.faa.gov/sites/faa.gov/files/2021-08/Final_JATR_Submittal_to_FAA_Oct_2019.pdf))
+
+### `AVIA-382` — certification_hazard_analysis (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER demonstrate 14 CFR 25.255 out-of-trim handling compliance using a slower nominal trim rate than the fastest automatic trim system installed
+- **WHEN:** When flight-testing out-of-trim recovery characteristics on aircraft equipped with dual-rate speed trim or augmentation trim actuators
+- **WHY:** Testing only 3 seconds at a slower 0.2 deg/s trim rate understates pitch transients and column forces generated by a 0.27 deg/s automatic trim runaway and conceals cumulative out-of-trim divergence when cycles reset every 5 seconds.
+- **PROOF:** FAA JATR (Oct 2019, O3.8-A–B & F3.8-A) documented that 737 MAX 14 CFR 25.255 out-of-trim compliance used 0.6 units (3 s at the 0.2 deg/s flaps-up main electric trim rate) rather than MCAS's faster 0.27 deg/s rate and ignored repeated activations. ([source](https://www.faa.gov/sites/faa.gov/files/2021-08/Final_JATR_Submittal_to_FAA_Oct_2019.pdf))
 
 ### `AVIA-006` — aircraft_turnaround_maintenance_isolation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT re-engage a tagged-out circuit breaker on a faulted dual-channel FQIS processor during an aircraft turnaround to verify an earlier diagnosis without restoring single-channel isolation (or grounding the aircraft if gauges remain blank).
@@ -1307,7 +1385,19 @@
 - **WHY:** Setting REF SPEEDS to INCR lowers the stick-shaker AoA threshold without alerting on unadjusted airspeed bugs, triggering a sudden shaker that startles fatigued pilots into pulling aft with >80 lb breakout force to overpower the stick pusher into a deep stall.
 - **PROOF:** NTSB/AAR-10/01 (Colgan Air Flight 3407, 2010): crew omitted 'icing' in AeroData (receiving 118 kt Vref instead of 138 kt) while REF SPEEDS=INCR triggered shaker at 7.6° AoA; Captain pulled aft overriding the 80-lb breakout / 66-lb sustained stick pusher three times up to 22° AoA. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar1001.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (20)
+### `AVIA-376` — nondestructive_testing_ndt (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely solely on manual fluorescent penetrant inspection (FPI) without ergonomic bore fixtures and eddy-current backup on critical rotor bores
+- **WHEN:** When an overhaul shop inspects vertical inner-diameter turbine or fan disk bores by manual handheld UV lamp FPI under production time pressure
+- **WHY:** Over-aggressive rinsing, poor bore viewing angles, lighting glare, and inspector fatigue cause technicians to miss glowing capillary indications even when penetrant successfully enters half-inch surface cracks.
+- **PROOF:** NTSB AAR-90/06 (UA232, 1989, 111 fatalities): disk MPO 00385 passed six FPI checks (last at UAL San Francisco in Feb 1988, 760 cycles before the July 19, 1989 crash), yet SIMS and GC/MS detected ZL-30A FPI fluid (Santicizer 2024) 0.56 × 0.180 in deep on the fracture surface, proving a ~0.5-in detectable crack was missed. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar-90-06.pdf))
+
+### `AVIA-388` — envelope_expansion_discipline (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT repeat aggressive V2-reduction takeoff attempts after unexplained uncommanded roll events without first isolating whether the wing reached ground-effect stall
+- **WHEN:** When flight-test crews encounter uncommanded lateral rolls during minimum-speed rotation tests under certification schedule pressure
+- **WHY:** Explaining away prior liftoff roll events leaves the flawed ground-effect stall model intact; increasingly aggressive rotation rates to achieve artificially low V2 speeds drive the wing deeper past its true ground-effect stall boundary.
+- **PROOF:** NTSB DCA11MA076 (2012) and Oct 10, 2012 AOPA Board coverage: Gulfstream experienced uncommanded liftoff rolls on two prior G650 test flights, misattributed them to non-stall causes, and pushed lower V2 targets under certification schedule pressure before the fatal April 2, 2011 crash. ([source](https://www.aopa.org/news-and-media/all-news/2012/october/10/ntsb-faults-gulfstream-for-g650-test-crash))
+
+## Tier A — Empirical Failure Modes & Postmortems (30)
 
 ### `AVIA-331` — pilot_induced_oscillation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER validate fly-by-wire closed-loop handling qualities solely with linear frequency-domain phase margins without computing Open-Loop Onset Point (OLOP) lag under actuator rate saturation.
@@ -1315,11 +1405,29 @@
 - **WHY:** When pilot or outer-loop commands exceed the actuator rate limit, the surface triangle-waves behind the command, injecting severe nonlinear phase lag and effective gain attenuation; pilots instinctively increase stick gain to compensate for sluggish response, crossing -180 deg phase into divergent Category II Pilot-Induced Oscillation.
 - **PROOF:** ICAS/Saab Gripen and YF-22 rate-limiter phase-compensation studies (Rundqwist; Feb 1989 JAS-39 Gripen and Apr 1992 YF-22 crashes) showing hydraulic/actuator rate saturation caused violent Category II PIOs until phase-compensated rate limiters were added. ([source](https://www.icas.org/icas_archive/icas2024/data/papers/icas2024_0805_paper.pdf))
 
+### `AVIA-372` — fatigue_testing_and_fracture_mechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER qualify pressurized cutout fatigue life using a partial fuselage barrel bolted to a rigid steel reaction wall
+- **WHEN:** When a structural test engineer proposes cutting costs by testing a truncated pressurized fuselage panel anchored to a rigid fixture wall
+- **WHY:** Rigid end-wall clamping suppresses hoop expansion, longitudinal bending, and membrane redistribution around ADF and cabin window cutouts, systematically under-predicting peak corner strains by an order of magnitude relative to a free-flying fuselage.
+- **PROOF:** de Havilland Comet 1 pre-service fuselage fatigue test (1950–1952) fixed a partial cylindrical section to a rigid steel wall and predicted >10,000 cycles (18,000 to first crack), whereas unrestrained service hulls G-ALYP and G-ALYY suffered explosive mid-air breakup at 1,290 and 900 cycles in 1954 (JST Failure Knowledge Database). ([source](https://www.shippai.org/fkd/en/cfen/CB1071012.html))
+
+### `AVIA-389` — rotorcraft_aeromechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER omit biomechanical notch or low-pass filtering on fly-by-wire helicopter collective and cyclic axes when off-nominal rotor RPM modes exist
+- **WHEN:** When testing fly-by-wire rotorcraft near Vne redline airspeed with simulated one-engine-inoperative low rotor RPM (91–92% NR)
+- **WHY:** High forward speed at slow rotor RPM excites a 6 Hz airframe-bending "scissors mode" (±3 g at the seat) that oscillates the pilot's arm into feeding matching 6 Hz collective commands while AHRS sensors mistake structural flex for attitude motion and amplify it until tail-boom strike.
+- **PROOF:** NTSB investigation of Bell 525 Relentless prototype crash (July 6, 2016, Arlington, TX, 2 test pilots killed): at 213 mph redline and 91–92% rotor RPM, a 6 Hz scissors-mode vibration hit ±3 g (~40x normal), coupling via pilot arm and AHRS into collective until main rotor severed the tail boom at 21 s. ([source](https://www.aerospacetestinginternational.com/news/structural-testing/the-debrief-how-a-6hz-rotor-vibration-destroyed-the-bell-525-relentless.html))
+
 ### `AVIA-361` — automation_startle_stall_feedback (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER design stall-warning logic that silences below ultra-low airspeed thresholds or rely on high automation without preserving raw manual attitude-recovery skill.
 - **WHEN:** When Pitot-tube icing or sensor disagreement disconnects autopilot at high altitude and triggers cockpit startle.
 - **WHY:** Startled pilots with eroded manual flying proficiency instinctively pull nose-up into a deep stall; if angle-of-attack sensor limits silence the stall warning at extreme low speed and re-trigger it when pitching down to recover, the perverse negative feedback tricks the crew into pulling back up.
 - **PROOF:** BEA/Human Factors analysis of Air France Flight 447 (Airbus A330, June 1, 2009, Atlantic Ocean; 228 fatalities): ice crystals blocked Pitot tubes, autopilot disconnected, and the Junior First Officer held continuous nose-up inputs while ambiguous stall warnings cycled on and off as angle-of-attack thresholds fluctuated. ([source](https://humanfactors101.com/incidents/air-france-flight-447/))
+
+### `AVIA-395` — engine_display_diagnostics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on low-salience or historically mistrust-prone engine vibration monitors to override pilots' legacy mental models of cabin bleed-air routing during twin-engine emergencies.
+- **WHEN:** When crews experience severe vibration and cabin smoke shortly after takeoff on a newly upgraded aircraft variant with redesigned engine instrumentation.
+- **WHY:** Prior false-alarm unreliability destroys operator trust in the vibration indicator, causing pilots to ignore accurate peak readings; coupled with coincidentally reduced smoke and vibration when autothrottle is disconnected, legacy air-conditioning mental models lead crews to shut down the intact engine.
+- **PROOF:** AAIB / University of Glasgow Human Factors Analysis of the Kegworth Accident (January 8, 1989, British Midland Boeing 737-400 G-OBME, 47 killed, 74 injured): after a port fan blade detached, the crew ignored their airborne vibration monitors (perceived as "notoriously unreliable"), mistakenly shut down the healthy right engine due to cabin smoke assumptions, and crashed on the M1 embankment when the damaged left engine failed on approach. ([source](https://www.dcs.gla.ac.uk/~johnson/SYS_SCS_2013/Tutorials/4.%20Day%20Four%20Exercise%20Human%20Factors%20of%20the%20Kegworth%20Accident.pdf))
 
 ### `AVIA-280` — state_mismatch_sanity_check (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rationalize away an unexpected aircraft condition—like doors you left open now appearing fastened—before checking the tail registration.
@@ -1339,6 +1447,12 @@
 - **WHY:** When oil crashes—typically alongside a macro downturn that depresses passenger yields—fixed-price swaps and sold put floors swing deeply underwater; counterparty banks demand immediate cash variation margin on fuel not yet burned, draining unrestricted cash faster than cheaper spot fuel refills can offset.
 - **PROOF:** Cathay Pacific 2016 Annual Report (cited in MiGFlug): booked HK$8,456M in fuel hedging losses in 2016 on top of HK$8,474M in 2015 after oil collapsed; Southwest Airlines discontinued its multi-decade hedging program in Q2 2025 (2025 10-K quoted in MiGFlug), leaving zero derivatives outstanding as of June 30, 2025. ([source](https://migflug.com/afterburner/airline-fuel-hedging-explained-swaps-options-crack-spread-ryanair-southwest/))
 
+### `AVIA-390` — tiltrotor_stability_control (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER rely on unvalidated wind-tunnel or simulator aerodynamic databases to tune cross-axis roll-to-yaw control laws after modifying tail-fin geometry
+- **WHEN:** When flight-testing high-speed dives on a tiltrotor after streamlining the rear fuselage or reducing vertical stabilizer area
+- **WHY:** Lateral-stick-to-differential-collective mixing and torque-balancing limiters calibrated on stale SIMRX/wind-tunnel aero data can oppose turn coordination in high-sideslip divergence, causing standard pilot roll-tracking inputs to amplify yaw until proprotors strike the wings.
+- **PROOF:** Italy ANSV final report (May 2017) on Leonardo AW609 prototype 2 crash (Oct 30, 2015, Tronzano Vercellese, 2 pilots killed): in a 293–306 kt dive with a newly tapered tail and reduced fin, sideslip reached 10.5 deg (vs. 4 deg limit) as roll-tracking and FCS differential-collective coupling drove proprotor-wing strikes. ([source](https://verticalmag.com/news/aw609-crash-final-report-points-oscillations-flight-control-laws/))
+
 ### `AVIA-304` — helicopter_landing_site_selection (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT set down routinely on slopes, bumpy ground, or hard slick non-absorbent surfaces in strong gusty winds without treating the touchdown as a high-risk ground resonance event.
 - **WHEN:** Landing an articulated-rotor helicopter on sloped, uneven, slick, or rigid ground during strong and gusty wind conditions.
@@ -1350,6 +1464,12 @@
 - **WHEN:** Initiating liftoff from snow, wet or icy concrete, soft mud or swamp, rocks, or timber where one skid may freeze, sink, or wedge beneath an obstacle.
 - **WHY:** Rapid collective application turns a caught skid into an instant fulcrum with high upward thrust, accelerating roll rate past the critical angle before the pilot can react, whereas a slow collective lift with light cyclic/pedal feel reveals binding early enough to lower collective safely.
 - **PROOF:** Pilot Yellow demonstration and prevention briefing with Simon on slow collective lift, pedal/cyclic feel test, and skid-snag surfaces (snow, freezing wet concrete, mud, logs, rocks). ([source](https://www.youtube.com/watch?v=kVO7AsihmvE))
+
+### `AVIA-386` — propulsion_energy_margins (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT conduct low-altitude, high-drag passes with high-bypass turbofans at flight idle expecting instantaneous go-around climb response
+- **WHEN:** When operating transport aircraft in landing flap/gear configuration near the ground with thrust levers at or near flight idle
+- **WHY:** High-bypass turbofans require 2 to 3 seconds of physical spool-up acceleration from idle to full go-around thrust regardless of fly-by-wire automation; during that thrust-lag window in ground effect, climb rate stays flat while obstacles close.
+- **PROOF:** Air France Flight 296 (June 26, 1988, Mulhouse-Habsheim): CFM56 engines operating at flight idle in Configuration 3 required ~2–3 seconds to spool up to go-around thrust after throttle advance at ~30 ft AGL, yielding a shallow initial climb trajectory into the forest. ([source](https://aviationrisklab.com/af-296/))
 
 ### `AVIA-227` — abnormal_procedures_situational_awareness (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT diagnose sudden takeoff yaw, thrust loss, and blanked instruments as a routine engine failure just because no fire is visible.
@@ -1417,6 +1537,30 @@
 - **WHY:** Refining capacity bottlenecks decouple the jet-fuel-to-crude refining margin (the crack spread) from underlying crude benchmarks; an airline hedged solely on Brent suffers surging kerosene pump prices while its crude hedge pays nothing—or loses money if crude stays flat while refining spreads spike.
 - **PROOF:** MiGFlug citing IATA Dec 2026 Fuel Fact Sheet: global conventional jet fuel rose 98% Jan–Nov 2026 (adding ~$120B to airline fuel bills) while the jet-fuel crack spread surged above $90/barrel due to refinery shortages, leaving crude-only hedgers exposed; Delta bought the Trainer refinery in 2012 specifically to hedge the physical crack spread. ([source](https://migflug.com/afterburner/airline-fuel-hedging-explained-swaps-options-crack-spread-ryanair-southwest/))
 
+### `AVIA-375` — aging_aircraft_maintenance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER narrow an Airworthiness Directive inspection mandate to a subset of lap-splice stringers when service bulletins show cracking across multiple stringers
+- **WHEN:** When drafting regulatory AD mandates from OEM alert service bulletins covering symmetric or neighboring pressurized fuselage lap splices
+- **WHY:** Selective mandating leaves adjacent cold-bonded lap splices exposed to identical pressurization hoop stresses and corrosion wicking uninspected by eddy-current NDT until Multi-Site Damage reaches critical link-up length.
+- **PROOF:** FAA AD 87-21-08 (1987) mandated eddy-current inspections only on stringers S-4L and S-4R despite Boeing Alert Service Bulletin 737-53A1039 R3 documenting cracks at S-4L, S-4R, S-10R, and S-14R; Aloha Flight 243 (N73711) unzipped at unmandated stringer S-10L on Apr 28, 1988 (FAA Lessons Learned / NTSB/AAR-89/03). ([source](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711))
+
+### `AVIA-391` — envelope_expansion_discipline (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat an amber cockpit parameter monitor as an adequate risk control after a prototype experiences inflight rotor-to-wing contact
+- **WHEN:** When envelope-expansion flights resume after an accelerated stall or sideslip excursion already produced light proprotor-to-wing contact
+- **WHY:** An amber indicator requiring no crew action until red-line exceedance leaves zero reaction margin once unmodeled latero-directional divergence more than doubles the sideslip envelope in seconds.
+- **PROOF:** ANSV final report (May 2017) on AW609: after a July 17, 2014 flight test where accelerated stall and sideslip caused light right proprotor-wing contact, Leonardo added amber (0.7–1.0) / red (>1.0) QBALTH limits without fixing control-law coupling or reproducing it in SIMRX before the fatal Oct 30, 2015 dive. ([source](https://verticalmag.com/news/aw609-crash-final-report-points-oscillations-flight-control-laws/))
+
+### `AVIA-392` — cockpit_ergonomics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER place identical, tactilely indistinguishable toggle switches or levers side by side when one operates landing gear and the other operates wing flaps.
+- **WHEN:** When designing cockpit, crane, or heavy-equipment switch panels operated during high-workload landing, rollout, or fatigued transition phases.
+- **WHY:** After long combat or commercial flights, fatigued pilots reach blindly by spatial habit while keeping eyes outside on the runway; identical co-located toggle levers trigger accidental landing-gear retraction instead of flap retraction, collapsing the airframe onto its belly despite zero mechanical failure.
+- **PROOF:** Alphonse Chapanis WWII Aero Medical Laboratory investigation (1942, Wright Field) & Paul Fitts/Richard Jones 1947 study of 460 pilot errors (The Mobility Forum / AFRL): identical adjacent flap and landing-gear toggles operated in sequence caused widespread B-17, B-25, and P-47 gear-up landing crashes until shape-coding (a rubber-tired wheel tip for gear, a wedge tip for flaps) virtually eliminated the accidents. ([source](https://themobilityforum.net/2022/09/01/how-psychologists-helped-make-todays-planes-safer/))
+
+### `AVIA-393` — cockpit_ergonomics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT vary primary flight-instrument spatial arrangements or multi-pointer display conventions across aircraft variants flown by cross-qualified crews.
+- **WHEN:** When introducing upgraded airframe variants, glass-cockpit retrofits, or multi-model operator workstations where personnel transition across equipment types.
+- **WHY:** Experienced operators revert to deeply overlearned scan and motor habits under emergency stress; inconsistent instrument placement or ambiguous multi-needle pointers cause negative transfer errors that additional crew training fails to prevent.
+- **PROOF:** Paul Fitts & Richard Jones (1947 study of 460 control errors, Textbook of Usability): confusing three-pointer altimeters and inconsistent instrument/control layouts across aircraft types caused experienced pilots to misread altitudes and actuate wrong levers when transitioning aircraft, driving global FAA/ICAO standardization of the basic "T" instrument layout and shape-coded power levers. ([source](https://www.textbookofusability.com/chapter/design-laws-from-aviation-and-engineering.html))
+
 ### `AVIA-281` — independent_verification_work_order_check (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT perform a mutual or second-person verification of another technician's latches without holding and checking the active work order yourself.
 - **WHEN:** When driving in convoy or acting as the second pair of eyes to inspect engine cowl latches or panels fastened by a partner.
@@ -1428,6 +1572,12 @@
 - **WHEN:** Airspeed indications diverge sharply across PFDs and ISIS (e.g., 275 kt to 60 kt) inside high-altitude convective ice-crystal clouds with no visible airframe ice accretion.
 - **WHY:** Uncoupled Airbus sidesticks lack mechanical back-drive feedback so the PM cannot feel continuous full-aft inputs, while retained Flight Directors compute spurious pitch-up commands from corrupted air data and reinforce startle-induced climbs out of the envelope.
 - **PROOF:** Flight Safety Foundation AeroSafety World (Aug 2012, summarizing BEA AF447 Final Report): ice crystals blocked pitot tubes without external frost; crew kept F/Ds active, followed erroneous pitch-up cues to 38,000 ft (16° AoA), and PF silently retook sidestick priority at 02:11:38. ([source](https://flightsafety.org/wp-content/uploads/2012/08/asw_aug12_p14-18.pdf))
+
+### `AVIA-385` — fly_by_wire_control_laws (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat fly-by-wire Alpha-Protection and Alpha-Floor laws as altitude or terrain-clearance guarantees during low-energy flight near the ground
+- **WHEN:** When flying low-altitude passes or stabilized approaches in Normal Law at high angle of attack and minimal thrust energy
+- **WHY:** Alpha-Protection and Alpha-Floor prevent aerodynamic stall and structural overstress, but software cannot create missing altitude or kinetic energy; below minimum go-around height, normal-law protection guides a non-stalled aircraft smoothly into terrain.
+- **PROOF:** Air France Flight 296 Mulhouse-Habsheim crash (June 26, 1988, Airbus A320-111 F-GFKC, 3 fatalities): flying a planned 100 ft, 160 kt airshow pass at ~30 ft and high AoA near idle thrust, envelope protections prevented aerodynamic stall yet could not arrest impact with trees at the runway end. ([source](https://aviationrisklab.com/af-296/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

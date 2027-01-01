@@ -1,9 +1,9 @@
-# E-Commerce & Marketplaces (`98` walls · `16` code-provable [16.3%] · `82` informal-only · `22` Diamond S3)
+# E-Commerce & Marketplaces (`104` walls · `17` code-provable [16.3%] · `87` informal-only · `25` Diamond S3)
 
 > Disintermediation, cold-start failure, chargeback/return fraud & commingling  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
 
 ### `MKTPL-001` — ad_tech_auctions (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use a standard VCG auction when selling complementary goods or hybrid ad slots if competitive revenue is required.
@@ -16,6 +16,12 @@
 - **WHEN:** Selling an ad slot configurable as either 1 image ad or k text ads via an incentive-compatible mechanism.
 - **WHY:** Deterministic incentive-compatible mechanisms hit a tight Theta(sqrt(ln k)) core-competitiveness lower bound, suffering exponentially worse worst-case revenue loss relative to the minimum core than an O(ln ln k) randomized auction.
 - **PROOF:** arXiv:1505.07911v2 ("Core-competitive Auctions") proves tight bounds for the Text-and-Image ad slot: a randomized auction achieves O(ln ln k) core-competitiveness, whereas any deterministic incentive-compatible auction cannot beat Theta(sqrt(ln k)). ([source](http://arxiv.org/abs/1505.07911v2))
+
+### `MKTPL-153` — asymmetric_repricer_equilibrium (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER model marketplace dynamic-pricing rollouts assuming higher repricing frequency forces prices down to Bertrand-Nash competitive levels when rivals update at asymmetric cadences
+- **WHEN:** Some marketplace sellers adopt real-time algorithmic repricing while legacy competitors remain on daily or weekly batch price-update schedules
+- **WHY:** Slower sellers anticipate that faster algorithms will immediately undercut any moderate price cut, destroying their incentive to compete for price-sensitive buyers and causing them to raise list prices toward captive segments—which lifts equilibrium prices and profits across both fast and slow firms at consumers' expense.
+- **PROOF:** HBS Working Paper 22-050 (MacKay & Weinstein 2022, citing Brown & MacKay 3.5M hourly observations across 5 retailers, 2018-2019): weekly-updating rivals priced >25% higher than a 2x/day repricer; asymmetric pricing technology raised average equilibrium prices >5%, cut consumer surplus 4.1% (~$300M/yr extrapolated), and boosted fastest-firm profits 22%. ([source](https://www.hbs.edu/ris/Publication%20Files/22-050_ec28aaca-2b94-477f-84e6-e8b58428ba43.pdf))
 
 ### `MKTPL-061` — low_ticket_bizopp_rule_trap (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT price a liquidation-sourcing or work-at-home e-commerce kit below $500 assuming exemption from the FTC Business Opportunity Rule.
@@ -112,6 +118,18 @@
 - **WHEN:** When broad product-category SEM campaigns attract heavy repeat-customer click volume and appear healthy on blended CPA
 - **WHY:** Search ads operate informatively—only updating uninformed or lapsed users—while frequent loyal customers consume the majority of ad clicks with zero causal purchase lift, dragging aggregate campaign profitability negative despite positive lift among new users.
 - **PROOF:** Blake, Nosko & Tadelis (2015, Econometrica) segmented eBay non-brand DMA experiments by prior 12-month purchases and found positive lift only for 0-purchase or >1-year lapsed users (slope -0.0038 per purchase, +0.02 pp per month absent past 90 days), while frequent buyers absorbed most spend and drove -63% average ROI. ([source](https://faculty.haas.berkeley.edu/stadelis/BNT_ECMA_rev.pdf))
+
+### `MKTPL-151` — asymmetric_pricing_automation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT ship automated pricing recommendation tools with 'Auto Accept' enabled by default or asymmetric governors that suppress price decreases more aggressively than price increases
+- **WHEN:** Product teams add friction, compliance scoring, or upward-ratchet clamps to pricing software to discourage human operators from rejecting or undercutting algorithmic recommendations
+- **WHY:** Default auto-execution and directional governors replace independent human judgment with one-way upward price stickiness across competing users, serving as direct legal evidence of concerted restraint of trade under Section 1 of the Sherman Act and state antitrust statutes.
+- **PROOF:** DOJ v. RealPage proposed settlement (Nov 25, 2025; Paul, Weiss memo Dec 2, 2025): requires 'Auto Accept' to be disabled unless manually bounded by the user and mandates making RealPage's 'Governor' feature strictly symmetrical between price increases and decreases. ([source](https://www.paulweiss.com/insights/client-memos/practical-takeaways-from-the-doj-s-algorithmic-pricing-settlement))
+
+### `MKTPL-152` — reciprocal_repricing_escalation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy leader-follower price-probing loops or reciprocal rival-price linear reaction rules (p2 = a + b*p1) without competitive-harm and antitrust-compliance guardrails
+- **WHEN:** Automated repricers scrape competitor Buy Box or SKU prices at sub-daily cadence and condition upward/downward price steps directly on rivals' immediate matching responses
+- **WHY:** Reciprocal reaction functions act as short-term algorithmic commitments that penalize rival discounting automatically; even without explicit human agreements or classic punishment triggers, unilateral parameter tuning converges toward joint profit-maximizing supracompetitive equilibria and invites Section 2 / Section 5 monopolization enforcement.
+- **PROOF:** BTLJ (May 2025) & HBS Working Paper 22-050 (MacKay & Weinstein 2022): FTC + 19 states sued Amazon (Sept 2023) over 'Project Nessie' testing rival repricer matches to sustain >$1B in extra revenue; HBS shows simple symmetric reaction rules p2 = a + b*p1 unilaterally lock in collusive-level prices without explicit reward-punishment triggers. ([source](https://btlj.org/2025/05/implementation-of-algorithmic-pricing/))
 
 ### `MKTPL-054` — ipo_regulatory_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT bring a Section 10(b) or Rule 10b-5 IPO omission claim solely over an undisclosed foreign agency meeting when substantive risks are disclosed.
@@ -286,6 +304,24 @@
 - **WHEN:** When a multi-brand retailer adopts fixed everyday pricing while competitors stock identical national-brand SKUs and run advertised promotions
 - **WHY:** Fixed everyday low pricing requires exclusive private-label assortments that cannot be price-compared; on shared national brands, competitors visibly undercut your transparent price with publicized coupons and poach your loss-leader foot traffic.
 - **PROOF:** Wharton retail analysis (May 2012) of JCPenney's "Fair and Square" shift documented rival Kohl's immediately launching new coupons and discounts on overlapping assortments, accelerating JCPenney's 20% Q1 sales drop while Kohl's captured displaced shoppers. ([source](https://knowledge.wharton.upenn.edu/article/j-c-penneys-new-strategy-consumers-arent-buying-it-yet/))
+
+### `MKTPL-148` — ibuying_adverse_selection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER issue binding instant cash acquisition offers on illiquid physical assets using automated valuation models without mandatory physical inspection gates
+- **WHEN:** Offer acceptance rates spike disproportionately among sellers in low-liquidity neighborhoods or properties with uninspected structural/neighborhood disclosures
+- **WHY:** Homeowners hold private knowledge of hidden defects and neighborhood disamenities that macro-level AVMs omit; owners of high-quality homes reject average-priced bids for open-market bidding wars while owners of defective homes eagerly accept overbids, concentrating negative equity on the buyer's balance sheet (Akerlof's Lemons Problem).
+- **PROOF:** Zillow Offers shutdown (November 2021, Stanford GSB / NBER Seru et al. 2020-2021): generating cash offers in ~24 hours without walkthroughs triggered severe adverse selection, yielding a $569M inventory write-down (~$30,000 per home across 18,000 homes) and a 25% workforce layoff. ([source](https://www.gsb.stanford.edu/insights/flip-flop-why-zillows-algorithmic-home-buying-venture-imploded))
+
+### `MKTPL-149` — valuation_scope_creep (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expand principal-risk algorithmic pricing models from standardized liquid inventory into heterogeneous non-cookie-cutter assets without variance-penalized spreads
+- **WHEN:** An iBuying or principal-trading model is rolled out to low-turnover ZIP codes or bespoke asset tiers where comp density drops and unmodeled qualitative variance dominates
+- **WHY:** In standardized cookie-cutter assets, symmetric AVM prediction errors average out across a portfolio; in heterogeneous assets with unobservable traits (architectural appeal, street noise, neighbor upkeep), high valuation variance combines with seller optionality so errors do not cancel—only positive overvaluation errors convert into closed purchases.
+- **PROOF:** Zillow Offers implosion (November 2021, Stanford GSB): late-entrant expansion beyond standardized cookie-cutter suburbs into heterogeneous homes caused uncaptured micro-feature valuation errors to skew systematically toward overpayment, contributing to $569M in losses. ([source](https://www.gsb.stanford.edu/insights/flip-flop-why-zillows-algorithmic-home-buying-venture-imploded))
+
+### `MKTPL-150` — hub_and_spoke_runtime_data (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ingest unaffiliated competitors' non-public, current, forward-looking, or geographically localized pricing/occupancy data into shared runtime dynamic-pricing engines or sold-out escalators
+- **WHEN:** A multi-tenant B2B revenue-management SaaS pools private concessions, occupancy rates, or forward lease expirations across competing subscribers to calibrate local recommendations
+- **WHY:** Pooling confidential real-time supply and discount data across rivals converts an analytics tool into an illegal Section 1 Sherman Act hub-and-spoke price-alignment mechanism, depriving the market of independent pricing centers and triggering federal/state antitrust injunctions and structural algorithm bans.
+- **PROOF:** DOJ v. RealPage proposed settlement (Nov 25, 2025; Paul, Weiss memo Dec 2, 2025): bars using unaffiliated landlords' non-public data in runtime price recommendations, bars price/localized data even in training (>=12-month-old non-price data only), and restricts 'sold out mode' strictly to the subject property's own data. ([source](https://www.paulweiss.com/insights/client-memos/practical-takeaways-from-the-doj-s-algorithmic-pricing-settlement))
 
 ## Tier A — Empirical Failure Modes & Postmortems (49)
 

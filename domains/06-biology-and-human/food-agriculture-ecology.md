@@ -1,9 +1,15 @@
-# Food Safety, Agriculture & Ecology (`154` walls · `0` code-provable [0.0%] · `154` informal-only · `15` Diamond S3)
+# Food Safety, Agriculture & Ecology (`164` walls · `1` code-provable [0.6%] · `163` informal-only · `18` Diamond S3)
 
 > Monoculture collapse, FDA food recalls, botulism & invasive species  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (73)
+
+### `AGRI-252` — fisheries_stock_assessment (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER use commercial fleet catch-per-unit-effort (CPUE) as a linear proxy for total stock biomass in schooling or range-contracting fisheries.
+- **WHEN:** Commercial trawl CPUE stays stable or rises while survey spatial occupancy shrinks, catch age-structure truncates, or fishing effort concentrates into shrinking inshore or shelf pockets.
+- **WHY:** Hyperstability occurs because schooling fish aggregate into dense remaining patches as geographic range contracts; fleets with modern fish-finding gear maintain high catch rates per tow right up to total stock collapse, masking plummeting biomass until spawning stock is exhausted.
+- **PROOF:** 1992 Northern Atlantic cod collapse (NAFO Divisions 2J3KL, Newfoundland, Canada); DFO reliance on commercial CPUE masked severe biomass decline until the July 1992 emergency moratorium displaced tens of thousands of fishers and processing workers (Hutchings & Myers 1994). ([source](http://depts.washington.edu/fish437/resources/Week%202/Hutchings%20&%20Myers%201994.pdf))
 
 ### `AGRI-021` — raw_dairy_pathogen_control (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not treat a 60-day or 3+ month aging period for raw-milk cheddar as a pathogen kill step capable of eliminating Listeria monocytogenes.
@@ -64,6 +70,18 @@
 - **WHEN:** Cattle within 2–48 hours of acute grain/apple/bread-dough engorgement showing fluid-splashing left flank, ruminal pH <=5, sluggish palpebral reflex, and heart rate >120 bpm
 - **WHY:** L- and D-lactate accumulation creates a steep osmotic gradient that pulls intravascular water into the rumen, mimicking fluid fullness locally while causing lethal hemoconcentration and shock systemically; meanwhile, standing tube lavage risks fatal aspiration pneumonia and leaves compacted grain fermenting in the ventral sac.
 - **PROOF:** Constable (Merck Veterinary Manual, reviewed Jun 2022 / updated Sept 2026) documents that hyperosmolar ruminal lactate draws fluid into the rumen causing 10%–12% systemic dehydration and anuria (requiring up to 60 L/450 kg IV electrolytes/1.3% NaHCO3), warns oral/intraruminal antacids are undesirable alongside IV NaHCO3, and specifies rumenotomy over tube lavage in standing severe cattle to avoid aspiration and incomplete grain removal. ([source](https://www.merckvetmanual.com/digestive-system/diseases-of-the-ruminant-forestomach/grain-overload-in-ruminants))
+
+### `AGRI-257` — aquatic_trophic_cascade (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT introduce pelagic-grazing macroinvertebrates like opossum shrimp (Mysis) to boost salmonid fisheries without modeling diel vertical migration overlap and benthic recruitment bottlenecks of non-target piscivores.
+- **WHEN:** Introduced forage invertebrates migrate to surface waters only at night to graze zooplankton while hiding in deep dark bottom layers during the day where juvenile target salmonids cannot feed.
+- **WHY:** Instead of feeding pelagic salmon, nocturnal mysids outcompete them for large zooplankton while sinking to the lakebed by day—eliminating a deep-water recruitment bottleneck for previously suppressed non-native piscivores (like lake trout), which then explode, extirpate the target salmon, starve terrestrial predators, and shift primary productivity.
+- **PROOF:** Ellis, Stanford, Goodman et al. (2011, PNAS, PMID 21199944) documented Flathead Lake, Montana: invasive Mysis diluviana unlocked a deep-water food bottleneck for lake trout (present at low density for 80 years prior), extirpating kokanee salmon, imperiling native bull and westslope cutthroat trout, starving bald eagles, and triggering a 21% step rise (+55 mg C m^-2 d^-1) in primary productivity over a 27-year time series. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3024674/))
+
+### `AGRI-259` — biocontrol_viral_coevolution (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT design single-agent viral biocontrol programs assuming initial >99% lethality will remain evolutionarily stable without continuous multi-agent or genetic follow-up.
+- **WHEN:** A vector-transmitted biocontrol virus kills hosts so rapidly that transmission windows shrink, while surviving hosts exhibit heritable resistance traits.
+- **WHY:** Rapid host mortality penalizes hyper-virulent viral strains in vector-borne transmission; natural selection simultaneously favors attenuated viral variants that keep hosts infectious longer and selects for host genetic resistance, eroding control efficacy and forcing sequential introductions of new agents.
+- **PROOF:** 1950 CSIRO release of myxoma virus against European rabbits (Oryctolagus cuniculus) in Australia: initial ~99.8% mortality eroded rapidly via co-evolution of rabbit genetic resistance and attenuated field virus strains that prolonged host survival for vector spread, forcing later releases of Rabbit Haemorrhagic Disease Virus (RHDV) (CSIRO / PestSmart). ([source](https://www.csiro.au/en/research/animals/pests/biological-control-of-rabbits))
 
 ### `AGRI-001` — appliance-thermodynamics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT install or operate a standard freezer in an unheated garage or room where ambient temperatures drop below 10°C (50°F) without verifying its operating manual.
@@ -232,6 +250,42 @@
 - **WHEN:** Feedlot cattle showing depressed chewing activity, erratic dry-matter intake, diarrhea, and increased laminitis at ruminal pH 5.0–5.4 with borderline blood pH
 - **WHY:** Subacute ruminal acidosis is driven by volatile fatty acid accumulation (150–225 mM) and impaired ruminal wall VFA/bicarbonate exchange rather than D-lactic acidemia, so lactate assays read normal while subclinical rumenitis progresses; conversely, moderate lactate protects ruminants on high-nitrate forage by donating electrons to detoxify nitrite.
 - **PROOF:** Hernández et al. (ScientificWorldJournal 2014, PMC4247954, Table 1 & Section 3) contrast acute acidosis (pH <5.0, lactate 50–120 mM, VFA <100 mM) against subacute ruminal acidosis (pH 5.0–5.4, normal lactate 0–5 mM, elevated VFA 150–225 mM), and show physiological lactate acts as an essential electron donor reducing nitrite to ammonia to prevent nitrate toxicity. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4247954/))
+
+### `AGRI-253` — fisheries_stock_assessment (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT attribute stock declines to cold-water anomalies, salinity shifts, or seal predation to defer TAC reductions when demographic age-truncation and realized growth rates indicate overexploitation.
+- **WHEN:** Age-at-maturity drops, older spawning cohorts vanish from survey trawls, and fishing mortality exceeds realized population growth rate (r) during an environmental anomaly.
+- **WHY:** Blaming exogenous oceanography or natural predators rationalizes keeping Total Allowable Catches elevated on a stressed, age-truncated population whose reproductive buffer has been stripped, turning a survivable environmental fluctuation into irreversible recruitment failure.
+- **PROOF:** 1994 retrospective analysis of Northern cod (Gadus morhua) off Newfoundland and Labrador by Hutchings & Myers showed overexploitation—not water temperature, salinity shifts, or seal predation cited by DFO—drove the 1992 collapse. ([source](http://legacy.fishsource.org/system/resource/data_path/1993/Myers_et_al_Newfoundland_cod.pdf))
+
+### `AGRI-254` — deep_sea_seamount_fisheries (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER open deep-water seamount fisheries under basin-wide TACs without tiny spatial box catch limits and move-on triggers around spawning aggregations.
+- **WHEN:** Target species occur at 1,000-1,200 m depth on isolated seamounts, exhibit high longevity and late maturity, and form dense sex-segregated pre-spawning schools that merge seasonally.
+- **WHY:** Long-lived, slow-maturing deep-sea fish accumulate decades of biomass in tiny, predictable seamount coordinates; a basin-wide TAC lets trawlers strip entire reproductive aggregations from one pinnacle after another before biological growth parameters or stock abundance are even measured.
+- **PROOF:** 2001-2002 Azores exploratory fishery for orange roughy (Hoplostethus atlanticus) at 1,000-1,200 m (ICES CM 2002/M:26) recorded 342.99 t roughy (total 373.06 t across 94 species) and had to halt fishing in mid-January on a spawning ground once the 300 t 5-NM^2 box limit was hit (precautionary TAC 2,000 t; 5 NM move-on rule after 1 t non-target bycatch). ([source](https://www.ices.dk/sites/pub/CM%20Doccuments/2002/M/M2602.PDF))
+
+### `AGRI-255` — pelagic_fishery_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT manage an industrial upwelling fishery using only an aggregate annual catch cap and open-access licensing once fishmeal reduction plant capacity exceeds sustainable yield.
+- **WHEN:** Reduction-plant throughput capacity far surpasses annual biological catch, multiple ministries split fishing policy, and firms race to fill a single aggregate annual TAC before the second closed season triggers.
+- **WHY:** Excess processing capital creates intense political and financial pressure to override scientific caps and triggers an Olympic race-to-fish; without enforceable firm-by-firm quotas, overharvesting strips age-class resilience right before an El Nino upwelling shutdown collapses primary productivity.
+- **PROOF:** 1972 Peruvian anchoveta (Engraulis ringens) collapse: Peru held 60% of world fishmeal exports by 1964 under open access until 1968 and fragmented authority across 6 bodies (Finance, Agriculture, IMARPE, Navy, Labor, Congress), with plant capacity dwarfing catch and a 9.5M metric ton aggregate quota lacking firm-by-firm caps before the 1972 El Nino crash. ([source](https://cmast.ncsu.edu/cmast-sites/synergy/anchovy/ashanch.html))
+
+### `AGRI-258` — biocontrol_niche_mismatch (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT release generalist toxic vertebrate predators as agricultural biocontrol unless both microhabitat/phenological overlap with the target pest and native-predator toxin resistance are verified.
+- **WHEN:** The target beetle feeds high on crop stalks or emerges seasonally out of reach of a ground-dwelling amphibian whose life stages all carry potent cardiotoxic alkaloids absent from the recipient continent.
+- **WHY:** Spatiotemporal and vertical niche mismatch leaves the target crop pest untouched while all life stages of the introduced amphibian carry bufadienolide alkaloids lethal to evolutionarily naive native reptiles, marsupials, and crocodiles—triggering apex-predator collapses across an uncontainable continental invasion.
+- **PROOF:** 1935 Queensland introduction of Rhinella marina (Bufo marinus) to control sugarcane beetles (Dermolepida albohirtum): failed to control the beetle, spread across Australia's tropics and sub-tropics to Western Australia, and poisoned native vertebrate predators via bufadienolide alkaloids across all life stages; 8 years of subsequent immunological biocontrol R&D failed to yield a population-reduction tool (Shanmuganathan et al., 2010). ([source](https://openresearch-repository.anu.edu.au/items/415d8ab9-0fbc-4cc6-8eb5-87b3285f54c9))
+
+### `AGRI-260` — non_target_predator_biocontrol (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT release generalist predatory snails or molluscs to control fast-breeding invasive land snails on islands or mainland corridors harboring slow-reproducing endemic gastropods.
+- **WHEN:** The introduced predator exhibits broad prey preference, tracks slime trails of small native arboreal or terrestrial snails, and shows jump-dispersal or climate-driven range expansion potential.
+- **WHY:** Because fast-reproducing invasive target snails outpace predation or grow too large, the carnivorous biocontrol agent switches to slow-maturing, predator-naive endemic species—causing irreversible island extinctions while continuing human-mediated jump dispersal across mainland habitats.
+- **PROOF:** 1955 introduction of the carnivorous rosy wolfsnail (Euglandina rosea) to Hawaii to control giant African land snails (Lissachatina fulica) failed to suppress the target pest while driving an estimated 8 endemic Hawaiian snail species (including Achatinella) to extinction and expanding via climate and jump dispersal in North America (Mills & McKinney 2024, Sustainability). ([source](https://www.mdpi.com/2071-1050/16/5/1929))
+
+### `AGRI-261` — avian_pest_eradication (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT launch mass eradication of seasonally omnivorous birds based on winter grain-foraging visibility while ignoring summer insectivore suppression and procurement-quota feedbacks.
+- **WHEN:** Policy targets granivorous birds seen eating winter/harvest seeds while central planners simultaneously raise grain-extraction quotas in counties reporting the highest bird-kill totals.
+- **WHY:** Sparrows shift to insects like locusts and rice borers during the summer growing season; wiping out the avian predator unleashes explosive herbivorous insect swarms just as planners confiscate extra grain on the false assumption that fewer birds equal larger surpluses, compounding ecological crop failure into mass famine.
+- **PROOF:** 1958-1960 Chinese Four Pests campaign (Eyal Frank et al., UChicago EPIC / NBER 2025): ~2 billion sparrows were killed; resulting locust and rice-borer outbreaks plus procurement feedback accounted for ~20% of the Great Famine's crop-output drop, ~2 million deaths, and ~400,000 lost births, forcing Mao to drop sparrows for bedbugs in 1960 and import 250,000 sparrows from the Soviet Union. ([source](https://climate.uchicago.edu/news/how-the-persecution-of-sparrows-killed-2m-people/))
 
 ### `AGRI-003` — baking-chemistry (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT treat applesauce (pectin) as a mechanism-equivalent drop-in substitute for oil in cakes or pie crusts expecting identical crumb and tenderness.
@@ -907,7 +961,13 @@
 - **WHY:** Thick-walled chlamydospores survive decades in soil without a host and evade fungicides once inside vascular xylem, while shifting farms onto virgin land merely exports inoculum via corms, vehicles, and runoff until clean arable land runs out.
 - **PROOF:** ASM.org (Lovett, June 2021) & FAO Food Outlook (Nov 2019): Fusarium oxysporum f. sp. cubense forms thick-walled soil chlamydospores and colonizes inside plant xylem out of reach of fungicides; a single 2015 Queensland TR4 detection required destroying every banana plant on the property, and FAO notes shifting to clean land is creating acute scarcity of pathogen-free soils. ([source](https://asm.org/articles/2021/june/clone-wars-how-fusarium-fungi-control-the-banana-i))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (4)
+## Tier B — Behavioral, Cognitive & Social Mechanics (5)
+
+### `AGRI-256` — emergency_cull_welfare_policy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT impose a short 3-week phase-in feed ban without welfare-disposal eligibility or species-validated feed substitutes when prohibiting an entire commercial feeding regime.
+- **WHEN:** Emergency disease legislation gives operators under one month to abandon specialized feed infrastructure while denying welfare-slaughter compensation on the grounds that a grace period exists.
+- **WHY:** A 3-week window is too short to finish or market livestock (which requires ~5 months) yet legally disqualifies farmers from Livestock Welfare Disposal compensation, while recommending high-fibre ruminant feeds like brewers' grain for monogastric pigs creates nutritional failure and bank-credit paralysis.
+- **PROOF:** UK Parliamentary Ombudsman HC 165 (2007): Defra's 3 May 2001 swill ban (effective 24 May 2001, 3-week phase-in) excluded ~93 swill feeders (82,000-130,000 pigs) from the Livestock (Welfare) Disposal Scheme while suggesting ruminant-only brewers' grain; by mid-2002, 42 of 92 tracked operators had exited pig keeping. ([source](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/250386/0165.pdf))
 
 ### `AGRI-056` — ground_meat_color_vs_temp (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER judge the food-safety doneness of ground beef or burgers by checking whether the interior is pink versus brown.

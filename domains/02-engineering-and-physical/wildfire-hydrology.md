@@ -1,9 +1,9 @@
-# Wildfire, Forestry & Hydrology (`74` walls · `22` code-provable [29.7%] · `52` informal-only · `19` Diamond S3)
+# Wildfire, Forestry & Hydrology (`89` walls · `22` code-provable [24.7%] · `67` informal-only · `22` Diamond S3)
 
 > Fire-suppression fuel loads, levee effect, Flint lead chemistry & subsidence  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
 
 ### `HYDRO-123` — levee_geotechnical_piping (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT design cantilevered I-wall floodwalls with shallow sheet-pile cutoffs over permeable sand strata, or expect safety simply because surge stays below crest.
@@ -89,6 +89,12 @@
 - **WHY:** Drought water restrictions collapse live fuel moisture in unwatered ornamental shrubs such as juniper near walls and eaves, converting suburban greenery into ultra-receptive ember wicks that ignite intense direct flame impingement on siding and subfloor vents.
 - **PROOF:** NIST TN 2135 (2021, Sections 13.1, 13.2 & 14.1, pp. 135-139, Table 35): After 200+ dry days and water limits, responders reported "100% ember ignitions" in desiccated ornamental fuels, and Table 35 recorded juniper directly igniting houses at 0-1.3 m (0-4 ft) on Skyway and Clark Rd. ([source](https://www.nist.gov/system/files/documents/2021/02/01/NIST%20TN%202135%20Report.pdf))
 
+### `HYDRO-142` — aviation_dispatch (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER delay critical initial-attack helicopter water bucket operations over unverified environmental or Endangered Species Act restrictions without immediate emergency override verification
+- **WHEN:** When rapid initial-attack air support is held on standby due to perceived environmental dipping/retardant clearances during extreme fire danger days
+- **WHY:** Bureaucratic ambiguity during the narrow morning-to-midday suppression window allows low-acreage fires to cross the transition threshold into uncontrollable afternoon canyon runs before a single bucket drop occurs.
+- **PROOF:** Thirtymile Fire (July 10, 2001, USFS Factual & Management Evaluation Reports): Helicopter 13N with a 75-gal bucket was delayed from morning dispatch until 2:00 p.m. District FMO approval (arriving after 2:35 p.m.) because local personnel believed Endangered Species Act salmon smolt rules barred dipping from the Chewuch River; during that 2+ hour delay, the fire escaped initial attack into the canyon walls. ([source](https://fs-prod-nwcg.s3.us-gov-west-1.amazonaws.com/s3fs-public/2023-06/sr-tm-management-eval-rpt.pdf))
+
 ### `HYDRO-098` — negative_rigging_rope_handling (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER lock off or snub a negative-rigged tree top or heavy trunk chunk abruptly instead of letting the lowering line run smoothly.
 - **WHEN:** When negative-rigging a tree top or heavy trunk section through a block mounted on the same spar while spiked into the tree.
@@ -100,6 +106,18 @@
 - **WHEN:** When prior surface fires have consumed ground litter beneath live shrub or oak canopies on steep drainage slopes.
 - **WHY:** Removing surface litter creates a false appearance of burned-out "black," yet the desiccated aerial oak canopy retains ample fuel to sustain high-speed crown runs once pre-heated by a major upslope flaming front, burning even faster than unburned green brush.
 - **PROOF:** USDA Forest Service Res. Pap. RMRS-RP-9 (Butler et al., 1998, Table B-8 & Discussion Points): On the 1994 South Canyon Fire, the fire run through previously underburned Gambel oak between Middle Fatality Site and Zero Point traveled 240 ft in 30 s (8.0 ft/s)—faster than the 6.7 ft/s run through green oak. ([source](https://lessons.wildfire.gov/incident/south-canyon-fire-entrapment-fatalities-1994))
+
+### `HYDRO-136` — fire_behavior_modeling (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat previously underburned Gambel oak or shrub stands with intact green canopies as either burned-out fuel or a viable safety zone
+- **WHEN:** When low-intensity surface backing fire has passed under dense shrub canopies (such as Gambel oak or chaparral) leaving scorched litter beneath green crowns
+- **WHY:** Intact shrub canopies shelter surface fires from ambient wind until terrain alignment or wind shifts expose the underlying litter; at that threshold, pre-dried live foliage ignites simultaneously as a high-intensity crown fire rather than acting as burned 'black.'
+- **PROOF:** South Canyon Fire (July 6, 1994, USFS RMRS-RP-9): for three days surface fire crept downslope through leaf litter beneath pinyon-juniper and Gambel oak without consuming the live shrub canopy; once afternoon up-canyon winds stripped away canopy sheltering and hit fine grass fuels in the West Drainage, fire transitioned into the un-underburned green Gambel oak canopy in an explosive continuous wall, eliminating any safety zone on the West Bench. ([source](https://lessons.wildfire.gov/incident/south-canyon-fire-entrapment-fatalities-1994))
+
+### `HYDRO-143` — entrapment_escape (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER abandon a verified burned 'black' safety zone to hike through unburned brush toward a distant ranch or road safety zone under an active wind-shift forecast
+- **WHEN:** When a crew is safe inside >=400 acres of cold black while an active thunderstorm outflow boundary or frontal wind shift threatens to convert a long open flank into a head fire
+- **WHY:** Leaving zero-fuel burned ground trades guaranteed thermal survivability for an unverified transit window through 45-year decadent chaparral; a single thunderstorm outflow reverses spread direction faster than a foot crew can cover 1 mile.
+- **PROOF:** Yarnell Hill Fire (June 30, 2013, Serious Accident Investigation Report): after 1604, the 19-member Granite Mountain IHC left a cold >400-acre black safety zone to travel ~1 mile southeast toward Boulder Springs Ranch despite a 1526 NWS warning of 40-50 mph N/NE thunderstorm outflows; outflows arrived at 1630, driving the open flank south and overrunning the crew at 1642 ~600 yards short of the ranch. ([source](https://lessons.wildfire.gov/incident/yarnell-hill-fire-entrapment-fatalities-2013))
 
 ### `HYDRO-046` — flood_control_hydraulics (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER design flood-control works solely to shield lower-lying lands without modeling upstream hydraulic damming and backwater flooding.
@@ -233,6 +251,24 @@
 - **WHY:** Intensive low-level leadplane routing for airtankers saturates the ASM crew's cognitive bandwidth, starving high-altitude Air Attack oversight of ground crew movements across shifting divisions just when weather changes and heavy radio traffic blind ground Command.
 - **PROOF:** Yarnell Hill Fire Serious Accident Investigation Report (2013): Incident complexity jumped from Type 4 to Type 1 in fewer than 20 hours; the investigation concluded that the Aerial Supervision Module was heavily tasked fulfilling leadplane duties, limiting its ability to perform full Air Attack oversight while Granite Mountain IHC moved unseen into the box canyon. ([source](https://lessonslearned-prod-media-bucket.s3.us-gov-west-1.amazonaws.com/s3fs-public/irdoc/Yarnell_Hill_Fire_Investigation_Report.pdf))
 
+### `HYDRO-137` — fire_behavior_modeling (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow a fire's multi-day calm backing behavior to serve as the baseline for sizing escape routes or assessing potential blowup intensity
+- **WHEN:** When a multi-day smoldering or backing wildfire faces an incoming synoptic trigger such as a dry cold front or mid-afternoon humidity trough
+- **WHY:** Human linear intuition extrapolates recent observed spread rates (acres/day) and fails to anticipate logarithmic rate-of-spread jumps when wind, slope, and fine fuels align simultaneously.
+- **PROOF:** South Canyon Fire (July 2-6, 1994): lightning-ignited fire crept downslope for 3 days covering only ~3 acres by July 4, ~50 acres by July 5, and ~127 acres by the morning of July 6; after a 1520 dry cold front hit, it exploded to 2,115 acres and overran 14 firefighters within ~4 hours because tactics and escape times were calibrated to prior surface-fire behavior. ([source](https://lessonslearned-prod-media-bucket.s3.us-gov-west-1.amazonaws.com/s3fs-public/2023-02/S_Canyon_AIReport_1994.pdf))
+
+### `HYDRO-141` — fireline_tactics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a fire burning slowly inside a moist riparian corridor as a low-complexity mop-up operation when adjacent upland slopes hold historic low fuel moistures
+- **WHEN:** When initial-attack fires originate in humid riparian bottoms or green corridors adjacent to steep, drought-cured upland timber slopes
+- **WHY:** Riparian microclimate temporarily suppresses flame length and masks extreme surrounding Energy Release Component (ERC) values; the instant a single spot fire crosses the ecotone boundary, rate of spread and intensity jump discontinuously across a dead-end canyon escape road.
+- **PROOF:** Thirtymile Fire (July 9-10, 2001, USFS Factual & Management Evaluation Reports): fire started in a shaded Chewuch River riparian zone and was treated as mop-up despite 10-hr dead fuel moisture at 3%, 100-hr at 5%, 1000-hr at 10%, 94°F temp, 8% RH, and Haines Index 6; once spot fires escaped into dry upland fuels on July 10, crown fire surged across the perpendicular canyon road and trapped 14 firefighters and 2 civilians. ([source](https://fs-prod-nwcg.s3.us-gov-west-1.amazonaws.com/s3fs-public/2023-06/sr-tm-management-eval-rpt.pdf))
+
+### `HYDRO-147` — communications_lces (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy incoming Type 1/Type 2 crews onto an escalating fireline without verified radio cloning, matching CTCSS tone guards, and confirmed ICP check-in protocols
+- **WHEN:** When transitioning from local initial attack to a Type 2/Type 1 Incident Management Team with multi-agency tactical frequencies
+- **WHY:** Mismatched CTCSS tone guards silently drop simplex/repeater transmissions so crews believe they have transmitted location changes when supervisors and adjacent divisions hear nothing, creating fatal 30+ minute situational blind spots.
+- **PROOF:** Yarnell Hill Fire (June 30, 2013, ADOSH WFA Report): late COML arrival prevented morning radio cloning and left mismatched tone guards across tactical channels, while no mandatory LCES check-in protocol existed; during the critical 1604-1637 repositioning, other resources did not know Granite Mountain IHC had left the black or entered the box canyon. ([source](https://lessons.wildfire.gov/incident/yarnell-hill-fire-entrapment-fatalities-2013))
+
 ### `HYDRO-019` — spillway_chute_inspection_and_operation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT continue blind full-gate flood releases after spotting an unusual flow pattern mid-chute on a concrete spillway, and do NOT immediately resume full discharge after discovering chute damage without incremental gate testing.
 - **WHEN:** During active floodwater releases when anomalous surface flow appears partway down a concrete spillway chute while heavy storm inflow remains in the forecast.
@@ -299,7 +335,55 @@
 - **WHY:** Convective heat plumes and strong winds strip dry needles from tree crowns mid-event ("needle drop"), re-depositing wind-blown burning "tumbleweed" needle piles against cleared walls and fueling second and third fire fronts hours after initial passage.
 - **PROOF:** NIST TN 2135 (2021, pp. 129-130): Even though Paradise had just swept streets and owners had cleaned roofs, wind-driven needle drop caused the area around Fire Station 35 to burn three separate times, and Eastern Pearson Rd burned under a second front at 13:15 after burning at 09:00-10:30. ([source](https://www.nist.gov/system/files/documents/2021/02/01/NIST%20TN%202135%20Report.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (25)
+### `HYDRO-133` — entrapment_escape (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER retain heavy packs, pulaskis, or chainsaws when initiating an uphill emergency escape from an advancing wildfire front
+- **WHEN:** When fire behavior outpaces planned containment and a crew transitions from suppression to foot retreat up steep slopes (>30%) in flashy fuels
+- **WHY:** Under acute survival stress, firefighters suffer 'expertise lock'—identity fusion with the tools of their trade—causing them to carry 30-45 lb packs and saws that cut uphill climbing speed by 15-20% while flames accelerate exponentially up-slope.
+- **PROOF:** Mann Gulch Fire (1949): crew members who refused foreman Wagner Dodge's order to drop tools were overtaken by 30-ft flames moving at 610 ft/min on a 76% slope (13 killed inside a 100x300-yd zone). South Canyon Fire (1994): Putnam's 1994-1995 USFS analysis showed dropping packs/tools yields 15-20% faster escape speed and identified 23 wildland firefighter fatalities since 1990 attributable to not dropping gear. ([source](https://lessonslearned-prod-media-bucket.s3.us-gov-west-1.amazonaws.com/2024-06/Human%20Factors%20Workshop%201995.pdf))
+
+### `HYDRO-134` — human_factors_decisionmaking (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER issue an unbriefed, counter-intuitive survival maneuver or sudden retreat direction without simultaneously transmitting the tactical 'why'
+- **WHEN:** When a crew leader executes an unorthodox tactical reversal, escape burn-out, or abrupt disengagement with an unfamiliar or ad-hoc crew
+- **WHY:** Karl Weick's sensemaking analysis shows that unexplained anomalies shatter role structure under time pressure; without a shared mental model, subordinates interpret an unfamiliar lifesaving improvisation (such as lighting an escape fire) as irrational panic and disobey it.
+- **PROOF:** Mann Gulch Fire (Aug 5, 1949): foreman Wagner Dodge scouted the south slope, privately termed thick timber a 'death trap,' ordered second-in-command William Hellman to march the 15-person smokejumper crew toward the Missouri River without explaining why, and later lit an escape fire in front of them; having never trained on escape fires and lacking shared context, the crew rejected his order and ran past him toward the ridge (13 died; Harrison's watch melted at 5:56 p.m.). ([source](https://lessonslearned-prod-media-bucket.s3.us-gov-west-1.amazonaws.com/2024-06/Human%20Factors%20Workshop%201995.pdf))
+
+### `HYDRO-135` — fireline_tactics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER construct downhill direct handline in unburned brush or timber above active fire without a secure anchor point and continuous lateral escape visibility
+- **WHEN:** When assigning crews to build direct line downhill toward a drainage bottom or mid-slope bench while spot fires or creeping flanks remain active below
+- **WHY:** Gravity, slope pre-heating, and terrain-channeled winds invert the speed ratio: upslope crown runs move at 6-9 ft/sec while burdened firefighters climbing 55% slopes slow to 1.1-1.6 ft/sec, making uphill foot escape along the freshly cut line physically impossible.
+- **PROOF:** South Canyon Fire on Storm King Mountain (July 6, 1994): smokejumpers and Prineville Hotshots cut downhill West Flank fireline down a 55% slope for 300 ft, across a 10% bench for 380 ft, and 800 ft along a contour above unburned fuels in the West Drainage; when a 1520 dry cold front brought 30-45 mph up-canyon winds, fire ran uphill at 6-9 ft/sec vs reenacted firefighter uphill travel of 2.7-3.5 ft/sec (dropping to 1.1-1.6 ft/sec on the steepest pitch), killing 12 on the West Flank line and 2 helitack upslope. ([source](https://lessons.wildfire.gov/incident/south-canyon-fire-entrapment-fatalities-1994))
+
+### `HYDRO-138` — shelter_deployment (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy a fire shelter on a steep rock scree slope or draw above a road when a flat mineral-soil roadbed or sandbar lies below
+- **WHEN:** When selecting an emergency fire shelter deployment site inside a steep V-shaped canyon ahead of an approaching crown fire
+- **WHY:** Large uneven boulders prevent the shelter's foil skirt from sealing flat against mineral soil, allowing >50 mph convective superheated gases to infiltrate underneath, while elevated slope draws align directly with the impinging convection column and radiant heat from adjacent brush/trees.
+- **PROOF:** Thirtymile Fire, Chewuch River Canyon (July 10, 2001, USFS Factual & Management Evaluation Reports): 6 firefighters deployed in a 15-20 ft cluster on an elevated rock scree slope in a slight draw above the road while 10 people (8 firefighters, 2 civilians) deployed on the flat road below; 4 of 6 on the scree died (temperatures >500°F delaminated shelter foil and boulders prevented edge sealing), whereas all 10 on the road survived. ([source](https://lessons.wildfire.gov/incident/thirtymile-fire-fatalities-2001))
+
+### `HYDRO-139` — shelter_deployment (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enter a deployed fire shelter wearing a line pack or leave fusees and fuel-laden gear inside or adjacent to the shelter footprint
+- **WHEN:** When time-compressed burnover forces immediate fire shelter deployment under rising radiant heat and wind-driven embers
+- **WHY:** Keeping packs on reduces interior air-gap clearance against the hot foil shell, prevents tight ground-edge sealing, and introduces synthetic fabrics and pyrotechnic fusees inside the shelter that ignite via conductive heat and cause fatal airway burns.
+- **PROOF:** Thirtymile Fire (July 10, 2001, USFS Factual Report Findings 24 & 25): several firefighters on the rock scree deployed with their backpacks on and head facing the flames contrary to procedure; post-burnover forensics recovered remains of a backpack and melted fusee slag underneath the shelter of one deceased firefighter, while adjacent line gear ignited. ([source](https://lessons.wildfire.gov/incident/thirtymile-fire-fatalities-2001))
+
+### `HYDRO-144` — entrapment_escape (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave a ridge-top road to take an unburned box-canyon shortcut toward a safety zone when active fire occupies adjacent ridges
+- **WHEN:** When relocating on foot along a ridge road overlooking unburned steep shrub canyons during active afternoon burning
+- **WHY:** Descending into a box canyon eliminates the ridge-top back-side escape option, destroys visual line-of-sight to the approaching flame front, and funnels convective/radiant heat inside an unburned fuel chimney.
+- **PROOF:** Yarnell Hill Fire (June 30, 2013, SAIR Key Action B): around 1620, Granite Mountain IHC descended off the two-track ridge road into an unburned box canyon choked with 45-year decadent chaparral because the direct route to Boulder Springs Ranch looked shorter; once inside the bowl, terrain blocked sightlines and lateral bailouts, leaving <2 minutes to clear a site before >2,000°F flames killed all 19. ([source](https://lessons.wildfire.gov/incident/yarnell-hill-fire-entrapment-fatalities-2013))
+
+### `HYDRO-145` — communications_lces (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pull or reassign a crew's sole Lookout to move vehicles without immediately posting a replacement lookout or establishing aerial ATGS overwatch
+- **WHEN:** When rising fire danger breaches a lookout's trigger point and triggers vehicle relocation during ongoing crew repositioning
+- **WHY:** Removing the sole external observer exactly as the crew enters terrain with occluded sightlines breaks the 'L' in LCES at maximum tactical vulnerability, leaving both the crew and ICP unaware that the fire flank has turned behind them.
+- **PROOF:** Yarnell Hill Fire (June 30, 2013, ADOSH WFA Report): at ~1555, after trigger points breached, the Granite Mountain IHC Lookout left his post to move crew trucks and UTVs to safety; when the 19-person crew subsequently moved off the ridge after 1604 into the unburned box canyon, they had no ground lookout and never asked Air Attack (ATGS) to track them, resulting in a 33-minute blind gap (1604-1637) before entrapment at 1642. ([source](https://lessons.wildfire.gov/incident/yarnell-hill-fire-entrapment-fatalities-2013))
+
+### `HYDRO-146` — human_factors_decisionmaking (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow a prior unfulfilled severe-weather forecast to desensitize crews against acting on a subsequent thunderstorm outflow warning
+- **WHEN:** When a second convective outflow or frontal wind advisory arrives within hours of an earlier forecast that failed to produce winds on-site
+- **WHY:** 'Cry-wolf' habituation from an earlier non-event causes crews to anchor on current calm flanking behavior rather than preparing for sudden microburst/density-current wind reversals that turn parallel flanks into head fires within minutes.
+- **PROOF:** Yarnell Hill Fire (June 30, 2013, SAIR): a 1402 weather update warned of 35-45 mph NE thunderstorm winds that never materialized, priming complacency; when the Fire Behavior Analyst relayed a second NWS outflow warning at 1526 predicting 40-50 mph N/NE gusts, Granite Mountain IHC acknowledged receipt yet still exited the black after 1604 before outflows hit at 1630. ([source](https://lessons.wildfire.gov/incident/yarnell-hill-fire-entrapment-fatalities-2013))
+
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `HYDRO-062` — flood_uncertainty_quantification (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT assume nominal 90% conformal prediction coverage holds uniformly inside high-risk flood zones when ground-truth labels come from Sentinel-1 SAR inventories.
@@ -420,6 +504,12 @@
 - **WHEN:** When mega-drought reservoir levels approach minimum power pool or force prolonged downstream compact releases solely through bypass tubes.
 - **WHY:** Even 20 ft above penstock intakes, insufficient submergence spawns air-sucking surface vortices that cause explosive cavitation inside turbines; closing penstocks shifts all flow to smaller River Outlet Works unrated for continuous duty, where low-head physics triggers tube cavitation and functional failure 24 ft above dead pool.
 - **PROOF:** High Country News & Circle of Blue reporting on USBR Glen Canyon Dam assessments: Minimum power pool (3,490 ft) sits 20 ft above the 15-ft penstocks (3,470 ft) to prevent vortex cavitation; Reclamation found the 4x 96-in ROWs (at 3,370 ft) suffered cavitation in 2023 low-head tests and may fail functionally by 3,394 ft. ([source](https://www.circleofblue.org/2026/supply/glen-canyon-dam-faces-its-existential-moment/))
+
+### `HYDRO-140` — shelter_deployment (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume a single-layer or foil fire shelter protects against direct flame contact or sustained convective plume impingement in heavy fuels
+- **WHEN:** When evaluating survival zones surrounded by dense chaparral, timber slash, or heavy shrub fuels capable of direct flame impingement (>500°F convective load)
+- **WHY:** Foil-fiberglass shelters reflect ~95% of radiant heat only while an internal air gap and intact foil-laminate adhesive survive; above ~500°F adhesive delaminates, and direct flame contact (>1,400-2,000°F) destroys the foil barrier and causes fatal superheated-gas inhalation.
+- **PROOF:** Thirtymile Fire (2001, USFS Factual Report): temperatures >500°F on the rock scree caused rapid adhesive delamination and loss of the reflective aluminum layer (4 fatalities). IAWF Fire Shelter Project Review notes 21 lives lost in shelters (including 19 at Yarnell Hill in 2013 where >2,000°F direct flame contact in chaparral overwhelmed all shelters), prompting NASA LaRC convective-heating shelter redesigns. ([source](https://www.iawfonline.org/article/developing-a-more-effective-fire-shelter/))
 
 ### `HYDRO-080` — experimental_water_characterization (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER attribute anomalous phase, structural, or static magnetic-field effects to pure water without first eliminating dissolved solutes and nanobubbles.

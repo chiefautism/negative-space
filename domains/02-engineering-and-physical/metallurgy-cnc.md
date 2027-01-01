@@ -1,15 +1,45 @@
-# Metallurgy, Welding & CNC Machining (`106` walls · `15` code-provable [14.2%] · `91` informal-only · `17` Diamond S3)
+# Metallurgy, Welding & CNC Machining (`116` walls · `16` code-provable [13.8%] · `100` informal-only · `23` Diamond S3)
 
 > Stainless galling, work hardening, sensitization, hydrogen cold cracking & chatter  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (45)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
 
 ### `METAL-013` — sulfidation_corrosion_metallurgy (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT rely on spot-checking only selected segments of high-temperature sulfur-bearing carbon steel piping, and do not leave low-silicon carbon steel in such service or defer replacement based on partial wall-thickness readings.
 - **WHEN:** Inspecting and managing carbon steel refinery piping exposed to sulfur-containing hydrocarbons at high temperatures (e.g., 640°F).
 - **WHY:** Sulfidation corrosion accelerates dramatically in pipe segments with low silicon content; because silicon varies across pipe spools, thickness measurements on sampled segments do not predict remaining wall thickness on adjacent uninspected segments.
 - **PROOF:** US CSB Chevron Richmond Refinery (2012) investigation: the ruptured 1976 carbon steel pipe was low in silicon and failed from sulfidation corrosion; despite a 2002 Chevron Salt Lake City failure and a 2009 recommendation to inspect every high-risk carbon steel segment, Chevron checked only some locations during a 2011 turnaround and deferred full replacement up to 5 years before an uninspected segment failed. ([source](https://www.youtube.com/watch?v=QiILbGbk8Qk))
+
+### `METAL-165` — titanium_melting_and_forging (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER produce rotating aerospace Ti-6Al-4V disks via double-VAR melting or argon-chamber brick welding without oxygen-exclusion and cold-hearth refining
+- **WHEN:** When specifying melt-practice cleanliness for fracture-critical rotating titanium alloy components subjected to high centrifugal bore stress
+- **WHY:** Trace oxygen or nitrogen ingress during Kroll sponge-brick welding stabilizes brittle, high-melting-point alpha cores devoid of transformed beta; double Vacuum Arc Remelting (VAR) lacks the residence time and thermal dissolution margin of Cold Hearth Melt + VAR to dissolve hard-alpha nuggets.
+- **PROOF:** United Airlines Flight 232 (July 19, 1989, Sioux City, NTSB/AAR-90/06 & ISASI 2019 Best Paper): GE CF6-6 Stage 1 fan disk S/N MPO 00385 from early-1970s double-VAR TIMET heat K8283 contained a nitrogen-stabilized hard-alpha inclusion traced to impure argon sponge-brick welding; 2 of 6 recalled sister disks (MPO 00382, 00388) also held rejectable hard-alpha defects. ([source](https://www.isasi.org/resources/Documents/WebPage%20Awards/2019%20Best%20Paper%20Comparisons%20and%20Lessons%20Learned%20from%20UA232%20Sioux%20City%20and%20AA383%20Chicago%20Uncontained%20Events.pdf))
+
+### `METAL-166` — nondestructive_testing_ndt (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on billet contact-UTI or sonic-shape immersion-UTI alone to reject solid-filled hard-alpha inclusions in Ti-6Al-4V forgings
+- **WHEN:** When ultrasonic inspection acceptance gates assume any critical titanium melt inclusion will reflect as a sharp void echo
+- **WHY:** A solid, uncracked nitrogen- or oxygen-stabilized hard-alpha inclusion bonded to the Ti-6Al-4V matrix exhibits nearly identical acoustic impedance to surrounding metal, hiding beneath ultrasonic noise floors until subsequent forging or machining opens voids.
+- **PROOF:** NTSB AAR-90/06 (United Airlines Flight 232, 1989): TIMET 16-in billet contact-UTI (1970) and GEAE +12 dB immersion-UTI on rectilinear machine forged (RMF) disk S/N MPO 00385 (1971) both passed a nitrogen-stabilized hard-alpha inclusion (0.044 in axial × 0.018 in radial core) because it lacked a large internal void. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar-90-06.pdf))
+
+### `METAL-168` — nickel_superalloy_forging (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume triple-melt (VIM+ESR+VAR) Inconel 718 forgings are immune to uninspectable melt anomalies or skip cross-program inclusion audits
+- **WHEN:** When qualifying nickel-superalloy turbine disks solely with triple-melt VIM+ESR+VAR pedigree and conventional surface/sonic NDT without DDWS-specific PoD characterization
+- **WHY:** Uncracked, non-voided Discrete Dirty White Spots evade ultrasonic echoes and surface penetrants during manufacture, then nucleate multiple subsurface fatigue cracks with unknown surface-break timing until sudden rotor separation.
+- **PROOF:** American Airlines Flight 383 (Boeing 767-323 N345AN, Chicago O'Hare, Oct 28, 2016, CF6-80C2B6 HPT Stage 2 disk forged 1997 via VIM+ESR+VAR, ISASI 2019 Best Paper): a subsurface, uncracked Discrete Dirty White Spot (DDWS) passed billet UTI, sonic UTI, FPI, and 2 in-service FPI/ECI checks before bursting 4,016 cycles short of its life limit and severing a wing fuel line. ([source](https://www.isasi.org/resources/Documents/WebPage%20Awards/2019%20Best%20Paper%20Comparisons%20and%20Lessons%20Learned%20from%20UA232%20Sioux%20City%20and%20AA383%20Chicago%20Uncontained%20Events.pdf))
+
+### `METAL-169` — stress_corrosion_cracking (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER specify Type 304 (1.4301) or Type 316 (1.4401) stainless steel for load-bearing overhead hangers in unwashed indoor chlorinated pool plenums
+- **WHEN:** When selecting stainless-steel suspension rods, bolts, or wires above heated chlorinated water in enclosed acoustic ceiling cavities inaccessible to washdown
+- **WHY:** Contrary to the pre-1985 50–60 °C CSCC threshold myth, volatile chloramines condense on unwashed overhead hardware and concentrate into low-pH, high-chloride electrolytes that drive silent transgranular/branched CSCC through tensioned Type 304/316 rods with zero warning rust.
+- **PROOF:** Uster indoor swimming pool collapse (May 9, 1985, Switzerland, 12 killed, 19 injured, 10 mm Type 304/V2A ceiling rods failed after ~13 years) and Steenwijk pool collapse (2001, Netherlands), leading to German Z-30.3-6 (1999) Category 4 mandating 6%-Mo grades 1.4529, 1.4547, or 1.4565 per IMOA. ([source](https://www.imoa.info/molybdenum-uses/molybdenum-grade-stainless-steels/architecture/pool-building-design-article.php))
+
+### `METAL-170` — stress_corrosion_cracking (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on bulk pool-water NaCl limits or substitute standard 2205 duplex steel in unwashed indoor pool roof cavities exposed to building dust
+- **WHEN:** When substituting duplex 2205 (1.4462) or using bulk water chloride measurements (<1,500 ppm) to justify fasteners in stagnant warm-air plenums above wave pools or flumes
+- **WHY:** Hygroscopic calcium, zinc, and aluminum chloride dust absorbs air humidity to form saturated 27–42% chloride films that hydrolyze to extreme acidity and selectively dissolve the ferrite phase of 2205 duplex steel, requiring 6%-Mo austenitics (1.4529/1.4547) or superduplex (Zeron 100/2507).
+- **PROOF:** Rolled Alloys forensic investigation of indoor pool CSCC (citing El Din / UK & European failures): deposits on failed 304L/316L hangers held 27–42% chloride Ca/Zn/Al salts (vs 16% max for NaCl and 1,500 ppm pool water); 7-day 4.3N NaCl + 0.7N HCl (~pH -0.4) tests cracked 304L/316L and selectively attacked 2205 ferrite, whereas 904L (10 µm) and Zeron 100 (5 µm) resisted cracking. ([source](https://www.rolledalloys.com/articles/chloride-stress-corrosion-cracking-cscc-in-indoor-swimming-pools/))
 
 ### `METAL-127` — mig_welding_shielding_gas_high (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT crank MIG shielding gas flow far above ~20 CFH expecting cleaner welds or stronger atmospheric coverage.
@@ -22,6 +52,18 @@
 - **WHEN:** Preparing an oil quench pan in cold ambient shop conditions before hardening forged carbon-steel blades.
 - **WHY:** Cold quench oil has excessive viscosity and forms an insulating vapor/vacuum pocket around hot steel instead of wetting the surface cleanly, stalling heat extraction and preventing the blade from hardening properly.
 - **PROOF:** Furnace Brook Iron Works ('How I Heat Treat And Temper My Knife Blades') monitors quench oil with a thermometer and swirls hot rebar until the oil exceeds 150°F, noting cold oil is too thick and fails to quench properly. ([source](https://www.youtube.com/watch?v=g-urlWjkDIM))
+
+### `METAL-172` — hydrogen_embrittlement (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER attempt to reclaim hydrogen-cracked bolts by re-baking or replace snapped plated bolts with a higher property class for extra margin
+- **WHEN:** When a preloaded high-strength fastener lot suffers delayed brittle under-head or first-thread fracture days after torquing and maintenance suggests re-baking or upgrading bolt grade
+- **WHY:** Baking only outgasses mobile atomic hydrogen before crack nucleation and cannot heal existing intergranular flakes, while swapping to a higher-strength/higher-hardness property class drastically lowers the critical hydrogen threshold unless replaced by non-electrolytic zinc-flake coatings.
+- **PROOF:** Dr. Arman Sedghi failure-analysis protocol & ASM International technical consensus (AMS2759/9, ASTM F519/F1624): SEM reveals intergranular facets at thread/fillet origins without necking; hydrogen microcracks ("flakes") cannot fuse shut without >40% forging reduction, and upgrading to harder classes (e.g., 10.9 to 12.9) accelerates HE failure. ([source](https://armansedghi.com/insights/what-causes-hydrogen-embrittlement-in-high-strength-bolts))
+
+### `METAL-163` — fuselage_lap_joint_fatigue (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER countersink flush-rivet heads through the full thickness of thin-gage pressurized fuselage skin sheets
+- **WHEN:** When skin thickness at a pressurized lap splice or window cutout approaches or falls below the depth of a standard 100-degree flush-rivet countersink
+- **WHY:** Full-depth countersinking creates a razor-sharp knife-edge annulus around every fastener bore, eliminating cylindrical bearing area and multiplying local stress concentration (Kt) so fatigue cracks nucleate around rivet heads as soon as adhesive or frame load sharing degrades.
+- **PROOF:** Aloha Airlines Flight 243 Boeing 737-200 N73711 (Apr 28, 1988, NTSB/AAR-89/03, 89,680 cycles, 18 ft upper-crown separation at stringer S-10L, 1 fatality) and de Havilland Comet 1 G-ALYP (1954, square window cutout flush-rivet countersinks) per FAA Lessons Learned and JST. ([source](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711))
 
 ### `METAL-147` — bladesmithing_pre_quench_geometry (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT quench a blade with uneven, faceted, or asymmetrical bevel thickness (such as an unbalanced chisel grind) without expecting lateral warpage.
@@ -58,6 +100,18 @@
 - **WHEN:** When machining or casting DFARS 252.225-7009 specialty steels, titanium, or superalloys for naval, submarine, or aerospace assemblies.
 - **WHY:** Missing Certified Material Test Reports (CMTRs) tracing heat-lot melt origin or shortcutting Charpy V-notch impact toughness tests forces the customer to quarantine and inspect entire fielded lots across tens of thousands of engineering hours, triggering FCA settlements, Deferred Prosecution Agreements, and prison sentences for quality/metallurgy officers.
 - **PROOF:** Bradken Inc. (2020 DOJ Deferred Prosecution Agreement and $10.89M FCA settlement plus prison sentence for its Tacoma metallurgy director over falsified Charpy V-notch impact tests on U.S. Navy submarine hull steel castings) alongside DFARS 252.225-7009 specialty metals rules. ([source](https://www.justice.gov/usao-wdwa/pr/former-lab-director-sentenced-prison-falsifying-results-steel-testing-parts-navy-subs))
+
+### `METAL-164` — fuselage_lap_joint_fatigue (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on room-temperature-curing cold-bond epoxy scrim adhesive as a primary hoop-load path in fuselage lap splices
+- **WHEN:** When a structural joint specification uses dry-ice-stored scrim adhesive alongside thin-gage rivets in a humid or marine-air operating envelope
+- **WHY:** Premature curing, surface-prep variance, and shop condensation create unbonded pockets that wick salty moisture into the 3-inch overlap; expanding aluminum-oxide crevice-corrosion products pillow the sheets apart and dump 100% of cyclic hoop tension onto knife-edge rivets.
+- **PROOF:** Boeing 737-200 cold-bond lap joint on line numbers 1–291 (discontinued 1972 at line 292; Aloha Flight 243 N73711 was line 152, crashing Apr 28, 1988 per FAA Lessons Learned / NTSB/AAR-89/03, with lap corrosion reported as early as 1970). ([source](https://www.faa.gov/lessons_learned/transport_airplane/accidents/N73711))
+
+### `METAL-167` — titanium_melting_and_forging (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER perform surface macroetch (Blue Etch Anodize) only on rough sonic-shape forgings before final bore machining and shot peening
+- **WHEN:** When sequencing chemical macroetch (BEA) and compressive shot-peening operations on fracture-critical titanium rotor bores
+- **WHY:** Machining removes the inspected rough skin and exposes buried hard-alpha zones at the finished bore ID, where high-energy shot-peening shatters the embrittled alpha phase into a microcracked surface cavity that eliminates crack-initiation life.
+- **PROOF:** NTSB AAR-90/06 (UA232, July 19, 1989): GEAE macroetched disk MPO 00385 in its 1971 RMF shape before final machining and bore shot peening; shot peening fractured out the brittle hard-alpha core to form a 0.055 × 0.015 in cavity with parallel subsurface microcracks, initiating fatigue on flight cycle 1 (15,503 major striations = 15,503 cycles). ([source](https://www.ntsb.gov/investigations/accidentreports/reports/aar-90-06.pdf))
 
 ### `METAL-018` — weld_inspection_ndt (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not mistake solidification cracking for delayed cold hydrogen cracking or assume a weld that looks intact hours later could not have suffered hot shortness at the moment of freezing.
@@ -275,7 +329,7 @@
 - **WHY:** Ice-cold water and brine extract heat far faster than oil, eliminating the window to straighten bends and generating violent thermal shock that snaps thin edges, cracks the core, and explosively delaminates weld seams.
 - **PROOF:** Sam Towns, Bladesmith plunges a thin-edged mild-steel-clad san-mai blade with questionable forge welds into brine, producing two distinct crack pings, severe warpage, and explosive spine delamination straight through the core. ([source](https://www.youtube.com/watch?v=bGqMnF9IAVc))
 
-## Tier A — Empirical Failure Modes & Postmortems (61)
+## Tier A — Empirical Failure Modes & Postmortems (62)
 
 ### `METAL-048` — welding_residual_stress_fatigue (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER calculate mode I fatigue crack propagation life of flawed welded joints carrying tensile residual stresses using low cyclic stress ratio (R = 0.1) base-metal curves.
@@ -546,6 +600,12 @@
 - **WHEN:** When quoting low-volume custom CNC runs or tiered-volume price matrices where buyers forecast larger follow-on production batches.
 - **WHY:** If the customer cuts the PO short after an initial 10-piece run or revises the CAD model before production release, the job shop eats 100% of the unrecovered CAM programming, custom fixture fabrication, and machine-setup hours.
 - **PROOF:** Job-shop tiered quoting mechanics contrasting explicit line-item NRE/setup billing against per-part price amortization across prototype-to-production tiers (e.g., Qty 10 vs. Qty 100). ([source](https://apexbatch.com/blog/cnc-machining-cost))
+
+### `METAL-171` — hydrogen_embrittlement (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER electroplate or acid-pickle fasteners above 39 HRC / 390 HV without starting a 190–230 °C bake within 4 hours and before passivation sealing
+- **WHEN:** When specifying electroplated zinc, zinc-nickel, or cadmium finishes on structural bolts, Grade 8/10.9/12.9 fasteners, or case-hardened screws above 32–39 HRC
+- **WHY:** Applying a chromate/passivation layer before baking or delaying baking beyond 1–4 hours seals mobile atomic hydrogen inside the steel lattice, where it migrates to triaxial stress zones at the first engaged thread or under-head fillet and triggers sudden brittle snap hours after assembly.
+- **PROOF:** ASTM F1941 / ISO 4042 fastener standards and Würth Industry analysis (APISA): fasteners >39 HRC / 390 HV (Class 12.9, case-hardened screws, and high-end Grade 8 / Class 10.9) snap via delayed intergranular fracture 1–48 hours after tightening unless baked 2–24 h (typically 8 h) at 190–230 °C before conversion coating. ([source](https://apisaf.com.mx/en/blog/hydrogen-embrittlement-fasteners/))
 
 ### `METAL-088` — tig_weld_tungsten_stickout (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT use standard short tungsten stickout when TIG plug-welding inside a recessed or chamfered bore where the cup blocks deep root access.

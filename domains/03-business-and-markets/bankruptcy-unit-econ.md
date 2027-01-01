@@ -1,9 +1,9 @@
-# Business & Chapter 11 Bankruptcies (`241` walls · `14` code-provable [5.8%] · `227` informal-only · `54` Diamond S3)
+# Business & Chapter 11 Bankruptcies (`274` walls · `14` code-provable [5.1%] · `260` informal-only · `65` Diamond S3)
 
 > SEC Chapter 11 & Item 4.02 restatements, DIP cliffs & scaling deaths  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (169)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (192)
 
 ### `BIZ-183` — gpu_depreciation_debt_mismatch (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT finance owned GPU clusters with high-yield debt amortized over 5-6 year accounting lives while silicon obsoletes every 18-24 months.
@@ -292,6 +292,54 @@
 - **WHEN:** When a commercial landlord leases long-term office or retail space to an operator structured across hundreds of subsidiary tenant entities.
 - **WHY:** Under Bankruptcy Code §§ 365 and 502(b)(6), a debtor can unilaterally reject unprofitable leases and cap total future-rent claims at the greater of 1 year or 15% (max 3 years) of remaining term—paid as unsecured cents on the dollar—forcing landlords into deep out-of-court concessions.
 - **PROOF:** WeWork Ch. 11 (Nov 6, 2023, D.N.J.): Filing with several hundred affiliates and an RSA covering ~92% of secured notes, WeWork moved immediately to reject leases (targeting >30% of wholly-owned sites per 8-K cleansing materials), capping landlord damages under § 502(b)(6) at 1–3 years as general unsecured claims. ([source](https://www.legal500.com/intelligence/united-states/real-estate-and-construction/wework-files-chapter-11-issues-for-landlords))
+
+### `BIZ-308` — erp_valuation_architecture (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER force retail-price (shelf-value) inventory accounting into an ERP whose core stock ledger is architected on purchase-price (supplier-cost) valuation.
+- **WHEN:** When migrating a high-volume, low-margin retail chain from proprietary merchandising systems onto packaged ERP retail modules.
+- **WHY:** Switching between shelf-price and supplier-cost valuation is not a configuration toggle—it redefines the monetary unit of every stock movement, markdown, and historical margin comparison, forcing invasive core rewrites (Anpassungsaufwand) that destroy upgradeability.
+- **PROOF:** Lidl eLWIS SAP programme (2011–July 2018): after ~7 years and ~€500M spent reconciling SAP purchase-price ledgers with Lidl retail-price stock logic, Lidl cancelled without going live in core markets and reverted to Wawi. ([source](https://www.thraexsoftware.com/guides/lidl-sap-programme-ended/))
+
+### `BIZ-311` — supply_chain_data_integrity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow predictive demand-planning modules to auto-delete or purge ordering records before physical factory fulfillment and ERP reconciliation complete.
+- **WHEN:** When automated planning software issues overseas factory purchase orders across 6–9 month manufacturing lead times without immutable PO retention.
+- **WHY:** Silent deletion of order history 6–8 weeks post-entry hides duplicate or dropped factory orders until physical shipment windows close, forcing double margin compression from retail markdowns on unwanted SKUs and 5–10x emergency air-freight costs.
+- **PROOF:** Nike i2 failure (2000–2001): i2's demand planner deleted ordering data 6–8 weeks after entry, blinding planners to duplicated/missing factory POs; Foot Locker slashed Air Garnett IIIs from $140 to $90 while Nike air-freighted late shoes at $4–$8/pair vs $0.75 by boat. ([source](https://www.henricodolfing.ch/en/case-study-16-nikes-100-million-dollar-supply-chain-speed-bump/))
+
+### `BIZ-315` — holding_company_solvency (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat liquid assets trapped inside state-regulated insurance operating subsidiaries as fungible group liquidity for parent-guaranteed non-insurance liabilities
+- **WHEN:** When a parent holding company guarantees short-term commercial paper or OTC derivatives of an unregulated affiliate while holding core liquidity in statutory insurance subsidiaries
+- **WHY:** State insurance commissioners ring-fence operating subsidiaries to protect statutory policyholder reserves during stress, stranding parent-level obligations in an immediate cash insolvency despite consolidated asset size
+- **PROOF:** AIG Holding Company liquidity crunch (Sept 12, 2008, FCIC Final Report Ch. 19): Despite holding >$1 trillion in consolidated assets, AIG had only $9B cash and $4B revolving credit at the parent against $33B in downgrade liquidity needs and $20B commercial paper, because state regulators barred cash upstreaming from regulated insurers ([source](https://fcic-static.law.stanford.edu/cdn_media/fcic-reports/fcic_final_report_chapter19.pdf))
+
+### `BIZ-319` — sponsor_supplier_self_dealing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow an equity sponsor who is also the exclusive commodity supplier to dictate menu loss-leader promotions
+- **WHEN:** A controlling private-equity or corporate parent holds both board governance and exclusive protein supply contracts for flagship menu items.
+- **WHY:** The dual sponsor-supplier captures wholesale margin on every pound shipped regardless of store profitability, incentivizing volume-maximizing promotions that force stores to absorb above-market inventory at a loss.
+- **PROOF:** In re Red Lobster Management LLC (2024, Case No. 6:24-bk-02486): creditor filings investigated whether equity sponsor and primary shrimp supplier Thai Union Group forced above-market inventory absorption via Endless Shrimp. ([source](https://www.seafoodsource.com/news/business-finance/red-lobster-files-for-bankruptcy-says-it-s-investigating-thai-union-s-undue-influence-in-shrimp-purchasing-decisions))
+
+### `BIZ-325` — securitization_ip_ring_fencing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume corporate-operated restaurant stores can tap ring-fenced whole-business securitization IP royalties during Chapter 11
+- **WHEN:** A franchisor pledges brand IP and royalty streams into bankruptcy-remote securitization vehicles while retaining lease-heavy corporate stores on the operating balance sheet.
+- **WHY:** Securitization ring-fencing isolates brand royalties for bondholders, stranding the corporate store debtor with rigid lease and supply-chain liabilities and no internal royalty cushion to fund restructuring.
+- **PROOF:** TGI Fridays Inc. Chapter 11 filing (late 2024, N.D. Tex.): corporate U.S. store operations entered bankruptcy while global IP and master franchise agreements remained ring-fenced in separate securitization entities. ([source](https://tgifridays.com/wp-content/uploads/2024/11/TGI-Fridays-Inc-Files-Voluntary-Chapter-11-Petitions-.pdf))
+
+### `BIZ-327` — non_recourse_carveouts (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER execute a non-recourse CMBS loan guaranty incorporating "will remain solvent and pay debts as due" SPE covenants without an explicit cash-flow shortfall carve-out
+- **WHEN:** When a mortgage or note places an unqualified solvency or timely debt-payment requirement inside SPE separateness covenants tied to a springing recourse guaranty
+- **WHY:** Outside states with anti-Cherryland statutes, courts enforce unambiguous boilerplate literally regardless of commercial expectations: an asset-value decline or inability to pay debt service from property cash flow breaches SPE status and converts non-recourse debt into full personal recourse.
+- **PROOF:** In Wells Fargo Bank, NA v. Cherryland Mall L.P., 295 Mich. App. 99, 812 N.W.2d 799 (2011) and 51382 Gratiot Avenue Holdings, LLC v. Chesterfield Development Co., 835 F. Supp. 2d 384 (E.D. Mich. 2011), courts held market-driven SPE insolvency triggered full personal deficiency liability under boilerplate solvency covenants, forcing Michigan to enact the Nonrecourse Mortgage Loan Act (SB 992) in March 2012 to bar retroactive enforcement. ([source](https://www.fennemorelaw.com/Templates/media/files/insights/materials/Bad%20Boy%20Guarantees%20Article_Nov%202012%20(Final).pdf))
+
+### `BIZ-329` — non_recourse_carveouts (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT take out unconsented junior financing or permit unbonded liens on a non-recourse CMBS property assuming subsequent payoff cures the carve-out trigger
+- **WHEN:** When a liquidity-strapped borrower records an unconsented bridge second mortgage or subordinate lien intending to pay it off well before any senior loan default
+- **WHY:** Courts classify subordinate-lien carve-outs as contractually defined conditions fixing liability rather than liquidated-damage penalties requiring lender harm; once the unconsented lien is recorded, full-recourse liability locks in permanently and cannot be cured by later payoff.
+- **PROOF:** In CSFB 2001-CP-4 Princeton Park Corporate Center, LLC v. SB Rental I, LLC, 410 N.J. Super. 114 (2009), the borrower obtained an unconsented $400,000 second mortgage and repaid it in full prior to defaulting on the senior CMBS loan; the court held subsequent payoff was legally ineffective and enforced full personal deficiency liability against the guarantors. ([source](https://www.fennemorelaw.com/Templates/media/files/insights/materials/Bad%20Boy%20Guarantees%20Article_Nov%202012%20(Final).pdf))
+
+### `BIZ-336` — title_iv_90_10_arbitrage (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER inflate career-college tuition above federal Title IV limits to manufacture a private-loan 90/10 buffer or exploit GI Bill loopholes to reach 95% government-aid dependency.
+- **WHEN:** When tuition exceeds public community-college prices by >4x while combined Title IV, GI Bill, and DoD tuition revenue exceeds 85%–90% of total cash receipts.
+- **WHY:** Raising tuition to force subprime students into predatory gap loans (~64% default rate) and targeting veterans to satisfy the 10% non-Title IV cap leaves the school totally uncompetitive without taxpayer subsidies and exposed to simultaneous VA/ED/CFPB enforcement.
+- **PROOF:** Per the October 2016 ITT Collapse report citing Senate HELP and SEC 10-Q filings, ITT Tech priced 2-year associate degrees at ~$45,000 (vs $9,385 at Ivy Tech community college) to create a funding gap for 90/10 compliance, pulled $178M in Post-9/11 GI Bill aid (2009–2011, second highest nationally) before loophole closure, relied on ~95% total government-sourced revenue in its final 10-Q, and suffered an estimated 64% default rate on private student loans. ([source](https://vetsedsuccess.org/wp-content/uploads/2016/10/itt-tech-collaspe-white-paper.pdf))
 
 ### `BIZ-186` — hardware_subsidy_mortality_trap (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT subsidize POS hardware and installation below cost assuming multi-year SaaS and payment payback without adjusting for Year 1-3 SMB business mortality.
@@ -1013,13 +1061,103 @@
 - **WHY:** If post-exit liquidity misses plan and vendors withhold promised credit easing, empty front-of-store shelves erase impulse margin while pharmacy customers defect on distress headlines, collapsing enterprise value within months.
 - **PROOF:** Rite Aid (2023–2025): Exiting its Oct 2023 Ch. 11 in Sept 2024 with ~$2B less debt and ~$2.5B exit financing, Rite Aid secured only $66.75M of an expected $166M liquidity tranche while vendors failed to ease terms; CTO Marc Liebman cited an empty-shelf "vicious cycle" upon its May 2025 repeat Ch. 11 ("Chapter 22") across 1,277 stores. ([source](https://www.healthcaredive.com/news/rite-aid-files-bankruptcy-8-months-after-exiting-chapter-11-chapter-22/747207/))
 
+### `BIZ-309` — rollout_validation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT extrapolate enterprise ERP production readiness from live go-lives in low-volume peripheral subsidiaries while flagship high-volume markets remain unvalidated.
+- **WHEN:** When multi-country ERP transformations claim milestone momentum from small regional deployments while deferring high-throughput core geographies.
+- **WHY:** Low-volume subsidiaries create an illusion of "activity without proof" and sustain sunk-cost funding for years even though transaction intensity and latency limits make the customized architecture economically unviable at flagship scale.
+- **PROOF:** Lidl SAP eLWIS (2011–2018): working rollouts in Austria, Northern Ireland, and the US plus a 2017 SAP customer award masked non-viability in core high-volume markets, preceding CEO Sven Seidel's 2017 exit and a ~€500M cancellation in July 2018. ([source](https://www.henricodolfing.ch/en/case-study-12-lidls-e500-million-sap-debacle/))
+
+### `BIZ-310` — erp_customization_limits (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT exceed a supply-chain vendor's hard customization ceiling (10–15%) to force heterogeneous legacy SKU rules into a single global planning instance.
+- **WHEN:** When consolidating dozens of regional order systems with tens of millions of SKU numbers and divergent business rules onto a single-instance SCM engine.
+- **WHY:** Excess custom code bloats transaction latency past usable thresholds (over 1 minute per entry) and crashes planning runs under SKU cardinality, corrupting automated factory purchase orders into simultaneous excess stock and critical stockouts.
+- **PROOF:** Nike i2 Technologies NSC Phase 1 (2000–2001): customizing i2 beyond its 10–15% limit across 27 legacy order systems caused 1-minute+ entry stalls and crashes, driving >$100M in lost Q3 sales, a 19.8%–20% Nike stock drop, and a 22.4% i2 stock drop. ([source](https://www.henricodolfing.ch/en/case-study-16-nikes-100-million-dollar-supply-chain-speed-bump/))
+
+### `BIZ-314` — derivatives_collateral_triggers (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER write credit default swaps with credit-rating-linked collateral step-down triggers without holding liquid variation-margin reserves equal to stressed exposure
+- **WHEN:** When an insurer guarantees OTC derivative Credit Support Annexes that waive initial margin and tie mark-to-market posting thresholds to an AA/Aa credit rating
+- **WHY:** Non-zero thresholds allow unpaid mark-to-market losses to accumulate as hidden debt overhang until a downgrade collapses the threshold, converting gradual asset declines into an instant multi-billion-dollar cash margin call just as commercial paper and repo markets freeze
+- **PROOF:** AIG Financial Products (Sept 15, 2008, Chicago Fed WP 2014-07): S&P (3 notches to A-), Moody's (A2), and Fitch (A) downgrades erased CSA thresholds (Goldman 4% threshold on $17.09B notional; Merrill 8% on $9.90B), triggering $8.6B in single-day collateral calls ($32B cumulative vs $19.5B posted) and an $85B Fed bailout ($182B total) ([source](https://www.chicagofed.org/~/media/publications/working-papers/2014/wp2014-07-pdf.pdf))
+
+### `BIZ-316` — securities_lending_alm (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER invest callable one-day securities-lending cash collateral into illiquid RMBS or accept sub-100% borrower cash haircuts to raise emergency funding
+- **WHEN:** When an insurer's securities-lending desk funds long-dated, illiquid mortgage assets with demand-callable borrower cash or accepts <100% cash collateral haircuts
+- **WHY:** Simultaneous 1-day borrower recalls force fire-sales of illiquid RMBS that wipe out statutory life-insurer capital, while below-100% cash collateral (e.g., 90%) reclassifies loans as GAAP asset sales ($2.4B AIG 2008 sales loss) and state receiverships lack uniform QFC safe harbors
+- **PROOF:** AIG Global Securities Lending (2007–2008, Chicago Fed WP 2014-07): Peak payables hit $88.4B (>15% of domestic life assets; 65% invested in MBS/ABS/CDOs vs 33% peer average); borrowers pulled $5.2B on Sept 15, 2008 alone ($24B Sept 12–30), generating $21B+ losses (54% of ML II RMBS written down) and requiring $13.3B bailout cash for life subsidiaries ([source](https://www.chicagofed.org/~/media/publications/working-papers/2014/wp2014-07-pdf.pdf))
+
+### `BIZ-318` — residual_market_contagion (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT operate a residual-market catastrophe pool with thin ex-ante reserves and uncapped ex-post assessments tied to voluntary insurers' prior market share
+- **WHEN:** When a state residual insurer expands policy caps ($3M residential / $20M commercial) while holding cash reserves below a single conflagration's retention layer
+- **WHY:** One correlated wildfire event wipes out thin reserves and triggers massive ex-post cash calls on admitted carriers—draining private insurers' liquidity concurrently with their own disaster payouts and socializing concentrated WUI losses statewide
+- **PROOF:** California FAIR Plan (Feb 11, 2025, CDI Order No. 2025-1, UC Berkeley Haas / Brookings 2026): Pre-2025 reserves of ~$377M against a $900M retention ($5.8B reinsurance tower; reinsurance spend up 42% from $299M to $425M) were exhausted by the Jan 2025 Eaton and Palisades fires, triggering a $1B member-insurer assessment under Cal. Ins. Code § 10094 ([source](https://haas.berkeley.edu/wp-content/uploads/Brookings__California_FAIR_Plan-11.pdf))
+
+### `BIZ-320` — franchise_supply_chain_squeeze (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER structure franchisor profitability around mandatory corporate-distributor markups on franchisee core ingredients
+- **WHEN:** Franchise agreements mandate exclusive sourcing of meats, bread, and packaging through corporate affiliates without open-market price benchmarks.
+- **WHY:** Capturing profit on input markups instead of store-sales royalties aligns corporate revenue with unit volume rather than operator health, destroying store-level cash flow and triggering class-action fraud suits and mass closures.
+- **PROOF:** Quiznos 2009 $95M class-action settlement and Feb 2014 Chapter 11 ($400M debt wiped out): captive REGO Foods markups on meats, cheeses, and bread helped shrink ~4,700-5,000 peak units by >90%-95%. ([source](https://www.restaurantbusinessonline.com/financing/brief-history-quiznos-collapse))
+
+### `BIZ-321` — hospitality_lease_arbitrage_mismatch (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT finance hospitality expansion via fixed long-term commercial master leases backed only by volatile short-term ADR cash flows
+- **WHEN:** Multi-year fixed master-lease rent commitments exceed 12 months of unrestricted cash while nightly ADR and occupancy reprice daily.
+- **WHY:** Rental-arbitrage hospitality carries extreme negative operating leverage: nightly ADR and occupancy drop instantaneously in macro downturns while fixed master-lease obligations remain legally enforceable until insolvency.
+- **PROOF:** Sonder Holdings Inc. Chapter 7 filing (Nov 2025, Bankr. D. Del. Case No. 25-12040): fixed master-lease obligations overwhelmed short-term aparthotel ADR revenue, forcing abrupt liquidation and abandonment of thousands of units. ([source](https://irglobal.com/article/sonder-holdings-inc-files-for-chapter-7-bankruptcy/))
+
+### `BIZ-322` — gop_vs_corporate_solvency (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on sequential unit-level ADR, RevPAR, or GOP margin gains as proof of entity-level solvency under master leases
+- **WHEN:** Investor disclosures highlight property-level RevPAR and GOP expansion while consolidated operating cash flow and debt service remain deeply negative.
+- **WHY:** Property-level GOP excludes corporate SG&A, capital-lease interest, and legacy debt service; even improving RevPAR fails to close structural cash burn when master rents and convertible debt maturities compound.
+- **PROOF:** Selina Hospitality PLC SEC Form 6-K filings: despite citing sequential ADR, RevPAR, and GOP margin improvements, fixed master-lease burdens and debt triggered defaults on convertible notes and IDB Invest loans plus subsidiary liquidations. ([source](https://www.sec.gov/Archives/edgar/data/1909417/000149315224004895/form6-k.htm))
+
+### `BIZ-323` — sale_leaseback_occupancy_trap (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER extract upfront buyout liquidity via restaurant sale-leasebacks without capping long-term occupancy-to-sales ratios
+- **WHEN:** Monetizing fee-simple restaurant real estate via REIT sale-leasebacks to fund buyouts or dividends, locking in fixed annual occupancy charges.
+- **WHY:** Replacing zero-rent owned stores with rigid long-term lease obligations strips the chain of operating cushion during multi-year traffic declines, converting store EBITDA into guaranteed REIT rent until Chapter 11.
+- **PROOF:** CBS News / Red Lobster Chapter 11 filings (2024): legacy sale-leaseback deals left ~$190.5M in annual lease/occupancy obligations, turning a ~30% traffic drop since 2019 into a $76M 2023 net loss and bankruptcy. ([source](https://www.cbsnews.com/news/red-lobster-bankruptcy-chapter-11-sale-restaurants/))
+
+### `BIZ-328` — non_recourse_carveouts (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER authorize a distressed SPE borrower's Chapter 11 petition assuming federal bankruptcy policy voids a springing bad-boy guaranty or that business-judgment advice shields directors
+- **WHEN:** When borrower counsel recommends filing voluntary bankruptcy to stay foreclosure on an underwater non-recourse SPE loan backed by a principal's springing guaranty
+- **WHY:** Courts hold that springing recourse clauses do not prohibit bankruptcy—they merely price the consequence—enforcing full accelerated debt in state court while denying conflicted director-guarantors business-judgment protection in malpractice suits.
+- **PROOF:** In Lichtenstein v. Willkie Farr & Gallagher, LLP, 120 A.D.3d 1095, 992 N.Y.S.2d 242 (2014), filing bankruptcy on a $4.1M mortgage loan on counsel's fiduciary-duty advice exposed guarantors to $100M in personal liability and the court dismissed their malpractice claim because the business-judgment rule only protects disinterested directors; UBS 2007-FLI v. Garrison (N.Y. Sup. Ct. 2013) and 172 Madison v. NMP-Group (N.Y. Sup. Ct. 2013) similarly enforced full springing recourse on voluntary filings. ([source](https://www.diamondmccarthy.com/wp-content/uploads/2020/12/nonrecourse_carve_outs_badboy_guaranties_and_personal_liability_webinar.pdf))
+
+### `BIZ-332` — mezzanine_ucc_foreclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER underwrite a CMBS senior workout or borrower modification assuming mezzanine lender incentives are static or visible from origination prospectuses
+- **WHEN:** When a troubled CMBS mortgage allows post-closing mezzanine debt or when distressed mezzanine notes trade at steep discounts (e.g., ~61 cents on the dollar) near maturity
+- **WHY:** CMBS servicing disclosures often omit post-issuance mezzanine incurrence and secondary mezz loan sales; a distressed buyer acquiring mezz debt at a lower cost basis flips workout incentives toward aggressive UCC equity foreclosure or intercreditor litigation that stalls servicer modifications.
+- **PROOF:** Academy Securities' March 22, 2023 CMBS Credit Focus documented $824.8M of mezzanine debt behind troubled CMBS loans—including Parkmerced ($1.5B senior; $275M mezz sold for $167.5M), CXP 2022-CXP1 ($1,557.8M senior; $125M mezz), and Gas Company Tower ($350M senior; $115M mezz)—and noted a $16M post-issuance mezz lender on Distrikt Hotel ($33.0M, MSBAM 2012-C5) dragged the mortgage lender into NY Supreme Court litigation despite failing to block senior foreclosure. ([source](https://academysecurities.com/wp-content/uploads/CMBS_Credit_Focus_Mezz.pdf))
+
+### `BIZ-334` — isa_consumer_credit (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER market deferred-tuition Income Share Agreements as non-loans or risk-free while omitting TILA/Reg Z APR disclosures and FTC Holder Rule buyer-defense notices.
+- **WHEN:** When an EdTech or bootcamp finances tuition via income-contingent contracts with default triggers and immediately assigns or sells receivables to third-party investors.
+- **WHY:** Federal regulators classify income-contingent tuition contracts carrying financing fees and default triggers as private consumer credit; omitting statutory APR disclosures and Holder Rule clauses voids investor insulation and triggers CFPA deceptive/abusive liability, mandatory debt rescission, and permanent lending bans.
+- **PROOF:** In its April 17, 2024 consent order against BloomTech Inc. (Bloom Institute of Technology) and CEO Austen Allred, the CFPB found ISAs defaulted on a single missed payment, omitted finance-charge/APR disclosures (violating TILA/Reg Z) and FTC Holder Rule notices while immediately being sold to third-party investors, resulting in a permanent consumer-lending ban for BloomTech, a 10-year ban for Allred, ISA debt cancellation, and $164,235 in combined penalties ($64,235 BloomTech; $100,000 Allred). ([source](https://www.mcguirewoods.com/client-resources/alerts/2024/4/cfpb-for-profit-school-misrepresented-isas-made-false-claims-about-grads-employment-rates/))
+
+### `BIZ-335` — opm_regulatory_arbitrage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT structure university online degree expansion around OPM tuition-share deals relying on regulatory loopholes without closed-program student discharge protections.
+- **WHEN:** When an OPM extracts gross tuition revenue shares via bundled marketing/recruitment contracts and enrolls tens of thousands of students into high-tuition online programs.
+- **WHY:** Revenue-sharing tied to enrollment volume forces aggressive sales pipelines and inflated master's tuition while leaving host universities bearing regulatory liability and students stranded without Title IV closed-school discharge relief if the third-party OPM fails.
+- **PROOF:** New America's July 25, 2024 analysis of 2U's Chapter 11 filing documented that OPMs relied on the Education Department's 2011 'bundled services' exemption from the 1992 HEA incentive-compensation ban to sign tuition-share contracts skewed toward high-priced master's degrees, leaving ~70,000 FTE students in 2U degree and bootcamp programs (2024 SEC filings) with no federal closed-school loan discharge rule if an OPM shutters programs independently of a university. ([source](https://www.newamerica.org/insights/2us-bankruptcy-signals-urgent-need-for-federal-action/))
+
+### `BIZ-337` — accreditor_capture_liquidity_cliff (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on captured national accreditors to sustain a Title IV-dependent balance sheet lacking unencumbered cash buffers for sudden HCM2 and surety escalations.
+- **WHEN:** When an institution's accreditor receives a federal derecognition recommendation or issues a show-cause directive alongside rising ED surety demands.
+- **WHY:** Simultaneous loss of new Title IV advance drawdowns, imposition of student-by-student HCM2 reimbursement, and a jump in letter-of-credit surety from 10% to 40% creates an instant working-capital cliff that bankrupts cash-strapped chains within days.
+- **PROOF:** Although national accreditor ACICS named 90 fraud-investigated schools to its honor roll (2010–2015), NACIQI voted to revoke ACICS (June 23, 2016) and ACICS continued ITT's show-cause order (Aug 17, 2016); on Aug 25, 2016 ED ordered ITT to raise surety from $124M to $247.29M (40% of 2015 Title IV aid) within 30 days, imposed HCM2 reimbursement, and banned new Title IV enrollments—forcing ITT to shut all 130+ campuses within 12 days (Sept 6, 2016) and file bankruptcy Sept 16. ([source](https://vetsedsuccess.org/wp-content/uploads/2016/10/itt-tech-collaspe-white-paper.pdf))
+
+### `BIZ-340` — edtech_ltv_retention (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT underwrite B2C EdTech customer-LTV or subscription models on repeat-enrollment assumptions extrapolated from initial free MOOC sign-up surges.
+- **WHEN:** When first-year learner return rates fall below 15% year-over-year and top-of-funnel organic enrollments plateau after initial launch waves.
+- **WHY:** Education exhibits natural career-milestone stopping points rather than habitual social-app engagement; once learners acquire a specific skill or abandon self-paced study, repeat consumption collapses and destroys consumer subscription/LTV unit economics.
+- **PROOF:** Reich and Ruipérez-Valiente's January 2019 Science paper (reported in EdSurge) found that among 1.1 million first-time MITx/HarvardX MOOC learners in 2015–16, only 12% enrolled in an additional course the next year, with year-over-year retention dropping from 38% (2012–13) to 7% (2016–17) and overall enrollments declining after 2016—forcing platforms to pivot toward paid professional certificates and online degrees. ([source](https://www.edsurge.com/news/2019-01-10-article-in-journal-science-argues-mooc-participation-is-declining-as-providers-pivot))
+
 ### `BIZ-121` — adversary_proceeding_waiver (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT pursue a declaratory judgment or lien-validity ruling over an automatic-stay violation via a Rule 9014 contested-matter motion without an explicit Rule 7001(2), (7), and (9) waiver stipulation.
 - **WHEN:** When a party seeks declaratory relief and lien invalidation arising from a § 362(a)(4) stay violation by contested-matter motion rather than an adversary complaint.
 - **WHY:** Federal Rule of Bankruptcy Procedure 7001(2), (7), and (9) entitles opposing parties to formal adversary-proceeding procedures for lien validity, equitable relief, and declaratory judgments, barring Rule 9014 motion adjudication absent an explicit waiver stipulation.
 - **PROOF:** In re Magallanez, 403 B.R. 558 (Bankr. N.D. Ill. Mar. 31, 2009): U.S. Bank sought a declaratory judgment under § 362(a)(4), and the court proceeded by Rule 9014 motion only because counsel stipulated to waive adjudication as an adversary proceeding under Fed. R. Bankr. P. 7001(2), (7), and (9). ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (55)
+## Tier A — Empirical Failure Modes & Postmortems (64)
 
 ### `BIZ-140` — startup_cash_flow_contingency (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on future investor fundraising as your sole survival plan when default dead, even if revenue is growing faster than 5x per year.
@@ -1044,6 +1182,24 @@
 - **WHEN:** When negotiating enterprise occupancy agreements or pre-petition arrears settlements with a distressed master-lease flex-office or retail tenant.
 - **WHY:** Master-lease rejection strips space occupants of Section 365 possession rights if their contract is drafted as a revocable license rather than a sublease, while irregular catch-up payments within 90 days pre-petition can be clawed back as avoidable preferences.
 - **PROOF:** WeWork Ch. 11 (Nov 2023): Facing ~$25.1B in undiscounted lease obligations across 777 spaces and >500 lessee subsidiaries, WeWork counterparties were warned that only formal subtenants—not "license"-holding members—retain § 365 occupancy protections on rejection, and non-ordinary-course payments within 90 days face preference clawback. ([source](https://www.nixonpeabody.com/insights/alerts/2023/11/06/wework-bankruptcy-what-should-counterparties-expect))
+
+### `BIZ-324` — chapter11_master_lease_indivisibility (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT bundle multiple restaurant locations into a single indivisible master lease if store-level closures may be needed in distress
+- **WHEN:** Executing a multi-unit lease portfolio where a single cross-defaulted master agreement governs both top-decile and negative-EBITDA stores.
+- **WHY:** Under § 365 of the Bankruptcy Code, landlords enforce master-lease indivisibility so the debtor cannot reject losing sites without defaulting on profitable sites, paralyzing footprint rationalization in Chapter 11.
+- **PROOF:** MMCG Invest restaurant bankruptcy analysis (2024-2025): landlords bundle dozens of units under indivisible master leases to block debtors from cherry-picking profitable stores for assumption under 11 U.S.C. § 365. ([source](https://www.mmcginvest.com/post/the-great-american-store-closure-tracker-2026-edition))
+
+### `BIZ-339` — distressed_school_winddown (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT engineer distressed transfers of failing for-profit campuses to non-educator debt collectors or steer students into comparable transfers that forfeit Closed School Discharges.
+- **WHEN:** When an insolvent Title IV chain nears collapse and regulators or rival for-profits urge students to transfer credits immediately into comparable programs.
+- **WHY:** Transferring into a comparable program voids students' statutory right to automatic federal Closed School Loan Discharge (applicable within 120 days of closure), while reselling campuses to non-educator debt collectors creates regulator conflicts of interest and perpetuates predatory practices.
+- **PROOF:** In Corinthian Colleges' 2015 collapse, ED held a $17.5M 7-year financial stake in selling 53 campuses to debt-collection firm ECMC (Zenith), which rehired Corinthian's senior VP/academic officer, kept dispute barriers, and obscured federal Closed School Discharge rights; by contrast, in ITT's 2016 collapse (estimated $500M discharge cost vs $124M surety held), ED rejected rescue sales and directed students to automatic discharges and low-tuition community colleges. ([source](https://vetsedsuccess.org/wp-content/uploads/2016/10/itt-tech-collaspe-white-paper.pdf))
+
+### `BIZ-330` — non_recourse_carveouts (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER file procedural oppositions to foreclosure or receiver appointment on a defaulted non-recourse loan without auditing "hinders, delays, or interferes" carve-out triggers
+- **WHEN:** When a guarantor considers opposing a lender's receiver motion or raising procedural foreclosure defenses to gain workout leverage on a defaulted non-recourse loan
+- **WHY:** Standard CMBS carve-outs strip non-recourse protection if the borrower or guarantor contests, delays, or hinders foreclosure or receivership; courts rule that while borrowers retain the right to oppose, exercising it forfeits their non-recourse exemption.
+- **PROOF:** In Bank of America v. Freed, 983 N.E.2d 509 (Ill. App. Ct. 2012), defendants contested foreclosure and appointment of a receiver on a non-recourse loan containing a carve-out for contesting, delaying, or hindering foreclosure; the Illinois Appellate Court rejected penalty and due-process defenses and enforced full personal repayment liability against the guarantors. ([source](https://www.diamondmccarthy.com/wp-content/uploads/2020/12/nonrecourse_carve_outs_badboy_guaranties_and_personal_liability_webinar.pdf))
 
 ### `BIZ-056` — capex_working_capital_death_spiral (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** Do not adopt an asset-heavy rental business model (such as renting expensive hardware) under the assumption that accelerating sales volume will cure business problems.
@@ -1351,7 +1507,43 @@
 - **WHY:** An Official Committee of Unsecured Creditors gains standing to investigate pre-petition recaps and threaten director clawbacks, forcing senior-backed plans to pay substantial settlement carve-outs to clear confirmation.
 - **PROOF:** Payless ShoeSource Ch. 11 (2017): Despite a restructuring agreement already in place with senior secured lenders, the unsecured creditors' committee's probe into ~$350M in pre-bankruptcy PE dividend recaps forced Payless to pay $25M (~20 cents on the dollar, far above baseline recovery) to settle and confirm its reorganization. ([source](https://www.stout.com/en/insights/commentary/bankrupt-payless-shoesource-investigates-dividends-to-pe-sponsors))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (17)
+### `BIZ-312` — forecasting_architecture (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER replace advance retailer commitment signals with black-box historical demand-forecasting algorithms in long-lead-time futures-order manufacturing.
+- **WHEN:** When manufacturers with 6–9 month production cycles attempt to replace pre-committed dealer orders with statistical historical-sales extrapolation.
+- **WHY:** Unstandardized historical POS data cannot predict volatile new-release demand without retailer consensus input, causing automated factory over-commitments that require pulling short/medium-range planning back to deterministic order-and-invoice ERP ledgers.
+- **PROOF:** Nike Supply Chain postmortem (2001–2004): after >$100M in lost footwear sales from algorithmic over/under-ordering across 120,000 products, Nike dropped i2 for short/medium sneaker planning in spring 2001 and moved planning into SAP's order/invoice-grounded ERP. ([source](https://www.cio.com/article/264637/enterprise-resource-planning-nike-rebounds-how-nike-recovered-from-its-supply-chain-disaster.html))
+
+### `BIZ-313` — syndicate_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow insurance brokers to own syndicate managing agencies or let follow-underwriters mimic a lead rate without aggregate exposure tracking
+- **WHEN:** When an underwriting market rapidly expands capacity with passive capital while brokers control managing agencies and syndicates herd behind lead underwriters
+- **WHY:** Brokers extract commissions on every retrocession turn and steer toxic exposures onto outsider "dustbin" syndicates while reserving prime risks for insider "baby" syndicates, and lead-follow herding suppresses skepticism until unlimited-liability investors face catastrophic personal calls
+- **PROOF:** Lloyd's of London crisis (1970–1996, Economic History Society): Lowered wealth thresholds grew unlimited-liability Names from 6,000 to >32,000 by 1988; broker-controlled agencies churned LMX (>25% of Lloyd's business by 1990) and offloaded bad risks onto outsider "dustbin" syndicates, ending in a £3.1B 1996 settlement and 80% corporate capital takeover ([source](https://ehs.org.uk/delusions-of-competence-the-near-death-of-lloyds-of-london-1980-2002/))
+
+### `BIZ-317` — regulatory_arbitrage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on a narrow depository thrift charter supervisor to satisfy consolidated group oversight over a global OTC derivatives subsidiary
+- **WHEN:** When a conglomerate shops for a weak home-country regulator under cross-border equivalence rules while booking complex derivatives in an unregulated foreign unit
+- **WHY:** Resource-starved examiners defer inspections of unfamiliar off-balance-sheet derivatives even after initial margin disputes erupt, leaving regulators blind to $2.7T derivatives books and systemic contagion until days before collapse
+- **PROOF:** OTS supervision of AIG (2004–2008, FCIC Final Report Ch. 19): OTS sought EU FCD consolidated-supervisor status in 2004–2005 despite lacking swaps staff ("a gnat on an elephant"), deferred a July 2007 CDS review one week before Goldman's first collateral call as "too small to be measured," and launched an in-depth review only 10 days before the Sept 2008 rescue ([source](https://fcic-static.law.stanford.edu/cdn_media/fcic-reports/fcic_final_report_chapter19.pdf))
+
+### `BIZ-326` — bank_cre_distress (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat falling CRE CLO or agency delinquency rates as proof that regional bank multifamily balance-sheet credit is stabilizing
+- **WHEN:** When 30-89 day bank past-due loans remain flat (~0.30%) while 90+ day late and nonaccrual multifamily balances jump abruptly at $1B-$10B regional banks
+- **WHY:** Securitized loans report monthly and resolve via modifications, whereas bank balance-sheet loans lack monthly loan-level disclosure and jump directly into 90+ day nonaccrual when stale appraisals fall below loan balances and modification deadlines expire.
+- **PROOF:** CRED iQ's November 30, 2026 analysis of bank regulatory filings showed delinquent bank multifamily loans jumped from $9.4B (1.41%) in June 2026 to $11.7B (1.74% of $675B, highest since Q1 2013), with $1B-$10B banks surging from 1.05% to 2.69% and Midwest banks jumping from 0.92% to 1.71% while CRE CLO delinquency fell from 10.18% to 5.08%; Orlando's Lorenzo at East Mil dropped from $88.7M (July 2022) to $48.9M (Aug. 2026) below its $50.8M loan. ([source](https://cred-iq.com/blog/))
+
+### `BIZ-333` — mezzanine_ucc_foreclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT execute a UCC Article 9 equity foreclosure on a mezzanine loan without capital committed to service senior debt and cure cash-trap covenants
+- **WHEN:** When property valuation approaches the senior mortgage attachment point or senior cash traps block distributions to the mezzanine borrower
+- **WHY:** Because a mezzanine loan holds only an equity pledge rather than a real property lien, a 30-90 day UCC Article 9 foreclosure wipes out common equity but inherits the property subject to the senior mortgage; without cash to cure senior defaults, a subsequent senior foreclosure wipes out 100% of the mezzanine position.
+- **PROOF:** Janover's December 30, 2026 mezzanine financing analysis documents typical capital stacks at 75%-85% combined LTV (up to 90%) and 10%-18% interest-only mezz coupons over 2-5 year terms where UCC Article 9 equity foreclosures complete in 30-90 days solely on pledged entity interests—leaving the senior mortgage intact and requiring the foreclosing mezz lender to step into the borrower's shoes and continue servicing senior debt. ([source](https://janover.pro/glossary/mezzanine-financing))
+
+### `BIZ-338` — compliance_metric_gaming (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use third-party forbearance contractors or OPEID campus consolidations to push defaults past the 3-year Cohort Default Rate window or mask 90/10 breaches.
+- **WHEN:** When borrower loan defaults spike sharply in year 4 after the statutory 3-year CDR measurement window closes or multi-campus OPEIDs are merged.
+- **WHY:** Serial forbearance temporarily suppresses measured default rates while capitalizing interest onto distressed borrowers, and OPEID mergers mask failing campuses; both invite risk-based program reviews, borrower-defense group claims, and sudden Title IV eligibility revocation.
+- **PROOF:** The October 2016 ITT Collapse report (citing the 2012 Senate HELP investigation of 30 for-profit chains) documented schools hiring contractors to steer at-risk borrowers into deferment and forbearance purely to push defaults beyond the 3-year CDR window (even as sector CDRs rose 32.6% from 17.5% in 2005 to 22.6% in 2008) and consolidating >90%-aid campus OPEIDs with <90% campuses to evade federal sanctions. ([source](https://vetsedsuccess.org/wp-content/uploads/2016/10/itt-tech-collaspe-white-paper.pdf))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (18)
 
 ### `BIZ-135` — startup_corp_dev_ma (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT take meetings with corporate development when your fast-growing startup is under a year old or in a mid-stage growth phase and you do not want to sell immediately.
@@ -1454,3 +1646,9 @@
 - **WHEN:** Evaluating a prospective employer during technical interviews to gauge internal operational clarity before joining.
 - **WHY:** Interviewers who do not know the hiring manager, role name, or immediate 5 deliverables expose a chaotic, uncoordinated organization with no coherent onboarding or execution plan for your seat.
 - **PROOF:** Starfighter co-founder Thomas Ptacek (elptacek) in the Ask HN: Starfighter postmortem thread, recounting interview loops where nobody could answer "What are the first 5 things you'll have me work on?" or name the hiring manager. ([source](https://news.ycombinator.com/item?id=37985450))
+
+### `BIZ-331` — non_recourse_carveouts (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT terminate or modify easements, parking agreements, or ancillary contracts tied to CMBS collateral without written lender consent under due-on-transfer clauses
+- **WHEN:** When an operator terminates an underperforming ancillary parking, access, or shared-service contract executed at loan origination without seeking senior lender consent
+- **WHY:** Courts interpret "transfer" in non-recourse carve-outs broadly enough to capture termination of ancillary agreements tied to the mortgaged property, converting routine operational contract changes into full personal recourse.
+- **PROOF:** In J.E. Robert Co. v. Signature Properties, LLC, 2010 WL 796774, at *13 (Conn. Super. Ct. Feb. 3, 2010), the borrower terminated a parking agreement it had been required to execute at origination; the Connecticut Superior Court broadly construed "transfer of any part of the property" to include terminating the ancillary parking agreement without lender consent, triggering personal recourse. ([source](https://www.diamondmccarthy.com/wp-content/uploads/2020/12/nonrecourse_carve_outs_badboy_guaranties_and_personal_liability_webinar.pdf))

@@ -1,9 +1,9 @@
-# Burnout, Addiction & Habits (`106` walls · `0` code-provable [0.0%] · `106` informal-only · `14` Diamond S3)
+# Burnout, Addiction & Habits (`112` walls · `0` code-provable [0.0%] · `112` informal-only · `16` Diamond S3)
 
 > Allostatic load, variable-ratio loops, hyperbolic discounting & rumination  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (53)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (59)
 
 ### `MIND-072` — suicide_superseding_cause_defense (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on an outpatient's suicide as a per se superseding, intervening cause to obtain summary judgment in a medical malpractice action.
@@ -58,6 +58,18 @@
 - **WHEN:** Repeating weekly cycles of 5 workdays of sleep restriction paired with unrestricted weekend sleeping-in intended to 'pay back' sleep debt.
 - **WHY:** Short-term weekend sleep extension masks symptoms by blunting weekend late-night snacking, yet fails to reset metabolic homeostasis; once weekday restriction resumes, insulin-sensitivity loss and weight gain continue to compound across cycles.
 - **PROOF:** Depner et al. (2019, Current Biology 29(6):957-967.e4) tested repeating 5-day insufficient sleep with ad libitum weekend recovery sleep in a controlled lab: despite temporary reductions in late-night snacking, weekend sleep-ins failed to prevent continued declines in insulin sensitivity and weight gain. ([source](https://pubmed.ncbi.nlm.nih.gov/30827911/))
+
+### `MIND-226` — stimulant_neurotoxicity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER escalate prescription amphetamine dosages above 30 mg dextroamphetamine equivalents per day to sustain marathon work output
+- **WHEN:** Tolerance to prescribed mixed amphetamine salts prompts dose escalation beyond 30 mg dextroamphetamine equivalents/day during high-stress startup sprints
+- **WHY:** Amphetamines trigger 4x higher presynaptic dopamine release than methylphenidate; crossing 30 mg/day creates a steep dose-response cliff that multiplies first-episode mania and psychosis hospitalization odds more than fivefold, collapsing executive risk judgment.
+- **PROOF:** In Moran et al., Am J Psychiatry (Sept. 12, 2024; 181(10):901-909; McLean Hospital EHR study of 1,374 cases vs. 2,748 controls, 2005-2019), past-month prescription amphetamines carried aOR = 2.68 (95% CI 1.90-3.77) for incident psychosis or mania hospitalization (vs. methylphenidate aOR = 0.91), escalating sharply to aOR = 5.28 (95% CI 3.06-9.13; 81.0% attributable risk) above 30 mg dextroamphetamine equivalents/day, and aOR = 4.10 in adults >22 years old. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC11905971/))
+
+### `MIND-221` — phenomenology_of_innocence (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT waive counsel, enter unrepresented questioning, or volunteer unverified alibis on the assumption that innocence is self-evident
+- **WHEN:** When questioned as a cooperative witness or suspect in a high-stakes criminal, corporate, or disciplinary inquiry without legal representation
+- **WHY:** Belief in a just world and the illusion of transparency cause innocent people to waive procedural shields and offer approximate alibis, which investigators treat as suspicious discrepancies that escalate directly into accusatory interrogation.
+- **PROOF:** In Kassin & Norwick (2004) cited in Kassin (2008), 81% of innocent mock-theft participants waived Miranda rights compared to 36% of guilty participants; real-world analogs include Amanda Knox (2007) and Jeffrey Deskovic, who served 15 years after cooperating without counsel before DNA exoneration in 2006. ([source](https://saulkassin.org/wp-content/uploads/2024/06/Kassin-2008-APS-CD.pdf))
 
 ### `MIND-067` — nonclinical_counselor_suicide_duty (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume a non-licensed veterans' services counselor owes a legal duty to prevent a client's suicide merely from regular contact or military suicide-prevention training.
@@ -293,6 +305,18 @@
 - **WHY:** Combined cortisol and noradrenergic signaling suppresses outcome-sensitive, goal-directed prefrontal control and hands behavioral arbitration to stimulus-response habit circuits, causing stressed individuals to execute obsolete habits automatically even when outcomes are visibly counterproductive.
 - **PROOF:** Schwabe & Wolf (2009, 2011) demonstrated in controlled stress experiments that acute stress, mediated by cortisol and noradrenergic activation, shifts human behavior away from flexible goal-directed action toward rigid stimulus-response habits. ([source](https://pubmed.ncbi.nlm.nih.gov/21219935/))
 
+### `MIND-222` — coerced_internalization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT confront interviewees with fabricated eyewitness, biometric, or forensic evidence during questioning
+- **WHEN:** When an interrogator claims incontrovertible physical, digital, or witness proof exists while the suspect has memory uncertainty, shock, or fatigue
+- **WHY:** Fabricated authoritative evidence breaks reality-monitoring and convinces innocent targets they must have acted in a blackout or repressed state, generating coerced-internalized false confessions and confabulated memories that persist after questioning.
+- **PROOF:** In Kassin & Kiechel (1996), a false eyewitness claim nearly doubled false confessions to a forbidden keystroke from 48% to 94% and induced internalized guilt beliefs; in Nash & Wade (2009), doctored video yielded 100% confessions, mirroring Marty Tankleff's 1988 false confession (18 years imprisoned) after police falsely claimed his comatose father identified him. ([source](https://saulkassin.org/wp-content/uploads/2024/06/Kassin-2014-PIBBS-review.pdf))
+
+### `MIND-225` — coercive_control (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER classify non-physical coercive control or trauma-bonded cycles as harmless relational conflict or "Stockholm syndrome" without screening for severe physical escalation risk
+- **WHEN:** When assessing a client, employee, or partner subjected to systematic autonomy erosion, isolation, and alternating threat-and-repair cycles
+- **WHY:** Pop-psychology labels obscure that the exact structural conditions forging a trauma bond (power asymmetry plus intermittent reward) statistically co-occur with lethal-risk physical escalation such as non-fatal strangulation.
+- **PROOF:** An Equal Psychology clinical synthesis citing Dutton & Painter (1981), Stark (2007), and Boxall & Morgan's (2021) Australian Institute of Criminology survey of 1,023 coercively controlled women found 54% also suffered physical abuse, 30% experienced sexual violence, and 27% endured non-fatal strangulation. ([source](https://equalpsychology.com.au/resources/trauma/trauma-bonding-is-not-love))
+
 ### `MIND-085` — suicide_timeline_deferral_trap (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER defer acute suicide-prevention interventions because a patient with an articulated suicide plan claims they will wait weeks before acting.
 - **WHEN:** When a patient with prior suicide attempts and ongoing suicidal ideation reports a concrete suicide plan paired with a future execution window (such as one month).
@@ -322,6 +346,18 @@
 - **WHEN:** Schedules where individuals sleep significantly later on weekends to recover from weekday sleep loss before an early Monday start.
 - **WHY:** Sleeping in ad libitum shifts endogenous circadian timing later (phase delay), turning a well-intentioned recovery attempt into Monday morning 'social jetlag' that compounds circadian misalignment at the start of the next workweek.
 - **PROOF:** Depner et al. (2019, Current Biology 29(6):957-967.e4) found that ad libitum weekend recovery sleep after a 5-day insufficient-sleep workweek induced a larger circadian phase delay and exacerbated Monday morning social jetlag. ([source](https://pubmed.ncbi.nlm.nih.gov/30827911/))
+
+### `MIND-223` — incremental_entrapment (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER evaluate small incremental compliance requests in isolation once an authority has anchored precedent with low-stakes initial steps
+- **WHEN:** When an authority figure or institution escalates harmful demands in small, ambiguous increments (e.g., 15V steps) accompanied by assurances that the expert assumes responsibility
+- **WHY:** Small adjacent increments make stopping at step N+1 feel arbitrary after consenting at step N, trapping actors into defending past complicity ("swallowed into a swift-flowing stream") and deferring moral halt decisions to the authority's expertise.
+- **PROOF:** Russell & Gregory's (2021) archival re-analysis of Milgram's Yale recordings (117 tapes; 65% Baseline completion vs. 15% when the learner was an acquaintance) shows ~98% passed the pivotal 150V heart-complaint threshold via Gilbert's (1981) foot-in-the-door momentum, while 73% afterward declined a real 450V sample shock. ([source](https://www.scirp.org/journal/paperinformation?paperid=107106))
+
+### `MIND-224` — traumatic_bonding (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT mistake intense lingering attachment after leaving an unpredictable relationship for genuine compatibility or expect separation alone to extinguish it rapidly
+- **WHEN:** When a relationship pairs asymmetric power (financial, social, or legal control) with unpredictable cycles of hostility and intense remorse or affection
+- **WHY:** Variable-interval reinforcement fuses the source of threat with the source of relief, conditioning a neuro-behavioral attachment bond far more resistant to extinction than stable affection and persisting heavily for months after exit.
+- **PROOF:** Dutton & Painter (1993) assessed 75 women recently separated from abusive partners (50 physically violent) in Violence and Victims (8:105–120): relationship intermittency and power differentials explained 55% of variance in felt attachment 6 months post-separation, with attachment declining only ~27%. ([source](https://pubmed.ncbi.nlm.nih.gov/8193053/))
 
 ## Tier A — Empirical Failure Modes & Postmortems (23)
 

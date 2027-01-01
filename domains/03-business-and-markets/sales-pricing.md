@@ -1,9 +1,9 @@
-# Sales, Pricing & Negotiations (`212` walls · `12` code-provable [5.7%] · `200` informal-only · `28` Diamond S3)
+# Sales, Pricing & Negotiations (`215` walls · `12` code-provable [5.6%] · `203` informal-only · `28` Diamond S3)
 
 > Enterprise deal killers, incentive distortions, freemium traps & ZOPA/BATNA  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
 
 ### `SALES-094` — counterfactual_policy_evaluation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER rely on model-based counterfactual policy evaluation to certify learned assignment or targeting policies, even under randomized data and sample splitting.
@@ -304,6 +304,24 @@
 - **WHEN:** Procurement or IT ops initiates vendor utilization and renewal negotiations 30 days prior to contract anniversary date
 - **WHY:** Over half of enterprise B2B SaaS vendors enforce 45-to-90+ day written cancellation windows, silently triggering automatic full-term lock-ins and losing all buyer leverage before internal renewal reviews even begin
 - **PROOF:** TrackDealSignal's 2026/2027 empirical audit of 225 B2B SaaS contracts (Zenodo DOI 10.5281/zenodo.25711518) found a 47.5-day mean advance notice cutoff, with 55.6% (125/225) locking buyers in >30 days early and 53.3% (120/225) requiring 60-90+ days written notice (Finance & Ops 51.6d avg; enterprise suites like Workday, ServiceNow, Coupa, NetSuite at 90d) ([source](https://www.trackdealsignal.com/reports/2027-saas-auto-renewal-benchmark))
+
+### `SALES-304` — sales_comp_and_revenue_recognition (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER tie sales and pre-sales variable compensation to up-front recognized license revenue and current-period cash collected on deals requiring post-sale engineering.
+- **WHEN:** When closing enterprise software contracts that require substantial post-signature modification, bundled workarounds, or informal side promises to become usable.
+- **WHY:** Up-front commission incentives push reps to exaggerate product capabilities, bundle mismatched modules, and hide customization commitments in side letters; under GAAP, licenses needing intense modification preclude up-front recognition and trigger SEC fraud restatements.
+- **PROOF:** SEC v. i2 Technologies, Inc. (Litigation Release No. 18741, 2004): comp tied to up-front recognized revenue drove undocumented side agreements and customization over 1998–Q3 2002, misstating ~$1B of license revenue ($44M via barter) and yielding a $10M SEC civil penalty. ([source](https://www.sec.gov/enforcement-litigation/litigation-releases/lr-18741))
+
+### `SALES-305` — field_sales_adoption (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER greenlight a global field-sales software rollout solely because back-end IT tests pass while front-end daily workflows penalize part-time or distributed sellers.
+- **WHEN:** When deploying new order-management or tablet/mobile sales interfaces to distributed, part-time, or commission-only selling networks.
+- **WHY:** Part-time sellers face near-zero switching costs to quit; burdensome daily order-entry workflows trigger immediate active-rep attrition that collapses top-of-funnel distribution capacity even while back-end SAP servers operate without errors.
+- **PROOF:** Avon Canada SAP Order Management pilot (Dec 2013 SEC 8-K): CEO Sheri McCoy confirmed the technology platform "worked well," yet daily process friction drove a "steep drop in the active representative count," forcing Avon to halt global rollout and take a $100M–$125M writedown. ([source](https://www.informationweek.com/it-leadership/avon-pulls-plug-on-125-million-sap-project))
+
+### `SALES-306` — phantom_impact_detection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on green telemetry health scores (high logins, many active users, low support tickets) as proof of renewal safety without neutral buyer interviews.
+- **WHEN:** When forecasting enterprise renewals from product usage dashboards, NPS pulse surveys, and post-churn CRM dropdowns entered by account owners.
+- **WHY:** Accounts that decide to churn often maintain automated or shallow usage while stopping support tickets altogether; CRM dropdowns misclassify stalled implementations and broken integrations as "budget," blinding retention teams until T-30 days.
+- **PROOF:** Clozd / Reputation case study (2026): Reputation's highest-scoring "green" accounts (low tickets, high usage, many active users) canceled 30–60 days before renewal; 50+ neutral Clozd interviews revealed top-scoring accounts were already planning to leave. ([source](https://www.clozd.com/blog/understanding-customer-churn-and-retention-strategies))
 
 ### `SALES-289` — dark_funnel_positioning (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume an inbound enterprise RFP or first sales discovery call represents a blank-slate competitive evaluation.

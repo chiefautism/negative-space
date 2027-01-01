@@ -3766,5 +3766,133 @@
   "SOCIAL-222": {
     "node": "06_trust_commitment_longterm",
     "stpa": "omitted"
+  },
+  "VC-231": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-232": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-233": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "omitted"
+  },
+  "VC-234": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-235": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-236": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "omitted"
+  },
+  "VC-237": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "wrong_regime"
+  },
+  "VC-238": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "bad_timing"
+  },
+  "VC-239": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "omitted"
+  },
+  "VC-240": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "wrong_regime"
+  },
+  "VC-241": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "omitted"
+  },
+  "VC-242": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "wrong_regime"
+  },
+  "VC-243": {
+    "node": "02_seed_safes_dilution",
+    "stpa": "wrong_regime"
+  },
+  "VC-244": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "omitted"
+  },
+  "VC-245": {
+    "node": "03_priced_rounds_governance",
+    "stpa": "wrong_regime"
+  },
+  "VC-246": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-247": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "VC-248": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "bad_timing"
+  },
+  "VC-249": {
+    "node": "05_ma_diligence_structuring",
+    "stpa": "wrong_regime"
+  },
+  "SALES-304": {
+    "node": "06_negotiation_closing",
+    "stpa": "wrong_regime"
+  },
+  "SALES-305": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "omitted"
+  },
+  "SALES-306": {
+    "node": "07_handoff_onboarding_impact",
+    "stpa": "omitted"
+  },
+  "SOCIAL-223": {
+    "node": "03_attraction_polarity_calibration",
+    "stpa": "bad_timing"
+  },
+  "SOCIAL-224": {
+    "node": "01_first_impression_approach",
+    "stpa": "overdone"
+  },
+  "SOCIAL-225": {
+    "node": "01_first_impression_approach",
+    "stpa": "bad_timing"
+  },
+  "SOCIAL-226": {
+    "node": "02_texting_pacing_investment",
+    "stpa": "overdone"
+  },
+  "SOCIAL-227": {
+    "node": "03_attraction_polarity_calibration",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-228": {
+    "node": "03_attraction_polarity_calibration",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-229": {
+    "node": "03_attraction_polarity_calibration",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-230": {
+    "node": "02_texting_pacing_investment",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-231": {
+    "node": "01_first_impression_approach",
+    "stpa": "wrong_regime"
+  },
+  "SOCIAL-232": {
+    "node": "01_first_impression_approach",
+    "stpa": "wrong_regime"
   }
 }

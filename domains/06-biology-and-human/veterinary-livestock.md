@@ -1,9 +1,9 @@
-# Veterinary, Pets & Livestock (`104` walls · `0` code-provable [0.0%] · `104` informal-only · `8` Diamond S3)
+# Veterinary, Pets & Livestock (`117` walls · `0` code-provable [0.0%] · `117` informal-only · `14` Diamond S3)
 
 > Xylitol dog lethality, lilies/permethrin in cats, bloat/GDV & biosecurity  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (55)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (64)
 
 ### `VET-061` — feed_ingredient_insurance (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on a Commercial General Liability (CGL) policy containing a total pollution exclusion to fund defense or indemnity for defective or contaminated livestock feed-fat deliveries.
@@ -29,11 +29,41 @@
 - **WHY:** When a pathogen transmits orally at gram-scale doses, trace dust, shared augers, and unpurged mixing lines from legal non-ruminant rations continuously cross-contaminate cattle feed in shared mills, sustaining an epidemic years after the nominal species ban.
 - **PROOF:** FAO Manual on BSE (Wilesmith, 1998): oral exposure studies showed 1 g wet-weight infected brain transmitted BSE; after the July 1988 UK ruminant-only feed ban left MBM legal for pigs and poultry in mixed-feed mills, cross-contamination produced thousands of Animals Born After the Ban (BABs: 11,704 in 1988/89; 6,606 in 1989/90; 1,743 in 1990/91) until mammalian protein was banned for all farm animals in April 1996. ([source](https://www.fao.org/4/w8656e/w8656e00.htm))
 
+### `VET-224` — epizootic_movement_control (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT delay national standstill movement bans or rely solely on index-farm tracing when vesicular disease is confirmed in pigs without immediately freezing connected sheep-market networks.
+- **WHEN:** Vesicular lesions appear at a distant abattoir in pigs shipped from a region with neighbouring sheep holdings, and FMD's 2-to-14-day incubation window overlaps active regional livestock auctions.
+- **WHY:** Pigs excrete massive airborne viral plumes that infect nearby sheep—which often show subtle or transient clinical signs—while a 2-to-14-day incubation window lets asymptomatic sheep pass through multi-county auction hubs and seed dozens of counties before the index case is even identified.
+- **PROOF:** 2001 Great Britain FMD epidemic (DEFRA Economic Report): before FMD was confirmed at an Essex abattoir on 20 Feb 2001 and traced to Burnside Farm (infected late Jan/early Feb 2001), airborne spillover infected sheep at Prestwick Hall Farm (FMD/06), whose sales through Hexham and Longtown markets disseminated 2,026 confirmed cases (75.5% in 7 counties, Cumbria alone 893). ([source](https://assets.publishing.service.gov.uk/media/5a7898ef40f0b62b22cbb426/EconomicandBusinessRecoveryIncidentFootandMouthDiseaseOutbreak2001.pdf))
+
+### `VET-226` — zoonotic_aerosol_containment (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT site high-density commercial dairy goat or sheep operations near populated towns without mandatory Coxiella burnetii surveillance, abortion-wave reporting, and pregnant-herd culling protocols.
+- **WHEN:** Abortion storms occur on intensive dairy goat farms located inside or upwind of densely populated residential areas, even when occupational abattoir or farm-worker cases appear negligible.
+- **WHY:** Parturition and abortion products from Coxiella burnetii-infected goats shed massive bacterial loads that desiccate into windborne dust aerosols; unlike classic occupational zoonoses, airborne plumes infect the surrounding general public across kilometers, causing community pneumonia epidemics and chronic Q fever.
+- **PROOF:** 2007-2010 Netherlands Q fever epidemic: 3,264 notified acute human Q fever cases in 2007-2009 (62% presenting with pneumonia in 2007-2008), of whom only 3.2% worked in agriculture and 0.5% in meat-processing/abattoirs; notifications fell sharply only in 2010 after dairy goat/sheep vaccination, hygiene controls, and culling of pregnant animals on infected farms. ([source](https://pubmed.ncbi.nlm.nih.gov/22066649/))
+
+### `VET-227` — rendering_prion_inactivation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT eliminate solvent-extraction adjuncts or relax rendering parameters for ruminant-derived meat-and-bone meal (MBM) fed to livestock on the assumption that standard cooking sterilizes prions.
+- **WHEN:** Industrial rendering plants discontinue hydrocarbon solvent extraction or lower processing severity to cut operating costs while returning rendered MBM protein into animal feed chains.
+- **WHY:** Transmissible spongiform encephalopathy (TSE) agents like BSE and scrapie survive customary thermal rendering temperatures; removing solvent extraction leaves residual infectivity intact in MBM protein concentrate, turning intraspecies recycling into an exponential prion amplifier that jumps into humans as vCJD.
+- **PROOF:** Taylor & Woodgate (2003, OIE Rev. Sci. Tech., PMID 12793787) documented that customary rendering failed to substantially inactivate BSE/scrapie agents and that abandoning hydrocarbon solvent extraction in UK rendering plants amplified BSE infectivity in MBM, propagating the UK BSE epidemic and human vCJD. ([source](https://pubmed.ncbi.nlm.nih.gov/12793787/))
+
 ### `VET-213` — feline_emergency_care (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT use cold or cool water to bathe or actively cool a pyrexic cat presenting with permethrin spot-on tremors or seizures
 - **WHEN:** A cat presenting with muscle fasciculations (86%), hyperesthesia (41%), seizures (33%), and fever (29%) after permethrin exposure
 - **WHY:** Bathing strips evaporative heat during sedation/muscle relaxation and drives body temperature down; hypothermia paradoxically accentuates pyrethroid prolongation of axonal sodium-channel depolarization, worsening neurotoxicity, whereas controlling tremors resolves the secondary muscle-heat pyrexia without active cooling.
 - **PROOF:** Boland & Angles (J Feline Med Surg 2010, PMC10911430) reviewed 42 feline permethrin cases where 29% presented with pyrexia, yet hypothermia became the #1 hospital complication (29% overall; 88% post-bathing in Dymond & Swift), noting hypothermia directly increases permethrin's activity at sodium channels while pyrexia resolved spontaneously once tremors were controlled. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC10911430/))
+
+### `VET-231` — aquatic_chemotherapeutic_water_chemistry (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER dose copper sulfate into marine tanks containing dolomite, crushed coral, or oyster-shell substrates, or end monitoring immediately after carbon purging
+- **WHEN:** When treating Cryptocaryon or Amyloodinium in marine tanks containing calcium-carbonate substrates, rockwork, or fluctuating pH
+- **WHY:** Carbonate substrates precipitate copper as insoluble copper carbonate at alkaline pH, masking dose depletion during treatment and then dumping lethal free Cu2+ spikes back into solution weeks later if pH drops
+- **PROOF:** UF/IFAS Extension Pub FA165 (Yanong, rev. 2013): CuSO4·5H2O (25.5% Cu2+) targets 0.15–0.20 mg/L Cu2+ for 10–28 days, yet carbonate substrates bind Cu2+ at pH >7.0 and release lethal spikes on pH drops; invertebrates cannot be returned until Cu2+ is <=0.01 mg/L (ideally 0) with weeks of post-carbon monitoring. ([source](https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/09/Use-of-Copper-in-Marine-Aquaculture-and-Aquarium-Systems.pdf))
+
+### `VET-234` — aquatic_alkalinity_copper_toxicity (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER transfer freshwater or estuarine copper sulfate dosing rates across systems without first measuring total alkalinity (CaCO3) and water hardness
+- **WHEN:** When applying a copper bath dosage validated in hard/high-alkalinity culture water to soft, poorly buffered holding tanks
+- **WHY:** Low alkalinity and low calcium leave copper ions uncomplexed and unblocked at gill binding sites, collapsing the 96-hour lethal threshold by over 200-fold and causing rapid branchial Na+/K+-ATPase and respiratory failure
+- **PROOF:** Tavares-Dias (Embrapa, Aquaculture 535, 2021): in Oreochromis aureus, CuSO4 96h-LD50 plunged from 43.06 mg/L at 225 mg/L CaCO3 alkalinity to 6.61 mg/L at 112 mg/L, 0.69 mg/L at 57 mg/L, and 0.18 mg/L at 16 mg/L CaCO3 (a 239x toxicity increase); safe dosing scales as 1 mg/L CuSO4 per 100 mg/L total alkalinity. ([source](https://www.alice.cnptia.embrapa.br/alice/bitstream/doc/1132855/1/CPAF-AP-2021-Toxic-physiological-histomorphological.pdf))
 
 ### `VET-057` — livestock_interstate_transit (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume the delivering rail carrier escapes liability for initial-carrier negligence—or sue as a beneficial owner without written bill-of-lading assignment—in interstate livestock shipments.
@@ -233,6 +263,24 @@
 - **WHY:** While gabapentin itself has no established lethal dose in dogs, human pediatric/adult oral solutions use 300 mg/mL xylitol as a vehicle; just 0.33 mL/kg delivers 100 mg/kg xylitol, triggering massive canine insulin release, refractory hypoglycemia, and fulminant hepatic necrosis.
 - **PROOF:** Hovda & Brutlag (Merck Veterinary Manual, reviewed Jul 2024 / updated May 2025) warn that commercial human oral gabapentin solutions can contain 300 mg/mL of xylitol, which reaches the canine toxic threshold of 100 mg/kg at very small volumes in toy/small dogs or accidental overdoses. ([source](https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals))
 
+### `VET-223` — livestock_feed_biosecurity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER permit unprocessed meat-bearing catering waste to be unloaded, stored, or macerated on premises where susceptible livestock are housed, even if off-site cooking is licensed.
+- **WHEN:** Waste-food containers sit on hard standing near livestock sheds, feed-pipe systems fail, or swill-holding tank lids are modified to fit macerators on farms licensed only to feed processed swill.
+- **WHY:** Physical co-location of raw meat-scraps with livestock creates both direct fomite/spillover pathways and an irresistible economic shortcut to bypass the mandatory 100 C for 1-hour thermal inactivation step, allowing exotic viruses like FMDV in imported meat to infect pigs directly.
+- **PROOF:** 2001 UK Foot-and-Mouth Disease index case at Burnside Farm (Heddon-on-the-Wall, Northumberland, outbreak FMD/04): brothers licensed only to feed swill processed off-site at Heddon View unloaded unprocessed waste on Burnside's hard standing, fitted a macerator to the holding tank, and left 1,300 pieces of cutlery on-site—seeding an epidemic taking 221 days, >=6 million slaughtered animals, and ~£8 billion to eradicate (HC 165, 2007). ([source](https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/250386/0165.pdf))
+
+### `VET-229` — operant_conditioning_emergency_failure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on underwater acoustic call-back tones, bucket taps, or water hand-slaps as primary rescue controls for trainers seized by captive killer whales
+- **WHEN:** When emergency response plans assume conditioned acoustic recall signals will interrupt an active predatory hold or ramming sequence
+- **WHY:** Once an apex cetacean enters predatory seizure or ignores operant control, acoustic cues and surface distractions have near-zero rescue efficacy, leaving victim recovery solely to when the whale releases the trainer
+- **PROOF:** OSHRC Docket No. 10-1705 (2012): recall tones and hand slaps failed in Feb 1991 K.B. drowning (1.75-hr recovery), Nov 29, 2006 Kasatka/K.P. 8-min submersion, Dec 24, 2009 Keto/A.M. Loro Parque fatality, and Feb 24, 2010 Tilikum/Brancheau 45-min retention; Aug 4, 2004 curator memo admitted "I don't recall any whale responding to any hand slap, food bucket, or any other distraction." ([source](https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf))
+
+### `VET-235` — livestock_poultry_fomite_biosecurity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER site dead-bird pickup or storage bins near poultry production barns, allow multi-farm rendering trucks near barns, or share mortality bins across facilities
+- **WHEN:** When managing routine daily poultry mortality pickup or shared off-site transport during regional HPAI (H5N1) circulation
+- **WHY:** Although rendering cooking kills HPAI virus, unwashed rendering trucks, contaminated crew boots, and shared mortality bins mechanically vector viable virus directly from previously visited infected farms to clean barn doors
+- **PROOF:** USDA APHIS Veterinary Services Pub 91-55-105 (Nov 2016) analyzing 2014–2015 HPAI table-egg farm epidemiology: farm infection was associated with placing dead-bird disposal areas near barns and allowing rendering trucks near barns—driven by truck/personnel/equipment breaches between farms rather than rendering heat/pressure (245–290°F for 40–90 min). ([source](https://www.govinfo.gov/content/pkg/GOVPUB-A101-PURL-gpo93585/pdf/GOVPUB-A101-PURL-gpo93585.pdf))
+
 ### `VET-059` — forage_botulism_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT feed suspect baled Sudan hay to confined dairy cattle without retaining unopened bales, and NEVER commingle tissue, forage, and water samples during post-mortem botulism investigation.
 - **WHEN:** When corralled dairy cows with no pasture access develop acute "slobbering," staggering, or overnight mortality after starting newly purchased baled Sudan hay.
@@ -335,13 +383,25 @@
 - **WHY:** Minoxidil residue transfers invisibly from treated hair/skin onto fabric and transfers onto feline coat/paws; because cats self-groom and clear minoxidil poorly, sub-drop oral/dermal micro-exposures trigger delayed, prolonged K+-ATP channel vasodilation, pulmonary edema, and cardiac arrest up to 12 hours later.
 - **PROOF:** ASPCA (2026) documents fatal and severe feline poisonings from cats merely lying on minoxidil-contaminated pillowcases and grooming themselves, noting onset can be delayed up to 12 hours and warning that OTC Aminexil, Nanoxidil, and Neoxyl formulations carry similar risks; Ahn et al. (Vet Sci 2024, PMC11511512) note less than a few drops can kill a cat (vs lowest symptomatic dog dose 0.79 mg/kg). ([source](https://www.aspca.org/news/minoxidil-and-pets-what-you-need-know))
 
-## Tier A — Empirical Failure Modes & Postmortems (40)
+### `VET-232` — elasmobranch_invertebrate_toxicology (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER administer systemic copper sulfate to mixed marine community displays housing elasmobranchs (sharks, skates, rays) or reef invertebrates
+- **WHEN:** When marine ectoparasite outbreaks occur in multi-taxa reef or shark exhibits containing coral or limestone rockwork
+- **WHY:** The 0.15–0.20 mg/L free copper concentration required to kill marine parasites is lethal to elasmobranchs and invertebrates, causing rapid gill damage, osmoregulatory failure, and mass exhibit mortality
+- **PROOF:** FishDoc Marine Copper Sulfate Protocol (2020): states free Cu2+ must stay at 0.15–0.20 mg/L to eradicate Cryptocaryon and Amyloodinium, warns many elasmobranchs (sharks, skates, rays) and invertebrates are killed by copper, and documents 100x copper solubility shifts per pH unit around coral/limestone. ([source](https://fishdoc.co.uk/copper-sulphate-treatment-for-marine-parasites/))
+
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `VET-212` — export_regulatory_arbitrage (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT enact a domestic feed ban on hazardous animal protein while leaving export channels open for surplus banned stock
 - **WHEN:** Prohibiting domestic agricultural use of contaminated or suspect rendered feed ingredients without parallel export controls
 - **WHY:** Domestic prohibition collapses local demand and pricing for existing stockpiles, incentivizing renderers and traders to dump the banned infectious material onto less-regulated foreign markets—exporting the incubation epidemic globally for years before international bans close the loophole.
 - **PROOF:** The Guardian / Phillips BSE Inquiry Analysis (Oct 29, 2000, citing HM Customs & Excise figures): after the UK banned MBM in domestic cattle feed in July 1988, UK MBM exports to EU states fell from ~25,000 tonnes (1989) to zero (1991), while UK MBM exports to non-EU developing countries surged from ~7,000 tonnes (1989) to 30,000 tonnes (1991) until the March 1996 worldwide export ban. ([source](https://www.theguardian.com/uk/2000/oct/29/bse.focus))
+
+### `VET-230` — behavioral_risk_actuarial_modeling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER dilute close-contact waterwork risk metrics by pooling brief gate separations with 20-minute shows or excluding near-misses and overseas animal injuries
+- **WHEN:** When management cites ">98% predictability" from guessed session counts while male cetaceans approach adolescence and exhibit rising behavioral inconsistency
+- **WHY:** Inflating the denominator to millions of undifferentiated interactions masks lethal tail risk and delays moving maturing males to protective-contact barriers before fatal aggression erupts
+- **PROOF:** OSHRC Docket No. 10-1705 (2012): ALJ rejected SeaWorld curator Chuck Tompkins's "98%+ predictability" claim (12 injuries / 1.6M guessed sessions over 22 years, omitting non-injury close calls, 2007 Loro Parque injury, 2009 A.M. death, and 2010 Brancheau death) and cited Dec 24, 2009 memo noting male killer whales show "onset of inconsistency" approaching adolescence. ([source](https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf))
 
 ### `VET-133` — invisible_fence_collateral_conditioning (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume an invisible fence's shock stimulus will only suppress boundary-crossing without altering other behaviors.
@@ -408,6 +468,18 @@
 - **WHEN:** Prescribing high-dose macrocyclic lactones (0.3–0.6 mg/kg PO) for generalized demodicosis, Sarcoptes, or Otodectes in herding breeds or untested dogs
 - **WHY:** Heartworm prevention uses 6 mcg/kg—50–100x below dermatologic doses—staying beneath the CNS toxicity threshold even without functional P-glycoprotein efflux; jumping straight to 0.3–0.6 mg/kg floods mammalian CNS GABA receptors in MDR1 mutants and idiosyncratic responders, whereas milbemycin or isoxazolines avoid this cliff.
 - **PROOF:** Shipstone (Merck Veterinary Manual, reviewed Apr 2022 / updated Jun 2026) documents that homozygous MDR1-mutant Collies, Shetland Sheepdogs, Old English Sheepdogs, and Australian Shepherds produce truncated blood-brain-barrier P-glycoprotein causing neurotoxicity at 0.3–0.6 mg/kg demodex doses, and warns heterozygotes and any breed can react idiosyncratically unless tested via daily titration (50, 100, 150, 200, then 300 mcg/kg). ([source](https://www.merckvetmanual.com/pharmacology/systemic-pharmacotherapeutics-of-the-integumentary-system/antiparasitic-drugs-for-integumentary-disease-in-animals))
+
+### `VET-225` — epizootic_movement_control (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT lift quarantine, restock premises, or clear manure/slurry pits using short ambient-air rest periods after vesicular-virus outbreaks in cool, moist winter conditions.
+- **WHEN:** Outbreaks occur in autumn or winter with unemptied slurry pits, damp hay stores, soil contamination, or unwashed livestock vehicles and seasonal workers moving between holdings.
+- **WHY:** FMD virus resists rapid drying in cool, moist organic matrices—persisting up to 6 months in winter slurry, 20 weeks on hay, 39 days in urine, and 28 days in autumn soil—allowing dormant environmental reservoirs to reignite outbreaks months after primary culling.
+- **PROOF:** Defra April 2025 FMD Entry Risk Assessment documenting FMDV environmental survival times up to 6 months in winter slurry, 20 weeks on hay, 4 weeks in cow hair at mild temperatures, 39 days in urine, 28 days in autumn soil, and 14 days in dry faeces, alongside a 2-14 day incubation period enabling silent spread. ([source](https://assets.publishing.service.gov.uk/media/68274037010c5c28d1c7e740/fmd-risk-assessment.pdf))
+
+### `VET-228` — feed_mill_cross_contamination (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT authorize Category 3 meat-and-bone meal (MBM) in non-ruminant feeds inside shared multi-species feed mills without physically segregated processing, transport, and flush-batch isolation.
+- **WHEN:** Feed mills manufacture both pig/poultry rations containing animal-derived MBM and cattle calf-starter feeds on shared mixers, augers, or delivery trucks.
+- **WHY:** Even trace carryover of MBM derived solely from animals fit for human consumption bypasses species-specific feed bans via mill-line cross-contamination, which quantitatively outweighs on-farm or pasture contamination as the dominant route delivering undetected BSE infectivity to young calves.
+- **PROOF:** 2009 Netherlands quantitative BSE risk assessment (Risk Analysis, PMID 19144064): processing Category 3 MBM solely for non-ruminants still yielded a 3.2% probability that infectivity from undetected BSE-infected cows reaches calves (mean 1.8 x 10^-4 ID50, incident infection probability 1.3 x 10^-4), with feed-mill cross-contamination identified as the highest-risk pathway. ([source](https://pubmed.ncbi.nlm.nih.gov/19144064/))
 
 ### `VET-044` — feline_purring_pathology_triage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume persistent feline purring indicates contentment or rule out fatal illness based solely on a playful demeanor
@@ -576,6 +648,12 @@
 - **WHEN:** When setting up feeding and water stations for indoor house cats, which naturally have low thirst drive due to desert-adapted ancestry.
 - **WHY:** Feline instinct treats water adjacent to food as potentially contaminated prey-site water; combined with naturally weak thirst drive, side-by-side placement suppresses drinking and promotes chronic kidney and bladder stress over time.
 - **PROOF:** WonderPaws ('10 Things You're Doing That Secretly Hurt Your Cat', part 1) highlights that cats instinctively avoid water placed beside food as potentially contaminated, worsening chronic low water intake and kidney/bladder strain. ([source](https://www.youtube.com/watch?v=OQTCKShlul8))
+
+### `VET-233` — aquatic_biofilter_nitrification_collapse (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER pour concentrated copper sulfate directly into a biological filter sump or leave live brine shrimp/algae in a copper-treated system
+- **WHEN:** When initiating a 0.15–0.20 mg/L Cu2+ bath across a recirculating marine system with active biofiltration and live feed
+- **WHY:** Sump bolus dosing hits nitrifying bacteria with >=0.3 mg/L Cu2+, halting ammonia and nitrite oxidation (while fish pathogens survive up to 1.25 mg/L) and triggering secondary ammonia poisoning alongside toxic live-prey ingestion
+- **PROOF:** UF/IFAS Extension Pub FA165 (Yanong, rev. 2013): free Cu2+ >=0.3 mg/L inhibits nitrifying biofilter bacteria (whereas fish-pathogenic bacteria resist up to 1.25 mg/L), and live feeds such as brine shrimp bioaccumulate Cu2+ to toxic oral concentrations during treatment. ([source](https://extension.rwfm.tamu.edu/wp-content/uploads/sites/8/2013/09/Use-of-Copper-in-Marine-Aquaculture-and-Aquarium-Systems.pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (9)
 

@@ -1,9 +1,9 @@
-# Networking, BGP, DNS, TCP & RF (`100` walls · `57` code-provable [57.0%] · `43` informal-only · `30` Diamond S3)
+# Networking, BGP, DNS, TCP & RF (`105` walls · `59` code-provable [56.2%] · `46` informal-only · `32` Diamond S3)
 
 > BGP hijacks, route leaks, bufferbloat, congestion collapse & multipath fading  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (57)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (61)
 
 ### `NET-006` — bgp_hijack_bounty_verification (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:proverif_tamarin`)
 - **DON'T:** Do not let the victim prefix owner adjudicate BGP-filtering bounty payouts or omit commit-before-reveal between filterers and route monitors.
@@ -77,6 +77,12 @@
 - **WHY:** If kube-proxy encounters an error purging the UDP conntrack entry for a terminated CoreDNS pod IP, subsequent DNS queries continue matching the stale NAT tuple and route directly into a dead pod IP blackhole until unrelated node/pod churn forces a table rewrite.
 - **PROOF:** Preply February 28, 2020 production DNS outage (26 minutes TTM, 15,000 events dropped across services A, B, and C): CoreDNS-autoscaler scaled CoreDNS pods from 3 to 2 during low load, and kube-proxy failed to delete UDP conntrack entry {100.64.0.10, 100.110.33.231}, blackholing lookups until a later deploy triggered conntrack rewrite. ([source](https://medium.com/preply-engineering/dns-postmortem-e169efd45afd))
 
+### `NET-156` — gnss_firmware_window_drift (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT assume a GPS timing receiver that survived an official GPS Epoch rollover date is immune to 1,024-week rollover failures
+- **WHEN:** When auditing embedded GPS/GNSS timing hardware whose vendor resolves 10-bit week ambiguity using a compile-time sliding pivot
+- **WHY:** Firmware that anchors 10-bit week disambiguation to a build or release timestamp rather than the Jan 6, 1980 epoch passes the official rollover cleanly, then silently suffers an identical 19.7-year backward clock jump exactly 1,024 weeks after its firmware creation date.
+- **PROOF:** DHS/CISA/NCCIC 2019 GPS Memorandum & GPS.gov: CISA documented receivers interpreting 10-bit WN relative to a firmware creation date failing 1,024 weeks post-firmware rather than April 6, 2019, matching GPS.gov reports of equipment failing "several months before or after" that date. ([source](https://www.gps.gov/news/gps-week-number-rollover))
+
 ### `NET-125` — cellular_sunset_truck_roll (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER ship cellular-tethered subscription hardware with soldered, non-field-swappable modems on multi-year deployments without pricing in carrier network sunset replacement liability.
 - **WHEN:** When deployed connected hardware relies on legacy cellular radios (such as 3G or CDMA) across multi-year monitoring or fleet telematics contracts.
@@ -106,6 +112,12 @@
 - **WHEN:** When buying, selling, leasing, or financing ARIN-region IPv4 prefixes for VPS expansion or address-broker arbitrage.
 - **WHY:** ARIN NRPM Section 8.3 locks recently acquired IPv4 space from outbound transfer for 12 months, while Section 8.5 forces buyers to justify functional need (>=50% utilization within 24 months)—creating forced illiquidity and clawback/revocation exposure for false justification.
 - **PROOF:** ARIN Number Resource Policy Manual (NRPM) Section 8.3 bars source entities from transferring IPv4 space for 12 months after receiving an allocation/transfer, while Section 8.5 requires recipients to show plans to utilize at least 50% of requested space within 24 months. ([source](https://www.arin.net/resources/registry/transfers/))
+
+### `NET-154` — bgp_prefix_filtering_limits (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on emergency /25 prefix deaggregation to reclaim IPv4 traffic from a hijacked /24 BGP route globally
+- **WHEN:** When defending or recovering hijacked IPv4 space by originating subnets more specific than /24 in global BGP
+- **WHY:** Most internet transit and peering routers filter out IPv4 prefixes longer than /24 to constrain global DFZ table growth; even though /25 beats /24 under longest-prefix match where accepted, it propagates to only a small minority of peers.
+- **PROOF:** RIPE NCC RIS telemetry on Feb 24, 2008 YouTube hijack: when YouTube (AS36561) announced 208.65.153.0/25 and 208.65.153.128/25 at 20:18 UTC, RIS collectors observed the /22 at 112 peers and /24 at 105 peers, but the /25 reached only 21 peers. ([source](https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/))
 
 ### `NET-073` — cisco_ios_outbound_community_verification (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER treat 'show ip bgp neighbor ... advertised-routes' or 'debug ip bgp update out' on classic Cisco IOS as evidence of outbound community tagging.
@@ -239,6 +251,12 @@
 - **WHY:** Replacing batch conntrack -D deletion with individual netlink entry deletions in v1.32+ slows cleanup of ~140k UDP conntrack flows from ~0.7 seconds to over 7 minutes, locking kube-proxy's syncProxyRules loop and preventing fresh iptables endpoint programming if CoreDNS pods roll again within the cleanup window.
 - **PROOF:** Kubernetes upstream issue #135323 (Nov 2025): at ~10,000 DNS QPS (~282,121 UDP conntrack entries), rolling CoreDNS pods on v1.33 blocked syncProxyRules for 7m27.8s deleting 133,750 conntrack entries individually via netlink versus 0.7s for 140,366 entries via batch conntrack -D on v1.31. ([source](https://github.com/kubernetes/kubernetes/issues/135323))
 
+### `NET-155` — gnss_epoch_timing_rollover (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER ingest UTC from legacy GPS C/A LNAV 10-bit Week Number receivers into telecom sync, logging, or TLS stacks without epoch validation
+- **WHEN:** When operating critical infrastructure timing, cellular networks, or certificate validation dependent on legacy IS-GPS-200 LNAV receivers
+- **WHY:** The legacy 10-bit GPS Week Number spans only 0–1023 (1,024 weeks / 19.7 years) from Jan 6, 1980; defective GPS-to-UTC algorithms wrap reported UTC back 19.7 or 39.4 years at rollover, corrupting sync, ranging, logs, and cert checks.
+- **PROOF:** DHS/CISA/NCCIC 2019 GPS Memorandum & GPS.gov: at 23:59:42 UTC on April 6, 2019 (after Aug 1999; next Nov 20, 2038), the 10-bit LNAV week counter wrapped from 1,023 to 0, breaking UTC conversion in non-compliant receivers (where 1 ns timing error ≈ 1 ft ranging error) until migrated to 13-bit CNAV. ([source](https://www.cisa.gov/sites/default/files/documents/Memorandum_on_GPS_2019.pdf))
+
 ### `NET-001` — 5g_fuzz_testing (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** Do NOT apply the same identifier-mutation strategy to both integrity-vulnerable and confidentiality-vulnerable protocol identifiers during 5G RRC fuzzing.
 - **WHEN:** When fuzz-testing 5G NSA RRC connection implementations after identifying credential vulnerabilities in protocol models.
@@ -341,13 +359,19 @@
 - **WHY:** RPKI ROAs only attest origin AS and maxLength—they cannot detect an RPKI-Valid path leak (requiring ASPA or OTC) and are routinely bypassed on RTBH sessions where permissive AS-SET filters let unauthorized networks inject /32 blackhole routes for anycast IPs.
 - **PROOF:** Cloudflare June 27, 2024 1.1.1.1 incident postmortem: AS262504 leaked 1.1.1.0/24 upstream via AS1031 with valid origin AS13335 (making the Type-1 valley leak RPKI-Valid), while AS267613 originated an unauthorized 1.1.1.1/32 that a Tier-1 provider accepted as an RTBH blackhole route under loose AS-SET filtering, dropping 1.1.1.1 traffic across 300+ networks in 70 countries. ([source](https://blog.cloudflare.com/cloudflare-1111-incident-on-june-27-2024/))
 
+### `NET-152` — igp_bgp_route_redistribution (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER operate distribution-to-core routers without hard ingress prefix-count and LSA overload limits enforced in the core control plane
+- **WHEN:** When modifying or cleaning up ACL route-policy filters on distribution routers bridging external BGP tables and the internal IP core
+- **WHY:** Deleting a single route filter floods full external internet routing tables into core routers never dimensioned for that scale, exhausting control-plane CPU and memory within minutes and causing continuous BGP session flapping.
+- **PROOF:** Rogers Communications (AS812) July 8, 2022 outage (Cloudflare Radar): after BGP update spikes at 08:15–08:45 UTC and prefix withdrawals, core sessions flapped for >17 hours until partial recovery around July 9, 01:00 UTC due to missing router overload protection. ([source](https://blog.cloudflare.com/cloudflares-view-of-the-rogers-communications-outage-in-canada/))
+
 ### `NET-074` — cisco_route_map_community_additive (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER omit the 'additive' keyword in a Cisco BGP route-map 'set community' statement when intending to append a community to routes.
 - **WHEN:** Modifying outbound or inbound BGP route-maps on Cisco IOS to tag prefixes that may already carry existing BGP communities.
 - **WHY:** Without the 'additive' keyword, Cisco's 'set community' action silently replaces and strips all pre-existing communities on the prefix instead of appending the new one, breaking downstream or upstream community-driven traffic engineering and policy signaling.
 - **PROOF:** Cisco IOS route-map 'set community' overwrite pitfall in NetworkEngineering.SE 'Cisco BGP - see communities on advertised-routes?' ([source](https://networkengineering.stackexchange.com/questions/5433/cisco-bgp-see-communities-on-advertised-routes))
 
-## Tier A — Empirical Failure Modes & Postmortems (43)
+## Tier A — Empirical Failure Modes & Postmortems (44)
 
 ### `NET-048` — ca_issuance_bgp_hijack_lockdown (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:proverif_tamarin`)
 - **DON'T:** DO NOT leave critical domains open to automated 'spur of the moment' TLS certificate issuance across default trusted CAs when defending against BGP hijacking.
@@ -594,6 +618,12 @@
 - **WHEN:** When generating or modifying BGP route announcements for anycasted DDoS scrubbing centers or customer transit sessions.
 - **WHY:** BGP peers enforce hard maximum-prefix thresholds that automatically tear down the entire peering session when exceeded, converting an unintended prefix-table growth into a complete loss of reachability to scrubbing centers.
 - **PROOF:** ThousandEyes analysis of Akamai's June 17, 2021 Prolexic Routed outage: inadvertently exceeding a routing table / maximum-prefix limit caused peering service providers to drop BGP connections to Akamai Prolexic scrubbing centers, producing widespread packet loss and loss of reachability across customer networks. ([source](https://www.thousandeyes.com/blog/akamai-prolexic-routed-outage-analysis))
+
+### `NET-153` — carrier_core_isolation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER place cellular mobile, fixed wireline, emergency 911, and payment networks behind a single shared IP routing core
+- **WHEN:** When consolidating national Tier-1 telecom transport across mobile, broadband, and critical public-safety services for cost efficiency
+- **WHY:** Shared IP core convergence eliminates cross-medium failure isolation: a single control-plane crash simultaneously knocks out wireless voice/data, wired broadband, emergency 911 calling, and payment clearing nationwide.
+- **PROOF:** Rogers Communications July 8, 2022 outage (CRTC/Xona Partners review, CBC 2024): wireless and wireline sharing a common IP core caused a 26-hour outage cutting 12 million Canadians off from mobile, home internet, and 911, prompting Rogers to build a separate wireless core. ([source](https://www.cbc.ca/news/politics/rogers-outage-human-error-system-deficiencies-1.7255641))
 
 ### `NET-096` — proxy_cross_compilation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on Envoy's default Bazel build pipeline out-of-the-box to compile Envoy binaries on ARM edge or embedded targets

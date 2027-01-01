@@ -1,9 +1,9 @@
-# Surgery, Anesthesia & Diagnostics (`194` walls · `2` code-provable [1.0%] · `192` informal-only · `21` Diamond S3)
+# Surgery, Anesthesia & Diagnostics (`220` walls · `2` code-provable [0.9%] · `218` informal-only · `31` Diamond S3)
 
 > Wrong-site surgery, intrathecal vincristine, malignant hyperthermia & sepsis  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (153)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (176)
 
 ### `SURG-257` — radiotherapy_treatment_planning (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER allow treatment planning geometry engines to silently accept self-intersecting or overlapping shielding-block polygon contours instead of rejecting non-simple polygons.
@@ -95,6 +95,36 @@
 - **WHY:** Because AD and ACS have competing therapies (anticoagulation helps ACS but accelerates fatal rupture/tamponade in AD) and starkly asymmetric prevalence, delaying ACS treatment across low-suspicion chest-pain cohorts inflicts aggregate ischemic mortality exceeding the lives saved by catching rare atypical dissections.
 - **PROOF:** McNutt RA, Abrams RI, Hasler S (AHRQ WebM&M, May 2005, 'Diagnosing Diagnostic Mistakes'): decision-threshold analysis assuming AD:ACS <= 1:250, 100% survival gain from immediate AD detection, and just a 1% increase in death/MI from delaying ACS anticoagulation demonstrates that a blanket AD-first delay kills or causes MI in 2–3 ACS patients for every 1 AD patient saved. ([source](https://psnet.ahrq.gov/web-mm/diagnosing-diagnostic-mistakes))
 
+### `SURG-307` — emergency_surgical_airway (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on narrow-bore (<=2 mm ID) cannula cricothyroidotomy as the primary rescue over open surgical front-of-neck airway access in CICV
+- **WHEN:** When executing Plan D emergency front-of-neck access during Can't Intubate, Can't Ventilate hypoxia in theatre, ICU, or ED
+- **WHY:** Narrow-bore <=2 mm cannulae kink, fracture, detach from the hub, misplace extratracheally, and cause barotrauma during jet ventilation, whereas surgical cricothyroidotomy or tracheostomy enables immediate low-resistance ventilation and waveform capnography.
+- **PROOF:** 2011 RCoA/DAS NAP4 Full Report (Chapters 6 & 13, pp. 45, 109–110): narrow-bore cannula cricothyroidotomy failed in 12 of 19 anaesthesia cases (63%), wide-bore failed in 3 of 7 (43%), and 6 of 8 needle attempts failed in ICU/ED (75%; 4/4 ED cannula attempts failed vs 6/6 surgical successes). ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
+
+### `SURG-311` — peri_arrest_capnography_interpretation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER attribute a completely flat capnograph trace to "cardiac arrest," "anaphylaxis," or "equipment fault" without immediately re-checking and removing the tracheal tube
+- **WHEN:** When a newly intubated or peri-arrest patient undergoing CPR displays a zero/flat EtCO2 waveform and high inflation pressures
+- **WHY:** Effective chest compressions during cardiac arrest still deliver pulmonary perfusion that generates an attenuated, visible—never flat—exhaled CO2 trace; blaming absent cardiac output or severe bronchospasm leaves esophageal placement or total ETT obstruction uncorrected until anoxic brain death.
+- **PROOF:** 2011 RCoA/DAS NAP4 Full Report (Ch. 6 p. 45, Ch. 12 Case 4 p. 99): 9 unrecognized esophageal intubations caused 6 deaths and 1 persistent vegetative state; in Ch. 12 Case 4, a flat capnograph during CPR was dismissed as absent cardiac output and anaphylaxis for 20 minutes (SpO2 <70%), leaving the patient in a persistent vegetative state. ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
+
+### `SURG-319` — head_neck_obstructed_airway (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on inhalational induction to preserve spontaneous breathing in stridor/airway tumors or assume surgical evacuation of a neck hematoma restores normal laryngoscopy
+- **WHEN:** When inducing anaesthesia in patients with stridor, obstructing laryngeal/pharyngeal tumors, or post-thyroidectomy/carotid neck hematomas
+- **WHY:** Volatile deepening abolishes pharyngeal muscle tone, converting partial dynamic obstruction into complete collapse without rapid awakening, while post-operative neck hematomas impair venous/lymphatic drainage so severe laryngeal edema persists even after surgical wound decompression.
+- **PROOF:** 2011 RCoA/DAS NAP4 Full Report (Ch. 18 pp. 148–151): across 72 head-and-neck airway events (17 deaths), inhalational induction caused complete loss of spontaneous ventilation in 11 patients and compromise in 12; re-operation for post-op neck bleeding repeatedly showed obliterated edematous glottic views despite wound opening. ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
+
+### `SURG-323` — mri_device_labeling_and_rf_heating (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume devices cleared under pre-2005 "MR safe" labels or 1.5 Tesla "MR Conditional" specs remain safe inside 3.0 Tesla scanners or leave non-MR infusion pumps functioning inside the fringe field.
+- **WHEN:** When bringing legacy infusion pumps, patient monitors, ECG leads, or ASTM F2503-05 MR Conditional accessories into an MRI suite, especially after a 1.5T-to-3.0T scanner upgrade.
+- **WHY:** Static magnetic fields can silently invert infusion-pump motor/valve behavior while displaying normal screens, 3T upgrades exceed 1.5T torque/translational limits, and conductive ECG/SpO2 leads or crossed-limb body loops induce full-thickness RF thermal burns.
+- **PROOF:** VA NCPS MR Hazard Summary documents a PCA pump and an insulin pump reversing flow while showing normal displays inside an MR field, full-thickness burns from ECG/SpO2 loops and skin-to-skin contact, and hazardous 1997 "MR safe" vs ASTM F2503-05 1.5T-to-3T extrapolation. ([source](https://www.patientsafety.va.gov/docs/joe/mr_summary_haz_v2.docx))
+
+### `SURG-327` — immunohematology_lab (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER resolve an inter-laboratory Group B versus Group AB discrepancy in a deceased organ donor by defaulting to Group B without molecular ABO genotyping.
+- **WHEN:** When separate donor draw times yield discordant B vs AB results or weak 1+ forward anti-A agglutination with anti-A1 on reverse typing.
+- **WHY:** Weak A subgroups such as AwB carry ABO glycosyltransferase substitutions that reduce A-antigen density below STAT serologic detection on some draws; allocating the donor as Group B to a Group B recipient risks ABO-incompatible rejection against cryptic A antigen.
+- **PROOF:** A 2025 OPTN laboratory case report (PMC13158325) details a 58-year-old female organ donor typed as AB RhD+ in Lab 1 (1+ to 2+ anti-A, anti-A1) and B RhD+ across four draws in Lab 2; RT-PCR confirmed an AwB genotype/phenotype, requiring AB allocation (OPO discrepancy rate 0.04% over 3 years). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC13158325/))
+
 ### `SURG-088` — circular_anastomosis_donut_false_reassurance (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER accept complete tissue donuts and a visible Mylar-ring cut as proof of staple integrity after a high-force or silent circular stapler firing.
 - **WHEN:** During laparoscopic sigmoidectomy after firing a circular stapler that required excessive handle force, failed to close the firing handle completely, or lacked audible feedback.
@@ -130,6 +160,30 @@
 - **WHEN:** Managing or interrogating Medtronic ICDs and CRT-Ds manufactured after October 2017 with glassed feedthroughs
 - **WHY:** Devices configured with AX>B high-voltage delivery pathways inappropriately trigger internal Short Circuit Protection (SCP) during defibrillation, delivering reduced-energy or zero-energy shocks during fatal arrhythmias; a persistent ~50% drop in RA/RV/LV pacing impedance precedes failure, while prophylactic explant adds unnecessary surgical mortality risk.
 - **PROOF:** FDA Class I Recall (May 10, 2023 initiation): 348,616 U.S. devices (Cobalt, Crome, Claria/Amplia/Compia MRI, Viva, Brava, Visia AF, Evera, Primo, Mirro); 28 incidents and 22 injuries reported; FDA/Medtronic mandate B>AX reprogramming and monitoring for ~50% pacing impedance drops. ([source](https://www.fda.gov/medical-devices/medical-device-recalls-and-early-alerts/medtronic-recalls-implantable-cardioverter-defibrillators-icds-and-cardiac-resynchronization-therapy))
+
+### `SURG-308` — transtracheal_jet_ventilation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER connect a low-pressure anaesthesia circuit to a <=2 mm cannula cricothyroidotomy or fire a high-pressure Manujet without verified tracheal placement and egress
+- **WHEN:** Immediately after placing a narrow-bore transtracheal cannula or airway exchange device during emergency airway rescue
+- **WHY:** Poiseuille resistance across a <=2 mm lumen blocks low-pressure tidal ventilation causing hypoxic arrest, whereas high-pressure jet insufflation through a misplaced cannula or occluded upper airway dissects gas into tissue planes, causing bilateral tension pneumothoraces and obliterating neck landmarks.
+- **PROOF:** 2011 RCoA/DAS NAP4 Full Report (Ch. 13 p. 109, Ch. 15 p. 123): connecting a low-pressure anaesthetic circuit to an IV cricothyroidotomy cannula precipitated cardiac arrest, while Manujet ventilation caused massive facial/neck surgical emphysema in 3 of 7 failed cannula rescues and bilateral tension pneumothoraces in Ch. 15 Case 1. ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
+
+### `SURG-309` — airway_exchange_catheter_barotrauma (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER advance an airway exchange catheter beyond 26 cm at the lips or deliver high-pressure jet ventilation through an AEC when expiratory egress is uncertain
+- **WHEN:** When exchanging a tracheal tube or conducting a staged high-risk extubation over an airway exchange catheter (AEC)
+- **WHY:** Inserting a stiff AEC past the carina into distal bronchi causes direct parenchymal perforation, and delivering high-pressure gas through a narrow lumen below an obstructed glottis traps volume without egress, causing explosive bilateral tension pneumothoraces.
+- **PROOF:** 2010 Fatal Accident Inquiry 15 (Sheriff Linda M. Ruxton into death of Mr X / Gordon Ewing, NAP4 p. 6 & Ch. 12 pp. 100–101): failure to follow AEC depth/ventilation instructions caused right lung perforation and fatal barotrauma; NAP4 Ch. 12 also documented bilateral tension pneumothoraces after a single Manujet test breath via an AEC. ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
+
+### `SURG-310` — esophageal_intubation_capnography (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT accept 2–3 transient EtCO2 deflections, chest rise, breath sounds, or tube fogging as tracheal confirmation when sustained waveform capnography is absent
+- **WHEN:** Immediately after tracheal intubation—especially if the ETT caught on laryngeal cartilage requiring rotation over a bougie or gastric fluid appears in the tube
+- **WHY:** Gastric CO2 from bag-mask insufflation can yield 2–3 diminishing waveforms from an esophageal tube before flattening, and rotating a caught tube over a bougie can deflect it into the esophagus while anchoring on unreliable auscultation or misting delays tube removal.
+- **PROOF:** 2024 UK Coroner Regulation 28 PFD Report 2024-0389 (Joseph Parker, Avon Coroner M.E. Voisin): after video laryngoscopy and rotating a caught ETT over a bougie at 9:37 AM, clinicians noted 2–3 EtCO2 traces plus chest movement, breath sounds, and fogging while discounting large-volume vomit from the tube; cardiac arrest at 9:41 AM caused fatal hypoxic encephalopathy (died 16 April 2022). ([source](https://www.judiciary.uk/prevention-of-future-death-reports/joseph-parker-prevention-of-future-deaths-report/))
+
+### `SURG-318` — post_extubation_airway_clot (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER misdiagnose post-extubation impossible ventilation and a flat capnograph after oral, dental, or ENT surgery as "bronchospasm" without immediately suctioning for a tracheal blood clot
+- **WHEN:** When a patient develops acute cyanosis, impossible ventilation, or flat EtCO2 after extubation or re-intubation following intra-oral, dental, or ENT surgery
+- **WHY:** Blood clots pooled at or below the glottis form a complete ball-valve obstruction inside or distal to the re-inserted ETT; treating the flat capnograph and high airway pressures as bronchospasm delays tracheal suctioning until hypoxic cardiac arrest occurs.
+- **PROOF:** 2011 RCoA/DAS NAP4 Full Report (Ch. 8 p. 64 & Ch. 19 p. 160): two nearly identical post-extubation clot events—a child post-tonsillectomy who suffered hypoxic cardiac arrest and death after impossible ventilation was misattributed to bronchospasm, and Ch. 8 Case 1 (dental surgery) requiring 10 min CPR with flat capnography before tracheal suction extracted massive clots. ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
 
 ### `SURG-256` — radiotherapy_control_software (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER represent safety-interlock readiness flags as incrementing finite-width integer counters where zero means "no check needed" alongside asynchronous operator-edit tasks.
@@ -490,6 +544,66 @@
 - **WHEN:** Nurses encounter repeated barcode read failures, wireless dropouts, or bulky cart access barriers during time-pressured inpatient medication passes.
 - **WHY:** Mandating compliance metrics without removing physical friction induces systematic evasion rather than safe verification: nurses tape copied patient barcodes to carts, doorjambs, or belt rings and scan out of sequence, keeping 'BCMA compliance' dashboards green while eliminating real patient-drug matching.
 - **PROOF:** Koppel R, Wetterneck T, Telles JL, Karsh BT (JAMIA 2008; PMC2442264): multi-hospital observational study documented 15 distinct classes of BCMA workarounds (including affixing surrogate patient ID barcodes to computer carts, doorjambs, and nurses' belt rings, and scanning medications out of sequence) driven by 31 root causes. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2442264/))
+
+### `SURG-303` — radiation_oncology_qa (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER restrict radiotherapy plan double-checks to input-parameter transcription verification while trusting TPS-computed treatment times without independent manual or phantom checks.
+- **WHEN:** When introducing any modified TPS digitization workflow, calculation mode switch ("External Beam" vs "Dose Chart Calculator"), or multi-block plan.
+- **WHY:** Chart transcription checks confirm only that numbers match computer printouts, not that the dose-integration kernel evaluated polygon geometry physically; only independent manual hand-calculation or water-phantom dosimetry catches silent 2x calculation errors before fractionated delivery destroys pelvic organs.
+- **PROOF:** At ION Panama (2000-2001), two-person chart double-checks verified parameter transfer on patient charts but omitted manual recalculation of TPS-output Co-60 treatment times and omitted water-phantom measurements after adopting the August 2000 block shortcut; PAHO manual recalculation later showed 2-Gy-equivalent doses reached 53-140 Gy (vs ~50-60 Gy prescribed), killing 5+ patients from mucosal necrosis and septic shock (IAEA STI/PUB/1114, 2001). ([source](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1114_scr.pdf))
+
+### `SURG-305` — acute_radiation_syndrome (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER diagnose clustered acute vomiting, diarrhea, and localized blistering skin burns as food allergy or tropical infection without querying unknown source exposure and ordering lymphocyte/cytogenetic counts.
+- **WHEN:** When household or workplace contacts present within days with synchronized GI prodrome followed by localized thermal-like skin desquamation without heat contact.
+- **WHY:** Prodromal ARS mimics common enteric or allergic illness; misdiagnosis sends internally contaminated patients home (exposing caregivers) and misses the window for Prussian Blue cesium decorporation and cytogenetic triage prior to bone-marrow aplasia and septic collapse.
+- **PROOF:** In Goiânia (Sept 1987), victims W.P. and M.F.1 presenting with vomiting, diarrhea, and skin burns were misdiagnosed at São Lucas and Santa Maria Hospitals as having food allergy and tropical disease; M.F.1's nurse/mother incurred 10 MBq intake and 4.3 Gy before Dr. R.P. suspected radiation on Sept 28, after 4 casualties had already incurred fatal 4.5-6.0 Gy doses (IAEA STI/PUB/815, 1988). ([source](https://www-pub.iaea.org/mtcd/publications/pdf/pub815_web.pdf))
+
+### `SURG-306` — airway_crisis_human_factors (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT persist beyond four laryngoscopic intubation attempts or omit a designated elapsed-time caller once mask ventilation and SAD rescue fail
+- **WHEN:** When mask ventilation and supraglottic airway rescue fail after induction (Can't Intubate, Can't Ventilate) and SpO2 begins falling
+- **WHY:** Acute airway crisis induces severe cognitive tunnel vision and total loss of time awareness, causing senior teams to fixate on laryngoscopy while ignoring prepared surgical airway kits and nurses' prompts until irreversible anoxic brain injury occurs.
+- **PROOF:** 2005 Elaine Bromiley case (Harmer Independent Review, July 2005; Coroner Inquest): two consultant anaesthetists and a consultant ENT surgeon fixated on intubation for ~20 minutes with SpO2 <=40% while theatre staff had a tracheostomy set ready and cancelled an ICU bed after consultant pushback; Bromiley died 13 days later on 11 April 2005. ([source](https://explore.psychsafety.com/n/harmer-bromiley-2005/))
+
+### `SURG-312` — icu_airway_monitoring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ventilate an intubated or tracheostomized patient in the Intensive Care Unit without continuous bedside waveform capnography monitoring
+- **WHEN:** During ongoing mechanical ventilation, patient turning, sedation holds, or airway suctioning in the Intensive Care Unit
+- **WHY:** Pulse oximetry lags behind airway loss by several minutes in pre-oxygenated ICU patients on high FiO2, and ventilator chest movement or pressure cues fail to detect tube dislodgement into the esophagus or pretracheal tissue until hypoxic arrest occurs.
+- **PROOF:** 2011 RCoA/DAS NAP4 Full Report (Ch. 9 p. 76 & Executive Summary p. 10): omitting continuous capnography in ICU contributed to 17 deaths or brain-damage events (3 esophageal intubations and 14 inadvertent tube displacements), representing 77% of all ICU deaths reported to NAP4. ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
+
+### `SURG-313` — tracheostomy_displacement_obesity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT use standard-length tracheostomy tubes in obese ICU patients or force positive-pressure breaths through a displaced tracheostomy before confirming tracheal placement
+- **WHEN:** When managing an obese ICU patient (BMI >30 kg/m2) with a tracheostomy—especially during bed turning, NG tube insertion, or fresh (<7-day) stomas
+- **WHY:** Standard-length tubes (55–74 mm) sit too shallowly across thick pretracheal neck tissue and pull out of the trachea during routine movement; bagging a displaced tube injects pressurized gas into pretracheal fascia, creating massive surgical emphysema that collapses and obscures upper airway anatomy.
+- **PROOF:** 2011 RCoA/DAS NAP4 Full Report (Ch. 15 pp. 123–126): 14 accidental ICU tracheostomy dislodgements caused 7 deaths (50%) and 4 hypoxic brain injuries; 50% of patients had BMI >30 kg/m2 (standard Portex 6.0 mm tube is 55 mm vs 135 mm adjustable-flange), two-thirds displaced on turning, and blind bagging caused surgical emphysema preventing oral intubation in Cases 6–9. ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
+
+### `SURG-317` — aspiration_airway_selection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use a first-generation laryngeal mask airway in patients with ileus, hernia incarceration, recent trauma/opioids, or obesity, or stop volatile anesthesia before transfer with a SAD in place
+- **WHEN:** When selecting an airway device for urgent surgery, bowel obstruction, incarcerated hernia, trauma on opioids, obesity, or transferring from an anaesthetic room
+- **WHY:** First-generation LMAs lack gastric drainage ports and have low esophageal seal pressures, while turning off anesthetic vapor during transfer produces light anesthesia that provokes coughing and regurgitation into an unprotected larynx.
+- **PROOF:** 2011 RCoA/DAS NAP4 Full Report (Ch. 19 pp. 157–161): gastric aspiration caused 8 of 16 (50%) anaesthesia deaths and 10 of 19 (53%) death/brain-damage outcomes; 14 of 23 primary aspirations had a SAD intended (13 classic LMA), 72% were urgent/emergency surgeries, and Case 12 aspirated during transfer after volatile was discontinued. ([source](https://www.nationalauditprojects.org.uk/downloads/NAP4%20Full%20Report.pdf))
+
+### `SURG-322` — clinical_hypoxemia_screening (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat SpO2 readings of 92% to 96% on standard pulse oximeters as excluding severe hypoxemia in darkly pigmented or Black patients without arterial blood gas correlation.
+- **WHEN:** When triaging hypoxic respiratory patients or weaning supplemental oxygen using SpO2 thresholds near 92%-96% in emergency, ICU, or home COVID-19 care.
+- **WHY:** Melanin-induced positive SpO2 bias masks true arterial desaturation below SaO2 88%, systematically delaying oxygen escalation, ICU transfer, and COVID-19 therapy eligibility in darkly pigmented patients while displaying reassuring normal saturation numbers.
+- **PROOF:** Sjoding et al. (NEJM Dec 2020) found occult hypoxemia (SaO2 <88% despite SpO2 92-96%) in 11.7% vs 3.6% of Black vs White patients at U-M (10,789 pairs) and 17.0% vs 6.2% across 178 hospitals (37,308 pairs), nearly 3x higher frequency. ([source](https://rebelem.com/racial-bias-with-pulse-oximetry/))
+
+### `SURG-325` — transfusion_haemovigilance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER issue group-specific non-O blood components for a patient lacking a historical ABO record on a single sample outside immediate life-threatening hemorrhage.
+- **WHEN:** When a transfusion LIMS lacks any prior ABO history for a routine or urgent surgical candidate.
+- **WHY:** Analytical serology cannot detect a Wrong-Blood-in-Tube error on an isolated specimen; without a temporally separate second sample from an independent draw, mislabeled specimens pass full crossmatch and cause fatal acute intravascular hemolysis.
+- **PROOF:** FDA CBER's 20-year fatality review (Storch et al., Transfusion 2020; PMID 33064880) analyzed 80 ABO-incompatible RBC deaths (2000-2019): in 100% of WBIT fatalities, verification against a second sample or historical type had been omitted, prompting 16 of 19 (84%) reporting facilities to mandate it. ([source](https://pubmed.ncbi.nlm.nih.gov/33064880/))
+
+### `SURG-326` — immunohematology_lab (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER apply red-cell "universal donor Group O" logic to FFP or cryoprecipitate, and NEVER deploy transfusion LIMS software with soft-overridable ABO plasma rules.
+- **WHEN:** When laboratory staff manually select FFP, SD-FFP, or cryoprecipitate for Group A, B, or AB recipients in a LIMS without hard-stop ABO blocking.
+- **WHY:** Plasma ABO rules are inverted relative to red cells: Group O plasma carries anti-A and anti-B isoagglutinins that hemolyze non-O recipient erythrocytes, and configurable LIMS overrides let fatigued technicians issue Group O plasma to Group A/B/AB patients.
+- **PROOF:** The 2024 Annual SHOT Report notes all 3 ABOi plasma transfusions in 2024 (2 FFP, 1 SD-FFP) were lab selection errors; SHOT 2022 logged group O plasma given to a group A recipient and a SCRIPT survey showing 5/10 UK LIMS allowed ABO override rather than a hard stop. ([source](https://www.shotuk.org/wp-content/uploads/2024/10/3.-Headline-Data-Deaths-Major-Morbidity-and-ABO-Incompatible-Transfusions-2022-1.pdf))
+
+### `SURG-328` — high_alert_iv_therapeutics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow central pharmacy to deliver an undiluted concentrated KCl vial to a bedside or code room, nor accept rate-unspecified orders like "KCl 20 mEq IV".
+- **WHEN:** When a verbal order omits infusion vs push during an understaffed isolation-room code and relies on ad-hoc central-pharmacy vial delivery.
+- **WHY:** Removing KCl from floor stock fails if ad-hoc bedside vial delivery is permitted; under code stress and authority-gradient trust, a multitasking pharmacist assumes intentional IV-push therapy and hands lethal undiluted KCl to an unsupervised trainee.
+- **PROOF:** ISMP Medication Safety Alert (June 3, 2021) reported a fatal 70-year-old ICU code not announced overhead for isolation: pharmacy sent a 20 mEq KCl vial to the room, and the multitasking pharmacist assumed the intensivist wanted IV push and handed an undiluted syringe to an un-ACLS-trained nurse fellow, causing fatal asystole. ([source](https://www.ismp.org/sites/default/files/newsletter-issues/20210603.pdf))
 
 ### `SURG-042` — cemented_humeral_hemiarthroplasty_extrusion (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER ream a humeral canal and insert surgical cement during shoulder hemiarthroplasty without assessing for an intraoperative humeral fracture.
@@ -923,7 +1037,37 @@
 - **WHY:** EHR auto-programming prevents rate/dose transcription errors yet cannot sense fluid-column head-height physics: failing to hang the primary bag lower than the secondary bag eliminates the pressure differential, causing both fluids to co-infuse unpredictably, stalling delivery, or infusing a high-alert drug far too fast.
 - **PROOF:** ISMP 2020 Smart Infusion Pump Guidelines (citing Cassano-Piché et al. 2012 & Pinkney et al. 2014): ISMP MERP analyses confirmed secondary infusions ran too fast or stayed completely uninfused despite accurate smart-pump programming; additionally, 31% of surveyed neonatal/pediatric nurses used the same parenteral pump for enteral feedings. ([source](https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (38)
+### `SURG-314` — vascular_access_air_embolism (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER remove an internal jugular or subclavian central venous catheter with the patient upright or without immediately sealing the exit site with an airtight occlusive dressing
+- **WHEN:** When withdrawing any internal jugular or subclavian central venous catheter in a spontaneously breathing patient
+- **WHY:** Upright posture drops central venous pressure below atmospheric pressure during inspiration, drawing up to 200–300 mL of air within seconds through the open tract into the right ventricle (causing air-lock shock) or across a patent foramen ovale into cerebral/coronary arteries.
+- **PROOF:** 2014 AHRQ WebM&M (Michelle Feil): a 27-year-old man whose right IJ CVC was removed upright without an occlusive dressing developed a neck "whistling sound" and acute hypoxia requiring 15 L O2 30 min post-discharge; CVC air embolism carries 23%–50% mortality, 200–300 mL is fatal in seconds, and ~25% of adults have a PFO enabling paradoxical stroke/MI. ([source](https://psnet.ahrq.gov/web-mm/cvc-removal-procedure-any-other))
+
+### `SURG-320` — robotic_electrosurgery_insulation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on unaided visual inspection of reusable robotic monopolar scissors shafts after reprocessing to rule out distal dielectric insulation breakdown.
+- **WHEN:** When preparing reprocessed da Vinci EndoWrist Hot Shears (8 mm Monopolar Curved Scissors) for laparoscopic or robotic abdominal/pelvic surgery.
+- **WHY:** Repeated sterilization and mechanical stress open sub-visual micro-cracks confined to the 1 cm shaft segment proximal to the scissor blades, leaking monopolar current onto adjacent bowel without tactile feedback and causing delayed thermal perforation.
+- **PROOF:** Intuitive Surgical Urgent Medical Device Notification 2955842-05-07-2013-005 (May 8, 2013) warned users of da Vinci 8 mm Monopolar Curved Scissors (parts 420179-09/-10 and 400179-09/-10) that reprocessing-induced micro-cracks in a 1 cm distal shaft zone may not be visible. ([source](https://fm.cnbc.com/applications/cnbc.com/resources/editorialfiles/2013/05/10/UrgentDaVinci.pdf))
+
+### `SURG-321` — robotic_electrosurgery_energy (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT activate monopolar cautery pedals when robotic scissor tips are out of tissue contact ("air-firing") or exceed the instrument's 3 kV cautery limit.
+- **WHEN:** When energizing da Vinci EndoWrist monopolar instruments inside narrow pelvic or abdominal cavities near non-target bowel walls.
+- **WHY:** Open-circuit activation and high-voltage ESU settings spike peak voltage above 3 kV, forcing electrical arcs across distal shaft micro-cracks onto tissue resting behind the cannula or endoscope outside the magnified 3D field of view.
+- **PROOF:** Intuitive Surgical Field Notification 2955842-05-07-2013-005 Attachment A (2013) bans air-firing, warns exceeding max ESU settings breaches the 3 kV limit causing arcs and alternate-site burns, and mandates surveying tissue behind the cannula outside the camera view. ([source](https://fm.cnbc.com/applications/cnbc.com/resources/editorialfiles/2013/05/10/UrgentDaVinci.pdf))
+
+### `SURG-324` — transfusion_haemovigilance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT draw two pre-transfusion group-check blood tubes during the same venipuncture episode or stagger their lab dispatch to satisfy a two-sample policy.
+- **WHEN:** When a first-time transfusion candidate has no historical ABO group on record and staff try to avoid a second phlebotomy stick.
+- **WHY:** Collecting two tubes in a single session from a misidentified patient or labeling both away from the bedside duplicates the Wrong-Blood-in-Tube (WBIT) error across both specimens, generating two concordant false ABO types that defeat the lab check.
+- **PROOF:** SHOT Bite No. 10 (June 2018) documents a 60s CABG patient transfused four units of group A D-positive red cells who returned 14 days later with renal impairment and falling Hb typing as true group O D-positive because the original sample was taken from the wrong patient. ([source](https://www.isbtweb.org/static/3eb8fbe3-e3f0-4ba9-80d6a47ca24e3a2b/EN-2018-Why-2-Samples-SHOT.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (41)
+
+### `SURG-316` — fibrin_sheath_air_embolism (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT omit an airtight occlusive dressing after removing a long-dwelling (>24 h to weeks) CVC even when Trendelenburg positioning and gauze pressure are used
+- **WHEN:** When removing a central venous catheter indwelling for >24 hours to weeks or encountering withdrawal resistance/vein thrombosis
+- **WHY:** A rigid endothelialized fibrin sheath forms around indwelling catheters and splints open a persistent dermis-to-vein fistula even after catheter extraction and head-down positioning, admitting breath-synchronous venous air bubbles for >24 hours until sealed with an air-occlusive dressing.
+- **PROOF:** 2013 Case Rep Crit Care (PMC4010003, University Hospital of Padova): removing a 28-day left IJ CVC in head-down position with gauze pressure caused persistent shock (BP 86/40 mmHg, PaO2/FiO2 146); echo and CT >24 hours later proved a persistent fibrin sheath fistula from dermis to thrombosed IJ vein streaming breath-synchronous air bubbles into the right heart until sealed airtight. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC4010003/))
 
 ### `SURG-023` — surgical_safety_operations (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not deploy a surgical safety checklist across a hospital or surgical system without executive CEO-level sponsorship and a joint leadership triad of surgeon, anesthesiologist, and nurse leaders.
@@ -1032,6 +1176,12 @@
 - **WHEN:** Pump channels are tagged with facility barcode labels for EHR interoperability or short-term rental pumps arrive from external vendors during high-census surges.
 - **WHY:** Automated charting induces blind trust in EHR infusion records; if one channel barcode ID resolves to two physical pumps, the EHR silently records conflicting rates on a high-alert drip, while unwiped rental pumps inject prior hospitals' alert histories into local CQI drug-library decisions.
 - **PROOF:** ISMP 2020 Smart Infusion Pump Guidelines (Sections 1.16 & 5.14, citing 2017 ISMP Alert Vol. 22 Issue 24): a single duplicated pump-channel barcode linked to more than one physical pump caused simultaneous EHR auto-documentation of IV insulin at two conflicting rates (3 mL/h and 60 mL/h); rental pumps with unwiped logs also contaminate local CQI metrics and expose residual PHI. ([source](https://www.ismp.org/system/files/resources/2020-10/ISMP176C-Smart%20Infusion%20Pumps-100620.pdf))
+
+### `SURG-304` — clinical_radiopathology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER continue fractionated pelvic radiotherapy or dismiss prolonged acute diarrhea as normal reaction or comorbidity without immediate physical phantom dose verification.
+- **WHEN:** When multiple radiotherapy patients on a shared planning workflow develop severe early diarrhea, hematochezia, or mucosal ulceration mid-course.
+- **WHY:** Rapidly dividing intestinal crypt cells cross tolerance thresholds (TD 5/5 = 45-50 Gy for colon/small intestine) within weeks when per-fraction dose doubles; reviewing paper charts without phantom measurements allows cumulative exposure to exceed TD 50/5 (>65-80 Gy), causing fatal mucosal-barrier collapse and bacterial sepsis.
+- **PROOF:** ION Panama oncologists observed unusually prolonged diarrhea in Nov-Dec 2000 and asked physicists to review charts, but chart checks missed the TPS bug and therapy continued until March 2001; Patient #8 died 3 weeks post-treatment (115 Gy 2-Gy-eq) and Patients #3 and #5 died at 12 and 10 weeks (140 Gy and 119 Gy 2-Gy-eq) from destroyed bowel mucosa, cecal perforation, and septic shock (IAEA STI/PUB/1114, 2001). ([source](https://www-pub.iaea.org/MTCD/Publications/PDF/Pub1114_scr.pdf))
 
 ### `SURG-180` — dsi_ketamine_dissociation_dosing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT administer large upfront boluses of ketamine (> 1 mg/kg initial) for Delayed Sequence Intubation (DSI) dissociation; give 1 mg/kg, wait seconds, and only add 0.5 mg/kg if needed.
@@ -1152,6 +1302,12 @@
 - **WHEN:** A severely hypertensive chest-pain patient has non-specific ST-T changes, normal cardiac enzymes, and a reassuring bedside TTE yet exhibits sharp discordance between severe pain and mild initial findings.
 - **WHY:** Clinicians anchor on the textbook triad (tearing back pain, pulse deficit, dilated root on TTE) and prematurely close on accelerated hypertension or ACS, overlooking that bedside TTE frequently misses arch dissections and one-third of surviving AD patients present atypically without pulse or neurological deficits.
 - **PROOF:** Kumar B, Kanna B, Kumar S (BMJ Case Rep 2011; PMC3189641, citing IRAD/Hagan et al. 2000 & von Kodolitsch 2000): 1/3 of ER-surviving aortic dissection patients present atypically with dull chest pain; a 51-year-old male (BP 246/140, equal 4-limb pulses, normal TTE root/wall motion) was deemed 'AD unlikely' by ED, attending, and cardiology until mild CXR mediastinal widening (pretest prob 0.39) + pain discordance prompted CT (LR 1.8) confirming Stanford Type A arch dissection. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC3189641/))
+
+### `SURG-315` — cerebral_venous_air_embolism (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume reverse Trendelenburg with 5 minutes of manual pressure over plain sterilized gauze prevents retrograde cerebral venous air embolism during CVC removal
+- **WHEN:** When removing a neck or chest central venous catheter using standard dry gauze dressings without Trendelenburg positioning
+- **WHY:** Sterilized woven gauze remains air-permeable even after 5 minutes of manual compression, and upright/reverse-Trendelenburg negative venous pressure allows air to ascend retrograde through valveless jugular and vertebral veins into cortical veins and dural sinuses.
+- **PROOF:** 2025 Case Rep Crit Care (PMC12438958): a 66-year-old male whose right IJ CVC was removed in reverse Trendelenburg with sterilized gauze and 5 min of external pressure (no occlusive dressing) developed focal seizures and left gaze deviation minutes later; CT/CTA/MRI showed air in the subcutaneous track, jugular/vertebral veins, cortical veins, and dural sinuses. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC12438958/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

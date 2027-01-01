@@ -1,9 +1,9 @@
-# Cybersecurity, AppSec & OpSec (`390` walls · `249` code-provable [63.8%] · `141` informal-only · `87` Diamond S3)
+# Cybersecurity, AppSec & OpSec (`411` walls · `252` code-provable [61.3%] · `159` informal-only · `94` Diamond S3)
 
 > OWASP hard walls, padding oracles, side-channels, auth/SQLi/SSRF & supply chain  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (279)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (297)
 
 ### `SEC-002` — aead_modes (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:crypto_poc_script`)
 - **DON'T:** DO NOT treat AES-GCM GHASH tags as equivalent in forgery resistance to HMAC-SHA-256 across long messages or truncated tags.
@@ -401,6 +401,12 @@
 - **WHY:** Once cross-origin bytes enter the renderer's virtual memory, Spectre-class attacks leak the raw response body regardless of MIME-type parse errors or DOM-level Same-Origin Policy restrictions.
 - **PROOF:** Google's Site Isolation architecture (Reis et al., USENIX Security) pairs process isolation with Cross-Origin Read Blocking (CORB) in the browser/network process to drop cross-site data before renderer delivery. ([source](https://security.googleblog.com/2018/07/mitigating-spectre-with-site-isolation.html))
 
+### `SEC-574` — adcs_pki_hardening (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** NEVER leave Active Directory Certificate Services HTTP web enrollment enabled without Extended Protection for Authentication
+- **WHEN:** Deploying or auditing internal Windows PKI web-enrollment endpoints alongside default domain coercion-capable RPC services
+- **WHY:** Without channel binding and EPA enforcement, coerced NTLM machine authentications relayed to ADCS web enrollment yield valid domain-trusted certificates that bypass password policies and MFA via Kerberos certificate authentication.
+- **PROOF:** NSA and CISA's October 2023 joint advisory AA23-278A identified ADCS web-enrollment servers as a top systemic misconfiguration enabling unauthenticated NTLM authentication coercion and relay to forge trusted machine or Domain Controller certificates for Kerberos TGT issuance. ([source](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a))
+
 ### `SEC-317` — x86_trap_flag_length_detection (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** DO NOT rely solely on the x86 Trap Flag (subtracting old IP from new IP in a single-step handler) to measure instruction length during CPU fuzzing.
 - **WHEN:** When executing arbitrary 15-byte byte sequences on an x86 processor to observe each instruction's decoded byte length.
@@ -455,6 +461,30 @@
 - **WHY:** Generated release scripts excluded from version control create an unreviewed gap between Git and distribution archives; SHA-256 verification on the tarball only confirms faithful download of a release artifact that may diverge from audited Git history.
 - **PROOF:** wal.sh (2026) documents CVE-2024-3094 in xz-5.6.0.tar.gz (Feb 24, 2024) and 5.6.1 (Mar 9, 2024), where a modified build-to-host.m4 absent from Git injected the backdoor during dpkg/rpm builds, proving asset hashes verify only what was uploaded, not source control. ([source](https://wal.sh/research/dependency-management-history/))
 
+### `SEC-559` — tor_hidden_service_isolation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expose a Tor hidden service login, CAPTCHA, or PHP error path without kernel-level egress isolation blocking all non-Tor outbound packets and suppressed server state dumps.
+- **WHEN:** Deploying web application widgets, CAPTCHAs, or error-prone dynamic scripts behind an onion service endpoint
+- **WHY:** Fuzzing malformed requests against unisolated web widgets or PHP error handlers can coerce the server into leaking its public IPv4 address or initiating clearnet connections, bypassing Tor's three-hop rendezvous anonymity completely.
+- **PROOF:** United States v. Ross Ulbricht (Tarbell Declaration, 2013/2014): FBI CY-2 Special Agent Christopher Tarbell fuzzed the Silk Road login/CAPTCHA page, obtained a reply containing a non-Tor public IP address in Reykjavik, Iceland, and imaged the primary Silk Road server there in July 2013. ([source](https://pld.cs.luc.edu/darkweb_draft.pdf))
+
+### `SEC-568` — endpoint_audit_blindspots (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow hybrid "thin-on-thick" workstation transitions without equivalent endpoint auditing, or leave bulk scraping tools unalerted for admins.
+- **WHEN:** When classified enclaves transition from thick-client desktops to virtual thin clients while SharePoint admins legitimately move large file volumes.
+- **WHY:** Reusing surplus thick-client hardware to host virtual thin clients without approval bypasses thick-client audit hooks, while bulk scraping of sequentially numbered intranet pages blends into an admin's normal file-migration baseline.
+- **PROOF:** HPSCI Snowden Review (Sept 2016, pp. 10-13, 15, 21): Beginning July 2012, Snowden used wget and DownThemAll! to scrape >1.5M NSANet/JWICS files (plus 374,000 Army DAIIS files) without traffic alerts, exploiting an Aug 2012 "thin-on-thick" Hawaii workstation lacking thick-client auditing even after moving to NTOC. ([source](https://intelligence.house.gov/uploadedfiles/hpsci_snowden_review_declassified.pdf))
+
+### `SEC-572` — build_pipeline_integrity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT trust clean Git commit histories or valid code-signing certificates when build servers run unmonitored interactive processes
+- **WHEN:** Operating persistent, non-ephemeral build hosts that retain broad privilege and unattested process execution between source checkout and binary signing
+- **WHY:** Build-time injection alters temporary source files or compiler inputs strictly during compilation and restores originals afterward, defeating repository code review while inheriting trusted cryptographic signatures onto backdoored release binaries.
+- **PROOF:** In the 2020 SolarWinds Orion supply chain compromise, the SUNSPOT implant monitored MsBuild.exe compilation processes on internal build servers, swapped source files mid-build without dirtying source repositories, and shipped the trojanized SUNBURST DLL signed with a valid SolarWinds certificate. ([source](https://www.crowdstrike.com/en-us/blog/sunspot-malware-technical-analysis/))
+
+### `SEC-573` — egress_and_supply_chain_detection (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exempt signed internal plugins or product-telemetry protocols from behavioral egress inspection and delayed-activation checks
+- **WHEN:** Whitelisting vendor-signed libraries or outbound telemetry channels from sandbox detonation and long-horizon network anomaly monitoring
+- **WHY:** Extended post-deployment dormancy outlasts standard CI/sandbox observation windows, and mimicking legitimate product telemetry over HTTPS/DNS lets compromised signed components blend into baseline enterprise traffic.
+- **PROOF:** Mandiant's December 2020 analysis of SolarWinds SUNBURST (CISA AA20-352A, impacting builds from March 2020 onward) documented up to a two-week initial dormancy window, anti-analysis process/timestamp blocklists, and C2 traffic disguised as the Orion Improvement Program protocol inside a signed DLL. ([source](https://cloud.google.com/blog/topics/threat-intelligence/sunburst-additional-technical-details))
+
 ### `SEC-062` — os_privilege_portability (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not hardcode `uid == 0` as the root user privilege check in C/OpenSSL system code ported to HPE NonStop NSX/NSE.
 - **WHEN:** When writing or porting privilege-check or root-ownership logic in C/OpenSSL targeting HPE NonStop NSX and NSE platforms.
@@ -466,6 +496,12 @@
 - **WHEN:** When referencing, pinning, or curating GitHub repositories whose ownership or organization namespace has changed.
 - **WHY:** Once a repository transfers, the former OWNER/REPO namespace can be reclaimed by anyone, breaking the redirect and silently routing links or fetches to unrelated or attacker-controlled content.
 - **PROOF:** .github/contributing.zh.md (URL section): explicitly warns that after a GitHub repo transfers to a new owner, relying on redirects fails because anyone can reclaim the old OWNER/REPO namespace and make links point to unrelated content. ([source](https://github.com/kdeldycke/awesome-falsehood/blob/main/.github/contributing.zh.md))
+
+### `SEC-562` — financial_opsec_blockchain (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER co-spend even a dust-sized change UTXO received from a KYC exchange transaction as an input alongside isolated cold-storage cryptocurrency addresses.
+- **WHEN:** Consolidating UTXOs, batching transfers, or spending from multi-address wallets after years of cold-storage isolation
+- **WHY:** Under the Common-Input-Ownership heuristic, a single transaction consuming both a KYC exchange change UTXO (0.0775 BTC) and an illicit cold address mathematically fuses both clusters to the verified exchange subscriber.
+- **PROOF:** United States v. Ross Ulbricht / James Zhong (SDNY 1:14-cr-00068-LGS Doc 394-5 / 22 Cr. 606, 2019–2022): Zhong isolated ~50,000 stolen Silk Road BTC from Sept 2012 until 2019, when he sold 118 BTC on a prime broker from IP 45.20.67.1 and received 0.07750842 BTC change at bc1qeg2...v5h; on Nov 24, 2020, bc1qeg2...v5h co-spent as an input with his 1,000-BTC '10K-IN' address (bc1q95h6...kw8), leading IRS-CI on Nov 9, 2021 to seize 50,491.06 BTC ($3.35B) from a floor safe and popcorn tin. ([source](https://www.justice.gov/usao-sdny/media/1257976/dl))
 
 ### `SEC-006` — api_security_graphql (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** Do not expose GraphQL endpoints without query cost/expense limits and protections against query batching attacks.
@@ -1277,6 +1313,12 @@
 - **WHY:** Standard resolvers compare versions across configured sources and select the highest version number or public match; registering a leaked internal name on a public index with a higher version lets external actors execute install scripts inside private CI pipelines.
 - **PROOF:** Endor Labs (2026) documents Alex Birsan's 2021 dependency confusion campaign compromising >35 enterprises including Apple, Microsoft, and PayPal (>$130,000 bounties), and the Dec 2022 PyTorch nightly compromise where a malicious PyPI torchtriton package stole SSH keys for 5 days. ([source](https://www.endorlabs.com/learn/dependency-confusion-how-attackers-poison-your-build))
 
+### `SEC-575` — adcs_template_access_control (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT grant low-privileged domain groups enrollment rights on ADCS templates that allow enrollee-supplied Subject Alternative Names
+- **WHEN:** Publishing custom ADCS certificate templates for client authentication or smart-card logon without restricting requester permissions and SAN flags
+- **WHY:** Combining broad enrollment ACLs with enrollee-supplied SANs lets any standard domain user mint a cryptographically valid authentication certificate naming a Tier-0 administrator UPN, directly escalating to domain dominance.
+- **PROOF:** NSA and CISA AA23-278A (2023) documented widespread enterprise ADCS templates allowing low-privileged users to specify arbitrary subjectAltName values without authorized CSR signatures or manager approval, enabling immediate impersonation of privileged UPNs. ([source](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a))
+
 ### `SEC-275` — single_pass_sanitization_collapse (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER rely on a single non-recursive string-removal pass to neutralize multi-character dangerous sequences.
 - **WHEN:** When sanitizing paths or inputs by deleting traversal tokens or redundant separators in one pass.
@@ -1649,6 +1691,48 @@
 - **WHY:** State-backed campaigns replaced crude misspellings with plausible ecosystem-adjacent "brandjacking" (suffix additions, version mimicry), maintainer account takeovers on mega-packages, and simultaneous "factory model" deployment into less-monitored registries like Go Modules, crates.io, and Packagist.
 - **PROOF:** Sonatype Research (Jun 3, 2026) & CSA Research Note (Apr 9, 2026): only 9% of brandjacking packages rely on misspellings (favoring suffix addition like buffer-utilities and express-denv); UNC1069 ported >1,700 malicious packages across 5 registries (npm, PyPI, Go, crates.io, Packagist) and hijacked an axios maintainer on Mar 31, 2026 (~100M weekly downloads) to inject plain-crypto-js. ([source](https://www.sonatype.com/blog/lazarus-groups-latest-brandjacking-campaign-on-npm))
 
+### `SEC-561` — financial_opsec_blockchain (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on an internal darknet marketplace tumbler for long-term blockchain plausible deniability against post-seizure forensic database reconstruction.
+- **WHEN:** Routing illicit cryptocurrency through centralized darknet escrow markets or custodial mixers to break on-chain provenance
+- **WHY:** Custodial tumblers obscure only the public ledger while retaining internal SQL deposit-to-withdrawal mappings; once law enforcement images the marketplace servers years later, every tumbled hop collapses deterministically.
+- **PROOF:** United States v. Ilya Lichtenstein & Heather Morgan / Bitfinex (D.D.C. 1:22-mj-00022, Feb 2022): Despite AlphaBay advertising in April 2016 that its internal tumbler provided 'ironclad plausible deniability,' investigators used records preserved from AlphaBay's July 2017 takedown alongside blockchain peel-chain tracing to connect Wallet 1CGA4s (119,754 BTC stolen Aug 2016) through AlphaBay to seven frozen VCE 1 accounts and Lichtenstein's VCE 5 account. ([source](https://www.justice.gov/d9/press-releases/attachments/2022/02/08/statement_of_facts.pdf))
+
+### `SEC-566` — audit_trail_monitoring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on case-agent-triggered or retroactive audit reviews instead of automated real-time alerts on self-name searches and sensitive case overrides.
+- **WHEN:** When deploying classified case-management databases where headquarters personnel or administrators hold division-wide read or override privileges.
+- **WHY:** Without automated real-time alerting, insiders under counterintelligence pressure query their own names, addresses, and dead-drop locations to test whether they are suspects, and bypass restriction codes with zero detection.
+- **PROOF:** DOJ OIG Hanssen Report (Aug 2003) & Criminal Affidavit (2001): FBI's Automated Case Support (ACS, deployed 1995) logged retrievals, yet Hanssen repeatedly searched his own name, home address, and signal sites and overrode case restrictions undetected until Feb 2001 because FBI only reviewed audit logs after an allegation. ([source](https://oig.justice.gov/sites/default/files/archive/special/0308/index.htm))
+
+### `SEC-567` — privileged_access_vetting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exempt headquarters counterintelligence or budget-liaison personnel from periodic polygraphs, financial disclosures, and timely reinvestigations.
+- **WHEN:** When veteran officers rotate through headquarters analytical, budget-justification, or technical surveillance oversight billets with cross-agency visibility.
+- **WHY:** Division-wide database access paired with zero polygraphs, zero financial disclosures, and skipped five-year reinvestigations lets an insider deposit espionage cash into personal accounts and exfiltrate multi-agency secrets without structural friction.
+- **PROOF:** DOJ OIG Hanssen Report (Aug 2003): During 25 years at the FBI (1976-2001), Hanssen was never polygraphed, never filed a financial disclosure form, and received only 1 background reinvestigation, letting him deposit KGB cash into personal passbook savings and pass thousands of pages from 1979 to Feb 2001. ([source](https://oig.justice.gov/sites/default/files/archive/special/0308/index.htm))
+
+### `SEC-569` — post_breach_remediation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER declare insider-threat remediation complete on policy directives alone or exclude non-public exfiltrated files from damage assessments.
+- **WHEN:** When intelligence agencies track post-leak security action plans or scope damage assessments after mass document exfiltration.
+- **WHY:** Scoping damage assessments only to press-published disclosures hides adversarial military-capability exposure, while unverified remediation checklists leave high-risk users without physical MFA tokens or two-person controls years later.
+- **PROOF:** HPSCI Snowden Review (Sept 2016, pp. 20, 23-24, 29-30): As of May 2016, NCSC assessed only Tier 1 (<0.1% published) of Snowden's 1.5M files with no plans for Tiers 2-3; DOD IG Report 2016-129 (Aug 2016) found NSA lacked full privileged-user monitoring/two-stage auth, and CIA OIG 2016-0022-AS found CIA lacked physical-token MFA. ([source](https://intelligence.house.gov/uploadedfiles/hpsci_snowden_review_declassified.pdf))
+
+### `SEC-570` — compartmentation_and_need_to_know (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER issue standing facility-wide courier cards or omit adverse performance records during internal transfers of analysts working off-hours flextime.
+- **WHEN:** When analysts hold odd-hours flextime schedules and cross-facility courier privileges unrelated to their narrow geographic assignment.
+- **WHY:** Unrestricted courier cards bypass routine exit challenges while omitted transfer records blind gaining supervisors to past unsuitability, enabling an analyst to haul suitcases of out-of-scope Middle East and SIGINT manuals out of secure buildings.
+- **PROOF:** ISCAP Declassified Pollard Damage Assessment (Oct 1987, pp. 2, III-7–III-8, IV-2): Naval component TF-168's adverse record was omitted when Pollard transferred; using flextime and an unrestricted DoD courier card during June 1984-Nov 1985, he removed >800 classified documents (including five suitcases on Jan 23 and NSA's RASIN catalog) outside his Caribbean/North America desk. ([source](https://www.archives.gov/files/declassification/iscap/pdf/2007-010-doc1.pdf))
+
+### `SEC-571` — investigative_opsec (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER withhold prior espionage postmortems from sister-agency IG reviewers or discuss live counterespionage operations over standard classified email.
+- **WHEN:** When counterintelligence units coordinate active mole investigations across agencies or conduct post-arrest Inspector General lessons-learned autopsies.
+- **WHY:** Refusing sister IGs access to espionage autopsies forces agencies to repeat identical structural blind spots, while emailing close-hold investigative traffic over standard classified Outlook exposes live surveillance to outside technicians.
+- **PROOF:** DOD OIG Report 05-INTEL-18 on Ana Montes (June 16, 2005, Part I & Finding 11): DOJ and HPSCI refused DOD OIG's repeated requests to read the 2003 Hanssen report despite HPSCI ordering DOD OIG to model its Montes review on Hanssen/Ames; meanwhile DIA officials compromised OPSEC late in the Montes probe via JWICS Outlook emails visible to separate sysadmins. ([source](https://nsarchive.gwu.edu/media/15951/ocr))
+
+### `SEC-578` — cicd_session_token_security (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow long-lived 2FA-authenticated SSO session cookies on developer endpoints to mint production CI/CD secrets without re-authentication
+- **WHEN:** Granting CI/CD engineers persistent browser SSO sessions that carry authority to issue production environment tokens or secrets
+- **WHY:** Post-authentication session token theft completely bypasses hardware or app-based MFA challenges, letting remote adversaries replay the authenticated session without triggering new factor prompts.
+- **PROOF:** In January 2023, CircleCI confirmed an undetected infostealer placed on an engineer's laptop on December 16, 2022 stole a valid 2FA-backed SSO session cookie, enabling attackers on January 4, 2023 to impersonate the engineer remotely and generate production tokens. ([source](https://www.infosecurity-magazine.com/news/circleci-breach-caused-by/))
+
 ### `SEC-391` — rex_duster_inversion_and_aiming (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT hold a compressed-air spray duster upright or blast blindly against the door without adjusting gap offset when using R-134a vapor to trip an interior passive thermal REX sensor.
 - **WHEN:** Testing or exploiting an electronically locked door equipped with an interior passive infrared REX sensor using standard canned duster.
@@ -1679,7 +1763,31 @@
 - **WHY:** Even if a developer avoids running npm install or starting the application, weaponized .vscode/tasks.json workspace configs and .githooks/pre-commit or .husky scripts trigger silently on IDE folder trust or routine git commands, immediately pulling host-specific RATs (InvisibleFerret/BeaverTail).
 - **PROOF:** SOC Prime / OpenSourceMalware & Kudelski Security (2026): Lazarus Contagious Interview and TaskJacker repos embedded .githooks/pre-commit scripts fetching OS-specific payloads from precommit.vercel.app/settings/{mac,linux,windows}?flag=5 on git commit, alongside .vscode/tasks.json auto-triggers and npm prepare backdoors. ([source](https://socprime.com/active-threats/lazarus-group-uses-git-hooks-to-hide-malware-dprks-contagious-interview-and-taskjacker-campaign-is-now-hiding-its-second-stage-loader-inside-git-hooks-that-download-invisibleferret-and-beave/))
 
-## Tier A — Empirical Failure Modes & Postmortems (103)
+### `SEC-558` — identity_compartmentalization (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on rapid account renaming or email editing on public Q&A forums to erase an accidental real-name registration tied to hidden-service tooling queries.
+- **WHEN:** Debugging hidden-service code or Tor networking libraries on public developer Q&A sites or issue trackers
+- **WHY:** Forum audit logs, edit histories, and third-party scrapers capture initial registration fields in sub-minute windows, turning a hasty rename into a deterministic alias-to-real-name pivot ('rossulbricht' -> 'frosty') that matches server-side SSH key comments.
+- **PROOF:** United States v. Ross Ulbricht (SDNY, 2012/2015): In March 2012, Ross Ulbricht registered on Stack Overflow under his real name and Gmail to ask about connecting to a Tor hidden service via PHP cURL, changed the profile within a minute to 'frosty' (frosty@frosty), and was matched when the July 2013 Reykjavik server image revealed a root SSH key labeled 'frosty@frosty'. ([source](https://www.proofmarkdocs.com/cases/silk-road-takedown/))
+
+### `SEC-560` — server_application_opsec (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy automated forum welcome or password-reset mailers without stripping or overriding developer personal email addresses in SMTP From and Return-Path headers.
+- **WHEN:** Configuring automated registration, welcome, or password-recovery SMTP workflows on an anonymous forum or marketplace
+- **WHY:** Early deployment defaults embed the operator's personal address in outbound user-visible mail headers, creating an indelible link between the root admin alias ('Alpha02') and historical clearnet forum posts carrying a legal name and birth year.
+- **PROOF:** United States v. Alexandre Cazes / AlphaBay (E.D. Cal. 1:17-at-00557, 2017): AlphaBay's early forum welcome emails and late-Dec 2014 password-recovery emails carried 'Pimp_Alex_91@hotmail.com' in the email header, matching Cazes' Oct 19, 1991 birthdate and a Dec 2008 www.commentcamarche.com post by 'Alpha02' signed 'Alexandre Cazes' with the same Hotmail address. ([source](https://www.justice.gov/d9/press-releases/attachments/2017/07/20/alphabay-cazes_forfeiture_complaint.pdf))
+
+### `SEC-564` — network_anonymity_correlation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT access real-name cloud accounts and pseudonymous forum or Zoom accounts through the same commercial VPN provider exit nodes or cellular data connections.
+- **WHEN:** Operating multiple online personas behind commercial VPNs alongside personal Gmail, e-commerce, or mobile devices
+- **WHY:** VPN exit IPs act as cross-service correlation beacons when subpoenaed platform logs (Google, Zoom, Purse.io) are intersected with seized SQL forum logs, while a single cellular IPv6 or residential drop resolves straight to an IMSI/IMEI and home address.
+- **PROOF:** United States v. Conor Brian Fitzpatrick / BreachForums (E.D. Va. 1:23-mj-67, 2023): 12 of 31 VPN exit IPs (IVPN/Datacamp/M247) accessing conorfitzpatrick2002@gmail.com also logged into 'pompompurin' in the seized RaidForums SQL database (IP 89.187.181.117 hit Gmail March 7, 2022 and pompompurin@riseup.net on Zoom March 8, 2022), alongside 9 Verizon cellular IPv6 logins (iPhone 11 Pro Max IMEI 353888106005342) and one June 27, 2022 residential Optimum IP (69.115.201.194). ([source](https://www.justice.gov/usao-edva/file/1300536/dl?inline))
+
+### `SEC-565` — endpoint_network_isolation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER run operational Jabber/messaging handles on a device or network sharing dynamic ISP IP leases with background consumer cloud services like Apple iCloud or Google Drive.
+- **WHEN:** Using pseudonymous messaging handles from workstations, phones, or residential NATs with active OS cloud-sync daemons
+- **WHY:** Even rotating dynamic IP addresses provide deterministic attribution when consumer cloud daemons generate authentication logs within minutes of pseudonymous chat logins from the identical egress IP.
+- **PROOF:** United States v. Rostislav Panev / LockBit (D.N.J. 2:24-mj-12254-JBC, Sept 2024): LockBit developer Handle-1 (shared by Moniker-2 on Forum-1) logged in from the exact same three IP addresses within 3 to 14 minutes of Panev's true-name Apple iCloud account (Aug 29, 2021 8:30 vs 8:36 UTC; Sept 8, 2021 8:20 vs 8:23 UTC; Oct 13, 2021 7:10 vs 6:56 UTC). ([source](https://www.justice.gov/archives/opa/media/1381806/dl))
+
+## Tier A — Empirical Failure Modes & Postmortems (106)
 
 ### `SEC-211` — oauth_open_redirect_exfiltration (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:proverif_tamarin`)
 - **DON'T:** NEVER host an open redirect endpoint on an OAuth client domain that forwards arbitrary destination URLs while copying incoming query or fragment parameters.
@@ -1740,6 +1848,12 @@
 - **WHEN:** Evaluating guaranteed-approval vs. score-only SaaS risk APIs for high-LTV consumer onboarding or e-commerce checkout.
 - **WHY:** Indemnification creates asymmetric payout incentives: every false negative costs the vendor 100% of principal while each false positive only forfeits a tiny basis-point fee, driving silent conversion destruction that pushes enterprise merchants to churn or in-house.
 - **PROOF:** Riskified and Accertify analyses document the structural false-positive trade-off of the Chargeback Guarantee model: because the vendor reimburses missed fraud out of its Cost of Revenue while earning a small percentage of GMV, over-declining borderline legitimate orders protects vendor gross margin at the expense of merchant LTV. ([source](https://www.riskified.com/chargeback-guarantee/))
+
+### `SEC-563` — financial_opsec_blockchain (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sweep or liquidate hard-forked airdrop coins generated from tainted cold-storage keys through external exchanges without expecting independent cross-chain provenance linkage.
+- **WHEN:** Claiming forked ledger assets spawned passively at dormant pre-fork public addresses
+- **WHY:** Hard forks duplicate tainted UTXO sets onto new chains with distinct exchange liquidity and compliance logs; moving or swapping forked coins exposes active control over dormant keys and generates forfeitable derivative proceeds.
+- **PROOF:** United States v. Ross Ulbricht / James Zhong (SDNY 1:14-cr-00068-LGS Doc 394-5, 2017/2022): In the August 2017 Bitcoin Cash (BCH) hard fork, Zhong's 50,000 stolen Silk Road BTC automatically yielded 50,000 BCH at identical addresses; exchanging all 50,000 BCH at an overseas exchange for ~3,500 BTC created a separate traceable proceeds trail totaling ~53,500 Silk Road Crime Proceeds. ([source](https://www.justice.gov/usao-sdny/media/1257976/dl))
 
 ### `SEC-128` — hardware_security (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** DO NOT leave PIN or secret comparison results in uncleared RAM buffers across hardware resets on smart cards or embedded security chips.
@@ -1926,6 +2040,12 @@
 - **WHEN:** When detecting or blocking Server-Side Request Forgery against cloud instance metadata services (IMDS) and local host services.
 - **WHY:** Alibaba Cloud IMDS runs on 100.100.100.200 (CGNAT 100.64.0.0/10, outside RFC1918), AWS IMDS over IPv6 listens on fd00:ec2::254, and 0.0.0.0 routes to the local host on Linux/macOS—meaning standard RFC1918 + 169.254.169.254 checks miss live credential-theft paths.
 - **PROOF:** src/skillspector/nodes/analyzers/static_patterns_ssrf.py explicitly includes 100.100.100.200 (Alibaba Cloud) and fd00:ec2::254 (AWS IMDS over IPv6) in SSRF1_ENDPOINT_PATTERNS and 0.0.0.0 plus [::1] in SSRF2_PATTERNS. ([source](https://github.com/NVIDIA/SkillSpector/blob/main/src/skillspector/nodes/analyzers/static_patterns_ssrf.py))
+
+### `SEC-576` — kerberos_service_accounts (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT assign static human-managed passwords to Active Directory service accounts configured with Service Principal Names
+- **WHEN:** Provisioning SQL, IIS, or third-party enterprise application service accounts in Active Directory without Group Managed Service Accounts (gMSA)
+- **WHY:** Any authenticated domain account can legitimately request TGS tickets for any SPN without triggering privilege alerts, exposing weak or infrequently rotated service passwords to silent offline brute-force recovery.
+- **PROOF:** NSA and CISA AA23-278A (2023) highlighted service accounts with SPNs as prime Kerberoasting targets because any valid domain user can request service tickets encrypted with the service account's credential for offline cracking. ([source](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-278a))
 
 ### `SEC-432` — csprng_fork_safety (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** DO NOT replace MADV_WIPEONFORK page zeroing with userspace getpid() checks or enable fork-unsafe RNG buffering in forking workers.
@@ -2208,6 +2328,12 @@
 - **WHEN:** Organizations consume foundation forks alongside legacy-named artifacts sharing common pre-fork version baselines in SBOM pipelines.
 - **WHY:** Identical legacy names and version strings silently conflate diverging security-patch backports and incompatible OSI versus source-available licenses, invalidating vulnerability matching and legal compliance gates unless PURLs disambiguate fork lineage.
 - **PROOF:** Safeguard (2026) documents post-fork CVE backport gaps between Elasticsearch and OpenSearch, diverging fixes between Redis and Valkey, and SBOM inventory drift where ambiguous identifiers like "redis 7.2" fail to distinguish forked codebases unless PURLs are updated. ([source](https://safeguard.sh/resources/blog/commercial-open-source-license-shift-analysis))
+
+### `SEC-577` — gpo_security_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT permit unreviewed Group Policy Object edits to push scheduled tasks or security-tool exclusions across domain OUs
+- **WHEN:** Relying on domain-joined endpoint EDR/AV agents whose tamper protection or policy state can be overridden by central GPO updates
+- **WHY:** Active Directory Group Policy functions as an authenticated software and configuration distribution plane; once Tier-0 is lost, a single GPO modification simultaneously blinds endpoint defenses and deploys payloads enterprise-wide.
+- **PROOF:** In a March 2021 DFIR Report REvil/Sodinokibi incident, attackers escalated to domain control and pushed a single domain-wide GPO named "new" to disable Windows Defender across all organizational units immediately before mass encryption. ([source](https://thedfirreport.com/2021/03/29/sodinokibi-aka-revil-ransomware/))
 
 ### `SEC-342` — elevator_attendant_vs_independent_mode (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT confuse Attendant mode with Independent Service mode when attempting to isolate an elevator cab from public floor traffic or hall calls.

@@ -1,9 +1,9 @@
-# Power Grids, Blackouts & Dams (`121` walls · `61` code-provable [50.4%] · `60` informal-only · `29` Diamond S3)
+# Power Grids, Blackouts & Dams (`145` walls · `71` code-provable [49.0%] · `74` informal-only · `38` Diamond S3)
 
 > Duck curve, black-start, frequency collapse & Banqiao/Vajont/Oroville failures  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (99)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (121)
 
 ### `GRID-013` — grid_topology_robustness (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** Do not evaluate or optimize electric power grid topology robustness against cascading failures using purely topological graph metrics that ignore power flow physics.
@@ -83,6 +83,42 @@
 - **WHY:** Quasi-DC geomagnetically induced currents (<0.1 Hz) bias transformer cores into asymmetric half-cycle saturation, simultaneously turning transformers into massive reactive power sinks while flooding the grid with even and odd harmonics (2nd, 3rd, 4th, 5th); if SVCs and capacitor banks trip on harmonic distortion, reactive support vanishes right as VAR demand explodes.
 - **PROOF:** 1989 Hydro-Quebec Geomagnetic Storm Blackout: GIC-saturated transformers flooded 735 kV lines with harmonics and VAR deficits, tripping 7 SVCs in 92 seconds and collapsing ~9,500 MW from James Bay into a system-wide blackout. ([source](https://www.hydroquebec.com/learning/notions-de-base/tempete-mars-1989.html))
 
+### `GRID-183` — ems_alarm_and_watchdog_architecture (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER deploy EMS alarm subsystems without independent queue-drain heartbeats that trigger automatic failover when alarm processing stalls silently
+- **WHEN:** Multiple transmission line trips and voltage drops occur concurrently in an EMS control room during peak transfer conditions
+- **WHY:** A race condition can lock the alarm-processing daemon in an infinite loop while leaving the HMI visually normal, queuing unprocessed events until both primary and backup servers exhaust memory and crash without triggering a failover alarm.
+- **PROOF:** U.S.-Canada Power System Outage Task Force Final Report (2003 Northeast Blackout, FirstEnergy GE XA/21 EMS stalled after 14:14 EDT on Aug 14, 2003, primary crashed 14:41 EDT, backup 14:54 EDT; Implementation Report R15.A.10) ([source](https://www.energy.gov/oe/articles/blackout-2003-blackout-final-implementation-report))
+
+### `GRID-184` — distance_protection_loadability (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER set Zone 3 or Zone-3-like Zone 2 backup distance relays below emergency thermal loadability limits across EHV or key 100-138 kV flow-gate circuits
+- **WHEN:** Adjacent lines trip and power flows redistribute onto parallel corridors under depressed bus voltages and heavy reactive demand
+- **WHY:** High line current combined with depressed voltage lowers apparent impedance Z=V/I into the Zone 3 reach circle even with zero electrical fault on the line, causing healthy transmission corridors to trip and accelerate a wide-area cascade.
+- **PROOF:** U.S.-Canada Power System Outage Task Force Final Implementation Report (Aug 14, 2003 Northeast Blackout; Recommendation R21.A triggered NERC SPCTF review of ~11,000 >=230 kV terminals by July 1, 2005 and 20,000-30,000 >=100 kV terminals) ([source](https://www.energy.gov/oe/articles/blackout-2003-blackout-final-implementation-report))
+
+### `GRID-192` — topology_switching_contingency_analysis (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER execute substation busbar-coupling topology maneuvers under regulatory zero-cost merit-order rules without running a numerical load-flow and N-1 check first
+- **WHEN:** An overloaded transmission corridor nears protection limits and operators face regulatory pressure to exhaust non-cost switching before paid redispatch
+- **WHY:** Intuition about parallel substation impedance is unreliable in meshed EHV grids; coupling busbars can redirect current onto the already-overloaded tie line instead of relieving it, instantaneously tripping distance protection.
+- **PROOF:** UCTE Final Report - System Disturbance on 4 November 2006 (Jan 30, 2007; German Energy Industry Act § 13(1) prioritized zero-cost switching over 15-min redispatch; E.ON Netz empirically coupled Landesbergen busbars at 22:10:11, adding 50 MW / 67 A to 1,274 MW and tripping Landesbergen-Wehrendorf, splitting Europe into 3 islands affecting >15M households) ([source](https://eepublicdownloads.entsoe.eu/clean-documents/pre2015/publications/ce/otherreports/Final-Report-20070130.pdf))
+
+### `GRID-197` — reservoir_slope_geomechanics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT impound a deep canyon reservoir above dip-slope carbonate strata containing clay interbeds using peak intact-rock shear strength instead of residual friction angles.
+- **WHEN:** Geologic mapping shows dip-slope limestone strata interlayered with thin clay or bentonite seams or prehistoric slide debris along steep reservoir walls.
+- **WHY:** Prehistoric sliding polishes clay interbeds down to residual shear strength (~18 deg complete failure vs ~26 deg creep onset); rising reservoir water saturates the low-permeability clay membrane, trapping artesian pore pressure that drops effective normal stress and mobilizes the entire rock block en masse.
+- **PROOF:** Vajont Dam, Oct 9, 1963 (SADE/ENEL, Italy; ASDSO): 200-300 million m3 (350 million yd3) of Monte Toc slid at 20-30 m/s in under 45 s into an 860-ft arch dam reservoir, driving a >330-ft wave over the intact dam crest that killed ~2,056 people (94% fatality rate among 1,328 residents in Longarone). ([source](https://damfailures.org/case-study/vajont-dam-italy-1963))
+
+### `GRID-200` — spillway_chute_hydraulics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT embed herringbone underdrain pipes upward into a concrete spillway chute slab without contraction-joint waterstops and high-capacity collector drains.
+- **WHEN:** As-built sections show 6-in underdrain pipes protruding into a 15-in slab (leaving <=7 in cover) and collector outfalls surge whenever chute gates open or leak.
+- **WHY:** Thin concrete over drains develops reflection cracks; high-velocity chute flow injects water through unsealed joints and cracks at stagnation pressures exceeding collector drain capacity, backing water up around the drains to jack panels upward off shallow weathered-rock anchors—a failure mode commonly misdiagnosed as cavitation.
+- **PROOF:** Oroville Dam Service Spillway, Feb 7, 2017 (FERC/DWR Independent Forensic Team Report Jan 2018): initial chute blowout near Sta. 33+50 at ~52,500 cfs was caused by hydrodynamic stagnation uplift over 6-in VCP herringbone drains intruding into a 15-in slab (<=7 in concrete cover, 5-ft anchors), whereas cavitation was proven insignificant below 100,000 cfs. ([source](http://npdp.stanford.edu/sites/default/files/other_materials/independent_forensic_team_report_final_01-05-18_-_copy.pdf))
+
+### `GRID-204` — embankment_piping_fracture (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT place an erodible silty-sand embankment core inside a narrow steep-walled key trench over open-jointed volcanic rock without internal filter zones and continuous grouting.
+- **WHEN:** Foundation slush grouting stops above a key-trench cutoff elevation across fissured rhyolite or basalt and no sand-gravel filter zones backstop the fine core.
+- **WHY:** Differential settlement arches the stiff silty-sand core across steep trench walls, reducing vertical effective stress below reservoir water pressure and causing hydraulic fracturing; open rock joints channel high-velocity flow that pipes the unprotected core to crest collapse within hours.
+- **PROOF:** Teton Dam, June 5, 1976 (USBR / Independent Panel 1976; ASDSO): slush grouting stopped above El. 5200 in fissured rhyolite on the 305-ft zoned earthfill dam; seepage jumped from <0.25 cfs (June 3) to 20-30 cfs (June 5), turned muddy, and piped to full crest breach at 11:55 a.m. (11 dead, $400M damage, 300 sq mi flooded). ([source](https://damfailures.org/case-study/teton-dam-idaho-1976))
+
 ### `GRID-036` — refinery_upset_response (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not open bottom-outlet flow through a feed preheat exchanger during an unexplained tower high-pressure event before confirming liquid inventory inside the tower.
 - **WHEN:** Responding to unexplained high pressure in an overfilled hydrocarbon tower where bottom liquid is significantly hotter than incoming feed and shares a heat exchanger with the feed line.
@@ -160,6 +196,18 @@
 - **WHEN:** Designing fire protection, gas detection, and emergency responder entry protocols for containerized lithium-ion BESS units
 - **WHY:** Clean-agent gases extinguish open flame by oxygen/heat displacement without cooling the cells, allowing silent thermal runaway to pump flammable pyrolysis gas into a sealed enclosure that detonates as a backdraft deflagration the moment responders open the door.
 - **PROOF:** DNV GL & UL FSRI reports on the April 19, 2019 APS McMicken BESS explosion (Surprise, AZ): Novec 1230 failed to halt cell thermal runaway; combustible gases accumulated for ~3 hours until opening the door admitted oxygen and triggered a violent deflagration injuring firefighters. ([source](https://www.nfpa.org/news-blogs-and-articles/nfpa-journal/2021/07/26/ess))
+
+### `GRID-189` — inverter_lvrt_fault_counting (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER approve inverter-based wind farm grid registrations with undisclosed repetitive Low-Voltage Ride-Through (LVRT) fault-count trip thresholds
+- **WHEN:** Connecting utility-scale wind or inverter-based generation where storm corridors can produce multiple auto-reclose faults within 2-30 minutes
+- **WHY:** Turbines successfully ride through individual voltage dips and then simultaneously disconnect or zero output once an unmodeled rolling LVRT counter expires, converting a credible line fault into an unmodeled multi-hundred-MW generation loss.
+- **PROOF:** AEMO Update Report - Black System Event in South Australia on 28 September 2016 (Oct 19, 2016; 5 faults in 88s caused 6 voltage dips; 9 of 13 wind farms dropped 445 MW; Group A 507 MW tripped at 16:18:08.8 on 2-in-2-min limit, Group B 372 MW at 16:18:15.1 on 5-in-30-min limit; settings omitted from NEM models) ([source](http://pfbach.dk/firma_pfb/references/aemo_sa_blackout_update_report_19_october_2016.pdf))
+
+### `GRID-205` — pumped_storage_controls (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT apply PLC software offsets to mask displaced level-sensor readings or wire backup overfill probes in dual-sensor AND logic above the lowest settled parapet elevation.
+- **WHEN:** Submerged HDPE transducer conduits detach after liner work and operators apply PLC level offsets while mounting two backup Warrick probes in series above rim low spots.
+- **WHY:** Dislodged pressure conduits under-read hydrostatic head, while wiring backup probes in AND logic above settled parapet points ensures pumps keep running past actual overtopping—turning a sensor-mounting defect into an unarrested perimeter dike failure.
+- **PROOF:** Taum Sauk Upper Reservoir, Dec 14, 2005 (FERC No. P-2277 Investigation 2006; ASDSO): after a Sept 25 near-overtopping from detached HDPE conduits, AmerenUE programmed a PLC level offset and set backup Warrick probes above the northwest rim low point requiring both probes to trip, causing a 05:09 AM breach dumping 4,300 acre-ft in 25 min at 273,000 cfs ($1B damage). ([source](https://damfailures.org/case-study/taum-sauk-dam-missouri-2005))
 
 ### `GRID-002` — cascading_failure_interaction_graphs (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** Do not restrict cascading-failure interaction analysis solely to physically adjacent components or static physical topology models.
@@ -352,6 +400,24 @@
 - **WHEN:** When developing and simulating NERC EOP-005 black-start cranking paths from isolated restoration units.
 - **WHY:** Open-ended HV lines inject large leading capacitive charging MVARs (Ferranti effect); that leading armature current directly magnetizes the synchronous rotor field in positive feedback, driving terminal voltage uncontrollably upward even when the AVR drives field current to zero or negative limits, triggering instantaneous 59 overvoltage or 24 V/Hz trips and aborting black start.
 - **PROOF:** CIGRE SC C4/B5 and NERC EOP-005 restoration analyses show uncompensated line-charging MVARs cause synchronous generator self-excitation where AVR buck capability is overwhelmed, requiring shunt reactors and staged energizing. ([source](https://electra.cigre.org/312-october-2020/technical-brochures/protection-and-automation-issues-of-islanded-systems-during-system-restoration-black-start.html))
+
+### `GRID-190` — hvdc_inertia_and_frequency_response (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER credit non-grid-forming HVDC interconnectors with synthetic inertia or automatic AC frequency support during synchronous-link separation events
+- **WHEN:** Evaluating frequency stability and contingency reserves for a sub-grid connected via both AC tie lines and line-commutated or fixed-power HVDC links
+- **WHY:** Standard HVDC links hold scheduled power transfer regardless of AC frequency excursions, providing zero inertial damping or primary frequency response if the parallel AC interconnector trips and islands the region.
+- **PROOF:** AEMO Update Report - Black System Event in South Australia on 28 September 2016 (Oct 19, 2016; Murraylink DC interconnector stayed connected through all 6 voltage disturbances but supplied zero inertia or frequency response when Heywood AC interconnector tripped at 16:18:15.8 losing 900 MW) ([source](http://pfbach.dk/firma_pfb/references/aemo_sa_blackout_update_report_19_october_2016.pdf))
+
+### `GRID-195` — ufls_relay_frequency_tolerance (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER allow uncalibrated UFLS relay frequency tolerances up to 0.15 Hz across interconnected TSOs near the Stage-1 load-shedding threshold
+- **WHEN:** Under-frequency arrest settles right on the nominal first-stage load-shedding setpoint across a multi-country synchronous grid
+- **WHY:** Legacy frequency relays with wide measurement tolerances either fail to trip or over-trip asymmetrically across borders, producing up to 6x regional disparity in shed load and severe post-arrest tie-line power swings.
+- **PROOF:** UCTE Final Report - System Disturbance on 4 November 2006 (Jan 30, 2007; Western area lost 8,940 MW import and plunged to ~49.0 Hz in 8s; relay measurement tolerances of 0.005 Hz to 0.15 Hz caused actual shed load to vary from 3% in Netherlands to 19% in Portugal, totaling 17,000 MW load + 1,600 MW pump shed) ([source](https://eepublicdownloads.entsoe.eu/clean-documents/pre2015/publications/ce/otherreports/Final-Report-20070130.pdf))
+
+### `GRID-203` — gravity_dam_uplift (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT raise the crest height of a concrete gravity dam during construction without proportionally widening its base and extending uplift-relief wells across both abutments.
+- **WHEN:** Field changes add crest elevation without base widening, omit foundation grouting and hillside cutoff trenches, and limit uplift wells to the central riverbed section.
+- **WHY:** Higher hydrostatic head increases overturning moment cubically while ungrouted abutment rock transmits full reservoir pressure under the base per Darcy's Law; unvented hydraulic uplift reduces effective concrete weight until abutment blocks float and shear out.
+- **PROOF:** St. Francis Dam, March 12, 1928 (ASDSO / Geo-Institute): heightened to 205 ft during construction without widening its base, with zero grout curtain and only ten 2-in uplift wells beneath the central 120 ft of a 661-ft crest (leaving 270 ft per abutment undrained), Block 35 ruptured at 11:57 PM, killing ~425-450 people. ([source](https://damfailures.org/case-study/st-francis-dam-california-1928))
 
 ### `GRID-137` — synchroscope_breaker_closing (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** DO NOT close a synchronization breaker merely because the synchroscope needle passes straight up while still rotating.
@@ -587,6 +653,66 @@
 - **WHY:** Pre-standard indoor halls pack tens of thousands of high-energy modules into a single uncompartmentalized volume lacking propagation separation and deflagration venting, allowing one cell fault to cascade across the entire building.
 - **PROOF:** WECC and CPUC GESS reviews following the January 16, 2025 Vistra Moss Landing Phase 1 fire (~100,000 modules, ~55% damaged): legacy pre-NFPA 855 design prompted industry-wide retroactive evaluation and CPUC auditing of BESS suppression, SOC, and containment protocols. ([source](https://www.wecc.org/sites/default/files/documents/progress_report/2025/Moss%20Landing%20BESS%20Fire%20Report%20Final%2012.22.25.pdf))
 
+### `GRID-185` — reactive_power_reserve_testing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume rated generator reactive power (VAR) capability is deliverable in emergencies if normal-condition tests were skipped to avoid overvoltage
+- **WHEN:** Planning or operating a reactive-power-constrained load pocket with non-utility generators whose maximum VAR output has not been field-verified
+- **WHY:** Excitation limiters, auxiliary bus voltage constraints, and unverified generator-owner contracts conceal unavailable dynamic VAR reserves under normal load, leaving operators blind to sudden voltage collapse during N-1 contingencies.
+- **PROOF:** U.S.-Canada Power System Outage Task Force Final Report & Implementation Report (Aug 14, 2003 Northeast Blackout; Northern Ohio reactive shortage; R15.A.4 noted large FirstEnergy units could not be tested to max VAR limits without exceeding voltage limits) ([source](https://www.energy.gov/oe/articles/blackout-2003-blackout-final-implementation-report))
+
+### `GRID-186` — cold_weather_generator_derating (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a generating unit's stated ambient design temperature as a safe cold-weather operating floor without component-level wind-chill protection
+- **WHEN:** Forecasted cold fronts combine freezing precipitation and sustained winds within or near a plant's nominal ambient rating
+- **WHY:** Exposed uninsulated sensing lines, pressure transmitters, and wet auxiliary piping freeze rapidly under wind chill above nameplate ambient thresholds, tripping entire multi-hundred-megawatt units via false instrumentation signals.
+- **PROOF:** FERC-NERC-Regional Entity Final Report on February 2021 Cold Weather Outages (Winter Storm Uri, Nov 16, 2021 release; 81% of freeze-related generating unit outages occurred at temperatures above the units' stated ambient design temperatures) ([source](https://www.spp.org/documents/66475/ferc%20nerc%20memo%20freeze%20release%20final%20111621.pdf))
+
+### `GRID-187` — generator_auxiliary_winterization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER defer freeze protection on minor plant sensing and auxiliary components while assuming major turbine/boiler enclosures ensure winter readiness
+- **WHEN:** Auditing thermal or wind generation fleet readiness ahead of seasonal cold-weather reliability assessments
+- **WHY:** Over two-thirds of cold-weather unit trips originate in just a handful of small exposed auxiliary components (sensing lines, valves, transmitters, wind-turbine blades/controls) whose failure forces automatic protective shutdown of intact primary machinery.
+- **PROOF:** FERC-NERC-Regional Entity Final Report on February 2021 Cold Weather Outages (Nov 16, 2021; freezing [44.2%] and fuel issues [31.4%] caused 75.6% of outages; protecting just 4 component types could have cut outages 67% in ERCOT, 47% in SPP, 55% in MISO South) ([source](https://www.spp.org/documents/66475/ferc%20nerc%20memo%20freeze%20release%20final%20111621.pdf))
+
+### `GRID-191` — inter_tso_tie_line_protection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER operate an inter-TSO EHV tie line without exchanging and aligning both terminals' distance/overcurrent protection trip settings against operator alarms
+- **WHEN:** High cross-border power flows push tie lines near thermal limits between neighboring Transmission System Operators
+- **WHY:** When one TSO's control-room alarm (2,000 A) sits almost on top of the neighboring TSO's automatic protection trip (2,100 A), a routine 50-67 A flow fluctuation trips the tie line before dispatchers recognize an emergency.
+- **PROOF:** UCTE Final Report - System Disturbance on 4 November 2006 (Jan 30, 2007; on 380 kV Landesbergen-Wehrendorf tie, E.ON Netz alarm threshold was 2,000 A while RWE TSO protection trip at Wehrendorf was 2,100 A; RWE warned of 1,795 A safety limit at 21:41 CET) ([source](https://eepublicdownloads.entsoe.eu/clean-documents/pre2015/publications/ce/otherreports/Final-Report-20070130.pdf))
+
+### `GRID-193` — day_ahead_congestion_forecast_coordination (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER advance planned EHV double-circuit line outages past Day-Ahead firm capacity cutoffs while omitting the outage from regional DACF forecast files
+- **WHEN:** External parties (e.g., shipyards or construction) request advancing a scheduled EHV transmission outage into an earlier evening peak or high-wind window
+- **WHY:** Neighboring TSOs cannot reduce day-ahead cross-border exchange schedules after market firm-capacity deadlines pass, leaving unmodeled loop flows to violate N-1 security across adjacent grids without online contingency visibility.
+- **PROOF:** UCTE Final Report - System Disturbance on 4 November 2006 (Jan 30, 2007; E.ON Netz moved 380 kV Conneforde-Diele outage 3h early to 21:38/21:39 Nov 4 after 08:00 D-1 capacity cutoff, omitted it from Nov 3 18:00 DACF file, and lacked automatic online N-1 contingency analysis in Lehrte SCADA/EMS) ([source](https://eepublicdownloads.entsoe.eu/clean-documents/pre2015/publications/ce/otherreports/Final-Report-20070130.pdf))
+
+### `GRID-194` — distributed_generation_reconnection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow distribution-connected wind and CHP generators to auto-reconnect solely on local frequency thresholds without TSO release during system splits
+- **WHEN:** An interconnected grid splits into an over-frequency generation-surplus island with limited TSO telemetry over distribution-connected generators
+- **WHY:** As over-frequency momentarily settles toward nominal, uncoordinated auto-reconnection timers dump gigawatts of wind/CHP generation back into an already-surplus island where thermal units are at minimum load, overloading cross-border transformers.
+- **PROOF:** UCTE Final Report - System Disturbance on 4 November 2006 (Jan 30, 2007; North-East island spiked to 51.4 Hz at 22:10; starting 22:13 windmills in Germany/Austria auto-reconnected as frequency eased to 50.3 Hz, driving frequency back to 50.45 Hz and overloading Poland's Krajnik 400/220 kV transformer to 147%) ([source](https://eepublicdownloads.entsoe.eu/clean-documents/pre2015/publications/ce/otherreports/Final-Report-20070130.pdf))
+
+### `GRID-198` — francis_turbine_fatigue (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT return a welded Francis hydro runner to load-regulating service across forbidden transition power bands without dynamic rotor rebalancing and stud ultrasonic inspection.
+- **WHEN:** Runner blades undergo weld repairs for cavitation pitting (up to 12 mm deep) and bearing vibration rises to 0.15 mm post-repair before climbing past 4x peer-unit levels.
+- **WHY:** Residual rotor unbalance couples with intense hydraulic pressure pulsations and water strokes inside non-recommended Band II (265-570 MW at 212 m head), driving high-cycle fatigue through head-cover hold-down studs until instantaneous overload unzipping ejects the rotating assembly.
+- **PROOF:** Sayano-Shushenskaya Hydroelectric Station Unit 2, Aug 17, 2009 (Rostekhnadzor / Sedmak & Veg 2012): operating at 475 MW (256 m3/s) with 0.84 mm bearing vibration (>4x limit), 41 of 49 recovered 80-mm cover studs showed fatigue cracks (8 >90% cross-section, 6 missing nuts), ejecting the turbine cover, flooding 9 of 10 units, and killing 75-76 workers. ([source](http://divk.inovacionicentar.rs/ivk/ivk12/099-IVK2-2012-TS-EV.pdf))
+
+### `GRID-199` — francis_turbine_fatigue (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER execute repeated rapid load swings or unscheduled shutdowns through a high-pulsation hydro power band while vibration registers on plant seismic instruments.
+- **WHEN:** An electro-hydraulic governor repeatedly ramps unit output between 100-200 MW and 600 MW across a prohibited mid-load band while station seismographs record turbine shaking.
+- **WHY:** Repeatedly traversing the cavitation transition band under ~212 m head subjects runner and wicket gates to vertical hydraulic thrust spikes that push the rotor upward against an already fatigued head cover, triggering sudden fastener rupture during shutdown attempts.
+- **PROOF:** Sayano-Shushenskaya Unit 2, Aug 16-17, 2009 (Sedmak & Veg 2012): after Jan-Mar 2009 installation of a new electro-hydraulic speed regulator, overnight load cycling (600 MW to 100-200 MW at 20:30, 600 MW at 03:00, 200 MW at 03:30, 600 MW at 03:45) produced seismic-registered vibrations and upward rotor thrust that ruptured the 80-stud cover at 08:13. ([source](http://divk.inovacionicentar.rs/ivk/ivk12/099-IVK2-2012-TS-EV.pdf))
+
+### `GRID-201` — spillway_chute_hydraulics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER place single-layer chute slab rebar and joint dowels together near the top surface over uncleaned clayey rock, nor normalize recurring drain flows via surface patches.
+- **WHEN:** Chute slabs crack immediately after construction above drains, repair patches delaminate within 1-2 years, and collector outfalls discharge even when spillway gates are shut.
+- **WHY:** Co-locating top rebar and dowels with 6-in aggregate creates a shallow delamination plane; chronic slab leakage erodes underlying clayey fines into shallow voids and corrodes rebar and anchors across cracks while cosmetic patches mask structural capacity loss until explosive uplift.
+- **PROOF:** Oroville Dam Service Spillway, 1969-2017 (IFT Report Jan 2018, pp. 15-17, 34-37): up to 50% of weathered foundation had "compacted clayey fines" left in place, No. 5 joint dowels sat directly below the single top rebar mat with 6-in aggregate, and repeated 1-2 year patch failures preceded the Feb 7, 2017 slab uplift. ([source](http://npdp.stanford.edu/sites/default/files/other_materials/independent_forensic_team_report_final_01-05-18_-_copy.pdf))
+
+### `GRID-206` — pumped_storage_controls (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT operate an uncompacted dumped-rockfill pumped-storage dike lacking an emergency spillway without periodic crest-settlement surveys tied directly to pump-cutoff setpoints.
+- **WHEN:** Forty years of differential settlement lowers sections of a concrete parapet wall atop dumped rockfill protected only by a 3-ft outboard concrete footing.
+- **WHY:** As overtopping head rises over the broad-crested parapet, the falling water nappe trajectory shifts outward beyond the narrow 3-ft footing directly onto exposed uncompacted rockfill, rapidly eroding and breaching the entire dike wall.
+- **PROOF:** Taum Sauk Upper Reservoir, Dec 14, 2005 (FERC Report 2006; ASDSO): built of dumped uncompacted rockfill (90-ft dike + 10-ft parapet, 6,562-ft perimeter, zero spillway), differential settlement at the northwest rim let rising nappe flow clear the 3-ft outboard footing at 05:09 AM, unzipping a 656-ft breach in 25 minutes. ([source](https://damsafety.org/reference/taum-sauk-upper-dam-breach-ferc-no-p-2277-technical-reasons-breach-december-14-2005))
+
 ### `GRID-158` — nde_inspection_degradation_masking (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER defer bare-metal inspection and cleaning of reactor-vessel head penetration annuli when crusty white flange deposits obscure nozzle-to-head welds.
 - **WHEN:** Conducting PWR outage walkdowns and Boric Acid Corrosion Control (BACC) inspections on insulated RPV heads.
@@ -599,7 +725,13 @@
 - **WHY:** Fire-damaged modules retain substantial stranded electrical and chemical energy behind compromised separators; mechanical disturbance, moisture shifts, or residual faults can trigger delayed short-circuits and flare-ups months into remediation.
 - **PROOF:** EPA Region 9 and Moss Landing response records for the Jan 16, 2025 Vistra fire: remediation required submerging tens of thousands of still-charged damaged modules in controlled saltwater baths to de-energize them, yet a cleanup flare-up still occurred in September 2026. ([source](https://www.mosslandingresponse.com/))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+### `GRID-202` — unlined_emergency_spillway (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT cap damaged service spillway releases to spare downstream powerhouse assets if doing so forces overflow onto an untested, unarmored emergency spillway hillside.
+- **WHEN:** Operators limit service spillway discharge to hold tailwater below powerhouse flooding levels while rising reservoir inflow approaches an unlined emergency ogee weir.
+- **WHY:** Access roads and hillside gullies concentrate even <10% of design flow into erodible shear zones; at low head, the falling nappe hugs the rock face and generates intense backroller scour at knickpoints, driving rapid headcutting toward the weir apron much faster than high-flow tractive scour.
+- **PROOF:** Oroville Dam Emergency Spillway, Feb 11-12, 2017 (IFT Report Jan 2018, pp. S-2, 39-41; ASDSO): 36 hours of overflow peaking at just 12,500 cfs (1.6 ft depth, ~3% of the 350,000 cfs design capacity) caused rapid headcut erosion toward the short ogee crest apron, forcing evacuation of ~188,000 people. ([source](https://damsafety.org/reference/dam-failure-case-study-oroville-dam-california-2017))
+
+## Tier A — Empirical Failure Modes & Postmortems (24)
 
 ### `GRID-061` — n_minus_1_load_monotonicity (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** DO NOT assume large-blackout cascading failure risk increases monotonically with system load level, even in N-1 secure grids.
@@ -618,6 +750,12 @@
 - **WHEN:** Calculating contingency reserves and N-1 protection margins in grids with high penetrations of inverter-based generation
 - **WHY:** Correlated inverter-control responses across geographically dispersed solar plants can multiply a single localized fault by more than 8x within seconds, exhausting conventional single-contingency reserves and forcing emergency customer load shedding if a second fault occurs.
 - **PROOF:** Practical Engineering ("Connecting Solar to the Grid is Harder Than You Think") showing how the 300 MW Odessa lightning arrestor failure multiplied into a 2,500 MW loss (~5% of Texas demand) that nearly breached ERCOT's Resource Loss Protection Criteria. ([source](https://www.youtube.com/watch?v=7G4ipM2qjfw))
+
+### `GRID-196` — geomagnetic_induced_current_svc_protection (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:spice_ee_sim`)
+- **DON'T:** NEVER expose Static Var Compensators (SVCs) with harmonic-sensitive protection to unmitigated GIC half-cycle saturation on long EHV transmission corridors
+- **WHEN:** Severe solar-induced geomagnetic storms drive quasi-DC geomagnetically induced currents through grounded EHV transformer neutrals on long lines
+- **WHY:** Half-cycle transformer core saturation injects harmonics and absorbs massive reactive power, tripping the very SVCs relied upon to hold corridor voltage and causing rapid voltage collapse and angular instability across parallel lines.
+- **PROOF:** Australian Bureau of Meteorology Space Weather Services - Power Failure in Canada During 1989 (March 13, 1989 Hydro-Québec storm at 2:45 a.m.; transformer saturation tripped SVCs at Chibougamau and La Vérendrye, triggering voltage oscillations that tripped 5 James Bay 735 kV lines, losing 9,450 MW of 21,350 MW load in seconds) ([source](https://www.sws.bom.gov.au/Educational/1/3/12))
 
 ### `GRID-056` — adversarial_substation_hardening (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:z3_smt`)
 - **DON'T:** NEVER rely on deterministic load-based (DLB) station hardening against adaptive adversaries even when it matches minimax performance on average.
@@ -720,6 +858,12 @@
 - **WHEN:** Developing, insuring, and operating large-scale lithium-ion Battery Energy Storage Systems (100+ MW / MWh) in dense indoor or multi-building enclosures.
 - **WHY:** Thermal runaway fires damage adjacent modules while leaving stranded residual electrical energy that can re-ignite during remediation over a year later—causing underwriters to hike premiums, pull capacity, and mandate costly NFPA 855 separation and off-gas detection retrofits.
 - **PROOF:** Vistra's 300 MW / 1,200 MWh Moss Landing BESS suffered a January 2025 fire damaging ~55% of modules and a September 2026 flare-up during demolition/remediation, tightening BESS property insurance markets around NFPA 855 compliance and stranded-energy risks. ([source](https://fireprotectionunlocked.com/article-moss-landing-again.html))
+
+### `GRID-188` — market_scarcity_reliability_alignment (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on energy-only scarcity price caps without enforceable capacity/weatherization obligations to guarantee physical cold-weather survival
+- **WHEN:** Designing wholesale electricity market incentives for extreme multi-day weather contingencies in isolated interconnections
+- **WHY:** Without non-performance penalties or capacity obligations, extreme scarcity price spikes reward surviving capacity during shortages rather than funding pre-event capital winterization, leaving aggregate generation vulnerable to correlated weather collapse.
+- **PROOF:** McCullough Research Review of FERC/NERC Feb 2021 ERCOT Blackouts (Oct 18, 2021; ERCOT administratively held $9,000/MWh scarcity pricing ~300x normal on Feb 15, 2021 during rolling blackouts; Granger causality showed rolling blackouts caused gas production & gas-plant drops at 99% significance) ([source](https://www.mresearch.com/wp-content/uploads/FERC-NERC-Feb-2021-Grid-Operations-Presentation-38-RM.pdf))
 
 ### `GRID-143` — dcfc_copper_vandalism (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT budget EV fast-charging maintenance solely around normal wear-and-tear while deploying exposed, unmonitored heavy-gauge or liquid-cooled copper cables in open 24/7 parking lots.

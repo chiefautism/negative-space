@@ -1,9 +1,9 @@
-# Social Dynamics, Dating & Relations (`107` walls · `0` code-provable [0.0%] · `107` informal-only · `12` Diamond S3)
+# Social Dynamics, Dating & Relations (`117` walls · `0` code-provable [0.0%] · `117` informal-only · `15` Diamond S3)
 
 > Attraction/trust killers, Gottman/reactance/limerence/attachment & calibration  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (30)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
 
 ### `SOCIAL-118` — prenup_res_judicata (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT wait until after a final divorce decree enters to file a separate lawsuit against a spouse for breaching a prenuptial agreement's waivers.
@@ -28,6 +28,12 @@
 - **WHEN:** When trying to win devotion by absorbing all relationship effort and declining partner contributions
 - **WHY:** Human fairness norms penalize imbalance in both directions: the underbenefited giver accumulates anger and resentment, while the overbenefited recipient experiences guilt, awkwardness, and unearned discomfort that drives distancing or artificial equity restoration.
 - **PROOF:** Walster, Walster, & Berscheid (1970s Equity Theory) established distress in both underbenefited and overbenefited partners; Van Yperen & Buunk (1990) further confirmed that underbenefited imbalance inflicts the steepest drop in relationship satisfaction. ([source](https://clarkrelationshiplab.yale.edu/sites/default/files/files/Ellen%20Berscheid%2C%20Elaine%20Hatfield%2C%20and%20the%20emergence%20of%20relationship%20science.pdf))
+
+### `SOCIAL-227` — mate_preference_calibration (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER calibrate your dating strategy or partner targeting around what people explicitly claim they prioritize on stated-preference checklists
+- **WHEN:** When interpreting self-reported partner ideals ('I only date X' or survey weights) versus predicting live face-to-face romantic initiation
+- **WHY:** Stated preferences measured in cool rationality reflect culturally plausible a priori theories rather than introspective access to hot-state romantic desire; across live encounters, stated weights load on an orthogonal factor from actual in vivo chemistry and second-date decisions.
+- **PROOF:** Eastwick & Finkel (2008, JPSP 94(2):245-264) tracked 163 Northwestern speed-daters across 9–13 4-min dates each and 10 follow-up waves over 30 days: out of 72 correlations between stated preferences and individual in vivo regression Bs for desire, chemistry, and yessing, only 2 were positive-significant (and 1 negative-significant), while factor analyses yielded near-zero correlations between stated and in vivo factors (r=.01 physical, r=.09 earning, r=.02 personable). ([source](https://faculty.wcas.northwestern.edu/eli-finkel/documents/EastwickFinkel2008_JPSP.pdf))
 
 ### `SOCIAL-201` — marital_dissolution_physiology (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER settle for a polite 1:1 ratio of positives to negatives during couple conflict assuming emotional parity equals stability
@@ -64,6 +70,18 @@
 - **WHEN:** When a romantic partner faces an acute high-stakes stressor such as a major exam or deadline
 - **WHY:** Explicitly visible support imposes hidden relational costs—signaling to the recipient that they are incompetent, creating felt indebtedness, and amplifying self-perception as a burden—whereas subtle support delivered outside conscious framing reduces distress without ego threat.
 - **PROOF:** Bolger, Zuckerman, & Kessler (2000, Journal of Personality and Social Psychology, 79(6), 953-961) showed in a daily-diary bar-exam couples study that overt received support often failed or worsened adjustment, whereas invisible support significantly reduced anxiety and depression. ([source](https://pubmed.ncbi.nlm.nih.gov/11138764/))
+
+### `SOCIAL-224` — early_self_disclosure (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER front-load exhaustive trait lists or unfiltered biographical detail on profiles and first dates assuming more knowledge builds liking
+- **WHEN:** During pre-date profile crafting, early texting, or first-date self-disclosure before strong mutual rapport is established
+- **WHY:** Lacking information (ambiguity) activates person-positivity bias and assumed similarity, whereas adding traits raises the odds of hitting an early dissimilarity trigger; once a single dissimilarity is encountered, it shifts how subsequent traits are interpreted, driving a dissimilarity cascade that lowers liking.
+- **PROOF:** Norton, Frost, & Ariely (2007, JPSP 92(1):97-105) found 88% of MIT undergraduates (N=49, p<.001) and 81% of online daters (N=294, p<.001) wrongly intuited that knowing more traits increases liking; in Study 2 (N=76) randomly showing 4–10 positively valenced traits (M=6.91/10) reduced liking (r=-.23, p=.05), and in Study 3 (N=304) percentage of shared traits mediated the drop (Sobel Z=2.73, p<.01). ([source](https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_Less%20is%20more%20The%20lure%20of%20ambiguity_26f23155-6eb1-485c-9132-2e084822cd96.pdf))
+
+### `SOCIAL-228` — status_vs_attraction_calibration (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT over-index on earning/status displays for women while neglecting physical/personable presence, nor assume women discount looks in vivo
+- **WHEN:** During live 4-minute to 30-day early romantic initiation when deciding whether to lead with career credentials versus physical presentation and warmth
+- **WHY:** Classic stated sex differences vanish in live face-to-face encounters because hot affective arousal and partner-specific uncertainty override cool cognitive templates; in vivo physical attractiveness and personableness drive initiation roughly twice as strongly as earning prospects for both sexes.
+- **PROOF:** Eastwick & Finkel (2008, JPSP, N=163 speed-daters, 206 matches, 143 write-ins) replicated stated sex gaps pre-event (looks d=-.71 ideal, earning d=.57 ideal), yet across 17 live initiation DVs meta-analyzed correlations showed zero sex difference for physical attractiveness (men r=.43, women r=.46; sex diff r=.03, p=.673), personable (men r=.29, women r=.32; p=.714), or earning prospects (men r=.19, women r=.16; p=.480), with hometown log-income showing no positive female effect and slight male disliking (r=-.08). ([source](https://faculty.wcas.northwestern.edu/eli-finkel/documents/EastwickFinkel2008_JPSP.pdf))
 
 ### `SOCIAL-113` — prenup_execution_timing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume executing a prenuptial agreement 10 days before a wedding invalidates the contract or guarantees an evidentiary hearing on duress.
@@ -184,6 +202,48 @@
 - **WHEN:** When intentionally withholding over-eagerness in early dating interactions
 - **WHY:** Positive uncertainty only elevates attraction when the plausible ceiling is high liking; signaling unambiguously tepid or average regard triggers negative evaluation rather than intriguing mystery, collapsing attraction below baseline.
 - **PROOF:** In Whitchurch, Wilson, & Gilbert (2011, Psychological Science, n=47), while Uncertain high/average liking yielded +0.57 (SD=0.44) attraction, the Certain Average-Liking condition collapsed to -0.62 (SD=0.71) despite high thought frequency (4.63, SD=2.34). ([source](https://dtg.sites.fas.harvard.edu/Whitchurch%20et%20al%20%282011%29.pdf))
+
+### `SOCIAL-223` — attraction_pacing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT eliminate all ambiguity about your romantic interest too early by broadcasting unconditional high enthusiasm
+- **WHEN:** During initial attraction formation or post-match messaging when a prospect is still forming mental preoccupation with you
+- **WHY:** Although overt reciprocity beats lukewarm indifference, removing uncertainty prematurely terminates the intrusive cognitive-preoccupation loop—dwelling on whether the target likes you—which amplifies romantic attraction above what guaranteed high reciprocation produces.
+- **PROOF:** Whitchurch, Wilson, & Gilbert (2011, Psychological Science 22(2):172-175) tested college women viewing 4 male Facebook profiles told the men liked them a lot, liked them an average amount, or gave mixed/uncertain feedback (either a lot or average); uncertain-condition participants reported the highest romantic attraction—exceeding even the liked-a-lot condition—and reported thinking about the men the most, which mediated the attraction boost. ([source](https://pubmed.ncbi.nlm.nih.gov/21169522/))
+
+### `SOCIAL-225` — impression_ordering (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER surface polarizing, non-shared traits or discordant viewpoints as your opening trait before establishing baseline similarity
+- **WHEN:** In the opening conversational turns or first lines of a dating profile before an anchor of shared ground exists
+- **WHY:** Impression formation is path-dependent rather than symmetric averaging: encountering dissimilarity on Trait 1 alters the interpretive frame so later neutral traits are categorized as further dissimilarity, whereas late-arriving dissimilarity does not retroactively taint earlier shared traits.
+- **PROOF:** In Norton, Frost, & Ariely (2007, JPSP Study 4, N=190 MIT/Yale students) evaluating 10 sequential random traits, participants who did not share Trait 1 found significantly fewer similarities across Traits 2–10 (M=4.18 vs. M=5.45, t(188)=4.56, p<.001); Trait 1 dissimilarity predicted Traits 2–10 dissimilarity (r=.32, p<.001) significantly better than Trait 10 predicted Traits 1–9 (r=.12, p=.10; Z=1.99, p<.05). ([source](https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_Less%20is%20more%20The%20lure%20of%20ambiguity_26f23155-6eb1-485c-9132-2e084822cd96.pdf))
+
+### `SOCIAL-226` — online_to_offline_transition (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT prolong pre-date text-only acquaintance expecting inflated pre-date excitement to survive a high-bandwidth first meeting
+- **WHEN:** Between online matching and the first in-person date, especially when calibrating for female post-date screening asymmetry
+- **WHY:** Pre-date ambiguity inflates similarity and liking expectations regardless of prior dating volume, so transitioning to high-bandwidth in-person reality triggers an asymmetric negativity/screening drop—steepest among women—as disconfirming cues replace projected similarity.
+- **PROOF:** In Norton, Frost, & Ariely (2007, JPSP Study 5, N=118 online daters), post-date knowledge rose (M=5.10 to 5.87, F(1,114)=6.14, p<.02) while liking plunged (M=7.08 to 5.13, F(1,114)=17.60, p<.001) and perceived similarity fell (M=6.22 to 5.23, p<.03); women's liking dropped from M=7.02 to 4.50 vs. men's 7.13 to 6.20 (p=.056), and prior dating count tempered post-date expectations (r=-.45, p<.001) but not pre-first-date expectations (r=.04, p=.77). ([source](https://www.hbs.edu/ris/Publication%20Files/Norton_Michael_Less%20is%20more%20The%20lure%20of%20ambiguity_26f23155-6eb1-485c-9132-2e084822cd96.pdf))
+
+### `SOCIAL-229` — status_asymmetry (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT intentionally downplay or self-handicap attractiveness, ambition, or warmth out of fear that outscoring a prospect triggers rejection
+- **WHEN:** During early evaluation when one party stands higher than the other on attractiveness, career prospects, or social warmth
+- **WHY:** Contrary to matching-hypothesis fears that prospects recoil from partners who exceed their own self-ratings, live speed-daters exhibit monotonic positive attraction slopes whether they score above or below a target on every tested trait, with zero rejection penalty for outshining a partner.
+- **PROOF:** In Eastwick & Finkel (2008, JPSP, N=163 speed-daters), splitting all 9 regressions (desire, chemistry, yessing across 3 traits) into SelfChar > PartnerChar and SelfChar < PartnerChar showed all 18 gamma_2 slopes were positive and significant (all ts>2.68), proving participants never penalized partners who exceeded them on attractiveness, earning prospects, or personableness. ([source](https://faculty.wcas.northwestern.edu/eli-finkel/documents/EastwickFinkel2008_JPSP.pdf))
+
+### `SOCIAL-230` — post_match_pacing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat a woman's reluctance to initiate post-match contact as disinterest, nor equate male initiation eagerness with high hangout enjoyment
+- **WHEN:** In the 48-hour to 30-day post-match messaging window when gauging mutual romantic interest from who texts or plans first
+- **WHY:** Behavioral initiation scripts diverge by sex after matching: men disproportionately initiate contact with attractive matches without corresponding jumps in hangout enjoyment, whereas women show strong enjoyment and desire for attractive matches while remaining less likely to initiate outreach.
+- **PROOF:** In Eastwick & Finkel (2008, JPSP Table 2, N=163 across 10 follow-up waves), physical attractiveness strongly predicted date initiation for men (B=.35, p<.001) but not women (B=.10, ns), yet significantly predicted date enjoyment for women (B=.22, p<.001) twice as strongly as men (B=.11, p<.10), and women's casual/one-night-stand interest (B=.28, p<.001 vs. men B=-.07). ([source](https://faculty.wcas.northwestern.edu/eli-finkel/documents/EastwickFinkel2008_JPSP.pdf))
+
+### `SOCIAL-231` — conversational_responsiveness (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on 'interview-style' full-switch questions that jump to unrelated topics instead of follow-up questions anchored in the prior turn
+- **WHEN:** During early dates or networking dialogues when trying to keep conversation flowing by asking many questions
+- **WHY:** Not all questions signal attentiveness: full-switch questions ignore what the partner just disclosed and sharply degrade perceived responsiveness, whereas follow-up questions prove comprehension of the prior turn and uniquely drive liking and second-date conversion.
+- **PROOF:** In Huang et al. (2017, JPSP Table 3, N=368 transcripts), follow-up question rate positively predicted coded responsiveness (B=1.92, p<.005) and partner liking (B=.89, p<.05), whereas full-switch question rate cut responsiveness (B=-2.83, p<.005); in Study 3 speed-dating (N=110 daters, 1,961 dates), an 8% higher follow-up rate predicted +1 extra second-date 'yes' per 20 dates (B=.24, p<.05), while full-switch, mirror, and intro questions had null effects. ([source](https://www.hbs.edu/ris/Publication%20Files/Huang%20et%20al%202017_6945bc5e-3b3e-4c0a-addd-254c9e603c60.pdf))
+
+### `SOCIAL-232` — conversational_asymmetry (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT mirror or throttle your own follow-up curiosity down to match a low-question partner's conversational baseline
+- **WHEN:** When paired with a reserved or low-inquiry partner in early-stage conversations where matching their question rate feels balanced
+- **WHY:** Conversational liking does not depend on matching or mismatching question counts between dyad members; responsiveness operates asymmetrically per partner, so cutting your inquiry to match a quiet partner forfeits the independent liking lift your own questions generate.
+- **PROOF:** In Huang et al. (2017, JPSP Study 2A, N=338 / 169 dyads in a 2x2 independent manipulation), the own-condition x partner-condition interaction on liking was null (beta=.11, SE=.22, t(166)=.49, p=.628): high question-askers earned higher liking whether their partner asked many questions (6.05 vs. 5.87) or few questions (5.98 vs. 5.69). ([source](https://www.hbs.edu/ris/Publication%20Files/Huang%20et%20al%202017_6945bc5e-3b3e-4c0a-addd-254c9e603c60.pdf))
 
 ## Tier A — Empirical Failure Modes & Postmortems (13)
 

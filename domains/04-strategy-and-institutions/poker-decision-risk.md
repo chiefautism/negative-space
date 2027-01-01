@@ -1,9 +1,9 @@
-# Poker, Betting & Tail Risk (`77` walls · `39` code-provable [50.6%] · `38` informal-only · `16` Diamond S3)
+# Poker, Betting & Tail Risk (`83` walls · `39` code-provable [47.0%] · `44` informal-only · `18` Diamond S3)
 
 > Tilt, Martingale ruin, reverse implied odds, non-ergodicity & resulting  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (19)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (23)
 
 ### `RISK-066` — strict_local_martingale_bsde (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER assume uniqueness of BSDE pricing or quasi-linear PDE viscosity solutions when the driving local martingale lacks a Lyapunov function.
@@ -58,6 +58,18 @@
 - **WHEN:** Disclosing independent appraisals, reserve surveys, or audit reports prior to sealed-bid or open-outcry common-value auctions
 - **WHY:** Standard Milgrom-Weber linkage theory assumes equilibrium bid shading; when bidders still suffer from the winner's curse, accurate public signals compress valuation dispersion and shrink the extreme optimistic errors that previously inflated winning bids, reducing seller proceeds.
 - **PROOF:** Kagel & Levin (1986, American Economic Review 76(5):894-920; Encyclopedia summary): public information correlated with true common value raises seller revenue in first-price sealed-bid and English auctions for experienced bidders without a winner's curse, but contrary to standard theory lowers seller revenue when less experienced bidders still suffer the curse. ([source](https://www.asc.ohio-state.edu/kagel.4/Encyclopedia_SS.pdf))
+
+### `RISK-139` — nfl_draft_surplus_pricing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER price NFL draft-pick trades using steep legacy trade charts that assume near-certain scout discrimination
+- **WHEN:** When a front office cites Jimmy Johnson-style exponential trade charts to justify trading up in Round 1 for a targeted prospect
+- **WHY:** Scouts exhibit extreme forecasting overconfidence: because actual discrimination between adjacent picks at a position is 52%, steep exponential trade curves grossly overprice early picks relative to marginal talent separation.
+- **PROOF:** Massey & Thaler (Management Science 59(7), July 2013) proved across NFL drafts that adjacent same-position pick accuracy is only 52% (barely a coin flip), yet teams priced trades to within 1/50th of #1 pick deviation from the Jimmy Johnson Chart by 2008, valuing pick #32 at ~25% of #1 despite flat performance slopes. ([source](https://faculty.wharton.upenn.edu/wp-content/uploads/2013/08/massey---thaler---losers-curse---management-science-july-2013.pdf))
+
+### `RISK-141` — nfl_rookie_cap_arbitrage (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ignore the rookie-wage cliff after Pick 32 when calculating surplus value on early first-round selections
+- **WHEN:** When comparing the expected on-field surplus of a top-10 pick against a late-Round-1 or Pick-33+ second-round asset
+- **WHY:** Fixed rookie-cap guarantees compress top-pick upside while creating massive downside dead-cap exposure on busts; Pick #32/#33 captures nearly identical starter probability at a fraction of the salary-cap hit.
+- **PROOF:** Massey & Thaler (Management Science, July 2013) demonstrated that rookie compensation drops sharply after Pick #32 without any matching cliff in on-field performance, leaving the #1 overall pick with lower expected surplus (~1.0 baseline) and higher downside variance than late-Round-1/early-Round-2 picks (~1.2x surplus peak). ([source](https://faculty.wharton.upenn.edu/wp-content/uploads/2013/08/massey---thaler---losers-curse---management-science-july-2013.pdf))
 
 ### `RISK-132` — fractional_kelly_sizing (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT deploy full 1.0x Kelly sizing when intermediate 33% to 50% bankroll drawdowns would trigger margin calls, investor redemptions, or tilt
@@ -119,7 +131,19 @@
 - **WHY:** Humans assign intrinsic social utility to beating human opponents ("value of victory") rather than automated rivals, treating the optimal Risk Neutral Nash Equilibrium bid as a psychological floor and systematically skewing bids upward into negative-expectation territory even when cognitively capable of solving the equilibrium.
 - **PROOF:** van den Bos, Maskin, Cohen, Montague & McClure (2008, Judgment and Decision Making 3(7):483-492): even after explicit RNNE instruction and competence testing in Exp. 2, human-vs-human median overbid factor remained kappa=0.25 (vs 0 optimal), whereas facing computer opponents matching Exp. 2's bid distribution in Exp. 3 dropped kappa to 0.102 (p=0.003) and yielded net profits (p<0.001). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC2841440/))
 
-## Tier A — Empirical Failure Modes & Postmortems (51)
+### `RISK-140` — nfl_draft_surplus_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT trade two Round-1/Day-2 picks for one higher first-round pick expecting elite-tier upside to offset lost starter volume
+- **WHEN:** When evaluating a 2-for-1 draft-day package whose Chart totals are within 90%-100% of a higher first-round pick
+- **WHY:** Because two picks double roster shots in a noisy evaluation regime, trading up sacrifices ~5.4 starter-seasons per deal with no statistically reliable gain in Pro Bowl hits, directly costing ~1.5 wins per SD of negative trade surplus.
+- **PROOF:** Massey & Thaler (Management Science, 2013) analyzed 8,526 potential 2-for-1 trades across 1991-2004 NFL drafts and found trading down gained +5.4 starts/season (positive in 31/32 first-round slots, 74% win rate) with zero Pro Bowl loss; in 1997-2008 (n=393 team-seasons), +1 SD in net trade surplus added ~1.5 wins/year (p<.05). ([source](https://faculty.wharton.upenn.edu/wp-content/uploads/2013/08/massey---thaler---losers-curse---management-science-july-2013.pdf))
+
+### `RISK-144` — nfl_salary_cap_restructuring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER layer repeated base-salary-to-bonus restructures and void years onto a 100%-guaranteed veteran contract
+- **WHEN:** When a team restructures a fully guaranteed deal's annual base salary down to ~$1.3M and appends void years to clear current-year cap space
+- **WHY:** Restructuring never erases cash obligations; it accelerates future unamortized bonus proration upon release, creating negative cap-savings lock-in where cutting an injured or underperforming player costs tens of millions more cap space than keeping him.
+- **PROOF:** CapMechanics (Dec 26, 2026) and Fox Sports showed Cleveland's 5-year $230M fully guaranteed Deshaun Watson deal (2022, +3 1st-round picks; only 19 games played, 9-10 record) converted salaries into $125.87M remaining prorated bonuses across 4 void years (2027-2030), triggering $127.17M dead cap (-$86.21M cap savings) on a pre-June-1 2026 cut and $36.01M (2027) / $51.54M (2028) post-expiry cap hits. ([source](https://www.capmechanics.com/nfl/player/deshaun-watson))
+
+## Tier A — Empirical Failure Modes & Postmortems (53)
 
 ### `RISK-063` — parisian_ruin_control (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT assume classical smooth HJB verification or standard comparison principles hold when minimizing discounted exponential Parisian ruin.
@@ -336,6 +360,18 @@
 - **WHEN:** Setting up postflop solver baselines for deep-stacked live cash tables (e.g., 300-400bb effective) where players overcall preflop opens.
 - **WHY:** Raked-game GTO trees heavily penalize cold-calling and force tight preflop folds, which understates how wide live opponents enter pots; without switching to a wider defense model (such as chipEV/no-rake), downstream multiway equity and c-bet frequencies become severely miscalibrated.
 - **PROOF:** GTOWizard ("Why Everyone Punts in Multiway Pots (and How to Fix It)"): Analyzing a $10/$20 7-max 400bb live game with KJcc, the coach switches to a no-rake chipEV solution because raked GTO ranges fold far too tight compared to live cold-calling pools. ([source](https://www.youtube.com/watch?v=KAASuvslFkU))
+
+### `RISK-142` — nfl_draft_war_valuation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT value non-quarterback Day-2 picks using Approximate Value or Jimmy Johnson weights instead of cap-normalized WAR
+- **WHEN:** When packaging second-round picks as low-value throw-ins to climb inside the top 15 for a non-quarterback
+- **WHY:** Non-WAR trade charts underprice Pick #33 by 1.4x to 2.9x relative to actual cap-adjusted WAR, causing teams to surrender more than half of a #1 pick's non-QB win contribution for marginal draft-board jumps.
+- **PROOF:** Riske / Pro Football Focus (March 3, 2020; calibrating 1 PFF WAR = 20% of salary cap) showed Pick #33 (start of Round 2) delivers 56% of the #1 overall pick's PFF WAR for non-QBs, versus 19.3% on Jimmy Johnson's chart, 35.5% in Approximate Value, and 40.9% in Fitzgerald-Spielberger. ([source](https://www.pff.com/news/nfl-revisiting-the-losers-curse-the-surplus-value-of-draft-picks))
+
+### `RISK-143` — draft_utility_tail_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER invoke Super Bowl right-tail variance to justify top-5 draft capital or trade-ups for non-quarterback positions
+- **WHEN:** When a general manager justifies trading multiple picks for a top-5 non-QB on the grounds of chasing "transformational ceiling"
+- **WHY:** Only quarterbacks exhibit a sufficiently fat right tail of cap-adjusted performance to clear early-pick costs under championship tail-probability utility; non-QBs fail both mean-surplus and tail-utility thresholds.
+- **PROOF:** Brill & Wyner (arXiv:2411.10400v3, March 13, 2025; Bayesian spike-plus-Beta regression, y_bust=0.5% cap) showed non-QB early-pick right tails are too thin to justify top-pick cost under either expected surplus or right-tail utility, leaving top-pick prices rationalizable solely for QB right-tail variance. ([source](https://arxiv.org/html/2411.10400v3))
 
 ### `RISK-044` — mtt_bubble_stalling_ev_tradeoff (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on passive time-stalling as your default bubble strategy when you can still pressure tighter opponents for blinds

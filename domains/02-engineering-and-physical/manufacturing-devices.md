@@ -1,15 +1,21 @@
-# Manufacturing & Medical Devices (`210` walls · `5` code-provable [2.4%] · `205` informal-only · `27` Diamond S3)
+# Manufacturing & Medical Devices (`223` walls · `6` code-provable [2.7%] · `217` informal-only · `31` Diamond S3)
 
 > FDA device recalls, DFM/materials failures, tin whiskers, bullwhip & QA traps  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (124)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (136)
 
 ### `MFG-227` — glaze_fit_thermal_expansion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT pair a glaze that shrinks less than the clay body during cooling, especially on vessels with sharp rims.
 - **WHEN:** When matching glaze thermal expansion to a clay body on functional ware with rims or sharp edges.
 - **WHY:** When the clay contracts more than the glaze during cooling, it squeezes the glaze under extreme compression until razor-sharp chunks of glaze violently pop off the surface—a defect known as shivering.
 - **PROOF:** Dr. Ali Ghafary ("21 - Glaze Defects Masterclass: Pinholes, Crawling, Blisters, Craters") warns that shivering—when glaze shrinks less than the body—is far more dangerous than crazing because chunks of glaze literally pop off sharp edges like rims. ([source](https://www.youtube.com/watch?v=SSZ-swcmSgY))
+
+### `MFG-298` — optical_biosensor_physics (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER assume dual-wavelength (660 nm / 940 nm) systolic-to-diastolic "ratio-of-ratios" normalization cancels epidermal melanin absorption in broadband LED pulse oximeters.
+- **WHEN:** When designing fingertip transmittance or reflectance SpO2 optical front-ends and empirical calibration curves for patients with dark skin or low peripheral perfusion (<1.0%).
+- **WHY:** Because epidermal melanin absorption falls steeply with wavelength, broadband 660 nm red light red-shifts during skin entry and boundary reflections—amplified by reflective white sensor bandages and low AC/DC modulation—skewing calibration toward SpO2 overestimation.
+- **PROOF:** FDA CDRH Executive Summary (Feb 2, 2024, pp. 4-5) documents broadband 660 nm red LED spectral red-shift across melanin, light-colored bandage reflection artifacts, and UCSF clinical evidence that racial accuracy disparities concentrate when perfusion index drops below 1.0. ([source](https://www.fda.gov/media/175828/download))
 
 ### `MFG-020` — metal_detection_and_process_equipment (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not rely solely on permanent magnetic traps or ferrous-only metal detectors to catch metallic wear debris when product-contacting equipment uses austenitic stainless steel.
@@ -118,6 +124,24 @@
 - **WHEN:** When a domestic CNC job shop or 3D-printing bureau quotes, programs, or machines any article on the U.S. Munitions List (USML).
 - **WHY:** Under 22 CFR § 122.1, engaging in the business of manufacturing USML defense articles or furnishing defense services inside the U.S. requires DDTC registration even with zero physical exports; moreover, allowing H-1B visa holders, green-card applicants, or unvetted foreign-national employees or visitors to access CAD blueprints, G-code, or shop-floor drawings constitutes an illegal deemed export carrying statutory penalties exceeding $1.2M per violation, 3-to-5-year Consent Agreements with a Special Compliance Officer (SCO), and debarment.
 - **PROOF:** 22 CFR § 122.1 domestic USML manufacturing registration mandate and DDTC enforcement framework (>$1.2M statutory penalty per violation, 3-5 year Consent Agreements, mandatory external Special Compliance Officer). ([source](https://deccs.pmddtc.state.gov/ddtc_public?id=ddtc_kb_article_page&sys_id=384b968adb3cd30044f9ff621f961941))
+
+### `MFG-296` — respiratory_device_materials (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER place polyester-based polyurethane (PE-PUR) acoustic foam inside pressurized respiratory airflow paths upstream of patient humidifiers or masks.
+- **WHEN:** When selecting internal sound-and-vibration dampening elastomers inside positive-pressure airway blowers exposed to moisture, heat, or consumer cleaning agents.
+- **WHY:** PE-PUR foam undergoes chemical hydrolysis and oxidative degradation under high heat, humidity, and ozone cleaners, shedding respirable black particulate debris and off-gassing volatile organic compounds (VOCs) directly into the patient airstream.
+- **PROOF:** Philips Respironics June 2021 recall of PE-PUR CPAP, BiPAP, and ventilator devices logged >116,000 FDA MDRs including 561 death reports from April 2021 through September 30, 2023 (up from 30 pre-recall MDRs in 2011-April 2021). ([source](https://www.fda.gov/medical-devices/recalled-philips-ventilators-bipap-machines-and-cpap-machines/problems-reported-recalled-philips-ventilators-bipap-machines-and-cpap-machines))
+
+### `MFG-305` — factory_test_traceability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow a factory test jig to burn shipping serial numbers before all tests pass, or omit a circular rework log and step-cleanup dependency checks.
+- **WHEN:** When factory engineers reorder wireless/RF test scripts or repeatedly re-run failing boards on a pogo-pin fixture without logging prior test attempts.
+- **WHY:** Reordering test steps bypasses cleanup routines and leaves temporary tester flags active in shipping firmware (e.g., Bluetooth locked in test mode), while unlogged re-testing lets operators pass marginal solder faults via random environmental noise instead of repairing them.
+- **PROOF:** Bunnie Huang's Exclave analysis (2018) documents reordered factory test scripts leaving Bluetooth stuck in test mode on shipping units, and shows burning Bitmark serial coupons plus circular rework logs exposes factories re-testing failing units without repair. ([source](https://www.bunniestudios.com/blog/category/the-factory-floor/page/2/))
+
+### `MFG-306` — environmental_reliability_testing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sign off wearable or glue-sealed enclosure waterproofing using only pure H2O tank immersions and short-term mechanical twist/heat infant-mortality tests.
+- **WHEN:** When an elastic or body-worn product relies on adhesive glue seals and passes standard certification-lab water-resistance and twist-cycle tests before launch.
+- **WHY:** Real-world sweat, skin oils, lotion, and soap act as surfactants that alter water viscosity and wick past glue seals at a molecular level during weeks of user flexing ("midlife mortality"), corroding internal processors and batteries.
+- **PROOF:** Jawbone founders Hosain Rahman, Yves Behar, and Roelof Botha disclosed (Sequoia Crucible Moments, going from ~$4B valuation to liquidation) that pure-H2O lab tests missed soap, lotion, and skin-oil seal penetration plus elastic flexing, forcing a 2011 UP recall and late-2012 redesign. ([source](https://sequoiacap.com/podcast/crucible-moments-jawbone))
 
 ### `MFG-169` — fdm_post_processing (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on acetone vapor smoothing to cure Z-axis inter-layer weakness in upright-printed ASA parts
@@ -581,6 +605,42 @@
 - **WHY:** In iNEMI IPC-9701 consortium tests, alloys such as Violet and Indalloy 272 beat SAC305 on the smaller, lower-strain 84CTBGA (bulk solder fatigue) yet matched or performed substantially worse than SAC305 on the larger, high-die-ratio 192CABGA—shifting failure to non-thermal-fatigue interfacial cracking with anomalously low Weibull slopes (β = 1.9 and 2.8) that Weibull summary tables alone fail to expose.
 - **PROOF:** iNEMI SMTA International 2019 paper (Coyle et al., "Thermal Cycling Reliability and Failure Mode of Two Ball Grid Array Packages with High Reliability Pb-Free Solder Alloys": 84CTBGA bulk fatigue vs. 192CABGA interfacial cracking with Weibull β = 1.9 for Violet and β = 2.8 for Indalloy 272). ([source](https://thor.inemi.org/webdownload/2019/SMTAI-19_therm_cycl-paper.pdf))
 
+### `MFG-297` — postmarket_signal_detection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER dismiss late-life polymer degradation hazards based on low trailing complaint rates (<0.1%) when unapproved user cleaners accelerate non-linear breakdown.
+- **WHEN:** When evaluating sporadic field complaints of black debris or chemical odors in multi-year home respiratory devices using aggregate annual complaint percentages.
+- **WHY:** Early-life complaint rates reflect unaged polymer prior to cumulative thermal-humidity hydrolysis and repeated consumer ozone-cleaner cycles; once fielded cohorts cross the embrittlement threshold, particulate shedding and off-gassing escalate exponentially.
+- **PROOF:** Philips reported a 0.03% complaint rate in 2020 prior to its June 14, 2021 DreamStation/System One/ventilator recall notification, after which postmarket FDA surveillance logged >116,000 MDRs across millions of fielded units within a 5-year service life. ([source](https://www.fda.gov/safety/recalls-market-withdrawals-safety-alerts/philips-issues-recall-notification-mitigate-potential-health-risks-related-sound-abatement-foam))
+
+### `MFG-299` — optical_sensor_calibration_protocol (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER validate premarket pulse oximeters using only >=10 healthy volunteers, >=2 darkly pigmented subjects, subjective skin labels, and pooled Arms <= 3.0% metrics.
+- **WHEN:** When designing 510(k) human desaturation studies or selecting pigmentation stratification instruments for optical oximetry calibration.
+- **WHY:** Pooled healthy-subject Arms hides subgroup positive bias at low SaO2, while subjective race or Fitzpatrick forehead labels fail to capture melanin at the finger emitter site because the fingernail bed has ~5% of normal skin's melanocyte density and produces negligible melanin.
+- **PROOF:** FDA 2013 Pulse Oximeter 510(k) Guidance required >=10 subjects (>=2 dark or 15%) with Arms <3.0%; FDA's Feb 2, 2024 Executive Summary (pp. 19-20, 27) notes the fingernail bed holds ~5% melanocytes vs normal skin and proposes >=24 subjects using MST and sensor-site ITA colorimetry. ([source](https://www.fda.gov/media/175828/download))
+
+### `MFG-300` — infusion_pump_io_and_sealing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expose unisolated DB9 external communication ports or unsealed pumping channels on volumetric infusion pumps to live hot-plugging or bedside IV fluid spills.
+- **WHEN:** When designing or integrating nurse-call/remote-monitoring serial interfaces and fluid-exposed cassette channels on volumetric infusion pumps.
+- **WHY:** Inbound serial traffic or hot-plugging the DB9 port triggers firmware fault 16:336 and unexpected shutdowns, while fluid dripping into the pumping channel causes electrical faults (810:04/810:11) that abruptly terminate life-sustaining drug infusions.
+- **PROOF:** FDA Class I Recall Z-1022-05 (March 15, 2005; 152,260 Baxter Colleague single-channel pumps, 2M8151/2M8161) cited inadvertent power-off, DB9 hot-plug/external-data fault code 16:336, channel fluid ingress codes 810:04/810:11, and 402/403/533/535/599 therapy halts. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?id=37980))
+
+### `MFG-302` — infusion_pump_mechanical_sensing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER couple infusion-pump air-in-line sensors and upstream occlusion detectors to head assemblies that lose tubing registration under routine IV-set tugging or gearbox wear.
+- **WHEN:** When validating peristaltic/volumetric pump head tolerances, battery charge hysteresis, and IV administration-set strain relief for mobile hospital use.
+- **WHY:** Mechanical tugging pulls tubing off the air detector to trigger nuisance false air-in-line halts, while gearbox wear and head misalignment cause silent underinfusion and blind the pump to upstream line occlusions alongside premature battery depletion.
+- **PROOF:** FDA Class I Recall Z-0444-06 (Dec 13, 2005; 152,260 Baxter Colleague/Colleague CX pumps) documented therapy interruptions from IV-set tugging false air-in-line alarms, battery undercharging, gearbox wear, head misalignment underinfusion, and missed upstream occlusions. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfRES/res.cfm?ID=43106))
+
+### `MFG-303` — bom_component_qualification (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER submit a production BOM with "any/open" AVL or missing dielectric, ESR, voltage, and tolerance specs on switching-regulator filter capacitors or power inductors.
+- **WHEN:** When transitioning a working prototype schematic from distributor reels (DigiKey or Mouser) to a Shenzhen or contract-manufacturer wholesale quotation.
+- **WHY:** Factories substitute lower-cost passives that match nominal capacitance and voltage ratings (e.g., electrolytic vs. X7R ceramic, or differing ESR and core saturation curves), destabilizing regulator feedback loops and causing thermal runaway or board fires.
+- **PROOF:** Bunnie Huang's MIT Shenzhen Factory Floor BOM case study (2013) documents filter capacitor substitutions with identical rated capacitance and voltage destabilizing switching regulators to fire, and missing inductor DCR, saturation, and potting specs breaking circuits. ([source](https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/))
+
+### `MFG-307` — firmware_provisioning_cloud_tethering (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER require consumer hardware to query an online server at every power-up for mandatory calibration tables or boot authorization without an offline fallback.
+- **WHEN:** When architecting connected drones, wearables, or IoT hardware that fetches per-unit calibration parameters or cloud boot tokens on each power cycle.
+- **WHY:** If the manufacturer enters bankruptcy or powers down its backend infrastructure, every functional device already in customers' hands is instantly and permanently bricked into e-waste regardless of mechanical or electrical health.
+- **PROOF:** When Torquing Group entered UK creditors' voluntary liquidation on Nov 18, 2015 and switched off its servers (Mark Harris Kickstarter investigation, 2016), fielded Zano drones—which checked in online at every power-up to retrieve calibration data and updates—were permanently grounded. ([source](https://medium.com/kickstarter/how-zano-raised-millions-on-kickstarter-and-left-backers-with-nearly-nothing-85c0abe4a6cb))
+
 ### `MFG-014` — ivd_liquid_handling (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT run automated liquid-handler mixing and aspiration steps on PCR Master Mix without bubble/foam mitigation or foam-aware aspiration verification.
 - **WHEN:** During automated IVD enrichment processing on liquid handlers (e.g., Hamilton Microlab STAR) performing sequential mixing and small-volume aspiration of PCR Master Mix.
@@ -749,7 +809,19 @@
 - **WHY:** When temporary fasteners combine with lost sub-tier production records and ambiguous rework instructions, engineers lose configuration control over which composite joints hold temporary vs. certified fasteners—forcing teardown and indefinite flight-test holds.
 - **PROOF:** Zhao (Rutgers, Dec 2013, Exhibits 6-8) records that 787 LN-1 used temporary fasteners whose replacement was blocked by lost supplier production records, followed by a 6-month Dec 2008 slip after poorly written Boeing instructions caused wrongly installed fasteners at final assembly. ([source](http://zhao.rutgers.edu/787-paper-12-02-2013.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (86)
+### `MFG-301` — infusion_pump_fault_containment (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT leave multi-channel infusion pumps in clinical service after internal bus-communication fault codes appear, even if a power cycle temporarily clears the alarm.
+- **WHEN:** When biomedical engineers or clinicians encounter transient internal communication error codes on multi-channel volumetric pumps delivering critical infusions.
+- **WHY:** Underlying hardware bus faults recur unpredictably across channels without permanent self-latching, silently halting vasopressor or critical-care infusions mid-therapy unless units with prior fault-log entries are quarantined before reuse.
+- **PROOF:** FDA Class I Recall Z-1060-05 (July 20, 2005; 53,686 Baxter Colleague 3/3 CX triple-channel pumps) linked internal hardware communication errors (codes 402-535, 702-720, 804:xx, 12:303:xxx:0006) to a patient death and mandated auditing pump event histories to pull affected units. ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=40540))
+
+### `MFG-304` — dft_automated_test_jigs (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy a factory test procedure that requires assembly-line operators to type CLI flashing commands on a laptop or manually probe test points with a multimeter.
+- **WHEN:** When a founder's 2-minute lab bench flashing routine (such as AVRDUDE commands plus manual voltage probing) is handed off as screenshots for mass production.
+- **WHY:** Factories assign time-consuming test stations to the lowest-wage operators, who often lack CLI literacy; manual command entry and repetitive multimeter probing create high defect escape rates and fail to catch even a 1% raw manufacturing defect tail.
+- **PROOF:** Bunnie Huang's Exclave factory-testing postmortem (2018) recounts intervening on an Arduino-derivative line whose test spec was two laptop screenshots of AVRDUDE commands and manual multimeter voltage checks, confirming assembly skill does not correlate with CLI operation. ([source](https://www.bunniestudios.com/blog/category/the-factory-floor/page/2/))
+
+## Tier A — Empirical Failure Modes & Postmortems (87)
 
 ### `MFG-287` — bga_pad_geometry (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT specify Solder-Mask-Defined (SMD) PCB pads on large-DNP BGA footprints subject to thermal cycling unless mechanical pad-lift retention requires mask overlap.
@@ -1002,6 +1074,12 @@
 - **WHEN:** When designing wearable or IoT hardware ecosystems reliant on vendor-operated app stores, voice transcription, or cloud timeline APIs.
 - **WHY:** Once an OEM shuts down or is acquired, temporary acquirer server grace periods eventually expire, severing thousands of third-party apps and core device features unless archived and re-hosted externally prior to shutdown.
 - **PROOF:** After Pebble shut down in December 2016, acquirer Fitbit kept the Pebble Appstore online for 1.5 years before shutting it down in July 2018; legacy watches avoided mass feature loss only because Rebble scraped all 13,000 community apps/metadata beforehand and reverse-engineered timeline, weather, and voice services (Eric Migicovsky, Nov 18, 2025). ([source](https://ericmigi.com/blog/pebble-rebble-and-a-path-forward/))
+
+### `MFG-308` — npi_working_capital_margins (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER equity-finance 5k–10k unit first production runs with unamortized injection-mold tooling NRE and 50%-upfront / 50%-delivery CM terms without a 2.5x BOM-to-MSRP floor.
+- **WHEN:** When transitioning from pre-revenue seed storytelling to 5k–10k post-revenue runs while still fixing first-batch quality defects before Series A metrics materialize.
+- **WHY:** At 5k–10k volume, fixed mold tooling and NRE cannot amortize while 50%-upfront CM terms consume equity each reorder; below a 2.5x BOM-to-MSRP ratio, each unit sold fails to self-fund two replacement units, stranding the company between manufacturing and fundraising hell.
+- **PROOF:** Bolt's "Hardware Startup Valley of Death" postmortem (Feb 2016) documents 5k–10k first production runs exhausting seed equity under 50%/50% CM payment terms, small-batch component pricing, and unamortized injection-mold NRE unless gross margins maintain at least a 2.5x BOM-to-MSRP ratio. ([source](https://blog.bolt.io/valley-of-death/))
 
 ### `MFG-119` — monolithic_slab_drying (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER leave the center pith intact or wedge another rigid piece of wood inside a hollowed green tree round while drying thick monolithic cross-sections.

@@ -1,9 +1,9 @@
-# Cloud Infrastructure & SRE Outages (`210` walls · `105` code-provable [50.0%] · `105` informal-only · `51` Diamond S3)
+# Cloud Infrastructure & SRE Outages (`224` walls · `107` code-provable [47.8%] · `117` informal-only · `58` Diamond S3)
 
 > CrowdStrike/Fastly/S3 outages, retry storms, blast radius & backpressure  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (122)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (133)
 
 ### `SRE-015` — multi_tenant_cloud_covert_channels (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** Do NOT assume isolating or monitoring the memory subsystem prevents cross-core, cross-VM covert channels in public cloud multi-tenant environments.
@@ -113,6 +113,12 @@
 - **WHY:** Exposing underlying shard metadata causes unqualified system.columns queries to return duplicate rows; if a downstream proxy preallocates a fixed-size memory limit for that artifact, a benign permissions security improvement silently triggers global runtime panics.
 - **PROOF:** Cloudflare Outage Postmortem (November 18, 2025, 11:20-17:06 UTC): making ClickHouse r0 shard metadata explicitly visible at 11:05 UTC caused an unqualified SELECT on system.columns to double Bot Management feature rows past FL2's 200-feature preallocation limit (~60 normal), panicking fl2_worker_thread globally with HTTP 5xx. ([source](https://blog.cloudflare.com/18-november-2025-outage/))
 
+### `SRE-267` — bgp_dns_self_healing_loops (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER couple authoritative DNS edge BGP advertisements to full-mesh datacenter reachability without a minimum-quorum circuit breaker
+- **WHEN:** When designing edge POPs that automatically withdraw BGP anycast prefixes upon losing connectivity to backend datacenters
+- **WHY:** Localized health-check withdrawal logic treats a total backbone partition as isolated POP failure, causing every edge POP simultaneously to pull its DNS routes—making operational authoritative name servers unreachable worldwide and breaking all name resolution.
+- **PROOF:** Facebook (Meta) Oct 4, 2021 global outage (~6 hours): after a backbone command severed inter-DC links, healthy edge DNS servers declared themselves unhealthy and withdrew BGP routes globally, vanishing facebook.com from the internet (Meta Engineering, Oct 5, 2021). ([source](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/))
+
 ### `SRE-061` — windows_device_name_dos (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** DO NOT route HTTP or JSP path parameters to Windows file APIs without rejecting reserved MS-DOS device names.
 - **WHEN:** Web or application servers running on Windows hosts that map URL segments to filesystem paths.
@@ -166,6 +172,42 @@
 - **WHEN:** When hardening physical datacenters and designing BGP health-check withdrawals alongside automated backbone capacity tools
 - **WHY:** A buggy command-audit check disconnecting the backbone causes edge DNS servers to withdraw BGP routes as unhealthy, destroying remote access and internal debug tools while anti-intrusion hardening delays onsite remediation during accidental self-inflicted outages.
 - **PROOF:** Meta Engineering Outage Details (October 4, 2021): an audit-tool bug failed to block a backbone maintenance command that disconnected all global data centers; authoritative DNS servers withdrew BGP routes, breaking internal diagnostic tools and out-of-band access while physical/router security hardening slowed onsite engineers restoring tens-of-megawatt-dipping sites. ([source](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/))
+
+### `SRE-265` — deployment_and_feature_flags (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER repurpose a production feature flag or configuration bit while dormant legacy code bound to that flag remains on any deployable binary or host.
+- **WHEN:** When retiring a production execution path or introducing a new routing flag across multi-node trading or service clusters.
+- **WHY:** If any host fails to receive the updated binary during rollout, requests carrying the repurposed flag silently invoke the unmaintained legacy routine whose invariants (such as cumulative share-fill termination) have rotted across intermediate refactors.
+- **PROOF:** Knight Capital (2012, SEC Release No. 34-70694): Knight retired "Power Peg" in 2003 without deleting it, moved cumulative fill-tracking earlier in SMARS in 2005 without retesting Power Peg, and in July 2012 repurposed its flag for NYSE RLP; failing to deploy to 1 of 8 SMARS servers caused 212 retail orders to spawn >4M executions (397M shares, >$460M loss in 45 minutes). ([source](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf))
+
+### `SRE-268` — out_of_band_control_plane_coupling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER route out-of-band router management, credential portals, or physical datacenter access controls over the production DNS or backbone plane
+- **WHEN:** When architecting datacenter remote recovery paths, SSO-gated tools, and physical security badge/console access systems
+- **WHY:** A simultaneous BGP and DNS collapse severs remote out-of-band consoles and internal debugging tools at once; high-security physical access and router modification lockdowns then delay onsite recovery while emergency bypass protocols are activated.
+- **PROOF:** Facebook (Meta) Oct 4, 2021 outage: Meta confirmed primary and out-of-band network access failed and total DNS loss broke internal diagnostic tools, forcing onsite travel where physical and router hardening delayed recovery during the ~6-hour blackout. ([source](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/))
+
+### `SRE-270` — recovery_surge_stability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT restore full external BGP or DNS traffic immediately after a multi-hour global blackout without staged load-shedding and throttling
+- **WHEN:** When reconnecting hyperscale datacenters whose electrical load dropped by tens of megawatts during a prolonged network partition
+- **WHY:** Cold caches combined with synchronized client retry storms create an instantaneous multi-megawatt electrical and compute step-load when routes return, risking power infrastructure trips and cascading server crashes.
+- **PROOF:** Facebook (Meta) Oct 4, 2021 outage: individual Meta datacenters recorded power dips in the range of "tens of megawatts," requiring storm-drill traffic throttling upon BGP restoration to prevent electrical and cache crashes (Meta Engineering, 2021). ([source](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/))
+
+### `SRE-271` — change_management_automation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER let automated change-risk algorithms downgrade later migration phases from High to Low based on prior phases succeeding
+- **WHEN:** When executing multi-phase core infrastructure upgrades or config cleanups where early deployment waves complete cleanly
+- **WHY:** Success in earlier phases proves only that those specific targets lacked latent coupling, not that later steps are benign; auto-downgrading Phase 6 to Low strips mandatory lab validation right before modifying load-bearing routing filters.
+- **PROOF:** Rogers Communications July 8, 2022 outage (CRTC-commissioned Xona Partners executive summary): Phases 1–5 succeeded without incident, so Rogers' risk algorithm downgraded Phase 6 to "Low" risk, bypassing lab testing and high-scrutiny approvals for the ACL deletion. ([source](https://surfingcomplexity.blog/2024/07/06/quick-takes-on-rogers-network-outage-executive-summary/))
+
+### `SRE-277` — active_directory_disaster_recovery (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat synchronous multi-site Active Directory replication as disaster-recovery backup without an air-gapped golden-forest copy
+- **WHEN:** Designing global Active Directory topology or assuming multi-region DC peering guarantees survivability against destructive malware
+- **WHY:** Automated multi-master directory replication propagates destructive state changes across every online domain controller within minutes, turning high-availability redundancy into a single correlated failure domain unless an immutable offline copy exists.
+- **PROOF:** In June 2017, NotPetya propagated across Maersk's ~150 replicating domain controllers simultaneously, wiping 45,000 PCs, 4,000 servers, and 2,500 applications; only one offline DC in Ghana spared by a local power outage enabled a 10-day manual rebuild. ([source](https://www.cyvalent.lu/en/advent/5))
+
+### `SRE-278` — cloud_key_lifecycle_and_telemetry (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave deprecated signing keys unrevoked in cloud keystores or restrict critical identity audit telemetry to premium license tiers
+- **WHEN:** Operating multi-tenant cloud identity planes with legacy consumer/enterprise key overlap and tiered security logging paywalls
+- **WHY:** Residual trust in expired or cross-scope signing keys allows token forgery across tenant boundaries, while paywalling essential audit logs prevents defenders from detecting forged-token access across affected tenants.
+- **PROOF:** The 2024 DHS/CISA CSRB review of the Summer 2023 Microsoft Exchange Online intrusion (Storm-0558) found an unrevoked legacy MSA signing key enabled forged tokens across 22 organizations (~60,000 State Department emails), detected only because an agency held Purview Audit Premium logs. ([source](https://www.cisa.gov/resources-tools/resources/CSRB-Review-Summer-2023-MEO-Intrusion))
 
 ### `SRE-175` — python_wheel_distribution (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER serve a PEP 503 Python package index from S3 with s3:ListBucket disabled such that nonexistent files return HTTP 403 instead of 404
@@ -491,6 +533,12 @@
 - **WHY:** Unexpected operator precedence miscomputes required buffer lengths, producing undersized allocations that trigger memory corruption and service crashes.
 - **PROOF:** CWE-783; CVE-2026-7270 and CVE-2008-0599 (unparenthesized precedence errors miscalculate buffer sizes). ([source](https://cwe.mitre.org/data/definitions/783.html))
 
+### `SRE-272` — edge_waf_regex_backtracking (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** NEVER deploy backtracking PCRE expressions with adjacent greedy wildcards like .*.*=.* even in non-blocking simulate or dry-run mode
+- **WHEN:** When pushing WAF, IDS, or HTTP payload inspection rules in simulate/log-only mode across an inline edge proxy fleet
+- **WHY:** Simulate mode suppresses only the HTTP block action, not regex execution; adjacent greedy wildcards cause super-linear PCRE backtracking on ordinary request strings, saturating 100% of request-serving CPU cores and triggering global 502 Bad Gateway failures.
+- **PROOF:** Cloudflare July 2, 2019 global outage (27 minutes, 13:42–14:09 UTC, ~80% traffic drop): a single simulate-mode XSS WAF rule reducing to .*.*=.* took 23 steps on "x=x" and 4,067 steps failing on 20 chars, pinning HTTP/HTTPS CPUs at ~100% and serving global 502s. ([source](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/))
+
 ### `SRE-005` — database_version_arch_migration (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT assume an existing Redis 5.x (x86 `z1d.xlarge`) replica `bgsave` backup pipeline remains reliable after migrating a cluster to Redis 6.0.9 on ARM (`r6gd.xlarge`) without post-migration RDB restore testing.
 - **WHEN:** Migrating a Redis cluster simultaneously across major version (`5.x` to `6.0.9`) and hardware architecture (x86 `z1d.xlarge` to ARM `r6gd.xlarge`) while keeping replica-side `bgsave` backups.
@@ -671,6 +719,24 @@
 - **WHY:** Defensive mitigations taken to protect production data consistency—such as halting static site builds or queued jobs—simultaneously sever the organization's own status and engineering blog publishing channels at the peak of the crisis.
 - **PROOF:** GitHub October 21, 2018 Post-Incident Analysis: at 23:19 UTC responders paused GitHub Pages builds and webhook deliveries to protect database integrity; because GitHub hosted its own blog on GitHub Pages, publishing their 07:46 UTC incident update was delayed and required extra manual workarounds. ([source](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/))
 
+### `SRE-266` — telemetry_and_incident_alerting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER emit disabled-subsystem or deployment-mismatch errors solely as unmonitored batch email logs instead of paging alerts and automated pre-open halts.
+- **WHEN:** When pre-market or staging smoke traffic hits newly deployed routing or service code prior to full production load.
+- **WHY:** Operators treat background reject emails as informational noise rather than actionable anomalies, discarding deterministic real-time proof of a broken deployment during the narrow pre-open window before full market liquidity hits.
+- **PROOF:** Knight Capital (2012, SEC Release No. 34-70694): Starting at 8:01 a.m. ET on August 1, 2012—89 minutes before the 9:30 a.m. open—pre-market RLP orders hitting the misconfigured server triggered 97 "BNET reject" emails citing "Power Peg disabled," which were unmonitored and ignored, missing the only window to halt SMARS before the >$460M loss. ([source](https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf))
+
+### `SRE-273` — runtime_guardrail_regression (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT ship performance refactorings of packet or request inspection engines without CI tests asserting CPU-cap watchdogs still trip
+- **WHEN:** When refactoring inline security or proxy engines to optimize baseline latency and CPU consumption
+- **WHY:** Optimization rewrites can silently strip per-match CPU watchdogs while passing every functional correctness and false-positive unit test, leaving production worker threads defenseless against runaway algorithmic complexity weeks later.
+- **PROOF:** Cloudflare July 2, 2019 postmortem: weeks earlier, a WAF refactoring meant to reduce CPU usage mistakenly removed an excessive-CPU protection guard for regexes, while CI tested only block/pass accuracy with no CPU profiling—allowing the global 27-minute crash. ([source](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/))
+
+### `SRE-274` — global_config_blast_radius (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER exempt rule, signature, or configuration pushes from staged canary rollouts merely because they travel over a fast key-value plane
+- **WHEN:** When operating globally replicated sub-second key-value stores for firewall rules, workers, or dynamic routing configs
+- **WHY:** While binary deployments crawl through dogfood and canary PoPs over hours, exempting global KV rule pushes propagates a toxic configuration to every edge server worldwide in ~2 seconds, leaving zero healthy regions to absorb traffic.
+- **PROOF:** Cloudflare July 2, 2019 postmortem: Cloudflare's Quicksilver KV store propagated the toxic WAF rule across >180 cities at p99 = 2.29 seconds, bypassing the DOG/PIG/Canary PoP staging pipeline mandated for normal software releases. ([source](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/))
+
 ### `SRE-009` — kubernetes_api_auth_and_service_discovery (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT deploy Kubernetes-native service discovery (such as Hazelcast `HazelcastDiscoveryController`) without granting the workload API permission to read `/api/v1/namespaces/<namespace>/endpoints/<service>` on the Kubernetes API server.
 - **WHEN:** Running and scaling in-cluster Hazelcast pods that query `https://kubernetes.default.svc.cluster.local/api/v1/namespaces/default/endpoints/hazelcast` to discover cluster peers.
@@ -737,7 +803,7 @@
 - **WHY:** Product teams observing restored system stability resume ramping rollout percentages, exhausting even the expanded headroom within hours because the hidden per-request amplification factor scales directly with traffic.
 - **PROOF:** PagerDuty Kafka Outages Postmortem (August 28, 2025): an API audit feature created a new Kafka producer per request (4.2M extra producers/hr, 84x normal), triggering a 03:53-10:10 UTC outage; after responders doubled JVM heap without finding the trigger, the unaware feature team bumped rollout from 25% to 75%, causing a second outage at 16:38 UTC within two hours. ([source](https://www.pagerduty.com/eng/august-28-kafka-outages-what-happened-and-how-were-improving/))
 
-## Tier A — Empirical Failure Modes & Postmortems (85)
+## Tier A — Empirical Failure Modes & Postmortems (88)
 
 ### `SRE-041` — kubernetes_cpu_throttling (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** DO NOT rely on kubectl top pod average CPU readings to dismiss CPUThrottlingHigh alerts or set tight fractional CPU limits on bursty pods.
@@ -1206,6 +1272,24 @@
 - **WHEN:** When operating global fast-propagation configuration buses that push updates worldwide in seconds into inline request proxies
 - **WHY:** Global config buses propagate CPU-exhausting rules across 100% of edge POPs faster than human rollback and simultaneously knock out internal control planes and issue trackers hosted behind the same edge proxy.
 - **PROOF:** Cloudflare Global Outage (July 2, 2019, 13:42-14:09 UTC): a WAF Managed Rules update with a backtracking regex bypassed staged rollouts via Quicksilver, saturating edge CPUs near 100% worldwide for 27 minutes (HTTP 502) while taking down Cloudflare's own control panel and Jira and locking out SREs with timed-out credentials. ([source](https://postmortems.app/postmortem/a0e252d3-10a6-4345-84c3-f271124e2d7b))
+
+### `SRE-269` — control_plane_safety_interlocks (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow global backbone capacity-audit commands to execute without an independent blast-radius cap enforced outside the audit tool
+- **WHEN:** When executing automated fleet-wide maintenance or capacity-assessment commands across global backbone routers
+- **WHY:** If blast-radius safeguards reside solely inside the command-dispatch auditor, a single parser or scope bug in that audit layer lets a routine maintenance assessment sever 100% of global backbone connections in seconds.
+- **PROOF:** Facebook (Meta) Oct 4, 2021 outage: a routine command intended to assess global backbone capacity disconnected all links across tens of thousands of miles of fiber because a bug in the command-auditing tool failed to stop it (Meta Engineering, 2021). ([source](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/))
+
+### `SRE-275` — control_plane_bootstrapping (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER gate emergency global kill-switches or incident dashboards behind the edge proxy or idle-expiring SSO credentials they govern
+- **WHEN:** When dogfooding your own edge proxy, zero-trust Access gateway, and credential auto-expiry policies across internal SRE control tools
+- **WHY:** During a global edge outage, engineers cannot authenticate to the dashboard, issue tracker, or kill-switch; security timers that revoke credentials for rarely used emergency consoles compound the delay before a global terminate can execute.
+- **PROOF:** Cloudflare July 2, 2019 postmortem: Cloudflare's Access gateway, Dashboard, Jira, and build system sat behind its downed edge, and idle credentials had auto-disabled for infrequent panel users, delaying the global WAF terminate until 14:07 UTC. ([source](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/))
+
+### `SRE-276` — incident_recovery_ergonomics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy zero-trust host lockdowns, idle credential revocation, or hardware tamper defenses without break-glass drills under simulated total network loss
+- **WHEN:** When layering zero-trust authentication, short-lived idle credentials, and locked hardware consoles over global network infrastructure
+- **WHY:** Defenses designed to stop external intruders actively obstruct internal responders during non-malicious control-plane blackouts—locking out unused emergency consoles, breaking SSO paths, and delaying hardware intervention when remote paths are dead.
+- **PROOF:** Meta Oct 4, 2021 (~6h outage) and Cloudflare July 2, 2019 (27m outage): Meta engineers were delayed by onsite physical/router hardening, while Cloudflare engineers hit broken Access SSO and auto-disabled idle credentials blocking their global kill-switch. ([source](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/))
 
 ### `SRE-021` — cloud_api_control_plane (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** Do not rely on pressing Ctrl+C in a local CLI/IaC terminal to abort a destructive database deletion once the cloud API request has been dispatched.

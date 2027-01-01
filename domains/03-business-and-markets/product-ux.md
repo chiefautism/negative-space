@@ -1,15 +1,21 @@
-# Product Design, UX & Human Factors (`78` walls · `2` code-provable [2.6%] · `76` informal-only · `8` Diamond S3)
+# Product Design, UX & Human Factors (`90` walls · `3` code-provable [3.3%] · `87` informal-only · `14` Diamond S3)
 
 > Dark patterns, feature creep, mode errors, alarm fatigue & onboarding traps  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (17)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (26)
 
 ### `UX-112` — medical_device_ui_concurrency (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER rely on shared cursor-position state flags to infer that prescription or form editing is finished during asynchronous hardware transitions
 - **WHEN:** Coupling interactive operator text/form editors with multi-second concurrent hardware actuation loops in medical or industrial equipment
 - **WHY:** Expert operators type faster than electro-mechanical settling windows (8s); an edge-triggered 'visited command line' boolean races with concurrent edits, silently leaving hardware actuators configured for the stale pre-edit state.
 - **PROOF:** Leveson & Turner, 'An Investigation of the Therac-25 Accidents -- Part III' (IEEE Computer 1993 / MIT 6.033): when an operator edited mode/energy and returned to the command line within the 8-second magnet-setting window, the shared data-entry completion variable only indicated the cursor had visited the command line—not that it remained unedited—causing Datent to skip re-reading edits and deliver lethal unattenuated radiation overdoses. ([source](https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_3.html))
+
+### `UX-134` — medical_device_ui (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER allow cursor-backtracking UI edits to mutate shared mode/energy variables asynchronously during a multi-second hardware setup loop without re-indexing all calibration tables.
+- **WHEN:** When fast typists can use terminal cursor-up or field-backtrack keys to correct parameters while slow physical actuators (magnets, valves, motors) are still initializing.
+- **WHY:** If the setup routine clears its edit-detection flag after an initial delay pass, rapid cursor edits completed within the multi-second actuator window update the screen and turntable byte while leaving beam-current calibration tables stuck at un-attenuated 25 MeV X-ray power with the flattening filter rotated out.
+- **PROOF:** Leveson & Turner, Safeware Appendix A (March 21, 1986, East Texas Cancer Center, Tyler, TX): an experienced Therac-25 operator typed "x", hit up-arrow to edit to "e", and returned to the command line within the 8-second bending-magnet setup window; `Ptime` cleared `bending magnet flag` on pass one and missed the edit, delivering 16,500-25,000 rads instead of 180 rads and killing the patient on May 1, 1986. ([source](https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf))
 
 ### `UX-108` — mode_confusion_controls (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER decouple linked ('ganged') multi-actuator controls as an implicit side effect of transferring station ownership one channel at a time on a touchscreen
@@ -28,6 +34,24 @@
 - **WHEN:** Designing template pickers, configuration wizards, or optional task selectors presenting 20+ comparable alternatives
 - **WHY:** Extensive arrays push choosers into hurried satisficing while inflating perceived personal responsibility for missing the hypothetical best option, degrading output quality and elevating post-decision regret even among users who complete the flow.
 - **PROOF:** Iyengar & Lepper (2000) Study 2 (N = 193 Stanford students) and Study 3: 74% (of 70) completed the optional essay with 6 topic choices vs. 60% (of 123) with 30 choices (p < .05), limited-choice students wrote higher-quality essays (F(1,124) = 4.18, p < .05), and Study 3 participants chose from 6 vs. 30 chocolates with higher subsequent satisfaction. ([source](https://faculty.washington.edu/jdb/345/345%20Articles/Iyengar%20%26%20Lepper%20(2000).pdf))
+
+### `UX-126` — maritime_helm_ui (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow a secondary operator station to unilaterally seize safety-critical steering or control authority without explicit two-way confirmation at the currently active station, even in backup manual mode.
+- **WHEN:** When designing multi-station helm, crane, or industrial control consoles that support both coordinated handoffs and a single-press backup manual override.
+- **WHY:** Under high-stress crew reconfiguration, a secondary operator attempting a transfer or hitting a backup override silently strips steering authority from the primary operator without tactile warning; the primary operator perceives mechanical steering failure, stops applying corrective helm, and triggers erratic control ping-ponging across stations.
+- **PROOF:** NTSB Marine Accident Report NTSB/MAR-19/01 (August 21, 2017 collision between USS John S. McCain and tanker Alnic MC, 10 sailors killed, 48 injured, >$100M damage): operating IBNS steering in backup manual mode permitted an unintentional unilateral transfer of steering from helm to lee helm around 0521, and subsequent emergency-override button presses shifted steering three times in 16 seconds before the 05:23:58 collision. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1901.pdf))
+
+### `UX-130` — emergency_alert_ux (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on a generic single-operator yes/no confirmation modal as the final safety gate for irreversible or mass-panic dispatch actions.
+- **WHEN:** When operators confirm both simulated drills and live emergency transmissions using an identical single-user confirmation dialog.
+- **WHY:** Because operators routinely click "Yes" on identical prompts during drills, confirmation degrades into a muscle-memory reflex; worse, an operator experiencing confirmation bias during a perceived real emergency clicks "Yes" deliberately unless gated by an independent two-person authorization or distinct hardware/code challenge.
+- **PROOF:** FCC Preliminary Report DOC-348923A1 (January 13, 2018, Hawaii False Ballistic Missile Alert): after selecting the live missile template at 08:07 AM, the lone HI-EMA officer clicked "yes" to the prompt "Are you sure that you want to send this Alert?" with no two-person verification rule, triggering statewide panic across Hawaii. ([source](https://docs.fcc.gov/public/attachments/DOC-348923A1.pdf))
+
+### `UX-135` — medical_device_ui (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT surface cryptic internal numeric fault codes alongside a low-priority pause state that allows one-key resumption of hazardous output.
+- **WHEN:** When safety-critical clinical or industrial consoles experience frequent nuisance pauses and expose a single-key "Proceed" override after developer error codes.
+- **WHY:** Habitual harmless halts condition operators to treat pauses as routine throughput friction and reflexively hit "Proceed"; when an opaque fault code masks a catastrophic overdose paired with a misleading underdose readout, single-key resumption repeats the lethal exposure.
+- **PROOF:** Leveson & Turner, Safeware Appendix A (March 21, 1986, ETCC Tyler, TX): Therac-25 halted with undocumented "malfunction 54" ("dose input 2" meaning too high or too low) and showed 6 monitor units delivered of 202 requested; accustomed to frequent benign pauses, the operator pressed "P" (Proceed), delivering a second massive overdose before the patient pounded on the shielded room door. ([source](https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf))
 
 ### `UX-001` — dark-patterns (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely solely on self-reported UI selection prompts without systemic penalties, constraints, or counter-incentives when users choose between free and paid tiers on an unmonitored resource.
@@ -101,13 +125,43 @@
 - **WHY:** Weaponizing account confiscation against users contesting accidental in-app purchases converts ordinary billing friction into documented retaliatory harm, accelerating collective complaints and explicit injunctive prohibitions from consumer-protection regulators.
 - **PROOF:** The FTC's March 2023 $245M Fortnite order explicitly prohibited Epic Games from blocking consumers from accessing their accounts for disputing unauthorized charges with credit card companies, alongside a separate $275M COPPA penalty. ([source](https://cdn.lawreportgroup.com/acuris/files/Cybersecurity-New/NGL%20Labs%20Epic%20Games.pdf))
 
+### `UX-128` — maritime_helm_ui (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER map continuous high-stakes rate or thrust controls onto flat touchscreen sliders that provide zero proprioceptive position, force, or eyes-free feedback.
+- **WHEN:** When replacing physical levers, wheels, or detented throttles with multi-function glass displays in dark, vibrating, or high-workload bridge and control-room environments.
+- **WHY:** Under acute cognitive load and watchstander fatigue, operators cannot glance down to parse crowded virtual dials and tiny status icons; without lever-angle proprioception or mechanical detents, crews fail to detect mismatched twin actuators or lost station authority until vessel trajectory diverges beyond recovery.
+- **PROOF:** NTSB/MAR-19/01 (adopted June 19, 2019, citing ASTM International Standard F1166): the NTSB found the USS John S. McCain IBNS touchscreen throttles failed human-engineering criteria for continuous controls by eliminating mechanical direction and force feedback, contributing to the 3-minute loss-of-control sequence that killed 10 sailors. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1901.pdf))
+
+### `UX-129` — emergency_alert_ux (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER place live catastrophic broadcast templates and routine drill templates as visually identical adjacent entries inside the same dropdown menu.
+- **WHEN:** When building emergency alerting, production deployment, or mass-notification consoles where operators execute frequent shift-change drills alongside rare live triggers.
+- **WHY:** Repetitive drill execution builds rapid visual-motor selection habits; when live and drill entries share identical typography, layout, and neighboring dropdown rows under ambiguous audio cues, a single misread or cursor slip routes a routine test workflow directly into a live statewide broadcast.
+- **PROOF:** FCC Public Safety and Homeland Security Bureau Preliminary Report DOC-348923A1 (January 13, 2018, 08:05-08:07 AM HST): a HI-EMA day-shift warning officer selected the live incoming ballistic missile alert template from a drop-down menu after an unscripted shift-change drill recording mixed "EXERCISE, EXERCISE, EXERCISE" with "THIS IS NOT A DRILL," transmitting a statewide false missile alert via EAS and WEA. ([source](https://docs.fcc.gov/public/attachments/DOC-348923A1.pdf))
+
+### `UX-131` — emergency_alert_ux (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER ship a rapid emergency-broadcast workflow without an equally fast, pre-scripted false-alarm cancellation and public-retraction template inside the same UI.
+- **WHEN:** When designing high-impact alerting, mass-messaging, or automated dispatch systems where false positives trigger immediate public panic or physical evacuation hazards.
+- **WHY:** Engineering teams optimize for fast initial send while leaving false-alarm retraction un-templated; when an accidental alert fires, operators must improvise ad-hoc wording, inter-agency clearance, and broadcast channel selection under crisis load, stretching a seconds-scale recovery into tens of minutes of unmitigated panic.
+- **PROOF:** FCC Preliminary Report DOC-348923A1 (January 13, 2018, Hawaii False Ballistic Missile Alert): although HI-EMA discovered the error by 08:08 AM and stopped retransmission at 08:12 AM, lacking a pre-scripted false-alarm correction template delayed deciding on a Civil Emergency Message until 08:27 AM and issuing the EAS/WEA retraction until 08:45 AM—a 38-minute delay. ([source](https://docs.fcc.gov/public/attachments/DOC-348923A1.pdf))
+
+### `UX-136` — medical_device_ui (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER remove independent electromechanical safety interlocks and delegate hazard gating exclusively to UI/software state verification.
+- **WHEN:** When modernizing legacy electro-mechanical equipment into software-controlled terminals where software handles both prescription entry and safety verification.
+- **WHY:** Independent hardware interlocks fail-safe against UI race conditions, asynchronous keyboard interrupts, and variable desynchronization; once removed, a single subtle software timing bug or display-state mismatch fires full unshielded energy directly into human tissue.
+- **PROOF:** Leveson & Turner, Safeware Appendix A (1985-1987 Therac-25 accidents, including Marietta, GA 1985 and Tyler, TX 1986): unlike the Therac-20's independent hardware protective circuits, AECL removed hardware interlocks on the Therac-25 and relied on software checks, enabling 15,000-25,000 rad overdoses (versus 200 rad therapeutic doses) with fatal and permanently disabling injuries. ([source](https://www.se.rit.edu/~swen-342/resources/Leveson%20-%20The%20Therac%2025%20-%20Safeware%20System%20Safety%20and%20Computers.pdf))
+
+### `UX-137` — medical_device_ui (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT accept numeric keypad input on medical or hazardous dosing interfaces without key-bounce debouncing and order-of-magnitude dose-jump confirmation.
+- **WHEN:** When clinicians enter infusion rates, bolus volumes, or setpoints on membrane keypads or touch keyboards under rapid clinical workflow pressure.
+- **WHY:** Mechanical switch chatter or un-debounced key polling duplicates a single "0" press into "00", silently multiplying the programmed infusion rate by 10x; without visible per-digit echo verification and hard drug-library rate bounds, the pump delivers a lethal overdose.
+- **PROOF:** FDA Examples of Reported Infusion Pump Problems (2005-2009: ~56,000 adverse event reports including injuries and deaths, 87 pump recalls): FDA explicitly documented infusion pump "key bounce" software failures interpreting a single keystroke as multiple keystrokes—turning a programmed 10 mL/hour infusion rate into 100 mL/hour. ([source](https://www.fda.gov/medical-devices/infusion-pumps/examples-reported-infusion-pump-problems))
+
 ### `UX-103` — unversioned_platform_surface_breakage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume platform UI bridges, pixel APIs, or OAuth endpoints carry the same deprecation overlap guarantees as core REST/GraphQL APIs
 - **WHEN:** Architecting embedded storefront widgets, checkout pixels, or auth flows on host marketplace surfaces
 - **WHY:** Breaking mutations to unversioned host surfaces ship without release-candidate staging windows or 9-month deprecation clocks, causing silent frontend or tracking outages across all merchant storefronts simultaneously.
 - **PROOF:** Shopify's API Versioning specification guarantees 12-month support and 9-month overlap only for versioned GraphQL/Function/Polaris APIs, explicitly classifying Ajax API, App Home, App Bridge APIs, Catalog API, Customer Privacy API, Liquid, OAuth endpoints (including AccessScope), Shop Minis, Shop Pay Wallet, Storefront Web Components, and Web Pixels API as unversioned surfaces that "might change at any time." ([source](https://shopify.dev/docs/api/usage/versioning))
 
-## Tier A — Empirical Failure Modes & Postmortems (51)
+## Tier A — Empirical Failure Modes & Postmortems (54)
 
 ### `UX-113` — deployment_and_feature_flags (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
 - **DON'T:** NEVER repurpose dormant legacy feature flags across fleet deployments without atomic version verification, and NEVER roll back only the updated nodes during a flag-mismatch incident
@@ -120,6 +174,18 @@
 - **WHEN:** Multi-field forms using inline validation where untouched required fields do not yet display error messages.
 - **WHY:** Because un-interacted fields display no error indicators, disabling the Continue button strands users on an unresponsive control with no hint as to what is missing or invalid; disabled submit gates only succeed on minimal single-purpose screens (like password creation) with live checklist feedback.
 - **PROOF:** Usability testing observation and Nielsen's "Visibility of System Status" heuristic cited in ux.stackexchange.com/questions/73728 (+75/+111 votes). ([source](https://ux.stackexchange.com/questions/73728/should-form-continue-button-be-disabled-if-validation-is-incomplete))
+
+### `UX-127` — maritime_helm_ui (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT decouple coupled multi-actuator thrust or drive controls across a flat touchscreen without persistent asymmetric-delta indicators and tactile unison locks.
+- **WHEN:** When migrating twin-propeller, dual-engine, or multi-axis mechanical throttles onto a graphical touchscreen interface with per-channel station transfer.
+- **WHY:** Unlike physical dual-lever throttles that communicate alignment and unison by touch, transferring one shaft at a time on a flat GUI silently drops the ganged link; an operator sliding a single virtual throttle decelerates only one propeller while the opposing shaft stays at high power, generating violent asymmetric yaw into adjacent traffic.
+- **PROOF:** ProPublica & NTSB/MAR-19/01 (August 21, 2017, USS John S. McCain, 10 sailors killed): port propeller thrust was transferred to the lee helm before starboard thrust, leaving the IBNS GUI throttles un-ganged; when the lee helmsman slowed only the port slider toward Ahead 2/3, mismatched port and starboard thrust accelerated the destroyer's uncommanded turn to port into Alnic MC's path. ([source](https://features.propublica.org/navy-uss-mccain-crash/navy-installed-touch-screen-steering-ten-sailors-paid-with-their-lives/))
+
+### `UX-132` — control_room_telemetry (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER wire a safety-critical valve or actuator status indicator to the electrical command sent to its solenoid instead of direct physical position or flow feedback.
+- **WHEN:** When designing control-room annunciators or SCADA/PLC HMIs for relief valves, breakers, latches, or safety interlocks whose mechanical jamming could go undetected.
+- **WHY:** De-energizing a solenoid extinguishes the command indicator even if debris, spring failure, or mechanical binding jams the valve open; operators trust the "closed" light as physical ground truth, discount conflicting secondary temperatures and pressures, and fail to isolate the leaking path before catastrophic inventory loss.
+- **PROOF:** Three Mile Island Unit 2 partial core meltdown (March 28, 1979, NRC / ThinkReliability RCA): the pressurizer relief valve (PORV) indicator light displayed only whether the actuating solenoid was powered—showing "closed" once de-energized even though the relief valve failed to reseat and remained mechanically stuck open, delaying manual block-valve isolation until core uncovering and partial meltdown occurred. ([source](https://blog.thinkreliability.com/root-cause-analysis-case-study-three-mile-island))
 
 ### `UX-024` — navigation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT immediately collapse a hover-triggered dropdown or mega-menu the instant the cursor leaves the parent trigger area without a directional aiming corridor.
@@ -318,6 +384,12 @@
 - **WHEN:** Increasing push alert cadence for highly attentive or deeply engaged daily users assuming they value every update
 - **WHY:** High-mindfulness users notice each intrusive alert more acutely rather than tuning pings out, causing notification overload to amplify attentional fatigue and emotional exhaustion steepest in the exact attentive cohort most valuable to retain.
 - **PROOF:** Two-wave, two-week time-lagged study (N = 350 smartphone users >=3h/day): notification overload strongly predicted attentional fatigue (beta = .689, R2 = .475) and emotional exhaustion (beta = .690, R2 = .476) with partial attentional mediation (B = .352, 95% CI [.269, .436]), and conditional exhaustion effects were significantly larger at high trait mindfulness. ([source](https://jssrp.org.pk/index.php/jssrp/article/view/278))
+
+### `UX-133` — control_room_telemetry (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT present dozens of simultaneous unprioritized audible and flashing alarms in a flat control-room matrix without causal grouping or dark-cockpit exception filtering.
+- **WHEN:** When designing plant SCADA, SOC dashboards, or multi-subsystem supervisory consoles where a primary trip cascades across secondary loops.
+- **WHY:** Consequential secondary alarms swamp human working memory within seconds, drowning out the root-cause anomaly; operators burn diagnostic bandwidth silencing alarms and scanning hundreds of lit indicators instead of isolating the primary casualty.
+- **PROOF:** Three Mile Island Unit 2 (March 28, 1979 partial core meltdown, ThinkReliability RCA): following the secondary feedwater loss, operators were inundated with dozens of simultaneous audible and flashing alarms lacking obvious priority across hundreds of control-room indications, masking the stuck-open PORV primary coolant leak. ([source](https://blog.thinkreliability.com/root-cause-analysis-case-study-three-mile-island))
 
 ### `UX-003` — accessibility_forms (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT place inline form error markup after an input element without positioning it before (north of) the input in the DOM or binding it via ARIA attributes.

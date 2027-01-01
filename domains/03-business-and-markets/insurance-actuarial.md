@@ -1,9 +1,9 @@
-# Insurance & Actuarial Risk (`139` walls · `27` code-provable [19.4%] · `112` informal-only · `38` Diamond S3)
+# Insurance & Actuarial Risk (`150` walls · `30` code-provable [20.0%] · `120` informal-only · `43` Diamond S3)
 
 > Death spirals, correlated catastrophes, LMX/CDS spirals & long-tail liability  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (74)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (80)
 
 ### `INS-145` — mga_reinsurance_loss_corridor (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT sign fronting or quota-share reinsurance treaties containing an unhedged loss corridor band without stress-testing operating cash reserves to fund 100% of claims inside that loss-ratio bracket.
@@ -16,6 +16,18 @@
 - **WHEN:** Structuring excess-of-loss (XL) reinsurance and retrocession books across interconnected syndicates or regional markets
 - **WHY:** Reciprocal XL-on-XL placements create a closed feedback loop where claims recirculate above low retentions until one participant's Probable Maximum Loss (PML) cover exhausts, concentrating losses catastrophically instead of dispersing them.
 - **PROOF:** Bain (University of Glasgow, citing Walker 1992 & Phillips 1994) documents that Lloyd's LMX syndicates grew from 13.1% to 26.4% of market gross premiums (1983-1990), amplifying Piper Alpha gross claims to ~10x insured losses and forcing Lloyd's to bear 55% of Piper Alpha and 36% of Hurricane Hugo vs. AIRAC's 15.1% baseline US storm share; a Gooda Walker $3m direct claim produced $20m in cumulative inter-syndicate gross payments. ([source](https://www.gla.ac.uk/media/Media_219037_smxx.pdf))
+
+### `INS-193` — reinsurance_spirals (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER place excess-of-loss (XL) retrocession layers into a closed syndicate pool whose participants write and cede identical catastrophe perils
+- **WHEN:** When a subscription market relies on intra-market XL-on-XL retrocession with small outside-market capacity (low alpha) and low initial retentions
+- **WHY:** Once primary deductibles are breached, claims recirculate through inside reinsurers instead of exiting to external capital, inflating gross claims up to 10x the original loss and dumping involuntary net losses onto whichever syndicates exhaust their top XL reinsurance cover first
+- **PROOF:** Lloyd's of London LMX spiral (1988–1992): inter-syndicate reinsurance rose from 9.1% (1984) to 16.1% (1990) of Lloyd's gross premiums; Piper Alpha (1988) generated gross claims ~10x the insured loss, concentrating 55% of Piper Alpha losses onto Lloyd's and £3.5B in 1989–1992 Chatset-estimated syndicate losses ([source](https://www.gla.ac.uk/media/Media_219037_smxx.pdf))
+
+### `INS-194` — reinsurance_spirals (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** DO NOT price upper excess-of-loss retrocession layers as exponentially decaying tail risk when lower layers recirculate through a market spiral
+- **WHEN:** When retrocessionaires apply standard diminishing exceedance-probability curves across stacked XL attachment layers in an interconnected subscription market
+- **WHY:** Between outside-reinsurer exhaustion (R0) and first-tier insider exhaustion (R1), every claim passes upward in full with zero deductible erosion, flattening attachment probability across upper layers and rendering cheap top-layer pricing actuarially bankrupt
+- **PROOF:** Andrew Bain (University of Glasgow) & Gooda Walker / Feltrim judgments (Phillips J 1994/1995): Lloyd's LMX upper layers were "grossly underrated" as virtually risk-free, letting informed underwriters arbitrage cheap high layers against dear lower layers while spiral claims wiped out Gooda Walker and Feltrim syndicates ([source](https://www.gla.ac.uk/media/Media_219037_smxx.pdf))
 
 ### `INS-070` — reinsurance_late_notice_prejudice (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume a cedent's late loss notice or omitted notice of an industry settlement agreement automatically forfeits facultative reinsurance coverage under New York law.
@@ -155,6 +167,12 @@
 - **WHY:** Statutory TNC frameworks mandate immediate primary $1,000,000 coverage from the exact millisecond a ride request is accepted (Period 2 deadhead en route through Period 3 drop-off); any logging gap or personal-auto P2P exclusion leaves the operator exposed to uncovered statutory liability.
 - **PROOF:** California Public Utilities Code § 5433(b)(1) requires primary commercial TNC insurance of at least $1,000,000 for death, personal injury, and property damage from ride acceptance through trip completion, while insurers enforce strict P2P/sharing-economy exclusions on underlying policies. ([source](https://www.cpuc.ca.gov/regulatory-services/licensing/transportation-licensing-and-analysis-branch/transportation-network-companies/tnc-insurance-requirements))
 
+### `INS-197` — policy_exclusion_wording (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on traditional "hostile or warlike action" exclusions in all-risk property policies to deny coverage for nation-state cyberattacks on commercial targets
+- **WHEN:** When all-risk commercial property or cyber policies omit explicit cyber-operation exclusions and rely on Cold War-era warlike-action clauses against state-attributed malware
+- **WHY:** Courts strictly construe policy exclusions narrowly in favor of coverage, holding that "hostile or warlike action" requires traditional armed-force military combat rather than commercial collateral damage from sovereign-linked malware spread across non-military software
+- **PROOF:** Merck & Co., Inc. v. ACE American Ins. Co., 475 N.J. Super. 420 (N.J. App. Div. May 1, 2023): Appellate panel affirmed summary judgment for Merck on nearly $700M in disputed coverage after NotPetya infected 40,000+ Merck computers via M.E.Doc tax software, ruling "hostile or warlike action" requires military action, not mere sovereign ill will ([source](https://www.appellatelaw-nj.com/a-hostile-warlike-exclusion-in-an-insurance-policy-does-not-bar-coverage-for-a-cyberattack))
+
 ### `INS-151` — catastrophe_retention_accumulation (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT expand property or renters underwriting rapidly in severe-weather corridors without aggregate excess-of-loss protection covering frequency-driven secondary perils and multi-event retentions.
 - **WHEN:** Scaling a digital property or renters book across geographically clustered catastrophe states with per-occurrence cat towers.
@@ -172,6 +190,12 @@
 - **WHEN:** Projecting ultimate loss development factors (LDFs) and setting IBNR reserves on US general liability, commercial auto, and umbrella treaties
 - **WHY:** Third-party litigation funding and trial-bar psychological tactics create non-stationary severity step-changes not present in historical development triangles, systematically invalidating chain-ladder LDFs and causing multi-year prior-year adverse development charges.
 - **PROOF:** AM Best's 2026 Swiss Re Credit Report reveals Swiss Re required US casualty reserve strengthening in 7 of the past 8 years—including $2.6 billion net prior-year IBNR strengthening in 2024—forcing a 2023 overhaul from best-estimate reserving to the upper end of best-estimate ranges with a new-business reserving uncertainty allowance; Swiss Re sigma 4/2024 measured US social inflation at 5.4%/yr (2017-2022) vs. 3.7% economic inflation, peaking at 7% in 2023. ([source](https://www.swissre.com/dam/jcr:8ac7142b-f607-4f07-bcb5-6cbe1b95c723/Swiss%20Re%20Credit%20Report%202026_AM%20Best.pdf))
+
+### `INS-196` — credit_risk_modeling (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** DO NOT rely on zero-expected-loss stress models for AAA super-senior CDO tranches to justify unhedged, zero-reserve credit protection writing
+- **WHEN:** When an underwriter sells one-way default swaps on actively managed CDOs based on normal-era recession calibrations without two-way hedging or capital reserves
+- **WHY:** Treating CDS as riskless fee income hides balance-sheet leverage off-book while active CDO managers rotate maturing loans into toxic 2006–2007 vintage subprime collateral, turning perceived temporary price illiquidity into permanent principal write-downs
+- **PROOF:** AIGFP & Maiden Lane III (2003–2014, Chicago Fed WP 2014-07): AIG wrote $78B of multi-sector CDO CDS modeled for 99.85% zero-loss confidence under a post-WWII recession mean; CDS raised economic assets 50% (leverage 11x to 17x), lost $28.6B in 2008 (>$33.9B by Sept 16, 2008), and paid-off ML III CDOs still took 5.6% write-downs ([source](https://www.chicagofed.org/~/media/publications/working-papers/2014/wp2014-07-pdf.pdf))
 
 ### `INS-036` — mortgage_insurance_economic_loss_rule (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT plead tort or statutory claims to recover purely contractual losses in a mortgage insurance coverage dispute
@@ -425,6 +449,18 @@
 - **WHY:** Standard CGL policies often exclude Assault & Battery—the exact core risk of manned security—leaving the contractor contractually obligated to defend and indemnify the property owner out-of-pocket without insurance coverage. Meanwhile, modern CG 20 10 forms exclude the owner's sole negligence and state anti-indemnity statutes void sole-negligence transfers.
 - **PROOF:** IIAT / IRMI ISO CG 20 10 & state anti-indemnity analysis: post-2004 CG 20 10 editions (04/13, 12/19) limit Additional Insured coverage to harm "caused, in whole or in part" by the vendor, while Assault & Battery exclusions strip CGL defense for guard altercations. ([source](https://www.iiat.org/uploads/files/general/InfoCentral/Commercial-GL/CG-20-10-12-19-Additional-Insured-Owner-Lessees-or-Contractors-Scheduled-Person-or-Organization.pdf))
 
+### `INS-199` — catastrophe_modeling (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT extrapolate catastrophe capital reserves from backward-looking regional loss ratios after multi-decade storm lulls in rapidly developing coastal corridors
+- **WHEN:** When property actuaries trend historical experience data without physical probabilistic wind-field, landfall-location, and building-vulnerability simulation models
+- **WHY:** Multi-decade hurricane lulls disguise physical storm tail risk while coastal construction booms multiply insured value per square mile, causing an unprecedented-loss storm of normal meteorological intensity to exceed industry estimates 3x and wipe out undercapitalized regional carriers
+- **PROOF:** Hurricane Andrew (Aug 24, 1992, Insurance Information Institute 2012): Industry veterans forecast $4B–$5B for a Hugo-intensity storm, but Dade County coastal growth drove $15.5B in 1992 insured payouts ($25B adjusted), caused -714.9% Florida insurer return on net worth in 1992, and bankrupted 7 domestic + 1 foreign insurer ([source](https://www.iii.org/sites/default/files/paper_HurricaneAndrew_final.pdf))
+
+### `INS-202` — residual_market_adverse_selection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER bar probabilistic catastrophe models and reinsurance cost recovery in voluntary property ratemaking while forcing a residual pool to insure declined high-hazard properties
+- **WHEN:** When historical-lookback rate caps compress voluntary premiums below spatially correlated climate-driven wildfire expected losses and rising reinsurance costs
+- **WHY:** Admitted carriers shed worst-tail WUI risks into the last-resort pool, concentrating high replacement values and spatially correlated conflagration exposure into a single underpriced portfolio whose tail losses grow nonlinearly faster than collected premiums
+- **PROOF:** California FAIR Plan & Prop 103 regime (2021–2025, UC Berkeley Haas / Brookings 2026): Banning forward-looking wildfire models and reinsurance cost recovery drove voluntary nonrenewals, surging FAIR Plan exposure 304% (Sept 2021–Sept 2025) to ~$696B (645,987 policies, 6.2% market share) clustered in high-value WUI zip codes while premiums lagged tail risk ([source](https://haas.berkeley.edu/wp-content/uploads/Brookings__California_FAIR_Plan-11.pdf))
+
 ### `INS-164` — retrocession_claims_aggregation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER commingle disputed or unaggregated original losses with covered losses inside Ultimate Net Loss (UNL) spiral presentations
 - **WHEN:** Aggregating multi-event or multi-section insured losses into UNL statements for excess-of-loss retrocession recovery
@@ -449,7 +485,7 @@
 - **WHY:** Relying on a General Liability COI, an expired start-of-year certificate, or a 'no employees' waiver fails workers' comp audit standards. Auditors inspect general-ledger cash disbursements and reclassify uninsured subcontractor payments as direct payroll—and if invoices do not separate materials from labor, rating-bureau rules apply steep roofing/HVAC workers' comp rates to 100% of material and labor spend retroactively.
 - **PROOF:** During annual workers' compensation audits, missing or lapsed subcontractor COIs trigger 'statutory employer' reclassification of payouts as direct high-hazard payroll, and non-itemized lump-sum invoices (e.g., '$40,000 roof') let auditors charge premium on the entire invoice including materials. ([source](https://subdoc.io/resources/contractor-insurance-audit-penalties))
 
-## Tier A — Empirical Failure Modes & Postmortems (64)
+## Tier A — Empirical Failure Modes & Postmortems (69)
 
 ### `INS-047` — parisian_ruin_hjb_control (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT apply standard continuous-Hamiltonian viscosity comparison theorems to HJB equations minimizing exponential Parisian ruin
@@ -528,6 +564,18 @@
 - **WHEN:** Placing D&O coverage for venture-backed, PE-backed, or closely held companies where major investors appoint board directors.
 - **WHY:** Although shareholder suits are a core reason D&O exists, a board director is an insured under the policy, so a lawsuit brought by an investor who sits on the board can run straight into the Insured-vs-Insured exclusion unless explicitly carved out.
 - **PROOF:** Gordon Coyle (The Coyle Group - Business Insurance) flags investor board seats as one of two hidden exceptions to D&O investor-lawsuit coverage, warning that an investor-director triggers the Insured-vs-Insured exclusion. ([source](https://www.youtube.com/watch?v=q01Ng0inYME))
+
+### `INS-201` — regulatory_moratoria (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER impose multi-year post-catastrophe nonrenewal caps assuming they lock in diversified national carrier capital rather than triggering subsidiary ring-fencing and exit
+- **WHEN:** When state regulators freeze policy nonrenewals (e.g., capping reductions at 5% annually) after a major catastrophe without allowing risk-adequate pricing
+- **WHY:** National insurers refuse to stake multi-state surplus on trapped catastrophe risk, splitting off thinly capitalized single-state "pup" subsidiaries and halting new business—leaving local homeowners dependent on fragile domestic carriers and a massive state residual pool
+- **PROOF:** Florida post-Andrew 5%/year nonrenewal moratorium (1993–1996, III 2012): National carriers cut Florida market share from 94% (1992) to 18% (Sept 2011) by shifting into single-state "pups" (14%) and exiting to domestic startups (45%), while state-run Citizens ballooned 230% from $154.6B (2002) to $510.7B (2011) ([source](https://www.iii.org/sites/default/files/paper_HurricaneAndrew_final.pdf))
+
+### `INS-203` — regulatory_pricing_distortion (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER mandate uniform mitigation discounts on base property rates that remain capped below actuarially adequate wildfire risk levels
+- **WHEN:** When regulators compel carriers to grant fixed percentage discounts for home hardening without permitting risk-reflective base rates or probabilistic wildfire models
+- **WHY:** Mandatory discounts further depress already inadequate unit margins on correlated WUI exposures, accelerating full-zip-code carrier withdrawals that push even mitigated homeowners into the undercapitalized residual pool
+- **PROOF:** UC Berkeley Haas / Brookings (2026) citing Sproul (2025) & Taylor et al. (2025): California's "Safer From Wildfires" mandatory discount regulations created perverse incentives for carriers to pull out of high-risk zip codes completely, while post-moratorium shedding immediately resumed FAIR Plan adverse selection ([source](https://haas.berkeley.edu/wp-content/uploads/Brookings__California_FAIR_Plan-11.pdf))
 
 ### `INS-050` — life_catastrophe_reinsurance_pricing (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT price excess life catastrophe reinsurance using a single-regime aggregate death process without contract-level microsimulation
@@ -834,6 +882,24 @@
 - **WHEN:** Underwriting orthopedic risks or writing pet insurance policy exclusions and claim-appeal playbooks
 - **WHY:** Omitting clear bilateral-condition disclosures invites high-severity TPLO/orthopedic claim disputes and state DOI complaints when a second knee tears, while failing to define clean 6-to-12-month curable recovery rules causes unnecessary denials on resolved ear or GI episodes that spike early churn.
 - **PROOF:** Industry policy structures under NAIC Model #633 frameworks frequently enforce bilateral exclusion clauses—barring future right-side cruciate ligament (CCL/ACL), patellar luxation, or hip dysplasia claims if left-side symptoms predated coverage—while distinguishing permanent chronic exclusions from curable issues symptom-free for 6-12 months. ([source](https://www.poundfinance.com/costs/pet-insurance-waiting-periods-and-pre-existing-conditions/))
+
+### `INS-195` — long_tail_reserving (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER close old-year long-tail general liability books via lump-sum reinsurance-to-close using high investment yield assumptions without non-life actuarial reserving
+- **WHEN:** When syndicates accept lump-sum premiums to assume prior-year US casualty and industrial liability liabilities without stochastic tail-development models
+- **WHY:** Latent occupational disease and environmental claims emerge decades after policy inception and compound faster than investment income, concentrating multi-billion-pound reserve deficiencies onto the few syndicates that accepted run-off transfers
+- **PROOF:** Lloyd's of London / Equitas (1988–1996, Actuaries Institute): US asbestosis and pollution claims concentrated on run-off syndicates that had assumed old liabilities, driving £8B in 1988–1992 losses across 34,000 Names (5,000 losing >£600k, up to £1M); Tillinghast and Government Actuary then had to size £15B in Equitas reserves ([source](https://www.actuaries.asn.au/research-analysis/back-from-the-brink-the-near-collapse-of-lloyd-s-of-london))
+
+### `INS-198` — policy_exclusion_wording (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT pair a cyber-war exclusion with a broad "cyberterrorism" carve-back or omit an explicit state-attribution evidentiary mechanism in policy wording
+- **WHEN:** When standalone cyber policies exclude state-sponsored warlike acts while restoring coverage for politically motivated "cyberterrorism" against computer systems
+- **WHY:** Insurers bear the burden of proving sovereign attribution under contested forensics, and even if proved, a broad cyberterrorism exception covering political or ideological harm to computer networks restores full coverage unless explicit sovereign-attribution triggers are drafted
+- **PROOF:** K&L Gates analysis of Merck v. ACE American (May 1, 2023, >$1.4B NotPetya losses) & Lloyd's Market Association Bulletin LMA21-042-PD (Nov 25, 2021): Post-Merck, Lloyd's introduced four model cyber-war exclusions mandating that host-government attribution is the "primary" factor to close proof-burden and cyberterrorism-exception loopholes ([source](https://www.klgates.com/thought-leadership/After-Important-Cyber-Insurance-Victory-for-Policyholders-Focus-Turns-to-Insurers-Proposed-Changes-to-War-Exclusions-6-13-2023))
+
+### `INS-200` — underwriting_inspection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT credit strict on-paper municipal building codes in catastrophe pricing without auditing field inspection staffing and contractor code-enforcement compliance
+- **WHEN:** When underwriting coastal residential booms on the assumption that statutory windstorm building codes are uniformly inspected and enforced at construction
+- **WHY:** Wind damage cascades from the weakest structural component (roof decking, shutters, connectors); when local permitting booms outstrip inspector capacity, unenforced shortcuts turn moderate design-level gusts into total structural losses
+- **PROOF:** Dade County Grand Jury Final Report (Dec 14, 1992, cited in III Hurricane Andrew 2012): Rapid South Florida construction overwhelmed building inspectors, enabling outdated codes, questionable materials, and corner-cutting that amplified Andrew's wind losses and forced statewide ASCE 7 wind adoption and BCEGS enforcement grading ([source](https://www.iii.org/sites/default/files/paper_HurricaneAndrew_final.pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

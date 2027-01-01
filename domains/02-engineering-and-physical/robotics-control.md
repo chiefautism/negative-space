@@ -1,9 +1,9 @@
-# Robotics, Control & Autonomous Vehicles (`87` walls · `43` code-provable [49.4%] · `44` informal-only · `14` Diamond S3)
+# Robotics, Control & Autonomous Vehicles (`89` walls · `45` code-provable [50.6%] · `44` informal-only · `16` Diamond S3)
 
 > Integral windup, gimbal lock, Nyquist instability, Kalman divergence & sim2real  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (54)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (56)
 
 ### `ROBO-008` — control_barrier_functions (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER formulate a torque-level quadrotor Control Barrier Function (CBF) without resolving the fourth-order mixed-relative-degree coupling between position safety constraints and body torques.
@@ -34,6 +34,18 @@
 - **WHEN:** Simulating necklaces, bead chains, or multi-link rigid ropes loaded via MJCF/URDF/USD on MuJoCo Warp (GPU or CPU warp route).
 - **WHY:** Ill-conditioned mass matrices of long nested chains of tiny inertias under impact impulse blow up the single-precision Newton solver upon first contact, whereas double-precision CPU MuJoCo C or the CG solver remains finite unless <option solver=...> blocks screening.
 - **PROOF:** alloy docs/known_gaps/robot-long-chain-first-contact.md: 10-30 8 mm steel beads on ball joints stayed finite in air and on CPU MuJoCo C, but went NONFINITE_Q/QD (INVALID) immediately at ground contact (t=0.047 s) on MuJoCo Warp Newton solver. ([source](https://github.com/argonrobotics-ai/alloy/blob/main/docs/known_gaps/robot-long-chain-first-contact.md))
+
+### `ROBO-139` — inertial_navigation (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER integrate raw angular-rate outputs from a saturated IMU into attitude quaternions without saturation-flag gating and attitude re-acquisition logic
+- **WHEN:** When impulsive aerodynamic or mechanical torques push gyroscope rotation rates past full-scale limits and trigger IMU saturation flags
+- **WHY:** Integrating a clipped constant threshold rate across an unverified IMU software saturation-flag persistence (~1 s instead of an assumed 15 ms) causes rapid unbounded drift in propagated orientation, flipping the estimated vehicle attitude (~165 degrees) nearly upside down.
+- **PROOF:** ExoMars Schiaparelli EDM (Oct 19, 2016, ESA): ESA Inquiry Board (May 2017, DG-I/2017/546/TTN) confirmed parachute inflation triggered 2.5 Hz oscillations that saturated the IMU pitch axis; GNC integrated the clipped constant rate over the saturation-flag persistence time (assumed 15 ms, actually ~1 s), inducing a ~165-deg attitude error. ([source](https://www.esa.int/articles/schiaparelli-landing-investigation-completed))
+
+### `ROBO-140` — gnc_software (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER allow sensor-fused altitude estimates below terrain level (negative AGL) to satisfy landing state-machine transitions without velocity/time plausibility guards
+- **WHEN:** When radar altimeter slant-range updates are forced into a navigation filter after a consistency-check timeout alongside a corrupted attitude estimate
+- **WHY:** Projecting valid radar ranges through an inverted (>90 deg) attitude cosine outputs a physically impossible negative altitude; if the energy/altitude landing predicate lacks lower bounds or time/velocity cross-checks, negative potential energy overwhelms kinetic energy and triggers surface-mode shutdown kilometers above ground.
+- **PROOF:** ExoMars Schiaparelli EDM (Oct 19, 2016, ESA): ESA Inquiry Board (May 24, 2017) found the ~165-deg attitude error combined with radar Doppler measurements forced after a >5 s consistency timeout yielded negative altitude, causing chute release and 3 s (vs. 30 s) thruster shutoff at 3.7 km and a 540 km/h (~150 m/s) crash. ([source](https://www.esa.int/articles/schiaparelli-landing-investigation-completed))
 
 ### `ROBO-073` — robot_malfunction_liability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely solely on mid-surgery robotic error messages and post-operative patient complications to survive summary judgment on strict malfunction liability

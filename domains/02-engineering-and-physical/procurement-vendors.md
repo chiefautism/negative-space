@@ -1,9 +1,9 @@
-# Procurement & Vendor Management (`77` walls · `4` code-provable [5.2%] · `73` informal-only · `17` Diamond S3)
+# Procurement & Vendor Management (`103` walls · `4` code-provable [3.9%] · `99` informal-only · `28` Diamond S3)
 
 > Boeing 787 outsourcing hollowing, vendor lock-in, lowballing & counterfeits  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (66)
 
 ### `PROC-005` — procurement_auction_design (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do not use a minimum bid-count cancellation requirement (canceling unless two or more bids are received) instead of a reserve price in procurement auctions when supplier entry costs are high or signals are informative.
@@ -88,6 +88,60 @@
 - **WHEN:** Unit-price public works or civil engineering tenders where bidders inspect incomplete plans prior to award and engineers later issue quantity adjustments or scope deductions
 - **WHY:** Contractors strategically hunt blueprint flaws to bid low and extract margins via unbalanced unit prices and change orders, and cutting scope triggers crew disruption and opportunistic haggling over 4x costlier per dollar than additions—all of which bidders price back into their base bids.
 - **PROOF:** Bajari, Houghton, & Tadelis (2006 / AER 2014), structural study of 414 Caltrans highway contracts ($2.2B total, 1,938 bids, 1999-2000): every $1 of downward compensation adjustment (|A-|) generates $12.07 in adaptation cost and $1 of deduction (|D|) generates $8.71—vs. $2.66 per $1 of upward adjustment (A+)—totaling $189M (median 14.6%-18.1% of project estimate, >100% of winning profit). ([source](https://www.tse-fr.eu/sites/default/files/medias/doc/conf/ea/bajari.pdf))
+
+### `PROC-130` — epc_lump_sum_contracting (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume parent-company EPC guarantors retain termination or project-abandonment offsets once the EPC contractor enters Chapter 11 reorganization
+- **WHEN:** When structuring or auditing parent-company completion guarantees for an EPC subsidiary with concentrated mega-project exposure
+- **WHY:** Standard parent-guaranty "hell-or-high-water" waivers strip the guarantor of defenses tied to contract rejection in bankruptcy or owner project cancellation, accelerating billions in cash settlement obligations onto the solvent parent even when construction permanently stops.
+- **PROOF:** Toshiba Corp. Nov. 19, 2017 News Release & SEC Settlement Ex. 99.2 (2017): after Westinghouse's March 2017 Ch. 11 filing and V.C. Summer abandonment, Toshiba's parent guaranty obligations became immediately due and irrevocable—forcing $3.68B in installment payouts to Vogtle owners (Oct. 2017-Jan. 2021) and $2.168B to V.C. Summer owners regardless of whether the plant was suspended or abandoned, forcing Toshiba to exit overseas nuclear construction. ([source](https://www.global.toshiba/ww/news/corporate/2017/11/pr1901.html))
+
+### `PROC-132` — epc_lump_sum_contracting (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat record EPC backlog as liquidity safety when fixed-price projects require heavy cash-collateralized letters of credit and immediate GAAP full-loss accruals
+- **WHEN:** When an EPC contractor reports growing backlog alongside rising restricted cash for LCs, unapproved change orders, or cumulative catch-up write-downs
+- **WHY:** Securing new backlog consumes cash collateral for performance letters of credit and upfront procurement while even approved change orders temporarily lower job percentage-of-completion and defer revenue, starving free cash flow at the exact moment loss contracts demand cash funding.
+- **PROOF:** McDermott International 2019 Form 10-K (Item 1, Item 7, Note 7): despite $18.6B near-record backlog at Dec. 31, 2019, Cameron and Freeport LNG cash burn combined with $393M restricted cash collateralizing LC facilities triggered a Sept. 2019 liquidity crisis—compounded because ASC 606 requires immediate full recognition of projected contract losses and cumulative catch-up revenue reversals if unapproved change orders or liquidated-damages exclusions fail. ([source](https://www.sec.gov/Archives/edgar/data/708819/000156459020007841/mdr-10k_20191231.htm))
+
+### `PROC-133` — epc_m_and_a_due_diligence (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat completed cost-reimbursable EPC contracts in M&A diligence as free of catastrophic post-completion arbitration exposure
+- **WHEN:** When auditing contingent liabilities of an EPC contractor whose historical portfolio relies on cost-reimbursable megaprojects
+- **WHY:** Owners on cost-reimbursable megaprojects frequently pursue multi-billion-dollar post-completion ICC arbitrations alleging mismanagement, imprudent costs, and consequential delay damages, leaving unreserved off-balance-sheet claim exposure that survives project closeout for years.
+- **PROOF:** McDermott International 2019 Form 10-K (Note 23): Refineria de Cartagena S.A. commenced ICC arbitration on March 8, 2016 against CB&I over a completed cost-reimbursable Colombian refinery project, claiming total damages exceeding $4.5 billion for cost overruns, delays, and consequential damages (vs. McDermott's $250M counterclaim), despite minimal reserves on CB&I/McDermott's balance sheet. ([source](https://www.sec.gov/Archives/edgar/data/708819/000156459020007841/mdr-10k_20191231.htm))
+
+### `PROC-136` — bom_part_number_discipline (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER list abbreviated generic IC part numbers in a factory BOM without exact manufacturer suffixes for logic family, package, RoHS plating, and reel pack quantity.
+- **WHEN:** When a schematic uses shorthand device names (such as "7404" or an un-suffixed regulator) that pass lab review and enter CM procurement quoting.
+- **WHY:** Omitting a single suffix character silently orders incompatible silicon input thresholds (CMOS vs. TTL), leaded solder that fails EU RoHS customs compliance, or 1,000-piece vs. 3,000-piece reels that force 2,000-unit MOQ overbuys or triple reel shipping volume.
+- **PROOF:** Bunnie Huang (2013) documented a VHC-for-VHCT substitution on a 74VHCT04AMTC shifting TTL to CMOS thresholds with asymmetric signal response, and showed omitting "/NOPB" or "X" on LM3670MFX-3.3/NOPB orders leaded parts or changes 3,000 vs. 1,000-piece reels. ([source](https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/))
+
+### `PROC-141` — payment_escrow_working_capital (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER process long-lead hardware pre-orders through payment processors with 20-day pre-sale escrow holds without cash reserves to absorb trapped funds.
+- **WHEN:** When opening direct website pre-orders alongside an unfulfilled crowdfunding queue to raise bridge cash for factory tooling and assembly.
+- **WHY:** Payment gateways freeze pre-sale cash until tracking numbers show shipment within ~20 days, distorting factory priorities toward shipping uncalibrated units to late buyers ahead of early backers just to unlock escrow liquidity.
+- **PROOF:** Torquing Group took £561,794 in Zano website pre-orders mainly via PayPal (Mark Harris Kickstarter report, 2016); PayPal's 20-day pre-sale hold pressured Torquing to ship ~600 barely flying "bunny-hopping" drones to pre-order buyers before Kickstarter backers in Sept 2015, preceding Nov 18, 2015 liquidation with >£1M debt. ([source](https://medium.com/kickstarter/how-zano-raised-millions-on-kickstarter-and-left-backers-with-nearly-nothing-85c0abe4a6cb))
+
+### `PROC-144` — bis_foreign_direct_product_rule_scope (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER evaluate BIS Foreign Direct Product Rule (FDPR) applicability solely at the final assembly stage of an overseas manufacturing line
+- **WHEN:** Manufacturing products entirely outside the United States for an Entity List footnote-designated buyer using semiconductor or test equipment
+- **WHY:** Under the Huawei FDPR, an overseas item becomes subject to the EAR if any plant or major component of a plant used in any stage of its production is a direct product of specified U.S.-origin technology or software, rendering last-stage-only screening legally fatal.
+- **PROOF:** On April 19, 2023, BIS imposed a record $300 million civil penalty (>2x estimated net profits) plus a 5-year suspended Denial Order on Seagate US and Seagate Singapore for exporting ~7,420,496 foreign-made HDDs ($1,104,732,205 across 429 transactions, Aug 17, 2020–Sept 29, 2021) to Huawei after misinterpreting the Aug 17, 2020 Huawei FDPR to require evaluating only the last manufacturing stage despite an equipment vendor warning. ([source](https://www.bis.gov/node/20250))
+
+### `PROC-145` — ofac_50_percent_rule_aggregation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER screen counterparties solely by exact legal name against the OFAC SDN List without aggregating multi-tier indirect equity across sanctions programs
+- **WHEN:** Onboarding foreign corporate suppliers, joint ventures, or financial counterparties whose beneficial ownership includes minority state or oligarch stakes
+- **WHY:** Name-only SDN matching misses subsidiaries automatically blocked through combined >=50% ownership across multiple SDNs or chained >=50% holding layers, exposing the transacting party to strict-liability sanctions violations without any SDN listing notice.
+- **PROOF:** Per OFAC FAQ 399 and FAQ 401 (revised Aug 13, 2014), an unlisted entity owned 50% or more in the aggregate across different OFAC programs—directly or indirectly through >=50%-owned holding entities (e.g., SDN X owning 50% of A and 50% of B, each holding 25% of C)—is automatically treated as blocked by operation of law. ([source](https://ofac.treasury.gov/faqs/topic/1521))
+
+### `PROC-146` — ofac_blocked_signatory_and_divestment_lock (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT execute contracts with a non-blocked <50% SDN-owned entity when a blocked person signs, or release frozen assets after a foreign post-blocking divestment
+- **WHEN:** Contracting with entities controlled or managed by SDN individuals holding <50% equity, or handling U.S.-held assets after a sanctioned shareholder divests offshore
+- **WHY:** OFAC prohibits dealing with a blocked individual acting as corporate signatory regardless of equity share, and does not recognize unlicensed transfers of a blocked person's interest after property has been blocked in U.S. custody—permanently freezing those assets despite ownership dilution.
+- **PROOF:** Per OFAC FAQ 398, 400 (Aug 13, 2014 / Aug 11, 2020), and 402 (Aug 13, 2014), U.S. persons are barred from entering contracts signed by a blocked executive even on behalf of a non-blocked company, and once a >=50% blocked entity's property enters U.S. custody, subsequent foreign divestment below 50% does not unblock those frozen assets without OFAC authorization or SDN delisting. ([source](https://ofac.treasury.gov/faqs/topic/1521))
+
+### `PROC-149` — uflpa_zero_de_minimis_presumption (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume a negligible trace weight or percentage of Xinjiang-sourced material qualifies for a de minimis exemption under UFLPA border enforcement
+- **WHEN:** Importing multi-material finished goods or industrial assemblies containing minor raw material fractions sourced from China
+- **WHY:** Unlike EAR content rules, UFLPA imposes a zero-de-minimis strict rebuttable presumption where even a microscopic trace of XUAR or Entity List input taints the entire shipment unless overcome by "clear and convincing evidence."
+- **PROOF:** Per DHS's August 19, 2025 UFLPA Strategy Update (implementing Pub. L. No. 117-78 and 19 U.S.C. § 1307, effective June 21, 2022), the rebuttable presumption bars entry of any good produced wholly or in part in XUAR or by a listed entity with no de minimis threshold, driving >16,000 CBP shipment exams (~$3.7B value through July 2025) and a 48% denial rate on detained 2024 shipments. ([source](https://www.dhs.gov/sites/default/files/2025-08/25_0819_plcy_uflpa-strategy-2025-update-508.pdf))
 
 ### `PROC-001` — contract_supplement_qa (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not accept or distribute contract-manufactured "extreme" pre-workout blends without independent finished-lot chromatographic screening (LC-MS/GC-MS) for undeclared synthetic amines like DMAA.
@@ -299,6 +353,42 @@
 - **WHY:** High-powered fixed-price incentives bind the vendor solely to the flawed original drawings rather than cooperative adaptation, turning every mandatory post-award specification change into bilateral monopoly hold-up where renegotiation haggling destroys initial price gains.
 - **PROOF:** Tadelis (2012, International Journal of Industrial Organization 30:297-302, synthesizing Bajari & Tadelis 2001): empirical and theoretical procurement analysis showing private-sector buyers overwhelmingly bypass competitive fixed-price auctions in favor of negotiated cost-plus contracts on complex custom builds because ex-post adaptation and hold-up losses swamp static auction savings. ([source](https://faculty.haas.berkeley.edu/stadelis/Pub_Proc_Des.pdf))
 
+### `PROC-129` — epc_lump_sum_contracting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER enter lump-sum turnkey EPC contracts for first-of-a-kind nuclear or complex energy facilities backed by unhedged parent-company performance guarantees
+- **WHEN:** When an owner demands fixed-price turnkey delivery and parent-company guarantees for FOAK or post-regulatory-change megaprojects
+- **WHY:** Unpriced engineering rework, nuclear module fabrication bottlenecks, and post-Fukushima regulatory redesigns compound linearly inside a fixed-price cap, wiping out the EPC subsidiary's equity and converting the parent guarantee into a multi-billion-dollar direct balance-sheet liability.
+- **PROOF:** Westinghouse Electric Co. Ch. 11 (Case No. 17-10751-MEW, S.D.N.Y., filed March 29, 2017) & July 27, 2017 Toshiba-SCE&G/Santee Cooper Settlement Agreement (SEC Ex. 99.2): fixed-price EPC overruns on FOAK AP1000 reactors (Vogtle and V.C. Summer) crushed Westinghouse into Ch. 11 and triggered Toshiba's parent guaranty—locking Toshiba into a $2.168B settlement for V.C. Summer (plus $3.68B for Vogtle) even though Section 2.1 waived defenses based on EPC rejection or Summer facility abandonment. ([source](https://www.sec.gov/Archives/edgar/data/91882/000075473717000040/scanasettlementagreement-v.htm))
+
+### `PROC-131` — epc_m_and_a_due_diligence (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER close an M&A acquisition of a fixed-price EPC contractor without stress-testing its lump-sum Focus Projects for correlated labor-productivity and ASC 606 loss-recognition cascades
+- **WHEN:** When acquiring or underwriting an EPC contractor carrying legacy lump-sum LNG or power construction backlog
+- **WHY:** Correlated Gulf Coast craft-labor shortages and engineering revisions across concurrent fixed-price megaprojects overwhelm acquisition fair-value loss reserves, triggering cascading goodwill write-downs, spike in cost-of-capital discount rates, and debt-covenant default.
+- **PROOF:** McDermott International 2019 Form 10-K (Note 2, Note 6, Item 7): after combining with CB&I on May 10, 2018 ($374M initial loss accrual), McDermott suffered $689M in net unfavorable NCSA cost-estimate revisions in 2019 alone ($180M Cameron LNG, $138M Freeport LNG, $144M Power, $78M Rota 3), triggering full NCSA goodwill impairment, a 33.5%-to-35.5% discount rate spike, and prepackaged Ch. 11 in S.D. Tex. on Jan. 21, 2020 (NYSE Form 25 delisting Feb. 6, 2020). ([source](https://www.sec.gov/Archives/edgar/data/708819/000156459020007841/mdr-10k_20191231.htm))
+
+### `PROC-135` — subcontractor_payment_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER conflate "pay-when-paid" timing clauses with express "condition precedent" pay-if-paid clauses, nor overlook payment-bond incorporation-by-reference or off-site supplier exclusions
+- **WHEN:** When drafting, underwriting, or reviewing downstream subcontracts, material-supply POs, and payment bonds against owner-insolvency risk
+- **WHY:** Ambiguous timing wording traps the GC into funding insolvent-owner shortfalls within a "reasonable time," whereas true condition-precedent wording plus bond incorporation-by-reference cascades owner or GC insolvency straight onto subcontractors and off-site material suppliers unprotected by mechanic's liens or anti-pay-if-paid statutes.
+- **PROOF:** Thos. J. Dyer Co. v. Bishop International Eng. Co., 303 F.2d 655 (6th Cir. 1962) & Fullerton/FBT construction-law analyses: phrasing like "within 5 days after Owner pays" only sets a reasonable payment timing window and forces a GC to pay subcontractors even if the owner becomes insolvent; conversely, an express "condition precedent" pay-if-paid clause can defeat a subcontractor's claim upon owner bankruptcy—and even become a surety defense if a payment bond incorporates the subcontract by reference, while off-site suppliers with no on-site presence can fall outside statutory pay-if-paid bans (e.g., Virginia). ([source](https://fullertonlaw.com/newsletters-published/pay-when-paid-and-condition-precedent-pay-if-paid))
+
+### `PROC-139` — crowdfunding_unit_economics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER price crowdfunding or pre-order hardware below a 2.5x BOM-to-MSRP ratio or omit bulky-parcel freight, tooling NRE, and import duty buffers from unit economics.
+- **WHEN:** When setting early-bird crowdfunding pledge tiers for a multi-subsystem heavy appliance before final DFM quotes, dimensional shipping weights, and landed duties are locked.
+- **WHY:** First-run component tiers, tooling amortization, oversized parcel freight, and customs duties flip contribution margins negative on every backer unit, trapping the startup in an insolvency spiral where shipping more rewards loses more cash.
+- **PROOF:** Coolest Cooler raised $13M on Kickstarter (Aug 2014) at ~$185/unit vs. $400+ retail (Engadget, Oct 2016), ran out of cash on BOM/freight overruns, shipped only 3/5 of backers, and triggered 315 Oregon DOJ consumer complaints. ([source](https://www.engadget.com/2016-10-03-coolest-kickstarter-oregon-investigation.html))
+
+### `PROC-140` — regulatory_fulfillment_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER strip shipping addresses or phone numbers from prepaid hardware checkouts, or retain unconsented deposits past 30-day shipping slips under the FTC Mail Order Rule.
+- **WHEN:** When optimizing a pre-order modal for conversion by collecting only name, email, zip, and card, then missing the initially promised ship window by over 30 days.
+- **WHY:** Under 16 C.F.R. § 435, delays exceeding 30 days mandate affirmative buyer consent or automatic cancellation and refund; when ~50% of buyers never open delay emails and no street address or phone exists, retaining funds violates federal mail-order law and forces asset freezes.
+- **PROOF:** San Francisco DA v. Lily Robotics (CGC-17-556365, Jan 2017; paras 48–60) proved Lily's single-popup checkout omitted shipping addresses and phone numbers to reduce friction, leaving ~50% of buyers unreachable by email while willfully violating 16 C.F.R. §§ 435.1–435.3 and pledging preorder cash for a $4M loan. ([source](https://www.courthousenews.com/wp-content/uploads/2017/01/Drones.pdf))
+
+### `PROC-151` — uflpa_high_priority_sector_expansion (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER scope UFLPA forced-labor mapping solely to apparel cotton and solar polysilicon while ignoring industrial chemicals and battery minerals
+- **WHEN:** Procuring EV batteries, industrial chemicals, copper wiring, steel hardware, or PVC components for U.S.-bound manufacturing
+- **WHY:** FLETF continuously promotes upstream commodity inputs (such as caustic soda, lithium, copper, aluminum, and PVC) into high-priority enforcement tiers and lists battery-chain suppliers, rapidly converting previously unscreened industrial bills of materials into CBP detention targets.
+- **PROOF:** In its August 19, 2025 UFLPA Strategy Update, DHS expanded the Entity List from 20 to 144 entities (including upstream suppliers to CATL and Gotion in 2024) and added caustic soda, copper, jujubes, lithium, and steel as high-priority enforcement sectors alongside aluminum, PVC, seafood, apparel/cotton, silica/polysilicon, and tomatoes. ([source](https://www.dhs.gov/sites/default/files/2025-08/25_0819_plcy_uflpa-strategy-2025-update-508.pdf))
+
 ### `PROC-100` — unbalanced_penny_bid_rejection (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER submit front-end loaded or nominal 'penny' unit prices in public unit-price construction tenders to accelerate early cash flow or game quantity overruns
 - **WHEN:** Preparing unit-price schedules for municipal, utility, or public infrastructure competitive sealed tenders
@@ -311,7 +401,7 @@
 - **WHY:** Labeled expiration dates on sterile fluids often reflect conservative commercial stability filings rather than chemical degradation; discarding stock under automatic FIFO rules destroys usable emergency supply days before regulators grant 12-month expiry extensions.
 - **PROOF:** Oct 2024 Hurricane Helene Baxter IV Disruption (Virginia Dept. of Health Clinician Letter #3, Oct 29, 2024): Baxter obtained Oct 28, 2024 FDA authorization extending expiry by up to 12 months (24 months total) on 50+ IV and irrigation codes alongside CDC HAN conservation and compounding guidance. ([source](https://www.vdh.virginia.gov/clinicians/clinician-letters/disruption-in-production-of-intravenous-iv-fluid-due-to-impacts-from-hurricane-helene-update-3/))
 
-## Tier A — Empirical Failure Modes & Postmortems (24)
+## Tier A — Empirical Failure Modes & Postmortems (34)
 
 ### `PROC-127` — bidder_entry_shortlisting (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT open complex, moderately specified RFPs to unrestricted bidder entry on the assumption that maximizing bidder count lowers final cost
@@ -330,6 +420,18 @@
 - **WHEN:** Evaluating supplier financial skin-in-the-game, force-majeure liability caps, and disruption severity
 - **WHY:** A component vendor's insured loss on low-ASP silicon is orders of magnitude smaller than the downstream OEM's lost system revenue; contractual damages against the vendor cannot cover the OEM's market-share collapse.
 - **PROOF:** March 2000 Philips Albuquerque Fab Fire (Stratrix): Philips lost only ~$40 million in revenue from a minor fire damaging 8 wafer trays, whereas single-sourced Ericsson fell ~7 million phones short and exited standalone handsets while dual-sourced Nokia lost zero phones. ([source](https://www.stratrix.com/vertical-integration/ericsson-philips-fab-fire))
+
+### `PROC-142` — tariff_customs_bom_exposure (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER lock a domestic final-assembly ("last-screw") BOM relying on imported components and subassemblies without modeling tariff duties against finished-goods exemptions.
+- **WHEN:** When importing discrete electronics, bare PCBs, and subassemblies for domestic final kitting or system integration while overseas competitors ship fully assembled SKUs.
+- **WHY:** Component-level tariff schedules levy 25% duties on individual BOM parts and assembly tools while giving finished consumer electronics a free pass, inverting landed unit costs and forcing domestic integrators either to offshore final assembly or absorb fatal margin losses.
+- **PROOF:** Bunnie Huang's June 19, 2018 analysis of USTR List 1 & List 2 25% tariffs (effective July 6, 2018) showed duties taxing imported PCBs, LEDs, capacitors, resistors, and tools (impacting Chibitronics' incoming container) while exempting finished cellular phones and TVs. ([source](https://www.bunniestudios.com/blog/category/the-factory-floor/page/2/))
+
+### `PROC-148` — ofac_ip_geolocation_silo_failure (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on customer self-reported country fields while leaving security/fraud IP geolocation logs disconnected from OFAC sanctions blocking
+- **WHEN:** Storing user IP geolocation for cybersecurity or anti-fraud while onboarding online accounts via user-declared country strings
+- **WHY:** Siloing IP telemetry inside security logs does not shield compliance: OFAC imputes knowledge of every IP address the company collects anywhere in its stack, creating strict liability and forfeiting voluntary-self-disclosure mitigation when breaches surface.
+- **PROOF:** In its Dec 30, 2020 settlement with BitGo, Inc. ($93,380/$98,830 settlement vs. >$53M statutory maximum due to no voluntary self-disclosure), OFAC found BitGo had "reason to know" users were in Crimea, Cuba, Iran, Sudan, and Syria across 183 transactions ($9,127.79) because BitGo logged IP geolocation for account security while relying only on self-reported location since April 2018. ([source](https://www.legal500.com/intelligence/united-states/international-law/recent-ofac-settlement-highlights-need-to-consider-ip-address-geolocation-data))
 
 ### `PROC-028` — saas_automation_unbundling_pricing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER build core operational workflows on a SaaS vendor's bundled automation features without contractual protection against future per-event metering.
@@ -451,13 +553,61 @@
 - **WHY:** Risk-sharing contracts without embedded buyer oversight incentivize Tier-1 vendors to mask technical failures and ship incomplete subassemblies, forcing catastrophic out-of-sequence rework and emergency vertical re-integration at the buyer's expense.
 - **PROOF:** Boeing 787 Dreamliner Outsourcing Postmortem (EXSYN / YaleGlobal): Boeing outsourced 65% of the airframe (vs. 52% at Airbus) including unproven composite fuselages at Vought Aerostructures without Toyota-style embedded managers, suffering 5 major delays (33+ months, ~3 years late) and buying out Vought's plant. ([source](https://www.exsyn.com/blog/learn-from-boeing-787-production-troubles))
 
+### `PROC-134` — epc_lump_sum_contracting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT execute owner-demanded schedule acceleration on a fixed-price megaproject when weekly cash burn exceeds monthly owner progress payments without binding funding amendments
+- **WHEN:** When an EPC owner demands schedule ramp-up or out-of-sequence acceleration while disputing change-order funding on a mega-project
+- **WHY:** Ramping craft headcount to hit owner milestones locks in weekly payroll burn exceeding $40M/week while owner progress payments remain capped at original baseline rates, rapidly exhausting contractor equity and forcing Chapter 11 exit to shed the joint venture.
+- **PROOF:** Zachry Group Ch. 11 (S.D. Tex., May 21, 2024; ENR May 23, 2024): leading the ~$10B-$10.5B Golden Pass LNG expansion in Sabine Pass, TX (70% QatarEnergy / 30% ExxonMobil), Zachry incurred >$40M/week in payroll and vendor burn while receiving only ~$70M/month from the owner amid a >$2.4B mid-2022 funding gap for owner-demanded acceleration, draining >$1B of Zachry capital before bankruptcy filing for Zachry and 20 subsidiaries. ([source](https://www.enr.com/articles/58703-zachry-details-big-texas-lng-project-woes-in-suit-against-owners-qatar-energy-exxonmobil))
+
+### `PROC-137` — packaging_fulfillment_bom (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER omit packaging inserts, serial-number labels, user manuals, or export master cartons from the initial production BOM and lead-time critical path.
+- **WHEN:** When locking the electronics PCBA BOM for a crowdfunded or seed-stage hardware run while deferring printed inserts and outer cartons as late-stage graphics tasks.
+- **WHY:** Individual retail boxes cannot ship safely without export master cartons and regulatory inserts, so missing a ten-cent printed leaflet or carton strands completed PCBA inventory on the dock and freezes working capital for weeks.
+- **PROOF:** Bunnie Huang's Shenzhen BOM postmortem (2013) documents hardware startups leaving $100,000+ of finished electronics idling unpaid in factory warehouses because user manuals, box art, or master cartons were omitted from initial BOM ordering. ([source](https://www.bunniestudios.com/blog/the-factory-floor-part-1-of-4the-quotation-or-how-to-make-a-bom/))
+
+### `PROC-138` — inventory_po_exposure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER commit to tens of millions in non-cancelable China raw inventory against retail POs in a one-off consumer hardware model without a liquid margin buffer.
+- **WHEN:** When scaling retail distribution (Best Buy, carrier, or big-box channels) for a commoditizing one-off hardware SKU backed by long-lead China component commitments.
+- **WHY:** Macro downturns or rival launches cancel downstream retail demand overnight while factory component obligations remain non-cancelable, stranding tens of millions in raw stock that must be liquidated below cost via wholesale dump channels.
+- **PROOF:** Jawbone CEO Hosain Rahman (Sequoia Crucible Moments) disclosed 2M open retail POs vanishing in 2008 while holding $50M–$60M in non-cancelable China raw inventory; CB Insights (2017) notes Jawbone burned $929.9M in funding before liquidating in July 2017. ([source](https://www.cbinsights.com/research/report/hardware-startups-failure-success/))
+
+### `PROC-143` — bis_denial_order_servicing_extraterritoriality (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT supply, finance, or service any item of any origin for a Denied Party or its agent affiliates if any EAR-controlled tool or part is used
+- **WHEN:** Fulfilling pre-existing orders, maintenance contracts, or affiliate transactions after a counterparty or parent enters a BIS Denial Order
+- **WHY:** Denial Orders prohibit non-U.S. and U.S. firms alike from servicing even non-U.S.-origin equipment if any EAR-controlled part, software, or test gear touches the service, and sweep in unlisted subsidiaries whenever they act on behalf of the named denied entities.
+- **PROOF:** Per Covington & Burling's April 20, 2018 analysis of the ZTE Denial Order (effective April 15, 2018), standard BIS Denial Orders bar both U.S. and non-U.S. persons from servicing (installing, maintaining, repairing, modifying, testing) any item owned/controlled by the denied party using any EAR-exported item, with civil penalties of $295,141 per violation or 2x transaction value and criminal penalties up to $1M or 20 years imprisonment. ([source](https://www.cov.com/-/media/files/corporate/publications/2018/04/department_of_commerce_activates_denial_order_against_chinese_telecommunications_company_zte.pdf))
+
+### `PROC-147` — ofac_downstream_recipient_telemetry_screening (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER restrict IP geolocation and email TLD sanctions screening to direct B2B merchant clients while excluding downstream payout or reward recipients
+- **WHEN:** Operating B2B2C digital payout, gift-card, or instant-payment platforms that collect end-recipient IP addresses or email domains during delivery
+- **WHY:** OFAC treats unscreened IP and top-level-domain metadata already in a firm's possession as constructive "reason to know" of sanctioned-jurisdiction nexus, converting routine downstream reward redemptions into thousands of per-transaction sanctions violations.
+- **PROOF:** On Sept 30, 2022, OFAC fined Tango Card, Inc. $116,048 (after voluntary self-disclosure; statutory max $9,168,949,062) because between Sept 2016 and Sept 2021 it screened merchant clients but failed to block reward recipients with Cuba, Iran, Syria, North Korea, or Crimea IP addresses or .ir/.cu email TLDs across 27,720 cards ($386,828). ([source](https://www.paulweiss.com/insights/client-memos/ofac-enforcement-action-again-highlights-the-importance-of-ip-address-blocking-ofac-also-issues-guidance-for-instant-payments-industry))
+
+### `PROC-150` — uflpa_subtier_component_and_third_country_detention (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat non-China country-of-origin declarations or Tier-1 factory audits outside Xinjiang as insulation against UFLPA port detentions
+- **WHEN:** Sourcing electronics, motors, drones, or automotive sub-assemblies through third-country assembly hubs or Tier-1 suppliers outside Xinjiang
+- **WHY:** CBP targets lower-value sub-components and third-country re-exports containing upstream Chinese inputs; without bill-of-materials tracing to raw mine/farm level across hundreds of parts, importers cannot meet the statutory evidentiary bar and suffer indefinite port holds or exclusion.
+- **PROOF:** In 2024 CBP enforcement (Jan–Nov 2024), 70 of 107 UFLPA Entity List entities were located outside Xinjiang, Electronics detentions reached 2,173 shipments, Automotive/Aerospace detentions surged 1,579.7% (59 to 991, spiking to 523 in Nov 2024), and declared origins shifted toward India, Thailand, and "other" hubs (e.g., Singapore) while denials hit 48% due to unmapped multi-tier sub-components like motor parts. ([source](https://www.millerchevalier.com/publication/trade-compliance-flash-uflpa-enforcement-2024-year-review))
+
+### `PROC-152` — uflpa_entity_list_injunction_asymmetry (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT count on federal court injunctions to rapidly unblock UFLPA Entity List imports even when FLETF's public listing notice omits factual details
+- **WHEN:** Challenging a UFLPA Entity List designation or CBP exclusion order in the Court of International Trade to restore U.S. market access
+- **WHY:** Even where an agency's failure to disclose the confidential basis excuses administrative exhaustion, the underlying confidential informant record can defeat preliminary injunctive relief on the merits, leaving the supplier blacklisted throughout multi-year delisting proceedings.
+- **PROOF:** In Ninestar Corp. v. United States (CIT, filed Nov 2023 after June 2023 UFLPA listing), Judge Katzmann excused administrative exhaustion under 28 U.S.C. § 2637(d) because FLETF gave only a near-verbatim statutory recitation, yet still denied a preliminary injunction after the government produced confidential informant evidence of XUAR labor transfers in the Public Administrative Record. ([source](https://lawreview.uchicago.edu/online-archive/future-forced-labor-enforcing-uflpa-wake-ninestar-corp-v-united-states))
+
+### `PROC-154` — eu_cadmium_cable_alloy_seizure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow sub-tier cable, plastic, or alloy suppliers to ship unverified batches into EU warehouses under the assumption low user-contact excuses cadmium limits
+- **WHEN:** Clearing bulk electronics or consumer accessories through EU entry hubs with subcontracted PVC cables, connectors, or metal alloys
+- **WHY:** EU environmental and REACH limits (0.01% cadmium by weight) are enforced at customs irrespective of direct dermal exposure risk, stranding entire regional distribution hubs and requiring physical disassembly and component rework across millions of units.
+- **PROOF:** In December 2001, Dutch authorities blocked >1.3 million Sony PlayStation (PS one) consoles and 800,000 accessories in a Netherlands warehouse after peripheral cables tested at 3x to 20x the EU 0.01% by-weight cadmium limit, forcing Sony to halt shipments and replace cables across inventory despite arguing no direct user health risk; similarly, EU Safety Gate Alert SR/03796/26 (2026) withdrew necklace V48677314 for 81.3% cadmium under REACH. ([source](https://www.cnet.com/culture/sony-swaps-playstation-one-cables/))
+
 ### `PROC-117` — vendor_incident_reporting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER accept a supplier's optimistic "one-week delay" assessment after a cleanroom incident without sending your own engineers on site.
 - **WHEN:** Receiving an informal initial outage update from a critical component supplier after a fire, flood, or contamination event
 - **WHY:** Suppliers systematically understate cleanroom contamination early to avoid panicking customers; by the time they revise a "one-week" estimate to months, rival buyers who inspected first have already locked up all global spare capacity.
 - **PROOF:** March 17, 2000 Philips Albuquerque Fire (Navo24 / Sheffi & Hau Lee case): Philips phoned on March 20 claiming a 1-week delay; Nokia sent two engineers who saw cleanrooms needed weeks and bought out Japan/U.S. stock, while Ericsson believed the 1-week claim and lost months of output. ([source](https://navo24.com/blog/supply-chain-resilience-what-nokia-had-and-ericsson-lacked/))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (2)
+## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 
 ### `PROC-079` — supplier_relationship_leverage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT dismiss a supplier's verified upstream cost pressures ("we can't help that, absorb the cost"); trade operational concessions like partial shipments or extended lead times to preserve unit pricing.
@@ -470,3 +620,9 @@
 - **WHEN:** When market conditions, internal demand timelines, or external shifts are moving in your favor if engagement is deferred.
 - **WHY:** Bargaining prematurely locks your team into weaker initial leverage and invites unnecessary concessions, whereas passive waiting naturally strengthens your position before any offer is exchanged.
 - **PROOF:** Zerite Network ('How to apply COMMERCIAL NEGOTIATION to procurement and supply'), citing Lewicki, Saunders, Barry, and Minton ('Essentials of Negotiation'), advises avoiding negotiation whenever waiting and doing nothing will improve your position. ([source](https://www.youtube.com/watch?v=w1-vDBvqudM))
+
+### `PROC-153` — eu_rohs_homogeneous_material_solder_limit (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assess EU RoHS lead-in-solder compliance by whole-product weight or accept tier-1 BOM attestations without homogeneous-material lab testing
+- **WHEN:** Contract-manufacturing consumer electronics, lighting, or small appliances for EU import using subcontracted PCB assembly lines
+- **WHY:** RoHS thresholds apply strictly per homogeneous material rather than total device mass, so a sub-tier assembly shop substituting cheaper Sn-Pb solder on a single board triggers immediate EU border rejection and cross-border Safety Gate marketplace delisting.
+- **PROOF:** In EU Safety Gate Alert SR/03947/26 (published Dec 28, 2026; border rejection effective Dec 14, 2026), Swedish authorities rejected China-made USB projector G303 at the border under RoHS 2 because its solder contained up to 27% lead by weight—270x the 0.1% per-homogeneous-material limit—propagating alerts across EU member states and online marketplaces. ([source](https://walsay.com/eu-safety-gate-lead-cadmium-dec28-en/))

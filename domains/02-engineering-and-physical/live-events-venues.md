@@ -1,9 +1,9 @@
-# Live Events, Festivals & Venues (`87` walls · `1` code-provable [1.1%] · `86` informal-only · `12` Diamond S3)
+# Live Events, Festivals & Venues (`102` walls · `4` code-provable [3.9%] · `98` informal-only · `15` Diamond S3)
 
 > Fyre/Woodstock '99, single-tunnel bottlenecks, stage wind collapses & liability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (63)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (74)
 
 ### `EVENT-050` — cgl_custody_exclusion_deferred_delivery (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume commercial liability insurance covers sold third-party property or livestock held on-site for deferred delivery simply because title passed or a stampede broke physical control
@@ -76,6 +76,42 @@
 - **WHEN:** Calculating exit capacity and vestibule layouts for nightclubs, bars, and indoor performance spaces.
 - **WHY:** Under sudden smoke and radiant heat, ~2/3 of occupants reflexively retrace their entry route; merging traffic into a single interior vestibule door induces an irreversible crowd crush inside 90 seconds even when side doors exist.
 - **PROOF:** 2003 Station Nightclub Fire NIST NCSTAR 2 (nist.gov): patrons recognized danger at 24 s and began evacuating at 30 s, with ~2/3 attempting to exit via the main entrance; before 90 s a crowd crush at the single interior vestibule door halted front egress as conditions turned unsurvivable, killing 100. ([source](https://www.nist.gov/disaster-failure-studies/station-nightclub-fire-2003))
+
+### `EVENT-158` — temporary_structure_contingency_engineering (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on lowering a loaded stage roof grid as a severe-weather wind mitigation plan or ignore fin-plate connection strength
+- **WHEN:** When drafting severe-weather action plans for multi-ton suspended entertainment grids or approving manufacturer catalog truss systems
+- **WHY:** Removing or lowering dense touring rigging requires far more time than a thunderstorm outflow gust front's ~7-minute warning window, and even if ballast and guy lines hold, undersized structural fin-plate connections yield under sub-code lateral wind forces.
+- **PROOF:** Thornton Tomasetti found James Thomas Engineering's 2010 Indiana State Fair analysis relied on an unrealistic grid-lowering contingency while fin-plate connections lacked capacity for North, West, and Northwest winds at 59 mph; on August 13, 2011, the NWS warning arrived at 8:39 p.m. and collapse occurred at ~8:46 p.m. ([source](http://s3.amazonaws.com/tt_assets/pdf/TT_ISFC_ReportPresentation.pdf))
+
+### `EVENT-163` — patron_clearance_envelope_hazards (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER mount overhead containment hoops or netting across a waterslide flight path where rafts are known to go airborne
+- **WHEN:** When attempting to contain ride-path ejection or airtime on a high-speed flume instead of eliminating lift-off physics
+- **WHY:** ASTM F2291/F2376 requires keeping the patron clearance envelope free of obstructions; spanning rigid steel support hoops across an unrestrained airborne trajectory converts an ejection hazard into a lethal high-velocity impact barrier.
+- **PROOF:** Per the 2018 Kansas Grand Jury Indictment, even after the 2014 redesign, test rafts went airborne on 06/25/2014 (40 mph), 07/06/2014 (43 mph), and 07/07/2014; placing rigid metal hoops and netting over the second-hill crest directly caused the Aug 7, 2016 decapitation of 10-year-old C.S. and jaw/orbital fractures to Hannah Barnes and Matraca Baetz. ([source](https://htv-prod-media.s3.amazonaws.com/files/miles-indictment-1521837307.pdf))
+
+### `EVENT-169` — marine_mammal_trainer_proximity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER classify trainer interactions on submerged ankle-deep pool ledges ("slideouts") without physical barriers or a 5-to-8-ft standoff as safe "drywork"
+- **WHEN:** When trainers lie or kneel at the waterline within rostrum reach of a captive cetacean during unprotected shows or mimicry behaviors
+- **WHY:** A 12,000-lb, 22-ft killer whale can lunge out of the water and seize an arm or hair from a submerged ledge in one predatory strike, instantly converting "drywork" into an inescapable 45-minute drowning
+- **PROOF:** OSHRC Docket No. 10-1705 (June 11, 2012) & SeaWorld of Florida, LLC v. Perez, 748 F.3d 1202 (D.C. Cir. 2014): Feb 24, 2010 fatality of Dawn Brancheau lying on an ankle-deep G Pool slideout during "Dine with Shamu" with 12,000-lb, 22-ft Tilikum (who killed K.B. in Feb 1991), affirming § 5(a)(1) violation. ([source](https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf))
+
+### `EVENT-156` — temporary_stage_lateral_stabilization (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER rely on unanchored concrete Jersey barriers as sole guy-line ballast for tall temporary outdoor stage roofs
+- **WHEN:** When rigging temporary concert roof grids exposed to convective wind gusts where guy lines terminate at surface-placed concrete blocks
+- **WHY:** Friction-dependent surface blocks slide or pivot sequentially once horizontal wind drag and uplift exceed friction resistance, shifting structural geometry and inducing top-of-column P-Delta second-order bending collapse well below code wind speeds.
+- **PROOF:** In the August 13, 2011 Indiana State Fair stage collapse (7 dead, 58+ injured), Thornton Tomasetti found 4,100-4,300 lb concrete Jersey barriers slid sequentially at 33 mph (JBW2), 41 mph (JBW4), and 43 mph (JBW3/JBW1)—well below the 59 mph gust and 68 mph ASCE 37 design speed—triggering P-Delta loss of self-support. ([source](http://s3.amazonaws.com/tt_assets/pdf/TT_ISFC_ReportPresentation.pdf))
+
+### `EVENT-157` — suspended_entertainment_rigging_wind_loads (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER hang touring LED screens, video scrims, or PA wings on a temporary roof structure without re-calculating directional wind drag
+- **WHEN:** When a touring production adds opaque or semi-porous scenery such as LED screens, scrims, or banners to a pre-analyzed stage roof truss
+- **WHY:** Suspended screens act as elevated sails that alter pressure coefficients and slash directional wind capacity by over 30%, overloading wire-rope guy lines and synthetic webbing ratchet straps beyond ultimate tensile limits before peak gusts arrive.
+- **PROOF:** Thornton Tomasetti's April 12, 2012 Indiana State Fair report showed Sugarland's unreviewed LED scrim and screen cut ultimate North-wind capacity from 38 mph to 25 mph (Northwest from 40 mph to 28 mph) and caused 10,000-lb ratchet straps and 13,000-lb wire ropes at F4/B4 to exceed ultimate capacity at 59 mph. ([source](http://s3.amazonaws.com/tt_assets/pdf/TT_ISFC_ReportPresentation.pdf))
+
+### `EVENT-162` — amusement_ride_dynamic_engineering (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER substitute trial-and-error prototyping for dynamic physics calculations or apply fixed-thrust water blasters across wide raft weight ranges
+- **WHEN:** When engineering high-speed hybrid roller-coaster waterslides where rafts traverse an invert and climb an uphill crest via water propulsion
+- **WHY:** Fixed-thrust water blasters impart identical propulsion regardless of passenger load (400 lb vs. 545 lb), driving lighter or fast rafts above crest centripetal limits without mechanical upstop rails so boats launch airborne off the flume.
+- **PROOF:** The March 21, 2018 Wyandotte County Grand Jury Indictment (State v. Miles & Schlitterbahn) revealed zero dynamic engineering calculations were performed for the 168-ft Verrückt, rafts lacked upstop mechanisms, water blasters gave identical thrust to 400-lb and 545-lb rafts, and a July 3, 2014 accelerometer test warned 400-550 lb rafts would go airborne at the second hill. ([source](https://htv-prod-media.s3.amazonaws.com/files/miles-indictment-1521837307.pdf))
 
 ### `EVENT-045` — event_security_contracting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume outsourcing concert security to an independent contractor gives injured patrons a direct third-party-beneficiary claim against that contractor
@@ -377,13 +413,43 @@
 - **WHY:** Unrated polyurethane acoustic foam ignites in under 10 seconds and drives flashover faster than manual firefighting or un-sprinklered evacuation, rendering grandfather exemptions a direct death sentence regardless of 4-minute fire department arrival times.
 - **PROOF:** 2003 Station Nightclub Fire NIST NCSTAR 2 investigation (nist.gov): non-retarded polyurethane foam ignited by pyrotechnics on Feb. 20, 2003 generated lethal temperatures and combustion gases within 90 seconds, killing 100 people (95 unable to evacuate); sprinklers were absent because 2003 model codes grandfathered existing structures. ([source](https://www.nist.gov/disaster-failure-studies/station-nightclub-fire-2003))
 
+### `EVENT-159` — temporary_venue_code_permitting (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT exempt temporary outdoor entertainment stages from Class 1 structural permitting based on short duration or low interior occupancy
+- **WHEN:** When classifying demountable concert stages, towers, or temporary structures adjacent to dense outdoor spectator crowds for permitting and inspection
+- **WHY:** Evaluating occupancy solely by personnel inside the structure rather than adjacent crowd density—or deleting model wind provisions via local amendments—eliminates licensed design review and special inspection, leaving 70,000-lb overhead assemblies unverified above thousands of patrons.
+- **PROOF:** Thornton Tomasetti documented that Indiana amendment 675 IAC 13-2.5-17 Note 8 deleted IBC 2006 Section 1609.1.1 wind provisions and waived permitting/inspection for the Indiana State Fair stage, resulting in zero 2011 engineering review and ~$50M in global civil settlements ($11M State, ~$39M private). ([source](https://www.forensisgroup.com/resources/case-studies/indiana-state-fair-stage-collapse-2011-temporary-structure-failure-litigation-overview-and-expert-analysis))
+
+### `EVENT-160` — film_set_weapon_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER split a film armorer's role into props-assistant labor or cap paid armorer days below daily gun-handling and cleaning demand
+- **WHEN:** When budgeting crew labor and scheduling firearm-heavy motion-picture shoots involving battle scenes, cast training, and daily weapon cleaning
+- **WHY:** Capping dedicated armorer hours and pressuring the armorer into non-weapon props work starves the time required to rattle-test every cartridge, lock unattended firearms, and train cast, creating unchecked pathways for live ammunition to enter set inventory.
+- **PROOF:** Per NM OHSB Case No. OSHA 22-11 (2022), Rust Movie Productions capped Hannah Gutierrez-Reed at 8 paid "Armorer days" despite her warning 10 were needed, emailed her on Oct 14, 2021 to focus less on armorer duties, and canceled actor training days on Oct 17—4 days before the Oct 21 fatal shooting of Halyna Hutchins. ([source](https://www.env.nm.gov/occupational_health_safety/wp-content/uploads/sites/12/2022/08/2022-08-09-OSHA-22-11-EPD-OHSB-Rust-Administrative-Complaint-final_-pj.pdf))
+
+### `EVENT-167` — carnivore_containment_mitigation_drift (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT drain a water-filled moat barrier installed after a prior big-cat escape merely because the specific offending individual animal was relocated
+- **WHEN:** When temporary water-level containment controls are retired after animal transfer while the underlying structural moat wall remains unchanged
+- **WHY:** Draining the moat restores the full dry-floor jump launch geometry for any subsequent apex predator housed in the same 3,500-sq-ft grotto, erasing the only barrier that prevented repeat leaps
+- **PROOF:** San Francisco Zoo 1960s Bengal tiger escape over the identical 29-ft-wide moat: staff filled the moat with water for that tiger's stay, then drained it after relocation—leaving the 1940–2007 dry moat unmodified until Tatiana leaped out on Dec 25, 2007. ([source](https://www.plaintiffmagazine.com/item/the-san-francisco-zoo-tiger-escape-and-attack))
+
 ### `EVENT-119` — vendor_vehicle_securing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rely on locking a single wagon wheel as a substitute for physical hitching or tethering when parking animal-drawn rigs near loud street events.
 - **WHEN:** When delivery personnel leave an animal-drawn wagon facing or adjacent to a noisy street procession and depend solely on a wheel lock.
 - **WHY:** A single locked wheel cannot restrain frightened draft animals; they pivot the wagon around, drag it across neutral grounds, and retain enough momentum to shatter another carriage and throw its passengers onto the street.
 - **PROOF:** Karstendiek v. Jackson Brewing Co. — despite the brewery's contention that one wagon wheel was locked, the startled mules turned around and collided with the Karstendiek surrey with enough force to break it to pieces. ([source](https://huggingface.co/datasets/harvard-lil/cold-cases))
 
-## Tier A — Empirical Failure Modes & Postmortems (23)
+### `EVENT-161` — film_set_ammunition_custody (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER load or hand off a prop firearm based on box labeling or visual glance without individually rattle-testing and hole-checking every round
+- **WHEN:** When loading dummy rounds into prop firearms or transferring weapons through an assistant director or safety coordinator to cast on set
+- **WHY:** Dummy rounds visually match live cartridges unless removed and individually verified for a brass side hole, missing/dimpled primer, or internal BB rattle; intermediary handoffs without repeating point-of-use verification break custody and allow a single live round to fire at point-blank camera range.
+- **PROOF:** In NM OHSB Case No. OSHA 22-11 (2022), Property Master Sarah Zachary confirmed dummy rounds resemble live rounds and must be rattle-tested individually; on Oct 21, 2021, Gutierrez-Reed loaded a .45 Colt revolver and left it with First AD/Safety Coordinator Dave Halls, who handed it to Alec Baldwin without her final check, killing Halyna Hutchins and injuring Joel Souza. ([source](https://www.env.nm.gov/occupational_health_safety/wp-content/uploads/sites/12/2022/08/2022-08-09-OSHA-22-11-EPD-OHSB-Rust-Administrative-Complaint-final_-pj.pdf))
+
+### `EVENT-166` — carnivore_containment_enclosure_geometry (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on unmeasured legacy dry-moat grotto walls or historical claims of 20-ft clearance when actual moat wall height is below the 16.4-ft AZA tiger minimum
+- **WHEN:** When auditing or reopening pre-1970s open-air big-cat grottos whose stated wall height was never physically verified from the dry moat floor
+- **WHY:** Siberian tigers can clear a 12-ft-9-in dry-moat vertical wall in a single unfrayed leap—43 inches below the AZA 16-ft-4-in standard—without needing claw traction to climb out
+- **PROOF:** Dec 25, 2007 San Francisco Zoo escape of 243-lb Siberian tiger Tatiana (killed Carlos Sousa Jr., 17; injured Kulbir & Paul Dhaliwal; $900,000 settlement): 1930s grotto wall measured 12 ft 9 in vs. AZA 16 ft 4 in standard, with Dr. Freeman Dunker's necropsy showing unfrayed claws from a single-attempt leap. ([source](https://www.plaintiffmagazine.com/item/the-san-francisco-zoo-tiger-escape-and-attack))
+
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `EVENT-127` — entry_queue_geometry (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT deploy pure parallel multi-lane queues when sufficient footprint exists for an S-shaped serpentine hybrid queue feeding short server lanes.
@@ -511,6 +577,24 @@
 - **WHY:** Thick black combustion smoke blankets ceiling-mounted exit signs within ~60 seconds, and if active suppression is absent or disabled, any code trade-off that thinned egress width eliminates the last seconds needed to escape.
 - **PROOF:** 2003 Station Nightclub Fire NIST NCSTAR 2 Recommendations 3 & 5 (nist.gov): the heat alarm activated at 41 s and smoke obscured exit doorways in just over 1 minute; NIST recommended eliminating sprinkler-vs-egress code trade-offs, adding floor-level exit signs/lighting, and sizing exits assuming at least one exit is unusable. ([source](https://www.nist.gov/disaster-failure-studies/station-nightclub-fire-2003))
 
+### `EVENT-164` — amusement_ride_interlocks_and_moc (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER operate a water-conveyed raft ride without an automated low-water-level interlock to the lift conveyor or remove conveyor slats without MOC
+- **WHEN:** When pump trips can rapidly drain a flume channel upstream of a continuously running mechanical lift conveyor
+- **WHY:** A pump trip drains water below support rails in seconds, grounding the leading raft; when the trailing raft arrives on the unstopped conveyor, missing timber slats expose a wide void that snags the raft's rear/center plug, tipping it vertical and dropping riders into moving conveyor machinery.
+- **PROOF:** In the Oct 25, 2016 Dreamworld Thunder River Rapids tragedy (4 dead), the South Pump tripped (third time that week, second that day), dropping water levels so Raft 6 grounded for ~57 s before Raft 5 struck it; removing 2 of every 3 timber slats without MOC created the fatal void, and an AUD 3,000 low-water interlock was absent, leading to a record AUD 3.6M WHS fine. ([source](https://www.icheme.org/media/19445/hazards-29-paper-65.pdf))
+
+### `EVENT-165` — operator_hmi_and_emergency_stop_design (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER design a ride control station requiring >30 manual checks per minute or isolate the single all-stop E-stop away from the main console
+- **WHEN:** When staffing or designing control consoles for continuous-dispatch amusement rides where normal shutdown takes 4x longer than emergency stop
+- **WHY:** Overloaded operators given 90-minute informal training cannot diagnose radioed conveyor jams in time; relying on multi-step normal shutdown (~8 s) or deferring to a senior operator wastes the ~2 s E-stop window while rafts keep driving into obstructions.
+- **PROOF:** Coroner James McDougall's Feb 24, 2020 Dreamworld Findings & IChemE Paper 65 documented that TRRR operators had to perform 36 checks/min, the junior operator on her first day received 90 min training and was told not to worry about the E-stop (2 s shutdown vs. 8 s normal stop), and the senior operator was unaware the unloading-area E-stop halted the conveyor. ([source](https://www.claytonutz.com/insights/2020/august/the-dreamworld-tragedy-the-coroners-findings-the-prosecution-and-lessons-learnt))
+
+### `EVENT-170` — aquatic_isolation_gate_mechanics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume motorized or manual pool transfer gates will isolate an aggressive killer whale without a secondary net barrier or fast-lifting pool floor
+- **WHEN:** When attempting to close a pool transfer gate to isolate a cetacean after an in-water attack so rescue personnel can enter
+- **WHY:** An agitated 6,000-to-12,000-lb whale can deliberately wedge itself in or play with a closing gate, keeping the stage pool unisolated and delaying retrieval unless a net or hydraulic lifting floor forces immobilization
+- **PROOF:** OSHRC Docket No. 10-1705 (2012), Exh. C-6 p. 2725: on Dec 24, 2009 at Loro Parque (Spain), SeaWorld-owned whale Keto rammed trainer A.M. to death, released him to the pool bottom, and then played with the closing transfer gate to keep it open until trainers deployed a net into the pool. ([source](https://www.oshrc.gov/wp-content/uploads/KSW10-1705-SeaWorld-of-FL_DEC.pdf))
+
 ### `EVENT-130` — concession_beverage_dispensing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT tie concession servers to manual drink pours that block parallel tasks when bottoms-up taps can shave 5 to 15 seconds per transaction.
 - **WHEN:** Equipping high-volume stadium beverage stands that face intense halftime or intermission queue spikes.
@@ -522,6 +606,12 @@
 - **WHEN:** Installing temporary utility covers, barriers, and crowd-communication hardware in high-density approaches.
 - **WHY:** At high crowd densities pedestrians cannot see the ground past people in front of them, so low-profile tripping hazards trigger piled falls while dead or missing PA audio leaves upstream pushers unaware people are being crushed ahead.
 - **PROOF:** 2010 Love Parade Duisburg Keith Still expert report (Der Spiegel): a construction fence laid flat over a storm drain created a tripping hazard at the narrowed ~10.5 m ramp while absent working loudspeakers prevented warning incoming crowds who could not see ahead; 21 died and 541 were injured. ([source](https://www.spiegel.de/panorama/justiz/gutachten-zur-love-parade-katastrophe-stolperfalle-bauzaun-a-815562.html))
+
+### `EVENT-168` — venue_emergency_dispatch_triage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER classify patron escape or mauling reports as mental-health hoaxes ("800") before physically verifying all apex-carnivore headcounts and public-area blood trails
+- **WHEN:** When dusk or closing-hour patron injury calls arrive and staff assume visitors are intoxicated or fabricating an animal escape
+- **WHY:** Treating early 911 reports as false alarms delays armed containment and EMS escort inside the venue, giving a nocturnal apex predator minutes of unopposed stalking across public dining areas
+- **PROOF:** Dec 25, 2007 San Francisco Zoo 911 timeline: sunset 4:57 p.m., guard 911 call 5:04 p.m., police log at 5:10 p.m. notes zoo personnel called two males "800" (mentally disturbed) making it up until head bleeding was seen; Tatiana remained loose until shot at 5:28 p.m. after attacking Kulbir Dhaliwal at 5:27 p.m. ([source](https://www.plaintiffmagazine.com/item/the-san-francisco-zoo-tiger-escape-and-attack))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (1)
 

@@ -1,4 +1,4 @@
-# Venture Capital, Cap Tables, Governance & M&A — Experience Tree (`163` walls · `42` Diamond S3)
+# Venture Capital, Cap Tables, Governance & M&A — Experience Tree (`182` walls · `48` Diamond S3)
 
 > **Regime A — Metric Exists (Founder Ownership, Enterprise Value, Cash Survival & Exit Proceeds)**  
 > **Backbone:** `Co-Founder Split → Seed / SAFEs → Priced Rounds & Board → Accounting & Audits → M&A & Fiduciary Duties → Distressed / LBO / Ch.11`  
@@ -9,13 +9,13 @@
 | Stage / Node | Metric or Minimal Criterion | Walls | Diamond S3 | Code-Provable | Informal-Only |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | **1. Co-Founder Split, Vesting, IP & Incorporation** | Clean Title, Founder Alignment, Dead-Equity Risk | **25** | 5 | 0 | 25 |
-| **2. Seed Rounds, SAFEs, Convertibles & Dilution** | Post-Money Ownership %, Valuation Cap Overhang | **4** | 1 | 1 | 3 |
-| **3. Priced Rounds, Liquidation Prefs, Board & Control** | Control Thresholds, Preference Stack, Down-Round Risk | **25** | 9 | 2 | 23 |
+| **2. Seed Rounds, SAFEs, Convertibles & Dilution** | Post-Money Ownership %, Valuation Cap Overhang | **11** | 4 | 5 | 6 |
+| **3. Priced Rounds, Liquidation Prefs, Board & Control** | Control Thresholds, Preference Stack, Down-Round Risk | **30** | 11 | 2 | 28 |
 | **4. Financial Accounting, Warrants, Taxes & Restatements** | Audit Cleanliness, Item 4.02 Risk, QSBS Eligibility | **21** | 9 | 3 | 18 |
-| **5. M&A Valuation, Diligence, Earnouts & Delaware Duties** | Net Exit Proceeds, Earnout Realization, Litigation Exposure | **75** | 15 | 1 | 74 |
+| **5. M&A Valuation, Diligence, Earnouts & Delaware Duties** | Net Exit Proceeds, Earnout Realization, Litigation Exposure | **82** | 16 | 1 | 81 |
 | **6. Distressed Debt, LBOs, Section 363 & Chapter 11** | Liquidity Runway, Covenant Headroom, Recovery Priority | **13** | 3 | 2 | 11 |
 
-**STPA Failure Distribution:** `OMITTED`=55 · `WRONG-REGIME`=75 · `BAD-TIMING`=20 · `OVERDONE`=13
+**STPA Failure Distribution:** `OMITTED`=60 · `WRONG-REGIME`=87 · `BAD-TIMING`=22 · `OVERDONE`=13
 
 ---
 
@@ -172,7 +172,7 @@
 - **WHY:** Success locks the founder into an all-consuming multi-year or decade-long commitment where problems only change scale—from broken apartment air conditioners to London office construction delays—while escalating CEO-only crises never stop arriving.
 - **PROOF:** Paul Graham ('Before the Startup') cites founders of Y Combinator's biggest successes and Google CEO Larry Page—where even a one-week vacation accumulates a week-long backlog of CEO-only crises—concluding that the total volume of worry never decreases and often increases. ([source](https://paulgraham.com/before.html))
 
-## 2. Seed Rounds, SAFEs, Convertibles & Dilution (`4` walls · `1` Diamond S3)
+## 2. Seed Rounds, SAFEs, Convertibles & Dilution (`11` walls · `4` Diamond S3)
 > **Target / Criterion:** Post-Money Ownership %, Valuation Cap Overhang
 
 ### `VC-227` — safe_and_convertible_stacking (`DIAMOND-S3` · `CODE-PROVABLE:python_math_sim` · `STPA:OVERDONE`)
@@ -180,6 +180,24 @@
 - **WHEN:** Raising sequential pre-seed or bridge tranches using post-money SAFEs before a priced equity financing.
 - **WHY:** Unlike pre-money SAFEs, post-money SAFEs lock each investor's exact percentage of the post-money cap at conversion, pushing 100% of the cumulative dilution from stacked notes and MFN clauses solely onto founders' and employees' common stock.
 - **PROOF:** Under Y Combinator's post-money SAFE mechanics introduced in 2018, each SAFE fixes ownership as Investment divided by Post-Money Valuation Cap; cap-table analyses show founders stacking multiple sequential $500k or MFN post-money SAFEs routinely suffer 20% to 30%+ common dilution before Series A because the SAFEs never dilute one another. ([source](https://horizoncap.vc/founders-guide-the-post-money-safe-dilution-trap/))
+
+### `VC-237` — post_money_safe_stacking (`DIAMOND-S3` · `CODE-PROVABLE:python_math_sim` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER issue sequential YC post-money SAFEs assuming each new SAFE dilutes earlier SAFE holders proportionally instead of stacking 100% onto founders.
+- **WHEN:** When closing more than one seed or pre-seed SAFE on the post-2018 Y Combinator post-money form before a priced Series A round.
+- **WHY:** Each post-money SAFE locks in purchase_amount / valuation_cap of Company Capitalization immediately prior to the priced round, so later SAFEs cannot dilute prior SAFE holders; stacking shifts 100% of incremental SAFE dilution exclusively onto common stockholders.
+- **PROOF:** Gesmer Updegrove (2026) and Carta (May 2025: 224 startups raised SAFEs at 5+ caps, 2 at 20 caps) show three $500K SAFEs at $5M caps leave founders at 70.00% post-money vs 76.92% pre-money. ([source](https://medium.com/@syed_ali/three-safes-one-seed-round-what-stacked-post-money-safes-do-to-your-cap-table-ebd58ace7f32))
+
+### `VC-238` — mfn_cap_cascade (`DIAMOND-S3` · `CODE-PROVABLE:python_math_sim` · `STPA:BAD-TIMING`)
+- **DON'T:** DO NOT issue a low-cap post-batch angel SAFE while an earlier uncapped MFN SAFE remains unconverted on the cap table.
+- **WHEN:** When an early investor (such as an accelerator) holds an uncapped Most Favored Nation SAFE and you price a subsequent bridge or angel SAFE.
+- **WHY:** The MFN clause automatically imports the lowest subsequent valuation cap (or best package) into the prior uncapped SAFE, retroactively multiplying its converted share count without bringing in a dollar of additional capital.
+- **PROOF:** Round Funded (2026) YC deal analysis: adding a $300K angel SAFE at a $6M cap resets YC's $375K uncapped MFN SAFE from 2.5% (at a $15M cap) to 6.25%, lifting YC to 13.25% and pre-Series A dilution to 18.25% (~50% post-A). ([source](https://www.roundfunded.com/en/blogs/yc-safe-post-money-explained-2026))
+
+### `VC-239` — safe_pool_interaction (`DIAMOND-S3` · `CODE-PROVABLE:python_math_sim` · `STPA:OMITTED`)
+- **DON'T:** NEVER exclude a priced-round option pool top-up from your pre-Series A SAFE dilution model assuming SAFE holders share pool dilution.
+- **WHEN:** When stacking post-money SAFEs ahead of a priced equity round where the lead investor requires a new or expanded pre-money employee option pool.
+- **WHY:** Y Combinator's post-money SAFE defines Company Capitalization to exclude option-pool increases made in connection with the Equity Financing, while the Series A pre-money valuation absorbs the pool, forcing 100% of both the SAFE stack and the pool increase onto founders.
+- **PROOF:** Syed Ali / YC SAFE User Guide (2026) worked cap table: three SAFEs ($1.75M total) take founders to 79.58%, and a 10% Series Seed pool drops founders from 68.21% to 60.26% (-7.95 pts) while SAFE holders absorb zero pool dilution. ([source](https://medium.com/@syed_ali/three-safes-one-seed-round-what-stacked-post-money-safes-do-to-your-cap-table-ebd58ace7f32))
 
 ### `VC-035` — cap_table_and_equity (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OVERDONE`)
 - **DON'T:** DO NOT over-raise venture capital at an inflated valuation above what business fundamentals can clear on exit.
@@ -199,7 +217,31 @@
 - **WHY:** Over-indexing on legal and cap-table minutiae distracts from making something people want and signals to seasoned investors that the founder is imitating superficial startup mechanics rather than solving a real user problem.
 - **PROOF:** Paul Graham ('Before the Startup') states that meeting an undergrad who knows all about convertible notes, employee agreements, and class FF stock sets off alarms for Y Combinator partners rather than impressing them. ([source](https://paulgraham.com/before.html))
 
-## 3. Priced Rounds, Liquidation Prefs, Board & Control (`25` walls · `9` Diamond S3)
+### `VC-240` — safe_conversion_math (`SCAR-S2` · `CODE-PROVABLE:python_math_sim` · `STPA:WRONG-REGIME`)
+- **DON'T:** DO NOT compute post-money SAFE conversion shares by multiplying the SAFE ownership percentage by existing pre-conversion founder shares.
+- **WHEN:** When building a pro-forma cap table or pricing Series A shares with one or more outstanding post-money SAFEs converting simultaneously.
+- **WHY:** Multiplying existing shares by the SAFE percentage undercounts total shares because the SAFE shares themselves belong in the post-conversion Company Capitalization denominator; true total shares equal existing_shares / (1 - sum_of_safe_pcts).
+- **PROOF:** Tenex Consultancy / YC SAFE User Guide (2026): on 8.5M founder shares and 15% in post-money SAFEs ($400K/$4M + $500K/$10M), multiplying yields 1.275M shares (13.04%) instead of the legally required 1.5M shares out of 10.0M (15.00%). ([source](https://www.tenexconsultancy.com/post/post-money-safe-explained))
+
+### `VC-241` — instrument_seniority_stack (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
+- **DON'T:** NEVER stack convertible promissory notes alongside or on top of outstanding SAFEs without modeling debt interest accrual and liquidation seniority.
+- **WHEN:** When raising a bridge round via convertible debt after prior SAFE issuances, or when a priced round slips past a note's 18-to-24-month maturity.
+- **WHY:** Convertible notes are debt instruments with accruing interest (4-8%) that compound into extra conversion shares and rank senior to SAFEs and common equity in any sale or dissolution, giving noteholders maturity-default repayment leverage.
+- **PROOF:** Global Law Experts (2026) and Tenex/YC guidance (2026): a $1M note at 6% interest over 1 year on a $5M cap converts $1.06M into 21.2% equity (vs 16.67% for a $1M/$6M SAFE) and outranks SAFEs in liquidation. ([source](https://globallawexperts.com/news/safe-vs-convertible-note-usa))
+
+### `VC-242` — option_pool_shuffle (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** DO NOT accept a boilerplate 15-to-20% pre-money option pool quoted as a percentage of post-financing capitalization without a bottom-up 12-month hiring plan.
+- **WHEN:** When negotiating a Series A term sheet where the lead investor embeds an unallocated employee option pool inside the headline pre-money valuation.
+- **WHY:** Expressing the pool as a post-money percentage masks its larger pre-money share (20% post = 25% of pre), shifts 100% of dilution onto common holders, and lets preferred investors capture pro-rata reverse-dilution windfalls when unused options cancel at exit or roll into Series B.
+- **PROOF:** Venture Hacks (2007) and LTSE (2026): a 20% post-money pool inside an $8M pre-money / $2M Series A cuts effective valuation from $8M to $6M ($1.3333 to $1.00/sh) and costs each founder $694,446 on an unallocated $50M exit vs a 10% pool. ([source](https://ltse.com/insights/funding-your-startup-the-impact-of-the-option-pool-shuffle))
+
+### `VC-243` — bridge_denominator_squeeze (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** DO NOT let Series A term-sheet definitions sweep unspent bridge-note principal or at-the-money warrants into the pre-money fully diluted share denominator.
+- **WHEN:** When converting seed bridge notes or venture-debt warrants during a priced Series A closing while significant bridge cash remains in the bank.
+- **WHY:** Including all bridge conversion shares and Series A-priced warrants inside the pre-money denominator artificially inflates the share count dividing the pre-money valuation, driving down the Series A price per share and transferring extra shares to the lead investor.
+- **PROOF:** Yokum Taku (Wilson Sonsini partner, Venture Hacks 2007): VCs routinely force bridge-note shares and warrant overhang into pre-money fully diluted shares, depressing Series A share price even when warrants carry no immediate discount. ([source](https://venturehacks.com/option-pool-shuffle))
+
+## 3. Priced Rounds, Liquidation Prefs, Board & Control (`30` walls · `11` Diamond S3)
 > **Target / Criterion:** Control Thresholds, Preference Stack, Down-Round Risk
 
 ### `VC-199` — proxy_fights_takeover_defenses (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
@@ -231,6 +273,18 @@
 - **WHEN:** Holding or exercising common options during an IPO delay at a unicorn burdened by heavy preferred liquidation preferences.
 - **WHY:** Employees who exercised options or incurred tax liabilities based on elevated 409A valuations owe real cash taxes on phantom gains, while senior preferred preferences absorb compressed M&A proceeds—leaving common holders with pennies on the dollar and net after-tax losses.
 - **PROOF:** When BlackBerry acquired Good Technology for $425 million in September 2015 (down from a ~$1.1 billion peak and after turning down an $825 million all-cash CA Technologies offer), preferred liquidation preferences slashed common stock from an internal $4.32 409A valuation to $0.44 per share, leaving taxed employees devastated and triggering fiduciary lawsuits and CEO Christy Wyatt's exit. ([source](https://www.businessinsider.com/employees-upset-at-good-technology-sale-to-blackberry-2015-12))
+
+### `VC-232` — controller_entire_fairness (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER assume a founder or CEO holding under 50% equity avoids Delaware controlling-stockholder status and entire-fairness review on conflicted awards.
+- **WHEN:** When an executive or founder owning roughly 20%-30% equity exercises dominant influence over the company, management, and board during an insider transaction.
+- **WHY:** Delaware courts evaluate actual managerial and boardroom dominance rather than a bright-line 50% ownership test; controller status triggers entire-fairness review requiring proof of both fair process and fair price, risking full equitable rescission.
+- **PROOF:** In Tornetta v. Musk, 310 A.3d 430 (Del. Ch. 2024), Chancellor McCormick ruled Elon Musk was a controlling stockholder despite owning ~21.9% of Tesla, applying entire fairness and ordering complete rescission of his up-to-$55.8B 2018 compensation plan. ([source](https://www.dentons.com/en/insights/alerts/2024/february/21/delaware-court-of-chancery-strikes-down-elon-musks))
+
+### `VC-234` — vc_preferred_common_conflict (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER allow VC-designated preferred directors to approve a zero-to-common liquidation-preference exit assuming preferred contractual rights control fiduciary duty.
+- **WHEN:** When a venture-backed company exits at or below its preferred liquidation preference waterfall, leaving common stockholders with $0 proceeds.
+- **WHY:** Delaware directors owe fiduciary duties to common stockholders as residual claimants rather than to preferred contractual preferences; preferred-affiliated board dominance creates dual-fiduciary conflicts that trigger entire-fairness review.
+- **PROOF:** In In re Trados Inc. Shareholder Litigation, 73 A.3d 17 (Del. Ch. 2013), preferred stockholders and management took 100% of a $60M merger while common received $0; Chancery held the preferred-dominated board faced entire-fairness review, avoiding damages only because common had $0 pre-merger value. ([source](https://www.cscglobal.com/cscglobal/pdfs/2014-June13-CLE/19.Trados.pdf))
 
 ### `VC-100` — term_sheet_dispute_resolution (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
 - **DON'T:** DO NOT reject judge-ruled bench-trial clauses in favor of jury trials when negotiating dispute-resolution terms in financing documents.
@@ -334,6 +388,12 @@
 - **WHY:** If public markets reject the private unicorn valuation, the ratchet automatically mints millions of free make-whole shares out of common equity, while giving an investor-underwriter perverse incentives to price the IPO lower and capture guaranteed share accretion.
 - **PROOF:** In Square's November 2015 IPO, shares priced at $9—well below the $15.50 Series E price—triggering a Series E IPO ratchet held by investors including lead underwriter Goldman Sachs; Square was forced to issue millions of additional shares to preferred holders, heavily diluting common stockholders and employees. ([source](https://www.businessinsider.com/investors-who-got-in-square-at-a-6-billion-valuation-2015-11))
 
+### `VC-244` — down_round_anti_dilution (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
+- **DON'T:** NEVER grant full-ratchet anti-dilution protection without an explicit sunset date and minimum qualifying-financing threshold, even on a high-valuation up round.
+- **WHEN:** When negotiating Series A/B preferred conversion-price protections or raising a small distressed bridge priced below the prior round's share price.
+- **WHY:** Unlike broad-based weighted average (which scales by capital raised), a full ratchet resets 100% of the prior preferred series' conversion price to the new lower price regardless of how small the down round is, multiplying preferred conversion shares directly out of common equity.
+- **PROOF:** Equidam / Wilson Sonsini (2026) and 1752vc (2026): on a $10M Series A at $5/sh followed by a $5M Series B at $2.50/sh, full ratchet doubles Series A from 2M to 4M shares and drops founders from 60% to 42.9% (vs 49.3% broad-based); in 1752vc's $2->$1 example, common falls from 80% to 52.6% vs 59.4%. ([source](https://www.equidam.com/down-round-valuation-survive-protect-equity-2025/))
+
 ### `VC-101` — liquidation_preference_negotiation (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
 - **DON'T:** DO NOT argue that the threat of breach-of-fiduciary-duty lawsuits replaces the need for liquidation preferences in a term sheet.
 - **WHEN:** When negotiating Series A downside protections and debating investor anti-fraud safeguards in early-stage financings.
@@ -351,6 +411,18 @@
 - **WHEN:** When a VC-dominated board evaluates whether to exit an improving startup at a deal price that only satisfies preferred liquidation preferences.
 - **WHY:** Common equity functions as an out-of-the-money call option on future enterprise upside above the preferred preference stack; forcing an early sale solely to secure VC liquidity destroys common stockholders' continuation option value unless standalone viability is demonstrably zero.
 - **PROOF:** In re Trados, 73 A.3d 17 (Del. Ch. 2013) & Columbia Law Review analysis: Trados defendants survived entire fairness only by proving via expert valuation that Trados was non-viable as a standalone going concern with $0 common value, whereas improving standalone businesses preserve continuation option value for common. ([source](https://columbialawreview.org/content/addressing-the-harm-to-common-stockholders-in-trados-and-nine-systems/))
+
+### `VC-233` — special_committee_independence (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
+- **DON'T:** NEVER allow a board compensation committee to operate as a collaborative advisory body to a controlling founder during equity-grant negotiations.
+- **WHEN:** When a compensation committee negotiates a massive insider package with a dominant founder who drives terms while directors have personal or financial ties.
+- **WHY:** Under entire fairness and MFW, a committee that lacks independence and defers to the controller instead of bargaining adversarially at arm's length fails the fair-dealing prong, forfeiting Business Judgment Rule protection.
+- **PROOF:** In Tornetta v. Musk, 310 A.3d 430 (Del. Ch. 2024), the Chancery Court rescinded Tesla CEO Elon Musk's $55.8B 2018 equity package after finding the compensation committee lacked independence and acted like an advisory body to Musk rather than an independent negotiator. ([source](https://courts.delaware.gov/Opinions/Download.aspx?id=372420))
+
+### `VC-245` — down_round_amplification (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER mask a down round as a "flat round" using 2x participating preferences, warrants, or fixed post-adjustment investor ownership targets.
+- **WHEN:** When a startup cannot support its prior post-money valuation and insiders propose structured flat terms or a new lead demands a fixed post-round stake.
+- **WHY:** When a new investor demands a fixed post-round stake after prior anti-dilution adjustments, 100% of the extra adjustment shares are carved out of founders and employees; worse, flat-round 2x preferences or warrants permanently subordinate common equity far below an honest broad-based down round.
+- **PROOF:** Equidam (2026) and 1752vc (2026): Cooley Q2 2026 logged 12.1% down rounds (peaking at 33% in Q1 2024) and 8.4% pay-to-play; 1752vc demonstrates a flat round with 2x participating preference leaves common worse off at exit than a clean down round. ([source](https://www.1752.vc/learn/down-round))
 
 ## 4. Financial Accounting, Warrants, Taxes & Restatements (`21` walls · `9` Diamond S3)
 > **Target / Criterion:** Audit Cleanliness, Item 4.02 Risk, QSBS Eligibility
@@ -481,7 +553,7 @@
 - **WHY:** When exit markets freeze, distributions drop to zero while underlying GPs extend the J-curve and keep calling uncalled commitments, forcing distressed secondary stake sales at 40%–60% NAV discounts or LPA default forfeitures.
 - **PROOF:** In 2008–2009, overcommitted Harvard Management ($1B–$1.5B attempted sale; 31.6% PE loss) and SVG Capital (rescue rights issue) hit frozen exits while Cogent Partners secondary bids plunged from 84.7% of NAV (H1 2008) to 61% (H2 2008) and 40%–50% in early 2009. ([source](https://www.privateequityinternational.com/study-secondaries-pricing-falls-28/))
 
-## 5. M&A Valuation, Diligence, Earnouts & Delaware Duties (`75` walls · `15` Diamond S3)
+## 5. M&A Valuation, Diligence, Earnouts & Delaware Duties (`82` walls · `16` Diamond S3)
 > **Target / Criterion:** Net Exit Proceeds, Earnout Realization, Litigation Exposure
 
 ### `VC-059` — preferred_stock_merger_structure (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
@@ -543,6 +615,12 @@
 - **WHEN:** When a CPG acquirer justifies a purchase multiple on distribution consolidation across superficially similar beverage or snack categories
 - **WHY:** Independent cold-box distributors act as high-touch local evangelists with unit margins tied to single-serve impulse placement; routing the brand through low-touch supermarket warehouse slots strips out distributor incentives and collapses impulse velocity.
 - **PROOF:** Quaker Oats-Snapple (1994–1997): Quaker paid $1.7B in 1994 expecting to merge Snapple ($674M sales built via small distributors supplying refrigerated delis and lunch counters) with Gatorade's supermarket distribution; channel mismatch destroyed $1.4B ($1.6M/day) in 27 months before a $300M sale to Triarc. ([source](https://www.latimes.com/archives/la-xpm-1997-03-28-fi-42931-story.html))
+
+### `VC-248` — ma_ordinary_course_covenants (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:BAD-TIMING`)
+- **DON'T:** DO NOT curtail quality-control, IT data-integrity, or compliance audits between M&A signing and closing without the buyer's written consent.
+- **WHEN:** When a target facing post-signing cash or regulatory stress halts compliance spending, IT remediation, or scheduled audits during the executory period.
+- **WHY:** Delaware courts test "in all material respects" ordinary-course covenants under a disclosure-like "total mix of information" standard rather than a steep MAE threshold, giving the buyer an independent, fee-free termination trigger.
+- **PROOF:** In Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018), the court held Akorn independently breached its ordinary-course covenant by directing IT not to spend resources on data-integrity projects, canceling regular compliance audits, and submitting falsified FDA data, defeating Akorn's specific performance claim. ([source](https://www.cozen.com/news-resources/publications/2018/a-delaware-first-chancery-court-upholds-termination-of-merger-based-on-mae))
 
 ### `VC-089` — ma_acquisition_pricing (`DIAMOND-S3` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
 - **DON'T:** NEVER assume M&A creates net market value just because target shareholders earn a ~20% announcement-day windfall.
@@ -802,6 +880,36 @@
 - **WHY:** Systemic hospital failures trigger statutory expansions that pierce holding-company opacity, subjecting previously unregulated REIT transfers and parent-entity financials to state oversight and transaction scrutiny.
 - **PROOF:** Steward Health Care Regulatory Fallout (2024–2025): Spurred by Steward's 2024 bankruptcy, Massachusetts enacted the tenth state law expanding "material change transaction" reporting to PE firms, REITs, and MSOs and mandating CHIA parent and affiliate financial disclosures. ([source](https://www.proskauer.com/blog/spurred-on-by-the-steward-health-care-bankruptcy-massachusetts-adopts-bill-regulating-private-equity-and-reits-in-health-care-continuing-a-national-trend))
 
+### `VC-231` — ma_material_adverse_effect (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER assume Delaware's historically high Material Adverse Effect bar blocks termination when a target suffers a sudden, company-specific earnings collapse.
+- **WHEN:** When post-signing operating income plunges sharply relative to prior years and projections due to target-specific breakdowns rather than industry-wide headwinds.
+- **WHY:** Under IBP, Huntsman, and Akorn, a durationally significant, company-specific financial collapse satisfies the general MAE closing condition, defeating the target's suit for specific performance and allowing the buyer to exit.
+- **PROOF:** In Akorn, Inc. v. Fresenius Kabi AG, 2018 WL 4719347 (Del. Ch. Oct. 1, 2018), Akorn's ~86% operating income decline from prior years and projections established a durationally significant general MAE, the first upheld buyer MAE termination in Delaware history on a $4.75B deal. ([source](https://www.stblaw.com/delaware-chancery-court-finds-a-material-adverse-effect-for-the-first-time/))
+
+### `VC-235` — management_incentive_plan_conflict (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER adopt a sale carve-out Management Incentive Plan in a below-preference exit while expecting executive directors to remain disinterested fiduciaries.
+- **WHEN:** When a VC-backed board creates an executive bonus pool out of preferred proceeds to close a merger that wipes out common equity.
+- **WHY:** Paying executives from a special MIP when common shares receive nothing aligns management with preferred holders against common residual claimants, destroying executive director independence and cementing entire-fairness review.
+- **PROOF:** In In re Trados Inc. Shareholder Litigation, 73 A.3d 17 (Del. Ch. 2013), the board's Management Incentive Plan and preferred liquidation preferences absorbed all $60M of merger proceeds while paying common $0, destroying board independence and triggering entire fairness. ([source](https://columbialawreview.org/content/addressing-the-harm-to-common-stockholders-in-trados-and-nine-systems/))
+
+### `VC-246` — ma_anchor_bias (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER anchor a target board's walk-away price on peak equity valuations without isolating the standalone core business ex-minority stakes.
+- **WHEN:** When an incumbent losing platform share holds valuable non-operating equity stakes and receives an unsolicited strategic takeover bid at a 60%+ premium.
+- **WHY:** Appreciating minority investments conceal structural decay in the core operating franchise; rejecting a control premium based on backward-looking valuation anchors exposes shareholders to secular collapse of the operating business.
+- **PROOF:** On February 1, 2008, Microsoft bid $44.6B ($31/share, a 62% premium over Yahoo!'s previous close) for Yahoo!; Yahoo!'s board rejected the bid on February 11, 2008, and by June 2017 sold its core operating business (excluding Alibaba and Yahoo Japan stakes) to Verizon for ~$4.48B—roughly 90% below Microsoft's offer. ([source](https://www.stratrix.com/the-fall/how-yahoo-went-from-internet-king))
+
+### `VC-247` — ma_mae_clauses (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** NEVER assume Delaware's high MAE bar protects a seller from deal termination when company-specific earnings collapse alongside hidden regulatory fraud.
+- **WHEN:** When a signed M&A target suffers multi-quarter company-specific earnings deterioration alongside whistleblower or regulatory data-integrity failures.
+- **WHY:** Multi-quarter idiosyncratic earnings collapse clears the "durationally significant" MAE bar while ~20%-of-equity compliance remediation breaches regulatory reps—and Delaware's pro-sandbagging rule defeats seller claims that diligence put the buyer on notice.
+- **PROOF:** In Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018), Vice Chancellor Laster upheld Fresenius's April 22, 2018 termination of its $34/share acquisition—Delaware's first post-trial MAE termination—after Akorn's 2017 EBITDA fell 86% YoY (Q2-Q4 YoY operating income drops of 84%, 89%, 292%) and falsified FDA data created ~$900M (21% of equity value) in remediation liability. ([source](https://www.cozen.com/news-resources/publications/2018/a-delaware-first-chancery-court-upholds-termination-of-merger-based-on-mae))
+
+### `VC-249` — ma_deal_certainty (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:WRONG-REGIME`)
+- **DON'T:** DO NOT ambush an M&A target with an unannounced MAE lawsuit or stall antitrust clearances when experiencing post-signing buyer's remorse.
+- **WHEN:** When an acquirer discovers post-signing financial or compliance degradation while bound by "reasonable best efforts" and "hell-or-high-water" covenants.
+- **WHY:** Courts evaluate good faith across the whole executory record; buyers who withhold concerns, manufacture pretextual insolvency/MAE opinions, or materially breach regulatory efforts covenants forfeit termination defenses and face damages or specific performance.
+- **PROOF:** In Akorn, Inc. v. Fresenius Kabi AG (Del. Ch. Oct. 1, 2018), the court contrasted Fresenius—which shared whistleblower findings, explored ways to salvage the deal, and abandoned a one-week antitrust delay tactic—with the buyers in Hexion v. Huntsman (2008) and IBP v. Tyson, who lost because they manufactured issues solely for litigation. ([source](https://www.cozen.com/news-resources/publications/2018/a-delaware-first-chancery-court-upholds-termination-of-merger-based-on-mae))
+
 ### `VC-086` — ma_corporate_strategy (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OVERDONE`)
 - **DON'T:** DO NOT use M&A as a recurring substitute for organic growth without maintaining the capability to expand organically.
 - **WHEN:** A management team or CFO begins relying on serial acquisitions to sustain top-line corporate growth targets.
@@ -915,6 +1023,12 @@
 - **WHEN:** When a non-US parent company has American Depositary Receipts trading in the US while closing an acquisition with pending product-liability suits
 - **WHY:** Optimistic pre-close reassurance to foreign investors regarding target tort risk is directly actionable by ADR holders under US securities laws, layering federal investor class-action liability on top of the underlying operational tort payouts.
 - **PROOF:** Bayer-Monsanto (2016–2025): After US shareholders sued in 2020 alleging Bayer misled ADR investors about Monsanto's Roundup litigation risk between the 2016 signing and June 2018 close, a US federal court approved a $38M securities class-action settlement in Oct 2025 affirming US securities jurisdiction over foreign ADR issuers. ([source](https://www.cohenmilstein.com/judge-approves-38-million-class-action-settlement-over-monsanto-merger/))
+
+### `VC-236` — zero_value_trial_exposure (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
+- **DON'T:** DO NOT skip an independent common-focused sale process in an underwater exit merely because pre-deal math suggests common stock is worth zero.
+- **WHEN:** When preferred holders push through an M&A exit where common receives zero, relying on an eventual fair-price defense to avoid damages.
+- **WHY:** Failing the fair-dealing prong denies dismissal under Business Judgment Rule and forces directors through full entire-fairness trial litigation—winning zero damages only after proving $0 standalone common value in court.
+- **PROOF:** In In re Trados Inc. Shareholder Litigation, 73 A.3d 17 (Del. Ch. 2013), Vice Chancellor Laster ruled the $60M merger process was unfair to common stockholders under entire fairness, sparing defendants monetary damages only after full trial proved common stock had zero pre-merger economic value. ([source](https://corpgov.law.harvard.edu/2023/02/01/conflicting-fiduciary-duties-and-fire-sales-of-vc-backed-start-ups/))
 
 ### `VC-085` — ma_advisory_incentives (`SCAR-S2` · `INFORMAL-ONLY` · `STPA:OMITTED`)
 - **DON'T:** NEVER rely on M&A investment bankers or strategy consultants to validate whether an acquisition makes strategic or economic sense.

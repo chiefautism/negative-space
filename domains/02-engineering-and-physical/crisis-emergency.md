@@ -1,9 +1,15 @@
-# Emergency Response & Crowd Physics (`95` walls · `12` code-provable [12.6%] · `83` informal-only · `23` Diamond S3)
+# Emergency Response & Crowd Physics (`106` walls · `13` code-provable [12.3%] · `93` informal-only · `26` Diamond S3)
 
 > Crowd-crush shockwaves, normalcy bias, flashover/backdraft & grease fires  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (60)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (70)
+
+### `CRISIS-174` — rocof_and_ufls_coordination (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER rely on standard Under-Frequency Load Shedding (UFLS) relays alone when post-separation Rate of Change of Frequency exceeds 3 Hz/s in low-inertia grids
+- **WHEN:** High non-synchronous generation penetration coincides with heavy interconnector imports into a potentially islandable region
+- **WHY:** With low rotational inertia, a sudden import loss drives frequency through UFLS trip bands faster than relay measurement windows and circuit-breaker opening times, reaching generator under-frequency trip points before load is shed.
+- **PROOF:** AEMO Update Report - Black System Event in South Australia on 28 September 2016 (Oct 19, 2016; 900 MW Heywood loss collapsed SA frequency faster than UFLS could act; SA Regulation 88A on Oct 12, 2016 forced ElectraNet/AEMO to cap interconnector flows to keep RoCoF <= 3 Hz/s) ([source](http://pfbach.dk/firma_pfb/references/aemo_sa_blackout_update_report_19_october_2016.pdf))
 
 ### `CRISIS-086` — responder_injury_liability_risk (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on third-party premises-liability tort recovery to compensate firefighters injured by property hazards encountered while fighting an active fire.
@@ -100,6 +106,18 @@
 - **WHEN:** Relieving severe ingress congestion outside compartmentalized, fenced stadium terraces or event pens.
 - **WHY:** Dumping an unthrottled external crowd onto an unmarshaled inner concourse channels thousands down the most direct straight-line tunnel into center pens already at saturation, converting an external queue problem into an inescapable internal crush.
 - **PROOF:** 1989 Hillsborough Disaster IOPC/Operation Resolve Report Ch. 4: at 2:52 p.m., Gate C opened for more than four minutes without orders to close the central West Stand tunnel, admitting 2,000+ Liverpool supporters onto an unstaffed inner concourse straight into overcrowded Pens 3 and 4. ([source](https://www.policeconduct.gov.uk/hillsborough-report/chapter-4/second-opening-gate-c))
+
+### `CRISIS-169` — underwater_body_recovery_forensics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT diagnose arterial gas embolism or DCS solely from intravascular autopsy bubbles without ligating neck vessels, opening chest cavities underwater, and testing ventricular gas O2 composition.
+- **WHEN:** Performing forensic post-mortem examinations and equipment/computer reconstructions on deceased compressed-gas or rebreather divers.
+- **WHY:** Dissolved inert gas coming out of solution post-mortem plus decomposition produces widespread N2/CO2 bubbles indistinguishable visually from AGE/DCS, while fatal cardiac dysrhythmias and CCR gas-chemistry errors (hypoxia/hyperoxia/hypercapnia) leave no anatomical signature on standard drowning autopsies.
+- **PROOF:** The June 18, 2014 DAN/UHMS Medical Examination of Diving Fatalities Symposium (Denoble 2015 / Caruso Autopsy Protocol) documents experienced pathologists repeatedly misattributing post-mortem off-gassing bubbles (low O2, mostly N2/CO2) to AGE/DCS unless neck vessels are tied pre-craniotomy and left-vs-right ventricular gas O2 ratios are measured, while SCD arrhythmias (CAD + LVH) leave zero visible autopsy trace and get misclassified as drowning. ([source](https://dan.org/health-medicine/health-resource/health-safety-guidelines/medical-examination-of-diving-fatalities/))
+
+### `CRISIS-173` — gas_electric_interdependency_load_shed (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER include natural gas wellheads, gathering facilities, or electric-driven midstream compressor stations on firm load-shedding circuits
+- **WHEN:** Grid balancing authorities execute manual firm load shedding or Energy Emergency Alert rolling blackouts in regions reliant on gas-fired generation
+- **WHY:** De-energizing gas extraction and pipeline compression triggers a self-reinforcing death spiral that depressurizes fuel headers and starves remaining gas-fired power plants, turning controlled load shed into uncontrolled generation loss.
+- **PROOF:** FERC-NERC-Regional Entity Final Report on February 2021 Cold Weather Outages (Winter Storm Uri, ERCOT 20,000 MW rolling blackouts affecting >4.5M people; 21.5% of gas production declines caused by power losses at midstream/wellhead/gathering facilities; 58% of affected generators were gas-fired) ([source](https://www.spp.org/documents/66475/ferc%20nerc%20memo%20freeze%20release%20final%20111621.pdf))
 
 ### `CRISIS-157` — bess_post_suppression_entry (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT open sealed BESS container doors after a clean-agent discharge or thermal alarm without exterior gas monitoring and thermal imaging
@@ -329,6 +347,30 @@
 - **WHY:** Specialty enforcement teams optimize for covert arrests rather than perimeter crowd gating, creating an illusion of 100+ officer coverage while trained crowd-control reserves are stood down right before peak nightlife inflow.
 - **PROOF:** 2022 Itaewon crowd-crush probe (Korea JoongAng Daily, Nov. 2, 2022): none of the 137 officers deployed in Itaewon had crowd-safety duties (focusing instead on a 10 p.m. drug crackdown), while 1,100 of 4,800 riot police stationed 1.5 km away near the Yongsan presidential office were dispersed around 9:00 p.m., 75 minutes before the 10:15 p.m. crush that killed 156+ people. ([source](https://www.koreajoongangdaily.com/korea/emergency-calls-warned-police-of-tragedy-hours-before/10727869))
 
+### `CRISIS-170` — compartment_fire_dynamics_and_toxicity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER install non-fire-retarded flexible polyurethane acoustic foam on walls or ceilings of assembly spaces regardless of low total fuel mass
+- **WHEN:** When retrofitting interior acoustic dampening or wall and ceiling finishes in nightclubs, rehearsal spaces, or small assembly rooms
+- **WHY:** Despite representing under 5% of total building fuel mass, open-cell non-fire-retarded polyurethane foam ignites in <15 s at 20 kW/m2, hits 450-1150 kW/m2 peak heat release in <60 s, flashes over onto wood framing (>95% of fuel load), and drives lethal hydrogen cyanide and oxygen depletion within 90 seconds.
+- **PROOF:** In NIST NCSTAR 2 (2003 Station Nightclub fire, 100 dead), full-scale unsprinklered mockup tests reached lethal head-height (1.4 m) conditions in <90 s: HCN exceeded 0.02% LCLo in <75 s (reaching 0.17% by 90 s), temperature exceeded 120 C in <76 s, heat flux exceeded 2.5 kW/m2 in ~60 s, and O2 dropped below 12% in <87 s. ([source](https://www.nist.gov/publications/report-technical-investigation-station-nightclub-fire-nist-ncstar-2-volume-1))
+
+### `CRISIS-171` — emergency_egress_and_crowd_crush (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER count exterior double-door exit width if patrons must first funnel through a single interior vestibule door with merging traffic streams
+- **WHEN:** When evaluating egress capacity or festival-seating occupant limits for nightclubs, concert halls, and ticketed entry foyers
+- **WHY:** Under acute fire-panic pressure, 56-66% of occupants instinctively reverse out the familiar main entrance; when perpendicular traffic streams merge at a single interior door inside a narrow vestibule, ~1 person/s egress flow stalls into a prone crowd-crush that completely seals the exit.
+- **PROOF:** NIST NCSTAR 2 found 56-66% of ~440-458 patrons at The Station (2003) attempted to flee through the main north exit, whose exterior double doors were throttled by a single interior vestibule door; a crowd-crush jammed the doorway prior to 90 s, trapping most of the 95 egress fatalities. ([source](https://www.nist.gov/disaster-failure-studies/station-nightclub-fire-2003))
+
+### `CRISIS-172` — active_fire_suppression_and_alarm_lag (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT grandfather existing high-occupancy nightclubs (>100 patrons) out of NFPA 13 automatic sprinklers on the assumption alarms give warning
+- **WHEN:** When assessing life-safety equivalency in pre-code wood-frame assembly venues operating without automatic water suppression systems
+- **WHY:** Heat-detection alarms activate tens of seconds after patrons already see flames and begin evacuating, leaving zero margin for manual extinguishers before flashover, whereas quick-response sprinklers activate within ~23-26 s and suppress wall-foam pyrolysis before tenability collapses.
+- **PROOF:** In NIST NCSTAR 2 (2003), The Station's heat alarm sounded at 41 s—after patrons spotted danger at 24 s and began exiting at 30 s—while NIST's NFPA 13 sprinklered mockup activated its first 74 C head at 23 s (second at 26 s, alcove at 27 s) and maintained survivable head-height conditions past 200 s. ([source](https://www.nist.gov/disaster-failure-studies/station-nightclub-fire-2003))
+
+### `CRISIS-175` — black_start_sras_readiness (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave System Restart Ancillary Services (SRAS) black-start paths unverified under full breaker-energization and emergency-aux load conditions
+- **WHEN:** Contracting or scheduling black-start restoration capability for an islandable grid region relying on only two primary SRAS providers
+- **WHY:** Latent faults in dead-bus circuit breakers or auxiliary cranking diesel generators remain invisible during grid-connected operation and fail simultaneously when energizing a de-energized transmission backbone is actually required.
+- **PROOF:** AEMO Update Report - Black System Event in South Australia on 28 September 2016 (Oct 19, 2016; both contracted SA SRAS services failed to restart as expected—SRAS 1 due to an ElectraNet circuit breaker fault and SRAS 2 due to a damaged emergency generator) ([source](http://pfbach.dk/firma_pfb/references/aemo_sa_blackout_update_report_19_october_2016.pdf))
+
 ### `CRISIS-100` — unverified_high_rise_self_evacuation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER sprint nonstop and barefoot down dozens of high-rise stairs upon hearing sirens without checking building command or smoke severity.
 - **WHEN:** When occupying high-rise upper floors (e.g., 38th floor) with distant non-obscuring corridor smoke (~180 ft) and no evacuation order.
@@ -365,7 +407,25 @@
 - **WHY:** Decommissioned or expired chemical canisters often retain live unexpended charges; once mislabeled as inert company material without safety caps on percussion pins, ground handlers load them into unmonitored cargo holds where a single mechanical jolt triggers a self-sustaining exothermic reaction.
 - **PROOF:** NTSB/AAR-97/06 on ValuJet Flight 592 (DC-9-32, May 11, 1996, Florida Everglades; 110 fatalities): contractor SabreTech packed expired chemical oxygen generators without percussion-pin safety caps in boxes labeled "empty" company material, igniting an unextinguishable forward cargo fire. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR9706.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (31)
+### `CRISIS-167` — cave_diving_emergency_rescue (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT sever a tangled or damaged nylon cave guideline without first tying off both the entrance-side and tunnel-side sections to solid rock.
+- **WHEN:** Executing last-resort entanglement cuts or splicing frayed permanent nylon lines inside an overhead cave or wreck.
+- **WHY:** Wet nylon line holds substantial elastic tension; cutting it unanchored causes the severed ends to whip back down the passage, stripping all divers past the break of a continuous exit path and creating mid-water snare loops.
+- **PROOF:** In Exley's Blueprint for Survival (NSS-CDS, pp. 20, 32–33), recovery divers investigating the May 15, 1973 Tarpon Springs double fatality (210 ft depth, Frank's second-stage lever wedged in violent free-flow) found the permanent line cut in four places out to 800 ft inside from repeated severe entanglements; Exley mandates pre-splicing with a Fisherman's knot and securing beyond the cut before severing. ([source](https://nsscds.org/wp-content/uploads/2018/05/Blueprint-for-Survival.pdf))
+
+### `CRISIS-168` — ccr_rebreather_life_support (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT remove a closed-circuit rebreather mouthpiece at the surface or during shallow stops without first closing the Dive/Surface Valve (DSV).
+- **WHEN:** Surfacing at the end of a CCR dive, pausing on surface support lines, or transitioning off the breathing loop to open-circuit bailout.
+- **WHY:** Leaving the DSV open allows immediate water ingress into the counterlungs and absorbent canister, instantly destroying positive loop buoyancy and turning the flooded rig into negative ballast that drags the diver back down.
+- **PROOF:** In Vann, Pollock, and Denoble's DAN/AAUS Rebreather Fatality Investigation (2007) analyzing 80 CCR deaths (1998–2006), 4 of 7 documented buoyancy-triggered fatalities occurred specifically when divers removed the mouthpiece after ascent without sealing the mouthpiece valve, flooding the loop and sinking to drown. ([source](https://www.fathomdive.com/wp-content/uploads/dlm_uploads/2024/09/Rebreather-Fatality-Investigation.pdf))
+
+### `CRISIS-176` — bleve_firefighting_water_allocation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT direct firefighting cooling water exclusively onto adjacent exposure tanks while leaving an engulfed LPG sphere's vapor space uncooled
+- **WHEN:** When an under-tank jet fire impinges directly on a pressurized liquefied-gas sphere and cooling water supply is limited
+- **WHY:** Liquid propane inside absorbs heat from the wetted lower shell via nucleate boiling, but the unwetted upper vapor-space steel has poor heat transfer to gas, causing rapid thermal creep and tensile rupture under rising vapor pressure if left uncooled.
+- **PROOF:** Feyzin refinery BLEVE (January 4, 1966, France, HSE & BARPI): firefighters concentrated cooling water on surrounding vessels while the engulfed 1,200 m3 propane sphere lacked adequate cooling; its steel shell weakened rapidly above the liquid line and suffered a catastrophic BLEVE ~2 hours after the leak, killing 18 people (including 11 firefighters) and injuring over 80. ([source](https://www.hse.gov.uk/comah/sragtech/casefeyzin66.htm))
+
+## Tier A — Empirical Failure Modes & Postmortems (32)
 
 ### `CRISIS-058` — coupled_atmosphere_fire_spinup (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT continue a coupled atmosphere-fire forecast directly from a newly assimilated fire arrival state without re-running past atmospheric spin-up.
@@ -552,6 +612,12 @@
 - **WHEN:** Approaching a sealed compartment fire where smoke pushes and pulls around openings and glass shows heavy soot staining or heat popping.
 - **WHY:** Pushing-and-pulling smoke indicates an oxygen-starved fire with abundant trapped heat and fuel actively sucking air inward; abruptly opening a door or window without cooling supplies the missing oxygen and triggers a volatile backdraft explosion.
 - **PROOF:** Matt Hinkle (Ms firet, 'The Art of Reading Smoke') identifies dark yellowish-brown smoke pushing and pulling alongside smoke-stained, crackling, or popping windows as critical pre-backdraft signs of trapped heat and fuel fighting for oxygen. ([source](https://www.youtube.com/watch?v=cLBtRwJ93aQ))
+
+### `CRISIS-177` — oxidizer_fire_evacuation_triggers (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER stage firefighting crews inside or adjacent to a burning oxidizer warehouse once firework pops and multi-colored smoke plumes begin
+- **WHEN:** When a fire in a warehouse containing ammonium nitrate or mixed hazardous cargo produces rapid crackling bursts, multi-colored smoke, or spark showers
+- **WHY:** Pyrotechnic ignition inside an oxidizer fire eliminates any safe firefighting window; transition from active fireworks bursting to full mass detonation of bulk ammonium nitrate occurs in under a minute (~33 s in Beirut), leaving zero time for staged retreat.
+- **PROOF:** Port of Beirut Warehouse 12 timeline (August 4, 2020, Forensic Architecture & IChemE): initial fire broke out around 17:54, fireworks ignited at ~18:07 producing multi-colored smoke and spark cascades, and the 2,750-tonne ammonium nitrate stack detonated just ~33 seconds later (>1 kt TNT equivalent, >200 dead, thousands injured). ([source](https://www.icheme.org/media/18192/lpb284_pg02.pdf))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 

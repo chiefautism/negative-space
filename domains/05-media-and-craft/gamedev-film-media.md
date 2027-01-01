@@ -1,9 +1,9 @@
-# Game Dev, Film & Virtual Economies (`109` walls · `21` code-provable [19.3%] · `88` informal-only · `15` Diamond S3)
+# Game Dev, Film & Virtual Economies (`124` walls · `29` code-provable [23.4%] · `95` informal-only · `23` Diamond S3)
 
 > Netcode cheats, virtual hyperinflation, development hell & box-office flops  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (49)
 
 ### `MEDIA-002` — deterministic_lockstep (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER assume IEEE-754 compliance alone enables cross-platform deterministic lockstep networking or input-only replay sharing across differing CPUs, compilers, or optimization flags.
@@ -22,6 +22,30 @@
 - **WHEN:** Monetizing short-form video or creator content through a platform revenue program capped by a static dollar pool rather than ad-auction share.
 - **WHY:** Fixed-pool payouts create negative economies of scale: because the dollar numerator is capped while total creator supply and views compound, aggregate platform growth mathematically dilutes every individual creator's RPM regardless of viewership gains.
 - **PROOF:** TikTok's original fixed-pool Creator Fund suffered plunging per-1,000-view RPMs down to pennies as total platform views scaled exponentially against a static payout pot, forcing TikTok to phase out the fund for the dynamic Creator Rewards Program (Brandeal). ([source](https://brandeal.ai/en/blog/tiktok-creator-rewards-program-explained))
+
+### `MEDIA-163` — client_authoritative_netcode (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT let client render-loop stalls, OS window-drag modal loops, or client-gated heartbeat timeouts suspend server-side damage resolution.
+- **WHEN:** When running the client in windowed mode and dragging the title bar pauses client frame processing and state packets without server-side hit validation.
+- **WHY:** Dragging a windowed OS title bar enters a synchronous modal UI loop that freezes the client main thread; if the server waits on client state acknowledgments or trusts client-side collision updates, players freeze their window to gain on-demand PvP/PvE invulnerability.
+- **PROOF:** Amazon Game Studios New World (Oct-Nov 2021 post-launch): players discovered that playing in windowed mode and dragging or holding the game window frame rendered their characters invulnerable during PvP and PvE encounters, requiring emergency patching alongside chat HTML crash exploits. ([source](https://www.ibtimes.com/new-worlds-auction-house-disabled-over-gold-duplication-exploit-3329264))
+
+### `MEDIA-164` — live_ops_incident_response (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** DO NOT deploy an emergency kill-switch on currency transfers without auditing rollback and refund handlers on every adjacent gold-spending state machine.
+- **WHEN:** When a global transfer-disable flag rejects debit calls in company/town-upgrade or escrow flows without aborting the associated reconnect-reimbursement path.
+- **WHY:** Blocking currency transfers mid-transaction causes the initial gold debit to fail silently while still leaving the state machine eligible for a cancellation or reconnect refund, instantly turning the anti-dupe kill-switch into a zero-cost gold-printing exploit.
+- **PROOF:** Amazon Game Studios New World (Nov 2, 2021): immediately after Community Manager "Luxendra" disabled all wealth transfers ("Coin transferal disabled"), players discovered initiating a company town upgrade (e.g., kitchen) took no gold and failed to start, yet reconnecting credited the upgrade cost straight into the company wallet. ([source](https://www.dexerto.com/new-world/new-world-disables-trading-post-gold-duplication-exploit-1689147/))
+
+### `MEDIA-172` — broadcast_grandmaster_clock_failover (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT allow a PTP Grandmaster's phase-locked loop (PLL) to snap immediately to GNSS phase upon re-acquiring GPS lock after free-running holdover drift.
+- **WHEN:** A primary GPS-locked PTP Grandmaster loses satellite lock, drifts on its local oscillator during holdover, and subsequently regains GNSS lock during a live show.
+- **WHY:** Immediately stepping the drifted local oscillator back to GPS phase creates a sudden frequency jump ("Sync Shock") across all downstream Followers, breaking frame-accurate live switching and genlock throughout the broadcast plant.
+- **PROOF:** Telestream's live IP broadcast PTP whitepaper (Nov 2020) warns that sudden oscillator frequency steps on GPS re-acquisition induce facility-wide "Sync Shock" in synchronous video switchers unless damped by slow PLL slewing ("Stay Genlock") and dual-constellation GPS/GLONASS Grandmasters with Priority 2 BMCA failover (e.g., Main P2=10, Backup P2=11) (Telestream, 2020). ([source](https://www.telestream.com/wp-content/uploads/wp-introduction-to-live-ip-video-precision-time-protocol.pdf))
+
+### `MEDIA-173` — hybrid_sdi_ip_facility_timing (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT bridge legacy baseband SDI Sync Pulse Generators with SMPTE ST 2110 PTP Grandmasters without locking both to a common GPS clock aligned for the 1970 TAI vs 1958 Epoch offset.
+- **WHEN:** A broadcast facility or OB truck operates hybrid SDI-to-IP gateways mixing analog black-burst/tri-level sync with SMPTE ST 2059 PTP timing.
+- **WHY:** Separate free-running references or unaligned 1970-vs-1958 Epoch phase offsets between SDI SPGs and PTP Grandmasters desynchronize SDI-to-IP gateway cards, causing dropped frames and non-aligned audio/video timecodes across the hybrid chain.
+- **PROOF:** Telestream's ST 2059/ST 2110 guide (Nov 2020) specifies that PTP Grandmasters always reference the 1970-01-01 TAI Epoch whereas legacy SDI gear may reference the 1958 Epoch, requiring dual-epoch-capable hybrid SPGs locked to the same GPS clock to prevent hybrid SDI/IP network inoperability (Telestream, 2020). ([source](https://www.telestream.com/wp-content/uploads/wp-introduction-to-live-ip-video-precision-time-protocol.pdf))
 
 ### `MEDIA-128` — retro_video_protocol_blanking (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT strip horizontal or vertical blanking intervals when implementing or bridging uncompressed video pipelines for retro hardware.
@@ -46,6 +70,12 @@
 - **WHEN:** When acquiring growth-stage casual F2P studios to offset declining high-ARPU legacy titles while underwriting 3-4% D2C payment fees.
 - **WHY:** While D2C webstores slash payment fees from 30% to 3-4%, casual players rarely adopt off-app web checkout at the same rate as habitual social-casino VIPs; shifting revenue mix toward casual titles structurally degrades consolidated EBITDA and net margins.
 - **PROOF:** Playtika's FY2024 Form 10-K reports 3-4% D2C payment fees vs. 30% third-party store fees ($694.2M D2C of $2,549.3M revenue), yet casual mix shift and SuperPlay Ltd. compressed Credit Adjusted EBITDA margin from 32.4% (2023) to 29.7% (2024) and net margin from 9.2% to 6.4%. ([source](https://www.sec.gov/Archives/edgar/data/1828016/000182801625000011/playtika-20241231.htm))
+
+### `MEDIA-160` — virtual_economy_loot_loops (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER attach a frictionless global gold or real-money auction house to a gear-progression ARPG without binding best-in-slot drops to the player.
+- **WHEN:** When over 50% of daily/monthly active players rely on an in-game marketplace and drop rates are tuned downward to prevent global market saturation.
+- **WHY:** Global marketplace liquidity aggregates millions of players' drops simultaneously, forcing designers to nerf personal drop probabilities; buying upgrades with currency becomes strictly faster than slaying monsters, converting the core gameplay loop into spreadsheet arbitrage.
+- **PROOF:** Blizzard Diablo III (launched May 2012; GDC March 2013 panel by Jay Wilson and Travis Day): out of ~1M daily and ~3M monthly players, over 50% used the Gold/Real-Money Auction Houses regularly; Wilson admitted it "really hurt the game" and Day worked to "refocus players away from farming the auction house and onto farming monsters." ([source](https://www.pcgamer.com/diablo-3-auction-house-jay-wilson/))
 
 ### `MEDIA-001` — anti_cheat_architecture (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER trust the client as authoritative on player movement or pathing outcomes to mask network latency.
@@ -112,6 +142,24 @@
 - **WHEN:** When operating a real-money or prize-entry F2P gaming platform that uses non-withdrawable promotional credits to subsidize tournament entry fees.
 - **WHY:** Counting gross entry fees funded by S&M-expensed Bonus Cash and recycled player balances inflates reported LTV-to-UA ratios; if players withdraw prior winnings instead of re-entering contests, revenue drops immediately while acquisition burn stays above 100% of revenue.
 - **PROOF:** Skillz's FY2020 Form 10-K discloses headline 3.8x Three-Year LTV/UA drops to 2.5x after end-user incentives, >80% of paid entry fees came from unwithdrawn prior cash winnings, and Sales & Marketing hit $251.9M (109.5% of $230.1M revenue) with a $122.5M net loss. ([source](https://www.sec.gov/Archives/edgar/data/1801661/000162828021004659/sklz-20201231.htm))
+
+### `MEDIA-162` — mmorpg_transaction_netcode (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:tla_dst_chaos`)
+- **DON'T:** NEVER process Trading Post or peer-to-peer currency settlements using non-idempotent client-timed RPCs vulnerable to packet delay or server desync.
+- **WHEN:** When players can induce artificial latency or desync during trade/auction state transitions reported in beta, causing debit and credit steps to decouple.
+- **WHY:** Without atomic server-side compare-and-swap ledger commits and idempotency keys, lag spikes or desync let a sender skip or roll back the debit while the Trading Post or recipient commits the credit, enabling infinite gold multiplication that crashes server markets.
+- **PROOF:** Amazon Game Studios New World (Nov 2, 2021): players abused laggy netcode in town Trading Posts—a bug reportedly present since Open Beta—to duplicate gold, forcing Amazon to disable Trading Posts, P2P trading, currency mailing, and guild treasuries amid >500,000 player departures. ([source](https://www.ibtimes.com/new-worlds-auction-house-disabled-over-gold-duplication-exploit-3329264))
+
+### `MEDIA-170` — ip_broadcast_transport_and_smpte_st2110 (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT provision 10GbE network links for uncompressed 4K59/60p, 12-bit HDR, or ST 2022-7 redundant SMPTE ST 2110-20 live video streams without light intra-coded compression.
+- **WHEN:** A live production IP fabric scales from HD/3G or 4Kp50 to 4K59/60p, 12-bit HDR, High Frame Rate (100/120 fps), or dual-path ST 2022-7 hitless failover.
+- **WHY:** Because 4Kp59/60 (~12 Gbps), 12-bit HDR (+20%), and ST 2022-7 dual-stream replication exceed single-link 10GbE line rates, unthrottled flows suffer silent RTP packet loss and frame corruption unless moved to 25G/100G fabrics or 4:1 wavelet codecs (JPEG-XS, VC-2, TICO, LLVC).
+- **PROOF:** Telestream's SMPTE ST 2110 engineering whitepaper (Nov 2020) specifies that 3840×2160p50 saturates 10G infrastructure while 3840×2160p59/60 overflows 10G (requiring 25G+), 12-bit HDR increases bandwidth by ~20%, and ST 2022-7 seamless IP protection doubles required network bandwidth (Telestream, 2020). ([source](https://www.telestream.com/wp-content/uploads/wp-introduction-to-live-ip-video-precision-time-protocol.pdf))
+
+### `MEDIA-171` — ieee1588_ptp_synchronization_engineering (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** NEVER route IEEE 1588 PTP Sync and Delay_Request traffic across asymmetric switched or routed IP paths without Boundary Clock or Transparent Clock compensation.
+- **WHEN:** Separated ST 2110-20 video, ST 2110-30 AES67 audio, and ST 2110-40 metadata streams exhibit sub-frame timing drift or lip-sync skew across multi-hop COTS Ethernet switches.
+- **WHY:** PTP's two-way offset equation assumes equal Leader-to-Follower and Follower-to-Leader propagation delays; uncompensated routing asymmetry or switch queuing jitter tricks the Follower PLL into shifting its clock by half the asymmetry error.
+- **PROOF:** Telestream's IP Video & PTP specification whitepaper (Nov 2020) shows that asymmetric forward/reverse network delays bias the Follower clock control loop (Offset = [(T2−T1) − (T4−T3)] / 2) by half the path asymmetry, requiring PTP-aware Boundary or Transparent Clocks to stay within ~1 µs broadcast accuracy (Telestream, 2020). ([source](https://www.telestream.com/wp-content/uploads/wp-introduction-to-live-ip-video-precision-time-protocol.pdf))
 
 ### `MEDIA-067` — right_of_publicity_avatars (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume video game gameplay mechanics or creative framing immunize literal, fungible CGI avatars of real performers from right-of-publicity claims.
@@ -233,13 +281,31 @@
 - **WHY:** Each engine migration discards years of level geometry, tooling, and scripted sequences while resetting the engineering learning curve—guaranteeing the project trails the moving technology frontier indefinitely.
 - **PROOF:** Duke Nukem Forever engine timeline (Event-driven.io, 2024): 3D Realms started on the Build engine in 1996, paid $500,000 to license id's Quake II engine in 1997 (producing an E3 1998 trailer), then scrapped that Quake II work in 1998 to switch to the original Unreal engine, fueling over a decade of development hell. ([source](https://event-driven.io/en/avoid-duke-nukem-forever-mode/))
 
+### `MEDIA-167` — broadcast_content_rating_and_vchip_compliance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume household V-chip parental controls mitigate FCC indecency liability during live daytime or prime-time sports entertainment telecasts.
+- **WHEN:** Broadcasters stage adult musical or variety acts inside live sporting events airing during the 6 a.m.–10 p.m. regulated indecency window (47 C.F.R. § 73.3999).
+- **WHY:** Sports broadcasts, news, and commercials carry no TV parental-guideline ratings under FCC rules, and fewer than 10% of parents actively enable V-chips, leaving zero client-side rating enforcement for family-marketed live telecasts.
+- **PROOF:** Rejecting CBS's technological-landscape defense in the $550,000 Super Bowl XXXVIII Forfeiture Order (8:30 p.m. EST broadcast), the FCC noted sports programming is exempt from V-chip ratings (13 FCC Rcd 8232) and cited Ad Council data that <10% of parents use V-chips while 80% of owners are unaware of them (FCC 06-19, ¶ 34 & fn 117, 2006). ([source](https://docs.fcc.gov/public/attachments/FCC-06-19A1.pdf))
+
+### `MEDIA-168` — broadcast_administrative_law_and_litigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on historical FCC "fleeting material" safe harbors or independent-contractor talent defenses to omit live video-delay protection on live broadcasts.
+- **WHEN:** A network airs live unscripted performances relying on past agency staff dismissal letters or non-employee talent status rather than technical delay safeguards.
+- **WHY:** Even when appellate courts reject respondeat superior over independent contractors or vacate retroactive fines for unannounced APA policy shifts (following the 2004 Golden Globe Awards and Young Broadcasting orders), omitting available live video delay exposes broadcasters to future recklessness liability.
+- **PROOF:** In CBS Corp. v. FCC (535 F.3d 167, 3d Cir. July 21, 2008), the Third Circuit vacated the $550,000 Super Bowl XXXVIII fine under the APA for departing from prior fleeting-material policy and held talent were independent contractors, yet warned that failing to deploy available video delay on live broadcasts can satisfy statutory "recklessness" (DOJ OSG Cert Petition, 2008). ([source](https://www.justice.gov/osg/brief/fcc-v-cbs-corp-petition-0))
+
 ### `MEDIA-159` — marketing_ip_positioning (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT strip the defining genre or setting noun from a flagship adaptation's title out of knee-jerk panic over an unrelated box-office bomb.
 - **WHEN:** When studio marketing executives delete a recognizable planetary or genre anchor from an unfamiliar literary IP's title late in campaign rollout.
 - **WHY:** Removing the setting cue leaves general audiences unable to decode what a $300M+ spectacle is about from an obscure protagonist name alone, gutting opening-weekend awareness and forcing massive corporate write-downs.
 - **PROOF:** John Carter box-office postmortem (CBC News, Apr 2012): On a production and marketing budget exceeding $300M, Disney shortened "John Carter of Mars" to "John Carter," grossing ~$284M worldwide and forcing a $200M write-down that triggered Walt Disney Studios chairman Rich Ross's resignation. ([source](https://www.cbc.ca/news/entertainment/disney-film-boss-quits-after-200m-john-carter-flop-1.1284276))
 
-## Tier A — Empirical Failure Modes & Postmortems (55)
+## Tier A — Empirical Failure Modes & Postmortems (60)
+
+### `MEDIA-166` — virtual_ecology_faucet_drain (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** NEVER create an automated or background earning mode that pulls OS sensor counters to mint inflationary utility tokens while bypassing the asset durability repair sink.
+- **WHEN:** When a passive background mode awards uncapped utility tokens from mobile health-data step counts without deducting sneaker endurance/HP.
+- **WHY:** Wear-and-tear repair is the primary mandatory recurring sink binding active earners; exempting passive health-data steps from durability loss creates a pure zero-burn token faucet that leaks unbacked inflationary supply onto secondary markets.
+- **PROOF:** STEPN M2E economy (Gemini Cryptopedia Feb 26, 2025): while Solo Mode GST rewards require burning unlimited-supply GST for sneaker repairs and HP restoration, Background Mode pulls step counts from mobile device health data when the app is off and explicitly states "Steps achieved in background mode will not reduce sneaker endurance." ([source](https://www.gemini.com/es/cryptopedia/stepn-nft-sneakers-gmt-token-gst-crypto-move-to-earn-m2e))
 
 ### `MEDIA-022` — anti_cheat_architecture (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT escalate technical anti-bot obfuscation and challenge difficulty when a commercial black market exists for bots.
@@ -282,6 +348,18 @@
 - **WHEN:** When scaling a whale-monetized mobile F2P game using lookalike and ROAS optimization on shared ad networks such as Meta.
 - **WHY:** Ad networks train bidder models across pooled cross-platform conversion signals; stripping iOS IDFA telemetry degrades predictive targeting accuracy on Android too, lowering revenue efficiency per acquired user across both OS ecosystems.
 - **PROOF:** Naavik's 2023 Strategy & Card F2P report shows mobile F2P IAP revenue declining across both iOS and Android immediately after April 2021 IDFA deprecation even as downloads stayed flat or rose. ([source](https://naavik.co/deep-dives/mobile-f2p-strategy-card-genre-report-2023/))
+
+### `MEDIA-169` — emergency_alert_system_compliance_and_audio_qc (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER distribute or broadcast syndicated documentaries or weather features containing unstripped real or simulated Emergency Alert System (EAS) attention tones.
+- **WHEN:** Acquired third-party documentary, news-magazine, or storm-chasing audio feeds retain embedded NOAA or EAS alert tones outside an actual emergency, authorized test, or qualifying PSA.
+- **WHY:** Live EAS encoders/decoders monitor program audio for attention tones; airing unstripped tones triggers false automated alert relays, desensitizes audiences, and multiplies strict-liability violations of 47 C.F.R. §§ 11.31 and 11.45 across every downstream affiliate.
+- **PROOF:** On May 24, 2023, a U.S. public media distributor aired a BBC tornado-chasing program containing NOAA EAS tones across 46 owned radio stations and ~500 affiliated stations, drawing three FCC LOIs and an $86,400 Consent Decree penalty plus a 2-year compliance plan in late 2025 (Pillsbury FCC Enforcement Monitor, Dec 2025). ([source](https://www.pillsburylaw.com/en/news-and-insights/fcc-enforcement-monitor-dec-2025.html))
+
+### `MEDIA-174` — live_event_power_distribution_and_switchgear (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT deploy newly installed protective switchgear relays on live stadium broadcast feeds without peak-load fault-curve validation across split incoming substation cables.
+- **WHEN:** Venue utilities install new protective relay equipment inside incoming switchgear vaults specifically to guard against prior stadium outage vulnerabilities ahead of a flagship live broadcast.
+- **WHY:** A defective or miscalibrated protective relay installed to prevent cable faults can nuisance-trip under mega-event broadcast and stadium load profiles despite passing earlier events, instantaneously severing venue power and live feeds.
+- **PROOF:** During Super Bowl XLVII on Feb 3, 2013, a newly installed Entergy New Orleans protective relay in the Superdome switchgear "vault"—added after the 2011 Candlestick Park MNF outage and trouble-free during Jan 2013's Sugar Bowl—failed and tripped the split incoming substation feed, cutting half the stadium lights and halting the live CBS telecast for 34 minutes (The Guardian / NBC Sports, Feb 8, 2013). ([source](https://www.theguardian.com/sport/2013/feb/08/super-bowl-blackout-power-device))
 
 ### `MEDIA-021` — anti_cheat_architecture (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** DO NOT expose an atomic REST API backend for a browser strategy/simulation game and expect client-side anti-bot defenses to stop automation.
@@ -546,6 +624,18 @@
 - **WHEN:** When a small studio licenses commercial middleware like Unreal for speed, then diverges from upstream subsystems to build bespoke tech.
 - **WHY:** Deeply gutting licensed engines breaks vendor upgrade paths and documentation while forcing a content-focused team to maintain custom rendering and physics codebases they lack the headcount to stabilize.
 - **PROOF:** Duke Nukem Forever retrospective (VG247 quoting George Broussard, 2010): Reflecting on 3D Realms' 12-year collapse after heavily rewriting licensed engines, Broussard stated, "I think what hurt us the most was licensing engines and trying to change them too much." ([source](https://www.vg247.com/duke-nukem-forevers-delay-had-nothing-to-do-with-a-quest-for-perfection-says-broussard))
+
+### `MEDIA-161` — live_ops_monetization_lockin (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT ship a real-money custodial trading ledger in a live game assuming you can hotfix-disable it without a multi-month settlement wind-down.
+- **WHEN:** When real-world fiat balances (such as Battle.net Balance) and active player auctions are entangled directly with core itemization and progression pacing.
+- **WHY:** Live fiat escrows, active auction bids, and unclaimed player assets legally and operationally block an instant kill-switch even after leadership confirms the market is harming the game; removal requires freezing submissions, draining pending claims over months, and rebuilding itemization.
+- **PROOF:** Blizzard Diablo III Auction House shutdown (2013-2014): after announcing the takedown in September 2013, Blizzard locked new submissions on March 18, 2014 at 6:00 a.m. ET ahead of Reaper of Souls (March 25, 2014), with a June 24, 2014 reclamation deadline for unclaimed gold/items while preserving Battle.net Balances. ([source](https://time.com/28519/the-reaper-finally-comes-for-diablo-3s-auction-house/))
+
+### `MEDIA-165` — live_ops_incident_response (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER freeze all peer-to-peer trading, company banks, and auction houses simultaneously while leaving recurring gold-sink upkeep timers (rent, taxes, repairs) ticking.
+- **WHEN:** When legitimate players receive "Coin transferal disabled" errors on company bank withdrawals and trade income while housing rent and repair sinks keep draining wallets.
+- **WHY:** Halting all player-to-player liquidity cuts off legitimate trade income and locks capital inside shared company treasuries; if fixed sinks like rent and repairs keep charging, honest players go insolvent while exploiters hold off-ledger wealth.
+- **PROOF:** Amazon Game Studios New World (Nov 2, 2021): disabling P2P trading, currency mailing, guild treasuries, and Trading Posts locked players out of company bank gold and trade income while repair costs and property rent remained active, sparking intense player backlash. ([source](https://www.dexerto.com/new-world/new-world-disables-trading-post-gold-duplication-exploit-1689147/))
 
 ### `MEDIA-087` — delta_compression_quantization (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT serialize position deltas as 32-bit floats, broadcast stationary entities, or truncate kilometer-scale absolute coordinates directly to 8-bit bytes.

@@ -1,9 +1,9 @@
-# Embedded Systems, RTOS & IoT (`94` walls · `52` code-provable [55.3%] · `42` informal-only · `15` Diamond S3)
+# Embedded Systems, RTOS & IoT (`99` walls · `53` code-provable [53.5%] · `46` informal-only · `17` Diamond S3)
 
 > Priority inversion, watchdog/brownout/DMA bugs, wear-leveling & OTA bricking  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (62)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (65)
 
 ### `FW-012` — heterogeneous_dram_rowhammer (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** Do NOT bound DRAM Rowhammer threat models on heterogeneous FPGA-CPU servers using CPU-achievable hammering rates or bit-flip counts.
@@ -88,6 +88,12 @@
 - **WHEN:** Qualifying bipolar linear ICs, CMOS devices, and precision quartz oscillators for orbital or deep-space radiation environments.
 - **WHY:** Enhanced Low Dose Rate Sensitivity (ELDRS) causes trapped oxide charge to invert field oxides and collapse transistor gain at a fraction of high-rate TID limits, while model uncertainties of 2x across solar-flare/trapped-belt predictions leave zero real margin and zero protection against single-event latchup (SEL) or upset (SEU).
 - **PROOF:** NASA JPL LLIS Entry 792 (TM 4322A PD-ED-1260): Linear IC OP42, rated >100 krads at high dose rates, failed at ~15 krads or lower under flight-like low dose rates (ELDRS); solar-flare/AP8 model uncertainties span RDM 3.5–11.5 (making RDM=2 a mass-driven risk balance, raised to 3 with local/spot shielding), and RDM excludes SEU/SEL single-event effects. ([source](https://www.nasa.gov/fsdt-view-full-record/?ds=34&record=792))
+
+### `FW-123` — bootloader_sram_leakage (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT copy protected flash firmware blocks into debugger-accessible SRAM for startup CRC verification while RDP Level 1 permits RAM reads.
+- **WHEN:** Authoring bootloaders or self-test routines on MCUs where debug interfaces remain able to halt the core and inspect SRAM under partial readout protection.
+- **WHY:** Resetting and halting the CPU right after each CRC block load exposes successive plaintext firmware slices in SRAM, defeating flash readout protection iteratively.
+- **PROOF:** Cold-Boot Stepping (USENIX WOOT 2017, Fraunhofer AISEC) extracted protected STM32F0 flash block-by-block by halting startup SRAM CRC verification via reset timing. ([source](https://www.usenix.org/sites/default/files/conference/protected-files/woot17_slides_tatschner.pdf))
 
 ### `FW-003` — cross_architecture_leakage_testing (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** Do NOT rely exclusively on hardware-in-the-loop dynamic testing to validate cache side-channel security across diverse or emerging CPU architectures.
@@ -293,6 +299,12 @@
 - **WHY:** Without a full bidirectional barrier such as dmb ish, hardware store buffers delay store visibility past the subsequent load, allowing both threads to observe stale zero values simultaneously.
 - **PROOF:** Linux kernel memory-barriers documentation: Store-Load litmus test requires smp_mb() (dmb ish on ARM64) to prevent both loads reading 0 ([source](https://lwn.net/Articles/576486/))
 
+### `FW-127` — dram_isolation_firmware (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
+- **DON'T:** DO NOT rely on software-only memory partitioning or single-row guard pages to isolate untrusted sandboxes on unmitigated LPDDR4x/DDR4 platforms.
+- **WHEN:** Provisioning kernel page allocators and browser/VM sandboxes on hardware vulnerable to multi-row DRAM disturbance.
+- **WHY:** Single-row guard pages cannot block distance-2 charge coupling when adjacent rows receive combined hammering, allowing unprivileged code to corrupt page-table or security structures.
+- **PROOF:** Half-Double (USENIX Security 2022, Google & TU Graz) bypassed single-row expectations on LPDDR4x-equipped Chromebooks to achieve end-to-end sandbox escapes on patched kernels. ([source](https://www.usenix.org/conference/usenixsecurity22/presentation/kogler-half-double))
+
 ### `FW-017` — redundant_safety_controller_wiring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT deploy redundant subsea BOP control pods without verifying that backup solenoid battery circuits have zero parasitic drain from miswiring and that dual-coil solenoid valves are wired to actuate in concert.
 - **WHEN:** Pre-deployment integration and testing of enclosed subsea emergency shutdown pods (e.g., dual yellow/blue AMF/deadman pods using 9V logic and 27V actuator batteries).
@@ -347,6 +359,12 @@
 - **WHY:** Flash-erase/write stalls on full audit-log sectors starve the main loop and trip a therapy-killing watchdog timeout, while mechanical contact bounce without state-aware debounce turns a single decimal entry into a 10x drug overinfusion.
 - **PROOF:** FDA Class I recalls for Baxter SIGMA Spectrum v8.00.02 ("Sharp Watchdog Timeout" halting infusion during Event History Log sector limits) and Cardinal Health Alaris SE (2006 seizure for key bounce doubling 3.6 to 36.6 mL/hr). ([source](https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfres/res.cfm?id=152976))
 
+### `FW-125` — fault_injection_resilience (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER gate microcontroller readout protection or secret-key unlock flows on a single-cycle, un-replicated option-byte branch check.
+- **WHEN:** Protecting high-value embedded secrets such as hardware cryptocurrency wallet seeds on general-purpose MCUs exposed to physical possession.
+- **WHY:** Targeted core-voltage dips or electromagnetic fault pulses timed to the boot option-byte check cause instruction skips or mis-evaluations, booting the chip in an open state.
+- **PROOF:** Hardware wallet audits (Kraken Security Labs / Joe Grand Trezor/STM32 disclosures) showed voltage glitching bypassed STM32 RDP checks during boot to expose internal flash/SRAM seeds. ([source](https://sec-consult.com/blog/detail/secglitcher-part-1-reproducible-voltage-glitching-on-stm32-microcontrollers/))
+
 ### `FW-072` — esp32_hardware_timer_configuration (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT configure an ESP32 hardware timer prescaler divider that exceeds a 16-bit integer (65,535) or an alarm max count that exceeds a 64-bit integer.
 - **WHEN:** Calculating prescaler dividers and timer match counts from the 80 MHz base clock on ESP32 hardware timers.
@@ -377,13 +395,19 @@
 - **WHY:** STATUS[0] (ready) is hardwired to always read 1 for bus consistency regardless of whether Q = K * G is still running, so drivers must poll STATUS[1] (valid); additionally, multiplication triggers strictly on a 0-to-1 rising edge of CONTROL[1] (next), so a second run never starts unless CONTROL[1] is explicitly cleared first.
 - **PROOF:** firmware/fpgas/cryptosrc/cryptech/ecdsa256/README.md (CONTROL, STATUS): "starts multiplication when the 'next' control bit changes from 0 to 1... must be cleared at first and then set to 1 again" and "the 'ready' control bit is simply hardwired to always read as 1." ([source](https://github.com/newaetech/chipwhisperer/blob/develop/firmware/fpgas/cryptosrc/cryptech/ecdsa256/README.md))
 
-## Tier A — Empirical Failure Modes & Postmortems (29)
+## Tier A — Empirical Failure Modes & Postmortems (31)
 
 ### `FW-095` — dma_cache_coherency (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER call SCB_InvalidateDCache_by_Addr on a Cortex-M7 DMA receive buffer whose start address or byte size is not 32-byte aligned.
 - **WHEN:** Using Write-Back L1 D-Cache alongside AXI/AHB DMA peripherals on ARM Cortex-M7 microcontrollers such as STM32F7/H7.
 - **WHY:** Cortex-M7 cache invalidation rounds addresses down to 32-byte cache-line boundaries, silently discarding dirty CPU writes to adjacent variables, stack frames, or control blocks sharing the same 32-byte line without flushing them to RAM.
 - **PROOF:** STMicroelectronics STM32H7/Cortex-M7 L1 cache coherency application notes document 32-byte cache-line truncation discarding dirty neighboring CPU variables during unaligned SCB_InvalidateDCache_by_Addr calls. ([source](https://community.st.com/stm32-mcus-products-25/sd-card-memory-corruption-due-to-overly-aggressive-cache-maintenance-83305))
+
+### `FW-124` — debug_interface_fusing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow SWD/JTAG debug bus transactions to initialize or service memory reads before option-byte readout-protection latches fully settle.
+- **WHEN:** Configuring reset-to-debug handshakes and option-byte loading state machines in microcontroller silicon and board-level boot sequences.
+- **WHY:** Timing races during early debug attachment can slip unprotected memory reads into bus buffers before readout-protection gates assert across flash controllers.
+- **PROOF:** Obermaier & Tatschner (USENIX WOOT 2017) identified custom SWD debug timing race conditions on STM32F0 devices that leaked protected flash bits into read buffers. ([source](https://www.aisec.fraunhofer.de/en/FirmwareProtection.html?source=techstories.org))
 
 ### `FW-096` — ota_cache_handoff (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:exploit_poc_repro`)
 - **DON'T:** NEVER verify an OTA payload only in RAM pre-flash or chain-load a newly written image on Cortex-M7 without cleaning and invalidating D-Cache and I-Cache.
@@ -486,6 +510,12 @@
 - **WHEN:** Performing fault-tree or Markov safety allocations for multi-channel fly-by-wire software built from a common specification.
 - **WHY:** Independent programming teams systematically misinterpret the exact same specification ambiguities, boundary conditions, and geometric edge cases, producing correlated common-mode bugs that trigger simultaneously across all N versions at rates orders of magnitude above p^N.
 - **PROOF:** Knight & Leveson (1986, IEEE TSE) experimental evaluation of 27 independently written program versions across 1,000,000 test cases: coincident multi-version failures vastly exceeded statistical independence due to shared specification ambiguities and conceptual pitfalls. ([source](https://www.csc.kth.se/utbildning/kth/kurser/DA2210/vettig13/Seminarier/KnightLeveson.pdf))
+
+### `FW-126` — fault_injection_resilience (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER store unencrypted cryptographic seeds solely in a general-purpose MCU whose core power rail can be directly crowbarred externally.
+- **WHEN:** Designing physical custody hardware that relies on MCU internal flash without a dedicated secure element.
+- **WHY:** External access to MCU VCAP/VDD decoupling nodes lets physical fault-injection rigs inject sub-microsecond voltage drops directly into core logic, corrupting boot-check execution.
+- **PROOF:** Published hardware wallet extractions (SEC Consult / Kraken Security Labs / Joe Grand) bypassed general-purpose STM32 readout protection via precision power-rail voltage glitching. ([source](https://sec-consult.com/blog/detail/secglitcher-part-1-reproducible-voltage-glitching-on-stm32-microcontrollers/))
 
 ### `FW-061` — sdbusplus_long_inline_lambdas (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER write inline lambdas of 10 or more lines inside Boost.Asio or sdbusplus::asio::connection::async_method_call callbacks instead of named functions with std::bind_front.

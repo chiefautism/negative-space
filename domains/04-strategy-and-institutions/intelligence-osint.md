@@ -1,9 +1,9 @@
-# Intelligence, OSINT & Counterintel (`79` walls · `29` code-provable [36.7%] · `50` informal-only · `19` Diamond S3)
+# Intelligence, OSINT & Counterintel (`87` walls · `29` code-provable [33.3%] · `58` informal-only · `22` Diamond S3)
 
 > Mirror imaging, circular reporting (Curveball), stovepiping & OTP reuse  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (32)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (40)
 
 ### `INTEL-044` — comsec_qkd_side_channels (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:crypto_poc_script`)
 - **DON'T:** NEVER modulate coherent-state QKD optical pulses beyond sending-or-not-sending when claiming side-channel-free source security.
@@ -34,6 +34,24 @@
 - **WHEN:** Assessing an opaque adversary with a documented history of concealment after losing on-site inspection access.
 - **WHY:** Past deception trauma shifts the burden of proof to proving a negative; once absent or contradictory evidence is automatically reinterpreted as proof of clever concealment, the threat hypothesis becomes unfalsifiable and immune to fruitless searches or physical contradictions.
 - **PROOF:** The Silberman-Robb Commission (2005, BW Finding 2 & Conclusions 12–13) showed analysts dismissed 2001 imagery of a solid wall blocking the exact path Curveball claimed mobile BW trailers drove as a temporary Iraqi "deception" wall, dismissed Iraq's 1996-declared 81mm rocket specs as a nuclear "cover story," and never once from 1991 to 2003 examined whether Saddam destroyed WMD to escape sanctions. ([source](https://govinfo.library.unt.edu/wmd/report/report.html))
+
+### `INTEL-145` — incident_response_opsec (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT respond immediately to sudden unexplained production server outages from an unencrypted live workstation without treating the outage as a potential physical-raid synchronization lure.
+- **WHEN:** Receiving an unexpected downtime alert or connectivity failure on high-risk darknet server infrastructure
+- **WHY:** Law enforcement uses deliberate service outages to force operators to open plaintext credential files, disable screen locks, and authenticate directly into datacenter control panels at the exact moment a physical raid team breaches the residence.
+- **PROOF:** United States v. Alexandre Cazes / AlphaBay (E.D. Cal. 1:17-at-00557, July 5, 2017): Law enforcement triggered a service outage on AlphaBay immediately prior to executing arrest and search warrants at Cazes' Bangkok residence; Royal Thai Police, FBI, and DEA found his laptop open and unencrypted in his bedroom logged in as 'Admin' rebooting the hosting datacenter server, yielding all server passkeys and a 'TOTAL NET WORTH' asset spreadsheet. ([source](https://www.justice.gov/d9/press-releases/attachments/2017/07/20/alphabay-cazes_forfeiture_complaint.pdf))
+
+### `INTEL-146` — communications_supply_chain (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT trust closed-source hardened encrypted communications devices solely because distribution requires vouching by known criminal networks after competitor takedowns.
+- **WHEN:** Migrating communications to a new closed-loop encrypted handset platform following law-enforcement dismantlement of an incumbent provider
+- **WHY:** Criminal-only distributor vetting and scarcity pricing create an illusion of security that law enforcement exploits via recruited insiders, turning post-takedown migration waves (3,000 to 9,000 active users) into wholesale plaintext collection via silent master-key BCC routing.
+- **PROOF:** Operation Trojan Shield / ANOM (S.D. Cal. 3:21-mj-01948-MSB, May 2021): FBI recruited a CHS (paid $120,000 plus $59,508 expenses) to push Anom through 3 former Phantom Secure distributors (50-device Australian beta scaling to 11,800 total and ~9,000 active devices after EncroChat's July 2020 and Sky Global's March 12, 2021 takedowns); a built-in silent master key BCC'd over 20 million messages from 300+ TCOs in 90+ countries to FBI-controlled iBot servers. ([source](https://www.justice.gov/usao-sdca/press-release/file/1402426/dl))
+
+### `INTEL-152` — polygraph_coverage_arbitrage (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave Top Secret intelligence billets exempt from pre-employment polygraphs or rely solely on egress controls to catch memory-based exfiltration.
+- **WHEN:** When hostile intelligence services recruit ideological insiders pre-entry and instruct them to exfiltrate secrets without removing paper or media.
+- **WHY:** Adversaries exploit agency-level gaps in pre-employment polygraph coverage to place penetrations at softer targets, where an analyst who memorizes classified briefings and types notes at home leaves zero print, USB, or network egress trace.
+- **PROOF:** DOD OIG Report 05-INTEL-18 on Ana Montes (June 16, 2005, Findings 5-6): Recruited by Cuba in late 1984, Montes applied to DIA in 1985 specifically knowing DIA lacked CIA/NSA pre-employment TS polygraphs; she spied 16 years (1985-2001) by memorizing secrets rather than removing docs, and beat a 1994 CSP polygraph whose charts DIA did not retain in perpetuity. ([source](https://nsarchive.gwu.edu/media/15951/ocr))
 
 ### `INTEL-131` — multimedia_chronolocation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER treat EXIF-stripped audio recordings as unattributable when captured near mains power or AC equipment.
@@ -184,6 +202,36 @@
 - **WHEN:** Designing an internal red team or contrarian review unit to prevent analytical groupthink after a strategic surprise.
 - **WHY:** Officers whose promotions depend on the commander they critique self-censor fundamental challenges, and an under-staffed red team overwhelmed by collection volume defaults to reading filtered research summaries—inheriting the exact interpretive blind spots it exists to expose.
 - **PROOF:** Israel's Agranat Commission (1974) created AMAN's "Ipcha Mistabra" Review Department after the October 6, 1973 surprise, yet JISS's postmortem (citing 2023 pre-war research) documented that keeping Review subordinate to the Head of AMAN and under-resourced relative to Unit 8200 forced reviewers to read processed summaries rather than raw data—contributing to the parallel cognitive failure 50 years and 1 day later on October 7, 2023. ([source](https://jiss.org.il/en/roll-from-agranat-to-october-7/))
+
+### `INTEL-147` — financial_anomaly_triage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow field supervisors to informally dismiss colleague or family reports of unexplained cash without mandatory logging into a central CI repository.
+- **WHEN:** When an employee's relative, spouse, or coworker reports unexplained cash reserves, luxury gifts, or anomalous spending to a local supervisor.
+- **WHY:** Absent mandatory escalation and a central derogatory-information repository, local supervisors rationalize away credible tips based on the suspect's conservative personal facade, severing the link between domestic cash and active asset losses.
+- **PROOF:** DOJ OIG Hanssen Report (Aug 2003): In August 1990, FBI Special Agent Mark Wauck reported to a Chicago Field Office supervisor that Hanssen's wife found $5,000 in unexplained cash in a dresser drawer, but the supervisor dismissed it without escalation because no reporting policy or central repository existed. ([source](https://oig.justice.gov/sites/default/files/archive/special/0308/index.htm))
+
+### `INTEL-148` — counterespionage_tunnel_vision (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER narrow a multi-agency mole hunt onto a single external agency suspect or omit evidentiary weaknesses when briefing oversight prosecutors.
+- **WHEN:** When joint counterintelligence teams investigate compromised foreign human assets and technical operations spanning multiple intelligence agencies.
+- **WHY:** Institutional reluctance to suspect one's own agency locks analysts onto an external scapegoat while senior managers defer to line investigators and withhold flaws from Justice Department reviewers, leaving the true insider unexamined for years.
+- **PROOF:** DOJ OIG Hanssen Report (Aug 2003): Following 1985-86 asset losses (Motorin, Martynov) and Hanssen's 1993 GRU approach, the FBI never opened a preliminary inquiry on any FBI agent until late 2000, instead pursuing an exonerated CIA officer while omitting proof weaknesses in briefings to DOJ OIPR and ISS. ([source](https://oig.justice.gov/sites/default/files/archive/special/0308/index.htm))
+
+### `INTEL-149` — polygraph_adjudication (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow a polygraph examiner to clear an initial deceptive response on espionage or leak questions through conversational re-testing alone.
+- **WHEN:** When a cleared officer triggers deceptive physiological reactions on counterintelligence polygraph questions about foreign pitches or classified disclosures.
+- **WHY:** Conversational follow-up interviews let a trained case officer invent plausible operational anxieties to relieve physiological stress on re-test, masking active espionage and permanently neutralizing downstream counterintelligence suspicion.
+- **PROOF:** Senate Intelligence Ames Report (1994): On May 2, 1986—one year after starting KGB espionage—Aldrich Ames gave deceptive polygraph responses on foreign "pitch" questions (and, per FBI's June 1993 chart review, unauthorized disclosures), yet the CIA examiner accepted his Rome-posting rationale and passed him. ([source](https://irp.fas.org/congress/1994_rpt/ssci_ames.htm))
+
+### `INTEL-150` — polygraph_adjudication (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER run a routine polygraph before an active background investigation completes, nor treat a polygraph pass as exculpatory over unresolved financial anomalies.
+- **WHEN:** When counterintelligence investigators open an anomaly inquiry into unexplained wealth alongside a scheduled five-year reinvestigation.
+- **WHY:** Running an uncoordinated polygraph before bank, insurance, and foreign property records are verified produces a false "clean bill of health" that induces investigators to put active financial inquiries on hold.
+- **PROOF:** Senate Intelligence Ames Report (1994): CIA Office of Security polygraphed Ames in April 1991 before its March 1991 BI finished; passing that overly friendly polygraph caused CIC to shelve its inquiry into his $540,000 cash house and Jaguar on <$70,000 salary and skip verifying Colombian family wealth, letting him collect ~$2.5M until Feb 1994. ([source](https://irp.fas.org/congress/1994_rpt/ssci_ames.htm))
+
+### `INTEL-151` — clearance_reciprocity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on point-in-time clearance database lookups without automated push alerts to gaining agencies when post-check derogatory flags are entered.
+- **WHEN:** When a cleared employee resigns from one intelligence agency to onboard at a contractor supporting a sister agency within weeks.
+- **WHY:** A time-of-check-to-time-of-use gap between pre-resignation clearance verification and post-resignation derogatory entry leaves the gaining agency ignorant of behavioral flags that later cause the originating agency itself to deny access.
+- **PROOF:** HPSCI Snowden Review (Sept 2016, pp. 6-7): NSA checked Scattered Castles on Mar 31, 2009 and approved Snowden on Apr 7; Snowden resigned from CIA Apr 16 and CIA posted derogatory flags Apr 20 without push alerts, leaving NSA blind even after CIA denied Snowden access in Sept 2010. ([source](https://intelligence.house.gov/uploadedfiles/hpsci_snowden_review_declassified.pdf))
 
 ### `INTEL-083` — hotel_guest_registry_linkage (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT register at commercial lodging under true city-of-origin records when arriving for clandestine meetings expected to involve visitors from that region.

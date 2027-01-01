@@ -1,9 +1,15 @@
-# Social Engineering & Corporate Fraud (`81` walls · `10` code-provable [12.3%] · `71` informal-only · `22` Diamond S3)
+# Social Engineering & Corporate Fraud (`87` walls · `11` code-provable [12.6%] · `76` informal-only · `24` Diamond S3)
 
 > BEC/CEO fraud, Wirecard/Madoff, SIM swaps, homograph attacks & wash trading  
 > Pillar: [Computing, Math & Security](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (47)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
+
+### `FRAUD-171` — auction_antitrust_cartels (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT model buyer's-premium increases in ascending-bid English auctions as direct unshifted overcharges borne by winning buyers when estimating antitrust damages.
+- **WHEN:** When designing antitrust class-action damage allocations or economic incidence models for ascending English auctions charging both buyer premiums and seller commissions.
+- **WHY:** In standard private-value English auctions, rational bidders shade maximum bids downward by the full buyer's premium (bidding v/1.1 for a 10% premium), shifting nearly the entire fee incidence onto sellers' hammer prices—meaning settlements paying buyers 5% overcharges misallocate seller losses.
+- **PROOF:** Ashenfelter & Graddy (NBER w10795, 2004): in In Re Auction Houses Antitrust Litigation ($512M total settlement; $256M each), buyers were allocated 5% overcharges vs. 1% for sellers despite empirical wine-auction data showing a 10% buyer's premium lowered hammer prices by ~10%, shifting incidence to sellers. ([source](https://www.nber.org/system/files/working_papers/w10795/w10795.pdf))
 
 ### `FRAUD-111` — identity_theft_charging_unit (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER split repeated fraudulent uses of a single stolen payment card obtained in one course of conduct into multiple RCW 9.35.020(1) identity theft counts.
@@ -112,6 +118,12 @@
 - **WHEN:** When a finance or treasury employee initially suspects an executive email is phishing and is invited onto a video call with multiple familiar leaders to reassure them.
 - **WHY:** Simultaneous synthetic video and voice clones of multiple colleagues exploit human social-proof instincts to override valid initial phishing skepticism, even though every other face on the call is fabricated.
 - **PROOF:** MIT AI Risk Database Incident 634 (2024) documented that in January 2024 a Hong Kong finance worker at Arup suspected a phishing email from the UK CFO, joined a group video call where every other participant (the CFO and colleagues) was an AI deepfake synthesized from public footage, and executed 15 wire transfers totaling HK$200M (~$25.6M USD) across five bank accounts with zero corporate IT breach. ([source](https://airisk.mit.edu/ai-incidents/634-alleged-deepfake-cfo-scam-reportedly-costs-multinational))
+
+### `FRAUD-170` — auction_antitrust_cartels (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume price-fixing cartels collapse during recessions and survive booms when evaluating antitrust risk in consignment-driven auction markets.
+- **WHEN:** When major trophy estates hit an overheating auction market after a prolonged period of rigid, cartel-enforced commission schedules.
+- **WHY:** Contrary to textbook predictions, severe downturns drove Sotheby's and Christie's into collusion in 1993-1995, whereas the 1997 upturn created high-margin estate prizes too lucrative not to cheat on via covert charity donations and fee waivers, blowing open the cartel.
+- **PROOF:** Ashenfelter & Graddy (NBER Working Paper w10795, 2004): documented that the 1993-1995 downturn birthed the Sotheby's-Christie's cartel, which unraveled in early 1997 during the art boom when Sotheby's waived fees on the Loeb estate and Christie's retaliated with a foundation donation. ([source](https://www.nber.org/system/files/working_papers/w10795/w10795.pdf))
 
 ### `FRAUD-070` — bec_litigation_standing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT sue a settlement agent in the individual property investor's name for BEC wire diversion losses when title was vested in an LLC.
@@ -275,6 +287,12 @@
 - **WHY:** DPRK cells sign formal remote-access contracts to lease verified marketplace accounts and laptops from compliant local collaborators while hiring third-country proxy interviewers and localized VPN port-forwarding—decoupling the person appearing on video from the covert operators executing work behind the machine.
 - **PROOF:** Kudelski Security Threat Research (Jun 30, 2026): researchers obtained signed remote-access contracts showing DPRK actors leasing collaborator laptops/identities to infiltrate CodeMentor (codementor.io) for 1:1 developer sessions, hiring Iran-based external interviewers, and masking C2/access via Astrill VPN port-forwarding and Japanese M247/VPS proxies. ([source](https://kudelskisecurity.com/research/how-dprks-contagious-interview-campaign-targets-developers))
 
+### `FRAUD-169` — fractional_art_collateral_fraud (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER purchase fractional equity shares or provide art-backed loans on works in dealer custody without independent physical custody verification and a unified title ledger.
+- **WHEN:** When an art dealer syndicates co-ownership stakes across multiple private investors or pledges blue-chip works as loan collateral in separate jurisdictions.
+- **WHY:** Because fine art lacks a universal title registry, a dealer holding physical custody and forged invoices can sell overlapping fractional shares totaling well over 100% of a single painting and pledge the same piece to lenders simultaneously.
+- **PROOF:** United States v. Inigo Philbrick (SDNY May 2022 sentencing: 84 months prison, $86M fraud scheme): London/Miami dealer sold overlapping shares exceeding 100% ownership in single contemporary artworks and falsified provenance/ownership documents before fleeing to Vanuatu. ([source](https://www.justice.gov/usao-sdny/pr/former-art-dealer-sentenced-7-years-86-million-fraud-scheme))
+
 ### `FRAUD-160` — pig_butchering_grooming (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER treat an early small-value withdrawal or matching crypto rebate from an online trading platform as proof that deposited principal is real or recoverable.
 - **WHEN:** When an online acquaintance guides a victim to fund a virtual-currency platform that permits a small initial cash-out before urging larger deposits.
@@ -287,7 +305,19 @@
 - **WHY:** BEC actors silently inhabit compromised real estate or law-firm inboxes to learn closing schedules and exact dollar amounts, weaponizing authentic context to make fraudulent last-minute wire redirects indistinguishable from routine updates.
 - **PROOF:** FBI IC3 PSA I-071218-PSA (July 12, 2018) reported 78,617 BEC/EAC incidents and $12.54B in global exposed losses (Oct 2013–May 2018, +136% over 18 months), specifically documenting attackers compromising real estate title company, law firm, agent, buyer, and seller email accounts to monitor transactions and spoof closing wire redirects. ([source](https://www.ic3.gov/PSA/2018/PSA180712))
 
-## Tier A — Empirical Failure Modes & Postmortems (32)
+### `FRAUD-167` — luxury_wine_counterfeiting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER list and mail auction catalogues for rare estate-bottled wines without cross-checking vintage production start years and domaine bottling histories against the producer.
+- **WHEN:** When an auction house accepts ultra-rare pre-1980s grand cru Burgundy lots (especially large-format magnums or jeroboams) without direct winery verification.
+- **WHY:** Celebrity collectors exploit prestige and tasting-note theater to consign impossible vintages—even vineyards the producer had not yet leased or years before estate bottling began—triggering catastrophic last-minute withdrawals and federal mail-fraud liability.
+- **PROOF:** United States v. Rudy Kurniawan (SDNY 2012 criminal complaint): consigned 97 Domaine Ponsot bottles (est. $440,500-$602,000) for April 25, 2008 NY auction, including Lot 413 1929 Clos de la Roche (estate-bottling began 1934) and 6 magnums of 1971 Clos St. Denis (first made 1982). ([source](https://www.justice.gov/archive/usao/nys/pressreleases/March12/kurniawan/kurniawanrudycomplaint.pdf))
+
+### `FRAUD-168` — luxury_wine_counterfeiting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave intact empty grand cru wine bottles unmutilated in restaurant service or assume authentic glass embossing and antique paper texture guarantee genuine contents.
+- **WHEN:** When high-end restaurants serve trophy bottles (e.g., DRC, Ponsot) or secondary buyers inspect rare bottles relying on glass molds, corks, and toned paper.
+- **WHY:** Counterfeiters harvest authentic empty bottles from sommeliers via FedEx, refill them with blended modern wines, and print labels on warm-white Ingres charcoal/book-endpaper stock using colored rubber-stamp inkpads and multiple glues.
+- **PROOF:** FBI Special Agent James Wynne affidavit in U.S. v. Kurniawan (SDNY, March 2012): Kurniawan received 18 FedEx shipments of empty rare bottles from a restaurant sommelier (2004-2006) for a "photo shoot" and bought 13 packs of warm-white Ingres drawing paper, 3 glues, and 5 inkpads. ([source](https://www.justice.gov/archive/usao/nys/pressreleases/March12/kurniawan/kurniawanrudycomplaint.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (33)
 
 ### `FRAUD-045` — spear_phishing_feature_engineering (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** DO NOT assume adding LinkedIn social-profile features improves ML spear-phishing classifiers over pure email stylometry
@@ -462,6 +492,12 @@
 - **WHEN:** When corporate executives with public speaking footprints have authority to verbally initiate urgent supplier or cross-border wires without out-of-band cryptographic sign-off.
 - **WHY:** Fraudsters harvest public executive recordings to synthesize authoritative voice commands without touching corporate IT systems, dispersing the initial wire globally before follow-up requests raise suspicion.
 - **PROOF:** In a March 2019 international energy-firm fraud detailed in the Gross Shuman / Lawley (2025) deepfake case study, attackers cloned the parent-company CEO's voice from public audio recordings, induced a $243,000 wire dispersed rapidly across multiple countries, and only triggered suspicion when attempting second and third transfers—leaving the $243,000 unrecovered. ([source](https://www.gross-shuman.com/documents/Intranet%20Content/Case%20Study%20-%20$25%20Million%20Deepfake%20Scam%20Sends%20a%20Wake-up%20Call%20to%20Corporate%20Cybersecurity.pdf))
+
+### `FRAUD-166` — provenance_laundering (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a single museum exhibition, star expert letter, or pre-WWII disrupted-dealer sticker (e.g., Flechtheim) as independent proof of authenticity.
+- **WHEN:** When a newly surfaced Expressionist or Modernist work claims 1920s acquisition from a persecuted gallery (like Alfred Flechtheim) hidden during the Nazi era.
+- **WHY:** Forgers deliberately exploit Nazi-era archival gaps with fabricated gallery stickers and staged 1920s-camera photographs; once one prominent connoisseur endorses and a museum exhibits the work, subsequent buyers treat the citation loop as verified provenance.
+- **PROOF:** Wolfgang Beltracchi (SPIEGEL 2012; 2011 Cologne conviction on 14 works out of 55 suspect paintings): forged "Jägers/Knops" collections, fake Flechtheim stickers, and 1920s-film photos fooled Centre Pompidou ex-director Werner Spies on 7 fake Max Ernsts and collectors Steve Martin & Reinhold Würth. ([source](https://www.spiegel.de/international/germany/spiegel-interview-with-wolfgang-beltracchi-confessions-of-a-genius-art-forger-a-819934.html))
 
 ### `FRAUD-093` — sms_toll_fraud (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER reply to unsolicited "Hi" or "Are you there?" SMS messages from unknown numbers, even with replies containing zero personal data.

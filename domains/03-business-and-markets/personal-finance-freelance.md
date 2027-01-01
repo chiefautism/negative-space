@@ -1,9 +1,9 @@
-# Personal Finance, Scams & Freelancing (`109` walls · `6` code-provable [5.5%] · `103` informal-only · `13` Diamond S3)
+# Personal Finance, Scams & Freelancing (`118` walls · `7` code-provable [5.9%] · `111` informal-only · `17` Diamond S3)
 
 > Predatory debt, scams, scope creep, non-payment & sequence-of-returns  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (52)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (58)
 
 ### `PERS-160` — options_pin_risk (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT hold physically settled ETF options spreads into expiration near the short strike assuming the position stays capped-risk after the 4:00 PM ET equity close.
@@ -41,6 +41,18 @@
 - **WHY:** An 83(b) election becomes irrevocable after 30 days (valuation drops do not qualify as a mistake of fact under Rev. Proc. 2006-31), and if unvested shares are forfeited on departure, the taxpayer receives zero tax refund and zero loss deduction for the previously reported compensation income.
 - **PROOF:** Next Level CPA (Dec 2026) citing IRC § 83(b) and Rev. Proc. 2006-31 illustrates an employee paying $0.10/share ($4,000) for 40,000 shares at $0.50 FMV ($16,000 income, $5,600 tax): forfeiting 30,000 unvested shares returns $3,000 cash basis while the $4,200 tax paid on forfeited income yields zero refund or deduction. ([source](https://nxtlevelcpa.com/insights/83b-election/))
 
+### `PERS-173` — sba_personal_guarantees (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER sign an SBA or COVID EIDL loan above $200,000 as a 20%+ owner without pricing non-judicial federal wage garnishment and mortgage blocks
+- **WHEN:** Taking on SBA disaster or 7(a) debt above $200,000 for a volatile startup while assuming corporate status or state wage/asset exemptions protect your household
+- **WHY:** Federal agency administrative wage garnishment and Treasury Offset operate without a court lawsuit or judgment, bypassing state statutory exemptions that only apply in court litigation while locking the guarantor out of federally backed home mortgages.
+- **PROOF:** Alper Law's 2026 review details that COVID EIDLs above $200,000 required unconditional personal guarantees from every 20%+ owner, triggering 90-day acceleration, 120-day Treasury Offset tax-refund seizure, 180-day cross-servicing, 31 U.S.C. § 3717 interest plus up to 6%/yr penalties, non-judicial administrative wage garnishment that overrides state-court exemptions (e.g., Florida), and federal credit blocks barring FHA, VA, and USDA mortgages. ([source](https://articles.alperlaw.com/florida-asset-protection/florida-judgment-collection-laws/eidl-loan-default/))
+
+### `PERS-176` — venture_cap_table_liquidity (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume common shareholders share M&A proceeds when preferred investors hold drag-along rights and can fund management-only carve-outs
+- **WHEN:** An underwater venture-backed company replaces founding leadership or enters distressed M&A negotiations with preferred-controlled drag-along provisions
+- **WHY:** When common equity is underwater, preferred investors can bypass common resistance entirely by paying cash retention bonuses exclusively to current executives to secure board approval, extinguishing former founders' and employees' stock without compensation.
+- **PROOF:** Dealroom's 2024 analysis of FanDuel's 2018 exit shows two major preferred investors used drag-along rights to force common acceptance of a $465M sale below the $559M preference stack by allocating a ~$30M retention/parachute carve-out to sitting executives ($11M+ CEO, $6M+ CLO, $13M exec team), leaving 100+ ex-employees with $0 whose 2020 lawsuit failed on appeal in 2022. ([source](https://dealroom.co/news/51625-sell-for-half-a-billion-get-almost-nothing-fanduel-exit-fiasco-explained/))
+
 ### `PERS-156` — retirement_wash_sales (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT buy or dividend-reinvest substantially identical securities inside any IRA within 30 days before or after a taxable tax-loss sale.
 - **WHEN:** When harvesting capital losses in a taxable brokerage account while holding overlapping ETFs or stocks in Traditional or Roth IRAs.
@@ -71,6 +83,12 @@
 - **WHY:** Unlike a taxable-to-taxable wash sale that merely defers the loss by adding it to the replacement shares' basis, an IRA/Roth IRA cannot receive an IRC § 1091(d) basis step-up—so triggering a cross-account wash sale permanently destroys the tax loss forever.
 - **PROOF:** IRS Revenue Ruling 2008-5 (Internal Revenue Bulletin 2008-3, Jan 22, 2008) ruled that selling 100 shares for $600 ($1,000 basis) on Dec 20, 2007 and buying 100 shares in an IRA/Roth IRA on Dec 21, 2007 disallows the $400 loss under § 1091 and prohibits any § 1091(d) basis increase in the IRA. ([source](https://www.irs.gov/irb/2008-03_IRB))
 
+### `PERS-172` — insolvency_fraudulent_transfer (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER transfer remaining corporate cash or equipment to yourself personally when shutting down an entity carrying a >$25,000 SBA UCC-lien loan
+- **WHEN:** Winding down a failed LLC or C-corp with an EIDL balance between $25,001 and $200,000 where remaining bank cash or equipment looks tempting to sweep to owners
+- **WHY:** Even when no personal guarantee exists, a state-perfected SBA blanket lien encumbers all entity assets; distributing cash or chattels to owners ahead of the secured creditor converts a non-recourse entity debt into a direct personal fraudulent-transfer claim.
+- **PROOF:** According to Alper Law's 2026 SBA COVID EIDL analysis, loans from $25,001 to $200,000 carry no personal guarantee but are secured by a perfected state UCC blanket lien on all business cash, equipment, inventory, and receivables; draining corporate accounts or taking business assets personally after default triggers personal fraudulent-transfer liability regardless of the $200,000 guarantee cutoff (369,588 EIDLs >$25k totaling >$47B charged off through Dec. 18, 2024). ([source](https://articles.alperlaw.com/florida-asset-protection/florida-judgment-collection-laws/eidl-loan-default/))
+
 ### `PERS-001` — credit-card (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** DO NOT treat a "0% promotional financing" offer as zero-cost credit without factoring upfront setup or administrative fees into the effective interest rate.
 - **WHEN:** When financing retail purchases (such as furniture or electronics) on a store credit card advertising 0% promotional interest despite having cash on hand.
@@ -94,6 +112,12 @@
 - **WHEN:** A household enters retirement with inflation-indexed living expenses during elevated CPI regimes or relies on long-run average CPI forecasts.
 - **WHY:** Inflation has its own sequence risk: elevated early-retirement inflation permanently ratchets up the baseline dollar withdrawal level upon which all subsequent decades of lower inflation continue to compound, draining ~37% more cumulative cash at the same 30-year average CPI.
 - **PROOF:** Michael Kitces (Oct 1, 2014) demonstrates that on $40,000/yr initial spending with an identical 4.6% 30-year compound inflation rate, 3% inflation for 20 years then 8% for 10 years costs $2.12M total, whereas 8% in Decade 1 then 3% in Decades 2–3 costs $2.90M (~37% more cumulative withdrawals). ([source](https://www.kitces.com/blog/understanding-sequence-of-return-risk-safe-withdrawal-rates-bear-market-crashes-and-bad-decades/))
+
+### `PERS-175` — venture_cap_table_liquidity (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER stack senior or 1x participating liquidation preferences above a realistic downside M&A sale price while holding 99% net worth in common stock
+- **WHEN:** Raising late-stage preferred rounds or bridge notes at peak paper valuations while refusing secondary liquidity or ignoring cumulative preference multiples
+- **WHY:** Senior and participating liquidation preferences act as non-linear debt traps in M&A events, wiping common stock to zero across nine-figure headline exits and permanently taxing common upside at every valuation tier.
+- **PROOF:** In FanDuel's 2018 $465M stock sale to Paddy Power Betfair, $444M in equity/convertible funding (including a $275M Series E at $1.2B) plus $158M debt created a $559M preference wall that paid founders and common employees $0 (Dealroom, 2024); Equidam's 2026 waterfall model further shows 1x participating preferred ('double dip') never converts, permanently draining 55% × $12M = $6.6M from common even at a $150M exit. ([source](https://dealroom.co/news/51625-sell-for-half-a-billion-get-almost-nothing-fanduel-exit-fiasco-explained/))
 
 ### `PERS-008` — freelancing:contracts (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER word solo freelance contracts to imply you have a multi-person company or omit a force majeure clause.
@@ -287,6 +311,18 @@
 - **WHY:** Under IRC § 4975 and § 408(e)(2)(A), a prohibited transaction strips the entire IRA of tax-exempt status retroactively to January 1 of that year, taxing 100% of the account balance as ordinary income plus early-distribution penalties.
 - **PROOF:** U.S. Tax Court ruling in Marks v. Commissioner under IRC § 408(e)(2)(A) (Greenleaf Trust): affirmed that a prohibited transaction deems 100% of the IRA distributed on January 1 of the violation year with ordinary income and penalty taxes. ([source](https://greenleaftrust.com/missives/ira-prohibited-transactions-beating-the-irs-with-its-own-rules/))
 
+### `PERS-171` — litigation_evidence_spoliation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER route board, special-committee, or crisis communications through auto-deleting Signal or casual WhatsApp threads once dispute risk arises
+- **WHEN:** Legal counsel flags potential stockholder, buyer, or co-founder litigation, or executives move sensitive deal discussions off corporate email onto disappearing messaging apps
+- **WHY:** Ephemeral chat settings adopted around foreseeable disputes invite adverse judicial inferences that strip away corporate safe-harbor credibility in Delaware Chancery, while surviving co-party chat backups are routinely subpoenaed as smoking-gun trial exhibits in federal criminal prosecutions.
+- **PROOF:** In In re Cloudflare, Inc. Stockholder Litigation, Consol. C.A. No. 2026-0772-JTL (Del. Ch. Oct. 16, 2026), founders and directors used auto-deleting Signal chats despite advice to anticipate litigation, destroying credibility in Chancery; in U.S. v. Javice (2025), private WhatsApp chats (GX 801-18, GX 801-45) and false civil counterclaims became prosecution exhibits and triggered PSR § 3C1.1 obstruction findings. ([source](https://www.reedsmith.com/our-insights/blogs/viewpoints/102o5se/delaware-court-of-chancery-enjoins-founder-control-recapitalization-despite-appro/))
+
+### `PERS-177` — founder_equity_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER execute a conflicted reverse-forward stock split via loyalist directors and secret valuations to squeeze out a minority co-founder
+- **WHEN:** A majority founder attempts to eliminate a departed or dissenting co-founder/relative's unvested-free equity via unilateral board packing or cash-out splits
+- **WHY:** Self-interested squeeze-outs trigger Delaware's entire fairness standard (requiring proof of both fair dealing and fair price), empowering Chancery to claw back the controller's own shares via constructive trust and impose personal bad-faith fee-shifting.
+- **PROOF:** In Ramadurgam v. Destiny XYZ Inc., C.A. No. 2024-0057-PAF (Del. Ch. July 23, 2026), Destiny Tech100's controller appointed two loyalists, hired a banker secretly, and held a cameras-off Zoom meeting sharing the valuation in chat to cash out a co-founder who requested independent directors; Chancery ruled the squeeze-out failed entire fairness, imposed a constructive trust restoring plaintiff's relative equity, and shifted attorneys' fees personally for bad faith. ([source](https://www.hirschlerlaw.com/newsroom-publications-delaware-court-of-chancery-imposes-constructive-trust-over-founders-shares))
+
 ### `PERS-002` — credit-card (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on store-card billing reminders to pay off a deferred-interest 0% promotional balance before the expiration date.
 - **WHEN:** When holding a deferred-interest promotional balance on a retail credit card with a fixed payoff deadline.
@@ -317,7 +353,7 @@
 - **WHY:** AMT from an ISO exercise is due by April 15 of the following year, while qualified disposition requires holding >1 year post-exercise; exercising after mid-April forces the tax deadline to arrive before a qualified sale can occur, creating a forced liquidity crunch or early disqualification.
 - **PROOF:** Kitces.com (Zajac, Oct 2025, Examples 3 & 4) shows a July 2025 ISO exercise triggers 2025 AMT due April 2026 before the 1-year qualified hold expires in July 2026, whereas a March 1, 2025 exercise satisfies the 1-year hold in March 2026—funding the April 2026 AMT bill directly from qualified sale proceeds. ([source](https://www.kitces.com/blog/incentive-stock-options-iso-amt-financial-plan-taxes-portfolio/))
 
-## Tier A — Empirical Failure Modes & Postmortems (39)
+## Tier A — Empirical Failure Modes & Postmortems (42)
 
 ### `PERS-032` — freelancing:contracts (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT demand a 50% upfront deposit on multi-month or multi-year contracts, nor weight the final milestone smaller than earlier milestones.
@@ -330,6 +366,12 @@
 - **WHEN:** When forecasting post-exercise cash recovery after an ISO AMT event followed by layoff, lower compensation, or stock collapse.
 - **WHY:** While Form 8801 Minimum Tax Credits carry forward indefinitely, they can only be claimed in years when regular income tax exceeds tentative minimum tax; low or stagnant future income traps the cash with the IRS for years.
 - **PROOF:** IRS Form 8801 Minimum Tax Credit rules (Propulsion Capital Management): MTC offsets tax only to the extent regular tax exceeds tentative minimum tax, delaying recovery indefinitely without high future ordinary income. ([source](https://www.propulsioncapitalmanagement.com/post/recovering-the-amt-credit-after-an-iso-exercise-a-multi-year-process))
+
+### `PERS-179` — minority_dilution_remedies (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on post-hoc direct stockholder litigation to remedy voting dilution without contractual vetoes or Rule 23.1 demand-futility readiness
+- **WHEN:** Accepting minority founder, advisor, or early-employee common equity under a controlling stockholder without explicit charter protective provisions or vesting parity
+- **WHY:** Because Delaware bars direct dilution claims under Brookfield, diluted minority holders cannot sue individually in their own right and face immediate Rule 23.1 dismissal unless they overcome strict board demand-futility barriers.
+- **PROOF:** As analyzed by Harvard Law CorpGov (June 5, 2025) on the April 10, 2025 dismissal of BGC's Up-C reorganization suit under Tooley and Brookfield Asset Management v. Rosson (overruling Gentile), Delaware treats controller voting-power dilution claims as exclusively derivative rather than direct, causing failure to plead demand futility under Chancery Rule 23.1 to end in threshold dismissal. ([source](https://corpgov.law.harvard.edu/2025/06/05/court-finds-up-c-reorganization-claim-derivative/))
 
 ### `PERS-170` — retirement_drawdown (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER lock retirement spending onto a rigid inflation-adjusted 4% track without pre-committed upside ratcheting guardrails.
@@ -541,6 +583,12 @@
 - **WHY:** Excess AMT generates a nonrefundable Minimum Tax Credit that can only be claimed in years when regular tax exceeds Tentative Minimum Tax; if income drops or regular-versus-TMT spreads narrow, the credit cannot be unlocked for years or decades.
 - **PROOF:** NCEO guidance on Stock Options and AMT explains that Minimum Tax Credit (MTC) recovery in future years is strictly limited to the excess of regular tax over Tentative Minimum Tax (illustrated in Kitces Example 2: $50,000 AMT paid with $51,000 regular tax vs $43,000 TMT recovers only $8,000/yr, leaving $42,000 carried forward). ([source](https://www.nceo.org/articles/stock-options-alternative-minimum-tax-amt))
 
+### `PERS-178` — founder_control_recapitalization (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER lobby, text resignation threats to, or pre-anchor special-committee directors during a founder-conflicted equity or control recapitalization
+- **WHEN:** A special committee of nominally independent directors is formed to negotiate founder voting-control retention, secondary liquidity, or related-party terms
+- **WHY:** Under Delaware's 2025 DGCL § 144 Safe Harbor Statute, disinterestedness alone no longer shields a transaction if back-channel founder pressure shows the committee lacked good faith, stripping statutory protection and restoring entire fairness injunction risk.
+- **PROOF:** In In re Cloudflare, Inc. Stockholder Litigation, Consol. C.A. No. 2026-0772-JTL (Del. Ch. Oct. 16, 2026), founders sought a dual-class recapitalization enabling ~$2.1B in equity sales without losing 50.3% voting control (only 15.6%-17.7% outside votes favored it); despite 2025 DGCL § 144's disinterested-director presumption, late-night resignation texts, unauthorized assurances, and advisor 'narrative' notes showed a 'controlled mindset,' forfeiting safe harbor and enjoining the deal. ([source](https://www.reedsmith.com/our-insights/blogs/viewpoints/102o5se/delaware-court-of-chancery-enjoins-founder-control-recapitalization-despite-appro/))
+
 ### `PERS-027` — freelancing:contracts (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT engage in social coffee meetings, emotional persuasion, or non-payment discussions with a delinquent client who happens to be a friend after contract delivery.
 - **WHEN:** After delivering completed contract work to a personal acquaintance or "friend" whose payment is past due.
@@ -552,6 +600,12 @@
 - **WHEN:** When cold-calling or emailing local businesses in your geographic market to land long-term website or software contracts.
 - **WHY:** Businesses without fresh capital rarely have spare budget or urgency for web revamps, whereas scanning local news for recent grant recipients or funding windfalls targets owners actively looking to spend new cash on upgrading their online presence.
 - **PROOF:** HN thread "Ask HN: How do you find clients?" (commenter CowboyRobot) landing long-term contracts by monitoring local news for businesses that recently won grants or windfall funding before cold calling. ([source](https://news.ycombinator.com/item?id=4471030))
+
+### `PERS-174` — distressed_debt_windows (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow a distressed SBA EIDL to cross the 90-day hardship cutoff or 180-day Treasury cross-servicing transfer clock unaddressed
+- **WHEN:** Cash runway drops below 90 days of debt service on an SBA EIDL loan while the company is still operating
+- **WHY:** Missing the 90-day and 180-day statutory clocks permanently forfeits internal SBA hardship relief and reinstatement rights, compounding principal with 31 U.S.C. § 3717 interest, 6% penalties, and Treasury cross-servicing collection fees.
+- **PROOF:** Alper Law's 2026 timeline shows SBA 50% six-month payment reductions require the loan to be current and <90 days past due; at 120 days Treasury Offset begins, and at 180 days the SBA charges off the loan and transfers servicing to Treasury (cross-servicing exemption expired March 31, 2026), locking out SBA reinstatement and shifting settlement to Treasury norms of roughly 50% of an inflated balance carrying fees and 6%/yr penalties. ([source](https://articles.alperlaw.com/florida-asset-protection/florida-judgment-collection-laws/eidl-loan-default/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (18)
 

@@ -1,9 +1,9 @@
-# Writing, Storytelling & Craft (`76` walls · `6` code-provable [7.9%] · `70` informal-only · `12` Diamond S3)
+# Writing, Storytelling & Craft (`83` walls · `6` code-provable [7.2%] · `77` informal-only · `13` Diamond S3)
 
 > Idiot plots, exposition dumps, flanderization, Chekhov's gun & committees  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (22)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (25)
 
 ### `CRAFT-073` — copyright_first_sale_bundling (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on copyright infringement claims or a "premium-only" license restriction to stop third-party retailers from unbundling and reselling authorized physical copies.
@@ -58,6 +58,12 @@
 - **WHEN:** Drafting admissions essays, abstracts, or persuasive prose where writers reach for erudite synonyms or decorative fonts.
 - **WHY:** Needless lexical or typographic complexity degrades cognitive processing fluency, and readers unconsciously misattribute that reading friction to lower author intelligence—reversing only if an obvious external fault like low printer toner takes the blame.
 - **PROOF:** Daniel Oppenheimer's 2005 Applied Cognitive Psychology study (DOI: 10.1002/acp.1178) across 5 experiments (graduate applications, sociology abstracts, Descartes translations, Times New Roman vs. italicized Juice font, and low printer toner) found needless complexity lowered author intelligence ratings. ([source](https://www.sciencedaily.com/releases/2005/10/051031075447.htm))
+
+### `CRAFT-133` — pigment_spectroscopy_forensics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat bulk elemental compatibility from portable XRF alone as proof of historical pigment authenticity without SEM-EDX particle-morphology or XRD polymorph checks.
+- **WHEN:** When screening historical paintings with in situ p-XRF where detected inorganic elements (lead, iron, titanium, zinc) appear plausibly period-appropriate.
+- **WHY:** p-XRF identifies only atomic elements, missing crystal polymorphs, organic synthetic binders/resins, and particle-size distributions that distinguish coarse hand-ground historical pigments from uniform modern industrial milling.
+- **PROOF:** Rosa & Lazzari (Heritage 2026, 9(10):394): structured cultural-heritage forensic workflow shows in situ p-XRF must be paired with Raman/XRD for polymorph identification and SEM-EDX to separate manual grinding from modern industrial particle shape/size distributions, plus GC-MS/FT-IR for binders. ([source](https://www.mdpi.com/2571-9408/9/10/394))
 
 ### `CRAFT-072` — comic_character_rights (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER pitch self-developed comic characters and accept flat per-page fees or narrow print royalties without a written contract defining derivative and film rights.
@@ -137,7 +143,19 @@
 - **WHY:** "And then" chaining decouples scene outcomes from character choices, eliminating forward momentum and turning feature narratives into episodic sketch montages where viewers cannot feel why any scene matters.
 - **PROOF:** In their March 6, 2014 NYU masterclass, South Park creators Trey Parker and Matt Stone reported auditing every beat on their 3-act writers' room whiteboard so transitions use "therefore" or "but", noting "and then" guarantees a boring script. ([source](https://speakola.com/arts/matt-stone-trey-parker-nyu-writing-class-2014))
 
-## Tier A — Empirical Failure Modes & Postmortems (33)
+### `CRAFT-128` — pigment_spectroscopy_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on stylistic connoisseurship or dealer assurances without Raman spectroscopy and chemical pigment profiling on 20th-century oil paintings.
+- **WHEN:** When authenticating mid-20th-century paintings (1940s-1960s) with thin or undocumented pre-1970s exhibition history before final sale or cataloguing.
+- **WHY:** Modern synthetic pigments (such as modern synthetic yellow iron oxides and post-era titanium dioxide formulations) appear unmistakably in spectroscopic profiles; once tested post-sale, chemical anachronisms provide irrefutable physical falsification that survives summary judgment.
+- **PROOF:** De Sole v. Knoedler Gallery (SDNY 2015 summary judgment denial; Domenico De Sole $8.3M fake 2004 Rothko purchase): IFAR and forensic spectroscopy uncovered modern synthetic pigments incompatible with 1950s Pollock/Rothko palettes, crushing the gallery's defense. ([source](https://law.justia.com/cases/federal/district-courts/new-york/nysdce/1:2012cv02313/394017/262/))
+
+### `CRAFT-132` — artificial_aging_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT accept surface craquelure networks or green/blue bronze corrosion patinas as natural age indicators without microscopic crack-fill and mineralogical inspection.
+- **WHEN:** When inspecting Old Master oil canvases or antique bronze sculptures exhibiting dramatic age-cracking or carbonate/chloride surface patinas.
+- **WHY:** Forgers mechanically roll canvases over cylinders to fracture paint and fill cracks with black ink, calcined bone powder, soot, and soil, or swab bronzes with ammonium chloride, acetic acid, copper nitrate, manure, and urine to force malachite, azurite, and nantokite growth.
+- **PROOF:** Rosa & Lazzari (Heritage 2026, 9(10):394): forensic review documents mechanical cylinder rolling plus soot/calcined-bone-powder crack infilling and ammonium-chloride/urine bronze patination defeated only by DOM (50x-500x) stratigraphy and SEM-EDX/Raman/XRD polymorph checks. ([source](https://www.mdpi.com/2571-9408/9/10/394))
+
+## Tier A — Empirical Failure Modes & Postmortems (36)
 
 ### `CRAFT-004` — editorial_feedback_and_voice (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rewrite a cross-gender character's voice solely on unblinded "sounds written by a man/woman" critiques without running an anonymous or pen-name blind test.
@@ -337,7 +355,25 @@
 - **WHY:** Structural gaps that are immediately visible on a one-page overview become buried under dozens of scenes once scripted, turning a clean diagnostic fix into a messy, expensive page-one rewrite.
 - **PROOF:** Jill Chamberlain on Film Courage: explains that isolating broken story elements on a one-page form reveals what works visually upfront, whereas trying to fix situational structure after already writing the screenplay creates a much bigger mess requiring a trip back to the drawing board. ([source](https://www.youtube.com/watch?v=8aprQXvWRXU))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (21)
+### `CRAFT-129` — pigment_spectroscopy_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER limit pigment spectroscopy to the recto composition while skipping painted sketches, edges, or ground layers on the verso of a canvas.
+- **WHEN:** When testing pre-1925 Modernist oil paintings (e.g., 1910s German Expressionism) where primary surface pigments appear period-consistent under initial inspection.
+- **WHY:** Sophisticated forgers hand-grind period pigments like zinc white for the primary face but grab commercial zinc-white tubes containing unlabeled trace titanium white (unavailable in artists' oils before the 1920s) for hasty verso sketches or touch-ups.
+- **PROOF:** Wolfgang Beltracchi / "Rotes Bild mit Pferden" purportedly 1914 Heinrich Campendonk (Cologne trial 2011; 6-year sentence, EUR 16M illicit earnings, EUR 34M market loss): Nicholas Eastaugh/forensic lab detected trace titanium white in a painted sketch on the canvas back. ([source](https://www.theartnewspaper.com/2012/12/01/how-the-detection-of-titanium-white-gave-away-beltracchi))
+
+### `CRAFT-130` — radiocarbon_bomb_pulse_dating (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat pre-1954 Accelerator Mass Spectrometry (AMS) radiocarbon dates from canvas linen or wood stretchers as proof that the paint film itself is old.
+- **WHEN:** When authenticating claimed pre-1950s oil paintings using AMS 14C testing on canvas threads, paper substrates, or wooden stretcher bars.
+- **WHY:** Post-bomb 14C dating only dates when the biological fiber or tree died (resolving 1954-2020 to 1-2 years around the 1963-1964 peak), not when paint was applied; forgers buy flea-market antique canvases, strip them, and paint modern oils atop pre-1954 linen.
+- **PROOF:** CIRAM Lab forensic analysis on the post-bomb 14C effect (1954-2020): AMS dating of canvas linen or wooden stretchers measures only support harvest age, not paint application, requiring combined GC-MS binder analysis and pigment stratigraphy to catch modern paint on reused old supports. ([source](https://www.ciram-lab.com/en/actualites/carbone-14-effet-post-bombe/))
+
+### `CRAFT-131` — radiocarbon_bomb_pulse_dating (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER run AMS radiocarbon dating on raw canvas, wood, or ivory samples without prior alpha-cellulose extraction or collagen purification.
+- **WHEN:** When sampling restored paintings, lined canvases, or consolidated organic sculptures for 14C chronological verification.
+- **WHY:** Modern restoration adhesives, animal glues, synthetic varnishes, and petroleum-derived consolidants introduce foreign 14C-depleted or post-bomb carbon into the matrix, skewing raw bulk radiocarbon measurements by decades or centuries.
+- **PROOF:** CIRAM Lab AMS radiocarbon protocol (post-bomb 14C effect): unremoved glues, varnishes, and consolidants distort measured 14C/13C/12C ratios, mandating chemical pretreatment (alpha-cellulose extraction for plant fibers, collagen purification for bone/ivory) before AMS measurement. ([source](https://www.ciram-lab.com/en/actualites/carbone-14-effet-post-bombe/))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (22)
 
 ### `CRAFT-006` — character_archetypes (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT force a permanent internal character arc onto a catalytic "Iconic Character" protagonist.
@@ -374,6 +410,12 @@
 - **WHEN:** When assembling character sketches and setting notes into a full antagonist-driven plotline.
 - **WHY:** Grafting an unrelated conflict onto pre-built sketches wastes the emotional friction already embedded in the characters; working backwards from what a cast values or what rules cannot be broken yields an antagonist whose goals collide organically with your scenes.
 - **PROOF:** Writing StackExchange reverse-engineering method deriving antagonists directly from breakable world rules, exploitable power resources, and things characters cannot afford to lose. ([source](https://writing.stackexchange.com/a/1786))
+
+### `CRAFT-134` — authentication_board_liability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume an artist foundation or estate authentication board will remain available or legally insulated to adjudicate disputed works in perpetuity.
+- **WHEN:** When valuing or underwriting high-value contemporary artists lacking a completed catalogue raisonné (e.g., Basquiat) whose estates face rejected-owner suits.
+- **WHY:** Persistent tort and defamation lawsuits from owners of rejected works make formal authentication boards financially uninsurable, forcing estates to dissolve their committees and creating an institutional vacuum where unverified works trade unchecked.
+- **PROOF:** Arts Management Magazine ("Authenticating Basquiat's Artistic Legacy"): documents the dissolution of the Jean-Michel Basquiat Foundation authentication board after lawsuits over rejected works, leaving collectors without a catalogue raisonné or central estate authenticating body. ([source](https://www.artsmanagementmagazine.com/article/the-art-of-verification-authenticating-basquiats-artistic-legacy/))
 
 ### `CRAFT-007` — character_construction (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT dump a character's formative youth influences directly onto the page as explicit justification, or conform traits to rigid sex-role checklists.

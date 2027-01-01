@@ -1,9 +1,9 @@
-# Survival & Extreme Environments (`127` walls · `3` code-provable [2.4%] · `124` informal-only · `18` Diamond S3)
+# Survival & Extreme Environments (`150` walls · `3` code-provable [2.0%] · `147` informal-only · `28` Diamond S3)
 
 > Summit fever, HACE/HAPE, avalanche heuristics, hypothermia & rip currents  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (79)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (96)
 
 ### `SURV-153` — personal_anchor_fall_factors (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT assume lengthening a dynamic cow's tail reduces or neutralizes peak force in a Fall Factor 2 drop just because the fall factor remains 2.
@@ -40,6 +40,30 @@
 - **WHEN:** Selling flights to, from, or within the United States as a merchant-of-record OTA, consolidator, or travel agency
 - **WHY:** If the ticket agent has already remitted airfare to an airline (especially a distressed or slow-settling carrier) and the flight is cancelled or significantly delayed, consumers demand immediate refunds or trigger card chargebacks against the merchant of record while the agent lacks possession of the cash and has zero leverage if the airline stalls or goes bust.
 - **PROOF:** Under 14 CFR § 260.6(d)–(e) (89 FR 65537, Aug. 12, 2024), when a ticket agent is merchant of record, it faces direct refund obligations under 14 CFR § 399.80(l) for cancelled or significantly changed flights and must wait for the carrier to confirm eligibility and promptly transfer funds back if the carrier holds them. ([source](https://www.law.cornell.edu/cfr/text/14/260.6))
+
+### `SURV-232` — ccr_rebreather_life_support (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on detecting personal physiological "hypoxia signature" symptoms as your trigger to execute open-circuit bailout on a closed-circuit rebreather.
+- **WHEN:** Operating any CCR under physical workload or cognitive task-loading where silent O2-addition failure or stuck-high O2 cells allow loop pO2 to fall gradually.
+- **WHY:** Progressive hypoxia degrades executive inhibition and motor initiation before conscious alarm registers; divers who subjectively feel reproducible symptoms still fail to initiate physical bailout valve actuation prior to incapacitation.
+- **PROOF:** In a controlled UCSD/DAN study of 20 divers pedaling on a CCR with O2 injection disabled while performing a Go/No-Go cognitive test down to 75% SpO2 (Popa et al., DHM 52(4):237–244, 2022), 95% showed reproducible hypoxia symptoms and 85% later identified the hypoxic trial, yet only 25% performed unprompted bailout in unblinded trials (45% blinded) and 15% failed to bail out even when explicitly prompted. ([source](https://dan.org/research-reports/research-studies/hypoxia-signatures-in-closed-circuit-rebreather-divers-2/))
+
+### `SURV-233` — hyperbaric_diving_physiology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume an inspired pO2 at or below 1.2–1.6 bar precludes CNS oxygen convulsions during exertion or near CO2 scrubber breakthrough.
+- **WHEN:** Swimming hard against current, breathing against elevated loop/regulator resistance, or pushing CCR soda-lime scrubbers toward canister endurance limits.
+- **WHY:** CO2 retention from canister breakthrough or hypoventilation under breathing resistance induces cerebral vasodilation, surging brain blood flow and O2 delivery so brain tissue sees effective hyperoxia far above inspired pO2, triggering seizures at 1.2–1.3 bar.
+- **PROOF:** Shykoff (NEDU/Shearwater, 2017) cites Arieli et al. (2006) documenting 150 CNS O2 toxicity episodes (6% incidence, 10 losses of consciousness) across 2,527 shallow (<7 m) O2 rebreather dives—including 3% at 1.2 bar after 240 min—where 11 of 18 tested post-incident loops exceeded 25 mbar CO2 (peaking at 80 mbar / 8% SEV) because breakthrough occurred faster than dive duration at 1.12 L/min CO2 flow; French Navy data (Gempp et al., 2011) similarly traced 26 of 153 rebreather injuries to scrubber failure. ([source](https://shearwater.com/en-ca/blogs/community/oxygen-seizures-at-po2))
+
+### `SURV-249` — hypothermia_rescue_forensics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER lift a severely hypothermic or cold-water immersion victim upright, force them to walk, or vigorously massage limbs during rescue.
+- **WHEN:** When extracting a cold-immersion or severely hypothermic patient from water or snow during rescue or initial rewarming.
+- **WHY:** Hydrostatic pressure and vasoconstriction mask cold-diuresis hypovolemia; pulling a victim vertical or inducing rapid peripheral vasodilation causes sudden gravitational blood pooling, acute orthostatic hypotension, and fatal ventricular fibrillation in an irritable myocardium.
+- **PROOF:** Golden, Hervey & Tipton (J R Nav Med Serv 1991, PMID 1815081) formalized fatal circum-rescue collapse just before, during, or after rescuing cold-water immersion victims due to sudden loss of hydrostatic squeeze, peripheral vasodilation, orthostatic hypotension, and cold-sensitized cardiac arrest. ([source](https://pubmed.ncbi.nlm.nih.gov/1815081/))
+
+### `SURV-250` — hypothermia_rescue_forensics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rule out fatal hypothermia or paradoxical undressing simply because ambient temperatures are 15-20 degrees C or clothing is scattered.
+- **WHEN:** When an incapacitated, elderly, or immobile person is exposed to wind, damp ground, or 15-20 degrees C ambient air.
+- **WHY:** Core cooling still reaches fatal levels at 15-20 degrees C when thermoregulation or mobility is impaired, and end-stage paradoxical undressing plus post-fall bruises mimic smothering or sexual assault unless autopsy confirms gastric Wischnewsky spot hemorrhages.
+- **PROOF:** Krispin, Zaitsev & Hiss (Harefuah 2011, PMID 21574352) reported an elderly man found naked in a field with a shirt over his head and blunt injuries initially raising suspicion of smothering/sexual violence; autopsy confirmed lethal hypothermia (noting 15-20 degrees C can be lethal) via gastric mucosal spot hemorrhages. ([source](https://pubmed.ncbi.nlm.nih.gov/21574352/))
 
 ### `SURV-001` — alpine_mountaineering (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER rope climbers together without intermediate snow pickets or ice screws on steep, hard-packed solid ice
@@ -82,6 +106,24 @@
 - **WHEN:** When a vessel carrying low sump lube-oil margins turns to heel opposite the engine pump intake side while taking on cargo-hold water.
 - **WHY:** A ship that maintains suction at an 18-degree list toward the bellmouth side uncovers the intake at the exact same 18-degree list to the opposite side; air ingestion trips the low lube-oil pressure switch, cutting main propulsion steam permanently and leaving the flooded ship broached.
 - **PROOF:** NTSB El Faro Report SPC-18-01 (2015): El Faro's lube-oil pump bellmouth was offset toward starboard while sump levels were kept at 25–26 inches (needing 32 inches for port-list tolerance); turning port at 05:54 to inspect Hold 3 flooding created a port list that uncovered the bellmouth, triggering propulsion loss ("We just lost the plant" at 06:13) and sinking. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/spc1801.pdf))
+
+### `SURV-229` — cave_diving_equipment_rigging (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT open scuba cylinder valves fully and turn them back half a turn during overhead or technical dive gear checks.
+- **WHEN:** Opening back-mounted single or dual-manifold tank valves prior to entering an underwater cave or deep technical dive.
+- **WHY:** Divers routinely mistake an already-open valve for closed, cranking it fully off and back half a turn; the constricted orifice passes normal surface breaths yet chokes gas flow at depth below ~1,500 psig, mimicking sudden out-of-air failure.
+- **PROOF:** Sheck Exley's Blueprint for Survival (NSS-CDS, p. 22) documents multiple near-drownings—including his own—where experienced cave divers forgot valves were already open, turned them completely shut and half a turn back, and suffered acute breathing-gas starvation once cylinder pressure dropped to ~1,500 psig. ([source](https://nsscds.org/wp-content/uploads/2018/05/Blueprint-for-Survival.pdf))
+
+### `SURV-231` — ccr_rebreather_life_support (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT enter the water on a closed-circuit rebreather with electronics turned off—or ascend directly to the surface upon discovering an unpowered loop at depth.
+- **WHEN:** Resuming a CCR entry after a brief surface delay (such as re-siting a shot line) or discovering unpowered electronics at 10–15 msw where loop gas still feels breathable.
+- **WHY:** Descent hydrostatic compression temporarily elevates loop pO2 to a survivable ~0.2 atm even as O2 is consumed; an immediate open-circuit-instinct ascent without O2 flush or bailout causes Boyle's-Law pO2 collapse, triggering unconsciousness just below the surface in under 150 seconds.
+- **PROOF:** Fock (Diving and Hyperbaric Medicine 43(2):78–85, 2013, Fig. 4) documents an experienced open-circuit diver who entered with CCR electronics off after brief pre-breathing, noticed the error at 14 msw (loop PiO2 ~0.2 atm), and instinctively ascended without bailing out or flushing O2, losing consciousness from ascent hypoxia at 130 s and drowning (<150 s total dive); BSAC data similarly recorded 11 of 27 CCR deaths from units not turned on correctly. ([source](https://www.dhmjournal.com/images/IndividArticles/43June/Fock_dhm.43.2.78-85.pdf))
+
+### `SURV-244` — snowpack_terrain_mechanics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on dense or mature trees on a 35-40 degree slope as structural anchors against persistent weak layer slab propagation.
+- **WHEN:** When regional forecasts post Considerable (Level 3/5) danger with a persistent weak layer (facets) on steep treed terrain.
+- **WHY:** Trees do not halt fracture propagation in weak faceted layers and act as blunt-force trauma hazards; furthermore, Considerable danger creates false comfort compared to High/Extreme, accounting for the plurality of all backcountry deaths.
+- **PROOF:** In the Feb 21, 2026 Butler Basin UAC accident (9,200 ft, 38-degree treed north slope), 2 skiers deviated from a <30-degree plan thinking trees added safety, triggering a 2-ft x 275-ft facet slab (1 dead, 1 leg-injured); UAC notes ~45% of fatalities occur on Considerable days and ~70% involve PWLs. ([source](https://utahavalanchecenter.org/avalanche/102308))
 
 ### `SURV-198` — freediving_buoyancy_compression_depth (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT rely on surface lung buoyancy to float once descending past the Boyle's Law depth where lung volume collapses.
@@ -268,6 +310,18 @@
 - **WHEN:** When an aged Ro-Ro ferry undergoes superstructure modification, employs precarious irregular contract crew, and relies on conflicted Vessel Operation Manager inspections.
 - **WHY:** Dumping ballast to mask overloaded, poorly lashed cargo creates large tank free-surface effects and collapses upright metacentric height (GM); a large rudder turn by an inexperienced watch officer then triggers irreversible cargo shift on the un-subdivided deck while irregular crew abandon passengers told to stay put.
 - **PROOF:** Chae, Kim & Kang, J. Mar. Sci. Eng. 2021, 9(3), 302 (analyzing KMST & 2018 HIC Sewol reports): Illegal superstructure remodeling, cargo overloading, improper lashing, drained ballast with large free surfaces, insufficient GM, inexperienced 3rd mate/helmsman large-rudder turn, superficial VOM checks by the Korea Shipping Association, and unshared regulator overload data caused capsizing and crew abandonment. ([source](https://www.mdpi.com/2077-1312/9/3/302))
+
+### `SURV-239` — group_leadership_dynamics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT defer terrain go/no-go authority to an informal leader based on riding skill, age, or assertiveness rather than formal training.
+- **WHEN:** When a mixed-skill backcountry group of 3 or more forms an implicit hierarchy behind an aggressive or older rider.
+- **WHY:** The expert halo induces conformity pressure that suppresses dissenting hazard observations; parties led by an informal leader with minimal avalanche skills expose themselves to significantly more hazard than leaderless untrained groups deciding by consensus.
+- **PROOF:** McCammon's 2004 analysis of 715 US accidents (133 identifiable-leader vs 465 no-leader cases) demonstrated that untrained groups without a leader made safer consensus decisions than groups led by a low-skill leader, with leader error worsening as group size grew. ([source](https://canyonguidesinternational.org/wp-content/uploads/2026/03/heuristic-traps.pdf))
+
+### `SURV-246` — high_altitude_mountaineering (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER depend on shared fixed ropes routed beneath an active hanging serac as the sole descent protection for converged expeditions.
+- **WHEN:** When multiple independent teams share one fixed-line corridor through a steep ice couloir or traverse below overhanging glacial ice.
+- **WHY:** A single serac collapse both kills climbers directly and severs the shared fixed-rope infrastructure, stranding every team above on steep 8,200m glare ice in darkness without anchors, crampon-exhausted and unable to self-belay down.
+- **PROOF:** On Aug 1, 2008 (~8:00 PM) on K2 (Global Summit Guide citing AAJ 2009 season totals: 74 attempts, 17 summiteers, 11 deaths), a hanging serac above the Bottleneck (~8,200m) sheared off, killing Rolf Bae and wiping out fixed lines for climbers trapped above in darkness. ([source](https://globalsummitguide.com/k2-2008-disaster/))
 
 ### `SURV-002` — alpine_mountaineering (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT keep simul-climbing past the point where the leader runs out of ice screws or snow pickets
@@ -479,7 +533,55 @@
 - **WHY:** E-mailed graphical storm files lag real-time NHC positions by ~6 hours plus download delay and omit intermediate NHC hurricane-upgrade advisories unless manually requested, causing the captain to dismiss 85-knot hurricane warnings as "40-knot winds" and steer into the eyewall.
 - **PROOF:** NTSB El Faro Report SPC-18-01 / MAR-17/01 (Oct 1, 2015): Captain favored Bon Voyage System (BVS) e-mails lagging NHC data by ~6 hours (at 06:09 Oct 1 downloading data matching a 7-hour-old Sat-C advisory) while Sat-C lacked the 07:39 Sept 30 NHC hurricane upgrade; El Faro sank in Hurricane Joaquin with all 33 crew lost. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/spc1801.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (46)
+### `SURV-228` — cave_diving_guideline_navigation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT wrap a cave guideline multiple times around rock projections or cross underneath a deployed line instead of swimming over it.
+- **WHEN:** Laying primary/jump reels or traversing permanent cave lines in silty passages where fin turbulence or exhaust percolation can drop visibility to zero.
+- **WHY:** NSS trials show multi-wrap tie-offs inflict severe air- and time-consuming tactile delays when tracing a line blind, while passing underneath a line invites back-mounted gear entanglement out of the diver's reach and sight.
+- **PROOF:** In the Oct 27, 1972 Orange Grove Sink near-miss in Exley's Blueprint for Survival (NSS-CDS), experienced divers Craig and Rob took a wrong fork 1,150 ft inside and endured a 600-ft zero-visibility silt-out triggered by fin kicks and ceiling exhaust bubbles; untangling which direction the line passed around wrapped projections delayed them until only a few hundred psi remained on surfacing. ([source](https://nsscds.org/wp-content/uploads/2018/05/Blueprint-for-Survival.pdf))
+
+### `SURV-235` — technical_gas_management (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT mark technical decompression or travel cylinders with generic tank numbers instead of bold Maximum Operating Depth (MOD) labels, or rig regulators disconnected from analyzed tanks.
+- **WHEN:** Staging multiple mixed-gas cylinders (travel, bottom trimix, EAN50, 100% O2) or executing depth-staged gas switches under narcosis or poor visibility.
+- **WHY:** Visually identical stage bottles under task-loading or narcosis cause action slips where divers grab an adjacent second stage or mount a high-O2 regulator onto a deep mix, driving inspired pO2 past 1.6–3.8 bar into instant underwater convulsions and drowning.
+- **PROOF:** Divesoft/InDEPTH/DAN archives cite the 1995 Thunder Hole Cave System fatality where an experienced explorer numbered cylinders and regulators without MOD markings, mispaired regulators during setup, and switched to EAN50 instead of EAN32 at 80 ft (fatal O2 convulsion), alongside the Coolooli 50 m wreck fatality (experienced instructor trainer breathed EAN50 bottom mix, convulsed at 18 min) and a DAN death breathing 100% O2 at 95 ft. ([source](https://www.divesoft.com/en/blog/wrong-gas-in-diving-how-accidents-happen-and-how-to-prevent-them))
+
+### `SURV-236` — avalanche_decision_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume formal avalanche training or prior safe runs protect you on a familiar slope without fresh snowpack verification.
+- **WHEN:** When a formally trained party enters a frequently skied local backcountry or sidecountry slope after recent loading.
+- **WHY:** Habitual familiarity overrides analytical hazard checks; in familiar terrain, advanced-trained parties expose themselves to +1.5+/-0.8 more obvious hazard indicators, erasing the statistical safety advantage of their training (P_KW=0.76 across all skill tiers).
+- **PROOF:** Ian McCammon's 1972-2003 study of 715 US recreational avalanche accidents (504 deaths; Avalanche News No. 68, 2004; ISSW 2002) found 69% of 377 rated accidents occurred on very familiar slopes and familiarity pushed advanced parties' hazard exposure to untrained levels (p=0.0024). ([source](https://canyonguidesinternational.org/wp-content/uploads/2026/03/heuristic-traps.pdf))
+
+### `SURV-237` — avalanche_decision_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat the mere presence of other skiers or groups in a backcountry basin as evidence of snowpack stability.
+- **WHEN:** When a formally trained party encounters unrelated backcountry travelers near a shared start zone or popular bowl.
+- **WHY:** Social facilitation acts bidirectionally by skill confidence: while untrained parties reduce risk when others are nearby, formally trained parties significantly increase hazard exposure after meeting others, and at least 63% of accidents occur in well-traveled areas.
+- **PROOF:** McCammon's ISSW 2002 analysis of 622 US accidents (1972-2001) and 2004 update (N=715) showed meeting other parties raised hazard scores significantly for Basic (p=0.00013) and Advanced (p=0.0036) trained groups, while untrained groups attenuated risk. ([source](https://arc.lib.montana.edu/snow-science/objects/issw-2002-244-251.pdf))
+
+### `SURV-238` — avalanche_decision_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER race other backcountry parties onto an untracked steep slope immediately after a major storm cycle.
+- **WHEN:** When competing parties are visible near an untracked start zone within 48 hours of >15 cm snowfall or wind loading.
+- **WHY:** Psychological reactance to losing first tracks (scarcity heuristic) spikes risk appetite precisely when posted avalanche danger is statistically highest, inverting caution when new storm slabs are least bonded.
+- **PROOF:** McCammon's ISSW 2002 (N=149 scarcity subset, p=0.027; P_KW=0.073) and 2004 (180 tracked vs 31 untracked cases) analyses proved untracked slopes with competitors nearby had significantly higher exposure scores and a 94% chance of higher posted avalanche danger. ([source](https://arc.lib.montana.edu/snow-science/objects/issw-2002-244-251.pdf))
+
+### `SURV-241` — avalanche_decision_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT lock a group of four or more into a pre-declared summit, pass, or descent line once storm loading or schedule pressure builds.
+- **WHEN:** When a party of 4+ has a stated objective, approaching darkness, or tight return schedule in avalanche terrain.
+- **WHY:** Cognitive dissonance and cognitive conservatism lock teams into initial assumptions (consistency trap); high-commitment parties accept higher objective hazard completely independent of posted avalanche danger ratings.
+- **PROOF:** McCammon (2004: 253 high-commitment vs 138 low-commitment accidents; ISSW 2002: ANOVA p=0.043) proved high-commitment groups, especially parties >4, exposed themselves to significantly more hazard indicators with zero correlation to safer posted ratings (P_KW=0.65). ([source](https://canyonguidesinternational.org/wp-content/uploads/2026/03/heuristic-traps.pdf))
+
+### `SURV-242` — snowpack_terrain_mechanics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER stage waiting skiers in tree islands along the flank of a convex meadow that funnels into a narrow creek gully.
+- **WHEN:** When a party traverses or skis one-at-a-time on a 35-45 degree slope holding buried surface hoar after >20 inches of new snow.
+- **WHY:** Prior safe descents do not prove stability: 21% of single-trigger avalanches are released by a non-first skier hitting a shallower trigger point, and a 200-ft-wide slab propagating onto buried surface hoar sweeps flanking tree islands into fatal trauma gullies.
+- **PROOF:** In the Feb 19, 2012 Tunnel Creek avalanche (NWAC Preliminary Report), 6 of 15 expert skiers descended a 42-degree meadow and waited in skier's-left trees before the 7th skier triggered a 32-inch x 200-ft slab on surface hoar over crust, sweeping 4 people 2,400 vertical feet and killing 3 by trauma. ([source](http://media.nwac.us.s3.amazonaws.com/media/filer_public/7c/cb/7ccb60b3-2ef9-4251-b7ac-fe770085a68b/preliminary_tunnel_creek_avalanche_accident_2-19-2012.pdf))
+
+### `SURV-248` — hypothermia_rescue_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER interpret a cold-exposed victim shedding clothes or claiming to feel hot as recovery or deliberate non-emergency behavior.
+- **WHEN:** When a cold-exposed traveler exhibits delirium, combativeness, or begins stripping layers even near or slightly above 0 degrees C.
+- **WHY:** Prolonged peripheral vasoconstriction fails into terminal vasomotor paralysis, rushing warm core blood to cold skin and creating a deceptive burning sensation; stripping accelerates core heat loss as the victim's last effort immediately preceding unconsciousness and death.
+- **PROOF:** Wedin, Vanggaard & Hirvonen (J Forensic Sci 1979, PMID 541627) analyzed 33 Swedish police cases of paradoxical undressing, documenting incidents even >0 degrees C, ethanol/drugs in 67% of males (mean BAC 0.16%) and 78% of females (mean BAC 0.18%), extremity purple spots, pulmonary edema, and gastric hemorrhages. ([source](https://pubmed.ncbi.nlm.nih.gov/541627/))
+
+## Tier A — Empirical Failure Modes & Postmortems (52)
 
 ### `SURV-201` — chargeback_bonding_overlap (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume ATOL, ABTA, or statutory travel-bonding schemes shield your merchant acquirer from cardholder chargeback exposure on credit-card bookings
@@ -510,6 +612,24 @@
 - **WHEN:** When entering outdoor lakes, streams, or cold pools at high altitude or cool temperatures without sustained vigorous activity.
 - **WHY:** Water conducts heat several hundred times faster than air, so even 87°F water cools a passive body faster than 70°F air (where heat loss roughly equals ~75 W generation); colder immersion rapidly induces peripheral vasoconstriction, loss of fine motor knot-tying ("fumbles"), and drunk-like cognitive failure ("mumbles").
 - **PROOF:** Water-vs-air thermal conductivity comparison (87°F pool water vs 70°F / 75 W air balance) and "stumbles, fumbles, mumbles" progression in Outdoors SE Q21366 ([source](https://outdoors.stackexchange.com/questions/21366/bathing-outdoors-in-low-temperature-high-altitude-environment))
+
+### `SURV-230` — cave_diving_guideline_navigation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT exhale to squeeze your chest forward through a tight cave restriction head-first when body-to-rock clearance is marginal.
+- **WHEN:** Negotiating narrow cave or wreck restrictions where clearance around shoulders, back-mounted cylinders, or hips approaches body thickness.
+- **WHY:** The widest cross-section of an equipped diver is the pelvis and cylinder base rather than the chest; dumping lung volume to advance the chest traps the wider hips ahead and prevents lung re-expansion to draw the next breath.
+- **PROOF:** Sheck Exley's Blueprint for Survival (NSS-CDS, p. 35) warns that because a diver's profile widens like a wedge from head to pelvis and tank base, exhaling to slip the ribcage through can wedge the hips and leave the diver unable to inhale, while pulling a stuck diver forward risks tearing loose life-support gear or worsening entrapment. ([source](https://nsscds.org/wp-content/uploads/2018/05/Blueprint-for-Survival.pdf))
+
+### `SURV-240` — group_leadership_dynamics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER dismiss subtle status signaling or bravado when a mixed-gender party with basic awareness evaluates an exposed slope.
+- **WHEN:** When a mixed-gender recreational party lacking formal avalanche training debates entering a steep or posted-hazard line.
+- **WHY:** The gender-acceptance heuristic pushes marginally aware male travelers to accept significantly higher objective hazard to win respect, even while female group members statistically avoid the highest-exposure groupings.
+- **PROOF:** McCammon (Avalanche News No. 68, 2004) compared 109 mixed-gender vs 371 all-male US avalanche accidents (1,355 individuals), finding significantly higher hazard exposure in mixed-gender aware parties despite women having a slightly lower overall catch rate. ([source](https://canyonguidesinternational.org/wp-content/uploads/2026/03/heuristic-traps.pdf))
+
+### `SURV-243` — snowpack_terrain_mechanics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a buried surface hoar layer as permanently healed simply because it failed to react under earlier thin crusts.
+- **WHEN:** When cold temperatures follow a >24-inch storm with strengthening winds over previously unreactive crust-capped surface hoar.
+- **WHY:** Increasing cohesive storm-slab thickness and cold temperatures slow stabilization while supplying enough dynamic skier load to punch through thin crusts and propagate fractures across brittle buried surface hoar over hundreds of feet.
+- **PROOF:** NWAC's Feb 18-19, 2012 Stevens Pass snowpack analysis documented buried surface hoar (82-86 cm deep) previously unreactive due to burial by several thin crusts stepping down into a 32-inch x 200-ft fatal Tunnel Creek slide after 26 inches of new snow at 21-26 degrees F. ([source](http://media.nwac.us.s3.amazonaws.com/media/filer_public/7c/cb/7ccb60b3-2ef9-4251-b7ac-fe770085a68b/preliminary_tunnel_creek_avalanche_accident_2-19-2012.pdf))
 
 ### `SURV-051` — search_and_rescue_navigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT substitute what3words for latitude/longitude in vertical terrain or when spatial hierarchy and open offline decoding are required
@@ -582,6 +702,12 @@
 - **WHEN:** When a guide or expedition leader in the Death Zone makes counter-factual equipment assertions or talks self-turning clients back upward.
 - **WHY:** High-altitude hypoxia impairs a leader's own judgment (e.g., insisting full O2 cylinders are empty or coaxing turning clients back up), while commercial client norms suppress peer intervention, turning a single guide's cognitive impairment into a cascading multi-victim rescue collapse.
 - **PROOF:** 1996 Everest retrospective (National Geographic, 2026): Rob Hall persuaded turning clients Frank Fischbeck and Doug Hansen back upward and waited until 16:00 for Hansen; at the South Summit, hypoxic guide Andy Harris insisted full O2 bottles were empty while client Jon Krakauer deferred because clients lacked agency—Hall, Hansen, and Harris all died. ([source](https://www.nationalgeographic.com/adventure/article/into-thin-air-john-krakauer-mount-everest-anniversary))
+
+### `SURV-234` — hyperbaric_diving_physiology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT extrapolate NOAA's 2025 extended 480-minute CNS oxygen exposure guideline upward above pO2 = 1.3 bar or into high-workload phases.
+- **WHEN:** Planning multi-hour CCR decompression dives or using elevated pO2 setpoints (>1.3 bar) under cold thermal stress or elevated swimming workloads.
+- **WHY:** The 480-minute/24-hour tolerance holds exclusively at stable 1.3 bar when CO2 retention is prevented and decompression respiratory minute volume stays below 22.5 L/min; extrapolating those durations toward 1.6 bar enters uncharacterized, nonlinear seizure kinetics.
+- **PROOF:** As detailed in the Oct 2025 review of Hoyt et al. (2025), NOAA replaced its 1991 1.3-bar limit (180 min/dive, 210 min/day) with 240 min active plus 240 min resting decompression (strictly defined as respiratory minute volume < 22.5 L/min, totaling 480 min/24 h), explicitly barring upward extrapolation toward 1.6 bar and noting the historical 1991 "CNS clock" lacked solid physiological grounding. ([source](https://www.dekoblog.ch/post/the-new-noaa-guideline-on-cns-oxygen-toxicity-for-rebreather-diving))
 
 ### `SURV-052` — wildlife_conflict_safety (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER let yourself be taken to the ground or waste effort yanking free an arm latched by an attacking dog instead of counter-attacking.
@@ -756,6 +882,18 @@
 - **WHEN:** When a multi-team expedition encounters un-fixed technical pitches above high camp where bottled oxygen duration is strictly bounded.
 - **WHY:** Standing motionless in sub-zero queues burns fixed supplemental O2 reserves and daylight margin before reaching the summit ridge, so clinging to the original clock or pressing past the 14:00 cutoff pushes exhausted climbers into the Death Zone during afternoon jet-stream pressure drops.
 - **PROOF:** 1996 Mount Everest Disaster (10–11 May 1996): unfixed ropes at the Balcony (~8,400 m) and Hillary Step (8,749–8,790 m) stalled 33 climbers for ~1 hour; Scott Fischer summited at ~15:45 and Rob Hall stayed past 16:00 despite a 14:00 turnaround rule, leaving 8 dead in a -40 °C, 110 km/h whiteout with a ~14 hPa pressure plunge. ([source](https://mountaineer.fi/articles/1996-everest-disaster-into-thin-air/))
+
+### `SURV-245` — snowpack_terrain_mechanics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER judge avalanche survivability by short vertical drop alone when a slope terminates abruptly on a flat bench or creek bed.
+- **WHEN:** When skiing 33-38 degree slopes with an abrupt slope-angle transition to a flat bench above buried early-winter facets.
+- **WHY:** Even a short 100-180 vertical-foot slide decelerating abruptly on a flat bench piles entrained snow 4 to 9 feet deep, turning a small D2 release into a deep, non-survivable burial, especially when skiing solo or making a second run beside prior tracks.
+- **PROOF:** In CAIC's March 7, 2026 Boss Basin fatal report (Vail Pass, 33-36 degree slope, 180 ft vertical fall), a second-run hard slab stepped down to basal facets and piled 4-9 ft deep on a flat bench, killing a solo skier carrying two switched-off beacons (solo skiers = 23% of CO deaths 2020-25). ([source](https://thenextsummit.org/caic-report-details-first-fatal-avalanche-of-season/))
+
+### `SURV-247` — high_altitude_mountaineering (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT discount hypoxic cognitive impairment or assume uncoordinated death-zone rescues remain localized to one victim.
+- **WHEN:** When climbers attempt prolonged static rescues or unroped maneuvers above 8,000 meters after losing fixed lines.
+- **WHY:** Severe hypoxia degrades psychomotor control, judgment, and memory while stationary rescue work in an active icefall zone keeps rescuers beneath recurring serac releases; moving one incapacitated climber at 8,200m+ frequently pulls rescuers into secondary fatal falls or icefalls.
+- **PROOF:** In K2's 2008 disaster (AAJ Vol. 55 No. 362), Jehan Baig fell while assisting with Dren Mandic's body before the main serac event, and Gerard McDonnell spent >=3 hours at ~8,200m trying to free 3 entangled climbers before a subsequent serac fall killed them; 4 of 11 dead were Pakistani/Nepali workers. ([source](https://americanalpineclub.org/publications/aaj/buried-by-the-mountain-the-time-has-come/))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (2)
 

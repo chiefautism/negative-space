@@ -1,9 +1,9 @@
-# Immigration, Visas & Global Taxes (`84` walls · `0` code-provable [0.0%] · `84` informal-only · `31` Diamond S3)
+# Immigration, Visas & Global Taxes (`93` walls · `0` code-provable [0.0%] · `93` informal-only · `35` Diamond S3)
 
 > Substantial presence, PFIC/FATCA/exit-tax traps, Schengen 90/180 & PE  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (72)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (78)
 
 ### `TAX-003` — citizenship_and_expatriation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume that accepting a policy-level position in a foreign government is shielded by the State Department's automatic presumption of intent to retain US citizenship.
@@ -148,6 +148,18 @@
 - **WHEN:** A US taxpayer with a EUR or GBP residential mortgage remortgages for a better rate or pays off principal after the US dollar strengthens.
 - **WHY:** US tax law decouples the loan from the house: refinancing extinguishes the old debt in a closed taxable event taxed as ordinary income that § 121 cannot exclude and foreign tax credits cannot offset, whereas currency losses on a personal residence are barred by § 988's individual carve-out and § 165(c).
 - **PROOF:** Quijano v. United States, 93 F.3d 26 (1st Cir. 1996) & IRS Rev. Rul. 90-79: a EUR 400,000 mortgage taken at $1.20/EUR ($480k) and refinanced at $1.05/EUR ($420k) triggers $60,000 taxable ordinary phantom gain while personal-mortgage currency losses remain non-deductible under § 165(c). ([source](https://janushermes.com/blog/paying-off-foreign-mortgage-currency-gain-us-tax))
+
+### `TAX-118` — fbar_recalculation_backfire (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER challenge an IRS willful FBAR balance-calculation methodology on appeal without first modeling whether the statutory violation-date balance exceeds the IRS's original figure.
+- **WHEN:** When appealing or seeking remand of an IRS willful FBAR assessment based on an IRS methodological error in selecting account valuation dates.
+- **WHY:** Under 31 U.S.C. §5321(a)(5)(C)-(D), the statutory base is 50% of the balance 'at the time of the violation' (the FBAR filing deadline); forcing a remand to correct an IRS error of using highest annual balances can yield a higher recalculated penalty if account balances peaked around the June 30 / filing-date snapshot, while Eighth Amendment relief only trims extreme outlier small accounts.
+- **PROOF:** Per the DOJ Solicitor General 28 U.S.C. 530D letter in United States v. Schwarzbaum, 127 F.4th 259 (11th Cir. 2025) (Apr. 22, 2025), when the Eleventh Circuit remanded to recalculate 2007–2009 penalties using violation-date balances rather than highest annual balances, the IRS recalculation jumped 7.7% from $12,555,813 to $13,521,328, and the court cut only $300,000 ($100k × 3 yrs) on one small Swiss account. ([source](https://www.justice.gov/oip/media/1397701/dl?inline))
+
+### `TAX-122` — form_3520_6677_penalties (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER extrapolate Farhy or Mukhi Form 5471 assessment defenses to Form 3520 or Form 3520-A foreign trust, pension, or foreign gift penalties under IRC §6677.
+- **WHEN:** When a US person transfers assets to, receives distributions from, or holds grantor/beneficiary interests in a foreign trust or non-US pension wrapper.
+- **WHY:** Unlike IRC §6038(b), IRC §6677 explicitly authorizes the IRS to assess and collect Form 3520/3520-A penalties directly as an assessable tax without deficiency procedures, enabling immediate multi-million-dollar administrative collection even where Form 5471 penalties were temporarily stayed in the same Tax Court proceeding.
+- **PROOF:** In Mukhi v. Commissioner (U.S. Tax Court, Apr. & Nov. 2024), even as the Tax Court blocked administrative assessment of $120,000 in §6038(b) Form 5471 penalties pending Eighth Circuit appeal, it simultaneously upheld multi-million-dollar Form 3520/3520-A foreign-trust penalties under IRC §6677's explicit assessment grant. ([source](https://hntaxlaw.com/court-upholds-form-3520-and-form-3520-a-penalties/))
 
 ### `TAX-016` — evisa_overstay_enforcement (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT appear at Russian migration offices or court for an e-visa overstay without a paid official translator, DO NOT contest the charge at the initial hearing, and DO NOT pay the fine without obtaining all three Sberbank receipts.
@@ -425,6 +437,30 @@
 - **WHY:** Under the OECD 2025 Commentary, crossing the 50% working-time threshold over 12 months turns a personal residence into a potential fixed-place PE whenever any commercial reason—even non-revenue strategic presence near local clients or suppliers—supports the location.
 - **PROOF:** 2025 Update to the OECD Model Tax Convention Commentary on Art. 5: <50% total working time in any 12-month period avoids fixed-place PE, while ≥50% triggers a commercial-reason inquiry (local customers, suppliers, or management) exposing profits to local corporate tax and transfer-pricing filings. ([source](https://borgentax.com/blog/oecd-updated-guidance-on-remote-working-in-cross-border-situations))
 
+### `TAX-117` — fbar_willful_recklessness (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on informal CPA advice to omit foreign financial accounts over $10,000 from FinCEN Form 114, file partial FBARs, or opt out of OVDI without litigation modeling.
+- **WHEN:** When a US citizen, green-card holder, or resident holds foreign accounts aggregating over $10,000 or evaluates opting out of an IRS offshore disclosure program.
+- **WHY:** Civil FBAR 'willfulness' under 31 U.S.C. §5321(a)(5)(C) includes objective recklessness even when CPAs gave bad advice; once found willful, penalties stack per unreported account per year at the greater of $100,000 (inflation-adjusted) or 50% of the account balance, turning multi-year omissions and partial filings into multi-million-dollar judgments.
+- **PROOF:** In United States v. Schwarzbaum, 127 F.4th 259 (11th Cir. 2025) (Journal of Accountancy, Aug. 1, 2025), after CPAs wrongly advised that 11 Swiss and 2 Costa Rican accounts needed no reporting and Schwarzbaum opted out of the 2010 OVDI, the IRS assessed $35.4M (mitigated to $13.7M) for reckless willfulness in 2007–2009 and courts upheld $12.25M+ even after vacating $300k on accounts holding $13,487–$15,809. ([source](https://www.journalofaccountancy.com/issues/2025/aug/eleventh-circuit-finds-some-fbar-penalties-are-excessive/))
+
+### `TAX-119` — fbar_eighth_amendment_split (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume the Eighth Amendment Excessive Fines Clause shields multi-million-dollar willful FBAR penalties outside the Eleventh Circuit or on large-balance accounts.
+- **WHEN:** When litigating willful FBAR assessments exceeding underlying account balances or evaluating venue-specific constitutional defenses.
+- **WHY:** Circuit precedent is split: the First Circuit in Toth classified civil willful FBAR penalties as remedial liquidated damages immune from Eighth Amendment proportionality review (cert. denied over Justice Gorsuch's dissent), while the Eleventh Circuit in Schwarzbaum applied Bajakajian yet still affirmed $12.25M+ on six- and seven-figure accounts.
+- **PROOF:** In United States v. Toth, 33 F.4th 1 (1st Cir. 2022), cert. denied 143 S. Ct. 552 (2023), the First Circuit upheld a 50% willful FBAR penalty plus ~$1M in late fees and interest on a $4.3M foreign account as non-punitive 'remedial' damages exempt from the Eighth Amendment—creating a direct circuit split with Schwarzbaum, 127 F.4th 259 (11th Cir. 2025). ([source](https://www.millercanfield.com/resources-FBAR-penalty.html))
+
+### `TAX-120` — fbar_streamlined_and_vdp_traps (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER submit a Streamlined non-willful certification (Form 14653/14654) once any IRS civil exam is open or where reckless facts exist, nor concede per-account non-willful stacking.
+- **WHEN:** When choosing between Delinquent FBAR, Streamlined Foreign/Domestic Offshore, and Criminal Investigation Voluntary Disclosure Practice for unfiled foreign accounts.
+- **WHY:** Bittner caps non-willful penalties per annual FBAR rather than per account, but willful penalties still stack per account/year and Pub. 5569 confirms penalties can exceed account balances; any open IRS civil exam (even unrelated) bars Streamlined relief, and signing a false non-willful Form 14653/14654 triggers criminal-exposure or VDP fraud/multi-year offshore penalties.
+- **PROOF:** In Bittner v. United States, 598 U.S. 85 (Feb. 28, 2023), the Supreme Court struck down $2.72M in per-account penalties across 272 accounts; per Blue Cloud CPA 2026 review of 31 C.F.R. §1010.821 and IRS VDP updates, post-Jan. 17, 2025 caps are $16,536/report (non-willful) vs $165,353 or 50% per account/year (willful), and VDP imposes 75% §6663 fraud penalties (or post-Mar. 31, 2027 20%/25% tax + 5%/yr offshore penalty). ([source](https://bluecloudcpa.com/guides/fbar-penalties-decision-tree-delinquent-streamlined-vdp))
+
+### `TAX-121` — form_5471_assessment_authority (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on the Tax Court's 2023 Farhy v. Commissioner ruling to skip Form 5471 filings or assume the IRS lacks administrative assessment power for §6038(b) penalties.
+- **WHEN:** When a US person owns >10% or controls a foreign corporation (CFC) and faces late or incomplete Form 5471 filings or IRS CP15/penalty notices.
+- **WHY:** Missing Form 5471 triggers $10,000 per foreign corporation per year plus up to $50,000 in continuation penalties ($10,000 per 30 days post-notice); two appellate circuits (D.C. Cir. in Farhy and 2d Cir. in Safdieh) have overturned the Tax Court's brief bar on administrative assessment, restoring immediate IRS levy and lien powers.
+- **PROOF:** After the D.C. Circuit reversed Farhy v. Commissioner (160 T.C. No. 6, 2023) in 2024, the Second Circuit in Safdieh v. Commissioner, No. 25-501 (Feb. 27, 2026) likewise held the IRS may administratively assess §6038(b) Form 5471 penalties ($10,000 per corp/year + up to $50,000 continuation), leaving Mukhi's $120,000 Tax Court relief isolated to undecided circuits. ([source](https://optimizetax.io/blog/form-5471-penalties/))
+
 ### `TAX-012` — dual_citizenship_passports (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT present your origin country's passport (Country A) at airline check-in as proof of destination admissibility for Country B, and DO NOT present Country B's passport to Country A's exit immigration.
 - **WHEN:** Flying internationally between two countries (A and B) where you hold dual citizenship recognized by both states with matching names on both passports.
@@ -437,13 +473,25 @@
 - **WHY:** Exit immigration and boarding gates in Country A verify that your ticket matches your Country A passport; booking under Country B's name creates a name mismatch at exit and boarding, whereas booking under Country A's name lets you clear A's exit/gate and show both A (ticket match) and B (entry authority) at check-in.
 - **PROOF:** Dual-citizenship mismatched-name ticketing, gate check, and exit-immigration procedure. ([source](https://travel.stackexchange.com/a/52101))
 
-## Tier A — Empirical Failure Modes & Postmortems (9)
+## Tier A — Empirical Failure Modes & Postmortems (11)
 
 ### `TAX-093` — dutch_permit_renewal_income (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT quit your salaried day job right after unlocking Dutch labor-market freedom at year 3 if a residence permit renewal falls within the next 18 months.
 - **WHEN:** When renewing a Dutch residence permit shortly after transitioning from Kennismigrant status (post-3-year rule) to full-time self-employment.
 - **WHY:** Permit renewal requires proving sustainable net monthly norm income for yourself and dependents; during the first ~18 months after gaining labor-market freedom, proving sufficient support from self-employment earnings is tricky, whereas an employment contract valid at least one year into the future meeting the norm income cleanly satisfies renewal.
 - **PROOF:** Expatriates.SE Q&A "Combining freelance work with Kennismigrant work permit in Netherlands" (Dutch immigration attorney Jeremy Bierbach, LLM renewal guidance) ([source](https://expatriates.stackexchange.com/questions/160/combining-freelance-work-with-kennismigrant-work-permit-in-netherlands))
+
+### `TAX-124` — customs_fca_treble_damages_qui_tam (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat Harmonized Tariff Schedule (HTS) classification or AD/CVD omission as bounded administrative exposure under 19 U.S.C. § 1592
+- **WHEN:** Filing customs entry summaries for imports in product categories or origin countries covered by active Commerce AD/CVD orders
+- **WHY:** Each misclassified entry summary constitutes a separate reverse false claim actionable by domestic competitors or insiders, multiplying unpaid duties by 3x plus per-entry civil penalties far exceeding the underlying tariff value without Tariff Act preemption.
+- **PROOF:** In United States ex rel. Island Industries, Inc. v. Sigma Corp. (9th Cir., June 2025, No. 22-55063), a competitor whistleblower brought a False Claims Act suit over 205 entry summaries misclassifying Chinese butt-weld pipe fittings as "steel couplings" to avoid 182.9% antidumping duties; the Ninth Circuit affirmed $24.2M trebled damages (on ~$8.4M/$8M unpaid duties) plus $1.8M civil penalties (>$26M total), holding § 1592 and § 1582 do not bar qui tam FCA suits. ([source](https://www.millerchevalier.com/publication/ninth-circuit-upholds-false-claims-act-judgment-against-importer-customs-violations))
+
+### `TAX-125` — customs_fca_subjective_scienter_and_criminal_predicates (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on post-hoc "objectively reasonable" HTS interpretations or CBP entry liquidation to defeat False Claims Act tariff-fraud liability
+- **WHEN:** Maintaining legacy duty-saving HTS codes after intervening CBP rulings, Commerce scope notices, or internal doubts arise across liquidated entries
+- **WHY:** Under SuperValu, private doubts or conscious failure to check longstanding AD/CVD orders satisfy FCA knowledge regardless of after-the-fact legal defenses, CBP liquidation does not extinguish past-due duty fraud, and post-import resale of savings can trigger money-laundering or RICO charges.
+- **PROOF:** Applying Schutte v. SuperValu Inc. (598 U.S. 739, 2023), the Ninth Circuit in Island Industries (2025) held FCA scienter turns on subjective belief and deliberate ignorance (Sigma's import VP never checked the 1992 China Order or Sprink Ruling), rejected liquidation as a defense, and Legal 500 notes customs false-entry statutes are predicate offenses for criminal smuggling, money laundering, and RICO. ([source](https://www.legal500.com/intelligence/united-states/criminal-law/how-a-customs-error-becomes-a-fraud-case))
 
 ### `TAX-062` — consular_and_civil_documentation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT book a US consular birth/passport appointment at Tel Aviv or Haifa if you live in Jerusalem or Judea/Samaria, and do not bring a mobile phone into the compound.
@@ -493,7 +541,7 @@
 - **WHY:** Misrad haPnim can easily print the English translation at issuance but will omit it unless explicitly requested, and the US consular process cannot proceed without that English translation.
 - **PROOF:** Israeli Ministry of Interior (Misrad haPnim) bilingual birth certificate issuance requirement ([source](https://expatriates.stackexchange.com/a/75))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (3)
+## Tier B — Behavioral, Cognitive & Social Mechanics (4)
 
 ### `TAX-069` — border_inspection_risk (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT fly to a US port of entry intending to trigger a harmless airport denial of entry (such as telling CBP you are likely to overstay) as an escape from coerced family travel.
@@ -506,6 +554,12 @@
 - **WHEN:** Crossing borders with language barriers while conserving blank passport pages needed for full-page visa stickers (e.g., Armenia, India, Vietnam).
 - **WHY:** Immigration officers under language or time pressure default to stamping clean blank pages instead of partially used pages, permanently consuming scarce full pages; a Post-it anchored on the inner spine edge is easily flipped aside and stamped underneath, whereas an outer-edge-anchored "Reserved for Visa" Post-it or elastic band over unused pages blocks casual mis-stamping.
 - **PROOF:** Traveler passport-page preservation methods tested across Turkey, Taiwan, and Russian/English-speaking borders for Armenia/India/Vietnam visa space. ([source](https://travel.stackexchange.com/a/5394))
+
+### `TAX-123` — ofac_usd_correspondent_clearing_nexus (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER denominate or settle cross-border contracts between non-U.S. entities in U.S. dollars without full OFAC SDN and 50% Rule clearance
+- **WHEN:** Structuring offshore B2B trade invoices, treasury sweeps, or correspondent payments between non-U.S. counterparties in USD
+- **WHY:** Clearing USD payments routes settlement legs through U.S. correspondent banks, triggering U.S. sanctions jurisdiction over entirely foreign transactions and causing immediate interdiction and freezing of funds mid-wire.
+- **PROOF:** Per OFAC enforcement and jurisdictional guidance summarized by Sardine, any USD-denominated payment between non-U.S. firms with zero U.S. offices clears through U.S. correspondent banking networks, bringing the transaction within OFAC's strict-liability reach and forcing immediate fund blocking if any party is >=50% SDN-owned. ([source](https://www.sardine.ai/learn/office-of-foreign-assets-control-ofac))
 
 ### `TAX-070` — consular_and_civil_documentation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT list a foreign residential address or a temporary hotel address when requesting a White House tour through Congress while living abroad.

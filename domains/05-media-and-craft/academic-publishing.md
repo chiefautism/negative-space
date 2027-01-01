@@ -1,9 +1,9 @@
-# Academic Research & Peer Review (`86` walls · `16` code-provable [18.6%] · `70` informal-only · `18` Diamond S3)
+# Academic Research & Peer Review (`88` walls · `16` code-provable [18.2%] · `72` informal-only · `19` Diamond S3)
 
 > HARKing, predatory journals, salami slicing, paper mills & replication crises  
 > Pillar: [Media, Communication & Craft](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (39)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (41)
 
 ### `ACAD-095` — statistical_inference_hypothesis_testing (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER equate a p < 0.05 significance threshold with a 5% false-positive rate in published findings or rely on it for low-prior hypotheses.
@@ -70,6 +70,12 @@
 - **WHEN:** Multiple independent observational cohorts replicate an unexpected negative correlation between a chronic exposure (e.g., smoking) and an acute diagnosis, prompting biological-protection hypotheses.
 - **WHY:** Chronic exposure itself masks acute prodromal symptoms—smokers attributing a mild cough to smoking seek fewer diagnostic tests—so repeated non-randomized cohorts faithfully reproduce the exact same ascertainment artifact unless tested against a non-symptomatic proxy (snus) or representative sampling.
 - **PROOF:** Peña / Tobrisk-CoV Consortium (2022, Springer Nature) tested nicotine's supposed protection against COVID-19 using Finnish population surveys comparing cigarettes against smokeless snus (high nicotine, no combustion): while pre-vaccination daily smokers showed lower observed COVID-19 risk, snus users had a 68% higher risk of COVID-19 than non-users, refuting nicotine protection. ([source](https://communities.springernature.com/posts/the-covid-19-smoking-paradox-an-unsolved-puzzle))
+
+### `ACAD-161` — forensic_methodology_validation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat closed-set matching studies as empirical proof of a forensic method's false-positive error rate
+- **WHEN:** When validating subjective feature-comparison disciplines (firearms, toolmarks, or bitemarks) using test kits where every questioned item has a known source in the reference set
+- **WHY:** When examiners infer or know that every questioned specimen matches one of the supplied standards, process-of-elimination matching artificially suppresses inconclusive and false-positive errors by two orders of magnitude relative to real-world open-set casework where the true source may be absent.
+- **PROOF:** PCAST 2016 Report Table 2: across four closed-set firearms studies (Brundage 1998, Hamby 2009, Fadul 2013, Stroman 2014), 10,230 comparisons yielded only 2 false positives and 23 inconclusives, whereas the open-set 2014 Ames Laboratory black-box study (218 AFTE examiners, 2,178 different-source comparisons) measured a 1 in 66 false-positive rate (upper 95% bound 1 in 46) and 33.7% inconclusives—roughly 100-fold higher. ([source](https://obamawhitehouse.archives.gov/blog/2016/09/20/pcast-releases-report-forensic-science-criminal-courts))
 
 ### `ACAD-133` — spreadsheet_data_forensics (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER trust an .xlsx dataset's visible row sort order without unzipping the workbook and auditing xl/calcChain.xml formula evaluation order.
@@ -196,6 +202,12 @@
 - **WHEN:** A lab acquires established cell lines from peers or cites foundational cell-culture literature published years after STR authentication standards were introduced.
 - **WHY:** Fast-growing cross-contaminants like HeLa silently overgrow stocks, while unflagged primary papers remain unlabelled after unmasking—so downstream researchers unknowingly compare identical clones against themselves or import misattributed tissue findings across non-biomedical fields incapable of spotting culture errors.
 - **PROOF:** Horbach & Halffman (2017, PLOS ONE 12(10):e0186281) tracked 451 unauthenticated ICLAC cell lines across 32,755 primary papers (57% published since 2000; 58 in Feb 2017; >36% US) cited by >500,000 secondary papers (>40,000 in 2016 alone, spilling into psychiatry and engineering), finding 20/22 post-2001 ALVA-31 papers kept using it after it was proved to be PC-3 (including comparing ALVA-31 vs PC-3 as "distinct" types) and 13/15 recent papers on thymic F2-4E5/P1-1A3 lines still treated liver carcinoma as thymus. ([source](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0186281))
+
+### `ACAD-162` — forensic_methodology_validation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT conceal empirical false-association rates behind disclaimers that a method cannot yield "personal identification"
+- **WHEN:** When an expert witness testifies that questioned and known samples are "microscopically indistinguishable" while claiming mismatches are a "limitation of the science" rather than errors
+- **WHY:** Reframing false associations as mere "limitations" while omitting measured false-association frequencies lets prosecution experts imply strong probative weight without providing jurors any empirical probability of coincidental match.
+- **PROOF:** PCAST 2016 critique of DOJ's 2016 hair-examination supporting document and the 2002 FBI mitochondrial DNA study of 170 hair cases: in 9 of 80 cases (11%, or ~1 in 9) where FBI examiners declared hairs microscopically indistinguishable, mtDNA proved they originated from different individuals. ([source](https://obamawhitehouse.archives.gov/blog/2016/09/20/pcast-releases-report-forensic-science-criminal-courts))
 
 ### `ACAD-105` — scientific_data_forensics_digit_analysis (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT vet suspect quantitative papers solely on theoretical biological plausibility while skipping terminal-digit distribution checks on decimal measurements.

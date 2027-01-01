@@ -1,9 +1,9 @@
-# Logic, Epistemology & Reasoning (`54` walls · `32` code-provable [59.3%] · `22` informal-only · `15` Diamond S3)
+# Logic, Epistemology & Reasoning (`65` walls · `32` code-provable [49.2%] · `33` informal-only · `22` Diamond S3)
 
 > Chesterton's fence, map-territory, motte-and-bailey & McNamara fallacy  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (28)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
 
 ### `LOGIC-048` — multi_factor_simpson_reversal (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** DO NOT assume adding extra covariates to a statistical model converges monotonically toward the true causal sign of an explanatory variable.
@@ -58,6 +58,36 @@
 - **WHEN:** Reviewers or authors propose replacing p-values with Bayes factors or confirming an exploratory finding via a modified "conceptual replication" using different measures or conditions.
 - **WHY:** Unlike exact replications, conceptual replications impose no binding constraint to keep the same exclusion rules, covariates, or dependent variables across studies, while Bayesian priors introduce additional subjective parameters that expand rather than shrink the analyst's searchable hypothesis space.
 - **PROOF:** Simmons, Nelson & Simonsohn (2011, "Nonsolutions", p. 1365) explicitly show Bayesian modeling adds prior-distribution choices and a second suite of tests alongside frequentist ones, and demonstrate via their own Studies 1 and 2 how "conceptual replication" let them switch outcomes from subjective age ("Hot Potato", p=.033) to birth date ("When I'm Sixty-Four", p=.040) while dropping measures that failed (p=.168). ([source](https://dmg5c1valy4me.cloudfront.net/wp-content/uploads/2020/09/08145800/simmons-nelson-simonsohn-false_positive_statistics-psycholsci2011.pdf))
+
+### `LOGIC-124` — interrogation_mechanics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use "bluff" claims about unanalyzed physical, video, or log evidence expecting only guilty targets to capitulate
+- **WHEN:** When an investigator implies that pending lab tests, audit logs, or camera footage will objectively resolve guilt if the suspect confesses now
+- **WHY:** Unlike guilty actors, innocent targets treat future objective review as a guaranteed rescue mechanism; the bluff removes perceived long-term risk and makes immediate false compliance appear to be the fastest escape from acute interrogation stress.
+- **PROOF:** In three experiments by Perillo & Kassin (2011) cited in Kassin (2012), innocent participants falsely confessed at substantially higher rates when told keystrokes or surveillance video had been recorded for later review, explaining that the bluff implied eventual exoneration. ([source](https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf))
+
+### `LOGIC-125` — interrogation_mechanics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy moral minimization themes—framing an act as accidental, provoked, or impulsive—as a "non-coercive" alternative to leniency bargains
+- **WHEN:** When an interviewer shifts from confronting a suspect to offering sympathetic excuses or face-saving motives for an alleged offense
+- **WHY:** Minimization operates via pragmatic implication: targets reliably infer reduced sentencing or immunity in exchange for admission, replicating the false-confession yield of explicit promises while remaining legally disguised as rapport-building.
+- **PROOF:** Kassin & McNall (1991) and Russano, Meissner, Narchet & Kassin (2005) cited in Kassin (2008) showed that minimization remarks lowered expected punishment to the same degree as explicit offers of leniency and sharply increased false confessions from innocent subjects. ([source](https://saulkassin.org/wp-content/uploads/2024/06/Kassin-2008-APS-CD.pdf))
+
+### `LOGIC-126` — evidence_contamination (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat accurate nonpublic crime details inside a confession as independent proof of the suspect's guilty knowledge
+- **WHEN:** When evaluating a retracted confession whose vivid narrative, sketches, or nonpublic crime-scene facts match physical evidence
+- **WHY:** Without start-to-finish uncontaminated transcripts, leading questions, crime-scene photos, and coached rehearsals leak inside facts to innocent suspects, producing "Hollywood production" narratives that masquerade as dependent corroboration.
+- **PROOF:** Garrett (2010) found 36 of 38 Innocence Project DNA-exonerated false confessions contained accurate nonpublic crime facts leaked during questioning (e.g., Barry Laughman, imprisoned 16 years), and Appleby, Hasel & Kassin (2011) showed 100% of 20 false confessions contained rich visual/spatial/victim details and 80% stated motives. ([source](https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf))
+
+### `LOGIC-127` — corroboration_inflation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER disclose a suspect's confession or accusation status to forensic lab examiners, eyewitnesses, or alibi witnesses before independent testing and recall
+- **WHEN:** When sequencing forensic pattern analysis (prints, DNA mixtures, handwriting, polygraphs), witness lineups, or alibi interviews after an interrogation admission
+- **WHY:** Knowledge of a confession induces top-down forensic confirmation bias in ambiguous judgments and flips lay witnesses and alibis—manufacturing "corroboration inflation" that destroys the evidentiary independence assumed by pretrial corroboration and appellate harmless-error rules.
+- **PROOF:** Kassin, Bogart & Kerner (2012) analyzed 241 DNA exonerations and found 78% of false-confession cases had additional errors (63% invalid forensics, 29% mistaken eyewitnesses, 19% informants; confession obtained first in 65% of multi-error cases); Hasel & Kassin (2009) showed 61% of witnesses altered lineup IDs when told another person confessed, and Dror & Charlton (2006) documented 17% fingerprint judgment reversals. ([source](https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf))
+
+### `LOGIC-128` — judicial_cognition (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on judicial limiting instructions, juror skepticism, or even post-hoc DNA exclusions to neutralize an admitted coerced confession
+- **WHEN:** When assessing whether an improperly obtained or coerced confession can be weighed neutrally by fact-finders or deemed "harmless error" on appeal
+- **WHY:** Human cognition treats statements against self-interest as Spinozan default truth and commits correspondence bias, making confessions functionally un-discountable even by trained judges and prompting prosecutors to fabricate ad-hoc narratives around exculpatory DNA.
+- **PROOF:** Wallace & Kassin (2012) tested 132 judges across three states: despite ruling a 15-hour screamed/gun-waved confession involuntary (only 29% admissible vs. 84% low-pressure), weak-evidence conviction votes jumped from 17% (no confession) to 69% (high-pressure); Appleby & Kassin (2011) showed community conviction votes rose from 14% to 45% when prosecutors invented theories reconciling confessions with excluding DNA (as in the 1989 Central Park Five and Bruce Godschalk cases). ([source](https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf))
 
 ### `LOGIC-112` — experimental_metrology (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER validate an anomalous physics timing result by re-running with a different beam pulse profile through the exact same unbypassed clock-distribution link.
@@ -167,13 +197,19 @@
 - **WHY:** In open cells, assuming zero O2/D2 gas recombination biases inferred excess power upward by up to 1.527 V * I while small residuals over input power fall inside calibration drift; without closed-system mass/energy balance and commensurate nuclear byproducts, chemical artifacts masquerade as nuclear output.
 - **PROOF:** U.S. DOE ERAB 1989 Report & 2004 LENR Review (ARPA-E 2021 summary): 13 of 18 surveyed experiments showed no excess heat, most positive claims used open cells, reported ~1 W heat lacked the ~10^12 atoms/s of 3He/4He/3H/n required by D-D branching ratios, and 2004 4He signals in 5/16 heat cells hovered near apparatus background. ([source](https://arpa-e.energy.gov/sites/default/files/migrated/2021LENR_workshop_Greco.pdf))
 
+### `LOGIC-122` — forensic_epistemology (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER use Reid-style behavioral deception cues or demeanor interviews to gatekeep guilt or trigger accusatory interrogation
+- **WHEN:** When screening suspects, interviewees, or employees in pre-accusatory interviews based on eye contact, posture, pauses, or fidgeting
+- **WHY:** Verbal and nonverbal anxiety cues touted by interrogation manuals have negligible diagnostic validity; training on them replaces calibrated base-rate judgment with illusory confidence, misclassifying truthful but anxious subjects for coercive interrogation.
+- **PROOF:** Kassin & Fong (1999), Meissner & Kassin (2002), and Hartwig & Bond's (2014) meta-analysis of 144 samples (9,380 speakers, 26,866 messages) reported in Kassin (2014) show lie-detection accuracy sits near 54% while Reid-trained observers become significantly less accurate, overconfident, and biased toward presuming guilt. ([source](https://saulkassin.org/wp-content/uploads/2024/06/Kassin-2014-PIBBS-review.pdf))
+
 ### `LOGIC-114` — foreground_modeling (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER claim discovery of a faint cosmological signal from a single-frequency sky patch by subtracting foregrounds estimated from external unpublished plots instead of in-band multi-frequency maps.
 - **WHEN:** When an astrophysical detector cannot directly measure the confounding foreground spectrum (such as polarized Galactic dust) inside its own observing band.
 - **WHY:** Thermal emission from magnetized dust grains produces curl-like B-mode polarization that mimics primordial gravitational waves identically at a single frequency; extrapolating low-dust assumptions from prior surveys or preliminary public slides systematically underestimates dust power in supposedly clean sky patches.
 - **PROOF:** BICEP2 / Keck Array & ESA Planck Joint Analysis (PRL Vol. 114 Issue 10, March 2015 & ESA Jan 30, 2015): BICEP2's March 17, 2014 inflation claim collapsed once Planck's 353 GHz polarized dust maps were cross-correlated with BICEP2's Southern-sky patch, leaving no conclusive evidence of primordial gravitational waves. ([source](https://www.esa.int/articles/about-us/directorates/science/planck/planck-gravitational-waves-remain-elusive))
 
-## Tier A — Empirical Failure Modes & Postmortems (22)
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `LOGIC-093` — formal_systems_incompleteness (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:lean4_math`)
 - **DON'T:** NEVER conflate Gödel's syntactic unprovability with semantic "unprovable truth" without separately specifying an intended interpretation and omega-consistency.
@@ -192,6 +228,18 @@
 - **WHEN:** When countering radical Cartesian dreaming, demon, or brain-in-a-vat skepticism about present-moment sensory experience.
 - **WHY:** Both arguments prove only that a language user cannot have always been deceived—because word correctness and shared reference require a common external world during language acquisition—leaving present-tense localized dreaming or hallucination completely unrefuted.
 - **PROOF:** Wittgenstein's Private Language Argument (Philosophical Investigations) and Semantic Externalism (Davidson, Putnam, Burge, Kripke) scope limit on Philosophy SE #24 ([source](https://philosophy.stackexchange.com/questions/24/how-does-one-know-one-is-not-dreaming))
+
+### `LOGIC-129` — procedural_transparency (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER record only the final confession recap or frame the camera solely on the suspect instead of an equal-focus full-session recording
+- **WHEN:** When designing custodial interview recording protocols or auditing recorded admissions for voluntariness and contamination
+- **WHY:** Suspect-focused framing creates an illusory dispositional attribution bias while omitting pre-confession minimization and fact-leakage—locking innocent confessors into hopeless trials or coerced guilty pleas that forfeit appellate review.
+- **PROOF:** Lassiter et al. (2002, 2007) cited in Kassin (2014) demonstrated that suspect-only camera angles obscure coercion and bias verdicts regardless of viewer expertise; Innocence Project data on 289 DNA exonerations in Kassin (2012) showed false confessors pled guilty at 25.97% vs. 3.78% for non-confessing exonerees, while Drizin & Leo (2004) found 81% of innocent confessors who went to trial were convicted. ([source](https://www.innocenceproject.org/wp-content/uploads/2016/05/Kassin-2012.pdf))
+
+### `LOGIC-132` — methodological_epistemology (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT cite Festinger's 1956 Seekers case as clean proof of universal post-disconfirmation proselytizing without auditing observer contamination and baseline behavior
+- **WHEN:** When modeling belief-perseverance interventions or citing single-case field studies to predict how real-world cults or communities react to failed forecasts
+- **WHY:** Covert participant-observers who validate group norms and omit pre-event baselines can co-produce the very proselytizing spike they claim to discover, inflating confidence in an N=1 observational claim.
+- **PROOF:** Atticus Li's archival audit of Festinger, Riecken & Schachter (1956) and Stone (2000) notes the Lake City study observed <12 core members (Oct 1954–Jan 1955) with covert researchers who voiced agreement, were treated as receiving confirmatory messages, and lacked baseline comparison against pre-Dec 21 press outreach. ([source](https://atticusli.com/replication-crisis/festinger-when-prophecy-fails/))
 
 ### `LOGIC-050` — federated_simpson_aggregation (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:ml_eval_repro`)
 - **DON'T:** NEVER rely on standard client-server parameter alignment or control-variate drift correction alone to aggregate federated learning models across Simpson's Paradox client distributions.
@@ -294,6 +342,24 @@
 - **WHEN:** When evaluating an existential claim that predicts concrete observable consequences (e.g., detectable signatures) that fail to appear under measurement.
 - **WHY:** When a hypothesis entails specific physical observables (such as radar returns from a flying sleigh) and targeted observation detects nothing, that is an informative negative observation against the hypothesis; rescuing it with ad-hoc invisibility claims violates Occam's Razor.
 - **PROOF:** Flying-sleigh radar-return negative observation vs. pixie-dust stealth ad-hoc rescue on Philosophy SE #60072 ([source](https://philosophy.stackexchange.com/questions/60072/when-is-absence-of-evidence-not-evidence-of-absence))
+
+### `LOGIC-123` — confirmation_bias (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow interviewers who already hold a guilt hypothesis to question suspects before blind evidence evaluation
+- **WHEN:** When an investigator enters an interview convinced a target is culpable and frames questions to extract an admission
+- **WHY:** Guilt-presumptive questioning triggers behavioral confirmation—aggressive interruptions and accusatory framing elicit hesitation, hostility, and defensive speech from innocent targets, manufacturing apparent proof of guilt on the resulting record.
+- **PROOF:** Kassin, Goldstein & Savitsky (2003), Hill et al. (2008), and Narchet et al. (2011) cited in Kassin (2014) demonstrated that interrogators randomly induced to presume guilt used more aggressive tactics that made truly innocent interviewees sound defensive, causing blind third-party raters to judge those innocents guilty. ([source](https://saulkassin.org/wp-content/uploads/2024/06/Kassin-2014-PIBBS-review.pdf))
+
+### `LOGIC-130` — groupthink_dynamics (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER interpret unanimous public endorsement inside a group meeting as genuine consensus without checking for private dissent and negative fantasies
+- **WHEN:** When team members nod unanimously in formal meetings yet express private doubts or cynicism in one-on-one hallway conversations afterward
+- **WHY:** Individuals withhold dissent due to "action anxiety" and imagined catastrophic retaliation ("negative fantasies"), causing the entire group to execute a plan nobody wants and subsequently erupt into blame-shifting ("phony conflict") once it fails.
+- **PROOF:** Jerry P. Harvey's Abilene Paradox analysis documents collective self-sabotage from mismanaged agreement—from a family enduring an unwanted 106-mile 104°F drive to Abilene, Texas, to Watergate conspirators testifying none saw valid purpose in the break-in, to a corporate team advancing a project every key member believed would bankrupt the firm. ([source](https://institutional-partnerships.unm.edu/Download_PDFS/details/The%20Abilene%20Paradox%20The%20Management%20Of%20Agreement/T61460451500))
+
+### `LOGIC-131` — cognitive_dissonance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expect public factual disconfirmation or external ridicule to dismantle a high-sunk-cost group belief surrounded by peer reinforcement
+- **WHEN:** When committed believers face unmistakable empirical falsification while embedded in a tight social support network after irreversible personal sacrifices
+- **WHY:** Admitting error at peak sunk cost inflicts unbearable identity dissonance; when fellow believers remain present to validate a post-hoc rationalization, external mockery acts as fuel that drives defensive proselytizing instead of recantation.
+- **PROOF:** In Festinger, Riecken & Schachter (1956) analyzed by the University of Sydney (2016), Dorothy Martin's ("Marian Keech") followers had sold homes, quit jobs, and discarded possessions for a Dec 21, 1954 alien flood rescue; when midnight passed empty, a 4:45 a.m. message reframed their vigil as having saved the world, triggering immediate press outreach and intensified conviction. ([source](https://theory-practice.sydney.edu.au/2016/08/leon-festinger-when-prophecy-fails-1956/))
 
 ### `LOGIC-115` — materials_characterization (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER attribute a sharp resistivity drop or partial magnetic levitation in a polycrystalline sintered sample to a new bulk phase without first isolating and testing phase-pure single crystals.

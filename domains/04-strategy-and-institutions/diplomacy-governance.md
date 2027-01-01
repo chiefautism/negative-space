@@ -1,9 +1,9 @@
-# Governance, Diplomacy & Institutions (`74` walls · `20` code-provable [27.0%] · `54` informal-only · `21` Diamond S3)
+# Governance, Diplomacy & Institutions (`80` walls · `20` code-provable [25.0%] · `60` informal-only · `22` Diamond S3)
 
 > Emergency-power capture, kleptocracy, sovereign defaults & voting traps  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (48)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (51)
 
 ### `GOV-042` — arrow_intransitive_all_cycle (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:lean4_math`)
 - **DON'T:** NEVER assume that dropping transitivity while preserving Arrow's remaining fairness axioms—even with voter indifference allowed—leaves partial global ranking structure intact
@@ -112,6 +112,12 @@
 - **WHEN:** When coalition burden-sharing fractures and alliance leaders pressure coalition-governed parliaments or assume falling domestic approval polls explain rigid national restrictions.
 - **WHY:** Delegation discretion tracks institutional veto points rather than public opinion: collective legislatures lock in risk-averse compromises across coalition changes, whereas unpopular executives under single-person delegation actually loosen caveats as public disapproval rises in order to shift operational blame onto theater generals.
 - **PROOF:** Auerswald & Saideman (APSA 2009, pp. 2, 10–11, 32–35) show Germany's collective Bundestag veto structure kept caveats rigid across ruling-coalition turnovers (and extended mandates past elections to mute debate), whereas Canada loosened caveats from 'CAN'T BAT' (24+ hour Ottawa clearances) to 99% theater discretion during Operation Medusa (2006) and France loosened geographic caveats even as domestic mission popularity declined. ([source](https://profs-polisci.mcgill.ca/saideman/Saideman%20and%20Auerswald,%20NATO%20at%20War%2082609.pdf))
+
+### `GOV-130` — economic_statecraft (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER launch an expeditionary military campaign that disrupts trade chokepoints without pre-securing sovereign FX liquidity independent of a dissenting hegemon's veto.
+- **WHEN:** When a reserve-currency issuer with thin gold/dollar buffers initiates unilateral armed intervention opposed by its principal creditor and IMF voting bloc.
+- **WHY:** Oil-supply disruption and war risk trigger immediate capital flight and leads-and-lags pressure on the currency; when the dissenting hegemon blocks IMF drawing rights and dollar liquidity, reserves breach psychological floors within weeks and force military capitulation.
+- **PROOF:** Nov–Dec 1956 Suez Crisis (UK Hansard, Dec 4, 1956): Chancellor Harold Macmillan reported UK gold and dollar reserves fell $279M in Nov 1956 (after $84M in Oct) below $2B to $1,965M with a £24M EPU deficit, forcing emergency 1s/gal petrol duty, approach to the $1,300M IMF quota, pledging $750M–$1,000M in U.S. securities, and requesting U.S. loan interest waivers. ([source](https://api.parliament.uk/historic-hansard/commons/1956/dec/04/gold-and-dollar-reserves-and-economic))
 
 ### `GOV-045` — restricted_domain_arrovian_trap (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:lean4_math`)
 - **DON'T:** DO NOT assume that restricting voter preference domains away from the unrestricted domain automatically avoids Arrow's dictatorship impossibility
@@ -293,7 +299,19 @@
 - **WHY:** Attribution bias makes states underestimate their own prior aggressiveness and view the rival's reactive hostility as unprovoked malice—so sticks widen a fearful or amnesiac state's war aims, while conceding cumulative resources to a calculating aggressor expands both its offensive reach and its contempt for subsequent warnings.
 - **PROOF:** Van Evera (MIT Security Studies, Sept 1997, synthesizing Robert Jervis Perception and Misperception in International Politics 1976, pp. 58–113) shows that punishing 'neurotic Wilhelmine' states unaware of their own aggression provokes spiral widening, whereas conceding cumulative offensive resources causes aware aggressors' appetites to grow with the eating and makes them dismiss later final threats. ([source](https://web.mit.edu/17.423/www/Archive98/handouts/spiral.html))
 
-## Tier A — Empirical Failure Modes & Postmortems (23)
+### `GOV-127` — alliance_crisis_diplomacy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER strip adversary escalation reactions from intelligence estimates shared with alliance partners to preserve political messaging or deployment timelines.
+- **WHEN:** When allied governments host or participate in joint military exercises that triggered anomalous adversary alert posture.
+- **WHY:** Censoring the causal exercise-to-escalation link to prevent political pushback blinds the very coalition forces conducting the provocative drills, stopping allied commanders from modifying exercise procedures or halting escalatory triggers.
+- **PROOF:** 1983–1984 Able Archer 83 aftermath (NSArchive EBB 533): U.S. State Department brushed off British Ambassador Oliver Wright's warnings via INR skepticism and issued a "sanitized" CIA estimate to NATO allies removing all mentions of Able Archer 83 and Soviet reactions—the very reason the estimate was drafted. ([source](https://nsarchive2.gwu.edu/nukevault/ebb533-The-Able-Archer-War-Scare-Declassified-PFIAB-Report-Released/))
+
+### `GOV-132` — covert_basing_diplomacy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on an unwritten or informal "don't ask, don't tell" executive acquiescence to conduct routine nuclear deployments or overflights inside a publicly non-nuclear ally.
+- **WHEN:** When basing treaties contain broad "supplies and airspace" clauses while the host government publicly maintains a strict non-nuclear policy.
+- **WHY:** When an inevitable operational accident occurs in the host territory, the secret double standard explodes into a sovereign diplomatic crisis, forcing immediate termination of strategic alert routes and multi-decade bilateral fallout.
+- **PROOF:** 1957–1968 Greenland Nuclear History (NSArchive Briefing Book 895): Danish PM H.C. Hansen's Nov 18, 1957 secret paper gave the U.S. a tacit "green light" under the 1951 Greenland treaty despite Denmark's non-nuclear policy; after a B-52 crashed near Thule on Jan 21, 1968 scattering plutonium from four 1.1 MT bombs across 5 miles of ice, SAC ended nuclear airborne alert and Copenhagen declared Greenland nuclear-free. ([source](https://nsarchive.gwu.edu/briefing-book/nuclear-vault/2025-06-03/united-states-and-greenland-part-i-episodes-nuclear-history))
+
+## Tier A — Empirical Failure Modes & Postmortems (26)
 
 ### `GOV-039` — sovereign_default_correlation_illusion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER infer heightened cross-sector shock contagion during a sovereign default from unadjusted equity correlations or rely on macro indicators for 30-day risk forecasts
@@ -432,6 +450,24 @@
 - **WHEN:** During brinkmanship crises where both sides hold vulnerable forward-deployed strategic systems and domestic or alliance audiences equate visible concessions with capitulation.
 - **WHY:** Forcing reciprocal concessions into the public settlement triggers domestic backlash and alliance abandonment fears that make compromise politically fatal for the conceding leader, whereas segregating one side's withdrawal into a confidential undertaking preserves public resolve while removing the opponent's threat.
 - **PROOF:** In the October 1962 Cuban Missile Crisis (U.S. State Department Office of the Historian, cited in Santos 2026), President Kennedy coupled the public non-invasion assurance with a confidential undertaking to withdraw U.S. Jupiter missiles from Turkey—excluded from the public settlement and withdrawn in April 1963—enabling Khrushchev to remove Soviet missiles from Cuba. ([source](https://www.diplomacyandlaw.com/post/security-dilemma-in-international-relations))
+
+### `GOV-128` — crisis_communications (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER conceal covert strategic deployments from your own accredited ambassadors in the rival capital while instructing them to issue categorical denials.
+- **WHEN:** When executing covert military deployments ahead of high-stakes bilateral summit or Oval Office diplomatic engagements.
+- **WHY:** Unwitting ambassadors sincerely deliver false assurances that destroy channel credibility once adversary imagery proves otherwise, eliminating the only trusted backchannel capable of negotiating de-escalation under time pressure.
+- **PROOF:** Oct 18, 1962 (NSArchive Briefing Book 809): Soviet Ambassador Anatoly Dobrynin sat beside Foreign Minister Andrei Gromyko in the Oval Office denying offensive missiles in Cuba while JFK held U-2 photos in his desk; Dobrynin only learned later, confronting Gromyko in 1989 ("You never told me!"). ([source](https://nsarchive.gwu.edu/briefing-book-special-exhibit/cuba-cuban-missile-crisis-russia-programs/2022-10-04/cuban-missile))
+
+### `GOV-129` — intelligence_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow a dominant intelligence consensus to dictate collection tasking without dedicating independent collection assets to an articulated alternative paradigm.
+- **WHEN:** When intelligence agencies maintain a "back-burner" dissenting scenario while primary sensors and HUMINT tasking reinforce the consensus view.
+- **WHY:** Collection bias creates a self-confirming feedback loop: sensors tasked only to validate the dominant paradigm gather weak or zero evidence for rival hypotheses, which analysts then cite as proof that the alternative scenario lacks evidentiary support.
+- **PROOF:** 1973 Agranat Commission lessons (Brookings, "The fog of certainty"): Israeli intelligence suffered a collection-analysis feedback loop that starved non-Concept hypotheses of tasking, whereas in May 1967 IDF Intel Chief Aharon Yariv reversed his Yemen-constrained preconception by updating against tactical air-deployment evidence. ([source](https://www.brookings.edu/articles/the-fog-of-certainty-learning-from-the-intelligence-failures-of-the-1973-war/))
+
+### `GOV-131` — alliance_crisis_diplomacy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT assume a superpower ally will tolerate or quietly back a secret regional military intervention simply because it shares your hostility toward the target regime.
+- **WHEN:** When allies covertly stage a pretext invasion while their superpower partner is simultaneously prosecuting a rival bloc on anti-interventionist grounds.
+- **WHY:** The superpower cannot condemn an adversary's aggression in one theater while excusing colonial-style force by its own allies in another, forcing it to vote with adversaries at the UN and coerce its allies into humiliating withdrawal.
+- **PROOF:** Oct–Nov 1956 Suez Crisis (U.S. Office of the Historian, Milestones 1953–1960): Britain, France, and Israel secretly colluded (Oct 29 Sinai attack) expecting U.S. acquiescence, but Eisenhower—simultaneously condemning the Soviet invasion of Hungary—voted for UN resolutions condemning the invasion and forced a Nov 6 ceasefire, leading to PM Anthony Eden's Jan 1957 resignation. ([source](https://history.state.gov/milestones/1953-1960/suez))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

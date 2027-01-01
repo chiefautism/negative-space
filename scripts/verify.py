@@ -192,7 +192,7 @@ def main() -> None:
         sys.exit(1)
 
     print(
-        f"ALL CHECKS PASSED (v3.0.0): {len(rows):,} 100% primary-blood walls "
+        f"ALL CHECKS PASSED (v3.2.0): {len(rows):,} 100% primary-blood walls "
         f"({len(cp_rows):,} code_provable in code_provable.jsonl + {len(inf_rows):,} informal_only in informal.jsonl | "
         f"{len(diamonds):,} Diamond S3 in diamond.jsonl) + {len(oracles):,} Layer-0 CLI oracle routes "
         f"across {len(by_dom)} domains in {len(manifest['pillars'])} pillars + zero Wikipedia + clean root."

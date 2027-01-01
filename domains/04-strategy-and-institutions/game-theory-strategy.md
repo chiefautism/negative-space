@@ -1,9 +1,9 @@
-# Game Theory & Mechanism Design (`140` walls · `48` code-provable [34.3%] · `92` informal-only · `45` Diamond S3)
+# Game Theory & Mechanism Design (`148` walls · `48` code-provable [32.4%] · `100` informal-only · `47` Diamond S3)
 
 > Dollar auction, hold-up, adverse selection, moral hazard & brinkmanship  
 > Pillar: [Strategy, Game Theory & Institutions](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (89)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (95)
 
 ### `GAME-002` — algorithmic_game_theory (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** Do NOT expose failure patterns or other agents' initial preferences to rational agents in uniform consensus protocols that rely on Nash equilibrium to deter deviation under general omission failures.
@@ -154,6 +154,18 @@
 - **WHEN:** When bidding or making take-it-or-leave-it offers where counterparty acceptance reveals their private valuation does not exceed your offer
 - **WHY:** Partial sophistication hurts: eliminating dominated intermediate bids pushes a bidder to an all-in corner bid (e.g., 99 instead of 0), inflicting strictly larger expected losses than naive mid-range heuristic bids when conditional adverse selection is ignored.
 - **PROOF:** Charness and Levin (2005, 12,360 lab bidding observations across 100VT/4VT/2VT) found 63%-80% positive overbidding even in an individual-choice takeover task; in 2VT, partially sophisticated bidders who ruled out intermediate bids and bid 99 instead of 0 lost 24.75 on average vs 17 for naive bidders in 100VT, and starting with 100VT yielded a negative zero-bid learning trend. ([source](http://www.johncbutler.com/Curses/origin_012405.pdf))
+
+### `GAME-202` — sovereign_debt_restructuring (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat boilerplate pari passu clauses in foreign-law sovereign bonds as symbolic ranking language during partial debt restructurings.
+- **WHEN:** When a sovereign issuer restructures New York-law bonds via a partial exchange offer while leaving non-tendering holdouts unpaid through U.S. clearing agents.
+- **WHY:** New York courts can construe pari passu as a ratable-payment covenant and bind third-party trustees and paying agents under active-concert contempt liability, blocking payments to the 90%+ cooperative creditors and forcing a technical default.
+- **PROOF:** In NML Capital Ltd. v. Argentina (Second Circuit Aug 2013; U.S. Supreme Court cert. denied June 2014), U.S. courts enjoined Argentina from paying coupon interest due June 30, 2014 on its 2005/2010 restructured bonds (93% of $80B+ defaulted debt) unless holdout NML Capital received 100% ratable payment. ([source](https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2014/07/sovereign_debt_restructuring_nml_capital_2__argentina-0.pdf))
+
+### `GAME-203` — sovereign_debt_restructuring (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT grant multi-year Rights Upon Future Offers (RUFO) parity clauses to consenting bondholders while an unrestrained holdout tranche remains outstanding.
+- **WHEN:** When a sovereign debt exchange achieves under 100% participation and uses a future-offer sweetener clause to persuade creditors to accept a haircut.
+- **WHY:** A RUFO clause converts any voluntary holdout settlement into a mandatory retroactive payout across the entire restructured debt stock, erasing the debtor's settlement zone and paralyzing negotiations until the RUFO sunset date.
+- **PROOF:** Argentina's 2005 and 2010 exchange bonds (93% participation) included a RUFO clause through end-2014 alongside its Lock Law; settling up to $15B in holdout claims after the June 2014 U.S. Supreme Court denial threatened tens of billions in matching liabilities, forcing Argentina into default. ([source](https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2014/07/sovereign_debt_restructuring_nml_capital_2__argentina-0.pdf))
 
 ### `GAME-191` — buyer_psychology_indecision (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER escalate FOMO urgency, extra ROI claims, or feature options once an enterprise buyer exhibits moderate-to-high indecision.
@@ -521,6 +533,30 @@
 - **WHY:** Conditional reasoning ('winning implies rivals held lower signals') and belief formation about rival bidding rules interact super-additively; fixing only one channel leaves the amplifying interaction intact and collapses strategic sophistication.
 - **PROOF:** Koch and Penczynski (2018, Journal of Economic Theory 174(C):57-102) jointly tested transformed common-value auctions removing conditional reasoning and interventions aiding belief formation, showing both cognitive obstacles produce comparable reductions individually and amplify each other when jointly present. ([source](https://ideas.repec.org/a/eee/jetheo/v174y2018icp57-102.html))
 
+### `GAME-204` — collective_action_clauses (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on classic series-by-series Collective Action Clauses (CACs) to block holdouts across fragmented sovereign bond issues.
+- **WHEN:** When a sovereign debt restructuring spans multiple small or foreign-law bond series governed by per-issue 75% voting thresholds.
+- **WHY:** Distressed-debt funds can cheaply accumulate 25%+ blocking minorities in individual small or obscure bond series regardless of high aggregate acceptance, rendering bond-by-bond CACs ineffective compared to single-limb aggregate voting.
+- **PROOF:** Kiel Working Paper 2175 (2021, 23 restructurings since 1994) found over half of Greece's 2012 foreign-law bonds with classic bond-by-bond CACs missed voting thresholds—leaving EUR 6.4B in holdouts (71% final participation)—whereas retrofitting a 66 2/3% single-limb aggregate CAC on 75 Greek-law bonds achieved 100% participation. ([source](https://www.kielinstitut.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/c4328c93-0e06-48c4-a204-9d56fb81cf7b-KWP_2175.pdf))
+
+### `GAME-206` — sovereign_immunity_leverage (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume Foreign Sovereign Immunities Act (FSIA) execution immunity shields a sovereign debtor's worldwide bank records or commercial assets from discovery.
+- **WHEN:** When a sovereign judgment debtor conducts USD international commerce or deploys state vessels abroad while refusing to satisfy foreign court judgments.
+- **WHY:** Broad U.S. post-judgment discovery compels third-party banks to reveal worldwide sovereign account flows without FSIA immunity, enabling judgment creditors to map commercial receivables and pursue disruptive foreign port seizures.
+- **PROOF:** In Republic of Argentina v. NML Capital Ltd. (2014), the U.S. Supreme Court held FSIA does not bar third-party post-judgment discovery into Argentina's global assets, following NML's late-2012 seizure of the Argentine naval vessel ARA Libertad in Tema, Ghana (later released by ITLOS on military immunity grounds). ([source](https://www.ejiltalk.org/republic-of-argentina-v-nml-capital-ltd-the-global-reach-of-creditor-execution-on-sovereign-assets-and-the-case-for-an-international-treaty-on-sovereign-restructuring/))
+
+### `GAME-207` — labor_strike_batna (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER benchmark labor strike leverage on peacetime operational fragility without auditing management's pre-staged substitution capacity.
+- **WHEN:** When a specialized union prepares an all-out walkout in critical infrastructure after months of public conflict and prior slowdowns.
+- **WHY:** Extended pre-strike hostility gives management months to assemble non-striking reserves, military/contractor substitutes, and peak-demand throttling schedules, neutralizing the economic shutdown the union relies on for leverage.
+- **PROOF:** During the August 3, 1981 PATCO strike (~13,000 of 17,500 controllers walking out), the FAA activated a pre-built contingency plan combining 3,000 supervisors, 2,000 non-strikers, 900 military controllers, and 50% peak-hour slot cuts—rapidly restoring ~80% of airline flights and leaving air freight virtually unaffected. ([source](https://www.ebhsoc.org/journal/index.php/ebhs/article/download/155/136/311))
+
+### `GAME-208` — ratification_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a landslide contract rejection obtained without uniform secret ballots as an accurate signal of members' true strike tolerance.
+- **WHEN:** When union chapters vote to reject a negotiated settlement and authorize a walkout through open meetings or inconsistent facility voting procedures.
+- **WHY:** Non-secret ballots amplify militant peer pressure and mask moderate rank-and-file risk aversion, trapping leadership into a rigid strike posture whose membership cohesion collapses once management issues an ultimatum.
+- **PROOF:** In a declassified 1981 White House memo to Craig Fuller, Transportation Secretary Drew Lewis noted PATCO's rejection of the June 22, 1981 tentative deal (which reached 95% rejection) lacked secret ballots at every facility, allowing local representatives to exert institutional pressure before the catastrophic August 3 strike. ([source](https://www.reaganlibrary.gov/public/2020-12/40-199-12011813-OA8982-004-2020.pdf))
+
 ### `GAME-195` — ultimatum_reactance (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER issue hard binary ultimatums or countdown deadlines to an expressive, emotionally dysregulated subject
 - **WHEN:** Negotiating with a counterparty driven by identity grievance, humiliation, or acute emotional distress rather than tangible loot
@@ -539,7 +575,7 @@
 - **WHY:** Culturally transmitted role frames shift what counts as "fair" by over 30 percentage points; if one side frames the deal as a 50–50 windfall partnership while the other frames it as an 80/20 customer-banker exchange, both parties perceive the other's opening anchor as an insulting violation of status and walk away.
 - **PROOF:** Lightner, Barclay & Hagen (2017), Royal Society Open Science 4(12):170543 (PMC5749986): In an Ultimatum Game experiment, unframed control offers had a 60/40 modal split, windfall framing stayed near 50–50, but currency-exchange role vignettes shifted modal splits to >80% for customers and <20% for bankers (effect sizes d = 1.09 and d = -2.04). ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC5749986/))
 
-## Tier A — Empirical Failure Modes & Postmortems (27)
+## Tier A — Empirical Failure Modes & Postmortems (29)
 
 ### `GAME-090` — public_information_congestion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
 - **DON'T:** NEVER assume broadcasting public real-time road or congestion reports reduces expected travel time in large networks with excess capacity.
@@ -691,6 +727,12 @@
 - **WHY:** Without ICMA-style Enhanced Collective Action Clauses enabling supermajority cramdowns across bond series, a small minority of distressed-debt holdouts can refuse the exchange and pursue full-principal recovery plus interest.
 - **PROOF:** Post-NML Capital ICMA Enhanced CAC reforms: enacted worldwide after ~7% holdouts in Argentina's $80B default bypassed 93% aggregate participation in the 2005/2010 swaps to demand full repayment. ([source](https://scholarship.law.unc.edu/cgi/viewcontent.cgi?article=1317&context=faculty_publications))
 
+### `GAME-205` — sovereign_debt_restructuring (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT impose steep, uneven NPV haircuts across bond series when small, high-coupon foreign-law tranches lack cross-series aggregation.
+- **WHEN:** When structuring a multi-series sovereign debt exchange menu where implied losses vary sharply across maturities, coupons, or governing laws.
+- **WHY:** Holdout rates rise predictably with haircut depth, smaller issue size, higher coupons, and Bloomberg liquidity because low float makes buying blocking stakes cheap while deep haircuts maximize litigation upside.
+- **PROOF:** Kiel Working Paper 2175 (2021) documents a 17.7 percentage point average intra-deal haircut spread across 23 sovereign restructurings (1994-2015) and shows high haircuts on small, actively traded foreign-law bonds drove sub-90% participation in Argentina 2005 (~80%), Ukraine 1999 (50% Merrill Lynch add-on), and Greece 2012 foreign-law bonds (29% final holdout rate). ([source](https://www.kielinstitut.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/c4328c93-0e06-48c4-a204-9d56fb81cf7b-KWP_2175.pdf))
+
 ### `GAME-146` — sales_discovery_questioning (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER ask a prospect or counterpart the open-ended question "How can I help you?" during a sales or discovery conversation.
 - **WHEN:** Opening a discovery call or qualifying a busy prospect's needs at the start of a commercial conversation.
@@ -702,6 +744,12 @@
 - **WHEN:** Hearing a reflex budget or timing pushback during commercial negotiations before knowing whether funds exist under different terms or quarters.
 - **WHY:** Taking a stated lack of budget at face value cuts off discovery prematurely or triggers needless discounting, when a simple mirror would get the buyer to reveal next-quarter budget availability or ROI thresholds.
 - **PROOF:** Chris Voss & The Black Swan Group ("How To UNFCK Your Sales In 15 Minutes or Less! [part 1]"): shows that mirroring "The budget right now?" unlocks the true story behind the objection—such as budget opening next quarter or being available for the right ROI. ([source](https://www.youtube.com/watch?v=yTF3qQUXiDE))
+
+### `GAME-209` — escalation_traps (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT declare at the final bargaining table that a walkout will begin even if 100% of economic demands are granted.
+- **WHEN:** When late-night impasse talks shift from divisible wage/benefit terms to non-negotiable dominance or inevitability threats.
+- **WHY:** Signaling that concessions will not avert conflict eliminates the counterparty's payoff for compromising and transforms an economic bargain into an existential sovereignty test requiring decisive defeat of the challenger.
+- **PROOF:** FAA Labor Relations Director James McGurrin documented that in the early hours of August 3, 1981—before two federal mediators and PATCO's chief lawyer—PATCO President Robert Poli stated the 7 a.m. strike would proceed even if all PATCO demands were granted, leaving zero negotiated exit before Reagan fired strikers. ([source](https://www.ebhsoc.org/journal/index.php/ebhs/article/download/155/136/311))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (24)
 

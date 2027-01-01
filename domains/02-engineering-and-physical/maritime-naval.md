@@ -1,9 +1,9 @@
-# Naval Architecture & Shipping (`95` walls · `17` code-provable [17.9%] · `78` informal-only · `23` Diamond S3)
+# Naval Architecture & Shipping (`123` walls · `18` code-provable [14.6%] · `105` informal-only · `33` Diamond S3)
 
 > Free surface effect, parametric rolling, bow-door capsizing & Vasa stability  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (67)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (90)
 
 ### `SHIP-097` — fixed_ballast_freeboard_erosion (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT rely on massive fixed bottom ballast to offset heavy upper-deck container foundations without accounting for lost freeboard.
@@ -101,6 +101,48 @@
 - **WHY:** External elastomeric seals only grip the outer jacket; once a jacket is breached in a flooded space, hydrostatic pressure forces water through interstitial conductor strands directly into distant dry switchboards.
 - **PROOF:** The DMAIB investigation into the Emma Mærsk stern flooding and US Navy damage reports established that unsealed transits fail under hydrostatic backpressure while water wicks longitudinally inside stranded cable cores past intact bulkhead glands into dry compartments. ([source](https://cdn1.gopublic.dk/dmaib/media/8645/emma-maersk-flooding-of-engine-room-on-1-february-2013.pdf))
 
+### `SHIP-166` — dynamic_positioning_common_mode_failure (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow a single unmonitored redundant communication bus (RBUS) hardware or earthing fault in a DP control cabinet to silently freeze I/O modules into a simultaneous zero-thrust failsafe across all redundant DP computers.
+- **WHEN:** When conducting saturation or air diving operations from an IMO Class 2 or Class 3 Dynamically Positioned (DP) dive support vessel.
+- **WHY:** A jammed field bus coupled with ungrounded cabinet shields or loose fuses blocks gyro-ready, position-reference, and environmental inputs simultaneously across redundant controllers; modules drop into zero-thrust failsafe while the vessel drifts downwind, turning diver umbilicals into anchor tethers against seabed templates.
+- **PROOF:** IMCA SF 02/13 (Nov 29, 2013) on the Sept 18, 2012 DSV Bibby Topaz incident at 90 m depth: DPC-3 cabinet RBUS jamming (with loose fuse and missing hull/instrument earthing) dropped thrusters to zero thrust, causing a 240 m drift-off in 7 bft wind / 4 m seas that snagged and severed a diver's 27 m umbilical. ([source](https://www.imca-int.com/resources/safety/safety-flashes/0213-serious-dp-diving-incident/))
+
+### `SHIP-174` — propulsion_automation_interlocks (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT configure slow-speed main propulsion engines with a 6-second low cooling-water pressure shutdown during transient electrical blackouts
+- **WHEN:** When auxiliary jacket cooling-water pumps depend on an electrically fed low-voltage bus without shaft-driven backup or sub-6-second automatic power failover
+- **WHY:** An LV blackout immediately stops electric cooling pumps; if the engine safety system initiates a low-cooling-water shutdown within 6 seconds unless overridden at the active control station, main propulsion trips before power can recover, requiring a manual stop-lever reset and sequential pump restart while drifting.
+- **PROOF:** MV Dali (2024, NTSB MIR-25-40): Built to GL rules later adapted under ABS, the 55,626-hp Hyundai-MAN B&W 9S90ME-C9.2 had a 6-second cancellable low-cooling-water pressure shutdown; when the initial LV blackout stopped cooling pumps, the bridge failed to override within 6 seconds, killing propulsion 200 feet from Pier 17. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
+
+### `SHIP-176` — emergency_generator_start_interlocks (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT gate emergency diesel generator (EDG) cranking solely on an electromechanical radiator louver damper limit switch confirming full-open position
+- **WHEN:** When designing or verifying IMO Rule 43 emergency generator auto-start sequences required to energize essential navigation and steering buses within 45 seconds
+- **WHY:** Any mechanical binding, sluggish actuator, or limit-switch contact delay in the radiator ventilation louver blocks the EDG start relay indefinitely before cranking begins, silently breaching the 45-second statutory recovery window during an underway blackout.
+- **PROOF:** MV Dali (2024, NTSB MIR-25-40): Although tested within 12 hours before departure, the EDG took 70 seconds to start and connect (01:26:10) after the initial blackout—exceeding the 45-second IMO Rule 43 mandate—because the radiator damper actuator limit switch failed to indicate open on time. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
+
+### `SHIP-179` — cargo_securing_piping_protection (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT route unprotected below-waterline sea-chest or fire-main suction piping inside Ro/Ro vehicle holds secured only by shared athwartships chains
+- **WHEN:** When water on a steel Ro/Ro vehicle deck lowers tire-to-deck friction and vehicles are chained to a common cross-deck line rather than tensioned at all four corners
+- **WHY:** One sliding vehicle transfers load down the shared chain and breaks adjacent lashings; loose floating vehicles then strike unprotected below-waterline seawater piping, creating an unisolable ~2,600 gpm hull-side breach that cannot be stopped by a normally closed skin valve and overwhelms bilge pumps.
+- **PROOF:** SS El Faro (2015, NTSB MAR-17/01): Hold 3 automobiles were attached to shared chains rather than tensioned individually to deck D-rings; after water entered an open 2nd-deck scuttle, loose cars ("gear adrift" at 05:44) ruptured the unprotected 6-inch emergency fire pump suction 22 ft below the waterline, flooding ~600 long tons/hr (~2,600 gpm) vs <850 gpm bilge capacity. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-180` — ro_ro_stability_free_surface (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT exclude cargo-hold ventilation closures from intact or damage stability downflooding points if the vessel's Certificate of Inspection requires them open at sea
+- **WHEN:** When transporting fueled vehicles in closed Ro/Ro holds where manually operated ventilation closures are labeled solely as "fire dampers" rather than flooding controls
+- **WHY:** Stability booklets assume the dampers are closed when computing righting energy, while operational COIs prohibit closing them at sea; crews never close them in heavy weather or list, so once list and hold flooding lower freeboard, seawater pours directly down the open trunks.
+- **PROOF:** SS El Faro (2015, NTSB MAR-17/01): El Faro's COI mandated supply fans and natural exhaust dampers stay open at sea for car gasoline-vapor dilution, while stability/load-line assessments excluded them as downflooding points because manual "fire damper–cargo spaces" closures existed; left open throughout, submerged vents caused fatal port-side downflooding. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-185` — submarine_pneumatic_emergency_blow (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER validate high-pressure emergency ballast-blow reducers solely at reduced dockside bank pressures or leave temporary commissioning strainers upstream of orifices
+- **WHEN:** When transitioning submarine main ballast tank (MBT) air banks from 3000 psi to 4500 psi through reducing valves, or testing blow lines at 500–1000 psi dockside.
+- **WHY:** Conical debris strainers backed by 1/4-inch orifices survive low-pressure dockside tests (500–1000 psi) and routine 3000 psi service, but collapse inward under full 4500 psi emergency flow, triggering Joule-Thomson adiabatic cooling that freezes entrained moisture into solid ice plugs and chokes over 90% of deballasting airflow into intermittent bursts.
+- **PROOF:** USS Thresher (SSN-593, April 10, 1963) transmitted "attempting to blow" as SOSUS recorded intermittent air bursts; subsequent 4500 psi dockside blow tests on sister ship USS Tinosa by the Court of Inquiry depleted banks by only ~400 psi (to ~4100 psi) over 6 minutes—<10% of expected deballasting—because undocumented Marotta Valve Company conical strainers collapsed and iced solid, whereas earlier 500 psi and 1000 psi Tinosa tests showed only nominal ~1 psi MBT back pressure. ([source](https://archive.navalsubleague.org/2018/observations-related-to-the-loss-of-uss-thresher-ssn-693-on-10-april-1963))
+
+### `SHIP-186` — naval_reactor_scram_recovery (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER mandate automatic local main-turbine inlet trips and a 20–30 minute scram-recovery lockout that blocks immediate decay-heat propulsion during deep-submergence flooding
+- **WHEN:** When saltwater piping leaks short-circuit electrical panels during deep-dive trials and trigger an automatic reactor scram while the submarine is negatively buoyant.
+- **WHY:** If engine-room watchstanders must locally trip main turbine inlet valves and cannot draw steam from reactor decay heat until completing a 20–30 minute full scram recovery, the commanding officer loses dynamic Full Bell propeller drive toward the surface precisely when main ballast blow capacity is degraded or disabled.
+- **PROOF:** During USS Thresher's April 10, 1963 deep dive, an early reactor scram deprived the ship of propeller thrust while local scram rules required tripping main turbine inlet valves for 20–30 minutes; post-loss trials on sister ship USS Tinosa proved reactor decay heat could sustain several minutes of emergency propulsion, prompting Naval Reactors to change the procedure. ([source](https://archive.navalsubleague.org/2018/observations-related-to-the-loss-of-uss-thresher-ssn-693-on-10-april-1963))
+
 ### `SHIP-139` — demurrage_time_bar_timezone (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER log completion-of-discharge timestamps or count 30-day/90-day charterparty demurrage claim deadlines using your trading desk's home time zone or UTC.
 - **WHEN:** Submitting or defending tanker demurrage claims under Shellvoy 5/6 or similar strict-documentation voyage charterparty time-bar clauses.
@@ -136,6 +178,18 @@
 - **WHEN:** Investigating starboard cargo-hold flooding by swinging heading 60° to port to put storm wind on the starboard beam while main lube oil sump level is ~25–26 inches.
 - **WHY:** When the main lube-oil pump suction bellmouth is offset laterally in the sump (e.g., 22 inches starboard of centerline, 10 inches off bottom), reversing into a sustained port list uncovers the bellmouth, inducts air, trips the low-oil-pressure steam cutoff, and kills propulsion.
 - **PROOF:** NTSB/MAR-17/01 (SS El Faro, 2017): Section 2.4.1 showed sump oil kept at 26 inches with the suction bellmouth 22 inches starboard of centerline lost suction when the captain turned ~60° port at 0552 to inspect a starboard scuttle, tripping main propulsion off around 18° port list. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-172` — electrical_switchgear_protection (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER place heat-shrink wire-label banding over the insulated collar of a crimp ferrule inserted into a spring-clamp terminal block
+- **WHEN:** When terminating high-voltage switchboard undervoltage-release (UVR) control circuits subject to shipboard vibration or infrequent transformer switching
+- **WHY:** The label sleeve enlarges the ferrule collar circumference, preventing full seating past the spring-clamp gate; the ferrule tip rests on the outer gate face, passing continuity checks until vibration breaks the 110V DC UVR circuit and trips the breaker silently with no PMS abnormality alarm (mimicking a manual open command).
+- **PROOF:** MV Dali (2024, NTSB MIR-25-40): Wire 1's label band covered its blue ferrule collar in WAGO 280-681 Terminal Block 381, backed out under vibration after TR1 sat unused for 7+ months, de-energized HR1's 110V DC UVR, and caused the 01:25 LV blackout with zero ACONIS/PMS alarms prior to striking the Francis Scott Key Bridge. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
+
+### `SHIP-183` — ro_ro_stability_free_surface (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on full opposite rudder to arrest a sheer once free-surface flooding on a wide vehicle deck induces a severe (>15°–30°) heel
+- **WHEN:** When a multi-screw, shallow-water Ro/Ro ferry develops a rapid 15°–30° port list while running at high combinator pitch settings
+- **WHY:** Severe heel deeply immerses the low-side propeller (continuing full thrust) while lifting the high-side propeller and rudder partially out of the water, generating an asymmetric yaw torque toward the high side that overpowers hard-over helm and whips the capsizing vessel onto a reciprocal heading.
+- **PROOF:** Herald of Free Enterprise (1987, UK Sheen Report Appendix IV): BMT simulations and 3.397 m Feltham model tests confirmed strong port-heel to starboard-yaw coupling; with the port screw deeply immersed and the starboard screw/rudder emerging, the helmsman could not check the starboard turn even with full port helm, resting on reciprocal heading 136°. ([source](https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf))
 
 ### `SHIP-051` — tug_assist_channel_maneuvering (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** NEVER put an assisted ship at full speed ahead with hard-starboard helm near a channel mud bank while a low-freeboard tug is tethered alongside by a high bow line.
@@ -341,6 +395,60 @@
 - **WHY:** Ambiguous handover plus negative reporting lets an asleep crewmember leave bow doors open; accelerating from 14 to 18 knots while bow-trimmed creates squat and a 2-meter bow wave over the spade, flooding an undivided car deck whose free-surface effect capsizes the ship within a minute.
 - **PROOF:** UK DoT Court Report No. 8074 (MV Herald of Free Enterprise, 1987): Standing Order 01.09 negative reporting plus ambiguous Chief/Second Officer handover, 0.75–0.83 m bow trim, and Combinator 6 acceleration to 18 kt drove a ~2 m bow wave over G deck, capsizing the ferry (>90°, 193 fatalities). ([source](https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf))
 
+### `SHIP-164` — saturation_diving_hyperbaric_interlocks (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER permit mechanical release of a diving-bell-to-trunk clamp unless differential-pressure interlocks confirm both trunk equalization to 1 atm and full latching of every adjacent habitat chamber door.
+- **WHEN:** When transferring saturation divers between a pressurized diving bell and deck hyperbaric living chambers via a shared transfer trunk.
+- **WHY:** Opening the bell clamp while the trunk remains at saturation pressure and a chamber hatch is unsealed vents the entire habitat from 9 atm to 1 atm in under a second, creating supersonic blast ejection forces and instantaneous blood boiling that denatures lipoprotein complexes and precipitates insoluble intravascular fat throughout cardiac chambers and liver vessels.
+- **PROOF:** 1983 Byford Dolphin North Sea rig accident (Giertsen et al., Am J Forensic Med Pathol 1988, PMID 3381801): premature clamp release decompressed chambers from 9 atm to 1 atm instantly, fatally ejecting and mutilating one diver at the trunk door and killing three others in situ with denatured intravascular lipid precipitation. ([source](https://pubmed.ncbi.nlm.nih.gov/3381801/))
+
+### `SHIP-173` — fuel_system_redundancy (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT route online diesel generator fuel supply through a maintenance flushing pump that lacks redundancy and automatic post-blackout restart
+- **WHEN:** When modifying or operating multi-fuel generator fuel systems (such as post-scrubber retrofits or stagnant-fuel concerns) where crew bypass dedicated supply/booster pumps
+- **WHY:** Unlike dedicated service and booster pumps wired for automatic restart when bus power returns, a maintenance flushing pump stays latched off after an LV outage and requires manual local restart; generator fuel pressure collapses within seconds, causing an underfrequency trip that disconnects the HV bus and turns a recoverable LV dip into a total blackout.
+- **PROOF:** MV Dali (2024, NTSB MIR-25-40): For 7+ months crew ran DG3 and DG4 solely on the MGO flushing pump (manual restart two decks below ECR in the purifier room); after the initial LV blackout, fuel pressure loss caused an underfrequency trip at 01:27:02 and a second total HV+LV blackout, repeating a March 25 in-port blackout. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
+
+### `SHIP-177` — lube_oil_suction_inclination (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT operate main propulsion in storm seas with minimum nominal lube-oil sump levels or off-center suction bellmouths below heavy-weather marks
+- **WHEN:** When sustained wind-heel or flooding list approaches or exceeds the 15° static machinery inclination limit with lube-oil service pumps mounted above the sump
+- **WHY:** An off-center suction bellmouth uncovers during an opposite-side list; once air enters, pumps mounted ~9.5 feet above the sump suffer vapor lock and lose prime, tripping low-oil-pressure steam/fuel shutoffs permanently—even after the 3,200-gallon gravity tank drains into the sump—because the pumps cannot self-prime.
+- **PROOF:** SS El Faro (2015, NTSB MAR-17/01): Departing with 1,226 gal (25 in) in the sump below TOTE's 1,426 gal manual target (and 32 in prior heavy-weather practice), USCG MSC modeled that at an 18° port list (05:58 turn), the bellmouth (22 in starboard of centerline) broke surface, vapor-locking pumps 9.5 ft above and stopping the plant at 06:13. ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-181` — distress_telemetry_sar_parsing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT ingest Inmarsat-C distress coordinates (DD.MM period-separated format) into SAR plotting software without strict delimiter-to-degrees parsing checks
+- **WHEN:** When relaying distress alerts across incompatible maritime coordinate protocols (Inmarsat-C periods, SSAS colons, USCG hyphens, and decimal degrees) alongside non-GPS EPIRBs
+- **WHY:** Software expecting decimal degrees reads period-separated minutes (DD.MM) as hundredths of a degree, shifting the search datum by tens of nautical miles during time-critical rescue dispatch, compounded if non-GPS EPIRBs fail to overlap a low-earth-orbit satellite pass.
+- **PROOF:** SS El Faro (2015, NTSB MAR-17/01): El Faro's Inmarsat-C alert transmitted 23.28N, 73.48W (23°28'N, 73°48'W); USCG SAROPS interpreted the period as a decimal point and plotted 23-16.800N, 073-28.800W—a 23 nm datum error—while the non-GPS 406-MHz EPIRB stopped transmitting after 24 min (6 min before a LEO satellite pass). ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+### `SHIP-182` — ro_ro_stability_free_surface (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT accelerate a bow-trimmed Ro/Ro ferry in shallow harbor channels without positive bridge-indicated confirmation that inner and outer bow doors are closed
+- **WHEN:** When berth ramp geometry forces temporary bow-down ballasting (~0.8 m trim by the head) and low-capacity ballast stripping leaves the bow low during departure acceleration
+- **WHY:** Above a sharp critical shallow-water speed, hydrodynamic squat plus bow-wave buildup drops forward freeboard below the sill; seawater floods an undivided beam-wide car deck, destroying transverse GM via free-surface effect and snapping the hull to a ~30° angle of loll within 6–7 seconds before full capsize.
+- **PROOF:** Herald of Free Enterprise (1987, UK Sheen Report MSA 1894): Trimmed ~0.8 m by the head (No. 14 deep tank partially filled) with no bridge door-indicator lights, setting Combinator 6 (14–18 kts in 12.2–16.5 m water) produced ~0.58 m squat, 0.18 m bow trim, and a 2 m bow wave over the spade, causing a 30° lurch in 6–7s and capsize past 90° in 1–4 min (188+ dead). ([source](https://assets.publishing.service.gov.uk/media/54c1704ce5274a15b6000025/FormalInvestigation_HeraldofFreeEnterprise-MSA1894.pdf))
+
+### `SHIP-184` — watertight_integrity_deck_machinery (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT place unverified bolted inspection covers of retractable anchor-handling housings directly inside an aft Z-Drive propulsion compartment without gasketed hose-testing and jaw plate covers
+- **WHEN:** When an AHTS vessel sails in heavy seas where green water washes over retracted deck Shark Jaws/towing pins positioned directly above the steering/thruster space
+- **WHY:** Seawater enters gaps around retracted deck jaws faster than 2-inch drains can evacuate; if ambiguous maintenance logs conflate optional top "jaw plate covers" with below-deck "inspection covers," unsealed covers flood the Z-Drive electrical space, causing immediate thruster declutching and a fatal dilemma between containment and steering.
+- **PROOF:** Bourbon Rhode (2019, Luxembourg AET Interim Report): Leaking Shark Jaws housing inspection covers (flagged in March and May 2019 inspections, then confused with optional "jaw plate covers" in Task Assistant) overwhelmed five 2-inch drains in Hurricane Lorenzo (110 kt winds, 10 m+ swell), triggering automatic Z-Drive declutching at 07:34 and loss of steering/propulsion. ([source](https://aet.gouvernement.lu/dam-assets/l-administration/transports-maritimes/bourbonrhode/AET-Marine-Safety-investigation-BourbonRhode-interim-final-15042021.pdf))
+
+### `SHIP-187` — submarine_hull_piping_integrity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER route full-submergence-pressure seawater directly through unradiographed silver-brazed piping inside vital propulsion and electrical compartments
+- **WHEN:** When designing or overhauling internal cooling circuits for submarines operating near 396 m test depth without intermediate low-pressure freshwater heat exchangers.
+- **WHY:** Silver-brazed pipe joints exhibit high workmanship variance that cannot be verified without full radiographic inspection; when a joint parts under deep ambient sea pressure, high-velocity seawater sprays electrical switchboards, causing an immediate reactor scram and catastrophic loss of reserve buoyancy.
+- **PROOF:** Following the April 10, 1963 loss of USS Thresher (SSN-593) near 396 m test depth (129 crew lost), the U.S. Navy instituted SUBSAFE, ending unradiographed silver-brazed joints in hull-pressure systems and interposing large heat exchangers so low-pressure fresh water rather than extreme-pressure seawater cools internal equipment. ([source](https://www.navsource.net/archives/08/08593.htm))
+
+### `SHIP-188` — torpedo_guidance_self_sinking (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER fire early-production electric torpedoes in close-range surface attacks without anti-circular-run gyro/rudder fail-safes and evasive clearance
+- **WHEN:** When conducting a night surface torpedo attack with electric-propulsion weapons (such as WWII Mark 18 torpedoes) whose rudder or gyro controls can lock hard-over.
+- **WHY:** A rudder-jammed electric torpedo broaches, porpoises, and executes a tight circular run back toward the firing submarine faster than a surfaced boat can accelerate clear of its turning radius, leaving emergency flank speed and hard rudder able only to shift impact from amidships to the stern.
+- **PROOF:** On October 24–25, 1944 in the Formosa Strait, USS Tang (SS-306) fired her 24th and final Mark 18 electric torpedo after a careful check-over; it curved sharply left, broached, porpoised, and struck Tang's after torpedo room despite emergency full speed and hard rudder, flooding three compartments, sinking her in 180 ft, and killing 78 of 87 crew. ([source](http://www.navsource.net/archives/08/SS-306_Tang.pdf))
+
+### `SHIP-190` — diesel_electric_snorkel_battery_safety (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow snorkel seawater ingress to drain into lead-acid battery compartments or continue submerged transit after isolating a seawater-shorted battery bank
+- **WHEN:** When a diesel-electric submarine snorkels in rough seas and experiences seawater ingress followed by a forward battery short-circuit alarm.
+- **WHY:** Seawater bridging energized lead-acid battery banks causes severe short-circuit arcing and water electrolysis that liberates explosive hydrogen gas; continuing submerged on a single backup battery leaves trapped hydrogen, damaged electrical buses, and zero surface-ventilation margin against secondary failure.
+- **PROOF:** Before vanishing on November 15, 2017 (44 crew lost), ARA San Juan (S-42) reported seawater entered through its snorkel, causing a battery short circuit that the crew isolated before continuing submerged toward Mar del Plata on another battery; CTBTO stations recorded an explosion/implosion noise 3 hours after 07:30 AM last contact. ([source](https://www.theguardian.com/world/2017/nov/27/argentinas-missing-submarine-water-caused-battery-to-short-circuit))
+
 ### `SHIP-050` — overtaking_and_lookout_watchkeeping (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT follow in the wake of a steamer ahead at night at overtaking speed without verifying whether its masthead lights indicate a tow astern.
 - **WHEN:** When closing on or trailing a slower vessel in a coastal channel at night (e.g., overtaking at 9 mph behind a 5 mph vessel showing stern and side lights).
@@ -407,13 +515,49 @@
 - **WHY:** Covering the ferrule's insulated collar increases outer circumference so the conductor pin stops short of full engagement in the spring-clamp gate; hull vibration causes arcing and micro-separation in the 110V DC UVR hold-in loop, instantly tripping both HV and LV main breakers.
 - **PROOF:** NTSB/MIR-25-40 (MV Dali / Key Bridge, 2025): heat-shrink label banding over Wire 1's blue ferrule collar in Terminal Block 381 blocked full insertion, causing intermittent arcing and opening the 110V DC HR1 UVR circuit—triggering underway blackout and Key Bridge collapse (6 fatalities). ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (25)
+### `SHIP-168` — differential_pressure_diving_hazards (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume a subsea pipe or caisson with partially open valves is pressure-equalized and safe from Delta P suction without physically verifying zero internal flow and absence of hidden debris or concrete plugs.
+- **WHEN:** When divers are preparing to blind off, inspect, or inject air into submerged rig pontoon pipes, thruster tubes, or intake culverts.
+- **WHY:** An undetected internal blockage—such as cured concrete or debris resting above a valve—can sustain a full hydrostatic pressure head despite open equalizing valves; disturbing the plug with air or tools causes sudden blowout and massive suction flow that pins the diver's head or limb inside the bore.
+- **PROOF:** IMCA SF 20/16 / IOGP Safety Alert 275 (Aug 2, 2016): while blinding off the seventh 0.45 m diameter, 13 m long torpedo pipe on a rig pontoon under NORSOK U-103 with upper/lower valves partly open, injected air broke an undiscovered concrete plug above the upper valve, sucking the diver's head and left arm into the pipe; he died two days later. ([source](https://www.imca-int.com/resources/safety/safety-flashes/2016-fatal-diver-incident-due-to-uncontrolled-differential-pressure/))
+
+### `SHIP-169` — subsea_cable_anchor_drag_forensics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely solely on a windlass brake without engaging bow stoppers and twin tensioned wire lashings/devil's claws before sea passage, especially on aft-bridge vessels where an accidentally dropped anchor goes unnoticed.
+- **WHEN:** When securing bower anchors prior to getting underway or transiting shallow continental-shelf submarine cable corridors.
+- **WHY:** On large aft-bridge ships, an unlashed anchor running out via brake slip in heavy seas rarely alters steering or speed enough for bridge watchstanders to notice; the dragged anchor shears cable armor and induces tensile strain damage hundreds of meters along the seabed in both directions.
+- **PROOF:** ICPC Loss Prevention Bulletin (March 18, 2009, doc 139): post-2006 AIS correlation off SW UK reversed industry attribution from 67% fishing / 8% anchors (pre-2007) to 33% fishing / 48% anchors (2007-2008), where all 10 anchor-fault cases involved vessels underway with deployed anchors; claims exceeded US$1M per incident. ([source](https://www.iscpc.org/documents/?id=139))
+
+### `SHIP-170` — anchorage_charting_and_watchkeeping (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT gauge anchor-watch dragging using distant radar ranges or interpret large-scale chart latitude subdivisions without verifying whether each tick equals one cable (0.1 nm) rather than one nautical mile.
+- **WHEN:** When anchoring hastily off-limits near charted submarine cable or pipeline corridors and monitoring vessel position on large-scale harbor/approach charts.
+- **WHY:** Misreading 1-cable latitude divisions as 1-mile ticks shrinks planned cable clearance by a factor of 10 (e.g., 0.4 nm instead of 4 nm), and monitoring ship position against distant radar targets masks slow wind-rode anchor drag across days until the flukes hook and sever subsea telecom cables.
+- **PROOF:** MARS Report 200840 in ICPC Document 139 (June 2008): a general cargo ship's master misread 1-cable ticks as 1-mile divisions, anchoring 0.4 miles (not 4 miles) from a cable in 25 m depth with 5 shackles; bridge watch using distant radar ranges missed 4 days of slow dragging before snagging the cable. ([source](https://www.iscpc.org/documents/?id=139))
+
+### `SHIP-175` — electrical_switchgear_protection (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT leave redundant low-voltage step-down transformer high-voltage breakers in Manual control mode while maneuvering in restricted waters
+- **WHEN:** When a vessel's dual-transformer HV-to-LV distribution architecture relies on standby transformer auto-transfer to sustain steering gear and propulsion auxiliaries
+- **WHY:** In Manual mode, an unexpected trip of the online transformer breaker leaves the LV bus dead until engineers diagnose the fault and manually close both HV and LV breakers (~58 seconds), whereas Automatic mode connects the standby transformer in ~10 seconds, preventing cooling-pump and fuel-pump starvation cascades.
+- **PROOF:** MV Dali (2024, NTSB MIR-25-40): Both HR1 and HR2 step-down transformer breakers were set to Manual mode (neither ABS nor Synergy specified Automatic); manually closing the standby breaker took 58 seconds (01:25:00 to 01:25:58) versus ~10 seconds proven in post-accident Automatic-mode testing. ([source](https://www.ntsb.gov/investigations/AccidentReports/Reports/MIR2540.pdf))
+
+### `SHIP-178` — meteorological_routing_latency (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on scheduled email weather-routing graphical packages for hurricane avoidance without checking raw NHC SafetyNET issuance timestamps
+- **WHEN:** When navigating near rapidly intensifying tropical cyclones where onboard routing software uses scheduled 6-hourly email bundles routed only to the master's office PC
+- **WHY:** Scheduled email weather bundles can carry built-in 6-hour tropical-advisory latency, silent software file-duplication bugs (12-hour lag), and single-recipient download delays, causing bridge officers to plot an outdated storm center and steer into the dangerous semicircle.
+- **PROOF:** SS El Faro (2015, NTSB MAR-17/01): BVS weather packages lagged NHC SafetyNET advisories by 6 hours (opt-in tropical updates were disabled), the 05:00 Sept 30 BVS file duplicated the 23:00 Sept 29 file (12-hour lag), and a 5h41m captain download gap left the bridge viewing 12-hour-old Hurricane Joaquin positions at 05:00 Oct 1 (33 lost). ([source](https://www.ntsb.gov/investigations/accidentreports/reports/mar1701.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (30)
 
 ### `SHIP-122` — offshore_flotation_and_safety_assumptions (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume boats longer than 20 feet have full below-deck closed-cell flotation foam, because USCG flotation regulations do not require it above 20 feet and most builders omit it.
 - **WHEN:** When evaluating offshore safety and reserve buoyancy claims on center-console and sportfishing hulls over 20 feet LOA.
 - **WHY:** Buyers routinely assume all modern offshore hulls are unsinkable like smaller USCG-regulated craft, when in reality hulls over 20 feet often contain large empty unfoamed void compartments that flood rapidly and sink if a through-hull or bilge pump fails.
 - **PROOF:** Open Tides quotes Grady-White factory documentation confirming that Coast Guard flotation above 20 feet is not legally required and most production manufacturers skip filling non-mandated hull voids with closed-cell foam. ([source](https://www.youtube.com/watch?v=0zn8Wjn5z9Q))
+
+### `SHIP-171` — subsea_infrastructure_cascade_failures (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT attribute unexplained vessel speed loss during heavy weather solely to wind resistance without immediately checking anchor windlass brakes, chain stoppers, and draft/hawsepipe status.
+- **WHEN:** When a vessel loses speed unexpectedly in gale-force winds or rough seas while transiting coastal cable or pipeline corridors.
+- **WHY:** An anchor held only by its windlass brake (without an engaged chain stopper) can pay out and drag along the seabed, mimicking headwind speed loss while carving a multi-hundred-kilometer trench that severs multiple transoceanic telecom and power cables simultaneously and overwhelms regional cable-ship repair queues.
+- **PROOF:** ICPC Viewpoint (Feb 24, 2025): container ship Aconcagua cut 3 of 4 US-Europe cables in 2002 (captain blamed gale wind for speed drop; chain stopper was unused), a 2008 Sicily drag severed 6 cables over 300 km, and a Great Lakes drag ran 36 hours over ~600 km damaging pipelines and 5 cables; power cable repairs cost £10M-£100M. ([source](https://www.iscpc.org/publications/icpc-viewpoints/damage-to-submarine-cables-from-dragged-anchors/))
 
 ### `SHIP-058` — stochastic_capsize_modeling (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT use classical autonomous deterministic transition state theory unmodified to estimate ship capsize rates in stochastic sea states.
@@ -468,6 +612,12 @@
 - **WHEN:** Transiting open sea passages or preparing to enter confined waterways like the Suez Canal with zero container cargo onboard (light-ship condition).
 - **WHY:** With no cargo weight immersing the hull, almost the entire bow and red waterline sit above the water and a white gap shows between the rudder feather and thrust bearing, leaving the vessel in a very unstable position where it rocks very strongly and can be blown away by the wind.
 - **PROOF:** What's Going on With Shipping? ('EVER GIVEN is Heading Into The Suez Canal...AGAIN!') analyzing footage of the empty Ever Given leaving Felixstowe toward the Suez Canal, pointing out the exposed bow, red waterline, and white line between rudder feather and rudder thrust bearing as signs of an unstable position where the ship rocks very strongly and can be blown away by the wind. ([source](https://www.youtube.com/watch?v=vun59YvPjkg))
+
+### `SHIP-167` — diving_umbilical_management_geometry (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT calculate diver excursion umbilical length limits using flat 2D horizontal clearances without modeling 3D vertical bell height, vessel watch-circle excursion, and subsea snag geometry.
+- **WHEN:** When planning bell-run or surface-supplied dives from a DP vessel working near drilling templates, manifolds, or submerged thrusters.
+- **WHY:** Simplistic 2D distance checks leave excess slack or misjudge slant range between the bell clump/basket and subsea protrusions, allowing a diver's umbilical to reach rotating thrusters or snag on transponder buckets/template corners if the vessel excursions only tens of meters during a DP yellow/red alert.
+- **PROOF:** IMCA D 010 Rev. 4 & IMCA D 078 (Guidance on Diving Umbilical Management) were issued after DP drift-off snag incidents like Bibby Topaz (27 m umbilical snagged on a drilling template transponder bucket 18 m from bell staging during 240 m drift), introducing full 3D umbilical length calculation formulae. ([source](https://www.imca-int.com/news-events/press-releases/guidelines-for-dp-diving-operations-and-diving-umbilical-management/))
 
 ### `SHIP-089` — vessel_damage_port_routing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT assume a vessel with hull or grounding damage that passes canal transit inspection will be granted entry at every scheduled destination port.
@@ -541,6 +691,12 @@
 - **WHY:** Resilient charter earnings drive demolition near zero, preserving fleets of 20+ year old vessels alongside incoming newbuildings; supply exits only after freight rates have already crashed hard enough to push aging vessels below cash operating breakeven, amplifying the depth and duration of the trough.
 - **PROOF:** The Loadstar (Dec 17, 2025) citing Braemar: only 11 container ships were recycled in 2025 (slowest non-2022 pace since 2005, vs 660,000 TEU scrapped in 2016 and 3,000 TEU in 2022), leaving ~1,200 ships <4,000 TEU and >400 panamax/post-panamax ships aged 20+ years entering a projected 10.8% net fleet growth peak in 2028. ([source](https://theloadstar.com/record-newbuild-orderbook-sets-the-stage-for-box-shipping-correction/))
 
+### `SHIP-165` — submersible_transport_and_environmental_fatigue (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT subject a delaminated or porosity-prone composite pressure hull to freezing outdoor storage or long-distance open-ocean towing atop a launch-and-recovery platform without structural re-qualification.
+- **WHEN:** When modifying submersible logistics between dive seasons from deck-mounted transport and heated storage to open-air winter storage and surface towing.
+- **WHY:** Moisture wicked into composite porosity or interlaminar voids expands upon freezing to wedge existing delaminations wider, while thousands of miles of wave-induced towing on a submersible frame imparts cyclic bending, lateral impacts, and shock loads that propagate sub-critical cracks to local buckling failure.
+- **PROOF:** NTSB MIR-25-36 (2025) found Titan v2—already delaminated after Dive 80—was stored outdoors in freezing conditions over winter 2022-2023 and towed ~2,900 miles on its LARS behind Polar Prince before imploding at 3,363 m on Dive 88. ([source](https://www.ntsb.gov/investigations/Pages/DCA23FM036.aspx))
+
 ### `SHIP-112` — bilge_debris_and_pump_reliability (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT accept or rig a production fiberglass boat without removing bilge panels to inspect for and clear factory construction debris such as loose zip ties, stray hardware, and cut wiring offcuts.
 - **WHEN:** When taking delivery of a new production boat or performing a pre-purchase bilge survey on a late-model hull.
@@ -558,6 +714,18 @@
 - **WHEN:** Preparing closed-circuit or semi-closed hyperbaric/rebreather CO2 scrubbers where loop condensation or water intrusion can reach the canister
 - **WHY:** Gas takes the lowest-resistance bypass channel rather than diffusing uniformly, while liquid water turns alkaline hydroxides into corrosive slurry aspirated directly into the diver's lungs.
 - **PROOF:** Diving and Hyperbaric Medicine medical reports document that water flooding soda-lime scrubbers generates a pH 12-14 alkaline caustic cocktail causing severe airway chemical burns, while loose packing lets gas channel past active bed media and induce silent hypercapnia. ([source](https://www.dhmjournal.com/images/IndividArticles/52June/Buzzcott_AlkalinePoison_2022-10(885).pdf))
+
+### `SHIP-189` — submarine_bottomed_escape_hazards (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER delay trunked escape from a bottomed submarine when enemy depth charges are jarring flooded or compromised forward lead-acid battery compartments
+- **WHEN:** When a bottomed submarine's crew musters in the forward torpedo room for trunked ascent while depth charges detonate overhead near forward battery wells.
+- **WHY:** Depth-charge shock fractures battery casings and shorts high-amperage DC buses, sparking intense electrical fires that superheat compartment bulkheads, melt paint, and asphyxiate queued personnel inside the forward escape compartment before they can cycle through the trunk.
+- **PROOF:** After USS Tang (SS-306) bottomed at 180 ft on October 25, 1944 with three after compartments flooded, Japanese patrol depth charges delayed escape and ignited an electrical fire in the forward battery so intense that bulkhead paint scorched, melted, and ran down; only 13 men exited the forward room, 8 reached the surface, and 5 survived to swim until rescue. ([source](https://www.oneternalpatrol.com/uss-tang-306-loss.htm))
+
+### `SHIP-191` — submarine_depth_envelope_management (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER keep a crippled diesel-electric submarine submerged across a steep 3,000 m continental-shelf drop-off after a mid-life hull-cut refit and battery short circuit
+- **WHEN:** When a submarine operating on a single isolated backup battery after snorkel flooding transits across an ocean shelf edge exceeding 400 m collapse depth.
+- **WHY:** Operating submerged over 3,000 m water on a degraded electrical train—especially after multi-manufacturer mid-life hull-cut refits—eliminates shallow-bottom arrest if propulsion fails or an internal blast occurs, allowing rapid descent past >400 m crush depth and instantaneous structural implosion.
+- **PROOF:** On November 15, 2017, German-built ARA San Juan (commissioned 1985, cut in half during a 2014 US$16M refit integrating multi-vendor engines/batteries) continued submerged on a backup battery 430 km offshore where seabed depth plunges to 3,000 m versus >400 m crush depth; CTBTO detected an acoustic explosion at 10:31 AM, three hours after 07:30 AM contact loss. ([source](https://www.straitstimes.com/world/americas/possible-argentina-submarine-explosion-7-questions-about-the-tragedy))
 
 ## Tier B — Behavioral, Cognitive & Social Mechanics (3)
 

@@ -1,9 +1,9 @@
-# Law, Contracts & Corporate Governance (`328` walls · `0` code-provable [0.0%] · `328` informal-only · `108` Diamond S3)
+# Law, Contracts & Corporate Governance (`358` walls · `0` code-provable [0.0%] · `358` informal-only · `119` Diamond S3)
 
 > 83(b), IP assignment, Revlon duties, veil piercing, non-competes & clauses  
 > Pillar: [Business, Finance, Sales & Law](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (263)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (289)
 
 ### `LAW-019` — debt_covenants_balance_sheet_classification (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do NOT classify borrowings under a revolving credit facility as long-term debt—even if the facility has a multi-year maturity date or an automatic annual renewal feature—when the loan agreement contains both a subjective acceleration clause and a traditional lock-box arrangement.
@@ -544,6 +544,60 @@
 - **WHEN:** Tying M&A seller non-compete geography or prohibited-activity definitions to the buyer's national/global footprint rather than the acquired business.
 - **WHY:** Delaware Chancery now routinely refuses to reform overbroad covenants—even in sale-of-business deals—holding that judicial blue-penciling eliminates the incentive for precision and lets buyers chill competition risk-free, so any geographic or substantive overreach voids the entire restriction.
 - **PROOF:** Kodiak Building Partners v. Adams (Del. Ch. Oct. 6, 2022) voided a sale non-compete against a seller paid ~$1M; followed by Intertek (2023) and BluSky Restoration Contractors v. Robbins & Popwell (Del. Ch. Mar. 4, 2026), striking a 5-year worldwide non-compete exceeding the acquired regional footprint without blue-penciling. ([source](https://www.duanemorris.com/alerts/delaware_court_chancery_refuses_narrow_overbroad_restrictive_covenant_again_closely_0326.html))
+
+### `LAW-371` — ma_ordinary_course_covenant (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume a target's breach of an interim ordinary-course operating covenant must also constitute a Material Adverse Effect before a buyer can terminate.
+- **WHEN:** When negotiating or operating between M&A signing and closing while target compliance oversight or data-integrity remediation deteriorates.
+- **WHY:** Delaware courts enforce 'operate in the ordinary course in all material respects' covenants as independent closing conditions separate from MAE clauses, giving buyers a lower-threshold walk-away right when internal controls lapse.
+- **PROOF:** In Akorn, Inc. v. Fresenius Kabi AG, 2018 WL 4719347 (Del. Ch. Oct. 1, 2018), aff'd (Del. Dec. 7, 2018), Vice Chancellor Laster upheld termination of the $4.75B merger on three independent grounds, ruling Akorn's lapse in compliance oversight breached the ordinary-course covenant separately from any MAE. ([source](https://courts.delaware.gov/Opinions/Download.aspx?id=279250))
+
+### `LAW-373` — corporate_governance_141a (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER embed sweeping board pre-approval vetoes or committee-composition controls in a stockholder agreement without charter or statutory § 122(18) authority.
+- **WHEN:** When drafting IPO, PE, or venture stockholder agreements granting a founder or investor prior consent over debt, equity, officer hiring, or board seats.
+- **WHY:** Internal governance restrictions bypassing the certificate of incorporation conflict with DGCL § 141(a) board primacy and invite Chancery invalidation unless expressly authorized by statute (such as post-2024 DGCL § 122(18)) or placed in the charter.
+- **PROOF:** In West Palm Beach Firefighters' Pension Fund v. Moelis & Co., 311 A.3d 809 (Del. Ch. 2024), Chancery invalidated 18 pre-approval vetoes, board-designation rights, and committee controls in Ken Moelis's 2014 IPO stockholder agreement under DGCL § 141(a), prompting DGCL § 122(18). ([source](https://www.potteranderson.com/insights/cases/firefighters-pension-fund-v-moelis))
+
+### `LAW-374` — void_vs_voidable_laches (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT delay challenging an executed stockholder-agreement governance restriction assuming a DGCL § 141(a) defect makes it void ab initio and immune to laches.
+- **WHEN:** When stockholders wait years after an IPO or financing closes to mount a facial challenge against governance vetoes in an existing stockholder agreement.
+- **WHY:** Because governance controls achievable via charter amendment are merely voidable rather than void, the facial claim accrues upon contract signing and does not constitute a continuing wrong, barring delayed suits under equitable laches.
+- **PROOF:** On January 20, 2026, the Delaware Supreme Court reversed West Palm Beach Firefighters' Pension Fund v. Moelis & Co., 311 A.3d 809 (Del. Ch. 2024), holding the 2014 stockholder agreement was voidable rather than void and dismissing the ~10-year-delayed suit on laches. ([source](https://www.dlapiper.com/en/insights/publications/2026/02/delaware-supreme-court-reverses-moelis-decisions))
+
+### `LAW-381` — cross_border_fiduciary_law (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume US headquarters, New York board meetings, or US-negotiated M&A agreements allow common stockholders to invoke US fiduciary-duty protections for a foreign-incorporated startup.
+- **WHEN:** When an early-stage company is incorporated abroad (e.g., Scotland or UK) before relocating operations, executives, and fundraising to the United States.
+- **WHY:** Under the internal affairs doctrine, US courts apply the law of the jurisdiction of incorporation to board and shareholder fiduciary claims—where directors traditionally owe duties to the company rather than individual shareholders absent special circumstances.
+- **PROOF:** Eccles v. Shamrock Capital Advisors LLC (NY Ct. App. May 2024): despite FanDuel's NY HQ, NY board meetings, and NY-negotiated merger, Judge Singas held Scots law governed under the internal affairs doctrine, only surviving dismissal on extreme drag-along/waterfall facts. ([source](https://www.scottishlegal.com/articles/new-york-appeal-court-reverses-decision-dismissing-action-based-on-scots-company-law))
+
+### `LAW-389` — dna_mixture_statistics (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER allow subjective Combined Probability of Inclusion (CPI) calculations on complex multi-contributor DNA mixtures without strict stochastic thresholds
+- **WHEN:** When an electropherogram reflects three or more contributors or a minor contributor below 20% intact DNA where allelic dropout occurs
+- **WHY:** Without explicit, pre-defined rules governing allelic dropout and peak selection, subjective CPI choices allow examiners to fit loci around a suspect's known profile ("painting the target"), shifting match odds by nine orders of magnitude and introducing acute confirmation bias.
+- **PROOF:** PCAST 2016 Report (citing Winston v. Commonwealth, 604 S.E.2d 21 (Va. 2004), Thompson 2009, Dror & Hampikian 2011, and 2015–2016 TX-DPS audit): a capital-case mixed-DNA statistic testified at trial as 1 in 1.1 billion was shown to be closer to 1 in 2 (~50% of population); in Dror & Hampikian (2011), only 1 of 17 blinded DNA examiners agreed with the original inclusion (12 excluded); and TX-DPS identified 24,000+ DNA mixture cases (1999–2015) affected by CPI rule drift. ([source](https://obamawhitehouse.archives.gov/blog/2016/09/20/pcast-releases-report-forensic-science-criminal-courts))
+
+### `LAW-392` — latent_print_examination (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a top-ranked automated fingerprint database candidate as corroborative evidence of identity during latent print comparison
+- **WHEN:** When an AFIS/IAFIS search over tens of millions of prints returns a high-similarity candidate for a partial or distorted latent print whose true donor may not be enrolled
+- **WHY:** Automated fingerprint search algorithms are engineered to retrieve the closest possible non-matches across hundreds of millions of prints; as database scale increases, surfacing an innocent person with 10+ coincidental minutiae becomes a statistical certainty that anchors examiner expectation.
+- **PROOF:** DOJ OIG Report on the Brandon Mayfield Misidentification (March 2006): searching the FBI IAFIS Criminal Master File (over 47 million individuals, 470+ million prints) surfaced Portland attorney Brandon Mayfield as Rank 4 of 20 candidates for Madrid train-bombing latent print LFP 17, sharing ~10 unusually similar minutiae with true donor Ouhnane Daoud. ([source](https://oig.justice.gov/sites/default/files/legacy/special/s0601/final.pdf))
+
+### `LAW-395` — arson_fire_investigation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER infer liquid accelerant pouring from irregular floor char, "puddle configurations," vinyl curling, or baseboard under-burning after a compartment reaches flashover
+- **WHEN:** When examining floor burn patterns in a compartment fire that reached full room involvement and flashover
+- **WHY:** Upper-layer thermal radiation in flashover ignites floors across the room, generating irregular puddle-like floor char and melted-plastic patterns in 99% of flashover fires while destroying pre-existing accelerant patterns, making visual floor patterns non-diagnostic without lab GC-MS proof.
+- **PROOF:** Dr. Craig L. Beyler's August 17, 2009 Report to the Texas Forensic Science Commission on Cameron Todd Willingham (executed Feb 17, 2004) and Ernest Ray Willis (exonerated Oct 6, 2004), citing Shanley (1997) and Hobson (1992): Texas State Fire Marshal Manuel Vasquez relied on post-flashover floor char and a moved porch grill's charcoal lighter bottle to testify to multi-origin arson pours. ([source](https://static.texastribune.org/media/documents/D_Beyler_FINAL_REPORT_082509.pdf))
+
+### `LAW-396` — arson_fire_investigation (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER cite crazed window glass or concrete spalling as physical evidence of rapid fire growth or liquid accelerant use
+- **WHEN:** When cataloging fractured window glass or pitted concrete slabs at a fire scene after suppression operations
+- **WHY:** Glass crazing is produced by rapid cooling thermal shock—such as firefighter hose streams hitting hot glass—and concrete spalling arises from moisture and aggregate heating under ordinary Class A fuels, providing zero physical evidence of ignitable liquids or intentional ignition.
+- **PROOF:** Beyler 2009 TFSC Report on Willingham (citing Pagni 2003, DeCicco 2002, Roblee & McKechnie 1981, Smith 1981, and NFPA 921): FM Manuel Vasquez testified that crazed porch window glass proved a fast, hot accelerant fire—and even claimed auto-ventilation (heat-driven window breakage) was "inconsistent with fire behavior"—directly contradicting established fire science. ([source](https://static.texastribune.org/media/documents/D_Beyler_FINAL_REPORT_082509.pdf))
+
+### `LAW-398` — trademark_naked_licensing (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER grant chapters, affiliates, or partners permission to use a trademark by casual email—even with a "non-commercial use only" restriction—without a written license granting rights to inspect and terminate.
+- **WHEN:** When a nonprofit, open-source project, or brand owner authorizes local chapters or collaborators to display its marks and logos informally.
+- **WHY:** A non-commercial-use prohibition governs business purpose rather than service quality, and nonprofit status confers no exemption from Lanham Act quality-control duties; omitting contractual inspection, supervision, and termination rights creates a "naked license" that permanently forfeits trademark rights.
+- **PROOF:** In FreecycleSunnyvale v. The Freecycle Network, 626 F.3d 509 (9th Cir. Nov. 24, 2010), an Oct. 2003 email instructing a member group to take the logo from freecycle.org and "just don't use it for commercial purposes" lacked inspection or termination rights, resulting in summary judgment that TFN abandoned its Freecycle, The Freecycle Network, and logo marks. ([source](https://ktslaw.com/~/media/The%20Perils%20of%20Naked%20Licensing%20Freecyclesunnyvale%20v%20%20The%20Freecycle%20Network%20IP%20Strategist.pdf))
 
 ### `LAW-089` — ny_appellate_procedure (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume a New York trial court's sua sponte dismissal of a contract complaint is appealable as of right without seeking leave to appeal.
@@ -1487,6 +1541,102 @@
 - **WHY:** Covering affiliates in unrelated sectors or countries exceeds the employer's legitimate economic interest in the employee's specific role, and starting the 2-year clock only upon divesting incentive units whose transfer management controls creates a potentially indefinite, facially unreasonable restraint.
 - **PROOF:** Sunder Energy v. Jackson, 305 A.3d 723 (Del. Ch. 2023) voided a 2-year post-unit-ownership covenant; Hub Group v. Knoll (Del. Ch. July 18, 2024) voided a 25-entity/4-country/42,000-zip-code covenant; Fortiline v. McCall (Del. Ch. Sept. 5, 2024) voided an all-subsidiary covenant across 8 managers. ([source](https://www.mofo.com/resources/insights/241003-kodiak-two-years-later-is-delaware-s-blue-pencil))
 
+### `LAW-372` — proxy_ratification_disclosure (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT rely on a disinterested stockholder vote to cleanse a controller transaction or shift the entire-fairness burden if proxy disclosures omit committee ties.
+- **WHEN:** When soliciting stockholder approval under MFW or ratification doctrines for a conflicted executive award or controlling-stockholder transaction.
+- **WHY:** A stockholder vote is legally ineffective to restore Business Judgment Rule review or shift the burden of proof unless it is fully informed; omitting material facts about director conflicts and committee process flaws voids the cleansing effect.
+- **PROOF:** In Tornetta v. Musk, 310 A.3d 430 (Del. Ch. 2024), Tesla's stockholder vote failed to shift the entire-fairness burden or cleanse Musk's $55.8B 2018 grant because proxy materials omitted critical details on the compensation committee's process and ties to Musk. ([source](https://corpgov.law.harvard.edu/2025/02/15/implications-of-tornetta-v-musk-ii-for-executive-compensation-and-for-stockholder-ratification/))
+
+### `LAW-376` — caremark_mission_critical_oversight (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER substitute general management-level regulatory compliance for a dedicated board-level monitoring and reporting system on mission-critical risks.
+- **WHEN:** When a company faces a single-point existential operational or safety hazard (e.g., food safety in a single-product manufacturer) with no board committee or protocol.
+- **WHY:** Under Marchand, delegating mission-critical compliance exclusively to management without dedicated board committees, routine agenda items, or upward reporting protocols pleads a bad-faith Caremark oversight failure that survives dismissal.
+- **PROOF:** In Marchand v. Barnhill, 212 A.3d 805 (Del. 2019), after a Blue Bell Creameries listeria outbreak killed three people and ruined the business, the Delaware Supreme Court reversed dismissal because the board had no food-safety committee, routine agenda items, or reporting protocol. ([source](https://www.mayerbrown.com/-/media/files/perspectives-events/publications/2019/07/delaware-decisionnew.pdf))
+
+### `LAW-378` — management_incentive_carveout (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT approve an acquisition Management Incentive Plan (MIP) that offsets payouts dollar-for-dollar against executives' common stock proceeds.
+- **WHEN:** When a VC-backed board adopts a transaction bonus carveout to incentivize management to sell a company whose preferred liquidation stack threatens common recovery.
+- **WHY:** Dollar-for-dollar common offsets convert management from residual common claimants into preferred-aligned exit agents and can fund 100% of the bonus pool out of the thin equity sliver above the preference hurdle, triggering Delaware entire fairness review.
+- **PROOF:** In re Trados Inc. S'holder Litig., 73 A.3d 17 (Del. Ch. 2013): a 13% MIP ($7.8M) in the $60M SDL plc sale cut preferred recovery by <10% ($57.9M to $52.2M) while cutting common stockholders' $2.1M residual by 100% to $0. ([source](https://www.bu.edu/rbfl/files/2014/03/RBFL-Vol-33.2_Wimberly.pdf))
+
+### `LAW-379` — board_conflict_entire_fairness (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume VC-appointed "outside" directors or preferred fund designees satisfy Delaware disinterested-director independence when evaluating a preferred-heavy exit.
+- **WHEN:** When a majority of the board consists of preferred-fund principals, MIP-incentivized officers, or outside directors with prior co-investment or portfolio ties to the VCs.
+- **WHY:** Delaware courts recognize an inherent economic conflict between preferred holders seeking liquidation-preference exits and common holders' option value on continued operations, stripping business-judgment protection and shifting the burden of entire fairness onto directors.
+- **PROOF:** In re Trados Inc. S'holder Litig., 73 A.3d 17 (Del. Ch. 2013): 6 of 7 directors (3 VC principals, 2 MIP officers, and 1 "independent" director with "owingness" from prior VC portfolio roles) were ruled conflicted, triggering entire fairness. ([source](https://corpgov.law.harvard.edu/2013/09/03/delaware-court-of-chancery-upholds-trados-transaction-as-entirely-fair/))
+
+### `LAW-380` — drag_along_valuation_squeeze (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT grant preferred holders unilateral drag-along rights without independent valuation floors and explicit non-cash merger consideration allocation rules.
+- **WHEN:** When negotiating shareholder agreements or articles of association in growth rounds where preferred investors hold a combined blocking or drag-along threshold.
+- **WHY:** Preferred holders can combine drag-along compulsion with an artificially compressed or premature valuation of share-for-share merger consideration pitched right at their preference ceiling, wiping out common stock while capturing 100% of future upside in the merged entity.
+- **PROOF:** Eccles v. Shamrock Capital Advisors LLC (NY Ct. App. May 2024; FanDuel 2018 Paddy Power merger): preferred holders (36% preference shares + drag-along) closed at $559M—matching the $559M preference threshold, down from $1.2B in 2017—wiping founders and 100+ staff to $0 days after PASPA repeal, then sold their 40% PandaCo stake two years later for $4.2B. ([source](https://www.mbmcommercial.co.uk/blog/a-shareholder-duel-for-fanduel/))
+
+### `LAW-382` — forced_sale_bypass (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT sign NVCA-style forced "sales right" clauses coupled with automatic share redemption penalties if the board rejects a dragged sale.
+- **WHEN:** When institutional VCs demand post-Trados voting-agreement enhancements designed to compel an exit without board deliberation.
+- **WHY:** A stockholder-exercised sales right combined with board-bypassing drag-alongs lets preferred holders force a sale without board fiduciary review—and if the board blocks it, forces company redemption of preferred shares at their pro-rata rejected-deal value, bankrupting the holdout.
+- **PROOF:** Boston Univ. Review of Banking & Financial Law Vol. 33.2 (2014, citing NVCA post-Trados I revisions): NVCA added stockholder-level forced-sale mechanics and pro-rata redemption triggers specifically to let VCs side-step Trados fiduciary duties. ([source](https://www.bu.edu/rbfl/files/2014/03/RBFL-Vol-33.2_Wimberly.pdf))
+
+### `LAW-383` — convertible_debt_coercion (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER grant a single preferred investor class-veto blocking rights over all future financings while simultaneously relying on that same investor as sole bridge lender.
+- **WHEN:** When a startup with negative cash flow enters bridge-loan negotiations with an existing preferred blockholder who holds consent rights over competing term sheets.
+- **WHY:** Combining financing vetoes with discretionary bridge disbursements lets a minority investor sabotage third-party offers, starve payroll to manufacture an insolvency deadline, and coerce a punitive insider round—exposing even a non-majority holder to Delaware controller liability and wiping out the company.
+- **PROOF:** Basho Technologies Holdco B, LLC v. Georgetown Basho Investors, LLC (Del. Ch. July 6, 2018): minority holder Georgetown ($7.5M loan + blocking rights) sabotaged 3 competing offers, halted bridge draws, and gave <24h to sign a 3x-preference Series G ($2.5M), causing 2016 receivership and $20.3M in fiduciary damages. ([source](https://www.willkie.com/-/media/files/publications/2018/08/delaware_chancery_court_holds_minority_shareholder_liable_as_controlling_shareholder_for_abusing_contractual_consent_rights.pdf))
+
+### `LAW-385` — cross_border_call_in_risk (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT omit long-stop extensions and regulatory closing conditions from M&A agreements merely because a zero-revenue startup target falls below EU and national turnover thresholds
+- **WHEN:** When drafting SPA conditions precedent and long-stop dates for acquisitions of pre-revenue biotech, AI, or digital targets with high competitive potential
+- **WHY:** Even after the ECJ curtailed Article 22 referrals from Member States lacking competence, expanding national call-in powers and post-closing antitrust investigations still subject below-threshold deals to 12+ month delays and forced unwinds if SPAs lack call-in closing protections.
+- **PROOF:** Illumina/GRAIL (Joined Cases C-611/22 P & C-625/22 P, Sept. 3, 2024): Although the ECJ annulled the Commission's April 19, 2021 Article 22 referral acceptance because France lacked national jurisdiction, Illumina had already been forced to unwind the deal after a multi-year review triggered despite GRAIL having zero EU revenue. ([source](https://www.freshfields.com/en/our-thinking/blogs/transactions/landmark-reversal-in-illumina-grail-the-european-commissions-power-to-review-no-102jieh))
+
+### `LAW-386` — hsr_beneficial_ownership (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER insert low-dollar ordinary-course expenditure approval caps in an M&A purchase agreement that require the target to seek buyer sign-off on routine operations before HSR clearance
+- **WHEN:** When negotiating interim operating covenants between signing and closing for any HSR-reportable acquisition between horizontal competitors
+- **WHY:** An overly tight expenditure consent cap strips the target of independent operational autonomy and transfers beneficial ownership at signing, triggering daily HSR gun-jumping penalties even if the parties cure the covenant via amendment within three months.
+- **PROOF:** U.S. v. XCL Resources Holdings / Verdun Oil / EP Energy (D.D.C., Jan. 7, 2025): A July 2021 purchase agreement ($1.445B) requiring buyer approval for target expenditures above $250,000—alongside halting EP's new well-drilling from July 26 to Aug. 16, 2021—transferred beneficial ownership for 94 days and resulted in a record $5.6M HSR civil penalty. ([source](https://www.proskauer.com/pub/ftc-focus-avoiding-gun-jumping-violations))
+
+### `LAW-387` — monopoly_distribution_exclusivity (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER layer nominally non-exclusive app-suite preinstallation licenses (MADAs) with revenue-sharing agreements (RSAs) that penalize OEMs for preloading rival engines on specific devices
+- **WHEN:** When drafting mobile app bundle licenses alongside partner revenue-share incentives across multiple hardware SKUs, carriers, or browser privacy modes
+- **WHY:** Even when an app license looks non-exclusive in isolation, conditioning fleet-wide revenue shares on uniform defaults turns the combined contract stack into practical exclusivity, triggering injunctions mandating device-level unbundling and 1-year term caps.
+- **PROOF:** U.S. v. Google LLC, Case No. 20-cv-3010 (D.D.C. Dec. 5, 2025 Final Judgment Opinion, ECF No. 1461): Found Android MADAs were exclusive in practice and RSAs formalized practical exclusivity, ordering annual device-by-device and access-point "mix and match" optionality without revshare loss and imposing a bright-line 1-year contract cap. ([source](https://www.justice.gov/atr/media/1421681/dl))
+
+### `LAW-388` — forensic_science_admissibility (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER admit or rely on forensic bitemark-on-skin comparison to include or exclude a suspect
+- **WHEN:** When a patterned injury on human skin is photographed and compared against dental casts or dentition exemplars
+- **WHY:** Living skin stretches, contorts during struggles, and changes over hours, failing to reproducibly record dental geometry; practitioners cannot even reliably agree on whether an injury is a human bitemark, producing ~1 in 6 false-positive rates even in controlled studies.
+- **PROOF:** PCAST 2016 Report (citing Bush et al. 2010 and Freeman & Pretty 2016 ABFO construct-validity study): across 100 patterned injuries evaluated by 38 ABFO board-certified examiners, >=90% agreement on all three threshold bitemark questions occurred in only 8 of 100 cases; Whittaker (1975) misattribution rose from 28% at 0h to 84% at 24h, and closed-set/semi-open studies showed 15.9%–17% (~1 in 6) false-positive rates. ([source](https://obamawhitehouse.archives.gov/blog/2016/09/20/pcast-releases-report-forensic-science-criminal-courts))
+
+### `LAW-390` — forensic_science_admissibility (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assert source identification linking a crime-scene shoeprint to a specific shoe based on nicks, cuts, or wear marks
+- **WHEN:** When footwear comparison moves beyond class characteristics (shoe size and sole tread model) to claim individualization from "randomly acquired characteristics"
+- **WHY:** No empirical black-box studies measure how reliably examiners distinguish true sole defects from casting or substrate artifacts, nor how frequently unrelated worn shoes share similar nicks or gouges, leaving source-attribution claims with unknown error rates.
+- **PROOF:** PCAST 2016 Report (Section 5.6, Footwear Analysis): PCAST found zero appropriately designed black-box studies establishing the foundational validity or error rates of associating shoeprints with specific shoes via randomly acquired characteristics. ([source](https://obamawhitehouse.archives.gov/blog/2016/09/20/pcast-releases-report-forensic-science-criminal-courts))
+
+### `LAW-391` — hair_microscopy_testimony (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER permit examiners to assign verbal or numerical match probabilities without an empirically measured reference population database
+- **WHEN:** When a microscopic hair or pattern examiner testifies that two samples share characteristics so rare as to eliminate almost everyone in a population
+- **WHY:** Without valid population frequency statistics, examiners invent ad hoc statistical certainty—routinely overstating class similarities as near-certain personal identifications—leading juries in capital and non-capital trials to convict on scientifically baseless odds.
+- **PROOF:** NACDL / DOJ / FBI / Innocence Project Microscopic Hair Comparison Review (April 20, 2015): of 268 reviewed trials where FBI hair examiners gave inculpatory testimony, 257 (96%) contained scientifically erroneous statements; 26 of 27 FBI examiners across 41 states gave flawed testimony, including 33 of 35 death-penalty cases (94%). ([source](https://www.nacdl.org/Article/May2015-TheMicroscopicHairComparisonAn))
+
+### `LAW-393` — latent_print_examination (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER inspect or cross-reference a suspect's known exemplar print before locking and documenting all latent print features in writing
+- **WHEN:** When conducting the Analysis phase of ACE-V on a low-clarity or smudged latent print with the suspect's exemplar available on screen
+- **WHY:** Viewing the known exemplar triggers circular reasoning ("backward analysis"), causing examiners to reinterpret ambiguous smudges as confirming Level 2 minutiae and hallucinate unstable Level 3 pores and incipient dots suggested by the known print.
+- **PROOF:** DOJ OIG Report on Brandon Mayfield (2006): after observing ~10 similar points between LFP 17 and Mayfield's Rank-4 IAFIS candidate print, FBI LPU examiners reasoned backward to "find" 15+ agreeing points (exceeding Spain's 12-point standard) and relied on purported Level 3 pores and ridge edges that the OIG proved did not exist in true donor Ouhnane Daoud's prints. ([source](https://oig.justice.gov/sites/default/files/legacy/special/s0601/final.pdf))
+
+### `LAW-397` — forensic_crime_lab_governance (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER confine post-scandal conviction audits to certificates signed by the implicated chemist when that analyst had unmonitored access to shared reference standards and evidence vaults
+- **WHEN:** When a forensic chemist steals reference standards, falsifies inventory logs, or accesses evidentiary samples assigned to other analysts in a shared lab
+- **WHY:** Depleting reference standards corrupts instrument calibration and tampering with colleagues' evidence creates indeterminable cross-contamination across the entire facility, invalidating drug certificates signed by innocent co-workers as well.
+- **PROOF:** Committee for Public Counsel Services v. Attorney General, 480 Mass. 700 (Oct 11, 2018) & Sept 2019 Special Master Report: Amherst chemist Sonja Farak consumed lab standards from 2004 (exhausting methamphetamine oil) and tampered with colleagues' samples from 2009–2013, forcing the SJC to vacate and dismiss with prejudice 24,000+ convictions across 16,449 cases (including all Amherst lab cases from Jan 1, 2009 onward and all 2004–2013 meth cases). ([source](https://www.aclum.org/cases/committee-public-counsel-services-v-attorney-general/))
+
+### `LAW-399` — trademark_naked_licensing (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on host-platform terms of service (such as Yahoo! Groups TOS), optional website etiquette rules, or "local variation" community norms as a substitute for active licensor quality enforcement.
+- **WHEN:** When a trademark owner lacks express written license agreements and tries to defend against a naked-licensing claim using "actual control" or "reasonable reliance."
+- **WHY:** Third-party platform TOS only police generic online behavior, optional or inconsistently interpreted guidelines fail to ensure uniform quality, and admitting "local variation" concedes lack of control—while "reasonable reliance" on a licensee's own standards fails absent a close, ongoing working relationship.
+- **PROOF:** In FreecycleSunnyvale v. The Freecycle Network, 626 F.3d 509 (9th Cir. 2010), the Ninth Circuit rejected TFN's reliance on Yahoo! Groups TOS, its 2004 "Keep It Free, Legal and Appropriate For All Ages" rule, optional website etiquette, and its "local enforcement with local variation" ethos, affirming total trademark abandonment on summary judgment (suit filed Jan. 18, 2006). ([source](https://ktslaw.com/~/media/The%20Perils%20of%20Naked%20Licensing%20Freecyclesunnyvale%20v%20%20The%20Freecycle%20Network%20IP%20Strategist.pdf))
+
 ### `LAW-034` — liability (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT rely on a bare "I am not a lawyer" disclaimer alone without directing the recipient to seek qualified professional advice when offering specific guidance.
 - **WHEN:** Giving informal or online legal, medical, or engineering advice in US or Australian common-law contexts where a special relationship of reliance could arise.
@@ -1583,7 +1733,13 @@
 - **WHY:** Joining records on name alone or omitting middle names and updated disposition tracking mixes unrelated consumers' files and reports expunged/dismissed cases, directly violating FCRA's maximum-possible-accuracy standard and triggering multi-million-dollar CFPB/FTC redress orders.
 - **PROOF:** In October 2023, the CFPB and FTC hit TransUnion and TransUnion Rental Screening Solutions with a $23 million total enforcement package ($15M tenant-screening order + $8M security-freeze penalty) under FCRA 15 U.S.C. § 1681e(b) for inaccurate eviction matching and sealed/dismissed record reporting; CFPB similarly ordered $10.5M redress and a $2.5M fine against General Information Services. ([source](https://www.consumerfinance.gov/enforcement/actions/transunion-rental-screening-solutions-inc-and-trans-union-llc/))
 
-## Tier A — Empirical Failure Modes & Postmortems (60)
+### `LAW-394` — latent_print_examination (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT waive a structural discrepancy between a latent and known print using speculative physical explanations without equivalent certainty
+- **WHEN:** When a distinct region of a latent print disagrees with a candidate exemplar and the examiner invokes a "double touch" or substrate distortion to preserve a match
+- **WHY:** Under the "one discrepancy rule," an unexplained difference mandates exclusion; rationalizing contradicting ridge segments with speculative "double touch" theories that clash with continuous ridge flow and uniform deposition pressure converts falsifying evidence into a false positive.
+- **PROOF:** DOJ OIG Report on Brandon Mayfield (2006): the entire upper-left region of LFP 17 failed to match Mayfield, which FBI examiners rationalized as a separate "double touch" despite consistent ridge flow and uniform deposition pressure across the gap, leading to Mayfield's wrongful arrest and detention from May 6 to May 20, 2004. ([source](https://oig.justice.gov/sites/default/files/legacy/special/s0601/final.pdf))
+
+## Tier A — Empirical Failure Modes & Postmortems (64)
 
 ### `LAW-059` — non-compete (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER reply to an ex-employer's speculative trade-secret accusation to "prove your innocence," explain your clean-room build, or argue that overlapping features are public domain.
@@ -1680,6 +1836,18 @@
 - **WHEN:** Incorporating unsigned term sheets as exhibits into interim bridge financing or M&A agreements to govern fallback licensing deals
 - **WHY:** Under Delaware law, a separate signed obligation to 'negotiate in good faith in accordance with' an attached term sheet overrides the exhibit's 'Non-Binding Terms' footer—exposing a party that walks away when asset values surge to full lost-profit expectation damages rather than mere reliance costs.
 - **PROOF:** SIGA Technologies, Inc. v. PharmAthene, Inc., No. 20, 2015 (Del. Dec. 23, 2015): After PharmAthene's bridge loan helped smallpox drug ST-246 win a $16.5 million NIH grant, SIGA exited the merger and proposed radical LLC terms relying on the term sheet's 'Non-Binding Terms' footer; Delaware affirmed $113 million in expectation damages for bad-faith negotiation. ([source](https://www.potteranderson.com/insights/cases/PharmAthene-Inc-v-SIGA-Technologies-Inc-C-A-No-2627-VCP))
+
+### `LAW-377` — caremark_loyalty_unexculpable (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat board failure to establish mission-critical compliance reporting as an exculpated duty-of-care oversight lapse under DGCL § 102(b)(7).
+- **WHEN:** When a board lacks any structured governance protocol to receive safety or regulatory compliance reports on the company's core existential risk.
+- **WHY:** Delaware law classifies a complete failure to make a good-faith effort to implement board-level oversight for mission-critical risks as bad faith—a breach of the unexculpable duty of loyalty—exposing directors to derivative survival and personal liability.
+- **PROOF:** In Marchand v. Barnhill, 212 A.3d 805 (Del. 2019), Chief Justice Strine held that Blue Bell Creameries directors' lack of any board-level food-safety monitoring after three listeria deaths pled a bad-faith duty-of-loyalty failure, reversing Chancery's dismissal. ([source](https://law.justia.com/cases/delaware/supreme-court/2019/533-2018.html))
+
+### `LAW-384` — iso_repricing_409a (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER leave employee stock options unrepriced off a stale 409A valuation or alter non-price option terms during a down-round repricing without tender-offer compliance.
+- **WHEN:** When closing a down round or distressed insider recapitalization where existing employee option strike prices sit underwater above the new common FMV.
+- **WHY:** A new financing is a material event invalidating prior 409A valuations; repricing underwater ISOs is treated as a new grant that restarts statutory capital-gains holding periods and re-tests the $100,000 annual limit (converting excess ISOs to NSOs), while changing non-price terms triggers SEC tender-offer rules requiring a 20-business-day open window.
+- **PROOF:** 1752vc / Cooley GO / Carta (2026): closing a down round triggers a mandatory 409A refresh, restarts ISO holding clocks, re-tests the $100K annual ISO cap, and invokes the 20-business-day SEC tender-offer rule if terms beyond exercise price are modified. ([source](https://www.1752.vc/learn/down-round))
 
 ### `LAW-047` — contract_formation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT attempt to bind retail buyers to arbitration or litigation waivers via post-purchase text messages or unilateral after-the-fact notices.
@@ -1884,6 +2052,18 @@
 - **WHEN:** A buyer discovers a breach of seller representations during diligence and relies on Delaware governing law or Representation & Warranty Insurance (RWI).
 - **WHY:** Delaware Supreme Court dicta cast doubt on automatic pro-sandbagging under contractual silence, and RWI policies expressly exclude any loss arising from a breach known to the buyer at closing—meaning only a separate, knowledge-independent line-item indemnity preserves recovery.
 - **PROOF:** 2023 ABA Private Target M&A Deal Points Study (Oct. 2, 2023): 76% of 2022–Q1 2023 deals were silent on sandbagging (up from 68% in 2020–2021), 12% pro-sandbagging (down from 29%), 5% anti-sandbagging; Eagle Force Holdings v. Campbell (Del. 2018) unsettled Delaware's pro-sandbagging default. ([source](https://businesslawtoday.org/2023/10/summary-sandbagging-market-trends/))
+
+### `LAW-370` — charter_exculpation_102b7 (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT treat a DGCL § 102(b)(7) charter exculpation clause as blanket immunity to skip valuation records or fairness diligence in a sale.
+- **WHEN:** When directors or deal counsel assume charter exculpation eliminates fiduciary litigation risk for rushing a board vote without independent financial analysis.
+- **WHY:** DGCL § 102(b)(7) was enacted post-Van Gorkom only to shield monetary damages for pure duty-of-care breaches; unexculpated loyalty, bad-faith, or disclosure claims still expose directors and derail deal certainty.
+- **PROOF:** Following Smith v. Van Gorkom, 488 A.2d 858 (Del. 1985), where Trans Union directors faced personal liability for approving a $55/share LBO in 2 hours without valuation, Delaware added DGCL § 102(b)(7) solely for duty-of-care monetary damages, leaving bad-faith and loyalty claims unexculpated. ([source](https://opencasebook.org/casebooks/451-corporations/resources/2.2.2.1-smith-v-van-gorkom/))
+
+### `LAW-375` — statutory_carveout_litigation (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume a reactive Delaware General Assembly amendment like DGCL § 122(18) will retroactively moot pending Chancery governance litigation.
+- **WHEN:** When defendants rely on mid-litigation corporate statute amendments enacted to cure widespread market practice flagged by a Chancery opinion.
+- **WHY:** Delaware corporate legislative fixes expressly carve out pending actions, leaving existing litigants to win or lose on appeal under pre-amendment statutory and equitable doctrines rather than automatic statutory validation.
+- **PROOF:** When Delaware enacted DGCL § 122(18) in summer 2024 following Moelis, 311 A.3d 809 (Del. Ch. 2024), the statute carved out pending litigation, leaving Moelis's 2014 agreement subject to appellate reversal solely on laches on January 20, 2026. ([source](https://www.debevoise.com/insights/publications/2026/01/delaware-supreme-court-reverses-court-of-chancerys))
 
 ### `LAW-045` — contract_drafting (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT draft commercial contracts with center-embedded clauses and archaic boilerplate ("Party of the first part") solely because judges and opposing lawyers can parse them.

@@ -1,9 +1,9 @@
-# Real Estate & Construction (`211` walls · `35` code-provable [16.6%] · `176` informal-only · `33` Diamond S3)
+# Real Estate & Construction (`235` walls · `41` code-provable [17.4%] · `194` informal-only · `41` Diamond S3)
 
 > Structural collapses, defective materials, liens, zoning & leveraged busts  
 > Pillar: [Engineering, Hardware & Physical World](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (144)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (158)
 
 ### `REAL-233` — cantilever_retaining_wall_design (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT extend the main footing of a cantilever retaining wall outward away from the slope like a crane outrigger instead of extending it inward beneath the retained backfill.
@@ -34,6 +34,12 @@
 - **WHEN:** Operating an algorithmic instant-cash-offer residential purchasing platform (iBuyer) competing against open-market MLS listings
 - **WHY:** Homeowners hold an asymmetric free option plus private defect knowledge: they reject undervalued AVM bids to list on the MLS, while disproportionately accepting overvalued bids and offloading homes with uncaptured flaws, skewing acquired inventory toward overpriced lemons.
 - **PROOF:** Zillow Offers suffered systematic AVM over-acquisition and adverse selection before absorbing $1B+ in cumulative losses and shutting down in late 2021. ([source](https://www.mikedp.com/articles/2021/11/3/zillow-exits-ibuying-five-key-takeaways))
+
+### `REAL-420` — geotechnical_foundations (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER terminate friction piles in a dense sand stratum overlying thick compressible marine clay without modeling long-term effective-stress consolidation of the deeper clay layer
+- **WHEN:** When designing a high-rise or heavy mat foundation (>200,000 kips) over stratified bay deposits where competent bearing rock lies below deep compressible clays
+- **WHY:** Friction piles transfer the building dead load into the intermediate sand layer, which distributes elevated effective vertical stress across and beyond the footprint into the underlying overconsolidated clay, driving years-long slow pore-water drainage and uneven consolidation tilt.
+- **PROOF:** Millennium Tower (San Francisco, completed 2009): 58-story, 605-ft concrete tower supported by ~950 precast friction piles (~80 ft long) driven into Marine Sands (40-90 ft) above Old Bay Clay (90-220 ft) instead of bedrock (>200 ft) settled ~17 inches vertically by July 2017 vs. 6 inches total expected (1 inch by completion plus 5 inches long-term), per the July 28, 2017 City & County of San Francisco Structural Safety Review Report. ([source](https://media.api.sf.gov/documents/MillenniumTowerSafetyReviewReport_EyBYQaD.pdf))
 
 ### `REAL-009` — electrical_diagnostics (`DIAMOND-S3` · `CRAFT` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** DO NOT declare a residential 120/240V split-phase electrical service healthy based on near-120V leg-to-neutral readings without first switching off all 240V and multi-wire branch circuit (MWBC) breakers and measuring leg-to-leg voltage.
@@ -161,6 +167,24 @@
 - **WHY:** Wet-curing water, rain, or perimeter irrigation infiltrates the sand bed and cannot drain downward through the polyethylene sheet, forming a perpetual saturated reservoir that wets the slab bottom while the top dries—warping slab edges upward and driving pH 12-14 moisture that turns latex adhesives back into wet liquid.
 - **PROOF:** Building Science Corporation forensic slab investigations by Joseph Lstiburek ("Sand Layer = Never Needed It") document trapped blotter water driving upward concrete slab edge curling and pH 12-14 alkaline moisture re-emulsifying water-based latex flooring adhesives into a slippery goo. ([source](https://buildingscience.com/documents/insights/bsi-003-concrete-floor-problems))
 
+### `REAL-427` — differing_site_conditions (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rely on boilerplate soil-boring disclaimers ("for preliminary information only") or design-build inspection clauses to shift differing-site-conditions risk onto the contractor when a DSC clause applies
+- **WHEN:** When drafting or pricing a design-build or public-works bid package containing owner-supplied geotechnical logs alongside exculpatory disclaimers
+- **WHY:** Courts treat FAR 52.236-2 and Spearin implied warranties as overriding general exculpatory disclaimers and post-award site-investigation duties, leaving the owner liable for massive redesign claims when actual expansive or unstable soils contradict bid-package logs.
+- **PROOF:** Metcalf Constr. Co. v. United States, 742 F.3d 984 (Fed. Cir. 2014) & Foster Construction v. United States, 435 F.2d 873 (Ct. Cl. 1970): the Federal Circuit reversed the CFC and upheld Metcalf's $25M differing-site-conditions claim despite a "preliminary information only" soil-report disclaimer and mandatory independent investigation clause in a design-build contract, holding under FAR 52.236-2 and Spearin that bidders may rely on affirmative owner soil data without adding massive contingencies. ([source](https://www.excellconsulting.net/metcalf-part-ii-who-bears-the-risk-of-differing-site-conditions-in-a-design-build-context/))
+
+### `REAL-432` — cercla_superfund_diligence (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER treat a compliant pre-closing Phase I ESA as a permanent CERCLA liability shield without executing all six post-closing continuing obligations
+- **WHEN:** When redeveloping or demolishing structures on a brownfield parcel with pre-existing subsurface sumps, debris piles, or engineered caps after closing
+- **WHY:** Even when pre-acquisition All Appropriate Inquiries under 40 CFR Part 312 are adjudicated compliant, failing post-closing to exercise appropriate care and take reasonable steps retroactively forfeits BFPP immunity and exposes the owner to strict joint-and-several CERCLA liability.
+- **PROOF:** In PCS Nitrogen Inc. v. Ashley II of Charleston LLC (4th Cir. 2013), the Fourth Circuit ruled the buyer's pre-purchase environmental inquiry was adequate, yet stripped its Bona Fide Prospective Purchaser defense solely for post-closing demolition over uncleaned subsurface sumps and unmonitored debris and limestone crusher-run cover, allocating 5% of Superfund response costs in contribution. ([source](https://isienvironmental.com/blog/what-is-a-phase-i-environmental-site-assessment-report/))
+
+### `REAL-433` — cercla_superfund_diligence (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT delegate 40 CFR 312.22 buyer-side All Appropriate Inquiries entirely to an environmental consultant or omit written specialized knowledge from the Phase I record
+- **WHEN:** When negotiating a discounted purchase price or possessing internal knowledge of adjacent industrial or dry-cleaner operations before commissioning a Phase I ESA
+- **WHY:** 40 CFR 312.22 legally assigns five AAI elements—environmental cleanup lien searches (312.25), specialized knowledge (312.28), purchase price vs. uncontaminated FMV (312.29), commonly known facts (312.30), and obviousness (312.31)—to the prospective landowner; leaving them unassigned voids AAI even when the consultant's report looks complete.
+- **PROOF:** Per 40 CFR Part 312 (referenced in iSi Environmental's 40 CFR 312 regulatory breakdown and EPA's ASTM E1527-21 rule at 87 FR 76578, effective Feb. 13, 2023), a Phase I consultant's report omits the five 40 CFR 312.22 buyer inquiries unless assigned and documented, while an unrecorded discounted purchase price under 312.29 or undisclosed data gap under 312.20(g) voids BFPP and innocent landowner defenses. ([source](https://isienvironmental.com/blog/what-is-a-phase-i-environmental-site-assessment-report/))
+
 ### `REAL-394` — self_storage_statutory_caps (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER run automated >10% self-storage ECRI or dynamic web-rate repricing algorithms without a geo-fenced kill switch tied to state and county emergency declarations.
 - **WHEN:** Operating automated ECRI and dynamic street-rate pricing engines across self-storage portfolios in emergency-regulated states like California.
@@ -262,6 +286,18 @@
 - **WHEN:** Contracting under standard commercial or public progress-payment terms that withhold 5%-10% retention until substantial or final completion
 - **WHY:** When retainage percentage exceeds net profit margin, every progress draw operates cash-flow negative relative to total job cost plus overhead, forcing contractors onto high-interest credit lines and turning rapid top-line growth into a working-capital liquidity crunch.
 - **PROOF:** Industry financial analyses show contractor net margins average 2%-5% while 5%-10% retainage locks up all job profit until final completion, creating $300K-$500K cash deficits on $5M annual revenue firms. ([source](https://cmicglobal.com/resources/article/How-Retainage-Affects-Cash-Flow-in-Construction-Projects))
+
+### `REAL-423` — geotechnical_foundations (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT treat non-load-bearing perimeter basement wall cracks and surrounding liquefiable sand layers as benign solely because the deep pile-supported core passes MCE seismic checks
+- **WHEN:** When evaluating structural safety of a deep-pile building experiencing differential settlement in liquefiable urban fill or marine sands
+- **WHY:** Non-lateral-force-resisting perimeter basement walls crack under differential ground distortion, admitting groundwater that corrodes rebar, while earthquake-induced liquefaction of upper saturated sands drops surrounding streets and sidewalks relative to the pile-supported tower and shears buried utility connections.
+- **PROOF:** Millennium Tower Safety Review (July 28, 2017): while SGH's CSI-Perform-3D nonlinear analysis showed the 58-story core met 2016 SF Building Code criteria at 0.6g MCE peak ground acceleration, ARUP installed 119 crack gauges on perimeter basement walls (25 opened 0.5-1.0 mm in 2011-2012, risking groundwater infiltration and rebar corrosion), and Treadwell & Rollo (2005) warned saturated sand liquefaction (~1 in. settlement) can sever buried perimeter utility lines despite intact piles. ([source](https://media.api.sf.gov/documents/MillenniumTowerSafetyReviewReport_EyBYQaD.pdf))
+
+### `REAL-430` — floating_rate_bridge_loans (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
+- **DON'T:** NEVER underwrite short-term floating-rate CRE CLO bridge loans assuming automatic maturity extensions without modeling replacement rate-cap costs and DSCR paydown hurdles
+- **WHEN:** When a transitional multifamily portfolio carries >90% floating-rate bridge debt maturing within 30 months with weighted-average DSCR (NCF) hovering near or below 1.0x
+- **WHY:** Bridge-loan extensions require meeting minimum DSCR thresholds (often >1.25x) and purchasing fresh interest-rate caps; after rapid SOFR hikes, replacement cap premiums exceed operating cash flow and force principal buy-ups to cure DSCR, exhausting modest reserves and triggering capital calls or foreclosure.
+- **PROOF:** Trepp's July 20, 2023 study of $3.6 billion in CRE CLO bridge loans across five multifamily syndicators (Tides Equities, GVA Investments, Nitya Capital, ZMR Capital, Rise48 Equity) documented 96% floating-rate debt, a 0.98x weighted-average DSCR (NCF) on CRE CLO loans versus 1.70x on CMBS, and 80% maturing by end-2024 unable to clear 1.25x extension hurdles or buy new rate caps. ([source](https://www.trepp.com/trepptalk/multifamily-syndicators-come-under-scrutiny-cre-clo-floating-rate))
 
 ### `REAL-012` — electrical_systems (`SCAR-S2` · `CRAFT` · `CODE-PROVABLE:spice_ee_sim`)
 - **DON'T:** DO NOT operate 240V motor loads (such as a well pump) or stack 120V loads on a split-phase home when one utility hot pole is open and backfeeding through a 240V resistive appliance.
@@ -605,6 +641,36 @@
 - **WHY:** Field-applied caulking around windows and penetrations inevitably develops hairline breaches; face-sealed EIFS admits bulk rainwater through micro-cracks while blocking downward drainage and outward drying, trapping water inside the wall cavity to rot OSB sheathing and framing while the outer stucco appears pristine.
 - **PROOF:** A 1995 AIA task force investigation in Wilmington, North Carolina uncovered widespread hidden sheathing rot behind hundreds of EIFS homes, sparking nationwide class-action lawsuits against Dryvit, Sto, and Senergy and billions of dollars in remediation and property devaluation (BSC BSD-146). ([source](https://www.constructionrisk.com/2011/02/mold-related-construction-defect-claims-who-is-liable-for-alleged-damage-caused-by-exterior-insulation-finishing-systems-%E2%80%9Ceifs%E2%80%9D/))
 
+### `REAL-417` — concrete_rehabilitation_and_durability (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT install sand setting beds, new pavers, or unengineered planter boxes over an aging flat-plate deck without re-verifying original punching-shear capacity and rebar section loss.
+- **WHEN:** During waterproofing rehabilitations or landscaping upgrades on coastal concrete slabs exhibiting historic cracking, efflorescence, and persistent garage ceiling leaks.
+- **WHY:** Retaining old quarry tile under new membranes, sand beds, and pavers adds unbudgeted dead load while trapped chloride-laden water corrodes top-mat reinforcement over high-moment column capitals, eroding already thin safety margins to failure.
+- **PROOF:** Champlain Towers South collapse (2021): NIST NCST documented a 1996 pool-deck rehabilitation that left legacy quarry tile beneath a new waterproofing membrane, sand setting bed, and pavers alongside unpermitted palm-tree planters, compounding variable chloride corrosion of top-mat rebar until pool-deck punching-shear margins reached zero in June 2021. ([source](https://www.nist.gov/disaster-and-failure-studies/video-transcript-nists-technical-findings-ncst-investigation-june-24))
+
+### `REAL-424` — deep_excavation_temporary_works (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER design temporary deep-excavation retaining walls and strutting to lower factors of safety than permanent works or split part-designs without an independent Temporary Works Coordinator
+- **WHEN:** When planning braced deep excavations (>15m) in soft marine clay adjacent to live highways, utilities, or occupied structures
+- **WHY:** Treating temporary earth-retention as second-class design allows independently designed diaphragm walls, steel strut-waler joints, and grout slabs to harbor mismatched tolerances and low safety margins, causing progressive brittle buckling when lateral marine-clay pressures peak.
+- **PROOF:** Nicoll Highway Collapse (Singapore MRT Circle Line C824, April 20, 2004): a 33m-deep braced excavation in marine clay collapsed across a 110m length (100m x 130m crater), killing 4 workers and severing three 66kV cables and a gas main; the MOM Committee of Inquiry (Interim Report, Sept. 2004) found unclear temporary-works safety factors across separately designed diaphragm wall, steel strutting, and JGP slabs and mandated temporary-works safety factors not less than permanent works plus a dedicated Temporary Works Coordinator. ([source](https://www.nas.gov.sg/archivesonline/data/pdfdoc/2004091398-MOM.pdf))
+
+### `REAL-425` — deep_excavation_temporary_works (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT extrapolate jet grout pile (JGP) slabs or floating cofferdam retaining concepts to unprecedented excavation depths without full BS EN 12716 testing and increased safety factors
+- **WHEN:** When adopting novel ground-improvement or retaining systems (JGP slabs, floating cofferdams) beyond prior depth/soil envelopes
+- **WHY:** Jet-grouted soilcrete quality degrades nonlinearly at extreme overburden depths where column overlap, grout continuity, and stiffness cannot match shallow empirical assumptions, leaving the toe of a floating cofferdam unbraced against basal heave and wall kick-out.
+- **PROOF:** Nicoll Highway Collapse (2004 MOM COI Interim Report, Section 2 & 3.1): contractor NLCJV deployed a novel floating cofferdam concept and two layers of Jet Grout Pile (JGP) slabs in the deepest excavation in marine clay in Singapore (33m deep, 15-20m wide); post-collapse testing of recovered JGP cores and weldments led the COI to mandate rigorous independent review and BS EN 12716:2001 jet-grouting supervision whenever known geotechnical methods are extended beyond normal depth ranges. ([source](https://www.nas.gov.sg/archivesonline/data/pdfdoc/2004091398-MOM.pdf))
+
+### `REAL-426` — deep_excavation_temporary_works (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER substitute numerical back-analysis or copy-pasted rectifications from adjacent shafts for a full engineering design review when retaining-wall monitoring exceeds trigger levels
+- **WHEN:** When inclinometer deflections or strut-load instrumentation exceed design assumptions during staged deep excavation
+- **WHY:** Fitting soil parameters post-hoc via back-analysis or copying fixes from dissimilar wall/soil zones masks systematic capacity loss, and unverified strut-load readings from unqualified monitoring staff blind senior management to imminent strut-waler failure until catastrophic cave-in.
+- **PROOF:** Nicoll Highway Collapse (2004 MOM COI Interim Report, Para. 10(g)-(h) & 34): NLCJV and LTA mechanistically adopted corrective measures from other worksites (Launch Shaft 2, Boulevard Siding) without accounting for differing diaphragm-wall and soil conditions, and misapplied "back analysis" in place of a proper engineering review when instruments breached review levels—while "specialist" personnel lacking basic knowledge produced erroneous critical strut-load readings relied upon until total collapse. ([source](https://www.nas.gov.sg/archivesonline/data/pdfdoc/2004091398-MOM.pdf))
+
+### `REAL-436` — ground_lease_resets (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER acquire an office leasehold encumbered by steep stepped ground-rent resets without stress-testing fee-simple NOI compression and partner insolvency
+- **WHEN:** When fixed ground-lease escalations consume rising shares of gross office rent while co-investing sponsors face parent-level liquidity distress or occupancy erosion
+- **WHY:** Ground rent sits senior to all leasehold debt and equity with zero NOI elasticity; once building cash flow or sponsor liquidity fails to cover fixed monthly ground rent, lease termination strips 100% of the lessee's equity and improvements back to the fee owner in weeks.
+- **PROOF:** Cooper Union's Sept. 27, 2024 presidential update confirmed R&S Chrysler LLC (RFR), ground lessee of the Chrysler Building since 2019 on Cooper's 1902 land asset, stopped making monthly ground lease payments in 2024, triggering Cooper Union's Sept. 13, 2024 termination notice effective Sept. 27, 2024 and direct takeover of tenant rent collection via Cushman & Wakefield. ([source](https://cooper.edu/about/presidents-messages/update-chrysler-building))
+
 ### `REAL-008` — electrical_code (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT calculate conduit fill for multiconductor NM cable using standard NEC Chapter 9 single-conductor wire tables.
 - **WHEN:** Sizing electrical conduit for two-or-more-conductor cables (NM-B, optical fiber, or flexible cord) under NEC Chapter 9.
@@ -869,7 +935,25 @@
 - **WHY:** Un-adhered membrane gaps along a siding wall allow wind-driven rain and runoff to bypass the perimeter seam behind the siding; only stripping at least two siding courses lets ice-and-water shield bond to solid wall sheathing beneath the cap sheet.
 - **PROOF:** Legacy Flat Roofing & Sheet Metal in 'Goderich Damaged Flat Roof Quote' traced the lower-roof leak to un-adhered membrane gaps along the vinyl siding wall and planned to strip two siding courses, adhere ice-and-water shield to the substrate behind, and lap a cap layer over it. ([source](https://www.youtube.com/watch?v=wMBS3nThXSo))
 
-## Tier A — Empirical Failure Modes & Postmortems (61)
+### `REAL-414` — trench_excavation_shoring (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER deploy a trench shield whose wall height is shorter than the full excavation depth beneath previously cut pavement, spoils, or vibration loads.
+- **WHEN:** When trench depth exceeds trench-box wall height (even by 2 to 4 ft) near utility cut-lines, stacked spoil piles, or active rail/roadway vibration.
+- **WHY:** Unsupported upper trench walls and surcharge spoils peel off above the top lip of a shorter box and pour directly inside the shield, burying workers inside their own protective box under 3,000 lb/yd3 soil and broken concrete.
+- **PROOF:** KY FACE Incident #15KY031 (June 11, 2015, report May 31, 2016): a 19-year-old laborer died after 6.5 hours of extraction (coworker trapped 4.5 hours) inside an 8-ft trench box in a 12-ft-2-in trench 34 ft from an active railroad when a 7.5-ft spoil pile and cut concrete sheared over the 4-ft-2-in gap. ([source](https://kiprc.uky.edu/sites/default/files/2021-03/15KY031.pdf))
+
+### `REAL-415` — heavy_equipment_isolation (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER rig or stand inside the swing or drop envelope of an excavator bucket or crane boom without engaging cab hydraulic lockout levers and clearing loose gear from controls.
+- **WHEN:** When personnel stand near buckets, forks, or booms to attach chains, slings, or rigging while an operator remains seated inside a live hydraulic cab.
+- **WHY:** Unlatched pilot joysticks require minimal force to actuate; a leaning operator's raincoat pocket, belt, or sleeve snagging a control handle instantly swings and drops the heavy boom onto the rigger before anyone can react.
+- **PROOF:** OR-FACE Report OR 2008-01-1 (Jan 2008, pub. Sept 4, 2012): a 47-year-old mechanic standing 15 ft up on a portable rock crusher conveyor rigging a chain to an excavator bucket was crushed when the operator leaned forward and sitting back snagged his raincoat pocket on the left boom joystick. ([source](https://www.ohsu.edu/sites/default/files/2018-12/ORFACE-Pub-IR-Mach-ExcavatorBoom.pdf))
+
+### `REAL-416` — reinforced_concrete_flat_plate (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT allow top-mat flexural reinforcement over flat-plate columns to be placed at excessive concrete cover or wider bar spacing than detailed on structural drawings.
+- **WHEN:** During rebar chairing, inspection, and concrete pouring of exterior reinforced-concrete flat-plate slabs supporting coastal plazas, planters, or heavy paving overlays.
+- **WHY:** Excessive top cover shrinks the slab's effective structural depth d, sharply reducing bending and punching-shear resistance, while omitting column-strip bars over the column head concentrates shear stress along diagonal cracks until the column punches through the slab.
+- **PROOF:** Champlain Towers South collapse, Surfside FL (June 24, 2021; 98 dead): NIST NCST technical findings (June 2026) measured pool-deck top-mat cover at roughly 2 inches instead of the specified 3/4 inch, bar spacing 20% to 40% wider than drawn, and as few as 2 bars over columns instead of the required 4 of 16 column-strip bars (<25%), leaving connections below half of code-required strength. ([source](https://www.nist.gov/disaster-and-failure-studies/video-transcript-nists-technical-findings-ncst-investigation-june-24))
+
+## Tier A — Empirical Failure Modes & Postmortems (70)
 
 ### `REAL-261` — value_add_revenue_vs_capex_risk (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:monte_carlo_quant`)
 - **DON'T:** NEVER treat a projected monthly rent shortfall as equivalent in risk to a one-time renovation cost overrun in value-add sensitivity underwriting.
@@ -889,6 +973,18 @@
 - **WHY:** Higher service fees drive sellers with clean, fairly priced homes back to traditional agents, intensifying adverse selection among remaining sellers who accept only when the AVM overbids or hidden defects justify the fee.
 - **PROOF:** Mike DelPrete's empirical iBuyer tracking shows service fees hitting 6%–12% (averaging ~8%–9%) failed to prevent losses and forced survivors toward asset-light marketplace pivots after RedfinNow exited. ([source](https://www.mikedp.com/opendoor-ibuyer-business-model-old))
 
+### `REAL-421` — retrofit_foundation_engineering (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** DO NOT install deep perimeter retrofit piles near existing friction-pile mats using open-casing drilling or heavy percussion without real-time casing-head ballast and soil-volume-loss controls
+- **WHEN:** When underpinning or jacking a settling mat foundation supported by friction piles in saturated sands above soft or overconsolidated clay
+- **WHY:** Over-excavation of soil inside casings, clay heave into unballasted open shafts, and drilling vibration densify the loose-to-medium sand bearing stratum directly beneath adjacent friction piles, accelerating the exact settlement the retrofit was built to arrest.
+- **PROOF:** Millennium Tower $100M perimeter retrofit (2021): installing 33 of 52 36-in.-diameter steel casings and six 24-in. rock-socketed piles by Shimmick/Legacy Foundations caused ~1 inch of accelerated settlement (~0.5 in. at Mission/Fremont plus another 0.5 in.) from over-excavation volume loss, Old Bay Clay heave into open casings, and vibration-induced sand densification, forcing engineer-of-record SGH to halt work on Aug. 20, 2021 (ENR, Sept. 29, 2021). ([source](https://www.enr.com/articles/52532-pile-test-likely-for-settling-millennium-tower))
+
+### `REAL-422` — retrofit_foundation_engineering (`DIAMOND-S3` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
+- **DON'T:** NEVER jack retrofit piles rigidly onto an existing settling mat foundation without friction-reducing double casings and structural load-limiting fuses
+- **WHEN:** When designing partial-footprint underpinning to arrest tilt on a settled tower where un-retrofitted zones continue consolidating
+- **WHY:** As un-retrofitted soils continue settling while rock-socketed perimeter piles stay rigid, progressive differential displacement concentrates extreme shear and bending forces into the foundation mat and collar connection unless load-limiting fuses and slip-coated double casings decouple upper soil drag.
+- **PROOF:** Millennium Tower retrofit (SGH): to transfer ~18% of the building's 200,000-kip weight onto 52 new 24-in. piles drilled >200 ft to bedrock while resisting future differential settlement across the un-retrofitted footprint, SGH engineered double-cased piles with friction-reducing coatings above rock (preventing load drag into upper soils) and structural fuses in the load-transfer path to prevent overloading the existing 10-ft mat after 14 in. settlement and 14 in. NW tilt by 2016. ([source](https://www.sgh.com/project-story/millennium-tower/))
+
 ### `REAL-266` — construction_loan_ltc_overruns (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume a construction lender will finance mid-project cost overruns at the original loan-to-cost ratio; 100% of any budget overrun must be funded out of pocket by borrower equity.
 - **WHEN:** Budgeting capital requirements and contingency liquidity on a 60% to 70% LTC commercial construction loan.
@@ -906,6 +1002,18 @@
 - **WHEN:** When analyzing non-bank bridge loan securitization (CRE CLO) pools for signs of deteriorating multifamily credit quality.
 - **WHY:** Once the 2-year reinvestment window closes, healthy loans pay off and leave troubled mortgages concentrated inside the pool, and the moment issuers prioritize conserving liquidity over buying stalled loans out of the trust, headline distress spikes sharply (jumping from 19% to 28%).
 - **PROOF:** The REIT Files ('Why Apartment Syndications Trigger Surprise LP Capital Calls') breakdown of non-bank CRE CLO pool dynamics showing distress jumping from 19% to 28% once reinvestment closes and issuer buyouts stop. ([source](https://www.youtube.com/watch?v=OrzjEGuHsjY))
+
+### `REAL-429` — differing_site_conditions (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER waive differing-site-conditions recovery on cut-and-fill projects solely because the contractor skipped pre-bid borings when final subgrade elevations did not exist at bid time
+- **WHEN:** When a contractor encounters rock or unstable strata at post-grading cut-and-fill elevations after bidding against trench-footing plans and disclaimed owner borings
+- **WHY:** Where plan details (such as "trench footing" sections) affirmatively imply cohesive soil and cut-and-fill grading means the working elevation literally does not exist at bid time, pre-bid inspection cannot discover the rock/shale obstruction and Spearin liability attaches to the owner despite soil disclaimers.
+- **PROOF:** Sherman R. Smoot Co. v. State of Ohio, 2000 Ohio App. LEXIS 180: the appellate court reversed judgment against Smoot after rock, coal, and shale forced costly form footings instead of plan-labeled "trench footings," holding that even with a soil-report disclaimer ("totally at the risk of the Contractor"), the owner impliedly warranted affirmative plan indications under Spearin and pre-bid site inspection could not reveal conditions at cut-and-fill elevations that did not exist until post-award excavation. ([source](https://www.constructionrisk.com/2011/02/differing-site-conditions-and-lost-productivity-entitle-contractor-to-additional-compensation/))
+
+### `REAL-435` — cercla_superfund_diligence (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER assume Bona Fide Prospective Purchaser status shields a redeveloped brownfield's appreciated value from an unrecorded EPA Superfund windfall lien
+- **WHEN:** When acquiring or financing a brownfield parcel where EPA has incurred or is incurring unrecovered Superfund response costs that increase property fair market value
+- **WHY:** Even a fully compliant BFPP exempt from personal CERCLA Section 107(a) liability faces a statutory Section 107(r) windfall lien up to the value increase attributable to EPA's cleanup, persisting without statute-of-limitations expiration until satisfied or all response costs are recovered.
+- **PROOF:** EPA's Bona Fide Prospective Purchasers and New Amendments to CERCLA memorandum (CERCLA Sections 101(40), 107(r), 107(r)(2), Brownfields Amendments enacted Jan. 11, 2002) confirms a Section 107(r) windfall lien attaches automatically when U.S. response costs are incurred—notwithstanding Section 113 limitations—up to the FMV increase at sale or disposition, requiring a pre-closing Section 107(r)(2) settlement to secure financing. ([source](https://www.epa.gov/sites/default/files/documents/bonf-pp-cercla-mem.pdf))
 
 ### `REAL-227` — dam_cascade_hydrology (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:physics_fea_sim`)
 - **DON'T:** DO NOT size or operate a downstream earthen dam's spillways assuming only natural watershed inflows when an upstream dam impounds a larger reservoir on the same river.
@@ -948,6 +1056,12 @@
 - **WHEN:** Underwriting the unit-turn cadence and net yield on capital for an occupied apartment repositioning program.
 - **WHY:** Every turn incurs offline vacant days and make-ready turnover expenses while mixed unit desirability prevents 100% of units from hitting peak rent, causing gross rent-lift math to systematically overstate realized cash returns.
 - **PROOF:** Deko Capital Insights ('Why Value-Add Budgets Fails') warns that even a stressed 9.9% return calculation overstates reality because it excludes empty-unit downtime, turnover costs, and units that fail to lease at the top of the projected range. ([source](https://www.youtube.com/watch?v=8ndp5yGEI7A))
+
+### `REAL-431` — multifamily_refinance_risk (`SCAR-S2` · `SPEC` · `CODE-PROVABLE:python_math_sim`)
+- **DON'T:** DO NOT assume current payment performance on a low-coupon 2021-2022 vintage loan guarantees refinanceability at maturity under 1.25x DSCR sizing
+- **WHEN:** When a performing loan originated at a 2.3%-3.4% coupon faces maturity refinancing at 5.7%-6.7% coupons within 24 months while property NOI has stagnated or dipped
+- **WHY:** Even with zero prior delinquency, exit-rate repricing compresses debt proceeds sized to 1.25x DSCR on 30-year amortization and 65% LTV, creating a multi-million-dollar equity shortfall at maturity that forces either fresh sponsor cash-in or transfer to special servicing.
+- **PROOF:** CRED iQ's December 2026 loan-level analytics showed 62% of maturing 2021-2022 multifamily loans ($18.4B at a 3.38% median coupon) need $2.2B in new equity to refinance (e.g., Austin's 1,072-unit Monterey Ranch at a 2.60% Fannie Mae coupon earning $7.4M NOI supports ~$84M against $134M due Oct. 2028), while 82% of the $13.9B in 2027 CMBS loans failing the refinance test were still current. ([source](https://cred-iq.com/blog/))
 
 ### `REAL-038` — capital_allocation_hold_vs_sell (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** Do not sell a modestly negative-cash-flow property in an appreciating market solely to fund a business or alternative deal unless that venture can out-earn both the monthly cash deficit and the property's combined equity appreciation, principal paydown, and rent growth.
@@ -1171,6 +1285,12 @@
 - **WHY:** Shoe-horning high-speed mechanical tracks into pre-cast structural envelopes forces sub-minimum curve radii that generate excessive lateral acceleration and bag ejection, while excluded tenant stakeholders force late spatial redesigns that cascade through both hardware and control software.
 - **PROOF:** Denver International Airport case study (Calleam Consulting, 2008, citing Logplan 1994 & de Neufville 1994): terminal and tunnel shells were designed before BAE's April 1992 airport-wide contract (agreed in 3 sessions excluding airlines); altering concrete later would have cost $100M, forcing sharp turns that ejected bags off carts and halving speed from 60 to 30 cars/min while late airline ski-rack and maintenance-track change orders broke the schedule. ([source](https://calleam.com/WTPF/wp-content/uploads/articles/DIABaggage.pdf))
 
+### `REAL-418` — post_tensioned_bridge_nodes (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT route hollow utility conduits, drain pipes, or unroughened concrete cold joints through a primary truss-to-deck nodal transfer zone.
+- **WHEN:** When detailing congested cast-in-place or precast concrete truss nodes where diagonal compression struts meet tension ties and post-tensioning anchorages.
+- **WHY:** Hollow sleeves create abrupt stiffness discontinuities that redirect load paths and concentrate stress along void borders, while smooth unroughened cold joints lose cohesive interlock after the first falsework-removal crack, leaving slip unstoppable even at extreme friction coefficients.
+- **PROOF:** FIU Pedestrian Bridge collapse (2018): NTSB HAR-19/02 Section 2.4.2 documented four hollow vertical pipe sleeves and a horizontal drain pipe inside the 24-inch-wide node 11/12 diaphragm—all five bordering failure planes—alongside an unroughened cold joint; LS-DYNA modeling in STRUCTURE Magazine showed even a 1.4 friction coefficient could not prevent cold-joint slip without shear keys. ([source](https://www.structuremag.org/article/deadly-miami-pedestrian-bridge-collapse/))
+
 ### `REAL-290` — concrete_surface_finishing (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT paint freshly poured concrete before allowing roughly 30 days for internal mixing water to escape.
 - **WHEN:** Applying paint or surface coatings over newly placed Portland cement slabs, walls, or masonry.
@@ -1237,7 +1357,25 @@
 - **WHY:** SEER2 variable-speed blowers, communicating control boards, and mildly flammable A2L refrigerants demand longer evacuation, nitrogen brazing, and strict static-pressure/airflow verification. Leaving legacy labor estimates unadjusted causes technicians to skip commissioning steps under time pressure, triggering peak-summer low-pressure faults and unbilled warranty truck rolls.
 - **PROOF:** Transitioning to SEER2 efficiency rules and mildly flammable A2L refrigerants (R-454B) requires heavier variable-speed coils/blowers, A2L-rated leak detectors, nitrogen brazing, and mandatory static-pressure/superheat QA logs, otherwise tripping communicating faults and callbacks. ([source](https://tradies-success-academy.com/articles/how-hvac-technicians-can-stop-warranty-callbacks-eating-profit/))
 
-## Tier B — Behavioral, Cognitive & Social Mechanics (6)
+### `REAL-419` — flat_slab_punching_shear (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT drag or roll heavy rooftop mechanical equipment across a flat-plate concrete roof slab instead of craning and re-supporting it over engineered column transfer beams.
+- **WHEN:** When relocating multi-ton chillers, cooling towers, or generators across an existing flat-slab roof due to noise complaints or mechanical layout changes.
+- **WHY:** Point-loading rollers impose concentrated moving shear and impact shock across an un-beamed slab span, fracturing concrete around column heads so continuous operational vibration propagates radial punching-shear cracks until the column punches upward through the roof.
+- **PROOF:** Sampoong Department Store collapse, Seoul (June 29, 1995; 502 dead, 937 injured): Forensic reports documented that three rooftop cooling towers totaling 87 tons (over 4x roof design load) were dragged on rollers across the fifth-floor roof slab in 1989 instead of lifted by crane, severely cracking the slab around column 5E before continuous chiller vibration triggered punching-shear collapse. ([source](https://times.seoultech.ac.kr/en/reports/?idx=225&category=17))
+
+### `REAL-428` — differing_site_conditions (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT skip reviewing available as-built drawings or attending pre-bid site walks assuming a Type I Differing Site Conditions clause protects uninspected visible or documented conditions
+- **WHEN:** When performing pre-bid diligence on renovation, earthwork, or public infrastructure contracts containing site-inspection representations
+- **WHY:** A contractor is charged with all knowledge obtainable by an ordinary prudent inspection—including pre-bid conference disclosures, available original building plans, and surface clues like grilles—extinguishing Type I DSC claims for conditions that looked hidden only in the new bid set.
+- **PROOF:** Cook v. Oklahoma Board of Public Affairs & Hoffman Constr. Co. (Legal 500 analysis): a contractor was barred from Type I DSC recovery after a hasty drive-through and skipping pre-bid conferences (Cook), and a subcontractor was denied recovery to remove 12,000 ft of hidden ductwork because available original building plans and visible ceiling grilles/registers would have alerted an ordinary prudent bidder (Hoffman). ([source](https://www.legal500.com/intelligence/united-states/real-estate-and-construction/will-a-duty-to-inspect-the-site-adversely-affect-a-differing-site-conditions-claim))
+
+### `REAL-434` — cercla_superfund_diligence (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER close a commercial acquisition relying on a 6-to-12-month-old Phase I ESA or expired ASTM E1527-13 standard without refreshing the five 180-day components
+- **WHEN:** When closing delays push a transaction past day 180 from the earliest of interviews, lien search, government records review, site walk, or EP declaration
+- **WHY:** Under 40 CFR 312.20(a)-(b), the overall report expires at one year, but five core elements expire at 180 days, silently rendering a 7-to-11-month-old report legally non-compliant; likewise, reusing a seller's report without updating buyer-specific 312.20(c) knowledge destroys AAI.
+- **PROOF:** Under 40 CFR 312.11 and 312.20(a)-(c) (87 FR 76578 and 89 FR 52389), ASTM E1527-13 expired Feb. 13, 2024 and E2247-16 expired June 24, 2025, while any Phase I whose interviews, lien search, government records review, visual inspection, or EP declaration is >180 days old at closing fails AAI despite sitting inside the 1-year window. ([source](https://isienvironmental.com/blog/what-is-a-phase-i-environmental-site-assessment-report/))
+
+## Tier B — Behavioral, Cognitive & Social Mechanics (7)
 
 ### `REAL-263` — sponsor_underwriting_audit (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume a sponsor who guessed renovation costs without contractor bids used conservative leasing assumptions elsewhere in the pro forma.
@@ -1268,6 +1406,12 @@
 - **WHEN:** When reviewing the sponsor compensation waterfall and fee schedule in a real estate syndication offering before wiring funds.
 - **WHY:** Fees taken off the top at closing and on every dollar of collected rent allow the general partner to extract millions in cash even while the underlying deal bleeds out and incinerates 100% of passive LP equity, creating structural misalignment from day one.
 - **PROOF:** Cashflow Anatomy ('How One Man Lost 3,200 Apartments in a Single Morning') analysis of Applesway Investment Group's fee structure, where Jay Gajaveli collected acquisition and management fees while LPs lost their retirement and college funds. ([source](https://www.youtube.com/watch?v=yRr9z1RVWr0))
+
+### `REAL-437` — ground_lease_resets (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** DO NOT renegotiate institutional ground leases years before scheduled resets without an independent fair-market appraisal and conflict-screened governance
+- **WHEN:** When a fee-owner board restructures a landmark ground lease over a decade early to support $175M+ bond borrowing while trustees hold client ties to the lessee
+- **WHY:** Locking in below-market stepped rents without an independent FMV valuation permanently impairs the fee owner's endowment cash flows while creating rigid multi-decade escalations that destabilize future lessees when office market rents diverge.
+- **PROOF:** As documented by the Committee to Save Cooper Union, in 2006—12 years before the Jan. 1, 2018 expiration—Cooper Union trustees (including William Sandholm, COO of Tishman Speyer client Rose Associates) renegotiated the Chrysler Building lease to $32.5M in 2018 (one-third of the $97.5M value implied to the WSJ), $41M in 2028, and $55M in 2038; Abu Dhabi Investment Council paid $800M for 90% of the leasehold in 2008 versus a 2009 $420M lease-stream appraisal. ([source](http://savecooperunion.org/updates/what_if_coopers_annual_rent_from_the_chrysler_building_was_tripled.php))
 
 ### `REAL-321` — shingle_tie_in_aesthetics (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT discard intact aged shingles and substitute new shingles during a flat-roof tie-in when the existing shingles can be carefully salvaged and reinstalled.

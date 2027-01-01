@@ -1,9 +1,9 @@
-# Learning, Academia & Cognition (`82` walls · `0` code-provable [0.0%] · `82` informal-only · `20` Diamond S3)
+# Learning, Academia & Cognition (`85` walls · `0` code-provable [0.0%] · `85` informal-only · `21` Diamond S3)
 
 > Munger misjudgment biases, sleep debt, Dunning-Kruger & planning fallacy  
 > Pillar: [Biology, Medicine & Human Dynamics](README.md) · [Epistemic Audit](../../EPISTEMIC_AUDIT.md) · [Root](../../README.md)
 
-## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (32)
+## Tier S — Hard Laws, Proofs, Filings, Recalls, Exploits & Precedents (34)
 
 ### `PERF-063` — title_iv_fund_misapplication (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER assume that lacking specific intent to injure or defraud shields officers or managers from felony liability for misapplying Title IV student loan funds.
@@ -88,6 +88,12 @@
 - **WHEN:** Simulators or coaches deliver immediate error feedback after every trial because 100% feedback maximizes acquisition-phase accuracy.
 - **WHY:** Continuous external feedback induces guidance dependency that bypasses internal error-detection, proprioceptive calibration, and trial-to-trial motor stability; once external feedback is removed in real-world execution, skill accuracy drops below reduced-feedback peers.
 - **PROOF:** Winstein & Schmidt (1990), Wulf & Schmidt (1989), and PMC7205416: reducing post-trial KR to 50% or 67% degraded acquisition accuracy in humans compared to 100% KR yet produced superior skill retention and transfer without KR; extended operant autonomy testing similarly showed 67% KR outperformed both 100% KR and 0% KR. ([source](https://pmc.ncbi.nlm.nih.gov/articles/PMC7205416/))
+
+### `PERF-145` — avalanche_education_design (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER design risk-management curricula around snowpack theory or trap taxonomies alone without rigid pre-committed decision rules.
+- **WHEN:** When training intermediate or advanced operators who have technical competence to justify high-hazard terrain access.
+- **WHY:** Technical knowledge without forced decision gates expands terrain mobility into higher-consequence zones while leaving heuristic vulnerability intact; among victims, the correlation between FACETS cues and hazard exposure nearly doubles with advanced training.
+- **PROOF:** McCammon (Avalanche News No. 68, 2004, N=715 US accidents, 1972-2003) reported Spearman correlations between FACETS cue counts and hazard exposure rising monotonically from r=0.29 (None, N=164) and r=0.35 (Basic, N=134) to r=0.56 (Advanced, N=72, p<0.001). ([source](https://canyonguidesinternational.org/wp-content/uploads/2026/03/heuristic-traps.pdf))
 
 ### `PERF-129` — goal_pursuit_motivation (`DIAMOND-S3` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** NEVER encourage students or builders to publicly announce identity-based goals before execution to manufacture social accountability.
@@ -179,6 +185,12 @@
 - **WHY:** Repeated restudying inflates short-term perceptual fluency and working-memory familiarity—producing high immediate recall and overconfidence—while leaving long-term retrieval pathways weak; effortful recall directly modifies memory traces via elaborative retrieval cues and slows 1-week forgetting.
 - **PROOF:** Roediger & Karpicke (2006) Experiment 2: college students who read science passages an average of 14.2 times without testing reported higher confidence than tested peers, yet recalled only 40% 1 week later versus 61% for students who read only 3.4 times and took repeated recall tests without feedback. ([source](https://www.psychologicalscience.org/observer/test-enhanced-learning))
 
+### `PERF-146` — mooc_completion_attrition (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER expect free self-paced MOOC video lectures and automated grading to achieve scalable credential completion without cohort accountability and instructor feedback.
+- **WHEN:** When open online courseware scales to millions of learners via asynchronous video lectures lacking cohort pacing, human tutoring, or structured accountability.
+- **WHY:** Six years of platform R&D and course optimization failed to move completion rates upward because passive self-service content lacks the social commitment, timely human feedback, and institutional scaffolding needed to convert learner time into labor-market credentials.
+- **PROOF:** In their January 2019 Science study of 6 years of HarvardX and MITx edX courses (2012–2018; 5.63 million learners, 12.67 million registrations), Justin Reich and José A. Ruipérez-Valiente documented that overall completion rates failed to improve and dropped from ~6% (2014–15) to 3.13% (2017–18), while even fee-paying 'verified' track completion fell from 56% (2016–17) to 46% (2017–18). ([source](https://www.insidehighered.com/digital-learning/article/2019/01/16/study-offers-data-show-moocs-didnt-achieve-their-goals))
+
 ### `PERF-001` — biomechanics_training (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT regress to knee push-ups when your knees collapse near the bottom of a full push-up.
 - **WHEN:** When knees buckle as the body approaches 0° (parallel to the floor) during standard floor push-ups.
@@ -197,7 +209,7 @@
 - **WHY:** Highlighting induces a perceptual isolation effect that locks attention onto discrete marked sentences while suppressing relational processing across paragraphs, leaving learners with fragmented factual memory and impaired ability to connect ideas across the text.
 - **PROOF:** Peterson (1992) reviewed in Dunlosky et al. (2013): education majors who underlined a 10,000-word history chapter for 90 minutes and reviewed their marked texts scored similarly on 20 factual items after 2 months, but performed worse on 20 cross-text inference items than read-only controls; Fowler & Barker (1974) also found zero overall 54-item gain with costs to unmarked material. ([source](https://www.whz.de/fileadmin/lehre/hochschuldidaktik/docs/dunloskiimprovingstudentlearning.pdf))
 
-## Tier A — Empirical Failure Modes & Postmortems (26)
+## Tier A — Empirical Failure Modes & Postmortems (27)
 
 ### `PERF-053` — grant_compliance_liability (`DIAMOND-S3` · `SPEC` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT report multi-year research grant fraud in which you were a funded participant before retaining an independent lawyer.
@@ -318,6 +330,12 @@
 - **WHEN:** When setting annual tuition pricing, financial-aid leveraging, and enrollment targets at tuition-dependent private nonprofit colleges.
 - **WHY:** Institutional merit aid is unfunded paper discounting rather than cash revenue. With NACUBO average first-time, full-time undergraduate discount rates climbing to 56.3% (2024-25 preliminary) and 57.1% (2025-26 early estimate), marginal students generate shrinking net tuition per FTE that fails to cover fixed faculty, residential, and campus facility overhead—widening operating deficits even when headcount looks stable.
 - **PROOF:** NACUBO Tuition Discounting Studies reporting average first-time, full-time undergraduate discount rates reaching 56.3% (2024-25 preliminary) and 57.1% (2025-26 early estimate), alongside declining net tuition revenue at tuition-dependent private colleges. ([source](https://www.highereddive.com/news/tuition-discount-rate-reaches-57-for-private-nonprofits-nacubo-says/821554/))
+
+### `PERF-147` — edtech_equity_selection (`SCAR-S2` · `SPEC` · `INFORMAL-ONLY`)
+- **DON'T:** NEVER project global higher-education democratization for underserved non-consumers from unbundled self-service online course enrollments.
+- **WHEN:** When >65% of open online course participants originate from very-high-HDI nations and already possess prior higher-education study habits.
+- **WHY:** Self-service online instruction presupposes independent college-level study habits and broadband/credential infrastructure; without institutional funding and human support, new EdTech modalities are 'domesticated by existing systems' and reinforce affluent credential advantages.
+- **PROOF:** Analyzing 2017–18 MITx and HarvardX edX demographics, Reich and Ruipérez-Valiente (Science, Jan 2019) showed 68.7% of learners (954,426) lived in countries with 'very high' human development while only 1.43% (~55,000) came from 'low' human development countries, demonstrating MOOCs functioned primarily as a complementary asset for already-college-educated learners in affluent nations. ([source](https://www.insidehighered.com/digital-learning/article/2019/01/16/study-offers-data-show-moocs-didnt-achieve-their-goals))
 
 ### `PERF-077` — cognitive_mode_switching (`SCAR-S2` · `CRAFT` · `INFORMAL-ONLY`)
 - **DON'T:** DO NOT keep grinding in tight focused mode when you get stuck trying to understand a new concept or solve an unfamiliar problem.
